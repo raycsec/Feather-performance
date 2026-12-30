@@ -1,79 +1,113 @@
-//
-//  BackgroundTaskManager.swift
-//  Feather
-//
-//  Created by Nagata Asami on 4/1/26.
-//
-
 #if !targetEnvironment(macCatalyst)
-
-import Foundation
 import BackgroundTasks
-import CryptoKit
+import Foundation
+import UIKit
 
-@available(iOS 26.0, *)
-class BackgroundTaskManager: ObservableObject {
+/// Foreground user action stays owned by its worker; this manager owns only the optional OS grant.
+@MainActor
+final class BackgroundTaskManager {
 	static let shared = BackgroundTaskManager()
-	
-	private let baseId = "\(Bundle.main.bundleIdentifier!).userTask"
-	
-	private var activeTasks: [String: BGContinuedProcessingTask] = [:]
-	private var registeredTasks: Set<String> = []
-	
-	func startTask(for downloadId: String, filename: String) {
-		let taskIdentifier = "\(baseId).\(downloadId.md5)"
-		
-		if !registeredTasks.contains(taskIdentifier) {
-			BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in
-				guard let task = task as? BGContinuedProcessingTask else { return }
-				self.activeTasks[task.identifier] = task
-				
-				task.expirationHandler = {
-					if let download = DownloadManager.shared.getDownload(by: downloadId) {
-						DownloadManager.shared.cancelDownload(download)
+	private var assertions: [UUID: UIBackgroundTaskIdentifier] = [:]
+	private var expiration: [UUID: () -> Void] = [:]
+	private var nativeIDs: [UUID: String] = [:]
+	private var nativeTasks: [UUID: BGTask] = [:]
+	private var lastReported: [UUID: PublicTaskState] = [:]
+
+	/// True when an iOS 26 request was accepted, so a second custom Live Activity isn't needed.
+	func start(_ id: UUID, kind: JobKind, expired: @escaping () -> Void) -> Bool {
+		expiration[id] = expired
+		let title: String
+		switch kind {
+		case .download: title = NSLocalizedString("Downloading", comment: "")
+		case .importApp: title = NSLocalizedString("Importing", comment: "")
+		case .sign: title = NSLocalizedString("Signing", comment: "")
+		case .install: title = NSLocalizedString("Installing", comment: "")
+		case .export: title = NSLocalizedString("Exporting", comment: "")
+		}
+		if #available(iOS 26.0, *), UIApplication.shared.applicationState != .background,
+			let bundleID = Bundle.main.bundleIdentifier {
+			let key = "\(bundleID).userTask.\(id.uuidString)"
+			// Continued processing (unlike deferred BGProcessingTask) supports dynamic identifiers
+			// registered for a specific user action. The plist permits $(PRODUCT_BUNDLE_IDENTIFIER).userTask.*.
+			let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: key, using: .main) { [weak self] task in
+				MainActor.assumeIsolated {
+					guard let self, let native = task as? BGContinuedProcessingTask,
+						self.nativeIDs[id] == key, self.expiration[id] != nil
+					else {
+						// A short operation can finish before the scheduler delivers its grant.
+						let success = JobCenter.shared.jobs.contains { $0.id == id && $0.status == .succeeded }
+						task.setTaskCompleted(success: success)
+						return
 					}
-					self.activeTasks.removeValue(forKey: task.identifier)
+					self.nativeTasks[id] = native
+					native.expirationHandler = { [weak self] in
+						Task { @MainActor in self?.expire(id) }
+					}
+					if let record = JobCenter.shared.jobs.first(where: { $0.id == id }) {
+						self.report(record)
+					}
 				}
 			}
-			self.registeredTasks.insert(taskIdentifier)
+			if registered {
+				let request = BGContinuedProcessingTaskRequest(identifier: key, title: title,
+					subtitle: NSLocalizedString("In progress", comment: "Foreground user action"))
+				request.strategy = .fail // Already working; never enqueue a second execution for later.
+				do {
+					try BGTaskScheduler.shared.submit(request)
+					nativeIDs[id] = key
+					return true
+				} catch {
+					// Refused/unsupported: still run in the foreground with only UIKit's finite grace time.
+				}
+			}
 		}
-		
-		let request = BGContinuedProcessingTaskRequest(identifier: taskIdentifier, title: filename, subtitle: .localized("Downloading"))
-		request.strategy = .queue
-		do {
-			try BGTaskScheduler.shared.submit(request)
-		} catch {
-			print(error)
+
+		let assertion = UIApplication.shared.beginBackgroundTask(withName: title) { [weak self] in
+			MainActor.assumeIsolated { self?.expire(id) }
+		}
+		if assertion != .invalid { assertions[id] = assertion }
+		return false
+	}
+
+	func report(_ job: JobRecord) {
+		guard #available(iOS 26.0, *), let task = nativeTasks[job.id] as? BGContinuedProcessingTask else { return }
+		let state = job.publicState(activeCount: 1)
+		guard lastReported[job.id] != state else { return }
+		lastReported[job.id] = state
+		let subtitle = [state.heading, state.measurement ?? state.percent].compactMap { $0 }.joined(separator: " · ")
+		task.updateTitle(state.operation.title, subtitle: subtitle)
+		if let total = job.total, let current = job.current, job.fraction != nil {
+			task.progress.totalUnitCount = total
+			task.progress.completedUnitCount = current
+		} else {
+			// Foundation Progress uses a negative total for indeterminate work. Do not fabricate ticks
+			// during signing, waiting for system confirmation, or transfers without Content-Length.
+			task.progress.completedUnitCount = 0
+			task.progress.totalUnitCount = -1
 		}
 	}
-	
-	func updateProgress(for downloadId: String, progress: Double) {
-		let taskIdentifier = "\(baseId).\(downloadId.md5)"
-		
-		guard let task = activeTasks[taskIdentifier] else { return }
-		task.progress.totalUnitCount = 100
-		task.progress.completedUnitCount = Int64(progress * 100)
-		
-		task.updateTitle(task.title, subtitle: "\(Int(progress * 100))%")
-		
-		if task.progress.completedUnitCount == task.progress.totalUnitCount {
-			stopTask(for: downloadId, success: true)
+
+	func stop(_ id: UUID, success: Bool) {
+		expiration.removeValue(forKey: id)
+		lastReported.removeValue(forKey: id)
+		if let task = nativeTasks.removeValue(forKey: id) {
+			task.expirationHandler = nil
+			task.setTaskCompleted(success: success)
+			nativeIDs.removeValue(forKey: id)
+		} else if let key = nativeIDs.removeValue(forKey: id) {
+			BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: key)
+		}
+		if let assertion = assertions.removeValue(forKey: id) {
+			UIApplication.shared.endBackgroundTask(assertion)
 		}
 	}
-	
-	func stopTask(for downloadId: String, success: Bool) {
-		let taskIdentifier = "\(baseId).\(downloadId.md5)"
-		guard let task = activeTasks[taskIdentifier] else { return }
-		
-		task.setTaskCompleted(success: success)
-		activeTasks.removeValue(forKey: taskIdentifier)
+
+	private func expire(_ id: UUID) {
+		// JobCenter records the checkpoint and cancels/interrupts the worker before a retry can be issued.
+		// Expiration races with normal completion; both routes are main-actor isolated and idempotent.
+		guard let handler = expiration[id] else { return }
+		handler()
+		stop(id, success: false)
 	}
 }
-
-extension String {
-	var md5: String {
-		Insecure.MD5.hash(data: Data(self.utf8)).map { String(format: "%02hhx", $0) }.joined()
-	}
-}
-
 #endif

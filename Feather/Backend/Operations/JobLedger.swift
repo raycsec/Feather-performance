@@ -1,0 +1,171 @@
+// Pure Foundation state machine shared by the app and the native lifecycle regression tests.
+import Foundation
+
+enum JobKind: String, Codable, Sendable { case download, importApp, sign, install, export }
+enum JobStatus: String, Codable, Sendable { case running, succeeded, failed, cancelled, interrupted }
+enum JobUnit: String, Codable, Sendable { case bytes, items, percent }
+
+struct JobRecord: Identifiable, Codable, Equatable, Sendable {
+	let id: UUID
+	let kind: JobKind
+	let title: String
+	let startedAt: Date
+	var updatedAt: Date
+	var stage: String
+	var status: JobStatus = .running
+	var current: Int64?
+	var total: Int64?
+	var unit: JobUnit = .items
+	var detail: String?
+	// Only a matching live task in our background URLSession may be reattached on relaunch.
+	// nil for CPU work and all explicit terminal results. Optional for journal compatibility.
+	var awaitingSystemTransfer: Bool?
+
+	// This is the fraction of the *current stage*, never a weighted estimate of the job.
+	var fraction: Double? {
+		guard let current, let total, total > 0, current >= 0, current <= total else { return nil }
+		return Double(current) / Double(total)
+	}
+}
+
+struct JobLedger {
+	private(set) var records: [JobRecord] = []
+	// A late delegate callback must not take a job back to a stage it already finished.
+	private var retiredStages: [UUID: Set<String>] = [:]
+	private var stageBeforeWaiting: [UUID: String] = [:]
+	static let waitingStage = "Waiting for a slot"
+	static let historyLimit = 40
+
+	@discardableResult
+	mutating func start(_ kind: JobKind, title: String, stage: String, id: UUID, systemTransfer: Bool = false, now: Date = Date()) -> Bool {
+		guard !records.contains(where: { $0.id == id }) else { return false }
+		records.insert(JobRecord(id: id, kind: kind, title: String(title.prefix(180)), startedAt: now,
+			updatedAt: now, stage: String(stage.prefix(120)), awaitingSystemTransfer: (kind == .download && systemTransfer) ? true : nil), at: 0)
+		return true
+	}
+
+	@discardableResult
+	mutating func progress(_ id: UUID, stage rawStage: String, current: Int64?, total: Int64?, unit: JobUnit, now: Date = Date()) -> Bool {
+		guard let i = records.firstIndex(where: { $0.id == id && $0.status == .running }) else { return false }
+		let stage = String(rawStage.prefix(120))
+		let old = records[i]
+		if old.stage != stage {
+			guard !(retiredStages[id]?.contains(stage) ?? false) else { return false }
+			if stage == Self.waitingStage {
+				stageBeforeWaiting[id] = old.stage
+			} else if old.stage == Self.waitingStage {
+				if let previous = stageBeforeWaiting.removeValue(forKey: id), previous != stage {
+					retiredStages[id, default: []].insert(previous)
+				}
+			} else {
+				retiredStages[id, default: []].insert(old.stage)
+			}
+		}
+		let current = current.flatMap { $0 >= 0 ? $0 : nil }
+		// An absent/zero Content-Length or an inconsistent server total must stay unknown.
+		let total = total.flatMap { $0 > 0 && $0 >= (current ?? 0) ? $0 : nil }
+		if stage == old.stage, unit == old.unit, let prior = old.current, (current ?? -1) < prior {
+			return false
+		}
+		guard stage != old.stage || unit != old.unit || current != old.current || total != old.total else { return false }
+		records[i].stage = stage
+		records[i].unit = unit
+		records[i].current = current
+		records[i].total = total
+		records[i].updatedAt = now
+		return true
+	}
+
+	@discardableResult
+	mutating func end(_ id: UUID, status: JobStatus, detail: String?, now: Date = Date()) -> Bool {
+		guard status != .running, let i = records.firstIndex(where: { $0.id == id && $0.status == .running }) else { return false }
+		records[i].status = status
+		records[i].awaitingSystemTransfer = nil
+		records[i].detail = detail.map { String($0.prefix(420)) }
+		records[i].updatedAt = now
+		retiredStages.removeValue(forKey: id)
+		stageBeforeWaiting.removeValue(forKey: id)
+		trim()
+		return true
+	}
+
+	/// The caller must positively match this id to a real OS background transfer before invoking.
+	mutating func restoreTransfer(_ id: UUID, now: Date = Date()) -> Bool {
+		guard let i = records.firstIndex(where: {
+			$0.id == id && $0.kind == .download && $0.awaitingSystemTransfer == true &&
+			($0.status == .interrupted || $0.status == .running)
+		}) else { return false }
+		if records[i].status == .interrupted {
+			// The daemon may have restarted the transfer at zero. Wait for its fresh byte counters.
+			records[i].current = nil
+			records[i].total = nil
+		}
+		records[i].status = .running
+		records[i].updatedAt = now
+		records[i].detail = nil
+		return true
+	}
+
+	mutating func acceptTransferHandoff(_ id: UUID) -> Bool {
+		guard let i = records.firstIndex(where: {
+			$0.id == id && $0.status == .running && $0.awaitingSystemTransfer == true
+		}) else { return false }
+		records[i].awaitingSystemTransfer = nil
+		return true
+	}
+
+	private mutating func trim() {
+		// A long-running job may finish after many younger attempts. Keep its fresh terminal result,
+		// while retaining the stable creation order of the visible records.
+		let terminal = records.filter { $0.status != .running }
+		guard terminal.count > Self.historyLimit else { return }
+		let keep = Set(terminal.sorted { $0.updatedAt > $1.updatedAt }.prefix(Self.historyLimit).map(\.id))
+		records.removeAll { $0.status != .running && !keep.contains($0.id) }
+	}
+
+	/// Cold launch never restarts a native install, reopens a document picker or repeats a signing side effect.
+	/// Keep the last factual stage/checkpoint so a person can inspect it before retrying from the original entry.
+	mutating func recover(_ snapshot: [JobRecord], message: String, now: Date = Date()) {
+		var ids: Set<UUID> = []
+		records = snapshot.filter { ids.insert($0.id).inserted }
+		retiredStages.removeAll()
+		stageBeforeWaiting.removeAll()
+		for i in records.indices where records[i].status == .running {
+			records[i].status = .interrupted
+			records[i].detail = message
+			records[i].updatedAt = now
+		}
+		trim()
+	}
+}
+
+/// Atomic replacement prevents an interrupted write from destroying the previous checkpoint.
+/// Persist display metadata and counters only: no pairing data, bookmarks, download URLs, options or certificates.
+struct JobJournal {
+	let file: URL
+	private struct Snapshot: Codable { let version: Int; let jobs: [JobRecord] }
+	enum JournalError: Error { case unsupportedVersion, tooLarge }
+
+	func read() throws -> [JobRecord] {
+		do {
+			let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
+			guard (attributes[.size] as? NSNumber)?.intValue ?? 0 < 2_000_000 else { throw JournalError.tooLarge }
+			let saved = try JSONDecoder().decode(Snapshot.self, from: Data(contentsOf: file))
+			guard saved.version == 1 else { throw JournalError.unsupportedVersion }
+			return saved.jobs
+		} catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
+			return []
+		}
+	}
+
+	func write(_ jobs: [JobRecord]) throws {
+		let directory = file.deletingLastPathComponent()
+		try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+		let data = try JSONEncoder().encode(Snapshot(version: 1, jobs: jobs))
+		#if os(iOS)
+		try data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+		#else
+		try data.write(to: file, options: .atomic)
+		#endif
+	}
+}

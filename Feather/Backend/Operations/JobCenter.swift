@@ -1,0 +1,249 @@
+// The single writer of operation status and the single source for the app UI and Live Activities.
+import Combine
+import Foundation
+import OSLog
+import UIKit
+
+@MainActor
+final class JobCenter: ObservableObject {
+	static let shared = JobCenter()
+	@Published private(set) var jobs: [JobRecord] = []
+	@Published private(set) var systemActivityJobIDs: Set<UUID> = []
+	@Published private(set) var persistenceUnavailable = false
+
+	private var ledger = JobLedger()
+	private var onCancel: [UUID: () -> Void] = [:]
+	private var bootstrapped = false
+	private var mayWrite = true
+	private var pendingPublish = false
+	private var lastPublish = -Double.infinity
+	private var lastCheckpoint = -Double.infinity
+	private let launchTime = Date()
+	private let writeQueue = DispatchQueue(label: "Feather.jobs.journal", qos: .utility)
+	private let cleanupQueue = DispatchQueue(label: "Feather.jobs.cleanup", qos: .utility)
+	private let journal: JobJournal
+	private var observers: [NSObjectProtocol] = []
+	private var admission = JobAdmission()
+	private var waiters: [UUID: CheckedContinuation<Void, Error>] = [:]
+	private var memoryPressureUntil: TimeInterval = 0
+
+	private init() {
+		let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+		journal = JobJournal(file: support.appendingPathComponent("FeatherOperations/jobs-v1.json"))
+	}
+
+	/// Call once during didFinishLaunching, before accepting a URL, download or scene action.
+	func bootstrap() {
+		guard !bootstrapped else { return }
+		bootstrapped = true
+		do {
+			let restored = try journal.read()
+			ledger.recover(restored, message: NSLocalizedString(
+				"Feather stopped before completion. Check the result, then retry from the original action if needed.",
+				comment: "Operation interrupted by app termination"))
+			jobs = ledger.records
+			if restored.contains(where: { $0.status == .running }) { checkpoint(immediate: true) }
+		} catch {
+			// Do not overwrite an unreadable, protected or newer journal with an empty list.
+			mayWrite = false
+			persistenceUnavailable = true
+			Logger(subsystem: "Feather", category: "Jobs").error("Operation journal unreadable; preserving the original.")
+		}
+		let nc = NotificationCenter.default
+		observers.append(nc.addObserver(forName: UIApplication.didEnterBackgroundNotification,
+			object: nil, queue: .main) { [weak self] _ in
+				MainActor.assumeIsolated { self?.checkpoint(immediate: true) }
+			})
+		_ = ProcessInfo.processInfo.thermalState // Required before subscribing to thermal changes.
+		for name in [ProcessInfo.thermalStateDidChangeNotification, Notification.Name.NSProcessInfoPowerStateDidChange] {
+			observers.append(nc.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+				MainActor.assumeIsolated { self?.admitWaitingJobs() }
+			})
+		}
+		observers.append(nc.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
+			MainActor.assumeIsolated {
+				self?.memoryPressureUntil = ProcessInfo.processInfo.systemUptime + 120
+				DispatchQueue.main.asyncAfter(deadline: .now() + 120) { [weak self] in self?.admitWaitingJobs() }
+			}
+		})
+		cleanStaleWorkspaces()
+	}
+
+	/// IDs are unique *attempts*. A retry must issue a new UUID. A supplied ID is idempotent.
+	@discardableResult
+	func start(_ kind: JobKind, title: String, stage: String, id: UUID = UUID(), systemTransfer: Bool = false, onCancel handler: (() -> Void)? = nil) -> UUID {
+		bootstrap()
+		guard ledger.start(kind, title: title, stage: stage, id: id, systemTransfer: systemTransfer) else { return id }
+		onCancel[id] = handler
+		checkpoint(immediate: true)
+		if !(kind == .download && systemTransfer) { beginProcessingTime(id, kind: kind) }
+		publish()
+		return id
+	}
+
+	/// Reattaching isn't restarting. Unknown/cancelled/completed IDs and interrupted CPU work are rejected.
+	/// A URLSession delegate must identify a matching task in the app's existing background session.
+	@discardableResult
+	func restoreTransfer(_ id: UUID, title _: String, onCancel handler: (() -> Void)? = nil) -> Bool {
+		bootstrap()
+		let wasInterrupted = ledger.records.first(where: { $0.id == id })?.status == .interrupted
+		guard ledger.restoreTransfer(id) else { return false }
+		onCancel[id] = handler
+		if wasInterrupted {
+			checkpoint(immediate: true)
+			publish()
+		}
+		return true
+	}
+
+	func requestProcessingTime(_ id: UUID) {
+		guard ledger.acceptTransferHandoff(id) else { return }
+		checkpoint(immediate: true)
+		beginProcessingTime(id, kind: .download)
+		publish()
+	}
+
+	private func beginProcessingTime(_ id: UUID, kind: JobKind) {
+		// Only fixed operation names are sent to system/lock-screen UI, never file names or error messages.
+		#if !targetEnvironment(macCatalyst)
+		if BackgroundTaskManager.shared.start(id, kind: kind, expired: { [weak self] in
+			self?.interrupt(id, message: NSLocalizedString(
+				"Background time ended. Check the result before retrying from the original action.",
+				comment: "System interrupted background processing"))
+		}) {
+			systemActivityJobIDs.insert(id)
+		}
+		#endif
+	}
+
+	/// Acquire before starting CPU or staging I/O, not after dispatching it. Call release on **all**
+	/// paths only after native code exits. Cancellation cannot preempt an in-flight native signer.
+	func acquire(_ id: UUID, resource: JobResource) async throws {
+		try checkRunning(id)
+		try await withTaskCancellationHandler {
+			try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+				do { try checkRunning(id) }
+				catch { continuation.resume(throwing: error); return }
+				guard admission.enqueue(id, resource: resource) else {
+					continuation.resume(throwing: JobSchedulingError.alreadyAcquired)
+					return
+				}
+				waiters[id] = continuation
+				admitWaitingJobs()
+				if waiters[id] != nil {
+					progress(id, stage: JobLedger.waitingStage)
+				}
+			}
+		} onCancel: {
+			Task { @MainActor [weak self] in self?.withdraw(id) }
+		}
+		// Cancellation or expiry can win between a grant and the caller resuming. Don't leak the grant.
+		do { try checkRunning(id) }
+		catch { release(id); throw error }
+	}
+
+	func release(_ id: UUID) {
+		admission.release(id)
+		admitWaitingJobs()
+	}
+
+	private func withdraw(_ id: UUID) {
+		admission.withdraw(id)
+		waiters.removeValue(forKey: id)?.resume(throwing: CancellationError())
+	}
+
+	private func admitWaitingJobs() {
+		let process = ProcessInfo.processInfo
+		let isHot = process.thermalState == .serious || process.thermalState == .critical
+		let constrained = isHot || process.isLowPowerModeEnabled || process.systemUptime < memoryPressureUntil
+		for id in admission.admit(constrained: constrained) {
+			waiters.removeValue(forKey: id)?.resume()
+		}
+	}
+
+	func canCancel(_ id: UUID) -> Bool { onCancel[id] != nil || waiters[id] != nil }
+	/// A workflow may switch from a cancellable download to a non-preemptible native commit.
+	func setCancellation(_ id: UUID, handler: (() -> Void)?) {
+		guard ledger.records.contains(where: { $0.id == id && $0.status == .running }) else { return }
+		onCancel[id] = handler
+		objectWillChange.send()
+	}
+
+	func checkRunning(_ id: UUID) throws {
+		guard ledger.records.contains(where: { $0.id == id && $0.status == .running }) else { throw CancellationError() }
+		try Task.checkCancellation()
+	}
+
+	func progress(_ id: UUID, stage: String, current: Int64? = nil, total: Int64? = nil, unit: JobUnit = .items) {
+		if waiters[id] != nil, stage != JobLedger.waitingStage { return }
+		let priorStage = ledger.records.first(where: { $0.id == id })?.stage
+		guard ledger.progress(id, stage: stage, current: current, total: total, unit: unit) else { return }
+		let changedStage = priorStage != stage
+		let now = ProcessInfo.processInfo.systemUptime
+		if changedStage || now - lastCheckpoint >= 2 { checkpoint(immediate: false) }
+		if changedStage || now - lastPublish >= 0.25 { publish() }
+		else if !pendingPublish {
+			pendingPublish = true
+			DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+				guard let self, self.pendingPublish else { return }
+				self.publish()
+			}
+		}
+	}
+
+	func finish(_ id: UUID, detail: String? = nil) { end(id, .succeeded, detail) }
+	func fail(_ id: UUID, message: String) { end(id, .failed, message) }
+	func cancel(_ id: UUID) { end(id, .cancelled, nil) }
+	func interrupt(_ id: UUID, message: String) { end(id, .interrupted, message) }
+
+	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?) {
+		guard ledger.end(id, status: status, detail: detail) else { return }
+		withdraw(id) // Active slots remain held until their workers really return.
+		let stopWorker = onCancel.removeValue(forKey: id)
+		// Flush before releasing the system assertion. Ignore late delegates after this point.
+		checkpoint(immediate: true)
+		#if !targetEnvironment(macCatalyst)
+		BackgroundTaskManager.shared.stop(id, success: status == .succeeded)
+		#endif
+		systemActivityJobIDs.remove(id)
+		publish()
+		if status == .cancelled || status == .interrupted { stopWorker?() }
+	}
+
+	private func publish() {
+		pendingPublish = false
+		lastPublish = ProcessInfo.processInfo.systemUptime
+		jobs = ledger.records
+		#if !targetEnvironment(macCatalyst)
+		for job in ledger.records where systemActivityJobIDs.contains(job.id) {
+			BackgroundTaskManager.shared.report(job)
+		}
+		#endif
+	}
+
+	private func checkpoint(immediate: Bool) {
+		guard mayWrite else { return }
+		lastCheckpoint = ProcessInfo.processInfo.systemUptime
+		let snapshot = ledger.records
+		let store = journal
+		let write: @Sendable () -> Void = { [weak self] in
+			do { try store.write(snapshot) }
+			catch {
+				Logger(subsystem: "Feather", category: "Jobs").error("Failed to checkpoint operation state.")
+				Task { @MainActor in self?.persistenceUnavailable = true }
+			}
+		}
+		if immediate { writeQueue.sync(execute: write) }
+		else { writeQueue.async(execute: write) }
+	}
+
+	func cleanStaleWorkspaces() {
+		guard !ledger.records.contains(where: { $0.status == .running }) else { return }
+		// No prior-process operation is resumed with its old staging folder; new attempts use fresh UUIDs.
+		let cutoff = launchTime.addingTimeInterval(-24 * 60 * 60)
+		let root = FileManager.default.temporaryDirectory
+		cleanupQueue.async { JobWorkspaceCleaner.sweep(root: root, before: cutoff) }
+	}
+}
+
+private enum JobSchedulingError: Error { case alreadyAcquired }
