@@ -55,4 +55,3 @@ def main():
             run(DELETE,a);check,_=run(VALIDATE,b);assert check.seal==second.seal
         finally:done.set();thread.join()
 if __name__=='__main__': main()
-
