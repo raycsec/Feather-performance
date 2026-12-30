@@ -32,7 +32,7 @@ for file in ["SharedProgress/TaskProgress.xcstrings", "Feather/Resources/Localiz
 issue_catalog = json.loads((root / "Feather/Resources/JobIssues.xcstrings").read_bytes())
 assert issue_catalog["sourceLanguage"] == "en"
 for file in ["Feather/Backend/Diagnostics/DiagnosticReason.swift", "Feather/Views/Jobs/JobIssueView.swift",
-             "Feather/Views/Settings/Diagnostics/DiagnosticsView.swift", "Feather/Backend/Diagnostics/DiagnosticEvent.swift"]:
+             "Feather/Views/Settings/Diagnostics/DiagnosticsView.swift", "Feather/Backend/Diagnostics/DiagnosticEvent.swift", "Feather/Views/Library/LibraryEvidenceView.swift"]:
     for key in re.findall(r'issueText\("([^"]+)"\)', (root / file).read_text()):
         translation = issue_catalog["strings"][key]["localizations"]["zh-Hans"]["stringUnit"]
         assert translation["state"] == "translated" and translation["value"].strip()

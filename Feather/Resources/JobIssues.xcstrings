@@ -1188,6 +1188,127 @@
           }
         }
       }
+    },
+    "Signature candidate · not verified by iOS": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名候选 · 未经 iOS 验证"
+          }
+        }
+      }
+    },
+    "No embedded provisioning profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无嵌入描述文件"
+          }
+        }
+      }
+    },
+    "No developer-signature candidate detected": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检测到开发者签名候选"
+          }
+        }
+      }
+    },
+    "Incomplete signing metadata": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名元数据不完整"
+          }
+        }
+      }
+    },
+    "Signing status unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名状态未知"
+          }
+        }
+      }
+    },
+    "The package contains signature structures, a profile and signing resources. Only iOS can decide whether this installation is allowed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装包包含签名结构、描述文件和签名资源。只有 iOS 能决定本次安装是否获准。"
+          }
+        }
+      }
+    },
+    "No embedded provisioning profile was found in this version. This alone does not prove the executable is unsigned. Sign with your own matching profile or export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本未找到嵌入描述文件。仅凭这一点无法证明可执行文件未签名。请使用自己的匹配描述文件签名，或仅导出。"
+          }
+        }
+      }
+    },
+    "Inspection did not identify a developer signature. This result does not distinguish an unsigned executable from an ad hoc signature. Sign with your own identity or export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查未发现开发者签名候选。此结果无法区分完全未签名与临时（ad hoc）签名。请使用自己的签名身份签名，或仅导出。"
+          }
+        }
+      }
+    },
+    "Signing resources or the embedded profile are incomplete. Reimport a complete package, sign it with your own identity, or export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名资源或嵌入描述文件不完整。请重新导入完整安装包，使用自己的身份签名，或仅导出。"
+          }
+        }
+      }
+    },
+    "There is no conclusive inspection record for this version. Reimport the original to inspect it, sign with your own identity, or export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本没有确切的检查记录。请重新导入原件检查，使用自己的身份签名，或仅导出。"
+          }
+        }
+      }
+    },
+    "A complete developer-signature candidate was not detected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检测到具备完整开发者签名线索的安装包。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

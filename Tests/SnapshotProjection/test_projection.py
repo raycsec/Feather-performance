@@ -68,7 +68,7 @@ class Projection(unittest.TestCase):
         cls.helper = w/'project'
         subprocess.run([os.environ.get('SWIFTC','swiftc'),'-swift-version','5','-parse-as-library',
             '-module-cache-path',w/'modules','-import-objc-header',header,
-            SOURCES/'Backend/Library/SnapshotProjection.swift', HERE/'Project.swift',*objects,*libs,
+            SOURCES/'Backend/Library/SnapshotProjection.swift', SOURCES/'Backend/Library/LibrarySignatureEvidence.swift', HERE/'Project.swift',*objects,*libs,
             '-o',cls.helper],check=True)
         cls.lib.fs_snapshot_capture_policy.argtypes=[CH,CH,CH,C.c_int,P,P,P,C.POINTER(Stats)]
         cls.lib.fs_snapshot_read_range.argtypes=[CH,CH,CH,CH,U,P,C.c_size_t,P,P]
@@ -167,8 +167,13 @@ class Projection(unittest.TestCase):
     def test_transaction_has_no_source_application_tree(self):
         # A real import transaction feeds a sealed version without ever creating Sample.app.
         head,blob=example(48)
-        for exe,profile,expected,hint in [(head+blob,True,'published',True),(head+blob,False,'published',False),
-                (thin(0,0),True,'published',False),(b'unknown format',True,'inspect',False)]:
+        # Structural ad hoc shape (CodeDirectory, no CMS slot). The existing probe
+        # intentionally returns the same not-candidate result as no signature command.
+        cd = be(0xfade0c02,44) + bytes(36)
+        adhoc_blob = be(0xfade0cc0,20+len(cd),1,0,20) + cd
+        adhoc = thin(1,16) + struct.pack('<4I',0x1d,16,48,len(adhoc_blob)) + adhoc_blob
+        for exe,profile,expected,hint,code in [(head+blob,True,'published',True,None),(head+blob,False,'published',False,2),
+                (thin(0,0),True,'published',False,3),(adhoc,True,'published',False,3),(b'unknown format',True,'inspect',False,None)]:
             self.v=new()
             fs={'Info.plist':metadata(),'Large':exe,'_CodeSignature/CodeResources':b'example'}
             if profile: fs['embedded.mobileprovision']=b'fixture'
@@ -181,7 +186,38 @@ class Projection(unittest.TestCase):
             self.assertFalse(list(self.work.rglob('*.app')))
             self.assertEqual(self.runproject(),expected)
             self.assertEqual((self.target/'.candidate').exists(),hint)
+            evidence = self.target/'Feather-signature-evidence-v1'
+            self.assertEqual(evidence.read_bytes() if evidence.exists() else None, bytes([code]) if code else None)
             if self.target.exists():shutil.rmtree(self.target)
+
+    def test_display_evidence_is_never_install_authority(self):
+        self.target.mkdir(parents=True, exist_ok=True)
+        def show(has_hint=False):
+            return int(subprocess.check_output([self.helper, 'display', self.target, 'positive' if has_hint else 'no']))
+        f = self.target/'Feather-signature-evidence-v1'
+        self.assertEqual(show(),0)  # old version or never inspected
+        self.assertEqual(show(True),1)  # uses ONLY the separately verified private hint
+        for code in (2,3,4):
+            f.write_bytes(bytes([code]))
+            self.assertEqual(show(),code)
+            self.assertEqual(show(True),0)  # contradictory evidence: unknown
+        for content in [bytes([1]), bytes([5]), b'', bytes([3,0])]:
+            f.write_bytes(content)
+            self.assertEqual(show(),0)
+        f.unlink()
+        other = self.target/'other'
+        other.write_bytes(bytes([3])); f.symlink_to(other)
+        self.assertEqual(show(),0); f.unlink()
+        os.link(other,f)
+        self.assertEqual(show(),0)
+
+    def test_incomplete_resources_have_no_candidate(self):
+        self.large()
+        (self.app/'_CodeSignature/CodeResources').unlink()
+        self.capture()
+        self.assertEqual(self.runproject(), 'published')
+        self.assertFalse((self.target/'.candidate').exists())
+        self.assertEqual((self.target/'Feather-signature-evidence-v1').read_bytes(), bytes([4]))
 
     def test_only_consumable_icons_are_fetched_with_one_total_budget(self):
         self.app.mkdir();(self.app/'Large').write_bytes(thin(0,0))

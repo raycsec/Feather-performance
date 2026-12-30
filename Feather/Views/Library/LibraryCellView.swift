@@ -15,6 +15,7 @@ struct LibraryCellView: View {
 	@Environment(\.editMode) private var editMode
 	@ObservedObject private var updateManager = UpdateManager.shared
 	@State private var detectedSignature = false
+	@State private var evidence: LibrarySignatureEvidence = .unknown
 	@State private var _signedUpdateConfirmation: AppUpdate?
 	@State private var _isSignedUpdateConfirmationPresented = false
 
@@ -86,7 +87,12 @@ struct LibraryCellView: View {
 		.contentShape(Rectangle())
 		.task(id: app.uuid) {
             let uuid = app.uuid
-            detectedSignature = await Task.detached(priority: .utility) { ImportInspection.hasHint(uuid) }.value
+            detectedSignature = false; evidence = .unknown
+            let result = await Task.detached(priority: .utility) {
+                let positive = ImportInspection.hasHint(uuid)
+                return (positive, ImportInspection.displayEvidence(uuid, candidate: positive))
+            }.value
+            if !Task.isCancelled { detectedSignature = result.0; evidence = result.1 }
         }
         .onTapGesture {
 			if isEditing {
@@ -130,7 +136,7 @@ struct LibraryCellView: View {
 	
 	private var _desc: String {
 		if let version = app.version, let id = app.identifier {
-			return detectedSignature ? "\(version) • \(id) • " + .localized("Signature detected; verified by iOS at install") : "\(version) • \(id)"
+			return "\(version) • \(id) • " + evidence.heading
 		} else {
 			return .localized("Unknown")
 		}

@@ -23,6 +23,7 @@ struct LibraryInfoView: View {
 				}
 				
 				_infoSection(for: app)
+				Section { LibraryEvidenceView(uuid: app.uuid) }
 				_certSection(for: app)
                 if let raw=app.uuid,let id=UUID(uuidString:raw),!LibraryPayload.hasProjection(id) {
                     _bundleSection(for:app); _executableSection(for:app)

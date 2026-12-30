@@ -161,6 +161,15 @@ enum SnapshotProjection {
 				break // preview UI consumes only its first usable artwork
 			}
 			if hint { try Data([1]).write(to: draft.appendingPathComponent(markerName), options: .withoutOverwriting) }
+			// Derive presentation detail from the same verified lookup and probe.
+			// No second parser or expensive re-read; no negative value becomes a positive marker.
+			else {
+				let evidence: LibrarySignatureEvidence
+				if profile == nil { evidence = .missingProfile }
+				else if !structure { evidence = .notCandidate }
+				else { evidence = .incompleteMetadata }
+				try evidence.writeNegative(to: draft)
+			}
 			guard let final = try lookup.stat("Info.plist"), final.kind == 70, final.size == info.size else {
 				throw SnapshotProjectionError.invalidPackage
 			}

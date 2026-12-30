@@ -90,7 +90,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .signingIdentity: return issueText("A valid signing identity is required.")
 		case .signingFailure: return issueText("The signer could not finish.")
 		case .credentialUnavailable: return issueText("The signing credential is unavailable.")
-		case .signatureNotDetected: return issueText("No developer signature and profile were detected for installation.")
+		case .signatureNotDetected: return issueText("A complete developer-signature candidate was not detected.")
 		case .signingExpired: return issueText("The package’s signing authorization has expired.")
 		case .signingRevoked: return issueText("The package’s signing authorization is known to be revoked.")
 		case .systemRejected: return issueText("The system did not accept the installation request.")

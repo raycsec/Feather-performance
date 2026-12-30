@@ -4,6 +4,11 @@ import Foundation
 @main struct Project {
 	static func main() async {
 		let a = CommandLine.arguments
+		if a.count == 4 && a[1] == "display" {
+			let dir = URL(fileURLWithPath: a[2], isDirectory: true)
+			print(LibrarySignatureEvidence.read(directory: dir, candidate: a[3] == "positive").rawValue)
+			return
+		}
 		guard a.count == 7, let id = UUID(uuidString: a[2]) else { fatalError("invalid test arguments") }
 		let target = URL(fileURLWithPath: a[5], isDirectory: true)
 		do {

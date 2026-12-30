@@ -19,3 +19,14 @@ code is involved.
 A candidate marker is a structural UI hint only. Range reads verify the sealed
 member recipe and touched objects, not unrelated data. Unknown structure defers
 to ordinary import inspection; it is not a negative trust or signing verdict.
+
+Signature evidence in the **private projection** is UI-only. A separate one-byte
+file can describe an observed missing profile, a non-candidate structural probe
+(unsigned and ad hoc cannot be distinguished), or incomplete resources. Only
+the original private exact-version positive marker can indicate a candidate.
+A missing record is unknown, never "unsigned". A negative display byte can
+never become a candidate; contradictions, hard links, symlinks, malformed
+lengths and unknown values display unknown. No evidence represents platform
+trust, entitlement approval, revocation checking or a permanent install result.
+Malformed archives fail before a projection is published. The tests exercise
+the real reader and projection with synthetic Mach-O structures, not Apple-signed binaries.
