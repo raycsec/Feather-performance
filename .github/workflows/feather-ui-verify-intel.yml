@@ -1,0 +1,66 @@
+# Verification only. Commit the exact trigger ONLY after the original ARM retry
+# again ends with a hosted-capacity failure before ANY step. No release or device build.
+name: Frozen Feather UI – Intel simulator
+on:
+  push:
+    branches: [work/performance-background]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  frozen_ui:
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'raycsec/Feather-performance' &&
+      github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/work/performance-background' &&
+      github.event.head_commit.message == '[ui-verify-intel]'
+    runs-on: macos-26-intel
+    timeout-minutes: 78
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Read only the verification helper from the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: verification
+          ref: ${{ github.sha }}
+          sparse-checkout: /Tests/SimulatorUI/intel_fallback.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check out the immutable device-build source and public submodules separately
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: frozen
+          ref: 0712d370f740d69ec30161568021c45919ff496d
+          submodules: recursive
+          persist-credentials: false
+      - name: Download only the same repository's exact original device artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          repository: raycsec/Feather-performance
+          run-id: '52827007544'
+          artifact-ids: '18274206600'
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/frozen-artifact
+          digest-mismatch: error
+      - name: Check source, artifact, runtime and real simulator binary slices; run unchanged UI cases
+        working-directory: frozen
+        timeout-minutes: 68
+        run: python3 -B ../verification/Tests/SimulatorUI/intel_fallback.py
+      - name: Save exactly four allowlisted PNGs and the verification summary on success
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-Simulator-Screenshots-Intel
+          path: |
+            ${{ runner.temp }}/verified-intel/01-library.png
+            ${{ runner.temp }}/verified-intel/02-unprovisioned-import.png
+            ${{ runner.temp }}/verified-intel/03-export-session.png
+            ${{ runner.temp }}/verified-intel/04-task-history.png
+            ${{ runner.temp }}/verified-intel/verification.json
+          if-no-files-found: error
+          retention-days: 1
