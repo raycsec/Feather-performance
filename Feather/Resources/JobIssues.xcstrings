@@ -1309,6 +1309,257 @@
           }
         }
       }
+    },
+    "The task queue is full.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务队列已满。"
+          }
+        }
+      }
+    },
+    "Let queued work finish or cancel an unneeded task before retrying.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待队列中任务完成，或取消不需要的任务后再试。"
+          }
+        }
+      }
+    },
+    "Processing capacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "处理能力"
+          }
+        }
+      }
+    },
+    "Local processing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地处理"
+          }
+        }
+      }
+    },
+    "Signing (included above)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名（已计入本地处理）"
+          }
+        }
+      }
+    },
+    "App-managed network": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用管理的网络传输"
+          }
+        }
+      }
+    },
+    "Final device operation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统安装提交"
+          }
+        }
+      }
+    },
+    "Waiting for capacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待资源"
+          }
+        }
+      }
+    },
+    "Resource granted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取得资源"
+          }
+        }
+      }
+    },
+    "capacity.standard": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal foreground limits."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通前台预算。"
+          }
+        }
+      }
+    },
+    "capacity.background": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background: fewer new jobs are admitted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台：减少新获准的任务。"
+          }
+        }
+      }
+    },
+    "capacity.energy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Power Mode: reduced concurrency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低电量模式：降低并发。"
+          }
+        }
+      }
+    },
+    "capacity.thermal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermal pressure: reduced concurrency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温度压力：降低并发。"
+          }
+        }
+      }
+    },
+    "capacity.memory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory pressure: reduced concurrency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内存压力：降低并发。"
+          }
+        }
+      }
+    },
+    "capacity.disk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low staging space: reduced concurrency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂存空间不足：降低并发。"
+          }
+        }
+      }
+    },
+    "capacity.unknown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resource measurement unavailable: conservative limits."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无可靠资源测量：采用保守预算。"
+          }
+        }
+      }
+    },
+    "capacity.smallDevice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer active processor cores: reduced concurrency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用处理器核心较少：降低并发。"
+          }
+        }
+      }
+    },
+    "The package was exported to Files.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装包已导出到“文件”。"
+          }
+        }
+      }
+    },
+    "The paired device reported success for this installation attempt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对设备已报告本次安装成功。"
+          }
+        }
+      }
+    },
+    "The package was delivered to iOS. The final installation result is not confirmed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装包已交给 iOS；尚未确认最终安装结果。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
