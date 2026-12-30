@@ -130,7 +130,7 @@ class ImportSink(unittest.TestCase):
         hit=C.c_int()
         rc=self.lib.fs_snapshot_import_resume_member(w.tx,2,crc,C.byref(hit))
         self.assertEqual(hit.value,expected_hit);return w,rc
-    def checkpoint_crash(self,data,key,crc):
+    def checkpoint_crash(self,data,key,crc,lost_uncommitted_ref=False):
         pid=os.fork()
         if not pid:
             try:
@@ -139,13 +139,18 @@ class ImportSink(unittest.TestCase):
             os._exit(44)
         _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),44)
         self.assertTrue((self.db/'.resume-v1'/'receipt').is_file())
+        if lost_uncommitted_ref:
+            # A hard power loss may have persisted the sealed checkpoint pin
+            # but not the unpublished stage reference. Do not unlink canonical
+            # just because its remaining link count happens to be three.
+            for p in (self.db/'.stage'/'refs').iterdir():p.unlink()
         call(self.lib,GC,self.db) # previous process is gone: time for a different writer/GC
     def test_checkpoint_generation_locks_retention_and_targeted_reclamation(self):
         data=os.urandom(BLOCK)*8;key=hashlib.sha256(b'test source fingerprint').digest();crc=zlib.crc32(data)
         old=None
         for retire in ('manual','expiry','low_space'):
             self.lib.fs_set_now(1700000000);self.lib.fs_set_free((1<<64)-1)
-            self.checkpoint_crash(data,key,crc)
+            self.checkpoint_crash(data,key,crc,lost_uncommitted_ref=retire=='manual')
             rc,token,sz=self.checkpoint_info();self.assertEqual((rc,len(token),sz),(0,64,len(data)))
             if old:self.assertNotEqual(token,old)
             old=token
@@ -157,7 +162,12 @@ class ImportSink(unittest.TestCase):
                     self.assertEqual(self.lib.fs_snapshot_checkpoint_discard(bytes(self.db),token),errno.EBUSY)
                 finally:self.assertEqual(other.abort(),0)
                 self.assertEqual(self.lib.fs_snapshot_checkpoint_discard(bytes(self.db),token),0)
-            elif retire=='expiry':self.lib.fs_set_now(1700000000+86400)
+            elif retire=='expiry':
+                self.lib.fs_set_now(1700000000+86400)
+                # The next unrelated, ordinary writer retires the old slot
+                # without waiting for the same source or a Settings visit.
+                other=Writer(self.lib,self.db,new(),1,2);self.assertEqual(other.abort(),0)
+                self.assertFalse((self.db/'.resume-v1').exists())
             else:self.lib.fs_set_free(36*BLOCK)
             self.assertEqual(self.checkpoint_info(),(0,b'',0))
             self.assertFalse(list((self.db/'objects').glob('*/*'))) # not accumulating discarded copies

@@ -109,11 +109,12 @@ static int cp_collect_keys(Job *owner,CPRecord *r){
 // names. Never recursively clear an unexpected subdirectory or user file.
 static int cp_remove(Job *j,const char *name,const Byte *expected){
     int d=-1,e=cp_dir(j,name,&d);if(e)return e==ENOENT?(expected?ESTALE:0):e;
-    CPRecord r;int partial=!strcmp(name,CP_BUILD);
+    CPRecord *r=calloc(1,sizeof(*r));if(!r){close(d);return ENOMEM;}
+    int partial=!strcmp(name,CP_BUILD);
     int valid=0;
-    if(!partial){e=cp_read(d,&r);valid=!e;if(!e&&(!expected||memcmp(expected,r.seal,32)))e=ESTALE;}
-    else valid=cp_read(d,&r)==0;
-    if(!e)e=cp_shape(j,d,partial,&r);
+    if(!partial){e=cp_read(d,r);valid=!e;if(!e&&(!expected||memcmp(expected,r->seal,32)))e=ESTALE;}
+    else valid=cp_read(d,r)==0;
+    if(!e)e=cp_shape(j,d,partial,r);
     // Atomically mark a validated ready generation retired before removing
     // any link; a kill during cleanup leaves ONLY bounded build debris.
     if(!e&&!partial){
@@ -125,15 +126,27 @@ static int cp_remove(Job *j,const char *name,const Byte *expected){
         if(!strcmp(v->d_name,"receipt"))continue;
         if(unlinkat(d,v->d_name,0)){e=errno;break;}}
     if(p)closedir(p);
-    if(!e&&valid)e=cp_collect_keys(j,&r);
+    if(!e&&valid)e=cp_collect_keys(j,r);
     if(!e&&unlinkat(d,"receipt",0)&&errno!=ENOENT)e=errno;
-    close(d);
+    free(r);close(d);
     if(!e&&(unlinkat(j->root,name,AT_REMOVEDIR)||fsync(j->root)))e=errno;
     return e;
 }
 static int cp_retired(CPRecord *r,uint64_t budget){
     uint64_t now=cp_now(),born=lo64(r->hdr+72);
     return !now||now<born||now-born>=CP_TTL||lo64(r->hdr+64)>budget;
+}
+// A normally running app does not need to revisit the same IPA or open
+// Settings for the TTL/low-space policy to run. Never mutate on a reader.
+// Fail closed on damaged checkpoint state but don't block unrelated writers:
+// the explicit restart and maintenance APIs surface any relevant error.
+static void cp_writer_recover(Job *j){
+    if(cp_remove(j,CP_BUILD,NULL))return;
+    int d=-1;if(cp_dir(j,CP_READY,&d))return;
+    CPRecord *r=malloc(sizeof(*r));if(!r){close(d);return;}
+    int retire=!cp_read(d,r)&&cp_retired(r,cp_budget(j->root));close(d);
+    if(retire)(void)cp_remove(j,CP_READY,r->seal);
+    free(r);
 }
 static int cp_existing(Job *j,CPRecord *r,int *found){
     *found=0;int d,e=cp_dir(j,CP_READY,&d);if(e)return e==ENOENT?0:e;
@@ -247,15 +260,15 @@ static int cp_maintenance(const char *store,const char *expected,char *token,uin
     Job *j=calloc(1,sizeof(*j));if(!j){close(root);return ENOMEM;}
     memset(j->shards,-1,sizeof(j->shards));j->root=root;j->refs=j->hints=j->stage=j->added=-1;
     j->objects=openat(root,"objects",DF);if(j->objects<0)fail(j,errno);
-    CPRecord r;int found=0,e=j->err;
+    CPRecord *r=malloc(sizeof(*r));int found=0,e=j->err?j->err:r?0:ENOMEM;
     if(!e&&!expected)e=cp_remove(j,CP_BUILD,NULL);
-    if(!e)e=cp_existing(j,&r,&found);
-    if(!e&&expected){e=found&&!memcmp(wish,r.seal,32)?cp_remove(j,CP_READY,wish):ESTALE;}
+    if(!e)e=cp_existing(j,r,&found);
+    if(!e&&expected){e=found&&!memcmp(wish,r->seal,32)?cp_remove(j,CP_READY,wish):ESTALE;}
     else if(!e&&found){
-        if(cp_retired(&r,cp_budget(root)))e=cp_remove(j,CP_READY,r.seal);
-        else{hex(r.seal,token);*bytes=lo64(r.hdr+64);}
+        if(cp_retired(r,cp_budget(root)))e=cp_remove(j,CP_READY,r->seal);
+        else{hex(r->seal,token);*bytes=lo64(r->hdr+64);}
     }
-    (void)job_close(j);return e;
+    free(r);(void)job_close(j);return e;
 }
 int fs_snapshot_checkpoint_info(const char *store,char token[65],uint64_t *bytes){return cp_maintenance(store,NULL,token,bytes);}
 int fs_snapshot_checkpoint_discard(const char *store,const char *expected){return expected?cp_maintenance(store,expected,NULL,NULL):EINVAL;}

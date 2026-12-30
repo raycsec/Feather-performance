@@ -24,17 +24,26 @@ static int replay(Job *j,int dir,int dst,const char *uuid){
 }
 static int reap_stage(Job *j){
     int stage=openat(j->root,".stage",DF);if(stage<0)return errno==ENOENT;
+    int sr=openat(stage,"refs",DF);if(sr<0&&errno!=ENOENT){close(stage);return 0;}
     int a=openat(stage,"added",DF),ok=1;
     if(a<0){ok=errno==ENOENT;}else{
         DIR *d=list(a);if(!d)ok=0;
         while(ok){struct dirent *v=next_entry(d);if(!v){ok=!errno;break;}
             Byte key[32];struct stat x,y;if(!unhex(v->d_name,key)||fstatat(a,v->d_name,&x,AT_SYMLINK_NOFOLLOW)){ok=0;break;}
             int dir=shard(j,key,0);if(dir<0||fstatat(dir,v->d_name,&y,AT_SYMLINK_NOFOLLOW)){if(errno!=ENOENT)ok=0;continue;}
-            // Only our never-published, inode-matched first installation. At
-            // most catalog + uncommitted ref + this rollback ledger can own it.
-            if(y.st_dev==x.st_dev&&y.st_ino==x.st_ino&&y.st_nlink<=3&&unlinkat(dir,v->d_name,0))ok=0;
+            // Count EXACT known links, never "at most 3". A power loss may
+            // retain a durable checkpoint pin but lose the unpublished ref.
+            // That third link belongs to the checkpoint, not to this stage.
+            if(y.st_dev==x.st_dev&&y.st_ino==x.st_ino){
+                nlink_t known=2;struct stat r;
+                if(sr>=0){if(!fstatat(sr,v->d_name,&r,AT_SYMLINK_NOFOLLOW)){
+                        if(r.st_dev!=y.st_dev||r.st_ino!=y.st_ino){ok=0;errno=EBADMSG;break;}
+                        known++;
+                    }else if(errno!=ENOENT){ok=0;break;}}
+                if(y.st_nlink==known&&unlinkat(dir,v->d_name,0))ok=0;
+            }
         }if(d)closedir(d);close(a);
-    }close(stage);return ok&&erase(j->root,".stage",0);
+    }if(sr>=0)close(sr);close(stage);return ok&&erase(j->root,".stage",0);
 }
 static uint64_t lo64(const Byte *b){uint64_t v=0;for(int i=7;i>=0;i--)v=(v<<8)|b[i];return v;}
 static void pack64(Byte *p,uint64_t n){for(int i=0;i<8;i++)p[i]=(Byte)(n>>(8*i));}
@@ -145,6 +154,7 @@ static int store_open(const char *store,int create){
     }
     return open(store,DF);
 }
+static void cp_writer_recover(Job *j);
 static Job *job_open(int root,int op,int allow_encode,const FSSnapshotSink *sink,int (*cancelled)(void *),
             void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     Job *j=calloc(1,sizeof(*j));if(!j){close(root);errno=ENOMEM;return NULL;}memset(j->shards,-1,sizeof(j->shards));
@@ -156,6 +166,7 @@ static Job *job_open(int root,int op,int allow_encode,const FSSnapshotSink *sink
     if(!j->err){j->objects=writer?mk(root,"objects"):openat(root,"objects",DF);j->hints=writer?mk(root,"hints"):(op==GC_CHECKED||op==GC_PREVIEW)?openat(root,"hints",DF):-1;
         if(j->objects<0||((writer||op==GC_CHECKED||op==GC_PREVIEW)&&j->hints<0))fail(j,errno);}
     if(!j->err&&writer&&(!reap_stage(j)||!erase(root,".trash",0)))fail(j,errno);
+    if(!j->err&&writer)cp_writer_recover(j);
     return j;
 }
 static int job_close(Job *j){
