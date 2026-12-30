@@ -5,7 +5,23 @@ import Foundation
 enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping }
 enum DiagnosticReason: String, Codable {
 	case workerFailed, userCancelled, interrupted, relaunch, resumedTransfer, deliveredToSystem
-	case finished, cleanupSweep, journalUnavailable
+	case finished, cleanupSweep, journalUnavailable, backgroundTimeExpired
+	case diskFull, notReadable, notWritable, fileMissing, transportFailure, archiveFailure
+
+	/// Classify only public, fixed domain/code pairs. Do not inspect localized
+	/// descriptions, userInfo, underlying errors, file paths or recovery text.
+	static func failure(_ error: Error) -> Self {
+		let e = error as NSError
+		switch (e.domain, e.code) {
+		case (NSCocoaErrorDomain, CocoaError.fileWriteOutOfSpace.rawValue): return .diskFull
+		case (NSCocoaErrorDomain, CocoaError.fileReadNoPermission.rawValue): return .notReadable
+		case (NSCocoaErrorDomain, CocoaError.fileWriteNoPermission.rawValue): return .notWritable
+		case (NSCocoaErrorDomain, CocoaError.fileReadNoSuchFile.rawValue): return .fileMissing
+		case (NSURLErrorDomain, _): return .transportFailure
+		case ("Feather.ArchiveIO", _): return .archiveFailure
+		default: return .workerFailed
+		}
+	}
 }
 struct DiagnosticEvent: Codable, Identifiable {
 	let id: UUID

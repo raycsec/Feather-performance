@@ -1,0 +1,120 @@
+import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
+
+struct Failed: Error { let test: String }
+func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
+	if try !value() { throw Failed(test: name) }
+}
+@main struct Suite {
+	static func main() async throws {
+		let fm = FileManager.default
+		let root = fm.temporaryDirectory.appendingPathComponent("diagnostic-tests-" + UUID().uuidString)
+		try fm.createDirectory(at: root, withIntermediateDirectories: true)
+		defer { try? fm.removeItem(at: root) }
+		let folder = root.appendingPathComponent("ring")
+		let outdir = root.appendingPathComponent("out")
+		try fm.createDirectory(at: outdir, withIntermediateDirectories: true)
+		let explicitSecret = "PRIVATE-TOKEN-DO-NOT-PERSIST"
+		let privateError = NSError(domain: NSCocoaErrorDomain, code: CocoaError.fileWriteOutOfSpace.rawValue,
+			userInfo: [NSLocalizedDescriptionKey: explicitSecret])
+		try check(DiagnosticReason.failure(privateError) == .diskFull, "typed cause without copying error text")
+		let a = UUID(), b = UUID()
+		func job(_ id: UUID, phase: String, status: JobStatus) -> JobRecord {
+			JobRecord(id: id, kind: .download, title: "https://fixture.invalid/path?key=" + explicitSecret,
+				startedAt: Date(timeIntervalSince1970: 1), updatedAt: Date(timeIntervalSince1970: 30),
+				stage: phase, status: status, current: 125, total: 1000, unit: .bytes,
+				detail: "/private/identity.p12?credential=" + explicitSecret, awaitingSystemTransfer: true)
+		}
+		let good = job(a, phase: "Downloading", status: .running)
+		let bad = job(b, phase: explicitSecret, status: .failed)
+		let ring = DiagnosticRing(root: folder, limit: 5_000_000)
+		try ring.append([DiagnosticEvent(.started, record: good)])
+		// Real fsync/rename and bounded segment rollover; no byte-count model.
+		for _ in 0..<90 {
+			let events = (0..<110).map { $0 % 3 == 0
+				? DiagnosticEvent(.ended, record: bad, reason: .workerFailed)
+				: DiagnosticEvent(.sample, record: good, rate: 10) }
+			try ring.append(events)
+		}
+		let large = try ring.summary()
+		try check(large.files > 15 && large.usedBytes <= large.limitBytes, "large budget in force")
+		try ring.resize(1_000_000)
+		let small = try ring.summary()
+		try check(small.files <= 13 && small.usedBytes <= 1_000_000 && small.usedBytes < large.usedBytes, "decrease evicts real files")
+		let actual = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+		let measured = try actual.reduce(Int64(0)) { result, url in
+			var st = stat(); try check(lstat(url.path, &st) == 0, "stat")
+			let bytes = try Data(contentsOf: url)
+			try check(bytes.count <= DiagnosticRing.segmentBytes && bytes.last == 10, "bounded complete segments")
+			try check(!String(decoding: bytes, as: UTF8.self).contains(explicitSecret), "no raw field in storage")
+			return result + Int64(st.st_blocks) * 512
+		}
+		try check(measured == small.usedBytes, "summary uses disk allocation")
+		let all = DiagnosticFilter(), errors = DiagnosticFilter(job: b, errorsOnly: true)
+		let page = try ring.page(errors, before: nil, count: 15)
+		try check(page.count == 15 && page.allSatisfy { $0.event.job == b && $0.event.isError && $0.event.phase == nil }, "typed error/task filtering")
+		let next = try ring.page(errors, before: page.last!.cursor, count: 15)
+		try check(Set(page.map(\.id)).isDisjoint(with: Set(next.map(\.id))), "stable cursor pagination")
+		let exporter = JobDiagnostics(root: folder, limit: 1_000_000, defaults: nil)
+		let exported = try await exporter.export(errors, to: outdir)
+		let data = try Data(contentsOf: exported)
+		let records = data.split(separator: 10)
+		try check(records.count >= 15 && !String(decoding: data, as: UTF8.self).contains(explicitSecret), "filtered export")
+		for line in records {
+			let obj = try JSONSerialization.jsonObject(with: Data(line)) as? [String: Any]
+			try check(obj?["reason"] as? String == DiagnosticReason.workerFailed.rawValue, "no partial JSON")
+		}
+		try ring.clear(errors)
+		try check(try ring.page(errors, before: nil, count: 1).isEmpty && !ring.page(all, before: nil, count: 1).isEmpty, "selective clear")
+		try Data("partial interrupted temporary write".utf8).write(to: folder.appendingPathComponent(".pending"))
+		let relaunched = DiagnosticRing(root: folder, limit: 1_000_000)
+		try relaunched.open()
+		try check(!fm.fileExists(atPath: folder.appendingPathComponent(".pending").path), "crash temp removed")
+		try relaunched.clear(all)
+		try check(try relaunched.summary().usedBytes == 0, "explicit clear returns allocation")
+
+		// Concurrent producers/readers share the actual serialized sink, not a test double.
+		let asyncStore = JobDiagnostics(root: root.appendingPathComponent("parallel"), limit: 1_000_000, defaults: nil)
+		await withTaskGroup(of: Void.self) { group in
+			for _ in 0..<8 {
+				group.addTask {
+					for _ in 0..<15 { asyncStore.record(DiagnosticEvent(.phase, record: good)) }
+					_ = await asyncStore.summary()
+				}
+			}
+		}
+		let concurrentRows = try await asyncStore.page(all, count: 250)
+		try check(concurrentRows.count == 120 && Set(concurrentRows.map(\.id)).count == 120, "parallel lifecycle events unique/complete")
+		let blocked = root.appendingPathComponent("block")
+		try Data("not a directory".utf8).write(to: blocked)
+		let unavailable = JobDiagnostics(root: blocked.appendingPathComponent("no"), limit: nil, defaults: nil)
+		unavailable.record(DiagnosticEvent(.started, record: good))
+		let error = await unavailable.summary()
+		try check(!error.available && error.dropped > 0, "failure visible, no worker error or spinning")
+
+		// A newer/foreign JSON field in a committed record MUST NOT be copied into a share.
+		let unknownRoot = root.appendingPathComponent("future-format")
+		let fresh = DiagnosticRing(root: unknownRoot, limit: 1_000_000)
+		try fresh.append([DiagnosticEvent(.phase, record: good)])
+		let segment = try fm.contentsOfDirectory(at: unknownRoot, includingPropertiesForKeys: nil)[0]
+		var obj = try JSONSerialization.jsonObject(with: Data(contentsOf: segment)) as! [String: Any]
+		obj["futureField"] = explicitSecret
+		var alien = try JSONSerialization.data(withJSONObject: obj)
+		alien.append(10); try alien.write(to: segment)
+		let safeFile = try await JobDiagnostics(root: unknownRoot, limit: nil, defaults: nil).export(all, to: outdir)
+		try check(!String(decoding: try Data(contentsOf: safeFile), as: UTF8.self).contains(explicitSecret), "export whitelist strips unknown fields")
+
+		let journal = JobJournal(file: root.appendingPathComponent("jobs.json"))
+		struct Legacy: Encodable { let version = 1; let jobs: [JobRecord] }
+		try JSONEncoder().encode(Legacy(jobs: [bad])).write(to: journal.file)
+		let recovered = try journal.read()
+		let redacted = String(decoding: try Data(contentsOf: journal.file), as: UTF8.self)
+		try check(!redacted.contains(explicitSecret) && recovered.first?.id == b &&
+			recovered.first?.total == 1000 && recovered.first?.awaitingSystemTransfer == true, "legacy privacy migration preserves transfer identity")
+		print("PASS: disk quota/resize/allocation, atomic recovery, parallel events, filtering/pagination/export/clear, private-field exclusion and unavailable storage")
+	}
+}

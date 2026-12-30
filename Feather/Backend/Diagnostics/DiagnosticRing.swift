@@ -20,6 +20,7 @@ final class DiagnosticRing {
 	private var ready = false
 	private var numbers: [Int64] = []
 	private var tail = Data()
+	private var exportEpoch = UUID()
 	private let enc = JSONEncoder()
 	private let dec = JSONDecoder()
 
@@ -83,7 +84,7 @@ final class DiagnosticRing {
 		guard Self.choices.contains(size) else { throw DiagnosticError.invalidLimit }
 		try open()
 		try trim(to: Int(size) / Self.segmentBytes - 2)
-		limit = size
+		exportEpoch = UUID(); limit = size
 	}
 
 	private func publish(_ data: Data, to dest: URL) throws {
@@ -132,10 +133,17 @@ final class DiagnosticRing {
 	}
 
 	func summary() throws -> DiagnosticSummary {
-		try open()
-		var allocated: Int64 = 0
-		for n in numbers { allocated += Int64(try metadata(url(n)).st_blocks) * 512 }
-		return DiagnosticSummary(usedBytes: allocated, limitBytes: limit, files: numbers.count, available: true)
+		var allocated: Int64 = 0, fileCount = 0
+		if fm.fileExists(atPath: root.path) {
+			guard (try metadata(root).st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR) else { throw DiagnosticError.inaccessible }
+			for file in try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
+				let s = try metadata(file)
+				guard (s.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else { throw DiagnosticError.corrupt }
+				allocated += Int64(s.st_blocks) * 512 // include abandoned .pending until recovered
+				if file.pathExtension == "jsonl" { fileCount += 1 }
+			}
+		}
+		return DiagnosticSummary(usedBytes: allocated, limitBytes: limit, files: fileCount, available: true)
 	}
 
 	private func events(_ n: Int64) throws -> [DiagnosticEvent] {
@@ -163,6 +171,7 @@ final class DiagnosticRing {
 
 	func clear(_ filter: DiagnosticFilter) throws {
 		try open()
+		exportEpoch = UUID()
 		if filter.job == nil && !filter.errorsOnly { try trim(to: 0); return }
 		for n in numbers {
 			let list = try events(n), kept = list.filter { !filter.accepts($0) }
@@ -178,32 +187,27 @@ final class DiagnosticRing {
 		tail = try numbers.last.map(bytes) ?? Data()
 	}
 
-	/// Stream sanitized, re-encoded events directly to an explicitly selected Files
-	/// folder. No second copy in the private log store. Never export unknown keys.
-	func export(_ filter: DiagnosticFilter, to directory: URL) throws -> URL {
+	struct ExportPlan {
+		let segments: [Int64]
+		let tailLength: Int
+		let epoch: UUID
+	}
+
+	func exportPlan() throws -> ExportPlan {
 		try open()
-		let folder = directory.resolvingSymlinksInPath().standardizedFileURL
-		guard folder != root.standardizedFileURL, !folder.path.hasPrefix(root.standardizedFileURL.path + "/") else {
-			throw DiagnosticError.outputConflict
+		return ExportPlan(segments: numbers, tailLength: tail.count, epoch: exportEpoch)
+	}
+
+	func exportChunk(_ n: Int64, plan: ExportPlan, filter: DiagnosticFilter) throws -> Data {
+		guard plan.epoch == exportEpoch else { throw DiagnosticError.outputConflict }
+		let data = try bytes(n) // evicted during export: abort rather than publish a partial file
+		let count = plan.segments.last == n ? plan.tailLength : data.count
+		guard count <= data.count, count == 0 || data[count - 1] == 10 else { throw DiagnosticError.corrupt }
+		var sanitized = Data()
+		for row in data.prefix(count).split(separator: 10) {
+			let event = try dec.decode(DiagnosticEvent.self, from: Data(row))
+			if filter.accepts(event) { sanitized.append(try enc.encode(event)); sanitized.append(10) }
 		}
-		let name = "Feather-Diagnostics-" + UUID().uuidString
-		let dest = folder.appendingPathComponent(name + ".jsonl"), temp = folder.appendingPathComponent("." + name + ".partial")
-		let fd = temp.path.withCString { posixOpen($0) }
-		guard fd >= 0 else { throw DiagnosticError.inaccessible }
-		let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-		do {
-			for n in numbers {
-				var data = Data()
-				for event in try events(n) where filter.accepts(event) {
-					data.append(try enc.encode(event)); data.append(10)
-				}
-				try handle.write(contentsOf: data)
-			}
-			try handle.synchronize(); try handle.close()
-			try fm.moveItem(at: temp, to: dest)
-			return dest
-		} catch {
-			try? handle.close(); try? fm.removeItem(at: temp); throw error
-		}
+		return sanitized
 	}
 }

@@ -116,7 +116,7 @@ final class JobCenter: ObservableObject {
 		if BackgroundTaskManager.shared.start(id, kind: kind, expired: { [weak self] in
 			self?.interrupt(id, message: NSLocalizedString(
 				"Background time ended. Check the result before retrying from the original action.",
-				comment: "System interrupted background processing"))
+				comment: "System interrupted background processing"), reason: .backgroundTimeExpired)
 		}) {
 			systemActivityJobIDs.insert(id)
 		}
@@ -203,11 +203,11 @@ final class JobCenter: ObservableObject {
 	func finish(_ id: UUID, detail: String? = nil) { end(id, .succeeded, detail) }
 	/// The transport finished, but iOS has not given Feather a verified installation result.
 	func handoff(_ id: UUID, detail: String) { end(id, .handedOff, detail) }
-	func fail(_ id: UUID, message: String) { end(id, .failed, message) }
+	func fail(_ id: UUID, message: String, reason: DiagnosticReason = .workerFailed) { end(id, .failed, message, reason: reason) }
 	func cancel(_ id: UUID) { end(id, .cancelled, nil) }
-	func interrupt(_ id: UUID, message: String) { end(id, .interrupted, message) }
+	func interrupt(_ id: UUID, message: String, reason: DiagnosticReason = .interrupted) { end(id, .interrupted, message, reason: reason) }
 
-	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?) {
+	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?, reason override: DiagnosticReason? = nil) {
 		guard ledger.end(id, status: status, detail: detail) else { return }
 		let reason: DiagnosticReason
 		switch status {
@@ -218,7 +218,7 @@ final class JobCenter: ObservableObject {
 		case .failed: reason = .workerFailed
 		case .running: return
 		}
-		log(.ended, id, reason: reason)
+		log(.ended, id, reason: override ?? reason)
 		lastDiagnosticSample.removeValue(forKey: id)
 		withdraw(id) // Active slots remain held until their workers really return.
 		let stopWorker = onCancel.removeValue(forKey: id)

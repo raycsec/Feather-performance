@@ -1,4 +1,9 @@
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
 
 /// Only this serial utility queue owns the ring. Synchronous producers enqueue
 /// small, typed events; no disk I/O, formatting or sorting on the worker/UI.
@@ -82,7 +87,6 @@ final class JobDiagnostics: @unchecked Sendable {
 	func summary() async -> DiagnosticSummary {
 		(await withCheckedContinuation { continuation in
 			queue.async {
-				self.flush()
 				if let info = try? self.disk.summary() {
 					continuation.resume(returning: DiagnosticSummary(usedBytes: info.usedBytes, limitBytes: info.limitBytes,
 						files: info.files, available: self.retryAfter <= ProcessInfo.processInfo.systemUptime, dropped: self.lost))
@@ -107,6 +111,31 @@ final class JobDiagnostics: @unchecked Sendable {
 		try await read { try self.disk.clear(filter); self.retryAfter = 0 }
 	}
 	func export(_ filter: DiagnosticFilter, to folder: URL) async throws -> URL {
-		try await read { try self.disk.export(filter, to: folder) }
+		let plan = try await read { try self.disk.exportPlan() }
+		let root = disk.root.resolvingSymlinksInPath().standardizedFileURL.path
+		// A slow external provider must never monopolize the private writer's
+		// queue. Only re-encode one bounded segment at a time. Concurrent
+		// retention/erasure invalidates this export rather than sharing a partial.
+		return try await Task.detached(priority: .utility) {
+			let dir = folder.resolvingSymlinksInPath().standardizedFileURL
+			guard dir.path != root, !dir.path.hasPrefix(root + "/") else { throw DiagnosticError.outputConflict }
+			let name = "Feather-Diagnostics-" + UUID().uuidString
+			let output = dir.appendingPathComponent(name + ".jsonl")
+			let temporary = dir.appendingPathComponent("." + name + ".partial")
+			let fd = open(temporary.path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0o600)
+			guard fd >= 0 else { throw DiagnosticError.inaccessible }
+			let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+			do {
+				for n in plan.segments {
+					let chunk = try await self.read { try self.disk.exportChunk(n, plan: plan, filter: filter) }
+					try file.write(contentsOf: chunk)
+				}
+				try file.synchronize(); try file.close()
+				try FileManager.default.moveItem(at: temporary, to: output)
+				return output
+			} catch {
+				try? file.close(); try? FileManager.default.removeItem(at: temporary); throw error
+			}
+		}.value
 	}
 }

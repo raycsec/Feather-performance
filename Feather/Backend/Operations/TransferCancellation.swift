@@ -11,6 +11,6 @@ final class TransferCancellation: @unchecked Sendable {
 
 extension JobCenter {
     func stopWithError(_ id: UUID, _ error: Error, description: String) {
-        if error is CancellationError { cancel(id) } else { fail(id, message: NSLocalizedString(description, comment: "")) }
+        if error is CancellationError { cancel(id) } else { fail(id, message: NSLocalizedString(description, comment: ""), reason: .failure(error)) }
     }
 }
