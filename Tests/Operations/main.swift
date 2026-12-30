@@ -169,11 +169,14 @@ func adaptiveChecks() throws {
     try check(b.admit(healthy,now:0).grants==[one],"combined minimum cannot overcommit")
     b.release(one);try check(b.admit(healthy,now:1).grants==[two],"released reservation")
     var storm=JobAdmission();let ids=(0..<1000).map{_ in UUID()}
+    var offered=Set<UUID>()
     for (i,id) in ids.enumerated() {
         let ok=storm.enqueue(id,resource:[JobResource.io,.network,.sign,.deviceInstall][i%4],inputBytes:i%3==0 ? 1<<30:64<<10,now:0)
-        try check(ok==(i<JobAdmission.maxPending),"bounded pressure")
+        if ok {offered.insert(id)}
+        try check(storm.pending.count<=JobAdmission.maxPending,"bounded pressure")
     }
-    let withdrawn=Set(ids.prefix(JobAdmission.maxPending).enumerated().compactMap{$0.offset%7==0 ? $0.element:nil})
+    try check(offered.count==JobAdmission.maxPending,"bounded waiting slots should be utilized")
+    let withdrawn=Set(ids.enumerated().compactMap{$0.offset%7==0 && offered.contains($0.element) ? $0.element:nil})
     withdrawn.forEach{storm.withdraw($0)}
     var seen=Set<UUID>()
     for tick in 0..<80 {
@@ -186,3 +189,37 @@ func adaptiveChecks() throws {
 }
 try adaptiveChecks()
 print("PASS: injected pressure, real lane limits, late small vs 20GiB, disk reservations, 1000 submissions, withdrawal and fair draining")
+var fairness=JobAdmission();let heavy1=UUID(),heavy2=UUID()
+_=fairness.enqueue(heavy1,resource:.io,inputBytes:20<<30,now:0);_=fairness.enqueue(heavy2,resource:.io,inputBytes:20<<30,now:0)
+_=fairness.admit(healthy,now:0)
+for index in 1...3 {
+    let fast=UUID();_=fairness.enqueue(fast,resource:.io,inputBytes:1024,now:0.1*Double(index))
+    let grants=fairness.admit(healthy,now:0.1*Double(index)).grants
+    try check(grants == [index==3 ? heavy2:fast],"maximum number of overtakes under continuous small arrivals")
+    if index<3 {fairness.release(fast)}
+}
+print("PASS: bulk admission after at most two overtakes under sustained small-job arrivals")
+
+// Continuous competing producers submit 8000 jobs of distinct sizes/resources. This is a
+// scheduler throughput/liveness load, not a claim about iPhone file or network throughput.
+func mixedLoad() throws {
+    let started=ProcessInfo.processInfo.systemUptime
+    var a=JobAdmission(), submitted=0,finished=0,clock=0,due:[UUID:Int]=[:],peak=0
+    let streams:[JobResource]=[.io,.sign,.network,.deviceInstall]
+    while finished<8000 && clock<200000 {
+        for id in due.filter({$0.value<=clock}).map(\.key) {a.release(id);due.removeValue(forKey:id);finished+=1}
+        for _ in 0..<4 where submitted<8000 {
+            let order=submitted,resource=streams[order%4],size:Int64=order%5==0 ? 20<<30:128<<10
+            if a.enqueue(UUID(),resource:resource,inputBytes:size,now:Double(clock)/10) {submitted+=1} else {break}
+        }
+        let pressure = clock%300<60
+        let env=JobEnvironment(foreground:!pressure,cores:6,thermal:pressure,lowPower:false,memoryWarning:false,availableMemory:2<<30,freeDisk:5<<30)
+        for id in a.admit(env,now:Double(clock)/10).grants {due[id]=clock+((finished%7==0) ? 10:1)}
+        peak=max(peak,a.pending.count)
+        try check(a.summary(env).activeSign<=1 && a.summary(env).activeDevice<=1,"overlapping exclusive mixed workers")
+        clock+=1
+    }
+    try check(finished==8000 && submitted==8000 && peak<=64,"mixed producer starvation or leaked grant")
+    print("PASS: 8000 mixed completions; peak waiters=\(peak), scheduling ticks=\(clock), host test seconds=\(String(format:"%.3f",ProcessInfo.processInfo.systemUptime-started)) (no simulated device throughput claim)")
+}
+try mixedLoad()

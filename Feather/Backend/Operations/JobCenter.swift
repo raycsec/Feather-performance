@@ -184,7 +184,7 @@ final class JobCenter: ObservableObject {
 				do { try checkRunning(id) }
 				catch { continuation.resume(throwing: error); return }
 				guard admission.enqueue(id, resource: resource,inputBytes:inputBytes,minimumScratchBytes:minimumScratchBytes) else {
-					continuation.resume(throwing: admission.pending.count>=JobAdmission.maxPending ? JobSchedulingError.queueFull : JobSchedulingError.alreadyAcquired)
+					continuation.resume(throwing: admission.knows(id) ? JobSchedulingError.alreadyAcquired : JobSchedulingError.queueFull)
 					return
 				}
 				waiters[id] = continuation

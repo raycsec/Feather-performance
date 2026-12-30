@@ -52,10 +52,15 @@ struct JobAdmission {
     private(set) var pending:[Request]=[]
 
     mutating func enqueue(_ id:UUID,resource:JobResource,inputBytes:Int64?=nil,minimumScratchBytes:Int64?=nil,now:TimeInterval=ProcessInfo.processInfo.systemUptime)->Bool {
-        guard pending.count<Self.maxPending,active[id]==nil,!pending.contains(where:{$0.id==id}) else{return false}
+        guard pending.count<Self.maxPending,!knows(id) else{return false}
+        let small=inputBytes.map{$0>=0 && $0<=16<<20} ?? false
+        // A flood of bulk/unknown inputs cannot occupy all waiting positions before a small
+        // measured transfer or final device commit has a chance to enqueue.
+        guard pending.count<Self.maxPending-4 || small || resource == .deviceInstall else{return false}
         pending.append(Request(id:id,resource:resource,bytes:inputBytes.flatMap{$0>=0 ? $0:nil},
             scratch:minimumScratchBytes.flatMap{$0>0 ? $0:nil},since:now));return true
     }
+    func knows(_ id:UUID)->Bool {active[id] != nil || pending.contains(where:{$0.id==id})}
     mutating func withdraw(_ id:UUID){pending.removeAll{$0.id==id}}
     mutating func release(_ id:UUID){active.removeValue(forKey:id);held.removeValue(forKey:id)}
     func summary(_ e:JobEnvironment)->JobCapacityState {
