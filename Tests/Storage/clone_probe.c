@@ -4,6 +4,7 @@
 #define _GNU_SOURCE
 #endif
 #include <errno.h>
+#include <stdatomic.h>
 #include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,11 +13,19 @@
 #include <sys/attr.h>
 #endif
 
+static atomic_int active;
+static atomic_int peak;
+void extent_reset_peak(void) { atomic_store(&peak, 0); }
+int extent_peak(void) { return atomic_load(&peak); }
+
 int feather_test_clone(int from, int dir, const char *name) {
     const char *fault = getenv("FEATHER_TEST_CLONE");
     if (fault && !strcmp(fault, "full")) { errno = ENOSPC; return -1; }
     int fd = openat(dir, name, O_WRONLY | O_CREAT | O_EXCL, 0600);
     if (fd < 0) return -1;
+    int count = atomic_fetch_add(&active, 1) + 1, max = atomic_load(&peak);
+    while (count > max && !atomic_compare_exchange_weak(&peak, &max, count)) {}
+    if (fault && !strcmp(fault, "slow")) usleep(4000);
     char bytes[8192];
     ssize_t n; off_t pos = 0;
     while ((n = pread(from, bytes, sizeof(bytes), pos)) > 0) {
@@ -24,6 +33,7 @@ int feather_test_clone(int from, int dir, const char *name) {
         if (write(fd, bytes, (size_t)n) != n) { n = -1; break; }
         pos += n;
     }
+    atomic_fetch_sub(&active, 1);
     close(fd);
     if (fault && !strcmp(fault, "crash")) _exit(42);
     if (n < 0) { unlinkat(dir, name, 0); return -1; }

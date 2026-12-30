@@ -86,7 +86,7 @@ enum BundleExtentStore {
 			guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
 			if stop.stopped { throw CancellationError() }
 			#if canImport(OSLog)
-			Logger(subsystem: "Feather", category: "Storage").debug("Bundle compaction: \(stats.files_cloned) files, \(stats.logical_bytes_cloned) logical bytes cloned; \(stats.same_clone_family) already related")
+			Logger(subsystem: "Feather", category: "Storage").debug("Bundle compaction: \(stats.files_cloned) files, \(stats.logical_bytes_cloned) logical bytes cloned; \(stats.compared_bytes) logical bytes compared; \(stats.same_clone_family) already related")
 			#endif
 		}
 	}

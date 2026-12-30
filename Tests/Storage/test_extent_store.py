@@ -20,7 +20,7 @@ APPLE = sys.platform == 'darwin'
 
 class Stats(C.Structure):
     _fields_ = [('files', C.c_uint64), ('logical_bytes', C.c_uint64),
-                ('already_related', C.c_uint64)]
+                ('already_related', C.c_uint64), ('compared_bytes', C.c_uint64)]
 
 
 def lib_at(path):
@@ -145,6 +145,35 @@ class StoreTests(unittest.TestCase):
     def test_portable_verified_snapshot_path(self):
         self.check_pair(self.fake, False)
 
+    @unittest.skipUnless(shutil.which('openssl'), 'OpenSSL not installed')
+    def test_signed_resource_manifest_remains_verifiable(self):
+        # A real detached CMS signature over our own fixture manifest, not an
+        # Apple code signature or assertion of app installability.
+        self.fixture(self.a, False)
+        self.fixture(self.b, True)
+        cert, key = self.root / 'fixture.pem', self.root / 'ephemeral.key'
+        def openssl(*args):
+            sp.run(['openssl', *map(str, args)], check=True, capture_output=True)
+        openssl('req', '-new', '-x509', '-subj', '/CN=Extent Fixture', '-nodes',
+                '-newkey', 'rsa:2048', '-days', '1', '-keyout', key, '-out', cert)
+        seals = self.b / '_CodeSignature/CodeResources'
+        signature = self.b / '_CodeSignature/Fixture.cms'
+        files = ['Media/data.bin', 'Game', 'Info.plist', 'Assets/icon', 'embedded.mobileprovision']
+        def hashes():
+            return {name: hashlib.sha256((self.b / name).read_bytes()).digest() for name in files}
+        seals.write_bytes(plistlib.dumps(hashes()))
+        openssl('cms', '-sign', '-binary', '-in', seals, '-signer', cert, '-inkey', key,
+                '-outform', 'DER', '-out', signature)
+        def verify():
+            openssl('cms', '-verify', '-binary', '-inform', 'DER', '-in', signature,
+                    '-content', seals, '-CAfile', cert, '-out', os.devnull)
+            self.assertEqual(plistlib.loads(seals.read_bytes()), hashes())
+        verify()
+        expected = manifest(self.b)
+        self.assertGreater(compact(self.fake, self.root, self.work).files, 0)
+        self.assertEqual(manifest(self.b), expected)
+        verify()
+
     def test_signed_to_signed_concurrent_stages(self):
         self.fixture(self.a, True)
         # Two previously signed versions have different seals, Mach-O, and assets.
@@ -198,6 +227,43 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(compact(self.fake, self.root, self.work).files, 0)
         self.assertTrue(scratch.is_symlink())
         self.assertEqual(manifest(external), before)
+
+    def test_bounded_parallelism_and_factual_progress(self):
+        files = 65
+        for i in range(files):
+            for base in (self.a, self.b):
+                write(base / f'file-{i}', b'asset' * 2000)
+        # A skipped, too-small file is not part of the denominator.
+        write(self.b / 'tiny', b'x')
+        pre = manifest(self.b)
+        rows = []
+        callback = C.CFUNCTYPE(None, C.c_void_p, C.c_int64, C.c_int64)(
+            lambda _, processed, total: rows.append((processed, total)))
+        self.fake.extent_reset_peak()
+        os.environ['FEATHER_TEST_CLONE'] = 'slow'
+        try:
+            stats = compact(self.fake, self.root, self.work, progress=callback)
+        finally:
+            del os.environ['FEATHER_TEST_CLONE']
+        self.assertEqual(stats.files, files)
+        self.assertEqual(self.fake.extent_peak(), 2)
+        self.assertEqual(rows[:2], [(0, 0), (0, files)])
+        self.assertEqual(rows[-1], (files, files))
+        self.assertEqual(rows[1:], sorted(rows[1:]))
+        self.assertEqual(manifest(self.b), pre)
+        print('two concurrent file workers confirmed; final file count 65/65')
+
+    @unittest.skipUnless(shutil.which('swiftc'), 'Swift compiler required for boundary integration')
+    def test_swift_hooks_for_import_and_signing(self):
+        core, shim = self.root / 'core.o', self.root / 'shim.o'
+        runner = self.root / 'swift-store'
+        sp.run(['cc', '-O2', '-c', '-DFEATHER_EXTENT_TEST_CLONE', str(CORE), '-o', str(core)], check=True)
+        sp.run(['cc', '-O2', '-c', str(HERE / 'clone_probe.c'), '-o', str(shim)], check=True)
+        sp.run(['swiftc', '-swift-version', '5', '-parse-as-library', '-module-cache-path',
+                str(self.root / 'swift-cache'), '-import-objc-header', str(CORE.with_suffix('.h')),
+                str(CORE.with_name('BundleExtentStore.swift')), str(HERE / 'flow.swift'),
+                str(core), str(shim), '-o', str(runner)], check=True)
+        sp.run([str(runner)], env={**os.environ, 'EXTENT_FIXTURE_DOCS': str(self.root / 'docs')}, check=True)
 
     @unittest.skipIf(APPLE or not hasattr(os, 'setxattr'), 'Linux xattr API')
     def test_unknown_xattr_is_not_overwritten(self):

@@ -5,6 +5,7 @@ typedef struct {
     uint64_t files_cloned;
     uint64_t logical_bytes_cloned; /* Not a measurement of free space. */
     uint64_t same_clone_family;
+    uint64_t compared_bytes; /* Logical offsets actually read from both descriptors. */
 } FeatherExtentStats;
 
 /*

@@ -87,8 +87,9 @@ static bool same_data(Job *j, int a, int b, off_t size) {
     for (off_t off = 0; off < size;) {
         if (atomic_load(j->stop) || (j->cancelled && j->cancelled(j->context))) { atomic_store(j->stop, true); return false; }
         size_t n = size - off < chunk ? (size_t)(size-off) : chunk;
-        if (!read_exact(a, j->a, n, off) || !read_exact(b, j->b, n, off)
-            || memcmp(j->a, j->b, n)) return false;
+        if (!read_exact(a, j->a, n, off) || !read_exact(b, j->b, n, off)) return false;
+        j->stats->compared_bytes += n;
+        if (memcmp(j->a, j->b, n)) return false;
         off += (off_t)n;
     }
     return true;
@@ -245,19 +246,37 @@ typedef struct {
 } Batch;
 
 typedef struct {
-    Job *job;
-    const Batch *batch;
-    int dest, src;
-    unsigned start, stride, processed;
-    bool changed;
-} Lane;
-
-typedef struct {
     void (*report)(void *, int64_t, int64_t);
     void *context;
     int64_t done, total;
     struct timespec last;
 } Progress;
+
+typedef struct {
+    Job *job;
+    const Batch *batch;
+    Progress *progress;
+    int dest, src;
+    unsigned start, stride;
+    bool changed;
+} Lane;
+
+// Hold only while reporting a completed file. The callback posts an update
+// and returns; it must not synchronously re-enter this module.
+static pthread_mutex_t counter_lock = PTHREAD_MUTEX_INITIALIZER;
+static void file_finished(Progress *p) {
+    if (!p->report) return;
+    pthread_mutex_lock(&counter_lock);
+    p->done++;
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    if (p->done == p->total || now.tv_sec != p->last.tv_sec ||
+        now.tv_nsec - p->last.tv_nsec >= 100000000L) {
+        p->report(p->context, p->done, p->total);
+        p->last = now;
+    }
+    pthread_mutex_unlock(&counter_lock);
+}
 
 static bool stopped(Job *j) {
     if (j->cancelled && j->cancelled(j->context)) atomic_store(j->stop, true);
@@ -269,29 +288,21 @@ static void *perform_lane(void *arg) {
     for (unsigned i = l->start; i < l->batch->count && !stopped(l->job); i += l->stride) {
         if (l->src >= 0 && match_file(l->job, l->dest, l->src, l->batch->entries[i]))
             l->changed = true;
-        l->processed++;
+        file_finished(l->progress);
     }
     return NULL;
 }
 
 static bool flush_batch(Job *lead, Job *helper, Batch *batch, int dest, int src, Progress *p) {
     if (!batch->count) return false;
-    Lane a = { .job = lead, .batch = batch, .dest = dest, .src = src, .stride = 1 };
-    Lane b = { .job = helper, .batch = batch, .dest = dest, .src = src, .start = 1, .stride = 2 };
+    Lane a = { .job = lead, .batch = batch, .progress = p, .dest = dest, .src = src, .stride = 1 };
+    Lane b = { .job = helper, .batch = batch, .progress = p, .dest = dest, .src = src, .start = 1, .stride = 2 };
     pthread_t tid;
     bool parallel = src >= 0 && helper && batch->count > 1 && pthread_create(&tid, NULL, perform_lane, &b) == 0;
     if (parallel) a.stride = 2;
     perform_lane(&a);
     if (parallel) pthread_join(tid, NULL);
     batch->count = 0;
-    p->done += a.processed + b.processed;
-    struct timespec now;
-    clock_gettime(CLOCK_MONOTONIC, &now);
-    if (p->report && (p->done == p->total || now.tv_sec != p->last.tv_sec ||
-        now.tv_nsec - p->last.tv_nsec >= 100000000L)) {
-        p->report(p->context, p->done, p->total);
-        p->last = now;
-    }
     return a.changed || b.changed;
 }
 
@@ -384,6 +395,7 @@ int feather_compact_bundle(const char *temporary_root, const char *work_name,
                 stats->files_cloned += other.files_cloned;
                 stats->logical_bytes_cloned += other.logical_bytes_cloned;
                 stats->same_clone_family += other.same_clone_family;
+                stats->compared_bytes += other.compared_bytes;
                 free(helper);
                 pthread_mutex_unlock(&disk_budget);
             }
