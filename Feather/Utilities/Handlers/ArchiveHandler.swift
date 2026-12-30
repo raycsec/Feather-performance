@@ -2,12 +2,14 @@
 import Foundation
 
 struct ArchiveHandler {
+    private let lease: WorkspaceUseLease
     let workspace: URL
     let id: UUID
     let legacy: URL
     init(id: UUID, legacy: URL) {
         self.id=id; self.legacy=legacy
-        workspace = FileManager.default.temporaryDirectory.appendingPathComponent("FeatherInstall_" + UUID().uuidString, isDirectory: true)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("FeatherInstall_" + UUID().uuidString, isDirectory: true)
+        workspace = directory; lease = WorkspaceUseLease(directory.lastPathComponent)
     }
     func archive(progress: @escaping FeatherArchiveIO.ProgressUpdate, isCancelled: @escaping FeatherArchiveIO.CancellationCheck) async throws -> URL {
         try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: false)
@@ -33,6 +35,6 @@ struct ArchiveHandler {
         try fm.moveItem(at: file, to: destination)
         return destination
     }
-    func clean() { try? FileManager.default.removeItem(at: workspace) }
+    func clean() { defer { lease.release() }; try? FileManager.default.removeItem(at: workspace) }
     static func getCompressionLevel() -> Int { (UserDefaults.standard.object(forKey: "Feather.compressionLevel") as? NSNumber)?.intValue ?? 4 }
 }

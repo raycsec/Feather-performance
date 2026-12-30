@@ -238,12 +238,14 @@ final class JobCenter: ObservableObject {
 		else { writeQueue.async(execute: write) }
 	}
 
+	var staleWorkspaceCutoff: Date { launchTime.addingTimeInterval(-24 * 60 * 60) }
+
 	func cleanStaleWorkspaces() {
 		guard !ledger.records.contains(where: { $0.status == .running }) else { return }
 		// No prior-process operation is resumed with its old staging folder; new attempts use fresh UUIDs.
-		let cutoff = launchTime.addingTimeInterval(-24 * 60 * 60)
+		let cutoff = staleWorkspaceCutoff
 		let root = FileManager.default.temporaryDirectory
-		cleanupQueue.async { JobWorkspaceCleaner.sweep(root: root, before: cutoff) }
+		cleanupQueue.async { JobWorkspaceCleaner.sweep(root: root, before: cutoff, protectedNames: WorkspaceUseLease.active) }
 	}
 }
 

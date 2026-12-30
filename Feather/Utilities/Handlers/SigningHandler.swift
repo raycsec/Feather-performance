@@ -21,6 +21,7 @@ final class SigningHandler: NSObject {
 	// type of app it is
 	private var _app: AppInfoPresentable
 	private var _options: Options
+	private var _workspaceLease: WorkspaceUseLease?
 	private let _uniqueWorkDir: URL
 	// the options struct is not gonna decode these so
 	// we're just going to do this. If appicon is not
@@ -37,6 +38,7 @@ final class SigningHandler: NSObject {
 		self._uniqueWorkDir = _fileManager.temporaryDirectory
 			.appendingPathComponent("FeatherSigning_\(_uuid)", isDirectory: true)
 		super.init()
+		_workspaceLease = WorkspaceUseLease(_uniqueWorkDir.lastPathComponent)
 	}
 	
     private var captured = false
@@ -82,6 +84,7 @@ final class SigningHandler: NSObject {
     }
 
     func clean() async throws {
+        defer { _workspaceLease?.release() }
         defer { try? _fileManager.removeFileIfNeeded(at:_uniqueWorkDir) }
         if captured && !saved, let id=UUID(uuidString:_uuid) { try await LibraryPayload.abort(id) }
     }

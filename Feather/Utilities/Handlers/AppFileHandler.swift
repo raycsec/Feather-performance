@@ -12,6 +12,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
 	private let _fileManager = FileManager.default
 	private let _uuid = UUID().uuidString
 	var libraryID: String { _uuid }
+	private var _workspaceLease: WorkspaceUseLease?
 	private let _uniqueWorkDir: URL
 	var uniqueWorkDirPayload: URL?
 
@@ -34,6 +35,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
 			.appendingPathComponent("FeatherImport_\(_uuid)", isDirectory: true)
 		
 		super.init()
+		_workspaceLease = WorkspaceUseLease(_uniqueWorkDir.lastPathComponent)
 	}
 	
 	/// Kept for the existing import sequence. The archive itself is never
@@ -75,6 +77,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
     }
 
     func clean() async throws {
+        defer { _workspaceLease?.release() }
         defer { try? _fileManager.removeFileIfNeeded(at: _uniqueWorkDir) }
         if captured && !saved, let id=UUID(uuidString:_uuid) { try await LibraryPayload.abort(id) }
     }
