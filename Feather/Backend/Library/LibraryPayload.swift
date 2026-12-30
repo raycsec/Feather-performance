@@ -13,7 +13,14 @@ enum LibraryPayload {
     static func projection(_ id: UUID) -> URL { directory("views",id) }
     static func hasProjection(_ id: UUID) -> Bool { FileManager.default.fileExists(atPath: projection(id).path) }
     static func legacyRoot(id: UUID, signed: Bool) -> URL { signed ? FileManager.default.signed(id.uuidString) : FileManager.default.unsigned(id.uuidString) }
-    static func displayDirectory(id: UUID, legacy: URL) -> URL { !migrationPending(id) && (hasProjection(id) || BundleSnapshots.shared.hasVersion(id)) ? projection(id) : legacy }
+    static func displayDirectory(id: UUID, legacy: URL) -> URL {
+        // Protected/unreadable authority is not permission to route to Files.
+        guard let pending=try? LibraryWriteMarker.exists(directory("migration",id)) else {return projection(id)}
+        if pending {return legacy}
+        guard let view=try? LibraryWriteMarker.exists(projection(id)) else {return projection(id)}
+        if view {return projection(id)}
+        return (try? BundleSnapshots.shared.versionExistsForWrite(id)) == false ? legacy : projection(id)
+    }
 
     static func writeMarker(_ group: String, id: UUID) throws {
         let marker = directory(group,id), fm=FileManager.default
@@ -104,11 +111,14 @@ enum LibraryPayload {
     static func stage(id: UUID, legacy: URL, into dest: URL, forSigning: Bool = true, cancelled: @escaping @Sendable ()->Bool,
                       progress: @escaping @Sendable (Int64,Int64)->Void) async throws -> URL {
         let result: URL
-        if publishedSnapshot(id) {
+        let migrating=try LibraryWriteMarker.exists(directory("migration",id))
+        let snap=try BundleSnapshots.shared.versionExistsForWrite(id)
+        if !migrating && snap {
             result = try await BundleSnapshots.shared.materialize(version:id,into:dest,cancelled:cancelled,progress:progress)
         } else {
             let reading=try LegacyVersionLease.acquire([id]); defer {reading.release()}
-            guard (migrationPending(id) || !hasProjection(id)),!cancelled() else { throw Problem.unavailable }
+            guard !cancelled() else {throw CancellationError()}
+            if !migrating, try LibraryWriteMarker.exists(projection(id)) {throw Problem.unavailable}
             let source = try legacySource(id:id,legacy:legacy)
             result = try await LegacySnapshotIO.stage(source,into:dest,cancelled:cancelled,progress:progress)
         }

@@ -78,7 +78,7 @@ import Nuke
                 switch category {
                 case .images:estimate=imageCache.map{UInt64(max(0,$0.totalSize))}
                 case .http:estimate=UInt64(max(0,URLCache.shared.currentDiskUsage))
-                case .work:let scan=try await survey();estimate=scan[.staleWork].allocated;candidateCount=UInt64(scan.observedStale)
+                case .work:let scan=try await survey();guard !scan[.recentWork].partial && !scan[.staleWork].partial else {throw LegacyIssue.unavailable};estimate=scan[.staleWork].allocated;candidateCount=UInt64(scan.observedStale)
                 case .orphans:let preview=try await BundleSnapshots.shared.garbagePreview();estimate=preview.allocatedBytes;candidateCount=preview.count
                 }
                 if estimate==0 && (candidateCount ?? 0)==0 {notice="Nothing in this category was eligible at the time of the check.";return}
