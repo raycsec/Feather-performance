@@ -67,6 +67,15 @@ enum FR {
                     return verified == receipt.manifestSHA256
                 }, extract: { pinned in
                     await reading.finish()
+                    let direct = try await jobs.measuringBytes(id, stage: .streamingImport) { samples in
+                        try await handler.captureDirect(pinned, cancelled: { signal.isCancelled },
+                                                        progress: { samples.offer($0, $1) }, examiningProjection: {
+                            await samples.finish()
+                            await jobs.progress(id, stage: TaskPhase.checking.rawValue)
+                        })
+                    }
+                    if direct { return }
+                    try await jobs.checkRunning(id)
                     try await handler.copy()
                     try await jobs.measuringBytes(id, stage: .extracting) { samples in
                         try await handler.extract(source: pinned, progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled })
@@ -77,9 +86,11 @@ enum FR {
                 case .extracted(let locked):
                     reservation = locked
                     try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Checking signature")
-                    try await jobs.measuringBytes(id, stage: .optimizing, announce: false) { samples in
-                        try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { samples.offer($0, $1) })
+                    if !handler.preparedForPublication {
+                        await jobs.progress(id, stage: TaskPhase.checking.rawValue)
+                        try await jobs.measuringBytes(id, stage: .optimizing, announce: false) { samples in
+                            try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { samples.offer($0, $1) })
+                        }
                     }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Saving")

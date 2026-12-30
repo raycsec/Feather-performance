@@ -51,6 +51,42 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
     private var saved = false
     private var stagedApp: URL?
     private(set) var manifestSHA256: String?
+    var preparedForPublication: Bool { captured && stagedApp != nil && manifestSHA256 != nil }
+
+    /// nil/false is for a known compatibility boundary only. CRC, source change,
+    /// cancellation, missing required metadata or disk errors never get a success fallback.
+    func captureDirect(_ source: ArchivePinnedSource, cancelled: @escaping @Sendable () -> Bool,
+                       progress: @escaping @Sendable (Int64, Int64) -> Void,
+                       examiningProjection: @escaping @Sendable () async -> Void) async throws -> Bool {
+        guard let id = UUID(uuidString: _uuid) else { throw ImportInspection.Failure.invalidPayload }
+        try LibraryPayload.reserveCapture(id)
+        do {
+            guard let info = try await source.captureDirect(store: BundleSnapshots.shared.root, version: id,
+                                                             encoding: BundleSnapshotEncodingPolicy.effectiveValue,
+                                                             progress: progress, isCancelled: cancelled) else {
+                // An ineligible plan has not started a store transaction. Keep the original source.
+                LibraryPayload.published(id)
+                return false
+            }
+            if cancelled() { throw CancellationError() }
+            await examiningProjection()
+            let view = try await LibraryPayload.publishSnapshotProjection(id: id, appName: info.appName,
+                                                                         generation: info.manifestSHA256, cancelled: cancelled)
+            stagedApp = view
+            manifestSHA256 = info.manifestSHA256
+            captured = true
+            return true
+        } catch SnapshotProjectionError.requiresInspection {
+            // The bounded preview cannot safely classify this valid-but-unusual executable.
+            // Roll back our unpublished version before reusing the same pinned source normally.
+            try await LibraryPayload.abort(id)
+            return false
+        } catch {
+            try? await LibraryPayload.abort(id) // failed cleanup leaves the owned write-ahead marker intact
+            throw error
+        }
+    }
+
     func extract(source: ArchivePinnedSource, progress: @escaping FeatherArchiveIO.ProgressUpdate, isCancelled: @escaping FeatherArchiveIO.CancellationCheck) async throws {
         try await source.extract(to: _uniqueWorkDir, progress: progress, isCancelled: isCancelled)
         uniqueWorkDirPayload = _uniqueWorkDir.appendingPathComponent("Payload", isDirectory: true)

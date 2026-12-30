@@ -29,6 +29,7 @@ enum TaskOperation: String, Codable, Hashable {
 enum TaskPhase: String, Codable, Hashable {
 	case waitingForSlot = "Waiting for a slot"
 	case verifyingLibrary = "Verifying stored data"
+	case streamingImport = "Importing directly to library"
 	case preparing = "Preparing", downloading = "Downloading", reading = "Reading"
 	case extracting = "Extracting", checking = "Checking signature", optimizing = "Optimizing storage"
 	case saving = "Saving", copying = "Preparing signing copy", signing = "Signing"
