@@ -31,3 +31,7 @@ if command -v swiftc >/dev/null 2>&1; then
   "$work"/*.o -lz $crypto -o "$work/swift-flow"
  "$work/swift-flow" "$work"
 fi
+if [ "${FEATHER_TRY_PIPELINE:-0}" = 1 ]; then
+ cc -std=gnu11 -O2 -Wall -Wextra -Werror -I"$io" "$root/Tests/ArchiveDirect/pipeline_probe.c" "$work"/*.o -pthread -lz $crypto -o "$work/pipeline-probe"
+ python3 -B "$root/Tests/ArchiveDirect/pipeline_bench.py" "$work/pipeline-probe" "$work"
+fi

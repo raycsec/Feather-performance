@@ -46,6 +46,8 @@ assert hashlib.sha256(original.read_bytes()).hexdigest()==before and not (dest/'
 # Immutable ID already exists: no replace/delete. Original seal still verifies.
 collision=run('capture',original,id);assert collision['r']!=0 and collision['sink']==errno.EEXIST
 assert run('validate',original,id)['seal']==r['seal']
+upcase=create('upcase-app',[(p.replace('Test.app/','Test.APP/',1),d,m) for p,d,m in items])
+upper=run('capture',upcase,str(uuid.uuid4()));assert upper['r']==0 and upper['app']=='Test.APP',upper
 for label,prefix in [('dot','./Payload/'),('bare',''),('dotbare','./')]:
  v=[(p.replace('Payload/',prefix,1),d,m) for p,d,m in items]
  capture(create(label,[('./',b'',D)]+v if label.startswith('dot') else v))
@@ -58,6 +60,7 @@ neg('wrong-layer',[('wrap/'+head+'Info.plist',info,F)],12)
 neg('mixed',items+[('Test.app/Info.plist',info,F)],12)
 neg('nonapp',[('notes/readme.txt',b'nothing',F)],9)
 neg('empty-info',[(head+'Info.plist',b'',F)],14)
+neg('bad-info-dir',[(head+'Info.plist/',b'',D)],14)
 neg('bad-info-kind',[(head+'Info.plist',b'Other',L)],14)
 neg('bad-component',items+[(head+'./extra',b'x',F)],2)
 neg('case-alias',items+[(head+'A/other',b'x',F)],2)
@@ -80,6 +83,20 @@ with zipfile.ZipFile(bad,'w',compression=zipfile.ZIP_STORED) as z:
  z.writestr(head+'Info.plist',info);z.writestr(head+'Test',b'!unique-CRC-sentinel!')
 bytes_=bad.read_bytes();pos=bytes_.index(b'!unique-CRC-sentinel!')
 bad.write_bytes(bytes_[:pos]+b'?'+bytes_[pos+1:]);capture(bad,7)
+# Late CRC failure after multiple previously unknown data blocks: no version,
+# private stage or newly orphaned CAS objects may survive the transaction.
+late=work/'late-crc.ipa'; late_bytes=b'J'*(1<<20)+b'K'*(1<<20)+b'L'*(1<<20)+b'END-CRC-PROBE'
+with zipfile.ZipFile(late,'w',compression=zipfile.ZIP_STORED) as z:
+ z.writestr(head+'Info.plist',info);z.writestr(head+'x-late',late_bytes)
+blob=late.read_bytes();i=blob.index(b'END-CRC-PROBE');late.write_bytes(blob[:i]+b'!'+blob[i+1:])
+def objects():return {q.relative_to(store/'objects') for q in (store/'objects').rglob('*') if q.is_file()}
+keys=objects();capture(late,7);assert objects()==keys and not (store/'.stage').exists()
+for policy in (1,2):
+ data=(bytes([65+policy])+b'author-owned-compressible-fixture')*80000
+ candidate=create('encoded-'+str(policy),items+[(head+'encoded',data,F)])
+ ver,stats=capture(candidate,env={'FAR_ENCODING':str(policy)})
+ dst=work/f'restored-encoded-{policy}';dst.mkdir();assert run('restore',dst,ver)['errno']==0
+ assert (dst/'Test.app/encoded').read_bytes()==data and 0<stats['new_stored_bytes']<len(data)
 local=create('local-name',items);raw=local.read_bytes();pos=raw.index((head+'z/f').encode())
 local.write_bytes(raw[:pos]+b'Q'+raw[pos+1:]);capture(local,1)
 print(json.dumps({'direct_primary':'Test.app','synthetic_origin_sha256':before,'restored_and_verified_entries':r['entries'],

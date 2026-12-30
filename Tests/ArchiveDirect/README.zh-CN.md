@@ -11,3 +11,5 @@
 普通回归：`Tests/ArchiveDirect/run.sh`。同时实测 Native、Swift 入口、真实 CAS 还原与验证、同原件复用、兼容回退，以及故障/取消后没有版本发布。已检验 SHA/权限和制品完整性，不宣称 Linux 可以代替 iOS 文件提供器、后台或真机安装。
 
 额外的 `FEATHER_DIRECT_30G=1 Tests/ArchiveDirect/run.sh` 仅显式开启：合法 30 GiB+3 字节 STORE 成员，稀疏源与大量重复零块，通过整个 ZIP 读取、CRC、真实 CAS 写入和完整 CAS validate；**不会**展开 30 GiB 全树。最多准许本次实际新增约 512 MiB；其余空间保留（需要初始至少 1 GiB）。记录物理/逻辑字节和耗时。这不是对真实游戏、手机、USB 或不可压缩输入的性能保证。
+
+**有界流水线评估（非产品路径）**：`FEATHER_TRY_PIPELINE=1 Tests/ArchiveDirect/run.sh` 对照 2 × 256 KiB 队列将 ZIP 解压/CRC 与单写者 CAS 重叠。96 MiB 夹具四次中位数加速约 1.43×，反向顺序、192 MiB 约 0.99×；后者无收益，内存增加约 0.6 MiB。每次均验证完整 CAS 并检查取消不发布；原始样本见 `pipeline-evidence.json`。因此未将额外线程强制启用，直写保持顺序、有界。普通解包仍可并行处理独立成员。

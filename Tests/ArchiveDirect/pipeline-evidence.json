@@ -1,0 +1,212 @@
+{
+  "environment": "Shared Linux x86_64 cloud host; synthetic warm-cache tests, 4 capture runs per arm per dataset, independent full CAS validation after every run. No Apple-device trial.",
+  "production": "Sequential direct CAS retained. Extra 532664-byte queue has no consistent benefit under reversal; the fallback independent-entry extractor remains bounded parallel.",
+  "trials": [
+    {
+      "bytes": 100663186,
+      "cancellation_no_published_version": true,
+      "fixture": "test-only-2-slot-CAS-pipeline",
+      "pipeline_median_cpu": 0.47705800000000004,
+      "pipeline_median_seconds": 0.804411,
+      "queue_capacity_bytes": 532664,
+      "runs": {
+        "0": [
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 1.21855,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4112,
+            "seconds": 2.010296,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.754612,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4124,
+            "seconds": 1.375792,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.45105,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4068,
+            "seconds": 0.9198,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.437299,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4128,
+            "seconds": 0.767988,
+            "validation": 0
+          }
+        ],
+        "1": [
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.415667,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4708,
+            "seconds": 0.634687,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.505855,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4720,
+            "seconds": 0.883792,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.812347,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4720,
+            "seconds": 1.031106,
+            "validation": 0
+          },
+          {
+            "bytes": 100663186,
+            "cpu_seconds": 0.448261,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4768,
+            "seconds": 0.72503,
+            "validation": 0
+          }
+        ]
+      },
+      "serial_median_cpu": 0.602831,
+      "serial_median_seconds": 1.147796,
+      "wall_ratio": 1.4268775538872542,
+      "zip_bytes": 34148112
+    },
+    {
+      "bytes": 201326354,
+      "cancellation_no_published_version": true,
+      "fixture": "test-only-2-slot-CAS-pipeline",
+      "order": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "pipeline_median_cpu": 1.640018,
+      "pipeline_median_seconds": 2.4945874999999997,
+      "queue_capacity_bytes": 532664,
+      "runs": {
+        "0": [
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 1.591844,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4124,
+            "seconds": 2.299456,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 0.822098,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4112,
+            "seconds": 1.343785,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 1.637847,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4124,
+            "seconds": 2.627624,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 2.200894,
+            "error": 0,
+            "pipeline": 0,
+            "queue_struct_bytes": 0,
+            "rss_kib": 4068,
+            "seconds": 3.608685,
+            "validation": 0
+          }
+        ],
+        "1": [
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 2.163316,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4748,
+            "seconds": 2.749796,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 1.809371,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4776,
+            "seconds": 2.436801,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 0.969817,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4748,
+            "seconds": 1.480001,
+            "validation": 0
+          },
+          {
+            "bytes": 201326354,
+            "cpu_seconds": 1.470665,
+            "error": 0,
+            "pipeline": 1,
+            "queue_struct_bytes": 532664,
+            "rss_kib": 4720,
+            "seconds": 2.552374,
+            "validation": 0
+          }
+        ]
+      },
+      "serial_median_cpu": 1.6148455,
+      "serial_median_seconds": 2.46354,
+      "wall_ratio": 0.9875540545280533,
+      "zip_bytes": 68296021
+    }
+  ]
+}

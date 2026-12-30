@@ -28,11 +28,11 @@ int main(int argc,char **argv){
     if(strcmp(kind,"capture"))return 2;
     FAIFile *pin=FAIOpen(source);if(!pin)return 3;
     FARDirectCaptureResult out={0};struct obs s={.cut=env("FAR_STOP",0),.source=env("FAR_MUTATE",0)?source:NULL};
-    FARResult r=FARCaptureOriginal(pin,store,uuid,0,env("FAR_BUDGET",32u<<20),64u<<10,env("FAR_RESERVE",0),watch,&s,&out);
+    FARResult r=FARCaptureOriginal(pin,store,uuid,(int)env("FAR_ENCODING",0),env("FAR_BUDGET",32u<<20),64u<<10,env("FAR_RESERVE",0),watch,&s,&out);
     FAIClose(pin);
     printf("{\"r\":%d,\"sink\":%d,\"abort\":%d,\"commit\":%d,\"index\":%" PRIu64 ",\"done\":%" PRIu64
-           ",\"total\":%" PRIu64 ",\"entries\":%" PRIu64 ",\"seal\":\"%s\",\"app\":\"%s\"}\n",
-           r,out.sink_errno,out.abort_errno,out.commit_attempted,out.index_bytes,s.done,s.total,out.snapshot.entries,
+           ",\"total\":%" PRIu64 ",\"new_stored_bytes\":%" PRIu64 ",\"entries\":%" PRIu64 ",\"seal\":\"%s\",\"app\":\"%s\"}\n",
+           r,out.sink_errno,out.abort_errno,out.commit_attempted,out.index_bytes,s.done,s.total,out.snapshot.new_stored_bytes,out.snapshot.entries,
            out.snapshot.manifest_sha256,out.snapshot.app_name);
     return 0;
 }

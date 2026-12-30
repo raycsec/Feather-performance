@@ -621,7 +621,7 @@ FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compr
     memcpy(normalApp, app, alen); normalApp[alen] = 0; app = normalApp;
     const char *appName = strrchr(app, '/'), *base = strrchr(dest, '/');
     if (!appName || !base || !base[1] || strlen(++appName) <= 4 ||
-        !safe_name(appName, strlen(appName), 0) || strcmp(appName + strlen(appName)-4, ".app"))
+        !safe_name(appName, strlen(appName), 0) || !is_app_component(appName,strlen(appName)))
         return FAR_NO_APP;
     struct stat st, info;
     if (lstat(app, &st) || !S_ISDIR(st.st_mode)) return FAR_NO_APP;
