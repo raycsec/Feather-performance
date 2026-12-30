@@ -27,6 +27,11 @@ typedef enum {
     FAR_PREFLIGHT_SPACE = 13, FAR_INVALID_INFO = 14, FAR_STREAM_FALLBACK = 15
 } FARResult;
 
+/* Probe one selected regular file; reads central directory + <=4 MiB Info.plist only.
+   Parser must return one NUL-terminated safe executable basename. Not signature/trust validation. */
+typedef int32_t (*FARInfoProbe)(void *,const uint8_t *,uint32_t,char *,uint32_t);
+FARResult FARProbeDocument(int fd,FARInfoProbe parse,void *context,FARProgress stop);
+
 /* Workspace must be private, new, empty and owned by caller; never point
    destination at an existing library. Caller removes it on any error.
    maxBytes = explicit logical output limit (0 = use disk budget only).
