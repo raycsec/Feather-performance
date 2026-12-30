@@ -42,7 +42,7 @@ struct InboxReceipt: Codable, Equatable, Sendable {
 }
 struct InboxClaim: Sendable { let receipt: InboxReceipt; let file: URL; let token: UUID }
 struct InboxScan { var ready: [InboxReceipt] = []; var expired: [UUID] = [] }
-enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer }
+enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer, conflict }
 
 struct TransferResponse {
 	let status: Int
@@ -55,10 +55,12 @@ struct TransferResponse {
 			// The daemon may have assembled a resumed range with an existing prefix. The file we
 			// own must be the entire representation ending at the declared final byte.
 			guard let range, range.hasPrefix("bytes "), range.utf8.count <= 96 else { throw InboxError.partialTransfer }
-			let p = range.dropFirst(6).split(separator:"/"), endPoints = p.first?.split(separator:"-")
+			let p = range.dropFirst(6).split(separator:"/",omittingEmptySubsequences:false)
+			let endPoints = p.first?.split(separator:"-",omittingEmptySubsequences:false)
+			func digits(_ s:Substring)->Bool { !s.isEmpty && s.utf8.allSatisfy { (48...57).contains($0) } }
 			guard p.count == 2, let ends = endPoints, ends.count == 2, let start = Int64(ends[0]),
-				let end = Int64(ends[1]), let total = Int64(p[1]), start >= 0, end >= start,
-				total == fileSize, end == total - 1, encoding == nil || encoding?.lowercased() == "identity" else { throw InboxError.partialTransfer }
+				let end = Int64(ends[1]), let total = Int64(p[1]), ends.allSatisfy(digits), digits(p[1]), start >= 0, end >= start,
+				total == fileSize, end == total - 1, expected == nil || expected == -1 || expected == end-start+1, encoding == nil || encoding?.lowercased() == "identity" else { throw InboxError.partialTransfer }
 		} else {
 			guard status == 200, range == nil else { throw InboxError.partialTransfer }
 			if encoding == nil || encoding?.lowercased() == "identity", let expected, expected >= 0, expected != fileSize {
@@ -182,8 +184,10 @@ final class DownloadInbox: @unchecked Sendable {
 			if try info(d.appendingPathComponent("cancelled")) != nil { try remove(d); continue }
 			guard let r=try? receipt(d,id:id) else {
 				// Never erase inaccessible/protected data merely because a read failed.
-				// A recognized draft left without a receipt is safe to remove after its own TTL.
-				if let time=try? d.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate,
+				// Only an identified pre-receipt draft with neither file is eligible. A quota
+				// failure is safer than deleting an unreadable/newer committed format.
+				if isStage, try info(meta(d)) == nil, try info(payload(d)) == nil,
+				   let time=try? d.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate,
 					now.timeIntervalSince(time)>limits.ttl { try remove(d); list.expired.append(id) }
 				continue
 			}
@@ -202,18 +206,24 @@ final class DownloadInbox: @unchecked Sendable {
 
 	/// Call *only* from didFinishDownloadingTo for an OS-provided temporary URL; synchronous on the
 	/// session's serial utility delegate queue. No extraction or CAS work delays URLSession completion.
-	func receive(systemFile src:URL,identity:InboxIdentity,response:TransferResponse,now:Date=Date()) throws -> InboxReceipt {
+	func receive(systemFile src:URL,identity:InboxIdentity,response:TransferResponse,now:Date=Date(),
+		expired:([UUID])->Void = { _ in }) throws -> InboxReceipt {
 		try locked {
 			guard identity.valid,src.isFileURL else { throw InboxError.invalid }
 			try prepare()
-			_ = try enumerate(now:now)
-			let dest=slot(identity.jobID), draft=stage(identity.jobID), size=try checkedFile(src)
-			try response.validate(fileSize:size)
+			let scan=try enumerate(now:now)
+			if !scan.expired.isEmpty { expired(scan.expired) }
+			let dest=slot(identity.jobID), draft=stage(identity.jobID)
 			if try info(dest) != nil {
 				let existing=try receipt(dest,id:identity.jobID)
-				guard existing.bytes==size,existing.identity==identity,try checkedFile(payload(dest))==size else { throw InboxError.invalid }
+				guard existing.identity==identity,try info(dest.appendingPathComponent("cancelled"))==nil,
+					try checkedFile(payload(dest))==existing.bytes else { throw InboxError.conflict }
+				// A second delegate delivery can never invalidate or overwrite previously accepted
+				// bytes, even if its HTTP response is now a small error page. The OS keeps its temp.
 				return existing
 			}
+			let size=try checkedFile(src)
+			try response.validate(fileSize:size)
 			let entries=try elements()
 			var used:Int64=0
 			for (_,d,_) in entries {

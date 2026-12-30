@@ -108,6 +108,10 @@ try expect(!InboxSource(repositoryKey:row,bundleID:"a?token=b",version:nil).vali
 let r=try store.receive(systemFile:fixture(d),identity:key,response:ok)
 let dup=try fixture(d)
 try expect(try store.receive(systemFile:dup,identity:key,response:ok)==r && fm.fileExists(atPath:dup.path),"duplicate overwrote prior file or took duplicate")
+let badDuplicate=try fixture(d,Data("Not found".utf8))
+try expect(try store.receive(systemFile:badDuplicate,identity:key,response:.init(status:404,expected:nil,range:nil,encoding:nil))==r,"rejected duplicate invalidated good receipt")
+let conflict=InboxIdentity(jobID:id,rowKey:String(repeating:"e",count:64),manual:false,source:nil)
+try expect(rejects { _=try store.receive(systemFile:dup,identity:conflict,response:ok) },"same UUID with a different identity accepted")
 let c=try store.claim(id,previous:nil)
 try expect(rejects { _=try store.claim(id,previous:nil) },"multiple readers leased same archive")
 try store.discard(id)
@@ -131,4 +135,12 @@ DispatchQueue.concurrentPerform(iterations:candidates.count) { i in
 }
 let winners=try cap.scan().ready
 try expect(winners.count==1 && candidates.filter({fm.fileExists(atPath:$0.0.path)}).count==3,"capacity/admission lost or overcommitted a file")
+let damagedDir=try subdir(), damaged=inbox(damagedDir), damageID=UUID()
+_=try damaged.receive(systemFile:fixture(damagedDir),identity:identity(damageID),response:ok)
+let slot=damagedDir.appendingPathComponent("inbox").appendingPathComponent(damageID.uuidString)
+try Data("future format".utf8).write(to:slot.appendingPathComponent("receipt.json"))
+let emptyID=UUID(),emptyDraft=slot.deletingLastPathComponent().appendingPathComponent(".incoming-"+emptyID.uuidString)
+try fm.createDirectory(at:emptyDraft,withIntermediateDirectories:false)
+let report=try damaged.scan(now:Date().addingTimeInterval(3*86400))
+try expect(report.expired==[emptyID] && fm.fileExists(atPath:slot.appendingPathComponent("archive.ipa").path),"TTL deleted inaccessible/newer committed record or leaked an empty draft")
 print("PASS: durable download receipt and job journal across 3 actual process exits; protected ownership, HTTP/range/size gates, foreground authorization, leases/TTL/capacity, cancellation and independent system completion")

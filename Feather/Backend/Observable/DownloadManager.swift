@@ -120,7 +120,9 @@ final class DownloadManager: NSObject, ObservableObject {
     }
     func resumeDownload(_ download: Download) { download.task?.resume() }
     private func cancelTransfer(_ dl: Download) {
-        dl.task?.cancel(); downloads.removeAll { $0.jobID == dl.jobID }
+        dl.task?.cancel()
+        Task.detached(priority:.utility) { try? DownloadInbox.shared.revoke(dl.jobID) }
+        downloads.removeAll { $0.jobID == dl.jobID }
     }
     func cancelDownload(_ dl: Download) {
         JobCenter.shared.cancel(dl.jobID); cancelTransfer(dl)
@@ -243,9 +245,15 @@ extension DownloadManager: URLSessionDownloadDelegate {
             guard let http=task.response as? HTTPURLResponse else { throw InboxError.partialTransfer }
             let response=TransferResponse(status:http.statusCode,expected:http.expectedContentLength >= 0 ? http.expectedContentLength : nil,
                 range:http.value(forHTTPHeaderField:"Content-Range"),encoding:http.value(forHTTPHeaderField:"Content-Encoding"))
-            let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response)
+            let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response) { expired in
+                DispatchQueue.main.async {
+                    for id in expired { self.markUnavailable(id,message:"The temporary downloaded archive expired. Download it again.") }
+                }
+            }
             DispatchQueue.main.async { self.completionGate.event(); self.fresh[task.taskIdentifier]=receipt }
         } catch {
+            // A UUID collision/late duplicate is not authority to fail or remove an existing import.
+            if (error as? InboxError) == .conflict { return }
             let message = (error as? InboxError) == .capacity ? "Temporary archive inbox is full. Finish pending imports and try again." :
                 "Download was incomplete or could not be saved. Check storage and retry."
             DispatchQueue.main.async {
