@@ -41,3 +41,23 @@ For a real ext4 backing volume rather than tmpfs, set `TMPDIR` to a private temp
 `fs_snapshot_import_sink()` consumes the preflighted permissions, effective normalized mtime and verified source payload. New local ownership, directory/file protection and unrecorded creation metadata come from two real, empty prototypes on the private target volume; no payload is materialized into them. The producer must check each member's actual inflated length and successful ZIP close/CRC before calling `end_file`, then revalidate its pinned source and completed plan before calling `fs_snapshot_import_commit`. The CAS independently enforces exact lengths, tree shape, planned count and total and retains the original byte/digest invariants. It does not parse ZIP or authenticate the producer itself. Any rejected event permanently poisons the transaction. On source failure the producer calls abort, even if all the bytes were already handed to CAS. A crash drops the kernel lease; the next writer cleans the uncommitted ledger using the same recovery protocol as tree capture. After success, restore, the indexed browser, cross-version sharing and streamed export cannot distinguish between file and direct ingestion except for the captured metadata.
 
 Run `python3 -B Tests/Snapshots/test_import_sink.py` for the native consumer tests. The simulated late producer failure is **not** the actual pinned MiniZip CRC test; those tests belong to the archive producer. Measuring only an already-extracted tree does not establish an end-to-end cold-import I/O saving.
+
+### Pinned first-import A/B, including export
+
+Run `python3 -B Tests/Snapshots/bench_pinned.py --minizip /path/to/Zip/minizip --work-parent /existing/private/ext4/dir --groups 16 --trials 3` on Linux. The runner verifies the MiniZip sources, compiles the production native paths, generates one real (unsigned, non-installable) mixed-content IPA and alternates trials in fresh processes and empty stores. `linux-pinned-cold-ext4.json` contains per-trial phases, input/source hashes, settings and measurements. “Cold” means an empty library, **not** a flushed OS page cache.
+
+Three-trial medians, same 90,088,211-byte source, 70 regular members / 137,367,259 logical bytes, balanced objects, 64 KiB reads:
+
+| Native sequence | Stage tree then capture | Direct pinned ZIP to CAS |
+|---|---:|---:|
+| Fingerprint + first import wall / CPU | 2.890 / 2.284 s | 1.938 / 1.363 s |
+| Import peak working allocation (source excluded) | 226,988,032 B | 89,374,720 B |
+| Extracted tree allocated at commit | 137,613,312 B | 0 B |
+| Import native peak RSS | 6,200 KiB | 6,200 KiB |
+| Linux process read / write characters during import | 353,345,694 / 225,855,065 | 216,775,747 / 88,468,659 |
+| CAS allocated at commit | 89,366,528 B | 89,366,528 B |
+| Provisional IPA export wall | 3.088 s | 3.730 s |
+| Through independent verification of every exported member (wall) | 6.491 s | 6.488 s |
+| Whole-sequence peak **including the retained source IPA** | 317,079,552 B | 269,639,680 B |
+
+Direct import removed the complete temporary tree from this pipeline. It did **not** remove the need for an output IPA when an archive was actually requested, nor show a meaningful total elapsed-time win through export. Exported ZIPs were independently inflated, CRC checked and compared against expected member names, lengths, modes and SHA-256; direct-path regular member DOS timestamps also matched all originals. The ZIP containers need not have equal bytes. Peaks are sampled `st_blocks` on reachable unique working inodes plus an explicit commit sample, not filesystem journal/unlinked-file allocations; process I/O characters are not device traffic. Results do not measure Apple signing, actual device installation or Swift/UI scheduling.

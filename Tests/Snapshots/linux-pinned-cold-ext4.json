@@ -1,0 +1,669 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "filesystem": "ext4",
+  "fixture": "authored, non-sparse mixed real IPA; random binary, renamed duplicate file bytes, repeated JSON text, semi-compressible labels and 4 valid PNGs, not an installable signed app",
+  "native_input_source_sha256": {
+    "Feather/Backend/Snapshots/FSSnapshotBlocks.h": "2bbbfdfe57be9d423b0f5a89cd289e031d7337918433e50b47b6845beebcb70d",
+    "Feather/Backend/Snapshots/FSSnapshotCatalog.h": "eead1d19bcc445a75fda4675a11b5987206178b59cd31efa8412dbd3a6f44e69",
+    "Feather/Backend/Snapshots/FSSnapshotCodec.h": "078c2ec8b29b58737656dadd447e3c64200e65fabbf7a39677463e5bedbcd6a1",
+    "Feather/Backend/Snapshots/FSSnapshotImport.h": "e2993408d1bc8bc37d85ec6933a58c6577bb20f468c8b1870ebfd6cca067dacd",
+    "Feather/Backend/Snapshots/FSSnapshotImportCore.h": "7ab6439514aa846f1bc62b958c0063700b81db2209b7aa8fe93d55750a7a67cc",
+    "Feather/Backend/Snapshots/FSSnapshotTransactions.h": "ffc63a2df559b156a7116b554d34880eaa34966192162128cade8d7973d7a7f1",
+    "Feather/Backend/Snapshots/FSSnapshotTree.h": "b485f4f32672c2fe4c277fe7088e01cefeabef9032e8fb490471fd1f96f6cfce",
+    "Feather/Backend/Snapshots/FeatherSnapshot.c": "9be4c7bb1fb03f0a00393f648914248bd993551ca60bbe57a90e1dcc1acae82f",
+    "Feather/Backend/Snapshots/FeatherSnapshot.h": "0de4253de0cfe2126c49e5e7f1396a18ff9e2ceb74fe084e0312b97ea931ecd1",
+    "Feather/Utilities/ArchiveIO/FARStreamWriter.c": "f9bda8b1d6054c65724e80ecc4203dca0fb6d11a77fb8b69795eda1c49a4e209",
+    "Feather/Utilities/ArchiveIO/FeatherArchiveIO.c": "8bce935df40cc024fd56b26439ae048a9a9f8246ef3c852adcc6594ab34901d8",
+    "Feather/Utilities/ArchiveIO/FeatherArchiveIO.h": "65d117d940a80e9c32a2620fc170352ccee2f620d6d5b69c527d204ddbcf6c96",
+    "Feather/Utilities/ArchiveIO/Identity/ArchiveIdentityNative.c": "48f5463c4d77741493d263836dffc8b9f437b61603285e4cb5502f609461ee1a",
+    "Feather/Utilities/ArchiveIO/Identity/ArchiveIdentityNative.h": "ab8effa76294cd83ab1a1836fd5b542bb97d34ae19681c825498bc2bca93f5d9",
+    "Feather/Utilities/ArchiveIO/Identity/PinnedZipInput.h": "4ef25388de59936dfd744b0b0e1708f1dfa7b5ab5077daf749f0204d6d1e3875",
+    "Feather/Utilities/ArchiveIO/Stream/FARDirectCapture.c": "33db4a1f178fa4ea930bf3f5ec37f9c20d93fae00a686921892ef1ba74780009",
+    "Feather/Utilities/ArchiveIO/Stream/FARDirectCapture.h": "d8349443fbe50a1477232e3e54a109af1e25ed5047ebc71629c901c31568a032",
+    "Feather/Utilities/ArchiveIO/Stream/FARLayout.h": "0cd9653d4e734a0d0164ea2017b23f6b27424bd473fcfb1704840d13fc85b1c9",
+    "Feather/Utilities/ArchiveIO/Stream/FARStreamPlan.h": "1c626084dc549a83e5206795ae3607fa413ecb63ad621469c9c312e7c440cb60",
+    "Feather/Utilities/ArchiveIO/Stream/FARStreamPlanImpl.h": "7e1d98878eb4491ca09fe3516898e335664c2b15758001b3768560248f508361",
+    "Tests/Snapshots/bench_pinned.c": "c949beb14106c9fd2fdb7878ff5eabb9b4957a79ee0397d1afdf0913922ec5c2"
+  },
+  "python_version": "3.12.16",
+  "zlib_runtime": "1.4",
+  "minizip": "Zip 2.1.2; native source hashes verified against Tests/ArchiveIO/minizip.sha256",
+  "source_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+  "source_ipa_bytes": 90088211,
+  "source_ipa_allocated": 90091520,
+  "source_logical_regular_bytes": 137367259,
+  "regular_files": 70,
+  "settings": {
+    "cold_definition": "new process and empty CAS; OS page cache NOT reset",
+    "fingerprint_chunk": 65536,
+    "decode_chunk": 65536,
+    "legacy_max_inflate_workers": 2,
+    "direct_workers": 1,
+    "direct_index_budget": 8388608,
+    "cas_policy": "balanced",
+    "zip_policy": "adaptive -2",
+    "free_reserve": 33554432,
+    "working_disk_metric": "per-interval st_blocks*512 over owned working tree, unique inodes including directories; no kernel journals/unlinked tmp files; source IPA separate",
+    "nominal_sample_delay_seconds": 0.02,
+    "end_to_end": "native fingerprint, full import, release legacy extraction, bounded verified Info.plist lookup, direct snapshot export, independent per-member CRC/SHA/mode/size verification. Includes process launches and sampler time; excludes input generation and final deletion of benchmark CAS/verified IPA",
+    "IO_metric": "Linux process rchar/wchar, not physical device throughput. Native RSS includes C runtime; Python sampler and fixture generation excluded."
+  },
+  "trials_per_mode": 3,
+  "medians": {
+    "legacy": {
+      "verified_pipeline_wall_s": 6.491423354999824,
+      "verified_pipeline_cpu_s_including_sampler": 7.4604323149999985,
+      "pipeline_working_peak_sampled": 226988032,
+      "pipeline_peak_plus_input": 317079552,
+      "export_native_maxrss_kib": 6384,
+      "cold_import_wall_s": 2.8902554389999784,
+      "cold_import_cpu_s": 2.2838548850000002,
+      "cold_import_native_maxrss_kib": 6200,
+      "cold_import_read_chars": 353345694,
+      "cold_import_write_chars": 225855065,
+      "cold_import_working_peak_sampled": 226988032,
+      "cold_import_peak_plus_input": 317079552,
+      "extracted_tree_allocated_at_commit": 137613312,
+      "cas_allocated_at_commit": 89366528,
+      "export_wall_s": 3.087594,
+      "export_cpu_s": 3.029356,
+      "exported_ipa_bytes": 90118561,
+      "exported_ipa_allocated": 90120192,
+      "export_peak_including_cas_index_ipa": 179548160,
+      "independent_verify_wall_s": 0.3869498819999535
+    },
+    "direct": {
+      "verified_pipeline_wall_s": 6.4883047250000345,
+      "verified_pipeline_cpu_s_including_sampler": 7.475393615999998,
+      "pipeline_working_peak_sampled": 179548160,
+      "pipeline_peak_plus_input": 269639680,
+      "export_native_maxrss_kib": 6388,
+      "cold_import_wall_s": 1.9381812640001084,
+      "cold_import_cpu_s": 1.3629723090000008,
+      "cold_import_native_maxrss_kib": 6200,
+      "cold_import_read_chars": 216775747,
+      "cold_import_write_chars": 88468659,
+      "cold_import_working_peak_sampled": 89374720,
+      "cold_import_peak_plus_input": 179466240,
+      "extracted_tree_allocated_at_commit": 0,
+      "cas_allocated_at_commit": 89366528,
+      "export_wall_s": 3.730206,
+      "export_cpu_s": 3.655044,
+      "exported_ipa_bytes": 90118561,
+      "exported_ipa_allocated": 90120192,
+      "export_peak_including_cas_index_ipa": 179548160,
+      "independent_verify_wall_s": 0.5845329539997692
+    }
+  },
+  "runs": {
+    "legacy": [
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 9.688305860000128,
+          "verified_pipeline_cpu_s_including_sampler": 12.285292286,
+          "pipeline_working_peak_sampled": 226983936,
+          "pipeline_peak_plus_input": 317075456,
+          "export_native_maxrss_kib": 6368,
+          "cold_import_wall_s": 4.38191907599985,
+          "cold_import_cpu_s": 3.773220028,
+          "cold_import_native_maxrss_kib": 6200,
+          "cold_import_read_chars": 353345694,
+          "cold_import_write_chars": 225855065,
+          "cold_import_working_peak_sampled": 226983936,
+          "cold_import_peak_plus_input": 317075456,
+          "extracted_tree_allocated_at_commit": 137613312,
+          "cas_allocated_at_commit": 89366528,
+          "export_wall_s": 4.877082,
+          "export_cpu_s": 4.821074,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179548160,
+          "independent_verify_wall_s": 0.3657432470004096
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.075073,
+            "cpu_s": 0.075072,
+            "native_maxrss_kib": 3664,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_and_extract_full_tree": {
+            "phase": "preflight_and_extract_full_tree",
+            "wall_s": 1.111546,
+            "cpu_s": 1.599856,
+            "native_maxrss_kib": 4096,
+            "process_read_chars": 90204912,
+            "process_write_chars": 137367259
+          },
+          "reread_tree_verify_and_commit": {
+            "phase": "reread_tree_verify_and_commit",
+            "wall_s": 3.172144,
+            "cpu_s": 2.075134,
+            "native_maxrss_kib": 6200,
+            "process_read_chars": 173039042,
+            "process_write_chars": 88487806
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 0.023156075999850145,
+          "cpu_s": 0.023158028000000108
+        },
+        "snapshot": {
+          "snapshot": "e73f5141e31010bdea728e9ec6440ffafb7061e53e8661b376d280c5927e02b8",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88361406,
+          "new_object_stored": 88086485,
+          "logical_reuse_bytes": 49005853,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 0
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": true,
+        "sample_observations": {
+          "import": 131,
+          "export": 158
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.010446,
+            "cpu_s": 0.010444,
+            "native_maxrss_kib": 3684,
+            "process_read_chars": 419577,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 4.877082,
+            "cpu_s": 4.821074,
+            "native_maxrss_kib": 6368,
+            "process_read_chars": 138401091,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.3657432470004096,
+          "cpu_s": 0.3657059339999993,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 0,
+          "verified_logical_bytes": 137367259
+        }
+      },
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 6.491423354999824,
+          "verified_pipeline_cpu_s_including_sampler": 7.4604323149999985,
+          "pipeline_working_peak_sampled": 226988032,
+          "pipeline_peak_plus_input": 317079552,
+          "export_native_maxrss_kib": 6384,
+          "cold_import_wall_s": 2.8902554389999784,
+          "cold_import_cpu_s": 2.2838548850000002,
+          "cold_import_native_maxrss_kib": 6200,
+          "cold_import_read_chars": 353345694,
+          "cold_import_write_chars": 225855065,
+          "cold_import_working_peak_sampled": 226988032,
+          "cold_import_peak_plus_input": 317079552,
+          "extracted_tree_allocated_at_commit": 137613312,
+          "cas_allocated_at_commit": 89370624,
+          "export_wall_s": 3.075313,
+          "export_cpu_s": 3.029356,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179552256,
+          "independent_verify_wall_s": 0.3869498819999535
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.148019,
+            "cpu_s": 0.143916,
+            "native_maxrss_kib": 3684,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_and_extract_full_tree": {
+            "phase": "preflight_and_extract_full_tree",
+            "wall_s": 0.616415,
+            "cpu_s": 1.010662,
+            "native_maxrss_kib": 4100,
+            "process_read_chars": 90204912,
+            "process_write_chars": 137367259
+          },
+          "reread_tree_verify_and_commit": {
+            "phase": "reread_tree_verify_and_commit",
+            "wall_s": 2.105497,
+            "cpu_s": 1.109198,
+            "native_maxrss_kib": 6200,
+            "process_read_chars": 173039042,
+            "process_write_chars": 88487806
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 0.020324438999978156,
+          "cpu_s": 0.020078885000000213
+        },
+        "snapshot": {
+          "snapshot": "d420e1be4ba55831378175edf204cb6e4ec8d72b8201b5b8d280d5920b87c1c9",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88361406,
+          "new_object_stored": 88086485,
+          "logical_reuse_bytes": 49005853,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 0
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": true,
+        "sample_observations": {
+          "import": 96,
+          "export": 107
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.005511,
+            "cpu_s": 0.00551,
+            "native_maxrss_kib": 3700,
+            "process_read_chars": 419577,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 3.075313,
+            "cpu_s": 3.029356,
+            "native_maxrss_kib": 6384,
+            "process_read_chars": 138401091,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.3869498819999535,
+          "cpu_s": 0.38288670599999897,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 0,
+          "verified_logical_bytes": 137367259
+        }
+      },
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 4.7806232330003695,
+          "verified_pipeline_cpu_s_including_sampler": 5.332153056000003,
+          "pipeline_working_peak_sampled": 226992128,
+          "pipeline_peak_plus_input": 317083648,
+          "export_native_maxrss_kib": 6400,
+          "cold_import_wall_s": 1.2391274369998797,
+          "cold_import_cpu_s": 0.9685783250000001,
+          "cold_import_native_maxrss_kib": 6328,
+          "cold_import_read_chars": 353345694,
+          "cold_import_write_chars": 225855065,
+          "cold_import_working_peak_sampled": 226992128,
+          "cold_import_peak_plus_input": 317083648,
+          "extracted_tree_allocated_at_commit": 137613312,
+          "cas_allocated_at_commit": 89366528,
+          "export_wall_s": 3.087594,
+          "export_cpu_s": 3.016627,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179548160,
+          "independent_verify_wall_s": 0.40229887600025904
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.074488,
+            "cpu_s": 0.07447,
+            "native_maxrss_kib": 3676,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_and_extract_full_tree": {
+            "phase": "preflight_and_extract_full_tree",
+            "wall_s": 0.335681,
+            "cpu_s": 0.453596,
+            "native_maxrss_kib": 4088,
+            "process_read_chars": 90204912,
+            "process_write_chars": 137367259
+          },
+          "reread_tree_verify_and_commit": {
+            "phase": "reread_tree_verify_and_commit",
+            "wall_s": 0.8139,
+            "cpu_s": 0.425454,
+            "native_maxrss_kib": 6328,
+            "process_read_chars": 173039042,
+            "process_write_chars": 88487806
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 0.015058436999879632,
+          "cpu_s": 0.015058325000000039
+        },
+        "snapshot": {
+          "snapshot": "059795e54e6f64ea2fc26623d23069e25010ab7abbf21dc0337241d7cf71129a",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88361406,
+          "new_object_stored": 88086485,
+          "logical_reuse_bytes": 49005853,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 0
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": true,
+        "sample_observations": {
+          "import": 52,
+          "export": 118
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.009179,
+            "cpu_s": 0.009178,
+            "native_maxrss_kib": 3700,
+            "process_read_chars": 419577,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 3.087594,
+            "cpu_s": 3.016627,
+            "native_maxrss_kib": 6400,
+            "process_read_chars": 138401091,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.40229887600025904,
+          "cpu_s": 0.3987455759999996,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 0,
+          "verified_logical_bytes": 137367259
+        }
+      }
+    ],
+    "direct": [
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 10.735935637999773,
+          "verified_pipeline_cpu_s_including_sampler": 13.021690043000001,
+          "pipeline_working_peak_sampled": 179548160,
+          "pipeline_peak_plus_input": 269639680,
+          "export_native_maxrss_kib": 6396,
+          "cold_import_wall_s": 4.250647484999929,
+          "cold_import_cpu_s": 2.9156185410000006,
+          "cold_import_native_maxrss_kib": 6072,
+          "cold_import_read_chars": 216775747,
+          "cold_import_write_chars": 88468659,
+          "cold_import_working_peak_sampled": 89374720,
+          "cold_import_peak_plus_input": 179466240,
+          "extracted_tree_allocated_at_commit": 0,
+          "cas_allocated_at_commit": 89366528,
+          "export_wall_s": 5.92922,
+          "export_cpu_s": 5.887964,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179548160,
+          "independent_verify_wall_s": 0.48826083299991296
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.069787,
+            "cpu_s": 0.069786,
+            "native_maxrss_kib": 3680,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_inflate_verify_and_commit_direct": {
+            "phase": "preflight_inflate_verify_and_commit_direct",
+            "wall_s": 4.180837,
+            "cpu_s": 2.845812,
+            "native_maxrss_kib": 6072,
+            "process_read_chars": 126674007,
+            "process_write_chars": 88468659
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 2.3484999928768957e-05,
+          "cpu_s": 2.0541000000484644e-05
+        },
+        "snapshot": {
+          "snapshot": "463a54ede382553fd9e3161ceb01aad5e910180ccae85daf119c6582e7cba537",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88313194,
+          "new_object_stored": 88086264,
+          "logical_reuse_bytes": 49054065,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 6360
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": false,
+        "sample_observations": {
+          "import": 136,
+          "export": 162
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.006253,
+            "cpu_s": 0.006243,
+            "native_maxrss_kib": 3704,
+            "process_read_chars": 424178,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 5.92922,
+            "cpu_s": 5.887964,
+            "native_maxrss_kib": 6396,
+            "process_read_chars": 138398417,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.48826083299991296,
+          "cpu_s": 0.48820223699999943,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 70,
+          "verified_logical_bytes": 137367259
+        }
+      },
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 6.4883047250000345,
+          "verified_pipeline_cpu_s_including_sampler": 7.475393615999998,
+          "pipeline_working_peak_sampled": 179548160,
+          "pipeline_peak_plus_input": 269639680,
+          "export_native_maxrss_kib": 6388,
+          "cold_import_wall_s": 1.9381812640001084,
+          "cold_import_cpu_s": 1.3629723090000008,
+          "cold_import_native_maxrss_kib": 6328,
+          "cold_import_read_chars": 216775747,
+          "cold_import_write_chars": 88468659,
+          "cold_import_working_peak_sampled": 89374720,
+          "cold_import_peak_plus_input": 179466240,
+          "extracted_tree_allocated_at_commit": 0,
+          "cas_allocated_at_commit": 89366528,
+          "export_wall_s": 3.730206,
+          "export_cpu_s": 3.655044,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179548160,
+          "independent_verify_wall_s": 0.7525276129999838
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.085321,
+            "cpu_s": 0.08524,
+            "native_maxrss_kib": 3680,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_inflate_verify_and_commit_direct": {
+            "phase": "preflight_inflate_verify_and_commit_direct",
+            "wall_s": 1.852838,
+            "cpu_s": 1.277713,
+            "native_maxrss_kib": 6328,
+            "process_read_chars": 126674007,
+            "process_write_chars": 88468659
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 2.2264000108407345e-05,
+          "cpu_s": 1.9309000000689025e-05
+        },
+        "snapshot": {
+          "snapshot": "c7b24a89555ad9e7208bba06d6f87d2be640d8e1423c10d1701a451be20610a6",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88313194,
+          "new_object_stored": 88086264,
+          "logical_reuse_bytes": 49054065,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 6360
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": false,
+        "sample_observations": {
+          "import": 64,
+          "export": 128
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.011431,
+            "cpu_s": 0.011431,
+            "native_maxrss_kib": 3712,
+            "process_read_chars": 424178,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 3.730206,
+            "cpu_s": 3.655044,
+            "native_maxrss_kib": 6388,
+            "process_read_chars": 138398417,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.7525276129999838,
+          "cpu_s": 0.7255239269999993,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 70,
+          "verified_logical_bytes": 137367259
+        }
+      },
+      {
+        "summary": {
+          "verified_pipeline_wall_s": 5.240348593999897,
+          "verified_pipeline_cpu_s_including_sampler": 5.869014265000004,
+          "pipeline_working_peak_sampled": 179544064,
+          "pipeline_peak_plus_input": 269635584,
+          "export_native_maxrss_kib": 6344,
+          "cold_import_wall_s": 1.164304637000024,
+          "cold_import_cpu_s": 0.8619152089999987,
+          "cold_import_native_maxrss_kib": 6200,
+          "cold_import_read_chars": 216775747,
+          "cold_import_write_chars": 88468659,
+          "cold_import_working_peak_sampled": 89374720,
+          "cold_import_peak_plus_input": 179466240,
+          "extracted_tree_allocated_at_commit": 0,
+          "cas_allocated_at_commit": 89366528,
+          "export_wall_s": 3.41698,
+          "export_cpu_s": 3.387415,
+          "exported_ipa_bytes": 90118561,
+          "exported_ipa_allocated": 90120192,
+          "export_peak_including_cas_index_ipa": 179544064,
+          "independent_verify_wall_s": 0.5845329539997692
+        },
+        "cold_import_phases": {
+          "pin_and_fingerprint_entire_original": {
+            "phase": "pin_and_fingerprint_entire_original",
+            "wall_s": 0.202464,
+            "cpu_s": 0.201465,
+            "native_maxrss_kib": 3672,
+            "process_read_chars": 90101740,
+            "process_write_chars": 0
+          },
+          "preflight_inflate_verify_and_commit_direct": {
+            "phase": "preflight_inflate_verify_and_commit_direct",
+            "wall_s": 0.961816,
+            "cpu_s": 0.66043,
+            "native_maxrss_kib": 6200,
+            "process_read_chars": 126674007,
+            "process_write_chars": 88468659
+          }
+        },
+        "delete_legacy_stage": {
+          "wall_s": 2.4637000024085864e-05,
+          "cpu_s": 2.0208999998772015e-05
+        },
+        "snapshot": {
+          "snapshot": "6e531b2035563992079c0d4a40f074dde3792f1a4e11425bbeeb22919ef48eac",
+          "archive_sha256": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+          "archive_bytes": 90088211,
+          "logical_bytes": 137367259,
+          "new_object_payload": 88313194,
+          "new_object_stored": 88086264,
+          "logical_reuse_bytes": 49054065,
+          "manifest_bytes": 382283,
+          "entries": 123,
+          "direct_index_bytes": 6360
+        },
+        "unique_canonical_objects": 101,
+        "cold_import_full_tree_seen": false,
+        "sample_observations": {
+          "import": 55,
+          "export": 127
+        },
+        "post_import_phases": {
+          "bounded_info_from_snapshot": {
+            "phase": "bounded_info_from_snapshot",
+            "wall_s": 0.010666,
+            "cpu_s": 0.010645,
+            "native_maxrss_kib": 3704,
+            "process_read_chars": 424178,
+            "process_write_chars": 19390
+          },
+          "snapshot_to_temporary_ipa": {
+            "phase": "snapshot_to_temporary_ipa",
+            "wall_s": 3.41698,
+            "cpu_s": 3.387415,
+            "native_maxrss_kib": 6344,
+            "process_read_chars": 138398417,
+            "process_write_chars": 90120037
+          }
+        },
+        "independent_zip_verify": {
+          "wall_s": 0.5845329539997692,
+          "cpu_s": 0.575532551000002,
+          "regular_members": 70,
+          "tree_directories": 53,
+          "regular_members_matching_source_DOS_mtime": 70,
+          "verified_logical_bytes": 137367259
+        }
+      }
+    ]
+  }
+}
