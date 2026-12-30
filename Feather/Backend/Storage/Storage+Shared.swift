@@ -19,18 +19,47 @@ extension Storage {
 		return FileManager.default.getPath(in: url, for: "app")
 	}
 	
-    func deleteApp(for app: AppInfoPresentable) {
-        guard let object=app as? NSManagedObject, let raw=app.uuid, let id=UUID(uuidString:raw) else { return }
-        let snap=LibraryPayload.hasProjection(id) || BundleSnapshots.shared.hasVersion(id)
-        let old=LibraryPayload.legacyRoot(id:id,signed:app.isSigned)
-        do {
-            if snap { try LibraryPayload.writeMarker("deleting",id:id) }
-            context.delete(object); try context.save()
-        } catch { context.rollback(); return }
-        deleteSourceMetadata(for: raw)
-        Task.detached(priority:.utility) {
-            if snap { try? await LibraryPayload.abort(id) }
-            else { try? FileManager.default.removeFileIfNeeded(at:old) }
+    /// Capture Core Data identities on the calling UI context, then commit an
+    /// independent deletion transaction. Never roll back someone else's pending UI edits.
+    func deleteApp(for app: AppInfoPresentable) { deleteVersions([app]) }
+
+    func deleteVersions(_ apps: [AppInfoPresentable]) {
+        struct Target {
+            let id: UUID
+            let row: NSManagedObjectID
+            let legacy: URL
+        }
+        let targets = apps.compactMap { app -> Target? in
+            guard let object = app as? NSManagedObject, !object.objectID.isTemporaryID,
+                  let raw = app.uuid, let id = UUID(uuidString: raw) else { return nil }
+            return Target(id: id, row: object.objectID, legacy: LibraryPayload.legacyRoot(id: id, signed: app.isSigned))
+        }
+        guard !targets.isEmpty else { return }
+        let writer = container.newBackgroundContext()
+        writer.perform {
+            var committed = [(Target, Bool)]()
+            do {
+                for target in targets {
+                    let row = try writer.existingObject(with: target.row)
+                    let snapshot = LibraryPayload.hasProjection(target.id) || BundleSnapshots.shared.hasVersion(target.id)
+                    if snapshot { try LibraryPayload.writeMarker("deleting", id: target.id) }
+                    let metadata = NSFetchRequest<AppSourceMetadata>(entityName: "AppSourceMetadata")
+                    metadata.predicate = NSPredicate(format: "appUUID == %@", target.id.uuidString)
+                    for source in try writer.fetch(metadata) { writer.delete(source) }
+                    writer.delete(row)
+                    committed.append((target, snapshot))
+                }
+                try writer.save()
+            } catch {
+                writer.rollback() // only this private transaction
+                return           // retain source files and markers on a failed/locked DB
+            }
+            Task.detached(priority: .utility) {
+                for (target, snapshot) in committed {
+                    if snapshot { try? await LibraryPayload.abort(target.id) }
+                    else { try? FileManager.default.removeFileIfNeeded(at: target.legacy) }
+                }
+            }
         }
     }
 

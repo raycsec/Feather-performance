@@ -39,7 +39,6 @@ struct ResetView: View {
 			style: .destructive
 		) { _ in
 			action()
-			UIApplication.shared.suspendAndReopen()
 		}
 		
 		let style: UIAlertController.Style = UIDevice.current.userInterfaceIdiom == .pad
@@ -171,13 +170,13 @@ extension ResetView {
         let storage = Storage.shared
         // Explicit reset still uses per-version reference removal; it must not
         // bulk-remove directories containing unrelated or currently leased objects.
-        do { for item in try storage.context.fetch(Signed.fetchRequest()) { storage.deleteApp(for: item) } }
+        do { storage.deleteVersions(try storage.context.fetch(Signed.fetchRequest())) }
         catch { return }
     }
 
     static func deleteImportedApps() {
         let storage = Storage.shared
-        do { for item in try storage.context.fetch(Imported.fetchRequest()) { storage.deleteApp(for: item) } }
+        do { storage.deleteVersions(try storage.context.fetch(Imported.fetchRequest())) }
         catch { return }
     }
 

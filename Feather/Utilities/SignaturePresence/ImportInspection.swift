@@ -10,6 +10,12 @@ enum ImportInspection {
 
     static func application(in payload: URL) throws -> URL {
         let fm = FileManager.default
+        // Legacy Files-backed directories can be replaced from outside the app.
+        // Refuse symbolic links at the library-version/payload boundary.
+        for dir in [payload, payload.deletingLastPathComponent()] {
+            let info = try dir.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+            guard info.isDirectory == true, info.isSymbolicLink == false else { throw Failure.invalidPayload }
+        }
         let urls = try fm.contentsOfDirectory(at: payload, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])
         let apps = urls.filter { $0.pathExtension.lowercased() == "app" }
         guard apps.count == 1, let app = apps.first,
