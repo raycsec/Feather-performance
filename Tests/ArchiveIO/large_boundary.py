@@ -48,7 +48,7 @@ def check(work,run,info):
     free=shutil.disk_usage(work).free
     # Reserve is an injected budget ONLY on a host that actually has >=30 GiB available.
     reserve=max(64<<20,free-(20<<30)) if free>=n else 64<<20
-    run('extract',path,out,env={'FEATHER_TEST_RESERVE_BYTES':str(reserve)},expected=5)
+    run('extract',path,out,env={'FEATHER_TEST_RESERVE_BYTES':str(reserve)},expected=13)
     assert not list(out.iterdir()) and cd>30<<30
     print(json.dumps({'fixture':'sparse_30GiB_stored_member','logical_member_bytes':n,'central_directory_offset':cd,
                       'archive_physical_bytes':path.stat().st_blocks*512,'logical_archive_bytes':path.stat().st_size,

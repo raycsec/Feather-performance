@@ -129,6 +129,11 @@ static voidpf ZCALLBACK no_other_disk(voidpf opaque, voidpf stream, int disk, in
 static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len) {
     if (m->size_filename == 0 || m->size_filename >= FAR_PATH) return FAR_INVALID_PATH;
     *len = (size_t)m->size_filename;
+    /* ZIP tools sometimes prefix each relative name with "./". Only a
+       leading dot component is normalized; embedded/traversing paths fail. */
+    size_t skip=0;
+    while(*len-skip>2 && name[skip]=='.' && name[skip+1]=='/')skip+=2;
+    if(skip){*len-=skip;memmove(name,name+skip,*len);}
     if (!safe_name(name, *len, 1)) return FAR_INVALID_PATH;
     name[*len] = '\0';
     if (m->disk_num_start != 0 || (m->flag & (1u | 64u)) ||
@@ -276,6 +281,7 @@ static FARResult extract_one(struct FARLane *lane, unz_file_info64 m, char *name
     close(parent);
     return result;
 }
+#include "Stream/FARLayout.h"
 /* Readers walk the central directory independently. This avoids a per-entry
    pointer table; decoding and writes only happen once, on the chosen lane.
    Greedy byte balancing is deterministic even when lane speeds differ. */
@@ -299,6 +305,8 @@ static void *inflate_members(void *arg) {
         if (result != FAR_OK) break;
         int kind; size_t len;
         result = (FARResult)classify(&m,name,&kind,&len);
+        int shape;
+        if(result==FAR_OK)result=map_layout(name,&len,kind,&shape);
         if (result != FAR_OK || strncmp(name,"Payload/",8) || len == 8) continue;
         if (p->width == 2 && assign(m.uncompressed_size,ordinal,load) != l->id) continue;
         result = extract_one(l,m,name,len,kind,buf);
@@ -335,8 +343,7 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
     if (unzGetGlobalInfo64(zip,&global) != UNZ_OK || !global.number_entry || global.number_disk_with_CD) goto cleanup;
     if (global.number_entry > FAR_ENTRIES) {result=FAR_LIMIT;goto cleanup;}
     uint64_t total=0, entries=0, diskEstimate=0, load[2]={0};
-    char name[FAR_PATH], rootApp[NAME_MAX+1]={0};
-    int haveInfo=0;
+    char name[FAR_PATH]; struct FARLayout layout={0};
     unz_file_info64 m;
     int rc=unzGoToFirstFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0);
     for (; rc == UNZ_OK; rc=unzGoToNextFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
@@ -345,14 +352,11 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
         int kind;size_t len;
         result=(FARResult)classify(&m,name,&kind,&len);
         if (result!=FAR_OK) goto cleanup;
-        if (strncmp(name,"Payload/",8)) continue;
-        if (len==8) { if(kind!=S_IFDIR){result=FAR_INVALID_ARCHIVE;goto cleanup;} continue; }
-        char *app=name+8, *slash=strchr(app,'/');
-        size_t appLen=slash?(size_t)(slash-app):strlen(app);
-        if (appLen<5 || memcmp(app+appLen-4,".app",4) || (!slash&&kind!=S_IFDIR)) {result=FAR_NO_APP;goto cleanup;}
-        if (!rootApp[0]) { memcpy(rootApp,app,appLen);rootApp[appLen]=0; }
-        if (strlen(rootApp)!=appLen || memcmp(rootApp,app,appLen)) {result=FAR_NO_APP;goto cleanup;}
-        if (slash && !strcmp(slash+1,"Info.plist") && kind==S_IFREG) haveInfo=1;
+        int shape;
+        result=map_layout(name,&len,kind,&shape);
+        if(result==FAR_OK)result=inspect_layout(&layout,name,len,kind,&m,shape);
+        if(result!=FAR_OK)goto cleanup;
+        if(strncmp(name,"Payload/",8)||len==8)continue;
         if (m.uncompressed_size>(uint64_t)INT64_MAX-total) {result=FAR_LIMIT;goto cleanup;}
         total+=m.uncompressed_size;
         /* Tiny entries can consume a block plus directory metadata even when
@@ -366,10 +370,10 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
         assign(m.uncompressed_size,entries,load);
     }
     if (rc!=UNZ_END_OF_LIST_OF_FILE || entries!=global.number_entry) {result=FAR_INVALID_ARCHIVE;goto cleanup;}
-    if (!haveInfo || !total) {result=FAR_NO_APP;goto cleanup;}
+    result=finish_layout(&layout);if(result!=FAR_OK)goto cleanup;
     uint64_t freeBytes;
     if (!remaining_space(root,&freeBytes)) {result=FAR_IO;goto cleanup;}
-    if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) {result=FAR_DISK_SPACE;goto cleanup;}
+    if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) {result=FAR_PREFLIGHT_SPACE;goto cleanup;}
     pool.total=total;
     if (progress && progress(context,0,total)) {result=FAR_CANCELLED;goto cleanup;}
     /* Single large DEFLATE streams are necessarily serial. Small imports and
@@ -668,3 +672,5 @@ cleanup_write:
     close(root);
     return r;
 }
+
+#include "Stream/FARStreamPlanImpl.h"

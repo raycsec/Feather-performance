@@ -23,7 +23,8 @@ typedef enum {
     FAR_IO,
     FAR_INTEGRITY,
     FAR_CANCELLED,
-    FAR_NO_APP
+    FAR_NO_APP, FAR_MULTIPLE_APPS = 10, FAR_MISSING_INFO = 11, FAR_LAYOUT = 12,
+    FAR_PREFLIGHT_SPACE = 13, FAR_INVALID_INFO = 14, FAR_STREAM_FALLBACK = 15
 } FARResult;
 
 /* Workspace must be private, new, empty and owned by caller; never point

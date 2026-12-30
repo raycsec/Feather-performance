@@ -59,7 +59,12 @@ enum FeatherArchiveIO {
 		case FAR_LIMIT: message = "The archive exceeds the configured size or entry budget."
 		case FAR_DISK_SPACE: message = "There is not enough free space to finish this transfer."
 		case FAR_INTEGRITY: message = "Archive size, CRC or source consistency check failed."
-		case FAR_NO_APP: message = "The archive must contain one application and its Info.plist in Payload."
+		case FAR_NO_APP: message = "No top-level application was found. Export an IPA containing Payload/YourApp.app."
+		case FAR_MULTIPLE_APPS: message = "More than one top-level app was found. Export one application per IPA."
+		case FAR_MISSING_INFO: message = "The main app is missing its own Info.plist. A nested extension is not the main app."
+		case FAR_LAYOUT: message = "Unsupported or mixed application layout. Put one app directly under Payload/."
+		case FAR_PREFLIGHT_SPACE: message = "There is not enough space to stage the complete input. Free space before retrying."
+		case FAR_INVALID_INFO: message = "The main Info.plist is empty, oversized or not a regular file. Use a fresh export."
 		default: message = "Could not read the source or write to the private staging area."
 		}
 		throw NSError(domain: "Feather.ArchiveIO", code: Int(result.rawValue),

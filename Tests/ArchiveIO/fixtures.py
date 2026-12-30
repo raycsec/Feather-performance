@@ -60,21 +60,21 @@ run('write',app,work/'partial.ipa',1,env={'FEATHER_CANCEL_AFTER_BYTES':'1000'},e
 assert not (work/'partial.ipa').exists() and not list(work.glob('.feather-ipa-*'))
 run('extract',f,within('cancel'),env={'FEATHER_CANCEL_AFTER_BYTES':'100'},expected=8)
 run('extract',f,within('budget'),env={'FEATHER_TEST_LIMIT_BYTES':'16'},expected=4)
-run('extract',f,within('no-space'),env={'FEATHER_TEST_RESERVE_BYTES':str(2**64-1)},expected=5)
+run('extract',f,within('no-space'),env={'FEATHER_TEST_RESERVE_BYTES':str(2**64-1)},expected=13)
 assert not list((work/'budget').iterdir()) and not list((work/'no-space').iterdir())
 unrelated=within('nonempty'); (unrelated/'untouched').write_text('leave')
 run('extract',f,unrelated,expected=6); assert (unrelated/'untouched').read_text()=='leave'
 # Simple negative parser fixtures for the new code; never run third-party packages.
-reject('ambiguous', [('Payload/Other.app/Info.plist',info)], 9)
+reject('ambiguous', [('Payload/Other.app/Info.plist',info)], 10)
 reject('unsafe-name',[(root+'./unused',b'')],2)
 reject('unsafe-link',[(root+'link',b'../unused',0o120777)],2)
 reject('special',[(root+'device',b'',0o10644)],3)
 with warnings.catch_warnings():
-    warnings.simplefilter('ignore',UserWarning); reject('duplicate',[(root+'Info.plist',info)],6)
+    warnings.simplefilter('ignore',UserWarning); reject('duplicate',[(root+'Info.plist',info)],2)
 bad=fixture('bad-crc',[(root+'Info.plist',info,0o100644,zipfile.ZIP_STORED)])
 data=bad.read_bytes(); pos=data.index(info); bad.write_bytes(data[:pos]+b'#'+data[pos+1:])
 run('extract',bad,within('crc'),expected=7)
-run('extract',fixture('missing',[(root+'data',b'abc')]),within('no-plist'),expected=9)
+run('extract',fixture('missing',[(root+'data',b'abc')]),within('no-plist'),expected=11)
 # Central-directory and local-header offset really exceeds 32 bits, while
 # only a few KiB are physically allocated in the sparse file.
 offset=work/'sparse-offset.ipa'
