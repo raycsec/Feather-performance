@@ -9,6 +9,7 @@ struct JobIssueView: View {
 		VStack(alignment: .leading, spacing: 5) {
 			Label(issue.reason.summary, systemImage: "exclamationmark.circle")
 				.font(.subheadline.weight(.medium))
+				.accessibilityIdentifier("job.issue." + issue.reason.rawValue)
 			if let step = issue.reason.nextStep {
 				Text(verbatim: step).font(.footnote)
 			}
@@ -20,6 +21,7 @@ struct JobIssueView: View {
 					LabeledContent(issueText("Reason code"), value: issue.reason.rawValue)
 					if let id = issue.id {
 						Text(verbatim: issueText("Task ID") + ": " + id.uuidString)
+							.accessibilityIdentifier("job.issue.uuid")
 							.textSelection(.enabled)
 					}
 				}

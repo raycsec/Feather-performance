@@ -72,6 +72,8 @@ struct LibraryCellView: View {
 				subtitle: _desc,
 				linelimit: 0
 			)
+			.accessibilityElement(children: .combine)
+			.accessibilityIdentifier("library.item.summary")
 			
 			if !isEditing {
 				_buttonActions(for: app)
@@ -177,6 +179,7 @@ extension LibraryCellView {
 		Button(.localized("Get Info"), systemImage: "info.circle") {
 			selectedInfoAppPresenting = AnyApp(base: app)
 		}
+		.accessibilityIdentifier("library.context.info")
 	}
 	
 	@ViewBuilder
@@ -200,7 +203,7 @@ extension LibraryCellView {
 			}
 			Button(.localized("Install"), systemImage: "square.and.arrow.down") {
 				selectedInstallAppPresenting = AnyApp(base: app)
-			}
+			}.accessibilityIdentifier("library.context.install")
 			Button(.localized("Re-sign"), systemImage: "signature") {
 				selectedSigningAppPresenting = AnyApp(base: app)
 			}
@@ -211,9 +214,10 @@ extension LibraryCellView {
             if detectedSignature {
                 Button(.localized("Install"), systemImage: "square.and.arrow.down") {
                     selectedInstallAppPresenting = AnyApp(base: app)
-                }
+                }.accessibilityIdentifier("library.context.install")
             }
             Button(.localized("Sign"), systemImage:"signature") { selectedSigningAppPresenting = AnyApp(base:app) }
+                .accessibilityIdentifier("library.context.sign")
             Button(.localized("Export"), systemImage:"square.and.arrow.up") { selectedInstallAppPresenting = AnyApp(base:app,archive:true) }
 		}
 	}

@@ -48,7 +48,7 @@ struct DiagnosticsView: View {
 			Section {
 				Toggle(TaskWords.text("Errors and interruptions only"), isOn: Binding(get: { filter.errorsOnly }, set: {
 					filter.errorsOnly = $0; reload()
-				}))
+				})).accessibilityIdentifier("diagnostics.errors")
 				TextField(TaskWords.text("Task UUID (optional)"), text: $query)
 					.textInputAutocapitalization(.never).autocorrectionDisabled()
 					.onSubmit { applyQuery() }
@@ -78,7 +78,7 @@ struct DiagnosticsView: View {
 		}
 		.navigationTitle(TaskWords.text("Task diagnostics"))
 		.onAppear { reload() }
-		.toolbar { Button { reload() } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel(TaskWords.text("Refresh")) }
+		.toolbar { Button { reload() } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel(TaskWords.text("Refresh")).accessibilityIdentifier("diagnostics.refresh") }
 		.confirmationDialog(TaskWords.text(newLimit == nil ? "Delete matching log events?" : "Reduce retention and evict old segments?"),
 							isPresented: $confirming, titleVisibility: .visible) {
 			Button(TaskWords.text("Confirm"), role: .destructive) {

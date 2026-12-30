@@ -17,11 +17,11 @@ struct SnapshotContentsView: View {
                     Button("Previous") {
                         guard !previous.isEmpty else { return }
                         cursor = previous.removeLast(); pageNumber -= 1
-                    }.disabled(previous.isEmpty || working).buttonStyle(.borderless)
-                    Spacer(); Text(verbatim:"\(pageNumber)").monospacedDigit().accessibilityLabel("Page")
+                    }.disabled(previous.isEmpty || working).buttonStyle(.borderless).accessibilityIdentifier("snapshot.previous")
+                    Spacer(); Text(verbatim:"\(pageNumber)").monospacedDigit().accessibilityLabel("Page").accessibilityValue(Text(verbatim:"\(pageNumber)")).accessibilityIdentifier("snapshot.page")
                     Spacer()
                     Button("Next") { guard let next else { return }; previous.append(cursor); cursor=next; pageNumber += 1 }
-                        .disabled(next == nil || working).buttonStyle(.borderless)
+                        .disabled(next == nil || working).buttonStyle(.borderless).accessibilityIdentifier("snapshot.next")
                 }
                 if working { ProgressView() }
                 if let failure { Text(verbatim:failure).foregroundStyle(.secondary) }
@@ -33,7 +33,7 @@ struct SnapshotContentsView: View {
                         Text(verbatim:ByteCountFormatter.string(fromByteCount:Int64(clamping:row.size),countStyle:.file))
                             .font(.caption).foregroundStyle(.secondary)
                     } } icon: { Image(systemName:row.symbol) }
-                }
+                }.accessibilityIdentifier("snapshot.entry")
             }
         }
         .navigationTitle("Package Contents")

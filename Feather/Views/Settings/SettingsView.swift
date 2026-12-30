@@ -82,13 +82,13 @@ struct SettingsView: View {
 					}
 					NavigationLink(destination: DiagnosticsView()) {
 						Label(TaskWords.text("Task diagnostics"), systemImage: "list.bullet.rectangle")
-					}
+					}.accessibilityIdentifier("settings.diagnostics")
 					NavigationLink(destination: StorageDashboardView()) {
 						Label("Storage management", systemImage: "internaldrive")
-					}
+					}.accessibilityIdentifier("settings.storage")
 					NavigationLink(destination: JobHistoryView()) {
 						Label(TaskWords.text("Tasks"), systemImage: "list.bullet")
-					}
+					}.accessibilityIdentifier("settings.jobs")
 					NavigationLink(destination: ArchiveView()) {
 						Label(.localized("Archive & Compression"), systemImage: "archivebox")
 					}

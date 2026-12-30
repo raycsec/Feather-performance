@@ -31,16 +31,19 @@ extension ImportInspection {
 
 struct LibraryEvidenceView: View {
 	let uuid: String?
-	@State private var evidence: LibrarySignatureEvidence = .unknown
+	@State private var evidence: LibrarySignatureEvidence?
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 5) {
-			Label(evidence.heading, systemImage: "doc.text.magnifyingglass").font(.subheadline.weight(.medium))
-			Text(verbatim: evidence.explanation).font(.footnote).foregroundStyle(.secondary)
+			if let evidence {
+				Label(evidence.heading, systemImage: "doc.text.magnifyingglass").font(.subheadline.weight(.medium))
+				.accessibilityIdentifier("library.evidence.\(evidence.rawValue)")
+				Text(verbatim: evidence.explanation).font(.footnote).foregroundStyle(.secondary)
+			} else { ProgressView() }
 		}
 		.task(id: uuid) {
 			let id = uuid
-			evidence = .unknown
+			evidence = nil
 			let answer = await Task.detached(priority: .utility) {
 				ImportInspection.displayEvidence(id, candidate: ImportInspection.hasHint(id))
 			}.value
