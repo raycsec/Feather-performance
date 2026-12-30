@@ -41,6 +41,10 @@ private func allocation(_ path: URL) throws -> UInt64 {
         try write(cas.appendingPathComponent("objects/00/unknown"),count:47)
         try write(cas.appendingPathComponent("objects/01/"+String(repeating:"1",count:64)),count:123) // writable => unverified
         try write(v.appendingPathComponent("catalog-v1/rows"),count:80)
+        let checkpoint=cas.appendingPathComponent(".resume-v1")
+        let cpReceipt=checkpoint.appendingPathComponent("receipt")
+        try write(cpReceipt,count:232);try fm.setAttributes([.posixPermissions:0o400],ofItemAtPath:cpReceipt.path)
+        try fm.linkItem(at:obj,to:checkpoint.appendingPathComponent(String(repeating:"0",count:64)))
         try write(v.appendingPathComponent("catalog-v1/not-index"),count:11)
 		let refs = v.appendingPathComponent("refs")
 		try fm.createDirectory(at: refs, withIntermediateDirectories: true)
@@ -87,7 +91,7 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		try check(report[.unknownLibrary].logical==181,"unrecognized catalog/object and writable representations classified separately")
 		let objectAllocation = try allocation(obj)
 		try check(report[.objects].allocated == objectAllocation && report[.objects].logical == 200_000, "CAS object allocated once")
-		try check(report[.metadata].logical == 252 && report[.metadata].paths == 3, "hardlink refs and unexpected nested data excluded")
+		try check(report[.metadata].logical == 484 && report[.metadata].paths == 4, "hardlink refs and unexpected nested data excluded")
 		try check(report[.oldImports].logical == 200_000 && report[.oldImports].allocated == 0,
 		          "hardlinks preserve logical view, do not rebill blocks; no symlink traversal")
 		try check(report[.exports].logical == sparseSize && report[.exports].allocated == (try allocation(exported)),

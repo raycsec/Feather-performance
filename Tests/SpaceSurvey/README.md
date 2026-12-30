@@ -28,3 +28,6 @@ The private URLSession handoff inbox is counted as its own read-only category, n
 | Unmanaged/external data | No established authority | Do not scan all of Documents, the device, providers, app contents or the Keychain to infer classifications. No path supplied by a receipt authorizes deletion. |
 
 `st_blocks*512` counts file allocation, not APFS extent exclusivity. Estimates are point-in-time. Cleanup reports observed change in provider/category use separately from global free-volume change: concurrent writes, compression, APFS snapshots/clones and asynchronous provider eviction can prevent, delay or even reverse the apparent space gain.
+
+
+**Interrupted import member checkpoint:** one private sealed retry slot may retain references to 8–512 MiB of verified logical payload, additionally limited to one eighth of available space. References in the checkpoint do not duplicate the object pool and are **not** counted as additional physical allocation. Explicit inspection can retire a 24-hour-old/low-space checkpoint per engine policy; a busy lease is unavailable, not zero. Manual discard is bound to the exact inspected generation, refuses replacement/running work, and does not delete library versions. The retained logical byte estimate must never be advertised as released disk space.

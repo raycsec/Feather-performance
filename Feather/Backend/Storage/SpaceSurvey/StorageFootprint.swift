@@ -130,14 +130,18 @@ struct StorageFootprintScan {
             let b=Array(n.utf8)
             return b.count==2 && b[0]==48 && ((48...57).contains(b[1]) || (97...102).contains(b[1]))
         }
+        var needsUnknownPass=false
         for canonical in [true,false] {
+            if !canonical && !needsUnknownPass {break}
             let ok=try Self.children(pool){part in
                 try check()
                 guard validShard(part) else {
+                    needsUnknownPass=true
                     if !canonical{try descend(pool,part,region:.unknownLibrary)};return
                 }
                 let d=openat(pool,part,Self.flags)
                 guard d>=0 else {
+                    needsUnknownPass=true
                     if !canonical{try descend(pool,part,region:.unknownLibrary)}
                     if errno != ENOENT{incomplete(.objects)};return
                 }
@@ -151,6 +155,7 @@ struct StorageFootprintScan {
                         b.allSatisfy{(48...57).contains($0)||(97...102).contains($0)} &&
                         s.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG) && s.st_mode & 0o222==0 && s.st_size>0 && s.st_size<=1<<20
                     if canonical && good {account(s,.objects)}
+                    if !good{needsUnknownPass=true}
                     if !canonical && !good {try descend(d,n,region:.unknownLibrary)}
                 }
                 if !done{incomplete(.objects)}
@@ -165,6 +170,19 @@ struct StorageFootprintScan {
 		// Canonical physical pool only, one path per digest. Never traverse
 		// refs, rollback hardlinks, trash or partially published transactions.
 		try objects(c)
+        // The checkpoint's digest-named links are pins on existing canonical
+        // objects, not a second pool. Only its small sealed descriptor adds a file.
+        for group in [".resume-v1",".resume-build-v1"] {
+            let d=openat(c,group,Self.flags)
+            guard d>=0 else {if errno != ENOENT{incomplete(.metadata)};continue}
+            defer{_=close(d)}
+            var st=stat()
+            if fstatat(d,"receipt",&st,AT_SYMLINK_NOFOLLOW)==0,
+               st.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG),st.st_nlink==1 {
+                let bounded=st.st_size>=200 && st.st_size<=200+512*32 && (st.st_size-200)%32==0
+                account(st,bounded && st.st_mode & 0o222==0 ? .metadata : .unknownLibrary)
+            }
+        }
 		try descend(c, "hints", region: .metadata)
 		let ok = try Self.children(c) { version in
 			try check()

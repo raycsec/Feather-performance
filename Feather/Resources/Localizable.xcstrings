@@ -1,6 +1,13 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Observed object pool allocation decrease" : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "对象池观测到的分配空间减少量" } } } },
+    "Interrupted import checkpoint": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "中断导入的重试检查点"}}}},
+    "Review retry checkpoint": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "检查重试用的检查点"}}}},
+    "Checkpoint logical coverage": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "检查点覆盖的逻辑字节数"}}}},
+    "One private checkpoint can retain verified member data for retry with the same original. References are not another payload copy. During maintenance, a checkpoint older than 24 hours or under low disk space expires automatically. Discarding it never removes a library version and may free no disk blocks.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "一个私有检查点可保留已验证的成员数据，供使用同一原文件重试。引用不等于再存一份内容。维护检查时，超过 24 小时或磁盘空间不足的检查点会自动过期。丢弃它不会移除资料库版本，也不一定释放磁盘块。"}}}},
+    "Discard only the reviewed checkpoint? It can speed up a retry with the same original file. Its logical coverage is not guaranteed reclaimable space.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "仅丢弃刚刚检查的检查点？它可加快同一原文件的重试，已覆盖的逻辑字节数不代表可回收空间。"}}}},
+    "No retry checkpoint is available.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "目前没有可用的重试检查点。"}}}},
     "Open retained version in Files": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "在「文件」中打开保留的版本"}}}},
     "This Files folder could not be opened.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "无法打开这个「文件」目录。"}}}},
     "Saved exports are your documents in Files → Feather → Archives. They are not automatically cleared.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "导出的 IPA 是你的文档，位于「文件」→ Feather → Archives，不会自动清理。"}}}},
