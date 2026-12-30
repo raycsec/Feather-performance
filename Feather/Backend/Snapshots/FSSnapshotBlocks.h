@@ -86,9 +86,7 @@ static int restore_block(Job *j,size_t k){
     for(uint64_t i=0;i<c;i++){Byte key[32];uint64_t off=0,len=0;
         if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||(!j->catalog_add&&!reference(j,key,0)))return fail(j,EBADMSG);
         if(j->op!=FS_GC){
-            if(!j->loaded_n||memcmp(j->loaded,key,32)){
-                if(!load_obj(j,key,j->base,&j->loaded_n))return 0;
-                memcpy(j->loaded,key,32);}
+            if(!load_obj(j,key,j->base,&j->loaded_n))return 0;
             if(off+len>j->loaded_n)return fail(j,EBADMSG);
             memcpy(j->original+done,j->base+off,(size_t)len);}
         done+=(size_t)len;

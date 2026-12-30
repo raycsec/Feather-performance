@@ -14,7 +14,7 @@ typedef struct {
     uint32_t type,mode,pathlen,linklen;
     Byte body_hash[32];
 } CatRow;
-typedef struct {int dir,rows,offsets,map;CatHead h;} Catalog;
+typedef struct {int dir,rows,offsets,map,checks;CatHead h;} Catalog;
 typedef struct {CatRow h;char path[CAT_PATH],link[PATH_MAX+1];} RowData;
 static int preadn(int fd,void *buf,size_t n,uint64_t off){
     if(off>INT64_MAX-n)return 0;
@@ -25,13 +25,14 @@ static int cat_file(int dir,const char *name,int flags){
     int fd=openat(dir,name,flags,0600);if(fd<0)return -1;
     struct stat s;if(fstat(fd,&s)||!S_ISREG(s.st_mode)){close(fd);errno=EBADMSG;return -1;}return fd;
 }
-static void cat_init(Catalog *c){memset(c,0,sizeof(*c));c->dir=c->rows=c->offsets=c->map=-1;}
+static void cat_init(Catalog *c){memset(c,0,sizeof(*c));c->dir=c->rows=c->offsets=c->map=c->checks=-1;}
 static void cat_close(Catalog *c){if(c->dir>=0)close(c->dir);if(c->rows>=0)close(c->rows);
     if(c->offsets>=0)close(c->offsets);
     if(c->map>=0)close(c->map);
+    if(c->checks>=0)close(c->checks);
     cat_init(c);}
 static int cat_identity(int v,const char *uuid,CatHead *h){
-    memset(h,0,sizeof(*h));memcpy(h->magic,"FCAT01",7);memcpy(h->uuid,uuid,36);
+    memset(h,0,sizeof(*h));memcpy(h->magic,"FCAT02",7);memcpy(h->uuid,uuid,36);
     struct stat s;if(fstatat(v,"manifest",&s,AT_SYMLINK_NOFOLLOW)||!S_ISREG(s.st_mode)||s.st_size<52)return EBADMSG;
     h->dev=s.st_dev;h->ino=s.st_ino;h->size=(uint64_t)s.st_size;h->sec=(uint64_t)MT(s).tv_sec;h->ns=MT(s).tv_nsec;
     h->csec=(uint64_t)CT(s).tv_sec;h->cns=CT(s).tv_nsec;
@@ -59,6 +60,18 @@ static int cat_add(void *ctx,const char *full,char type,uint64_t mode,int64_t mt
        !writen(c->rows,h,32)||!writen(c->offsets,&off,8)||pwrite(c->map,&head,8,(off_t)bucket*8)!=8)return errno?errno:EIO;
     c->h.count++;c->h.rowbytes+=sizeof(r)+r.pathlen+r.linklen+32;return 0;
 }
+// Verify only the touched 4 KiB bucket page when looking up a path. A
+// legitimate miss must not rebuild or sequentially scan a multi-GB manifest.
+static int bucket_page(Catalog *c,uint64_t offset,int writing,uint64_t index,uint64_t *head){
+    Byte page[4096],stored[32],actual[32];uint64_t size=c->h.buckets*8-offset;
+    if(size>sizeof(page))size=sizeof(page);
+    if(!preadn(c->map,page,(size_t)size,offset))return EBADMSG;
+    Hash h;hinit(&h);hadd(&h,c->h.seal,32);hadd(&h,&offset,sizeof(offset));hadd(&h,page,(size_t)size);hend(&h,actual);
+    if(writing)return writen(c->checks,actual,32)?0:(errno?errno:EIO);
+    if(!preadn(c->checks,stored,32,(offset/sizeof(page))*32)||memcmp(stored,actual,32))return EBADMSG;
+    if(index<offset||index-offset>size-8)return EBADMSG;
+    memcpy(head,page+index-offset,8);return 0;
+}
 static int cat_build(Job *j,int version,const char *uuid,const CatHead *source){
     Catalog c;cat_init(&c);c.h=*source;
     // Power-of-two buckets, estimated from manifest length. Maximum 4 MiB
@@ -67,13 +80,14 @@ static int cat_build(Job *j,int version,const char *uuid,const CatHead *source){
     if(!room(j,version,4096))return j->err;
     if(!erase(version,CAT_TMP,0)||mkdirat(version,CAT_TMP,0700))return errno;
     int e=0;c.dir=openat(version,CAT_TMP,DF);
-    if(c.dir<0||(c.rows=cat_file(c.dir,"rows",WF))<0||(c.offsets=cat_file(c.dir,"offsets",WF))<0||
+    if(c.dir<0||(c.rows=cat_file(c.dir,"rows",WF))<0||(c.offsets=cat_file(c.dir,"offsets",WF))<0||(c.checks=cat_file(c.dir,"bucket-checks",WF))<0||
         (c.map=cat_file(c.dir,"buckets",O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW|O_CLOEXEC))<0||
         ftruncate(c.map,(off_t)c.h.buckets*8))e=errno;
     if(!e){j->catalog_add=cat_add;j->catalog_ctx=&c;j->op=FS_GC;
         memset(j->s,0,sizeof(*j->s));if(!replay(j,version,-1,uuid))e=j->err;
         close_stream(j);j->catalog_add=NULL;j->catalog_ctx=NULL;}
     if(!e){CatHead later;e=cat_identity(version,uuid,&later);if(!e&&memcmp(&later,source,offsetof(CatHead,count)))e=ESTALE;}
+    for(uint64_t off=0;!e&&off<c.h.buckets*8;off+=4096)e=bucket_page(&c,off,1,0,NULL);
     if(!e){sha(&c.h,offsetof(CatHead,checksum),c.h.checksum);
         int f=cat_file(c.dir,"head",WF);if(f<0)e=errno;
         else{if(!writen(f,&c.h,sizeof(c.h)))e=errno;close(f);}}
@@ -89,7 +103,7 @@ static int cat_open(int v,Catalog *c,const CatHead *src){
     int ok=readn(f,&c->h,sizeof(c->h));close(f);Byte hash[32];sha(&c->h,offsetof(CatHead,checksum),hash);
     if(!ok||memcmp(hash,c->h.checksum,32)||memcmp(src,&c->h,offsetof(CatHead,count))||!c->h.buckets||
         c->h.buckets>524288||(c->h.buckets&(c->h.buckets-1))||c->h.count>INT64_MAX/8||c->h.rowbytes>INT64_MAX)return EBADMSG;
-    if((c->rows=cat_file(c->dir,"rows",RF))<0||(c->offsets=cat_file(c->dir,"offsets",RF))<0||(c->map=cat_file(c->dir,"buckets",RF))<0)return errno;
+    if((c->rows=cat_file(c->dir,"rows",RF))<0||(c->offsets=cat_file(c->dir,"offsets",RF))<0||(c->checks=cat_file(c->dir,"bucket-checks",RF))<0||(c->map=cat_file(c->dir,"buckets",RF))<0)return errno;
     struct stat a,b,d;if(fstat(c->rows,&a)||fstat(c->offsets,&b)||fstat(c->map,&d))return errno;
     return (uint64_t)a.st_size==c->h.rowbytes&&(uint64_t)b.st_size==8*c->h.count&&(uint64_t)d.st_size==8*c->h.buckets?0:EBADMSG;
 }
@@ -128,12 +142,12 @@ static int inspect_row(Job *j,int version,Catalog *c,Query *q,RowData *r){
 }
 static int query_cat(Job *j,int v,Catalog *c,Query *q,int *retry){
     RowData r;char seal[65];hex(c->h.seal,seal);int e=0;
-    if(q->path){uint64_t head=0;if(!preadn(c->map,&head,8,cat_bucket(c,q->path)*8)){*retry=1;return EBADMSG;}
+    if(q->path){uint64_t head=0,i=cat_bucket(c,q->path)*8;if(bucket_page(c,i/4096*4096,0,i,&head)){*retry=1;return EBADMSG;}
         while(head){if(!running(j))return j->err;
             if((e=cat_row(c,head-1,&r))!=0){*retry=1;return e;}
             if(!strcmp(r.path,q->path))return inspect_row(j,v,c,q,&r);
             head=r.h.prev;}
-        *retry=1;return ENOENT;
+        return ENOENT;
     }
     if(q->generation&&strcmp(q->generation,seal))return ESTALE;
     if(q->ord>c->h.count)return EINVAL;

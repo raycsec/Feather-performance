@@ -44,7 +44,7 @@ static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;
 static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
 typedef unsigned char Byte;
 typedef struct {
-    int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16];
+    int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16]; struct stat cached;
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
@@ -115,12 +115,22 @@ static int erase(int parent,const char *name,int depth){
 }
 static int shard(Job *j,const Byte key[32],int create){int i=key[0]>>4,d=j->shards[i];
     if(d<0){char n[3];snprintf(n,sizeof(n),"%02x",i);d=create?mk(j->objects,n):openat(j->objects,n,DF);j->shards[i]=d;}return d;}
+static int same_marker(struct stat a,struct stat b){
+    return a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_mode==b.st_mode&&a.st_size==b.st_size&&
+        CT(a).tv_sec==CT(b).tv_sec&&CT(a).tv_nsec==CT(b).tv_nsec&&MT(a).tv_sec==MT(b).tv_sec&&MT(a).tv_nsec==MT(b).tv_nsec;
+}
 static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
     char name[65];hex(key,name);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
+    struct stat prior;
+    if(p==j->base&&j->loaded_n&&!memcmp(key,j->loaded,32)&&
+       !fstatat(dir,name,&prior,AT_SYMLINK_NOFOLLOW)&&same_marker(prior,j->cached)){*n=j->loaded_n;return 1;}
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
     struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
     if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
     if(ok){Byte real[32];sha(p,*n,real);ok=!memcmp(real,key,32);}
+    struct stat after;
+    if(ok)ok=!fstat(fd,&after)&&same_marker(s,after);
+    if(ok&&p==j->base){j->cached=after;memcpy(j->loaded,key,32);j->loaded_n=*n;}
     close(fd);return ok||fail(j,EBADMSG);
 }
 static int reference(Job *j,const Byte key[32],int create){

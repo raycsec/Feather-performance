@@ -27,10 +27,6 @@ static int meta_io(Job *j,Meta *m){
         u64(j,&m->bns)&&u64(j,&m->protection)&&((m->mode<=07777&&m->uid==geteuid()&&m->gid==getegid()&&
         m->ns<1000000000&&m->bns<1000000000)||fail(j,EBADMSG));
 }
-static int stable(struct stat a,struct stat b){
-    return a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_mode==b.st_mode&&a.st_size==b.st_size&&
-        CT(a).tv_sec==CT(b).tv_sec&&CT(a).tv_nsec==CT(b).tv_nsec&&MT(a).tv_sec==MT(b).tv_sec&&MT(a).tv_nsec==MT(b).tv_nsec;
-}
 static int set_meta(Job *j,int fd,int parent,const char *name,char type,Meta *m){
     struct timespec t[2]={{.tv_nsec=UTIME_OMIT},{.tv_sec=(time_t)m->sec,.tv_nsec=(long)m->ns}};
     if(type=='L'){
@@ -75,7 +71,7 @@ static int audit_check(Job *j,int parent,int type,int depth){
     if(depth>DEPTH||!(type=='D'||type=='F'||type=='L'))return fail(j,EBADMSG);
     int n=fgetc(j->audit);char name[256];struct stat before,now;
     if(n<=0||fread(name,1,(size_t)n,j->audit)!=(size_t)n||fread(&before,sizeof(before),1,j->audit)!=1)return fail(j,EIO);
-    name[n]=0;if(!component(name)||fstatat(parent,name,&now,AT_SYMLINK_NOFOLLOW)||!stable(before,now))return fail(j,ESTALE);
+    name[n]=0;if(!component(name)||fstatat(parent,name,&now,AT_SYMLINK_NOFOLLOW)||!same_marker(before,now))return fail(j,ESTALE);
     if(type=='D'){int d=openat(parent,name,DF);if(d<0)return fail(j,errno);
         int ok=1,c;while((c=fgetc(j->audit))!='E'){if(!(ok=audit_check(j,d,c,depth+1)))break;}close(d);
         if(!ok)return 0;}
@@ -107,7 +103,7 @@ static int capture_node(Job *j,int parent,char *name,int depth){
     if(fd<0)return fail(j,errno);
 #endif
     if(type!='L'&&fd<0)return fail(j,errno);
-    int ok=1;if(fd>=0&&(fstat(fd,&after)||!stable(s,after)))ok=fail(j,ESTALE);
+    int ok=1;if(fd>=0&&(fstat(fd,&after)||!same_marker(s,after)))ok=fail(j,ESTALE);
     Meta m={0};if(ok)ok=metadata(j,fd,parent,name,s,&m)&&raw(j,&type,1)&&word(j,name,256)&&meta_io(j,&m);
     if(ok)ok=audit_note(j,type,name,&s);
 #ifdef __APPLE__
@@ -130,7 +126,7 @@ static int capture_node(Job *j,int parent,char *name,int depth){
         if(k<=0||k>=PATH_MAX)ok=fail(j,ENOTSUP);
         else{target[k]=0;ok=safe_target(target)?word(j,target,sizeof(target)):fail(j,ENOTSUP);}
     }
-    if(ok&&(fstatat(parent,name,&after,AT_SYMLINK_NOFOLLOW)||!stable(s,after)))ok=fail(j,ESTALE);
+    if(ok&&(fstatat(parent,name,&after,AT_SYMLINK_NOFOLLOW)||!same_marker(s,after)))ok=fail(j,ESTALE);
     if(fd>=0)close(fd);
     return ok&&!j->err;
 }
