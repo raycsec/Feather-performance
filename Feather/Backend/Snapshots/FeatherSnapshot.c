@@ -40,6 +40,8 @@ typedef SHA256_CTX Hash;
 #define CT(s) ((s).st_ctim)
 #endif
 
+size_t fs_snapshot_stats_size(void){return sizeof(FSSnapshotStats);}
+
 enum { BLOCK=1024*1024, DEPTH=96, MAXSPAN=96, RESERVE=32*1024*1024 };
 static const int DF=O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC;
 static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;

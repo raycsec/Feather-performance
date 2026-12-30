@@ -10,6 +10,8 @@ typedef struct {
     char manifest_sha256[65], app_name[256];
     uint64_t new_stored_bytes; /* actual representation bytes, excluding allocation rounding */
 } FSSnapshotStats;
+/* Guard foreign-language ABI mirrors before passing a caller-owned output buffer. */
+size_t fs_snapshot_stats_size(void);
 enum { FS_CAPTURE=1, FS_RESTORE, FS_VALIDATE, FS_DELETE, FS_GC, FS_EXISTS, FS_STREAM };
 /* Positive errno on failure. Capture needs a private, quiescent .app.
  * Restore publishes a new .app within an existing private directory. */

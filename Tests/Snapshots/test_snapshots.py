@@ -26,6 +26,8 @@ class Stats(C.Structure):
         ('seal',C.c_char * 65),('app_name',C.c_char * 256),('new_stored_bytes',U)]
 def lib_at(path):
     lib = C.CDLL(str(path))
+    lib.fs_snapshot_stats_size.argtypes=[];lib.fs_snapshot_stats_size.restype=C.c_size_t
+    assert C.sizeof(Stats)==lib.fs_snapshot_stats_size(), "stale foreign-function output buffer layout"
     lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,P,P,P,C.POINTER(Stats)]
     return lib
 def build(path):

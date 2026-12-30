@@ -6,7 +6,10 @@ lib = C.CDLL(sys.argv[1])
 base = pathlib.Path(sys.argv[2]); store = base/"cas"; dest = base/"out"; dest.mkdir()
 enc = os.fsencode
 class Stats(C.Structure):
-    _fields_ = [(x,C.c_uint64) for x in ["logical","new","entries","manifest"]] + [("seal",C.c_char*65),("name",C.c_char*256)]
+    _fields_ = [(x,C.c_uint64) for x in ["logical","new","entries","manifest"]] + [("seal",C.c_char*65),("name",C.c_char*256),("stored",C.c_uint64)]
+lib.fs_snapshot_stats_size.argtypes=[]
+lib.fs_snapshot_stats_size.restype=C.c_size_t
+assert C.sizeof(Stats)==lib.fs_snapshot_stats_size(), "stale foreign-function output buffer layout"
 Stop = C.CFUNCTYPE(C.c_int, C.c_void_p)
 Tick = C.CFUNCTYPE(None, C.c_void_p, C.c_int64, C.c_int64)
 lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,Stop,Tick,C.c_void_p,C.POINTER(Stats)]
