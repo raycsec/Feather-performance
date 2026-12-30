@@ -31,6 +31,14 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 		}
 		let good = job(a, phase: "Downloading", status: .running)
 		let bad = job(b, phase: explicitSecret, status: .failed)
+		var counted=good
+		counted.archiveReuse=ArchiveReuseFacts(inflated:271,resumed:95,members:3)
+		let factsEvent=DiagnosticEvent(.archiveFacts,record:counted), encoded=try JSONEncoder().encode(factsEvent)
+		let durableFacts=try JSONDecoder().decode(DiagnosticEvent.self,from:encoded)
+		try check(durableFacts.archiveReuse==counted.archiveReuse && durableFacts.unitsPerSecond==nil && durableFacts.current==good.current,
+		          "archive facts never masquerade as transfer speed")
+		try check(!String(decoding:encoded,as:UTF8.self).contains(explicitSecret),"facts carried filename/secret")
+		try check(DiagnosticEvent(.sample,record:counted,rate:7).archiveReuse==nil,"facts should not repeat on per-byte samples")
 		let ring = DiagnosticRing(root: folder, limit: 5_000_000)
 		try ring.append([DiagnosticEvent(.started, record: good)])
 		// Real fsync/rename and bounded segment rollover; no byte-count model.
