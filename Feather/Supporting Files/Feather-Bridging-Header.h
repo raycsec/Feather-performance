@@ -5,6 +5,7 @@
 #include "MachOUtils.h"
 #include "iconPoc.h"
 #include "FeatherArchiveIO.h"
+#include "FARStreamWriter.h"
 
 #include "FPSignaturePresence.h"
 #include "BundleExtents.h"
