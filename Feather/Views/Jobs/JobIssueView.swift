@@ -30,11 +30,3 @@ struct JobIssueView: View {
 		}
 	}
 }
-
-extension JobRecord {
-	var visibleIssue: JobIssue? {
-		let fallback: DiagnosticReason
-		switch status { case .failed: fallback = .workerFailed; case .interrupted: fallback = .interrupted; default: return nil }
-		return JobIssue(id: id, phase: TaskPhase(rawValue: stage), reason: terminalReason ?? fallback)
-	}
-}

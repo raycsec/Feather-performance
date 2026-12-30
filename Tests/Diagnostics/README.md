@@ -44,3 +44,12 @@ Run `bash Tests/Diagnostics/run.sh` with Swift 5.9+ on Ubuntu or macOS; this
 exercises the actual production store on synthetic data, not an event-count
 estimate. On a device check Files provider access, locking, VoiceOver, selective
 deletion, system share cancellation, disk-full behavior and relaunch separately.
+
+`Tests/ArchiveIO/run.sh` additionally feeds 7 synthetic ZIP64 inputs through
+the production C/Swift reader: missing/multiple main app, unexpected wrapper,
+missing/empty Info.plist, failed CRC, and a real destination-capacity preflight
+forced by a reserve larger than the volume. It checks the result after journal
+reload, the selected task's private event, its privacy-filtered export and that
+source bytes remain unchanged. This fixture tests real ZIP64 records on small
+packages, not throughput. It does not test Apple trust decisions, removable
+volumes, denied Files grants, or system confirmation UI on a device.

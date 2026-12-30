@@ -27,4 +27,19 @@ for mode in (".leading", ".trailing", ".bottom", "compactLeading:", "compactTrai
 assert "LockScreenTask(" in widget_ui
 for file in ["SharedProgress/TaskProgress.xcstrings", "Feather/Resources/Localizable.xcstrings"]:
     json.loads((root / file).read_bytes())
+# New localized reasons live in a separate table; untranslated system locales
+# fall back to the meaningful English key. No token/raw NSError in error views.
+issue_catalog = json.loads((root / "Feather/Resources/JobIssues.xcstrings").read_bytes())
+assert issue_catalog["sourceLanguage"] == "en"
+for file in ["Feather/Backend/Diagnostics/DiagnosticReason.swift", "Feather/Views/Jobs/JobIssueView.swift",
+             "Feather/Views/Settings/Diagnostics/DiagnosticsView.swift", "Feather/Backend/Diagnostics/DiagnosticEvent.swift"]:
+    for key in re.findall(r'issueText\("([^"]+)"\)', (root / file).read_text()):
+        translation = issue_catalog["strings"][key]["localizations"]["zh-Hans"]["stringUnit"]
+        assert translation["state"] == "translated" and translation["value"].strip()
+for file in ["Feather/Views/Jobs/JobProgressViews.swift","Feather/Views/Library/Install/InstallProgressView.swift",
+             "Feather/Views/Library/SignFromFilesView.swift", "Feather/Views/Signing/SigningView.swift"]:
+    source = (root / file).read_text()
+    assert "JobIssueView(" in source and "error.localizedDescription" not in source, file
+assert "error.localizedDescription" not in (root / "Feather/Backend/Installer/InstallSession.swift").read_text()
+print("PASS: localized failure disclosure boundaries and complete Simplified Chinese issue table")
 print("PASS: static extension metadata, platform filters, target membership and UI modes")

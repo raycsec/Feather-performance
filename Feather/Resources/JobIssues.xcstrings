@@ -1012,6 +1012,28 @@
           }
         }
       }
+    },
+    "The main executable is missing or unreadable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主可执行文件缺失或不可读。"
+          }
+        }
+      }
+    },
+    "Rebuild the application and ensure the executable named by Info.plist is present in the main bundle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新构建应用，并确认 Info.plist 指定的可执行文件位于主应用包中。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

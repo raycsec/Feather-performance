@@ -28,7 +28,7 @@ extension Storage {
 	) {
 		if sourceExists(identifier) {
 			completion(nil)
-			Logger.misc.debug("ignoring \(identifier)")
+			Logger.misc.debug("Ignoring existing repository metadata.")
 			return
 		}
 		
@@ -108,7 +108,7 @@ extension Storage {
 			let count = try context.count(for: fetchRequest)
 			return count > 0
 		} catch {
-			Logger.misc.error("Error checking if repository exists: \(error)")
+			Logger.misc.error("Repository lookup failed.")
 			return false
 		}
 	}

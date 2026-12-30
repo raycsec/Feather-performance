@@ -4,7 +4,7 @@ import Foundation
 enum ImportInspection {
     static let markerName = "Feather-signature-candidate-v1"
     enum Failure: LocalizedError {
-        case invalidPayload
+        case invalidPayload, missingApp, multipleApps, unreadableInfo, missingExecutable
         var errorDescription: String? { NSLocalizedString("The package must contain exactly one readable application in Payload.", comment: "") }
     }
 
@@ -18,13 +18,15 @@ enum ImportInspection {
         }
         let urls = try fm.contentsOfDirectory(at: payload, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])
         let apps = urls.filter { $0.pathExtension.lowercased() == "app" }
-        guard apps.count == 1, let app = apps.first,
-              let v = try? app.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]),
-              v.isDirectory == true, v.isSymbolicLink != true, let bundle = Bundle(url: app),
+        guard !apps.isEmpty else { throw Failure.missingApp }
+        guard apps.count == 1 else { throw Failure.multipleApps }
+        let app = apps[0], v = try app.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard v.isDirectory == true, v.isSymbolicLink != true else { throw Failure.invalidPayload }
+        guard let bundle = Bundle(url: app),
               let id = bundle.bundleIdentifier, !id.isEmpty,
               let exe = bundle.infoDictionary?["CFBundleExecutable"] as? String,
-              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\"),
-              regularFile(app.appendingPathComponent(exe)) else { throw Failure.invalidPayload }
+              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\") else { throw Failure.unreadableInfo }
+        guard regularFile(app.appendingPathComponent(exe)) else { throw Failure.missingExecutable }
         return app
     }
 

@@ -22,6 +22,7 @@ import Foundation
 		} catch is CancellationError {
 			precondition(!fm.fileExists(atPath: cancelled.path))
 		}
+		try await ArchiveFailureFlow.run(URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true))
 		print("PASS: actual Swift async archive facade roundtrip and cancellation")
 	}
 }

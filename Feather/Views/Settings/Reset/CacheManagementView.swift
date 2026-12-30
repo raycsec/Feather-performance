@@ -28,7 +28,7 @@ struct CacheManagementView: View {
 							let url = try await store.folderURL()
 							guard let files = url.toSharedDocumentsURL() else { throw PublicPreviewCache.Failure.unavailable }
 							await UIApplication.shared.open(files)
-						} catch { message = error.localizedDescription }
+						} catch { message = (error as? PublicPreviewCache.Failure)?.errorDescription ?? JobIssue.safe(error).reason.summary }
 					}
 				} label: { Label("Open Feather Cache in Files", systemImage: "folder") }
 				LabeledContent("Managed logical size", value: text(total.logical))
@@ -96,13 +96,13 @@ struct CacheManagementView: View {
 			}
 			leased = protected
 		}
-		catch { message = error.localizedDescription }
+		catch { message = (error as? PublicPreviewCache.Failure)?.errorDescription ?? JobIssue.safe(error).reason.summary }
 	}
 	@MainActor private func perform(_ action: @escaping () async throws -> Void) {
 		guard !working else { return }
 		working = true; message = nil
 		Task {
-			do { try await action() } catch { message = error.localizedDescription }
+			do { try await action() } catch { message = (error as? PublicPreviewCache.Failure)?.errorDescription ?? JobIssue.safe(error).reason.summary }
 			await refresh(); working = false
 		}
 	}

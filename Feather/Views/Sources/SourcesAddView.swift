@@ -198,8 +198,8 @@ struct SourcesAddView: View {
 								Task { @MainActor in
 									results.append((url: url, data: repo))
 								}
-							case .failure(let error):
-								Logger.misc.error("Failed to fetch \(url): \(error.localizedDescription)")
+							case .failure:
+								Logger.misc.error("Source fetch failed.")
 							}
 							continuation.resume()
 						}

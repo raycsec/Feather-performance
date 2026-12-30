@@ -25,6 +25,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case sourceChanged
 	case missingApp
 	case multipleApps
+	case missingExecutable
 	case missingInfo
 	case invalidInfo
 	case packageLayout
@@ -66,6 +67,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .integrityMismatch: return issueText("Data failed its size or integrity check.")
 		case .sourceChanged: return issueText("The source changed while it was being read.")
 		case .missingApp: return issueText("No main application was found.")
+		case .missingExecutable: return issueText("The main executable is missing or unreadable.")
 		case .multipleApps: return issueText("More than one main application was found.")
 		case .missingInfo: return issueText("The main application has no Info.plist.")
 		case .invalidInfo: return issueText("The main application metadata is unreadable or invalid.")
@@ -109,6 +111,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .integrityMismatch: return issueText("Use a fresh, complete copy of the original. Do not install this output.")
 		case .sourceChanged: return issueText("Wait for the copy or sync to finish, then select the stable file again.")
 		case .missingApp: return issueText("Export an IPA containing one main .app directly inside Payload.")
+		case .missingExecutable: return issueText("Rebuild the application and ensure the executable named by Info.plist is present in the main bundle.")
 		case .multipleApps: return issueText("Export each application as its own IPA with one main .app in Payload.")
 		case .missingInfo: return issueText("Rebuild the app and include its Info.plist at the root of the main .app.")
 		case .invalidInfo: return issueText("Rebuild with a valid, regular Info.plist containing the bundle identifier and executable name.")
@@ -206,4 +209,12 @@ struct JobIssue: LocalizedError, Equatable {
 		self.id = id; self.phase = phase; self.reason = reason
 	}
 	static func safe(_ error: Error) -> Self { error as? Self ?? Self(reason: .failure(error)) }
+}
+
+extension JobRecord {
+	var visibleIssue: JobIssue? {
+		let fallback: DiagnosticReason
+		switch status { case .failed: fallback = .workerFailed; case .interrupted: fallback = .interrupted; default: return nil }
+		return JobIssue(id: id, phase: TaskPhase(rawValue: stage), reason: terminalReason ?? fallback)
+	}
 }

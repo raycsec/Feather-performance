@@ -121,11 +121,17 @@ struct DiagnosticsView: View {
 			}
 			if let value = event.current {
 				let counts = event.total.map { "\(value.formatted()) / \($0.formatted())" } ?? value.formatted()
+				let measured: String
+				switch event.unit {
+				case .bytes: measured = TaskWords.format("%@ bytes", counts)
+				case .items: measured = TaskWords.format("%@ items", counts)
+				default: measured = counts
+				}
 				if let total = event.total, total > 0, value >= 0, value <= total {
 					let percent = TaskWords.percent(Double(value) / Double(total))
-					Text(verbatim: event.unit == .percent ? percent : counts + " " + (event.unit?.rawValue ?? "") + " · " + percent)
+					Text(verbatim: event.unit == .percent ? percent : measured + " · " + percent)
 						.font(.caption)
-				} else { Text(verbatim: counts + " " + (event.unit?.rawValue ?? "")).font(.caption) }
+				} else { Text(verbatim: measured).font(.caption) }
 			}
 			if let reason = event.reason {
 				if event.isError {
@@ -152,7 +158,8 @@ struct DiagnosticsView: View {
 				if unit == .percent, let total = event.total, total > 0 {
 					Text(verbatim: TaskWords.percent(speed / Double(total)) + "/s").font(.caption)
 				} else {
-					Text(verbatim: "\(speed.formatted(.number.precision(.fractionLength(1)))) \(unit.rawValue)/s").font(.caption)
+					let n = speed.formatted(.number.precision(.fractionLength(1)))
+					Text(verbatim: unit == .items ? TaskWords.format("%@ items/s", n) : TaskWords.format("%@/s", TaskWords.format("%@ bytes", n))).font(.caption)
 				}
 			}
 		}
@@ -199,11 +206,16 @@ struct DiagnosticsView: View {
 	}
 
 	private func export(_ filter: DiagnosticFilter, folder: URL) async {
-		guard folder.startAccessingSecurityScopedResource() else { problem = DiagnosticReason.notWritable.summary; return }
+		let scoped = folder.startAccessingSecurityScopedResource()
+		let full = includeLocal; includeLocal = false
 		do {
-			let file = try await store.export(filter, to: folder, includeLocal: includeLocal)
-			share = DiagnosticShare(file: file, folder: folder)
-		} catch { folder.stopAccessingSecurityScopedResource(); problem = JobIssue.safe(error).reason.summary }
+			let file = try await store.export(filter, to: folder, includeLocal: full)
+			share = DiagnosticShare(file: file, scopedFolder: scoped ? folder : nil)
+		} catch {
+			if scoped { folder.stopAccessingSecurityScopedResource() }
+			let cause = JobIssue.safe(error).reason
+			problem = [cause.summary, cause.nextStep].compactMap { $0 }.joined(separator: " ")
+		}
 	}
 }
 
@@ -211,9 +223,9 @@ struct DiagnosticsView: View {
 /// provider grant after the system share sheet is dismissed, not before sharing.
 private final class DiagnosticShare: Identifiable {
 	let id = UUID()
-	let file: URL, folder: URL
-	init(file: URL, folder: URL) { self.file = file; self.folder = folder }
-	deinit { folder.stopAccessingSecurityScopedResource() }
+	let file: URL, scopedFolder: URL?
+	init(file: URL, scopedFolder: URL?) { self.file = file; self.scopedFolder = scopedFolder }
+	deinit { scopedFolder?.stopAccessingSecurityScopedResource() }
 }
 private struct DiagnosticShareSheet: UIViewControllerRepresentable {
 	let url: URL

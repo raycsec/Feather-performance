@@ -42,7 +42,7 @@ struct SnapshotContentsView: View {
             do {
                 let batch=try await BundleSnapshots.shared.page(version:version,cursor:cursor,limit:64)
                 try Task.checkCancellation();rows=batch.entries;next=batch.next
-            } catch { if !Task.isCancelled { failure=error.localizedDescription } }
+            } catch { if !Task.isCancelled { failure=JobIssue.safe(error).reason.summary } }
             if !Task.isCancelled { working=false }
         }
     }
@@ -84,6 +84,6 @@ private struct SnapshotItemView: View {
                       let text=String(data:data.prefix(4096),encoding:.utf8) {
                 preview=String(text.prefix(1500))
             } else { preview = "\(data.count) bytes verified.\n" + data.prefix(32).map { String(format:"%02x",$0) }.joined(separator:" ") }
-        } catch { preview=error.localizedDescription }
+        } catch { preview=JobIssue.safe(error).reason.summary }
     }
 }

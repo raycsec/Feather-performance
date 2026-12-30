@@ -123,7 +123,7 @@ final class JobDiagnostics: @unchecked Sendable {
 			let output = dir.appendingPathComponent(name + ".jsonl")
 			let temporary = dir.appendingPathComponent("." + name + ".partial")
 			let fd = open(temporary.path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0o600)
-			guard fd >= 0 else { throw DiagnosticError.inaccessible }
+			guard fd >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
 			let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
 			do {
 				for n in plan.segments {

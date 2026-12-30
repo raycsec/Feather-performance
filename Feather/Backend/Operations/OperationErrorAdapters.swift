@@ -38,7 +38,15 @@ extension LibraryPayload.Problem: DiagnosticReasonProviding {
 	}
 }
 extension ImportInspection.Failure: DiagnosticReasonProviding {
-	var diagnosticReason: DiagnosticReason { .invalidInfo }
+	var diagnosticReason: DiagnosticReason {
+		switch self {
+		case .invalidPayload: return .packageLayout
+		case .missingApp: return .missingApp
+		case .multipleApps: return .multipleApps
+		case .unreadableInfo: return .invalidInfo
+		case .missingExecutable: return .missingExecutable
+		}
+	}
 }
 extension CredentialError: DiagnosticReasonProviding {
 	var diagnosticReason: DiagnosticReason { .credentialUnavailable }

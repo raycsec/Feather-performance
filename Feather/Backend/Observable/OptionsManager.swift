@@ -40,7 +40,7 @@ class OptionsManager: ObservableObject {
 				if self.options != decoded { saveOptions() }
 				return
 			} catch {
-				print("Failed to decode or merge options, falling back to defaults :/ \(error)")
+				print("Saved options could not be read. Using defaults.")
 			}
 		}
 		

@@ -30,10 +30,12 @@ mkdir "$work/roundtrip-files"
 if command -v swiftc >/dev/null 2>&1; then
   swift_target=""
   if [ "$(uname -s)" = Darwin ]; then swift_target="-target $(uname -m)-apple-macosx13.0"; fi
+  python3 -B "$root/Tests/Diagnostics/zip64-fixtures.py" "$work/issues"
   swiftc $swift_target -module-cache-path "$work/module-cache" -swift-version 5 -parse-as-library -O -import-objc-header "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.h" \
     "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.swift" "$root/Feather/Utilities/ArchiveIO/FeatherMemoryBudget.swift" "$root/Tests/ArchiveIO/SwiftSmoke.swift" \
+    "$root/Tests/Diagnostics/ArchiveFailureFlow.swift" "$root/SharedProgress/TaskPresentation.swift" "$root/Feather/Backend/Operations/JobLedger.swift" "$root"/Feather/Backend/Diagnostics/*.swift \
     "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -lz -o "$work/swift-smoke"
-  "$work/swift-smoke" "$work/swift-fixture"
+  "$work/swift-smoke" "$work/swift-fixture" "$work/issues"
 fi
 python3 -B "$root/Tests/ArchiveIO/fixtures.py" "$work/runner" "$work"
 if [ -n "${FEATHER_EXTRACTOR_OUT:-}" ]; then cp "$work/runner" "$FEATHER_EXTRACTOR_OUT"; fi
