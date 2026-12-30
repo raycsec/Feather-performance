@@ -139,8 +139,9 @@ static int emit(Job *j,char type,Meta *m,uint64_t size,const char *link){
     int rc=j->sink->entry(j->ctx,j->path,type,(uint32_t)m->mode,(int64_t)m->sec,size,link);return !rc||fail(j,rc);
 }
 static int replay_file(Job *j,int fd,Meta *m){
+    off_t off=0;if(j->catalog_add){off=ftello(j->mf);if(off<0)return fail(j,errno);hinit(&j->body_hash);j->hashing_body=1;}
     uint64_t n=0;if(!u64(j,&n)||n>j->total-j->s->logical_bytes)return fail(j,EBADMSG);
-    if(!emit(j,'F',m,n,NULL))return 0;
+    uint64_t size=n;if(!emit(j,'F',m,n,NULL))return 0;
     Hash h;hinit(&h);
     while(n){size_t k=n>BLOCK?BLOCK:(size_t)n;
         if(!running(j)||!restore_block(j,k))return 0;
@@ -151,6 +152,9 @@ static int replay_file(Job *j,int fd,Meta *m){
         n-=k;}
     Byte expected[32],real[32];hend(&h,real);
     if(!raw(j,expected,32)||(j->op!=FS_GC&&memcmp(real,expected,32)))return fail(j,EBADMSG);
+    if(j->catalog_add){Byte h[32];hend(&j->body_hash,h);j->hashing_body=0;
+        int e=j->catalog_add(j->catalog_ctx,j->path,'F',m->mode,(int64_t)m->sec,size,NULL,(uint64_t)off,h);
+        if(e)return fail(j,e);}
     if(j->sink){int rc=j->sink->end_file(j->ctx);if(rc)return fail(j,rc);}
     return 1;
 }
@@ -160,12 +164,13 @@ static int replay_node(Job *j,int parent,char type,int depth){
     char name[256];Meta m={0};if(!word(j,name,sizeof(name))||!component(name)||!meta_io(j,&m))return fail(j,EBADMSG);
     if(!depth){if(!app_name(name))return fail(j,EBADMSG);strcpy(j->s->app_name,name);}
     j->s->entries++;size_t old=j->path_len;
-    if(j->sink){size_t n=strlen(name);if(old+1+n>=sizeof(j->path))return fail(j,ENAMETOOLONG);
+    if(j->sink||j->catalog_add){size_t n=strlen(name);if(old+1+n>=sizeof(j->path))return fail(j,ENAMETOOLONG);
         if(old)j->path[j->path_len++]='/';
         memcpy(j->path+j->path_len,name,n+1);j->path_len+=n;}
     int restore=j->op==FS_RESTORE,fd=-1,ok=1;
     if(type=='D'){
         if(!emit(j,type,&m,0,NULL))return 0;
+        if(depth&&j->catalog_add){int e=j->catalog_add(j->catalog_ctx,j->path,type,m.mode,(int64_t)m.sec,0,NULL,0,NULL);if(e)return fail(j,e);}
         if(restore&&(mkdirat(parent,name,0700)||(fd=openat(parent,name,DF))<0))return fail(j,errno);
         while(ok){char sub;if(!raw(j,&sub,1)){ok=0;break;}if(sub=='E')break;ok=replay_node(j,fd,sub,depth+1);}
     }else if(type=='F'){
@@ -173,6 +178,7 @@ static int replay_node(Job *j,int parent,char type,int depth){
         ok=replay_file(j,fd,&m);
     }else{char link[PATH_MAX+1];if(!word(j,link,sizeof(link))||!safe_target(link))ok=fail(j,EBADMSG);
         if(ok)ok=emit(j,type,&m,strlen(link),link);
+        if(ok&&j->catalog_add){int e=j->catalog_add(j->catalog_ctx,j->path,type,m.mode,(int64_t)m.sec,strlen(link),link,0,NULL);if(e)ok=fail(j,e);}
         if(ok&&restore&&symlinkat(link,parent,name))ok=fail(j,errno);
 #ifdef __APPLE__
         if(ok&&restore&&(fd=openat(parent,name,O_SYMLINK|O_CLOEXEC))<0)ok=fail(j,errno);

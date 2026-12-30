@@ -33,6 +33,15 @@ int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *
  * not exclusive or necessarily reclaimable physical storage. */
 typedef int (*FSSummaryVisit)(void *,const char *uuid,uint64_t logical,uint64_t added,int added_known);
 int fs_snapshot_versions(const char *store,FSSummaryVisit visit,int (*cancelled)(void *),void *context);
+/* Bounded catalog reads. Paths are relative to .app (root excluded). Resume
+ * tokens are a manifest SHA and next ordinal; mismatched generation => ESTALE.
+ * Never follow a link or provide partial file data to callers on failure. */
+typedef int (*FSPageVisit)(void *,const char *path,int type,uint32_t mode,int64_t mtime,uint64_t size,const char *link);
+int fs_snapshot_page(const char *store,const char *uuid,const char *generation,uint64_t ordinal,
+                     unsigned limit,FSPageVisit visit,int (*cancelled)(void *),void *context,
+                     char generation_out[65],uint64_t *next_ordinal,int *has_more);
+int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_t max_bytes,
+                     int (*bytes)(void *,const void *,size_t),int (*cancelled)(void *),void *context);
 #ifdef __cplusplus
 }
 #endif

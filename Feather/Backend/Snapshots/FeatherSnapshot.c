@@ -47,6 +47,8 @@ typedef struct {
     int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16];
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
+    int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
+    void *catalog_ctx; Hash body_hash; int hashing_body;
     FILE *mf,*audit; Hash mh; uint64_t total; size_t loaded_n,path_len;
     Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32]; char path[(DEPTH+2)*256];
 } Job;
@@ -141,7 +143,7 @@ static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
 // A manifest is an endian-stable length-bounded stream, not a serialized struct.
 static int raw(Job *j,void *p,size_t n){if(j->err)return 0;
     size_t k=j->op==FS_CAPTURE?fwrite(p,1,n,j->mf):fread(p,1,n,j->mf);if(k!=n)return fail(j,j->op==FS_CAPTURE?errno:EBADMSG);
-    hadd(&j->mh,p,n);return 1;}
+    hadd(&j->mh,p,n);if(j->hashing_body)hadd(&j->body_hash,p,n);return 1;}
 static int u64(Job *j,uint64_t *v){Byte b[8]={0};if(j->op==FS_CAPTURE)for(int i=0;i<8;i++)b[i]=(Byte)(*v>>(8*i));
     if(!raw(j,b,8))return 0;
     if(j->op!=FS_CAPTURE){*v=0;for(int i=7;i>=0;i--)*v=(*v<<8)|b[i];}return 1;}
@@ -155,3 +157,5 @@ static int report(Job *j,size_t n){
 #include "FSSnapshotBlocks.h"
 #include "FSSnapshotTree.h"
 #include "FSSnapshotTransactions.h"
+
+#include "FSSnapshotCatalog.h"

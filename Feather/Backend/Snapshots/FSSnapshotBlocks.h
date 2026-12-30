@@ -35,7 +35,7 @@ static int save_dense(Job *j,size_t n,Byte bk[32],size_t bn){
 static int restore_dense(Job *j,size_t n){
     Byte bk[32],dk[32],eq=0;uint64_t used=0;
     if(!raw(j,bk,32)||!raw(j,dk,32)||!raw(j,&eq,1)||eq>1||!u64(j,&used)||!used||used>sizeof(j->recipe)||
-        !raw(j,j->recipe,(size_t)used)||!reference(j,bk,0)||!reference(j,dk,0))return fail(j,EBADMSG);
+        !raw(j,j->recipe,(size_t)used)||(!j->catalog_add&&(!reference(j,bk,0)||!reference(j,dk,0))))return fail(j,EBADMSG);
     size_t bn=BLOCK,dn=BLOCK;
     if(j->op!=FS_GC){
         j->loaded_n=0;
@@ -84,7 +84,7 @@ static int restore_block(Job *j,size_t k){
     if(c==MAXSPAN+1)return restore_dense(j,k);
     if(c>MAXSPAN)return fail(j,EBADMSG);
     for(uint64_t i=0;i<c;i++){Byte key[32];uint64_t off=0,len=0;
-        if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||!reference(j,key,0))return fail(j,EBADMSG);
+        if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||(!j->catalog_add&&!reference(j,key,0)))return fail(j,EBADMSG);
         if(j->op!=FS_GC){
             if(!j->loaded_n||memcmp(j->loaded,key,32)){
                 if(!load_obj(j,key,j->base,&j->loaded_n))return 0;

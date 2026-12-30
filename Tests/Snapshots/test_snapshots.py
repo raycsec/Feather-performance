@@ -143,6 +143,45 @@ class Snapshots(unittest.TestCase):
         self.assertFalse((self.db/self.v).exists());self.assertTrue((self.db/'.stage').exists())
         self.runop(GC);self.assertFalse(list((self.db/'objects').glob('*/*')))
         self.capture()
+    def test_paged_catalog_and_selective_verified_read(self):
+        large=os.urandom(2*BLOCK);(self.app/'large').write_bytes(large)
+        d=self.app/'Sub';d.mkdir()
+        for i in range(190):(d/f'f{i}').write_bytes(f'entry {i}'.encode())
+        (self.app/'ln').symlink_to('Sub/f5')
+        orig=self.capture()
+        # No payload read, not even during cold index build. Unrelated corruption
+        # cannot force a small-file read to decompress/materialize a whole app.
+        sha=hashlib.sha256(large[:BLOCK]).hexdigest()
+        damaged=self.db/'objects'/f'{int(sha[:1],16):02x}'/sha
+        damaged.chmod(0o600);damaged.write_bytes(b'damaged');damaged.chmod(0o400)
+        visit=C.CFUNCTYPE(C.c_int,P,C.c_char_p,C.c_int,C.c_uint32,C.c_int64,U,C.c_char_p)
+        sink=C.CFUNCTYPE(C.c_int,P,P,C.c_size_t)
+        pg=self.lib.fs_snapshot_page;pg.argtypes=[C.c_char_p,C.c_char_p,C.c_char_p,U,C.c_uint,visit,P,P,P,C.POINTER(U),C.POINTER(C.c_int)]
+        rd=self.lib.fs_snapshot_read;rd.argtypes=[C.c_char_p,C.c_char_p,C.c_char_p,U,sink,P,P]
+        found=[];seen=[]
+        def unique(_,p,t,m,ts,size,l):found.append((p.decode(),t,size));return 0
+        cb=visit(unique);gen=C.create_string_buffer(65);nextidx=U();more=C.c_int()
+        def page(start=0,token=None,limit=67):
+            return pg(os.fsencode(self.db),self.v.encode(),token,start,limit,cb,None,None,gen,C.byref(nextidx),C.byref(more))
+        self.assertEqual(page(),0);self.assertEqual((len(found),more.value,gen.value),(67,1,orig.seal));seen+=found;found=[]
+        self.assertEqual(page(nextidx.value,b'0'*64),errno.ESTALE)
+        self.assertEqual(page(limit=129),errno.EINVAL)
+        while more.value:
+            self.assertEqual(page(nextidx.value,gen.value),0);seen+=found;found=[]
+        self.assertEqual(len(seen),193);self.assertEqual(len({r[0] for r in seen}),193)
+        self.assertIn(('Sub/f13',ord('F'),8),seen)
+        def read(path,limit):
+            out=bytearray()
+            def data(_,p,n):out.extend(C.string_at(p,n));return 0
+            code=rd(os.fsencode(self.db),self.v.encode(),path.encode(),limit,sink(data),None,None)
+            return code,bytes(out) if not code else None
+        self.assertEqual(read('Sub/f13',64),(0,b'entry 13'))
+        self.assertEqual(read('Sub/f13',2)[0],errno.EFBIG);self.assertEqual(read('ln',100)[0],errno.EINVAL)
+        self.assertEqual(read('../Sub/f13',100)[0],errno.EINVAL);self.assertNotEqual(read('large',3*BLOCK)[0],0)
+        offsets=self.db/self.v/'catalog-v1/offsets'
+        with offsets.open('r+b') as f:f.write(bytes([255])*8)
+        self.assertEqual(page(),0);self.assertEqual(len(found),67)  # corrupt derived index rebuilt, no duplicate delivery
+        self.assertEqual(read('Sub/missing',10)[0],errno.ENOENT)
     def test_late_source_mutation_rejects_capture(self):
         a=self.app/'a';b=self.app/'b';a.write_bytes(os.urandom(BLOCK));b.write_bytes(os.urandom(BLOCK))
         initial=[p.stat().st_mtime_ns for p in (a,b)]
