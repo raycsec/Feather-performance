@@ -1,7 +1,7 @@
 # Validation boundaries
 
-**Trigger.** Enable Actions in an authorized **public** repository you control, then push
-`work/performance-background`. `Feather performance CI` uses standard Linux/macOS runners,
+**Trigger.** Enable Actions in the authorized **public** fork `raycsec/Feather-performance`.
+On `work/performance-background`, include `[ci-ready]` in the **head commit message** for a push to run the gate; ordinary WIP pushes neither run it nor cancel a ready build. `Feather performance CI` uses standard Linux/macOS runners,
 read-only repository access, a pinned checkout and artifact action, no secrets, and no release
 or deployment. It refuses private repositories (no paid fallback) and the upstream repository.
 Manual dispatch selects the same branch and is only available after the workflow is known
@@ -21,8 +21,8 @@ on a Mac with Xcode 26.3; initialize pinned submodules and substitute a temporar
 for `RUNNER_TEMP`. Run `bash Scripts/prepare-performance.sh` after checkout to apply the pinned device-transfer patch.
 Build with the **project** lockfile, not the workspace's different pins.
 Dependencies include SwiftPM source checkouts and checksummed binary XCFrameworks. Do not use
-the upstream `make`/release recipe here: it fetches external TLS key material and modifies the
-bundle after signing. The CI artifact `Feather-CI-no-profile.ipa` contains **no provisioning
+the original upstream `make`/release recipe: that revision fetches external TLS key material and modifies the
+bundle after signing. The fork’s revised local packaging path excludes these downloads; CI directly invokes the checked writer and Apple tools instead. The CI artifact `Feather-CI-no-profile.ipa` contains **no provisioning
 profile**; it is signed only with the no-identity ad-hoc integrity marker. Download from the
 successful run's **Artifacts** section within **1 day**. No artifact is published on failure.
 

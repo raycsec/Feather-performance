@@ -104,6 +104,9 @@ def check_product(tool, source, settings, ipa, temp):
         run("codesign", "--verify", "--deep", "--strict", bundle)
         raw = run("codesign", "--display", "--entitlements", "-", "--xml", bundle, stdout=subprocess.PIPE).stdout
         actual = plistlib.loads(raw) if raw.strip() else {}
+        forbidden = {"com.apple.developer.kernel.increased-memory-limit",
+                     "com.apple.developer.kernel.extended-virtual-addressing"}
+        require(not forbidden.intersection(actual), "default product gained optional memory entitlement: " + str(bundle))
         require(actual == wanted, "unexpected entitlements after round-trip: " + str(bundle))
         exe = bundle / plistlib.loads((bundle / "Info.plist").read_bytes())["CFBundleExecutable"]
         run("xcrun", "lipo", "-verify_arch", "arm64", exe)
