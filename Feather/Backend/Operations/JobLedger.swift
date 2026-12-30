@@ -238,7 +238,7 @@ struct JobJournal {
 	/// directory durable before the daemon sees resume(); ordinary progress checkpoints stay cheap.
 	func writeDurably(_ jobs:[JobRecord])throws {
 		try write(jobs)
-		for (url,flags) in [(file,O_RDONLY),(file.deletingLastPathComponent(),O_RDONLY|O_DIRECTORY)] {
+		for (url,flags) in [(file,O_RDWR),(file.deletingLastPathComponent(),O_RDONLY|O_DIRECTORY)] {
 			let fd=open(url.path,flags|O_NOFOLLOW|O_CLOEXEC)
 			guard fd>=0 else{throw CocoaError(.fileWriteUnknown)}
 			let ok=fsync(fd)==0;_ = close(fd);guard ok else{throw CocoaError(.fileWriteUnknown)}

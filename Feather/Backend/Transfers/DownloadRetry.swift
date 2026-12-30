@@ -33,7 +33,7 @@ enum DownloadRetry {
     }
     static func plan(previous:Int,deadline:Date?,transient:Bool,retryAfter:String?,now:Date,jitter:Double)->Decision {
         guard transient else{return .permanent}
-        let end=deadline ?? now.addingTimeInterval(window)
+        let end=min(deadline ?? now.addingTimeInterval(window),now.addingTimeInterval(window))
         guard (0..<maxRetries).contains(previous),now<end else{return .exhausted}
         let delay=max(after(retryAfter,now:now) ?? 0,4*pow(2,Double(previous))*(0.75+min(1,max(0,jitter))*0.5))
         guard delay.isFinite,delay<=end.timeIntervalSince(now) else{return .exhausted}

@@ -45,7 +45,7 @@ struct InboxReceipt: Codable, Equatable, Sendable {
 	var generation:Int?
 }
 struct InboxClaim: Sendable { let receipt: InboxReceipt; let file: URL; let token: UUID }
-struct InboxScan { var ready: [InboxReceipt] = []; var expired: [UUID] = [] }
+struct InboxScan { var ready:[InboxReceipt]=[]; var expired:[UUID]=[]; var expiredGenerations:[UUID:Int]=[:] }
 enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer, conflict }
 
 struct TransferResponse {
@@ -202,7 +202,9 @@ final class DownloadInbox: @unchecked Sendable {
 					now.timeIntervalSince(time)>limits.ttl { try remove(d); list.expired.append(id) }
 				continue
 			}
-			if now.timeIntervalSince(r.received)>limits.ttl { try remove(d); list.expired.append(id); continue }
+			if now.timeIntervalSince(r.received)>limits.ttl {
+				try remove(d);list.expired.append(id);list.expiredGenerations[id]=r.generation ?? 0;continue
+			}
 			guard (try? checkedFile(payload(d))) == r.bytes else { continue }
 			if isStage {
 				guard try info(slot(id)) == nil else { continue }
@@ -218,12 +220,12 @@ final class DownloadInbox: @unchecked Sendable {
 	/// Call *only* from didFinishDownloadingTo for an OS-provided temporary URL; synchronous on the
 	/// session's serial utility delegate queue. No extraction or CAS work delays URLSession completion.
 	func receive(systemFile src:URL,identity:InboxIdentity,response:TransferResponse,now:Date=Date(),generation:Int=0,
-		expired:([UUID])->Void = { _ in }) throws -> InboxReceipt {
+		expired:([UUID:Int])->Void = { _ in }) throws -> InboxReceipt {
 		try locked {
 			guard (0...3).contains(generation),identity.valid,src.isFileURL else { throw InboxError.invalid }
 			try prepare()
 			let scan=try enumerate(now:now)
-			if !scan.expired.isEmpty { expired(scan.expired) }
+			if !scan.expiredGenerations.isEmpty {expired(scan.expiredGenerations)}
 			let dest=slot(identity.jobID), draft=stage(identity.jobID)
 			if try info(dest) != nil {
 				let existing=try receipt(dest,id:identity.jobID)

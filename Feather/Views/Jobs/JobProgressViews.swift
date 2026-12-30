@@ -128,8 +128,13 @@ struct JobHistoryView: View {
 			}
 			if let attempts=job.downloadRetryCount {
 				LabeledContent(issueText("Download retries used"),value:"\(attempts) / 3")
+				if [JobStatus.running,.interrupted].contains(job.status) {
+					LabeledContent(issueText("Automatic retries remaining"),value:String(max(0,3-attempts)))
+				}
 				if job.status == .running,let due=job.downloadRetryAt {
 					LabeledContent(issueText("Earliest next transfer")) {Text(due,style:.time)}
+					let start=Date()
+					if due>start { Text(timerInterval:start...due,countsDown:true,showsHours:true).monospacedDigit() }
 					Text(verbatim:issueText("The system may wait longer for connectivity.")).font(.footnote)
 				}
 			}

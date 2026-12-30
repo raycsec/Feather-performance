@@ -1663,6 +1663,16 @@
           }
         }
       }
+    },
+    "Automatic retries remaining": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余自动重试次数"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

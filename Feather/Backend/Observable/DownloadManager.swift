@@ -174,7 +174,7 @@ final class DownloadManager: NSObject, ObservableObject {
             do {
                 let list=try await Task.detached(priority:.utility) { try DownloadInbox.shared.scan() }.value
                 guard UIApplication.shared.applicationState == .active else { return }
-                for id in list.expired { markExpired(id) }
+                for (id,gen) in list.expiredGenerations {markExpired(id,generation:gen)}
                 let readyIDs=Set(list.ready.map{$0.identity.jobID})
                 systemSession.getAllTasks { tasks in
                     let ids=Set(tasks.compactMap{Self.token($0)?.identity.jobID})
@@ -194,8 +194,10 @@ final class DownloadManager: NSObject, ObservableObject {
             }
         }
     }
-    private func markExpired(_ id:UUID) {
+    private func markExpired(_ id:UUID,generation:Int) {
         let jobs=JobCenter.shared
+        guard let row=jobs.jobs.first(where:{$0.id==id}), (row.downloadRetryCount ?? 0)==generation,
+              !downloads.contains(where:{$0.jobID==id && $0.task != nil}) else{return}
         if jobs.restoreInbox(id,foreground:true,onCancel:{}) { jobs.fail(id,message:DiagnosticReason.inboxExpired.summary,reason:.inboxExpired) }
     }
     private func begin(_ receipt:InboxReceipt,fromCallback:Bool) {
@@ -360,7 +362,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
             let response=TransferResponse(http:http)
             let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response,generation:token.generation) { expired in
                 DispatchQueue.main.async {
-                    for id in expired { self.markExpired(id) }
+                    for (id,gen) in expired {self.markExpired(id,generation:gen)}
                 }
             }
             DispatchQueue.main.async { self.completionGate.event(); self.fresh[task.taskIdentifier]=receipt }
@@ -431,7 +433,12 @@ private final class RetryOriginProbe:NSObject,URLSessionTaskDelegate {
         defer {session.invalidateAndCancel()}
         var request=URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:3)
         request.httpMethod="HEAD";request.setValue(tag,forHTTPHeaderField:"If-Match")
+        #if canImport(Darwin)
+        // Header-only verification; do not accumulate an unexpected response body.
+        guard let (_,response)=try? await session.bytes(for:request) else{return .unknown}
+        #else
         guard let (_,response)=try? await session.data(for:request) else{return .unknown}
+        #endif
         return DownloadRetry.probe(response as? HTTPURLResponse,url:url,tag:tag,length:length)
     }
     func urlSession(_ session:URLSession,task:URLSessionTask,willPerformHTTPRedirection response:HTTPURLResponse,
