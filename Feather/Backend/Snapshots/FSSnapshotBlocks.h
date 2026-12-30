@@ -75,7 +75,8 @@ static int save_block(Job *j,size_t n){
         return 1;
     }
     if(j->err||!put(j,j->original,n,key))return 0;
-    for(int w=0;w<2;w++){char hint[65];if(anchor(j->original,n,w,hint))(void)symlinkat(name,j->hints,hint);}
+    for(int w=0;w<2;w++){char hint[65];if(anchor(j->original,n,w,hint)&&symlinkat(name,j->hints,hint)&&errno!=EEXIST)break; // optional accelerator; verified CAS is complete
+    }
     return single(j,key,n);
 }
 static int restore_block(Job *j,size_t k){
