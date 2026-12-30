@@ -26,7 +26,7 @@ struct LegacyVersionChoice: Identifiable, Sendable {
     }
     static func choices() async throws -> [LegacyVersionChoice] {
         let rows=try records()
-        return try await Task.detached(priority:.utility) {
+        return try await LegacySnapshotIO.utility {
             var seen=Set<UUID>(), repeated=Set<UUID>()
             for row in rows where !seen.insert(row.id).inserted {repeated.insert(row.id)}
             return try rows.filter {row in
@@ -35,7 +35,7 @@ struct LegacyVersionChoice: Identifiable, Sendable {
                 let legacy=LibraryPayload.legacyRoot(id:row.id,signed:row.signed)
                 return (try? LibraryWriteMarker.exists(LibraryPayload.directory("migration",row.id))) == true || (try? LibraryPayload.legacySource(id:row.id,legacy:legacy,strict:false)) != nil
             }
-        }.value
+        }
     }
     private static func checkRow(_ row:LegacyVersionChoice) throws {
         // Fetch just this UUID under both entities; not a truthy fileExists or a display cache.
@@ -55,9 +55,9 @@ struct LegacyVersionChoice: Identifiable, Sendable {
         try checkRow(row)
         let complete = LibraryPayload.publishedSnapshot(row.id) && LibraryPayload.hasProjection(row.id)
         do {
-            let result=try await Task.detached(priority:.utility) {
+            let result=try await LegacySnapshotIO.utility {
                 try LibraryPayload.legacySource(id:row.id,legacy:LibraryPayload.legacyRoot(id:row.id,signed:row.signed)).estimate()
-            }.value
+            }
             return (result.logical,result.allocated,complete)
         } catch {
             if (try? LibraryWriteMarker.exists(LibraryPayload.directory("migration",row.id)))==true,

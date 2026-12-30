@@ -6,6 +6,10 @@ enum LegacySnapshotIO {
     typealias Cancel = @Sendable () -> Bool
     typealias Progress = @Sendable (Int64,Int64) -> Void
     struct Result: Sendable { let name:String, seal:String }
+    static func utility<T:Sendable>(_ operation:@escaping @Sendable ()throws->T) async throws->T {
+        let worker=Task.detached(priority:.utility,operation:operation)
+        return try await withTaskCancellationHandler(operation:{try await worker.value},onCancel:{worker.cancel()})
+    }
     private final class Probe {
         let cancel:Cancel, progress:Progress
         init(_ c:@escaping Cancel,_ p:@escaping Progress){cancel=c;progress=p}

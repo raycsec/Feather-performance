@@ -56,17 +56,19 @@ enum LegacyAdoption {
             try old.verify()
         }
         let info=try await readInfo()
-        guard info.count<=4<<20,let dict=try PropertyListSerialization.propertyList(from:info,options:[],format:nil) as? [String:Any],
-              dict["CFBundleIdentifier"] as? String==identifier else {throw LegacyIssue.inconsistent}
+        try await LegacySnapshotIO.utility {
+            guard info.count<=4<<20,let dict=try PropertyListSerialization.propertyList(from:info,options:[],format:nil) as? [String:Any],
+                  dict["CFBundleIdentifier"] as? String==identifier else {throw LegacyIssue.inconsistent}
+        }
         try checkRow();try Task.checkCancellation()
         if !(try LibraryWriteMarker.exists(projection)) {try await publish(result)}
-        let display=try LegacyLibraryAnchor(anchor:views,components:["views",id.uuidString],strict:true,privateProjectionEvidence:true)
-        guard display.name==result.name,try display.readInfo()==info else {throw LegacyIssue.inconsistent}
+        try await LegacySnapshotIO.utility {
+            let display=try LegacyLibraryAnchor(anchor:views,components:["views",id.uuidString],strict:true,privateProjectionEvidence:true)
+            guard display.name==result.name,try display.readInfo()==info else {throw LegacyIssue.inconsistent}
+            // Flush only the bounded, reconstructed private projection.
+            try flushTree(display.fd);try flush(marker:projection.deletingLastPathComponent())
+        }
         try checkRow();try Task.checkCancellation()
-        // Keep the rollback route on any durability failure. Projection contents
-        // are bounded, app-owned records; never fsync or change the Files source.
-        try flushTree(display.fd)
-        try flush(marker:projection.deletingLastPathComponent())
         try fm.removeItem(at:marker)
         try flush(marker:marker.deletingLastPathComponent())
     }

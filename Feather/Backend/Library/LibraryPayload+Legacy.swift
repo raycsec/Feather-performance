@@ -3,8 +3,9 @@ import Foundation
 extension LibraryPayload {
     static func documentsAnchor() -> URL {FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0]}
     static func legacySource(id:UUID, legacy:URL, strict:Bool=true) throws -> LegacyLibraryAnchor {
-        let signed=legacy == legacyRoot(id:id,signed:true)
-        guard signed || legacy == legacyRoot(id:id,signed:false) else {throw LegacyIssue.unsafe}
+        guard legacy.isFileURL else {throw LegacyIssue.unsafe}
+        let parts=legacy.pathComponents, signed=parts==legacyRoot(id:id,signed:true).pathComponents
+        guard signed || parts==legacyRoot(id:id,signed:false).pathComponents else {throw LegacyIssue.unsafe}
         return try LegacyLibraryAnchor(anchor:documentsAnchor(),components:[signed ? "Signed":"Unsigned",id.uuidString],strict:strict)
     }
     static func displayApp(id:UUID,signed:Bool) -> URL? {

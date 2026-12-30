@@ -81,6 +81,12 @@ private func refuse(_ f:()async throws->Void)async throws{do{try await f()}catch
         dbPresent=true;try await refuse{try await adopt()};try check(fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:file.path),"interruption after CAS commit preserves original and separate marker")
         publishFails=false;try await adopt()
         try check(!fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:projection.path) && (try Data(contentsOf:file))==signed,"resumed version publishes without deleting or mutating source")
+        let proof=projection.appendingPathComponent("Feather-signature-evidence-v1")
+        try Data([3]).write(to:proof)
+        _=try LegacyLibraryAnchor(anchor:views,components:["views",id.uuidString],strict:true,privateProjectionEvidence:true)
+        try await refuse{_=try LegacyLibraryAnchor(anchor:views,components:["views",id.uuidString],strict:true)}
+        try Data([0]).write(to:proof);try await refuse{_=try LegacyLibraryAnchor(anchor:views,components:["views",id.uuidString],strict:true,privateProjectionEvidence:true)}
+        try fm.removeItem(at:proof)
         let before=try fm.attributesOfItem(atPath:projection.path)[.systemFileNumber] as? NSNumber
         try await adopt();let after=try fm.attributesOfItem(atPath:projection.path)[.systemFileNumber] as? NSNumber
         try check(before==after,"already committed version not overwritten")
