@@ -1652,6 +1652,17 @@
           }
         }
       }
+    },
+    "Operating system": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作系统"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

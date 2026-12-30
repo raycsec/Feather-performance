@@ -23,8 +23,8 @@ app, then checks the library again. On the same disposable input set it verifies
 an explicit Chinese multiple-app rejection, that the storage scan produced a
 measurement, and that a separate corrupt resource fails in the actual task
 history and on-disk filtered error log with a UUID. The failing imports must
-not add library rows. The test checks the iOS 26.2 runtime and real localized
-tabs; it does not claim to test a physical device's settings panel.
+not add library rows. The test reads the real localized tabs and the operating-system version
+from the diagnostics screen and compares it with the 26.2 runtime; it does not claim to test a physical device's settings panel.
 
 After XCTest the host rehashes the unchanged input and checks the exact original
 IPA digest and size in Feather’s private, committed import receipt; it does not

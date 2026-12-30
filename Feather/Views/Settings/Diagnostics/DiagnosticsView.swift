@@ -21,6 +21,10 @@ struct DiagnosticsView: View {
 	var body: some View {
 		List {
 			Section {
+				let runtime = UIDevice.current.systemName + " " + UIDevice.current.systemVersion
+				LabeledContent(issueText("Operating system"), value: runtime)
+					.accessibilityLabel(issueText("Operating system")).accessibilityValue(Text(verbatim: runtime))
+					.accessibilityIdentifier("diagnostics.osVersion")
 				if let summary {
 					LabeledContent(TaskWords.text("Disk usage")) {
 						Text(verbatim: summary.available

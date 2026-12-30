@@ -202,13 +202,19 @@ final class FeatherSmoke: XCTestCase {
         let back = app.navigationBars.buttons.firstMatch
         XCTAssertTrue(back.isHittable); back.tap()
         let logs = element("settings.diagnostics"); reveal(logs); logs.tap()
+        let visibleOS = element("diagnostics.osVersion")
+        XCTAssertTrue(visibleOS.waitForExistence(timeout: 10))
+        XCTAssertEqual(visibleOS.label, "操作系统")
+        XCTAssertTrue((visibleOS.value as? String)?.contains("\(os.majorVersion).\(os.minorVersion)") == true)
         let errors = element("diagnostics.errors"); reveal(errors); errors.tap()
         let cause = element("job.issue.integrityMismatch")
         reveal(cause)
         XCTAssertTrue(cause.label.contains("完整性"), "Expected a localized CRC issue, not an OS trust rejection")
         let details = app.buttons["详细信息"].firstMatch
         reveal(details); details.tap()
-        XCTAssertTrue(element("job.issue.uuid").waitForExistence(timeout: 6), "Show the actual failed attempt ID")
+        let jobID = element("job.issue.uuid")
+        XCTAssertTrue(jobID.waitForExistence(timeout: 6), "Show the actual failed attempt ID")
+        XCTAssertNotNil(jobID.label.range(of: "[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}", options: .regularExpression))
         app.terminate(); launchChinese(); tapTab("资源库")
         XCTAssertTrue(summary.waitForExistence(timeout: 15))
         XCTAssertEqual(app.descendants(matching:.any).matching(identifier:"library.item.summary").count, 1,
