@@ -68,7 +68,7 @@ extension CertificatesCellView {
 		}
 		
 		if cert.revoked == true {
-			pills.append(NBPillItem(title: .localized("Revoked"), icon: "xmark.octagon", color: .red))
+			pills.append(NBPillItem(title: ReviewWords.t("Previously flagged"), icon: "exclamationmark.triangle", color: .red))
 		}
 		
 		if let info = cert.expiration?.expirationInfo() {

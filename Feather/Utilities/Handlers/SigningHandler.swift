@@ -52,6 +52,7 @@ final class SigningHandler: NSObject {
     // Do not publish a result until the signer reports successful completion.
     func signAuthorized(profile: URL, key: URL, password: String,
                         cancelled: @escaping @Sendable () -> Bool,
+                        review: @escaping @Sendable (SignatureReview) async -> Bool,
                         progress: @escaping @Sendable (Bool, Int64, Int64) async -> Void) async throws {
         guard let app = _movedAppPath,
               let dict = NSDictionary(contentsOf: app.appendingPathComponent("Info.plist"))?.mutableCopy() as? NSMutableDictionary
@@ -63,6 +64,14 @@ final class SigningHandler: NSObject {
         if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
         if _options.changeLanguageFilesForCustomDisplayName, let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
         guard !cancelled() else { throw CancellationError() }
+        let inputs = PublicSigningInputs.inspect(profile, key:key, password:password)
+        let report = try ReviewTargets.review(app:app, inputs:inputs, cancelled:cancelled)
+        let confirmed = await review(report)
+        guard !cancelled() else { throw CancellationError() }
+        guard report.permitsConfirmation else { throw SigningFileHandlerError.standardSigningRequired }
+        guard confirmed else { throw CancellationError() }
+        // The user's confirmation can take time. Recheck certificate/profile dates before signing.
+        guard !inputs.summary().blocked else { throw SigningFileHandlerError.standardSigningRequired }
         // One FIFO consumer, bounded backlog. No delayed read callback may move
         // the job back into signing after snapshotting/publication starts.
         typealias Sample = (finished: Bool, read: Int64, total: Int64)

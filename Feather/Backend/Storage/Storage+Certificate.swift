@@ -35,7 +35,7 @@ extension Storage {
 		new.isDefault = isDefault
 		do { try context.save() }
 		catch { context.delete(new); try? CertificateSecret.remove(uuid); completion(error); return }
-		Storage.shared.revokagedCertificate(for: new)
+		// Offline import; a separate explicit user action can request a revocation check.
 		generator.impactOccurred()
 		completion(nil)
 	}

@@ -21,6 +21,7 @@ struct SigningView: View {
 	@State private var _isImagePickerPresenting = false
 	@State private var _isSigning = false
 	@State private var issue: JobIssue?
+	@StateObject private var reviewGate = SignatureReviewGate()
 	@State private var _selectedPhoto: PhotosPickerItem? = nil
 	@State var appIcon: UIImage?
 	
@@ -57,31 +58,14 @@ struct SigningView: View {
 				_cert()
 				_customizationProperties()
 				
-				// horrible
-				Rectangle()
-					.foregroundStyle(.clear)
-					.frame(height: 30)
-					.listRowBackground(EmptyView())
-			}
-			.overlay {
-				VStack(spacing: 0) {
-					Spacer()
-					NBVariableBlurView()
-						.frame(height: UIDevice.current.userInterfaceIdiom == .pad ? 60 : 80)
-						.rotationEffect(.degrees(180))
-						.overlay {
-							Button {
-								_start()
-							} label: {
-								NBSheetButton(title: .localized("Start Signing"), style: .prominent)
-									.padding()
-							}
-							.buttonStyle(.plain)
-							.offset(y: UIDevice.current.userInterfaceIdiom == .pad ? -20 : -40)
-						}
-				}
-				.ignoresSafeArea(edges: .bottom)
-			}
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button { _start() } label: {
+                    Label(ReviewWords.t("Review signing permissions"), systemImage:"signature").frame(maxWidth:.infinity)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large).disabled(_isSigning)
+                .padding().background(.regularMaterial)
+            }
 
 			.toolbar {
 				NBToolbarButton(role: .dismiss)
@@ -128,7 +112,12 @@ struct SigningView: View {
 			.disabled(_isSigning)
 			.animation(.smooth, value: _isSigning)
 		}
+        .sheet(item:$reviewGate.presented) { report in
+            SignatureReviewSheet(report:report) { reviewGate.decide($0) }
+        }
+        .onDisappear { reviewGate.left() }
 		.onAppear {
+            reviewGate.appeared()
 			if
 				let currentBundleId = app.identifier,
 				let newBundleId = _temporaryOptions.identifiers[currentBundleId]
@@ -267,7 +256,8 @@ extension SigningView {
 			app,
 			using: _temporaryOptions,
 			icon: appIcon,
-			certificate: _selectedCert(), jobID:attempt.jobID, publicationID:attempt.publicationID
+			certificate: _selectedCert(), jobID:attempt.jobID, publicationID:attempt.publicationID,
+            review:{ report, cancelled in await reviewGate.ask(report,cancelled:cancelled) }
 		) { result in
 			if let routeID { SigningRoutes.shared.returned(routeID,attempt:attempt,result:result) }
 			switch result {

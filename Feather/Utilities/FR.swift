@@ -108,6 +108,7 @@ enum FR {
     static func signPackageFile(
         _ app: AppInfoPresentable, using options: Options, icon: UIImage?, certificate: CertificatePair?,
         jobID: UUID = UUID(), publicationID: UUID = UUID(),
+        review: @escaping @MainActor (SignatureReview, @escaping @Sendable () -> Bool) async -> Bool,
         completion: @escaping (Result<String, Error>) -> Void
     ) {
         Task { @MainActor in
@@ -142,9 +143,14 @@ enum FR {
                                                            progress:{ samples.offer($0, $1) })
                     }
                     try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Signing")
+                    await jobs.progress(id, stage: "Checking signature")
                     try await handler.signAuthorized(profile: profile, key: key, password: password,
-                                                     cancelled: { cancel.isCancelled }) { finished, read, total in
+                                                     cancelled: { cancel.isCancelled }, review: { report in
+                        await jobs.progress(id, stage: "Waiting for confirmation")
+                        let confirmed = await review(report,{ cancel.isCancelled })
+                        if confirmed && report.permitsConfirmation { await jobs.progress(id, stage: "Signing") }
+                        return confirmed
+                    }) { finished, read, total in
                         if finished {
                             await jobs.progress(id, stage: TaskPhase.finishingSignature.rawValue)
                         } else {
