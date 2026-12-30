@@ -221,13 +221,13 @@
         }
       }
     },
-    "Unique object payload" : {
+    "Unique objects, stored representation" : {
       "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "去重后的对象内容大小"
+            "value" : "去重后对象的存储表示大小"
           }
         }
       }

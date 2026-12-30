@@ -463,7 +463,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				"OTHER_LDFLAGS[sdk=iphone*]" = "$(inherited) -weak_framework ActivityKit";
+				OTHER_LDFLAGS = "$(inherited) -lz";
+				"OTHER_LDFLAGS[sdk=iphone*]" = "$(inherited) -lz -weak_framework ActivityKit";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				LIBRARY_SEARCH_PATHS = (
@@ -532,7 +533,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				"OTHER_LDFLAGS[sdk=iphone*]" = "$(inherited) -weak_framework ActivityKit";
+				OTHER_LDFLAGS = "$(inherited) -lz";
+				"OTHER_LDFLAGS[sdk=iphone*]" = "$(inherited) -lz -weak_framework ActivityKit";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				LIBRARY_SEARCH_PATHS = (

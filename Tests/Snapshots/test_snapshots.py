@@ -30,7 +30,7 @@ def lib_at(path):
     return lib
 def build(path):
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-dynamiclib' if APPLE else '-shared',
-                    '-fPIC',str(CORE),'-o',str(path),*(() if APPLE else ('-lcrypto',))],check=True)
+                    '-fPIC',str(CORE),'-lz','-o',str(path),*(() if APPLE else ('-lcrypto',))],check=True)
     return lib_at(path)
 def call(lib, op, store, version=None, path=None, cancel=None, progress=None):
     s = Stats()

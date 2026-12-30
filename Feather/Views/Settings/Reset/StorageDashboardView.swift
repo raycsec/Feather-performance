@@ -71,7 +71,7 @@ private struct SpaceSlice: Identifiable {
 			Section("Library versions") {
 				LabeledContent("Stored versions", value: versionCount.map { String($0) } ?? "—")
 				LabeledContent("All versions, logical payload", value: show(snapshotsLogical))
-				LabeledContent("Unique object payload", value: show(scan?[.objects].logical))
+				LabeledContent("Unique objects, stored representation", value: show(scan?[.objects].logical))
 				LabeledContent("Object pool allocation", value: show(scan?[.objects].allocated))
 				LabeledContent("Latest signing: newly stored payload", value: show(latestDelta))
 				LabeledContent("Signing additions with measurements", value: show(signedDelta))
