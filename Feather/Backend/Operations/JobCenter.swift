@@ -232,12 +232,11 @@ final class JobCenter: ObservableObject {
 	func finish(_ id: UUID, detail: String? = nil) { end(id, .succeeded, detail) }
 	/// The transport finished, but iOS has not given Feather a verified installation result.
 	func handoff(_ id: UUID, detail: String) { end(id, .handedOff, detail) }
-	func fail(_ id: UUID, message: String, reason: DiagnosticReason = .workerFailed) { end(id, .failed, message, reason: reason) }
+	func fail(_ id: UUID, message: String, reason: DiagnosticReason = .workerFailed, local: DiagnosticLocal? = nil) { end(id, .failed, message, reason: reason, local: local) }
 	func cancel(_ id: UUID) { end(id, .cancelled, nil) }
 	func interrupt(_ id: UUID, message: String, reason: DiagnosticReason = .interrupted) { end(id, .interrupted, message, reason: reason) }
 
-	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?, reason override: DiagnosticReason? = nil) {
-		guard ledger.end(id, status: status, detail: detail) else { return }
+	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?, reason override: DiagnosticReason? = nil, local: DiagnosticLocal? = nil) {
 		let reason: DiagnosticReason
 		switch status {
 		case .succeeded: reason = .finished
@@ -247,7 +246,9 @@ final class JobCenter: ObservableObject {
 		case .failed: reason = .workerFailed
 		case .running: return
 		}
-		log(.ended, id, reason: override ?? reason)
+		let resolved = override ?? reason
+		guard ledger.end(id, status: status, detail: detail, reason: resolved) else { return }
+		log(.ended, id, reason: resolved, local: local)
 		lastDiagnosticSample.removeValue(forKey: id)
 		withdraw(id) // Active slots remain held until their workers really return.
 		let stopWorker = onCancel.removeValue(forKey: id)
@@ -263,10 +264,20 @@ final class JobCenter: ObservableObject {
 		if status == .cancelled || status == .interrupted { stopWorker?() }
 	}
 
-	private func log(_ action: DiagnosticAction, _ id: UUID, reason: DiagnosticReason? = nil) {
+	func noteInput(_ id: UUID, archive: URL? = nil, bundleID: String? = nil) {
+		let local = DiagnosticLocal(archive: archive, bundleID: bundleID)
+		if !local.isEmpty { log(.context, id, local: local) }
+	}
+
+	func issue(_ id: UUID, reason: DiagnosticReason) -> JobIssue {
+		let phase = ledger.records.first(where: { $0.id == id }).flatMap { TaskPhase(rawValue: $0.stage) }
+		return JobIssue(id: id, phase: phase, reason: reason)
+	}
+
+	private func log(_ action: DiagnosticAction, _ id: UUID, reason: DiagnosticReason? = nil, local: DiagnosticLocal? = nil) {
 		guard let job = ledger.records.first(where: { $0.id == id }) else { return }
 		let rate = action == .sample ? JobPaceStore.shared.timing(for: job).1?.unitsPerSecond : nil
-		JobDiagnostics.shared.record(DiagnosticEvent(action, record: job, reason: reason, rate: rate))
+		JobDiagnostics.shared.record(DiagnosticEvent(action, record: job, reason: reason, rate: rate, local: local))
 	}
 
 	private func publish() {

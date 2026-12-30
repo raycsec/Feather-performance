@@ -22,6 +22,7 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	var awaitingSystemTransfer: Bool?
 	// A private, fully-received package may be resumed; never use this for signing/device installation.
 	var hasStagedArchive: Bool?
+	var terminalReason: DiagnosticReason?
 
 	// This is the fraction of the *current stage*, never a weighted estimate of the job.
 	var fraction: Double? {
@@ -79,9 +80,10 @@ struct JobLedger {
 	}
 
 	@discardableResult
-	mutating func end(_ id: UUID, status: JobStatus, detail: String?, now: Date = Date()) -> Bool {
+	mutating func end(_ id: UUID, status: JobStatus, detail: String?, reason: DiagnosticReason? = nil, now: Date = Date()) -> Bool {
 		guard status != .running, let i = records.firstIndex(where: { $0.id == id && $0.status == .running }) else { return false }
 		records[i].status = status
+		records[i].terminalReason = reason
 		records[i].awaitingSystemTransfer = nil
 		if status != .interrupted { records[i].hasStagedArchive = nil }
 		records[i].detail = detail.map { String($0.prefix(420)) }
@@ -103,6 +105,7 @@ struct JobLedger {
 			records[i].current = nil
 			records[i].total = nil
 		}
+		records[i].terminalReason = nil
 		records[i].status = .running
 		records[i].updatedAt = now
 		records[i].detail = nil
@@ -120,6 +123,7 @@ struct JobLedger {
 		default: return false
 		}
 		retiredStages.removeValue(forKey:id); stageBeforeWaiting.removeValue(forKey:id)
+		records[i].terminalReason = nil
 		records[i].status = .running; records[i].detail = nil; records[i].updatedAt = now
 		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = true
 		records[i].stage = "Preparing"; records[i].current = nil; records[i].total = nil
@@ -162,6 +166,7 @@ struct JobLedger {
 		retiredStages.removeAll()
 		stageBeforeWaiting.removeAll()
 		for i in records.indices where records[i].status == .running {
+			records[i].terminalReason = .relaunch
 			records[i].status = .interrupted
 			records[i].detail = message
 			records[i].updatedAt = now
@@ -195,7 +200,7 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive)
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason)
 	}
 
 	func write(_ jobs: [JobRecord]) throws {

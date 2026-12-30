@@ -37,13 +37,14 @@ struct InstallProgressView: View {
 					.font(.subheadline.weight(.medium))
 					if job.status == .running { JobBar(state: state) }
 					if job.status != .interrupted { JobTimingView(job: job) }
-					if let detail = job.detail { Text(verbatim: detail).font(.caption) }
+					if let issue = job.visibleIssue { JobIssueView(issue: issue) }
+					else if let detail = job.detail { Text(verbatim: detail).font(.caption) }
 				}
 			} else {
 				Text(verbatim: TaskWords.text("Preparing")).foregroundStyle(.secondary)
 			}
 		}
 		.padding(.horizontal)
-		.accessibilityElement(children: .combine)
+		.accessibilityElement(children: .contain)
 	}
 }

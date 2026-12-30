@@ -110,7 +110,7 @@ final class JobDiagnostics: @unchecked Sendable {
 	func clear(_ filter: DiagnosticFilter) async throws {
 		try await read { try self.disk.clear(filter); self.retryAfter = 0 }
 	}
-	func export(_ filter: DiagnosticFilter, to folder: URL) async throws -> URL {
+	func export(_ filter: DiagnosticFilter, to folder: URL, includeLocal: Bool = false) async throws -> URL {
 		let plan = try await read { try self.disk.exportPlan() }
 		let root = disk.root.resolvingSymlinksInPath().standardizedFileURL.path
 		// A slow external provider must never monopolize the private writer's
@@ -127,7 +127,7 @@ final class JobDiagnostics: @unchecked Sendable {
 			let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
 			do {
 				for n in plan.segments {
-					let chunk = try await self.read { try self.disk.exportChunk(n, plan: plan, filter: filter) }
+					let chunk = try await self.read { try self.disk.exportChunk(n, plan: plan, filter: filter, includeLocal: includeLocal) }
 					try file.write(contentsOf: chunk)
 				}
 				try file.synchronize(); try file.close()

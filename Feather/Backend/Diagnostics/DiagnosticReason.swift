@@ -1,0 +1,205 @@
+// Typed task errors: reason codes are stable storage/export identifiers, not UI strings.
+import Foundation
+#if canImport(FileProvider)
+import FileProvider
+#endif
+
+func issueText(_ key: String) -> String { NSLocalizedString(key, tableName: "JobIssues", comment: "") }
+protocol DiagnosticReasonProviding: Error { var diagnosticReason: DiagnosticReason { get } }
+
+enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
+	case workerFailed
+	case diskFull
+	case preflightSpace
+	case notReadable
+	case notWritable
+	case fileMissing
+	case transportFailure
+	case archiveFailure
+	case invalidArchive
+	case unsafePath
+	case unsupportedArchive
+	case archiveLimit
+	case integrityMismatch
+	case sourceChanged
+	case missingApp
+	case multipleApps
+	case missingInfo
+	case invalidInfo
+	case packageLayout
+	case providerUnavailable
+	case providerAuthentication
+	case signingIdentity
+	case signingFailure
+	case credentialUnavailable
+	case systemRejected
+	case selfInstall
+	case otaIdentity
+	case transferExpired
+	case libraryUnavailable
+	case userCancelled
+	case interrupted
+	case relaunch
+	case resumedTransfer
+	case deliveredToSystem
+	case finished
+	case cleanupSweep
+	case journalUnavailable
+	case backgroundTimeExpired
+
+	var summary: String {
+		switch self {
+		case .workerFailed: return issueText("The task could not finish.")
+		case .diskFull: return issueText("Storage filled up during the task.")
+		case .preflightSpace: return issueText("Not enough space to start this stage.")
+		case .notReadable: return issueText("Read access was denied.")
+		case .notWritable: return issueText("The destination is not writable.")
+		case .fileMissing: return issueText("The selected file is unavailable.")
+		case .transportFailure: return issueText("The transfer did not finish.")
+		case .archiveFailure: return issueText("Could not read the package or write staging data.")
+		case .invalidArchive: return issueText("The ZIP directory is invalid or incomplete.")
+		case .unsafePath: return issueText("The archive contains an unsafe or conflicting path.")
+		case .unsupportedArchive: return issueText("This archive format is not supported.")
+		case .archiveLimit: return issueText("The archive exceeds a supported limit.")
+		case .integrityMismatch: return issueText("Data failed its size or integrity check.")
+		case .sourceChanged: return issueText("The source changed while it was being read.")
+		case .missingApp: return issueText("No main application was found.")
+		case .multipleApps: return issueText("More than one main application was found.")
+		case .missingInfo: return issueText("The main application has no Info.plist.")
+		case .invalidInfo: return issueText("The main application metadata is unreadable or invalid.")
+		case .packageLayout: return issueText("The package layout is not supported.")
+		case .providerUnavailable: return issueText("The source device or Files provider is unavailable.")
+		case .providerAuthentication: return issueText("The Files provider requires authorization.")
+		case .signingIdentity: return issueText("A valid signing identity is required.")
+		case .signingFailure: return issueText("The signer could not finish.")
+		case .credentialUnavailable: return issueText("The signing credential is unavailable.")
+		case .systemRejected: return issueText("The system did not accept the installation request.")
+		case .selfInstall: return issueText("Feather cannot replace itself in this session.")
+		case .otaIdentity: return issueText("The local transfer identity is unavailable.")
+		case .transferExpired: return issueText("The transfer ended before delivery was confirmed.")
+		case .libraryUnavailable: return issueText("The stored library version is unavailable.")
+		case .userCancelled: return issueText("Task cancelled.")
+		case .interrupted: return issueText("Task interrupted.")
+		case .relaunch: return issueText("The app stopped before completion.")
+		case .resumedTransfer: return issueText("Reconnected to a pending transfer.")
+		case .deliveredToSystem: return issueText("Package handed to the system.")
+		case .finished: return issueText("Task completed.")
+		case .cleanupSweep: return issueText("Checked expired workspaces.")
+		case .journalUnavailable: return issueText("Task history is unavailable.")
+		case .backgroundTimeExpired: return issueText("Background execution time ended.")
+		}
+	}
+	var nextStep: String? {
+		switch self {
+		case .workerFailed: return issueText("Check the stage below and retry from the original screen.")
+		case .diskFull: return issueText("Free space on the destination volume, then retry.")
+		case .preflightSpace: return issueText("Free space on the staging volume; compressed size is not the space needed to extract.")
+		case .notReadable: return issueText("Unlock the device and select the source again in Files. The source only needs read access.")
+		case .notWritable: return issueText("Choose a writable destination. Do not change permissions on a read-only source.")
+		case .fileMissing: return issueText("Check that the file still exists and is downloaded, then select it again.")
+		case .transportFailure: return issueText("Check the connection and that the source is available, then retry.")
+		case .archiveFailure: return issueText("Check the source connection and available device storage, then select the package again.")
+		case .invalidArchive: return issueText("Download the original package again or export a new IPA from the build.")
+		case .unsafePath: return issueText("Export a clean IPA without duplicate paths, links or parent-directory references.")
+		case .unsupportedArchive: return issueText("Export one unencrypted, non-split IPA using Store or Deflate.")
+		case .archiveLimit: return issueText("Check the number of entries and expanded size; export a smaller package if possible.")
+		case .integrityMismatch: return issueText("Use a fresh, complete copy of the original. Do not install this output.")
+		case .sourceChanged: return issueText("Wait for the copy or sync to finish, then select the stable file again.")
+		case .missingApp: return issueText("Export an IPA containing one main .app directly inside Payload.")
+		case .multipleApps: return issueText("Export each application as its own IPA with one main .app in Payload.")
+		case .missingInfo: return issueText("Rebuild the app and include its Info.plist at the root of the main .app.")
+		case .invalidInfo: return issueText("Rebuild with a valid, regular Info.plist containing the bundle identifier and executable name.")
+		case .packageLayout: return issueText("Export an IPA, not a ZIP of a wrapper folder. Put the main .app directly in Payload.")
+		case .providerUnavailable: return issueText("Reconnect the drive or open the provider in Files, download the file, then select it again.")
+		case .providerAuthentication: return issueText("Sign in through the provider in Files, then select the source again.")
+		case .signingIdentity: return issueText("Select your valid certificate and matching provisioning profile for this app and device.")
+		case .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
+		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")
+		case .systemRejected: return issueText("Check device confirmation, trust and profile eligibility. Use a valid build signed for this device.")
+		case .selfInstall: return issueText("Export the package and use a separate authorized installation tool.")
+		case .otaIdentity: return issueText("In Installation settings, select your valid system-trusted localhost TLS identity.")
+		case .transferExpired: return issueText("Check the device before retrying; installation is not confirmed.")
+		case .libraryUnavailable: return issueText("Reimport the original file. Do not use a preview copy for installation.")
+		case .userCancelled: return nil
+		case .interrupted: return issueText("Check the result before retrying from the original screen.")
+		case .relaunch: return issueText("Check the result before retrying from the original screen.")
+		case .resumedTransfer: return nil
+		case .deliveredToSystem: return nil
+		case .finished: return nil
+		case .cleanupSweep: return nil
+		case .journalUnavailable: return issueText("Unlock the device and check its available storage.")
+		case .backgroundTimeExpired: return issueText("Check the result before retrying from the original screen.")
+		}
+	}
+
+	static func failure(_ error: Error) -> Self {
+		if let issue = error as? JobIssue { return issue.reason }
+		if let typed = error as? DiagnosticReasonProviding { return typed.diagnosticReason }
+		if error is CancellationError { return .userCancelled }
+		let e = error as NSError // read only its fixed domain and numeric code, never its userInfo
+		switch e.domain {
+		case "Feather.ArchiveIO":
+			// FARResult is a stable ABI shared with the archive scanner, including ZIP64.
+			switch e.code {
+			case 1: return .invalidArchive
+			case 2: return .unsafePath
+			case 3: return .unsupportedArchive
+			case 4: return .archiveLimit
+			case 5: return .diskFull
+			case 7: return .integrityMismatch
+			case 8: return .userCancelled
+			case 9: return .missingApp
+			case 10: return .multipleApps
+			case 11: return .missingInfo
+			case 12: return .packageLayout
+			case 13: return .preflightSpace
+			case 14: return .invalidInfo
+			default: return .archiveFailure
+			}
+		case NSPOSIXErrorDomain, "Feather.SnapshotIPA":
+			switch Int32(exactly: e.code) {
+			case ENOSPC, EDQUOT: return .diskFull
+			case EROFS: return .notWritable
+			case ENOENT: return .fileMissing
+			case ENODEV, ENXIO, ESTALE: return .providerUnavailable
+			case EBADMSG: return .integrityMismatch
+			case ECANCELED: return .userCancelled
+			default: return .workerFailed
+			}
+		case NSCocoaErrorDomain:
+			switch CocoaError.Code(rawValue: e.code) {
+			case .fileWriteOutOfSpace: return .diskFull
+			case .fileReadNoPermission: return .notReadable
+			case .fileWriteNoPermission, .fileWriteVolumeReadOnly: return .notWritable
+			case .fileNoSuchFile, .fileReadNoSuchFile: return .fileMissing
+			case .fileReadCorruptFile: return .integrityMismatch
+			case .userCancelled: return .userCancelled
+			default: return .workerFailed
+			}
+		#if canImport(FileProvider)
+		case NSFileProviderErrorDomain:
+			switch NSFileProviderError.Code(rawValue: e.code) {
+			case .notAuthenticated: return .providerAuthentication
+			case .noSuchItem: return .fileMissing
+			default: return .providerUnavailable
+			}
+		#endif
+		case NSURLErrorDomain:
+			return e.code == NSURLErrorCancelled ? .userCancelled : .transportFailure
+		default: return .workerFailed
+		}
+	}
+}
+
+/// May be returned from an operation instead of retaining a third-party NSError with an arbitrary payload.
+struct JobIssue: LocalizedError, Equatable {
+	let id: UUID?
+	let phase: TaskPhase?
+	let reason: DiagnosticReason
+	var errorDescription: String? { reason.summary }
+	var recoverySuggestion: String? { reason.nextStep }
+	init(id: UUID? = nil, phase: TaskPhase? = nil, reason: DiagnosticReason) {
+		self.id = id; self.phase = phase; self.reason = reason
+	}
+	static func safe(_ error: Error) -> Self { error as? Self ?? Self(reason: .failure(error)) }
+}

@@ -44,7 +44,7 @@ final class InstallSession: ObservableObject {
     @Published private(set) var exportedFile: URL?
     @Published private(set) var confirmedInstall = false
     @Published private(set) var waitingForForeground = false
-    @Published private(set) var errorMessage: String?
+
     var onRelease: (() -> Void)?
     private let systemPaired: Bool
     private let cancelSignal = TransferCancellation()
@@ -74,6 +74,7 @@ final class InstallSession: ObservableObject {
             // server has an independent read lease once started and can release it here.
             if self.systemOwnsArchive { self.ended = true; self.closeServerAndRelease() }
         }
+        jobs.noteInput(operationID, bundleID: app.identifier)
         Task { await execute() }
     }
     private func take(_ resource: JobResource) async throws {
@@ -145,7 +146,7 @@ final class InstallSession: ObservableObject {
                 }
             }
         } catch {
-            if !ended { ended = true; errorMessage = error.localizedDescription; jobs.stopWithError(id, error, description: "Operation could not be completed. See the installation sheet.") }
+            if !ended { ended = true; jobs.stopWithError(id, error) }
             closeServerAndRelease()
         }
     }
@@ -162,8 +163,7 @@ final class InstallSession: ObservableObject {
         UIApplication.shared.open(url, options: [:]) { [weak self] accepted in
             Task { @MainActor in
                 guard let self, !accepted, !self.ended else { return }
-                self.errorMessage = InstallSessionFailure.rejectedBySystem.localizedDescription
-                self.ended = true; JobCenter.shared.fail(self.operationID, message: self.errorMessage!)
+                self.ended = true; JobCenter.shared.stopWithError(self.operationID, InstallSessionFailure.rejectedBySystem)
                 self.closeServerAndRelease()
             }
         }
@@ -177,8 +177,8 @@ final class InstallSession: ObservableObject {
     }
     private func expired() {
         if !ended {
-            ended = true; errorMessage = InstallSessionFailure.transferExpired.localizedDescription
-            JobCenter.shared.interrupt(operationID, message: errorMessage!)
+            ended = true
+            JobCenter.shared.interrupt(operationID, message: DiagnosticReason.transferExpired.summary, reason: .transferExpired)
         }
         closeServerAndRelease()
     }

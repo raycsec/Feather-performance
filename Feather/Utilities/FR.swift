@@ -41,6 +41,7 @@ enum FR {
             } else {
                 await jobs.start(.importApp, title: "Import", stage: "Preparing", id: id) { signal.cancel() }
             }
+            await jobs.noteInput(id, archive: ipa)
             var failure: Error?, ownsSlot = false
             var returnedID = handler.libraryID
             var reservation: ArchiveImportReservation?
@@ -98,8 +99,7 @@ enum FR {
             let finalID = returnedID, outcome = failure
             await MainActor.run {
                 if let outcome {
-                    jobs.stopWithError(id, outcome, description: "Import failed. Check available space and the source package.")
-                    completion(.failure(outcome))
+                    completion(.failure(jobs.stopWithError(id, outcome)))
                 } else { jobs.finish(id); completion(.success(finalID)) }
             }
         }
@@ -114,6 +114,7 @@ enum FR {
             let jobs = JobCenter.shared
             let cancel = TransferCancellation()
             let id = jobs.start(.sign, title: "Sign", stage: "Preparing", id: jobID) { cancel.cancel() }
+            jobs.noteInput(id, bundleID: app.identifier)
             guard let identity = certificate, identity.revoked != true, identity.expiration.map({ $0 > Date() }) ?? true,
                   let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
                   let profile = Storage.shared.getFile(.provision, from: identity),
@@ -123,15 +124,13 @@ enum FR {
                   !options.experiment_replaceSubstrateWithEllekit, !options.experiment_supportLiquidGlass,
                   !options.removeProvisioning, options.appEntitlementsFile == nil, !options.mergeEntitlements,
                   options.removeFiles.isEmpty else {
-                jobs.fail(id, message: "A valid signing identity and standard provisioning are required.")
-                completion(.failure(SigningFileHandlerError.standardSigningRequired)); return
+                completion(.failure(jobs.stopWithError(id, SigningFileHandlerError.standardSigningRequired))); return
             }
             let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
             let handler = SigningHandler(app: app, options: options, publicationID: publicationID)
             handler.appIcon = icon; handler.appCertificate = identity
             guard let password = try? Storage.shared.certificatePassword(identity) else {
-                jobs.fail(id, message: "Signing credential unavailable. Unlock this device and check the identity.")
-                completion(.failure(CredentialError.unavailable)); return
+                completion(.failure(jobs.stopWithError(id, CredentialError.unavailable))); return
             }
             Task.detached(priority: .utility) {
                 var failure: Error?, ownsSlot = false
@@ -165,8 +164,7 @@ enum FR {
                 try? await handler.clean(); if ownsSlot { await jobs.release(id) }
                 await MainActor.run {
                     if let failure {
-                        jobs.stopWithError(id, failure, description: "Signing failed. No new signed entry was published.")
-                        completion(.failure(failure))
+                        completion(.failure(jobs.stopWithError(id, failure)))
                     } else { jobs.finish(id); completion(.success(handler.libraryID)) }
                 }
             }
@@ -253,7 +251,7 @@ enum FR {
 				}
 			case .failure(let error):
 				DispatchQueue.main.async {
-					UIAlertController.showAlertWithOk(title: .localized("Error"), message: error.localizedDescription)
+					UIAlertController.showAlertWithOk(title: .localized("Error"), message: JobIssue.safe(error).reason.summary)
 				}
 			}
 		}

@@ -27,7 +27,6 @@ private struct InstallSessionCard: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 InstallProgressView(app: session.app, viewModel: session.model, jobID: session.operationID)
-                if let error = session.errorMessage { Text(verbatim: error).font(.caption).foregroundStyle(.secondary) }
                 if session.waitingForForeground {
                     Button("Continue installation") { session.presentSystemConfirmation() }
                 }

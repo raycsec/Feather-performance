@@ -14,6 +14,7 @@ struct DiagnosticsView: View {
 	@State private var confirming = false
 	@State private var newLimit: Int64?
 	@State private var pickFolder = false
+	@State private var includeLocal = false
 	@State private var share: DiagnosticShare?
 	private let store = JobDiagnostics.shared
 
@@ -41,7 +42,7 @@ struct DiagnosticsView: View {
 					}
 				}
 			} footer: {
-				Text(verbatim: TaskWords.text("Oldest segments rotate out at the selected limit. Logs omit file names, addresses and credentials."))
+				Text(verbatim: issueText("Names, bundle identifiers and system codes stay on this device unless you include them in an export."))
 			}
 
 			Section {
@@ -55,6 +56,7 @@ struct DiagnosticsView: View {
 				if filter.job != nil {
 					Button(TaskWords.text("All tasks")) { query = ""; filter.job = nil; reload() }
 				}
+				Toggle(issueText("Include local details in export"), isOn: $includeLocal)
 				Button { pickFolder = true } label: { Label(TaskWords.text("Export filtered logs"), systemImage: "square.and.arrow.up") }
 				Button(role: .destructive) {
 					newLimit = nil; confirming = true
@@ -105,7 +107,7 @@ struct DiagnosticsView: View {
 	private func eventRow(_ event: DiagnosticEvent) -> some View {
 		VStack(alignment: .leading, spacing: 4) {
 			Label {
-				Text(verbatim: [event.kind?.rawValue, event.action.rawValue, event.phase.map { TaskWords.text($0.rawValue) }]
+				Text(verbatim: [event.kind.flatMap { TaskOperation(rawValue: $0.rawValue)?.title }, event.action.title, event.phase.map { TaskWords.text($0.rawValue) }]
 					.compactMap { $0 }.joined(separator: " · "))
 			} icon: { Image(systemName: event.isError ? "exclamationmark.triangle" : "list.bullet") }
 			Text(event.at, format: .dateTime.year().month().day().hour().minute().second())
@@ -125,7 +127,23 @@ struct DiagnosticsView: View {
 						.font(.caption)
 				} else { Text(verbatim: counts + " " + (event.unit?.rawValue ?? "")).font(.caption) }
 			}
-			if let reason = event.reason { Text(verbatim: reason.rawValue).font(.caption) }
+			if let reason = event.reason {
+				if event.isError {
+					JobIssueView(issue: JobIssue(id: event.job, phase: event.phase, reason: reason))
+				} else {
+					Text(verbatim: reason.summary).font(.caption)
+				}
+			}
+			if let local = event.local, !local.isEmpty {
+				DisclosureGroup(issueText("Local details")) {
+					if let archive = local.archive { LabeledContent(issueText("Package"), value: archive) }
+					if let bid = local.bundleID { LabeledContent(issueText("Bundle identifier"), value: bid) }
+					if let domain = local.domain, let code = local.code {
+						LabeledContent(issueText("System error"), value: "\(domain.rawValue) \(code)")
+					}
+				}
+				.font(.caption)
+			}
 			if let elapsed = event.elapsedSeconds {
 				Text(verbatim: TaskWords.format("Elapsed %@", TaskWords.duration(elapsed))).font(.caption)
 			}
@@ -180,11 +198,11 @@ struct DiagnosticsView: View {
 	}
 
 	private func export(_ filter: DiagnosticFilter, folder: URL) async {
-		guard folder.startAccessingSecurityScopedResource() else { failed(); return }
+		guard folder.startAccessingSecurityScopedResource() else { problem = DiagnosticReason.notWritable.summary; return }
 		do {
-			let file = try await store.export(filter, to: folder)
+			let file = try await store.export(filter, to: folder, includeLocal: includeLocal)
 			share = DiagnosticShare(file: file, folder: folder)
-		} catch { folder.stopAccessingSecurityScopedResource(); failed() }
+		} catch { folder.stopAccessingSecurityScopedResource(); problem = JobIssue.safe(error).reason.summary }
 	}
 }
 

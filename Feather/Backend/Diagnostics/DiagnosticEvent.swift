@@ -1,28 +1,7 @@
 import Foundation
 
-/// This is the complete exportable schema. No user-provided String, Error,
-/// title, URL, filesystem path, bundle identifier or credential can be stored.
-enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping }
-enum DiagnosticReason: String, Codable {
-	case workerFailed, userCancelled, interrupted, relaunch, resumedTransfer, deliveredToSystem
-	case finished, cleanupSweep, journalUnavailable, backgroundTimeExpired
-	case diskFull, notReadable, notWritable, fileMissing, transportFailure, archiveFailure
-
-	/// Classify only public, fixed domain/code pairs. Do not inspect localized
-	/// descriptions, userInfo, underlying errors, file paths or recovery text.
-	static func failure(_ error: Error) -> Self {
-		let e = error as NSError
-		switch (e.domain, e.code) {
-		case (NSCocoaErrorDomain, CocoaError.fileWriteOutOfSpace.rawValue): return .diskFull
-		case (NSCocoaErrorDomain, CocoaError.fileReadNoPermission.rawValue): return .notReadable
-		case (NSCocoaErrorDomain, CocoaError.fileWriteNoPermission.rawValue): return .notWritable
-		case (NSCocoaErrorDomain, CocoaError.fileReadNoSuchFile.rawValue): return .fileMissing
-		case (NSURLErrorDomain, _): return .transportFailure
-		case ("Feather.ArchiveIO", _): return .archiveFailure
-		default: return .workerFailed
-		}
-	}
-}
+/// Portable events contain only controlled values. Optional local metadata is removed by default on sharing.
+enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context }
 struct DiagnosticEvent: Codable, Identifiable {
 	let id: UUID
 	let at: Date
@@ -37,9 +16,11 @@ struct DiagnosticEvent: Codable, Identifiable {
 	let total: Int64?
 	let elapsedSeconds: Double?
 	let unitsPerSecond: Double?
+	var local: DiagnosticLocal?
 
 	init(_ action: DiagnosticAction, record: JobRecord? = nil, reason: DiagnosticReason? = nil,
-		 rate: Double? = nil, itemCount: Int64? = nil, at date: Date = Date()) {
+		 rate: Double? = nil, local: DiagnosticLocal? = nil, itemCount: Int64? = nil, at date: Date = Date()) {
+		self.local = local?.isEmpty == false ? local : nil
 		self.id = UUID(); self.at = date; self.job = record?.id; self.action = action
 		self.kind = record?.kind; self.phase = record.flatMap { TaskPhase(rawValue: $0.stage) }
 		self.status = record?.status; self.reason = reason; self.unit = record?.unit ?? (itemCount == nil ? nil : .items)
@@ -69,4 +50,19 @@ struct DiagnosticSummary {
 	let files: Int
 	let available: Bool
 	var dropped: Int = 0
+}
+
+extension DiagnosticAction {
+	var title: String {
+		switch self {
+		case .started: return issueText("Task started")
+		case .phase: return issueText("Stage changed")
+		case .sample: return issueText("Progress sample")
+		case .ended: return issueText("Task ended")
+		case .restored: return issueText("Reattached")
+		case .recovery: return issueText("Recovery")
+		case .housekeeping: return issueText("Cleanup")
+		case .context: return issueText("Task context")
+		}
+	}
 }

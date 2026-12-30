@@ -8,6 +8,6 @@ if [ "$(uname -s)" = Darwin ]; then
 else
 	set --
 fi
-swiftc "$@" -module-cache-path "$tmp/module-cache" Feather/Backend/Operations/JobLedger.swift SharedProgress/TaskPresentation.swift \
+swiftc "$@" -module-cache-path "$tmp/module-cache" Feather/Backend/Operations/JobLedger.swift Feather/Backend/Diagnostics/DiagnosticReason.swift SharedProgress/TaskPresentation.swift \
 	Feather/Views/Jobs/JobPresentation.swift Feather/Views/Jobs/JobPace.swift Tests/Activity/main.swift -o "$tmp/test"
 "$tmp/test"

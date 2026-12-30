@@ -198,14 +198,15 @@ final class DiagnosticRing {
 		return ExportPlan(segments: numbers, tailLength: tail.count, epoch: exportEpoch)
 	}
 
-	func exportChunk(_ n: Int64, plan: ExportPlan, filter: DiagnosticFilter) throws -> Data {
+	func exportChunk(_ n: Int64, plan: ExportPlan, filter: DiagnosticFilter, includeLocal: Bool = false) throws -> Data {
 		guard plan.epoch == exportEpoch else { throw DiagnosticError.outputConflict }
 		let data = try bytes(n) // evicted during export: abort rather than publish a partial file
 		let count = plan.segments.last == n ? plan.tailLength : data.count
 		guard count <= data.count, count == 0 || data[count - 1] == 10 else { throw DiagnosticError.corrupt }
 		var sanitized = Data()
 		for row in data.prefix(count).split(separator: 10) {
-			let event = try dec.decode(DiagnosticEvent.self, from: Data(row))
+			var event = try dec.decode(DiagnosticEvent.self, from: Data(row))
+			if !includeLocal { event.local = nil }
 			if filter.accepts(event) { sanitized.append(try enc.encode(event)); sanitized.append(10) }
 		}
 		return sanitized

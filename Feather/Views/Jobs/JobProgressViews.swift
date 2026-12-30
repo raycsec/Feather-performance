@@ -127,12 +127,10 @@ struct JobHistoryView: View {
 			if job.status != .interrupted {
 				JobTimingView(job: job)
 			}
-			if let detail = job.detail, !detail.isEmpty {
+			if let issue = job.visibleIssue {
+				JobIssueView(issue: issue)
+			} else if let detail = job.detail, !detail.isEmpty {
 				Text(verbatim: detail).font(.footnote)
-			}
-			if job.status == .interrupted && job.detail == nil {
-				Text(verbatim: TaskWords.text("Return to the original screen to retry."))
-					.font(.footnote)
 			}
 			if job.status == .running, center.canCancel(job.id) {
 				Button(TaskWords.text("Cancel"), role: .destructive) { center.cancel(job.id) }

@@ -1,0 +1,996 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A valid signing identity is required.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要有效的签名身份。"
+          }
+        }
+      }
+    },
+    "Background execution time ended.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台执行时间已结束。"
+          }
+        }
+      }
+    },
+    "Bundle identifier": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包标识"
+          }
+        }
+      }
+    },
+    "Check device confirmation, trust and profile eligibility. Use a valid build signed for this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查设备确认、信任状态和描述文件适用范围；使用为本设备合法签名的构建。"
+          }
+        }
+      }
+    },
+    "Check that the file still exists and is downloaded, then select it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认文件仍然存在且已下载，再重新选择。"
+          }
+        }
+      }
+    },
+    "Check the connection and that the source is available, then retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认连接和来源可用后重试。"
+          }
+        }
+      }
+    },
+    "Check the device before retrying; installation is not confirmed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试前先检查设备；尚未确认安装结果。"
+          }
+        }
+      }
+    },
+    "Check the number of entries and expanded size; export a smaller package if possible.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查条目数和展开大小；如可行，请导出较小的包。"
+          }
+        }
+      }
+    },
+    "Check the result before retrying from the original screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先检查结果，再从原来的界面重试。"
+          }
+        }
+      }
+    },
+    "Check the selected profile, certificate validity and original bundle, then retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查所选描述文件、证书有效期以及原始应用包后重试。"
+          }
+        }
+      }
+    },
+    "Check the source connection and available device storage, then select the package again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查源文件连接和设备可用空间，然后重新选择安装包。"
+          }
+        }
+      }
+    },
+    "Check the stage below and retry from the original screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看下方失败阶段，再从原来的界面重试。"
+          }
+        }
+      }
+    },
+    "Checked expired workspaces.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已检查过期的工作目录。"
+          }
+        }
+      }
+    },
+    "Choose a writable destination. Do not change permissions on a read-only source.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择可写入的目标位置。无需更改只读源文件的权限。"
+          }
+        }
+      }
+    },
+    "Cleanup": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理"
+          }
+        }
+      }
+    },
+    "Could not read the package or write staging data.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取安装包或写入暂存数据。"
+          }
+        }
+      }
+    },
+    "Data failed its size or integrity check.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据大小或完整性校验失败。"
+          }
+        }
+      }
+    },
+    "Details": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "详细信息"
+          }
+        }
+      }
+    },
+    "Download the original package again or export a new IPA from the build.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新下载原始安装包，或从原构建重新导出 IPA。"
+          }
+        }
+      }
+    },
+    "Export a clean IPA without duplicate paths, links or parent-directory references.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新导出不含重复路径、链接或上级目录引用的 IPA。"
+          }
+        }
+      }
+    },
+    "Export an IPA containing one main .app directly inside Payload.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新导出 IPA，并确保 Payload 下直接包含一个主 .app。"
+          }
+        }
+      }
+    },
+    "Export an IPA, not a ZIP of a wrapper folder. Put the main .app directly in Payload.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请导出 IPA，而非外层文件夹的 ZIP。主 .app 应直接位于 Payload 下。"
+          }
+        }
+      }
+    },
+    "Export each application as its own IPA with one main .app in Payload.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将每个应用分别导出为 IPA；每个 Payload 下只放一个主 .app。"
+          }
+        }
+      }
+    },
+    "Export one unencrypted, non-split IPA using Store or Deflate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出未加密、未分卷且以存储或 Deflate 压缩的单个 IPA。"
+          }
+        }
+      }
+    },
+    "Export the package and use a separate authorized installation tool.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出安装包后使用独立的授权安装工具。"
+          }
+        }
+      }
+    },
+    "Feather cannot replace itself in this session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather 无法在当前会话替换自身。"
+          }
+        }
+      }
+    },
+    "Free space on the destination volume, then retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "释放目标卷的空间后重试。"
+          }
+        }
+      }
+    },
+    "Free space on the staging volume; compressed size is not the space needed to extract.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "释放暂存卷空间；解包所需空间不是压缩包大小。"
+          }
+        }
+      }
+    },
+    "In Installation settings, select your valid system-trusted localhost TLS identity.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在安装设置中选择自己有效且受系统信任的 localhost TLS 身份。"
+          }
+        }
+      }
+    },
+    "Include local details in export": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出时包含本机详情"
+          }
+        }
+      }
+    },
+    "Local details": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机详情"
+          }
+        }
+      }
+    },
+    "More than one main application was found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找到多个主应用。"
+          }
+        }
+      }
+    },
+    "Names, bundle identifiers and system codes stay on this device unless you include them in an export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除非选择导出本机详情，否则文件名、包标识和系统错误码仅保留在本机。"
+          }
+        }
+      }
+    },
+    "Next step": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
+          }
+        }
+      }
+    },
+    "No main application was found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到主应用。"
+          }
+        }
+      }
+    },
+    "Not enough space to start this stage.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有足够空间开始此阶段。"
+          }
+        }
+      }
+    },
+    "Package": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装包"
+          }
+        }
+      }
+    },
+    "Package handed to the system.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装包已交给系统。"
+          }
+        }
+      }
+    },
+    "Progress sample": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度采样"
+          }
+        }
+      }
+    },
+    "Read access was denied.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未获读取权限。"
+          }
+        }
+      }
+    },
+    "Reason code": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原因码"
+          }
+        }
+      }
+    },
+    "Reattached": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已重新连接"
+          }
+        }
+      }
+    },
+    "Rebuild the app and include its Info.plist at the root of the main .app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新构建，并将 Info.plist 放在主 .app 的根目录。"
+          }
+        }
+      }
+    },
+    "Rebuild with a valid, regular Info.plist containing the bundle identifier and executable name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新构建，确保 Info.plist 为有效普通文件且含包标识和可执行文件名。"
+          }
+        }
+      }
+    },
+    "Reconnect the drive or open the provider in Files, download the file, then select it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新连接外置盘，或在“文件”中打开提供方并下载文件，然后重新选择。"
+          }
+        }
+      }
+    },
+    "Reconnected to a pending transfer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已重新连接待处理的传输。"
+          }
+        }
+      }
+    },
+    "Recovery": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
+    "Reimport the original file. Do not use a preview copy for installation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新导入原始文件，不要使用预览副本安装。"
+          }
+        }
+      }
+    },
+    "Relative path": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相对路径"
+          }
+        }
+      }
+    },
+    "Select your valid certificate and matching provisioning profile for this app and device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为此应用和设备选择自己的有效证书和匹配的描述文件。"
+          }
+        }
+      }
+    },
+    "Sign in through the provider in Files, then select the source again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“文件”中登录提供方，然后重新选择源文件。"
+          }
+        }
+      }
+    },
+    "Stage": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阶段"
+          }
+        }
+      }
+    },
+    "Stage changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阶段变更"
+          }
+        }
+      }
+    },
+    "Stage unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阶段未知"
+          }
+        }
+      }
+    },
+    "Storage filled up during the task.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务期间存储空间已满。"
+          }
+        }
+      }
+    },
+    "System error": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统错误"
+          }
+        }
+      }
+    },
+    "Task ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务 ID"
+          }
+        }
+      }
+    },
+    "Task cancelled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务已取消。"
+          }
+        }
+      }
+    },
+    "Task completed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务已完成。"
+          }
+        }
+      }
+    },
+    "Task context": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务信息"
+          }
+        }
+      }
+    },
+    "Task ended": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务结束"
+          }
+        }
+      }
+    },
+    "Task history is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务记录不可用。"
+          }
+        }
+      }
+    },
+    "Task interrupted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务已中断。"
+          }
+        }
+      }
+    },
+    "Task started": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务开始"
+          }
+        }
+      }
+    },
+    "The Files provider requires authorization.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“文件”提供方需要授权。"
+          }
+        }
+      }
+    },
+    "The ZIP directory is invalid or incomplete.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP 目录无效或不完整。"
+          }
+        }
+      }
+    },
+    "The app stopped before completion.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用在完成前已停止。"
+          }
+        }
+      }
+    },
+    "The archive contains an unsafe or conflicting path.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压缩包内含不安全或冲突的路径。"
+          }
+        }
+      }
+    },
+    "The archive exceeds a supported limit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压缩包超出支持的限制。"
+          }
+        }
+      }
+    },
+    "The destination is not writable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标位置不可写入。"
+          }
+        }
+      }
+    },
+    "The local transfer identity is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地传输身份不可用。"
+          }
+        }
+      }
+    },
+    "The main application has no Info.plist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主应用缺少 Info.plist。"
+          }
+        }
+      }
+    },
+    "The main application metadata is unreadable or invalid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主应用元数据不可读或无效。"
+          }
+        }
+      }
+    },
+    "The package layout is not supported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此安装包目录结构。"
+          }
+        }
+      }
+    },
+    "The selected file is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选文件不可用。"
+          }
+        }
+      }
+    },
+    "The signer could not finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名未完成。"
+          }
+        }
+      }
+    },
+    "The signing credential is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名凭据不可用。"
+          }
+        }
+      }
+    },
+    "The source changed while it was being read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取期间源文件发生变化。"
+          }
+        }
+      }
+    },
+    "The source device or Files provider is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源设备或“文件”提供方不可用。"
+          }
+        }
+      }
+    },
+    "The stored library version is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资料库中的版本不可用。"
+          }
+        }
+      }
+    },
+    "The system did not accept the installation request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统未接受安装请求。"
+          }
+        }
+      }
+    },
+    "The task could not finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务未完成。"
+          }
+        }
+      }
+    },
+    "The transfer did not finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传输未完成。"
+          }
+        }
+      }
+    },
+    "The transfer ended before delivery was confirmed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传输已结束，但未确认交付。"
+          }
+        }
+      }
+    },
+    "This archive format is not supported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此压缩包格式。"
+          }
+        }
+      }
+    },
+    "Unlock the device and check its available storage.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁设备并检查可用空间。"
+          }
+        }
+      }
+    },
+    "Unlock the device and check your imported signing identity in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁设备，在设置中检查自己导入的签名身份。"
+          }
+        }
+      }
+    },
+    "Unlock the device and select the source again in Files. The source only needs read access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁设备，在“文件”中重新选择源文件。源文件只需要读取权限。"
+          }
+        }
+      }
+    },
+    "Use a fresh, complete copy of the original. Do not install this output.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新获取完整原件，不要安装本次输出。"
+          }
+        }
+      }
+    },
+    "Wait for the copy or sync to finish, then select the stable file again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待复制或同步结束后，重新选择不再变化的文件。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
