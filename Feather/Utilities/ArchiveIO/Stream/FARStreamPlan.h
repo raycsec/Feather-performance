@@ -16,6 +16,17 @@ typedef struct {
 FARResult FARPrepareStream(int fd,uint64_t metadataBudget,FARProgress cb,void *user,
                            FARStreamPlan **out,FARStreamPlanInfo *info);
 void FARFreeStream(FARStreamPlan *plan);
+typedef struct {
+    uint64_t inflated_bytes, resumed_bytes, resumed_members;
+} FARReplayStats;
+/* Trusted immutable-CAS consumer only. A successful hit has already finished
+ * the file after independently verifying SHA, exact length and CRC against a
+ * sealed boundary bound to the current WHOLE original archive. Never register
+ * this hook with a source path, ZIP CRC alone, or a partial source hash. */
+typedef int (*FARResumeMember)(void *sinkContext,uint64_t normalizedOrdinal,uint32_t crc,int *restored);
+FARResult FARReplayStreamWithResume(FARStreamPlan *plan,unsigned chunkBytes,const FSSnapshotSink *sink,
+                          void *sinkContext,FARProgress cb,void *user,int *sinkErrno,
+                          FARResumeMember resume,FARReplayStats *stats);
 /* Synchronous single-owner replay; consumer errno is returned separately
    from producer errors. No bytes beyond checked lengths are ever delivered.
    Call end_file only after the source's computed CRC has been compared. */

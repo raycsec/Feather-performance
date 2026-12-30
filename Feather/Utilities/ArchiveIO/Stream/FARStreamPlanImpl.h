@@ -238,9 +238,10 @@ end:
     unzClose(z);FARFreeStream(p);return r;
 }
 
-FARResult FARReplayStream(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *sink,void *sinkContext,
-                          FARProgress cb,void *user,int *sinkErrno){
+FARResult FARReplayStreamWithResume(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *sink,void *sinkContext,
+                          FARProgress cb,void *user,int *sinkErrno,FARResumeMember resume,FARReplayStats *stats){
     if(sinkErrno)*sinkErrno=0;
+    if(stats)memset(stats,0,sizeof(*stats));
     if(!p||!sink||!sink->entry||!sink->bytes||!sink->end_file||(chunk!=(64u<<10)&&chunk!=FAR_BLOCK))return FAR_IO;
     struct stat last;
     if(fstat(p->fd,&last)||!unchanged(p->stamp,last))return FAR_INTEGRITY;
@@ -269,12 +270,25 @@ FARResult FARReplayStream(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *
         if(r!=FAR_OK)break;
         if(strncmp(currentName,"Payload/",8)||strcmp(currentName+8,node->path)||
            currentKind!=S_IFREG||current.uncompressed_size!=node->size||current.crc!=node->crc){r=FAR_INTEGRITY;break;}
+        if(resume){
+            int restored=0;
+            err=resume(sinkContext,count,node->crc,&restored);
+            if(err){r=FAR_IO;break;}
+            if(restored){
+                if(restored!=1||node->size>p->logical-done){r=FAR_INTEGRITY;break;}
+                done+=node->size;
+                if(stats){stats->resumed_bytes+=node->size;stats->resumed_members++;}
+                if(cb && cb(user,done,p->logical)){r=FAR_CANCELLED;break;}
+                continue;
+            }
+        }
         if(unzOpenCurrentFile(z)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;break;}
         uint64_t sent=0;
         for(;;){
             int n=unzReadCurrentFile(z,buf,chunk);
             if(n==0)break;
             if(n<0 || (uint64_t)n>node->size-sent || (uint64_t)n>p->logical-done){r=FAR_INTEGRITY;break;}
+            if(stats)stats->inflated_bytes+=(uint64_t)n;
             err=sink->bytes(sinkContext,buf,(size_t)n);if(err){r=FAR_IO;break;}
             sent+=(uint64_t)n;done+=(uint64_t)n;
             if(cb && cb(user,done,p->logical)){r=FAR_CANCELLED;break;}
@@ -288,4 +302,9 @@ FARResult FARReplayStream(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *
 finish:
     if(sinkErrno)*sinkErrno=err;
     free(buf);unzClose(z);return r;
+}
+
+FARResult FARReplayStream(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *sink,void *sinkContext,
+                          FARProgress cb,void *user,int *sinkErrno){
+    return FARReplayStreamWithResume(p,chunk,sink,sinkContext,cb,user,sinkErrno,NULL,NULL);
 }
