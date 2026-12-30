@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import resource
+import platform
+import subprocess
 import tempfile
 import threading
 import time
@@ -46,7 +48,10 @@ def main():
             assert second.new_payload_bytes==len(b'Changed headerChanged tail')
             check,t3=run(VALIDATE,b);assert check.seal==second.seal
             stats={'logical_bytes_per_version':n,'first_payload_added':first.new_payload_bytes,
-                   'second_payload_added':second.new_payload_bytes,'manifest_bytes':[first.manifest_bytes,second.manifest_bytes],
+                   'second_payload_added':second.new_payload_bytes,'stored_bytes_added':[first.new_stored_bytes,second.new_stored_bytes],
+                   'filesystem_type':subprocess.check_output(['df','-PT',str(w)],text=True).splitlines()[-1].split()[1] if platform.system()=='Linux' else 'unmeasured',
+                   'store_device':os.stat(w).st_dev,'filesystem_allocation_unit':os.statvfs(w).f_frsize,
+                   'manifest_bytes':[first.manifest_bytes,second.manifest_bytes],
                    'allocated_store_bytes_including_metadata':allocated(db),'source_allocated_bytes':f.stat().st_blocks*512,
                    'peak_sampled_work_tree_allocated_bytes':peak[0],'sample_period_ms':25,
                    'capture_seconds':[t1,t2],'validate_seconds':t3,

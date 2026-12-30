@@ -1,0 +1,36 @@
+{
+  "logical_bytes_per_version": 21474836480,
+  "first_payload_added": 1048576,
+  "second_payload_added": 26,
+  "stored_bytes_added": [
+    4648,
+    26
+  ],
+  "filesystem_type": "ext4",
+  "store_device": 65040,
+  "filesystem_allocation_unit": 4096,
+  "manifest_bytes": [
+    1147146,
+    1147290
+  ],
+  "allocated_store_bytes_including_metadata": 2383872,
+  "source_allocated_bytes": 8192,
+  "peak_sampled_work_tree_allocated_bytes": 2400256,
+  "sample_period_ms": 25,
+  "capture_seconds": [
+    61.474,
+    66.386
+  ],
+  "validate_seconds": 21.992,
+  "process_maxrss_native_units": 22720,
+  "statfs_magic_name": "ext2/ext3",
+  "filesystem_type_source": "df -PT on the actual workspace volume (statfs reports shared ext2/ext3 magic)",
+  "volume_free_KiB_at_followup": 18296844,
+  "separate_materialization_preflight": {
+    "source_logical_GiB": 20,
+    "result_errno": 28,
+    "error": "ENOSPC",
+    "published_or_partial_outputs": 0,
+    "safety_RLIMIT_FSIZE_bytes": 262144
+  }
+}
