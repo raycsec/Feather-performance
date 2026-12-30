@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Open retained version in Files": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "在「文件」中打开保留的版本"}}}},
+    "This Files folder could not be opened.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "无法打开这个「文件」目录。"}}}},
+    "Saved exports are your documents in Files → Feather → Archives. They are not automatically cleared.": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "导出的 IPA 是你的文档，位于「文件」→ Feather → Archives，不会自动清理。"}}}},
     "Private image and network caches": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "私有图像与网络缓存"}}}},
     "Private image cache (provider-reported)": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "私有图像缓存（由缓存服务报告）"}}}},
     "Private image disk budget": {"extractionState": "manual", "localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "图像磁盘缓存上限"}}}},

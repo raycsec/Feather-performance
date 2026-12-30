@@ -20,6 +20,14 @@ import SwiftUI
                         LabeledContent("Legacy logical size",value:logical.map(size) ?? "—")
                         LabeledContent("Legacy allocated size",value:allocated.map(size) ?? "—")
                         LabeledContent("Safely reclaimable here",value:size(0))
+                        Button("Open retained version in Files") {
+                            do {
+                                let source=try LibraryPayload.legacySource(id:selected.id,legacy:LibraryPayload.legacyRoot(id:selected.id,signed:selected.signed),strict:false)
+                                try source.verify()
+                                guard let files=source.url.deletingLastPathComponent().toSharedDocumentsURL() else{throw LegacyIssue.unavailable}
+                                Task {if !(await UIApplication.shared.open(files)){message="This Files folder could not be opened."}}
+                            } catch {message="This Files folder could not be opened."}
+                        }.disabled(running || allocated==nil)
                         if complete {Text("This version already has a private snapshot. The original remains in Files.")}
                         else {Button("Migrate and retain original") {confirming=true}.disabled(running || jobs.jobs.contains{$0.status == .running})}
                     }

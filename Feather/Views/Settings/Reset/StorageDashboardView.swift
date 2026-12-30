@@ -110,6 +110,7 @@ private struct SpaceSlice: Identifiable {
 				detail("Legacy signed bundles", .oldSigned)
 				NavigationLink("Review legacy library migration",destination:LegacyMigrationView())
 				detail("Saved IPA archives", .exports)
+                Text("Saved exports are your documents in Files → Feather → Archives. They are not automatically cleared.").font(.footnote).foregroundStyle(.secondary)
 				detail("Private metadata and library projections", .metadata)
 				detail("Protected credential files", .credentials)
                 detail("Device pairing data",.deviceMaterial)
