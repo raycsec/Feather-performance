@@ -1,0 +1,36 @@
+{
+  "verified_utc": "2026-12-30T18:30Z",
+  "host": "Linux x86_64, shared cloud disk smaller than input logical size; synthetic input only",
+  "tests": [
+    "PASS: Swift coordinated pinned source -> direct CAS, durable receipt reused with no second decode, compatibility fallback on the same fd without publishing"
+  ],
+  "results": [
+    {
+      "direct_primary": "Test.app",
+      "synthetic_origin_sha256": "977b64bb76e582bcf08c221c881dd10656f208d9a3e9dc0b4bed023270cad711",
+      "restored_and_verified_entries": 20,
+      "index_bytes": 904,
+      "logical_file_bytes": 500413,
+      "wide_archive_logical": 34359742438,
+      "wide_archive_physical": 4096,
+      "stable_content": true,
+      "expected_errors_and_fallbacks": true
+    },
+    {
+      "fixture": "full_30GiB_logical_stored_zero_member_direct_ingest_no_materialization",
+      "logical_member_bytes": 32212254723,
+      "zip_logical_bytes": 32212255490,
+      "zip_allocated_bytes": 8192,
+      "actual_free_at_start": 18427674624,
+      "minimum_remaining_free": 17890803712,
+      "source_central_offset": 32212255221,
+      "cas_incremental_allocated_bytes": 3854336,
+      "verified_all_regular_bytes": 32212255082,
+      "index_bytes": 157,
+      "capture_seconds": 125.61,
+      "full_cas_validation_seconds": 32.806,
+      "seal": "c51c0571f08fe655f16fabd64665619554e4ba180cf5ca8ca81d28a764033d45"
+    }
+  ],
+  "notes": "30 GiB member has sparse all-zero contents and is read/decompressed as a STORE stream with full CRC followed by complete CAS validation; never restored 30 GiB physically. General files have different storage, time and compression. No inference about real iPhone hardware, device installation or signing certificate trust."
+}
