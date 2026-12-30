@@ -135,7 +135,7 @@ enum FeatherArchiveIO {
 		progress: @escaping ProgressUpdate = { _, _ in },
 		isCancelled: @escaping CancellationCheck = { false }
 	) async throws {
-		guard (-1...9).contains(compression) else { try check(FAR_UNSUPPORTED); return }
+		guard (-2...9).contains(compression) else { try check(FAR_UNSUPPORTED); return }
 		try await run(app, progress: progress, isCancelled: isCancelled) { readable, transfer in
 			let budget = FeatherMemoryBudget.current()
 			return readable.withUnsafeFileSystemRepresentation { input in

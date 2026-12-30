@@ -1,3 +1,4 @@
+#include "FARCompressionPolicy.h"
 /* Streaming extraction into a disposable private workspace. The Zip 2.1.2
    SPM product already links this exact MiniZip implementation. */
 #ifndef __APPLE__
@@ -488,12 +489,19 @@ static FARResult visit(struct Writer *w, int parent, const char *leaf, const cha
         /* A fixed DOS timestamp makes exports stable across staging-time changes. */
         meta.dosDate = (1u << 21) | (1u << 16); /* 1980-01-01 */
         meta.external_fa = ((uLong)(st->st_mode & (S_IFMT | 0777)) << 16) | (isDir ? 0x10u : 0u);
-        int method = isDir || isLink || w->compression == 0 ? 0 : Z_DEFLATED;
+        int selected = w->compression;
+        if (selected == -2 && !isDir && !isLink) {
+            unsigned char head[16]; ssize_t n;
+            do { n = pread(fd,head,sizeof head,0); } while (n < 0 && errno == EINTR);
+            if(n<0) {r=sys_error();goto finish;}
+            selected = far_adaptive_level(head,(size_t)n);
+        }
+        int method = isDir || isLink || selected == 0 ? 0 : Z_DEFLATED;
         /* Deflate worst-case expansion can cross 4 GiB just below UINT32_MAX.
            Reserve the local Zip64 header conservatively for such entries. */
         int zip64 = size >= UINT32_MAX || (method && size >= UINT32_MAX - 8u * 1024u * 1024u);
         if (zipOpenNewFileInZip4_64(w->zip, zipname, &meta, NULL, 0, NULL, 0, NULL,
-                                    method, method ? w->compression : 0, 0, -MAX_WBITS, DEF_MEM_LEVEL,
+                                    method, method ? selected : 0, 0, -MAX_WBITS, DEF_MEM_LEVEL,
                                     Z_DEFAULT_STRATEGY, NULL, 0, (3u << 8) | 45, 1u << 11, zip64) != ZIP_OK) {
             r = FAR_IO; goto finish;
         }
@@ -594,7 +602,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
 FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compression,
                                 uint64_t reserveBytes, unsigned chunkBytes, FARProgress progress, void *context) {
     if (chunkBytes != (64u << 10) && chunkBytes != FAR_BLOCK) return FAR_LIMIT;
-    if (!app || !dest || compression < -1 || compression > 9 ||
+    if (!app || !dest || compression < -2 || compression > 9 ||
         strlen(app) >= FAR_PATH || strlen(dest) >= FAR_PATH) return FAR_IO;
     char normalApp[FAR_PATH];
     size_t alen = strlen(app);

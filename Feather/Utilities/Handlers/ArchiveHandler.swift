@@ -13,8 +13,8 @@ struct ArchiveHandler {
         try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: false)
         let target = workspace.appendingPathComponent("Package.ipa")
         // Persisted picker order: No compression / Speed / Default / Best. Invalid legacy values use default.
-        let levels = [0, 1, -1, 9], chosen = Self.getCompressionLevel()
-        let level = levels.indices.contains(chosen) ? levels[chosen] : -1
+        let levels = [0, 1, -1, 9, -2], chosen = Self.getCompressionLevel()
+        let level = levels.indices.contains(chosen) ? levels[chosen] : -2
         if BundleSnapshots.shared.hasVersion(id) {
             // Verify and stream leased immutable spans directly to ZIP64; no full restored .app.
             try await SnapshotIPA.write(version:id,to:target,compression:level,progress:progress,isCancelled:isCancelled)
@@ -34,5 +34,5 @@ struct ArchiveHandler {
         return destination
     }
     func clean() { try? FileManager.default.removeItem(at: workspace) }
-    static func getCompressionLevel() -> Int { UserDefaults.standard.integer(forKey: "Feather.compressionLevel") }
+    static func getCompressionLevel() -> Int { (UserDefaults.standard.object(forKey: "Feather.compressionLevel") as? NSNumber)?.intValue ?? 4 }
 }
