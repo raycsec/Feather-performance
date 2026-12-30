@@ -36,6 +36,15 @@ typedef struct {
 int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *sink,
                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
                        void *context,FSSnapshotStats *stats);
+/* Checked maintenance only. Preview opens an existing store under a shared
+ * lease and never mutates it. Collect repeats preflight under an exclusive
+ * lease. Unknown or interrupted transactions require separate recovery.
+ * Output is the allocated size of proven orphan INODES at inspection time,
+ * not guaranteed free space (e.g. APFS clones). Missing store => zero.
+ * No count/bytes on failure. OS failure once unlinking begins can leave a
+ * subset of verified orphans already removed; live references are untouched. */
+int fs_snapshot_gc_preview(const char *store,int (*cancelled)(void *),void *context,uint64_t *count,uint64_t *allocated);
+int fs_snapshot_gc_collect(const char *store,int (*cancelled)(void *),void *context,uint64_t *count,uint64_t *allocated);
 /* Bounded metadata read under one shared lease. No payload scans.
  * added_known=0 for pre-summary format; added is historical insertion,
  * not exclusive or necessarily reclaimable physical storage. */

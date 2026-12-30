@@ -133,31 +133,7 @@ static int one_version(Job *j,const char *uuid,const char *path){
     if(dst>=0)close(dst);
     return ok;
 }
-static int sweep(Job *j){
-    // Validate every live manifest and all its reference links before sweep.
-    // Never infer unreachability from an unreadable or damaged manifest.
-    int op=j->op;j->op=FS_GC;DIR *d=list(j->root);if(!d)return fail(j,errno);
-    int ok=1;while(ok&&running(j)){struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}
-        if(!uuid_ok(v->d_name))continue;
-        memset(j->s,0,sizeof(*j->s));ok=one_version(j,v->d_name,NULL);}
-    closedir(d);
-    for(int i=0;ok&&running(j)&&i<16;i++){char sub[3];snprintf(sub,sizeof(sub),"%02x",i);int dir=openat(j->objects,sub,DF);
-        if(dir<0){if(errno==ENOENT)continue;ok=fail(j,errno);break;}
-        d=list(dir);if(!d)ok=fail(j,errno);
-        while(ok&&running(j)){struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}Byte key[32];struct stat s;
-            if(!unhex(v->d_name,key)||fstatat(dir,v->d_name,&s,AT_SYMLINK_NOFOLLOW)||!S_ISREG(s.st_mode))ok=fail(j,EBADMSG);
-            else if(s.st_nlink==1&&unlinkat(dir,v->d_name,0))ok=fail(j,errno);}
-        if(d)closedir(d);
-        close(dir);}
-    if(ok&&running(j)){d=list(j->hints);if(!d)ok=fail(j,errno);
-        while(ok&&running(j)){struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}
-            char n[66]={0};Byte key[32];struct stat s;ssize_t k=readlinkat(j->hints,v->d_name,n,65);int stale=k!=64||!unhex(n,key);
-            if(!stale){int dir=shard(j,key,0);if(dir<0||fstatat(dir,n,&s,AT_SYMLINK_NOFOLLOW)){
-                if(errno!=ENOENT){ok=fail(j,errno);break;}stale=1;}}
-            if(stale&&unlinkat(j->hints,v->d_name,0))ok=fail(j,errno);
-        }if(d)closedir(d);}
-    j->op=op;return ok&&!j->err;
-}
+#include "FSSnapshotGarbage.h"
 static int store_open(const char *store,int create){
     if(create){
         if(mkdir(store,0700)&&errno!=EEXIST)return -1;
@@ -173,12 +149,12 @@ static Job *job_open(int root,int op,int allow_encode,const FSSnapshotSink *sink
             void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     Job *j=calloc(1,sizeof(*j));if(!j){close(root);errno=ENOMEM;return NULL;}memset(j->shards,-1,sizeof(j->shards));
     j->s=s;j->root=root;j->stage=j->added=j->refs=j->objects=j->hints=-1;j->op=op;j->sink=sink;j->encode=allow_encode;j->cancel=cancelled;j->progress=progress;j->ctx=ctx;
-    int writer=op==FS_CAPTURE||op==FS_DELETE||op==FS_GC,lock=writer?LOCK_EX:LOCK_SH;
+    int writer=op==FS_CAPTURE||op==FS_DELETE||op==FS_GC,lock=(writer||op==GC_CHECKED)?LOCK_EX:LOCK_SH;
     while(running(j)&&flock(root,lock|LOCK_NB)){
         if(errno!=EWOULDBLOCK&&errno!=EAGAIN&&errno!=EINTR){fail(j,errno);break;}
         struct timespec delay={0,50000000};nanosleep(&delay,NULL);}
-    if(!j->err){j->objects=writer?mk(root,"objects"):openat(root,"objects",DF);j->hints=writer?mk(root,"hints"):-1;
-        if(j->objects<0||(writer&&j->hints<0))fail(j,errno);}
+    if(!j->err){j->objects=writer?mk(root,"objects"):openat(root,"objects",DF);j->hints=writer?mk(root,"hints"):(op==GC_CHECKED||op==GC_PREVIEW)?openat(root,"hints",DF):-1;
+        if(j->objects<0||((writer||op==GC_CHECKED||op==GC_PREVIEW)&&j->hints<0))fail(j,errno);}
     if(!j->err&&writer&&(!reap_stage(j)||!erase(root,".trash",0)))fail(j,errno);
     return j;
 }
@@ -189,6 +165,21 @@ static int job_close(Job *j){
     if(j->objects>=0)close(j->objects);
     if(j->hints>=0)close(j->hints);
     close(j->root);int e=j->err;free(j);return e;
+}
+static int checked_garbage(int action,const char *store,int (*cancelled)(void *),void *ctx,uint64_t *count,uint64_t *allocated){
+    if(!store||!count||!allocated)return EINVAL;
+    *count=*allocated=0;if(cancelled&&cancelled(ctx))return ECANCELED;
+    int root=store_open(store,0);if(root<0)return errno==ENOENT?0:errno;
+    FSSnapshotStats scratch;Job *j=job_open(root,action,0,NULL,cancelled,NULL,ctx,&scratch);if(!j)return errno;
+    uint64_t n=0,bytes=0;
+    if(!j->err)gc_sweep(j,action==GC_CHECKED,&n,&bytes);
+    int rc=job_close(j);if(!rc){*count=n;*allocated=bytes;}return rc;
+}
+int fs_snapshot_gc_preview(const char *store,int (*cancelled)(void *),void *ctx,uint64_t *count,uint64_t *allocated){
+    return checked_garbage(GC_PREVIEW,store,cancelled,ctx,count,allocated);
+}
+int fs_snapshot_gc_collect(const char *store,int (*cancelled)(void *),void *ctx,uint64_t *count,uint64_t *allocated){
+    return checked_garbage(GC_CHECKED,store,cancelled,ctx,count,allocated);
 }
 static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,int allow_encode,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){

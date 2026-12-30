@@ -166,6 +166,54 @@ class Snapshots(unittest.TestCase):
         next((self.db/self.v/'refs').iterdir()).unlink()
         with self.assertRaises(OSError): self.runop(GC)
         self.assertEqual(len(list((self.db/'objects').glob('*/*'))),1)
+    def gc_checked(self,apply=False,cancel=None):
+        api=self.lib.fs_snapshot_gc_collect if apply else self.lib.fs_snapshot_gc_preview
+        api.argtypes=[C.c_char_p,P,P,C.POINTER(U),C.POINTER(U)]
+        count=U(99);size=U(99)
+        rc=api(os.fsencode(self.db),cancel,None,C.byref(count),C.byref(size))
+        return rc,count.value,size.value
+    def test_checked_gc_counts_verified_unique_orphans_and_leaves_other_links(self):
+        self.assertEqual(self.gc_checked(),(0,0,0));self.assertFalse(self.db.exists())
+        (self.app/'live').write_bytes(b'live');self.capture()
+        bare=self.root/'Orphan.app';bare.mkdir()
+        (bare/'encoded').write_bytes(b'z'*BLOCK);(bare/'raw').write_bytes(os.urandom(BLOCK))
+        (bare/'extra-link').write_bytes(b'pinned by an extra link')
+        v=new();self.capture(bare,v)
+        ext=self.root/'retained'
+        key=hashlib.sha256((bare/'extra-link').read_bytes()).hexdigest()
+        retain=self.db/'objects'/f'{int(key[0],16):02x}'/key
+        os.link(retain,ext);shutil.rmtree(self.db/v)
+        objects=list((self.db/'objects').glob('*/*'))
+        orphans=[p for p in objects if p.stat().st_nlink==1]
+        self.assertEqual(len(orphans),2)
+        expected=(0,2,sum(p.stat().st_blocks*512 for p in orphans))
+        self.assertEqual(self.gc_checked(),expected);self.assertTrue(all(p.exists() for p in orphans))
+        self.assertEqual(self.gc_checked(True),expected)
+        self.assertTrue(ext.exists() and retain.exists());self.assertFalse(any(p.exists() for p in orphans))
+        self.runop(VALIDATE,self.v);self.assertEqual(self.gc_checked(),(0,0,0))
+    def test_checked_gc_refuses_entire_collection_on_any_anomaly(self):
+        (self.app/'keep').write_bytes(b'live');self.capture()
+        def make_object(data):
+            key=hashlib.sha256(data).hexdigest();p=self.db/'objects'/f'{int(key[0],16):02x}'/key
+            p.parent.mkdir(mode=0o700,exist_ok=True);p.write_bytes(data);p.chmod(0o400);return p
+        good=make_object(b'canonical orphan');bad=make_object(b'first representation')
+        def refused():
+            for apply in (False,True):
+                rc,n,b=self.gc_checked(apply)
+                self.assertNotEqual(rc,0);self.assertEqual((n,b),(0,0));self.assertTrue(good.exists())
+        bad.chmod(0o600);refused();bad.chmod(0o400)
+        bad.chmod(0o600);bad.write_bytes(b'wrong logical hash!!');bad.chmod(0o400);refused()
+        bad.chmod(0o600);bad.write_bytes(b'first representation');bad.chmod(0o400)
+        wrong=self.db/'objects'/f'{(int(bad.name[0],16)+1)%16:02x}'/bad.name
+        wrong.parent.mkdir(mode=0o700,exist_ok=True);bad.rename(wrong);refused();wrong.rename(bad)
+        for path in (self.db/'unknown', self.db/'objects'/'10', self.db/'hints'/'wrong'):
+            path.write_text('non-library data');refused();self.assertEqual(path.read_text(),'non-library data');path.unlink()
+        stage=self.db/'.stage';stage.mkdir();(stage/'unknown').touch()
+        for apply in (False,True):self.assertEqual(self.gc_checked(apply),(errno.EBUSY,0,0))
+        self.assertTrue((stage/'unknown').exists());shutil.rmtree(stage)
+        self.assertEqual(self.gc_checked(True,CANCEL(lambda _:1)),(errno.ECANCELED,0,0))
+        self.assertTrue(good.exists())
+        next((self.db/self.v/'refs').iterdir()).unlink();refused()
     def test_preflight_includes_tiny_file_allocations(self):
         # Substitute only the maximum available-byte reading. Do not fill a disk.
         cap=self.root/'limit.c';cap.write_text('#include <stdint.h>\nstatic uint64_t cap=UINT64_MAX;\nvoid set_free(uint64_t n){cap=n;}\nuint64_t fs_test_available_bytes(void){return cap;}\n')

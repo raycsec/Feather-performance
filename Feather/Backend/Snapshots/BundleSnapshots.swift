@@ -78,11 +78,34 @@ struct BundleSnapshots: Sendable {
     func removeVersion(_ id: UUID) async throws {
         _ = try await run(Int32(FS_DELETE), id, nil, { false }, { _, _ in })
     }
+    /// Explicit maintenance only: validates live manifest/reference relationships and
+    /// the content of every candidate. Not a cheap number to compute on view load.
+    func garbagePreview(cancelled: @escaping Cancel = { false }) async throws -> (count: UInt64, allocatedBytes: UInt64) {
+        try await checkedGarbage(apply: false, cancelled: cancelled)
+    }
     func collectGarbage() async throws {
-        do { _ = try await run(Int32(FS_GC), nil, nil, { false }, { _, _ in }) }
-        catch let error as NSError where error.domain == NSPOSIXErrorDomain && error.code == Int(ENOENT) {
-            if FileManager.default.fileExists(atPath: root.path) { throw error }
+        _ = try await checkedGarbage(apply: true, cancelled: { false })
+    }
+    private func checkedGarbage(apply: Bool, cancelled: @escaping Cancel) async throws -> (count: UInt64, allocatedBytes: UInt64) {
+        try Task.checkCancellation()
+        let store = root
+        let probe = Probe(cancelled, { _, _ in })
+        let job = Task.detached(priority: .utility) {
+            var n: UInt64 = 0, bytes: UInt64 = 0
+            let check: @convention(c) (UnsafeMutableRawPointer?) -> Int32 = { p in
+                guard let p else { return 1 }
+                return Unmanaged<Probe>.fromOpaque(p).takeUnretainedValue().stopped ? 1 : 0
+            }
+            let rc = withExtendedLifetime(probe) {
+                let ctx = Unmanaged.passUnretained(probe).toOpaque()
+                return apply ? fs_snapshot_gc_collect(store.path, check, ctx, &n, &bytes)
+                             : fs_snapshot_gc_preview(store.path, check, ctx, &n, &bytes)
+            }
+            if rc == ECANCELED { throw CancellationError() }
+            guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
+            return (n, bytes)
         }
+        return try await withTaskCancellationHandler(operation: { try await job.value }, onCancel: { probe.stop() })
     }
     private final class SummaryCollector: @unchecked Sendable {
         // Only the synchronous visitor on the detached operation's one thread touches rows.
