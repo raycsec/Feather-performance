@@ -1,0 +1,157 @@
+// Private unpacked snapshot store. Format and recovery: Tests/Snapshots/README.md.
+#ifndef __APPLE__
+#define _GNU_SOURCE
+#endif
+#include "FeatherSnapshot.h"
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/file.h>
+#include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <sys/xattr.h>
+#include <time.h>
+#include <unistd.h>
+#ifdef __APPLE__
+#include <CommonCrypto/CommonDigest.h>
+#include <sys/attr.h>
+#include <TargetConditionals.h>
+typedef CC_SHA256_CTX Hash;
+#define hinit(h) CC_SHA256_Init(h)
+#define hadd(h,b,n) CC_SHA256_Update(h,b,(CC_LONG)(n))
+#define hend(h,b) CC_SHA256_Final(b,h)
+#define MT(s) ((s).st_mtimespec)
+#define CT(s) ((s).st_ctimespec)
+#else
+#define OPENSSL_API_COMPAT 0x10100000L
+#include <openssl/sha.h>
+#include <sys/syscall.h>
+typedef SHA256_CTX Hash;
+#define hinit(h) SHA256_Init(h)
+#define hadd(h,b,n) SHA256_Update(h,b,n)
+#define hend(h,b) SHA256_Final(b,h)
+#define MT(s) ((s).st_mtim)
+#define CT(s) ((s).st_ctim)
+#endif
+
+enum { BLOCK=1024*1024, DEPTH=96, MAXSPAN=96, RESERVE=32*1024*1024 };
+static const int DF=O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC;
+static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;
+static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
+typedef unsigned char Byte;
+typedef struct {
+    int root,objects,hints,stage,refs,err,op,shards[16]; Byte dirty[16];
+    int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
+    FSSnapshotStats *s; const FSSnapshotSink *sink;
+    FILE *mf; Hash mh; uint64_t total; size_t loaded_n,path_len;
+    Byte original[BLOCK],base[BLOCK],patch[BLOCK],loaded[32]; char path[(DEPTH+2)*256];
+} Job;
+static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
+static int running(Job *j){return !j->err&&(!(j->cancel&&j->cancel(j->ctx))||fail(j,ECANCELED));}
+static int hexchar(int c){return (c>='a'&&c<='f')||(c>='0'&&c<='9');}
+static int uuid_ok(const char *s){
+    if(!s||strlen(s)!=36)return 0;
+    for(int i=0;i<36;i++)if(i==8||i==13||i==18||i==23){if(s[i]!='-')return 0;}else if(!hexchar(s[i]))return 0;
+    return 1;
+}
+static int component(const char *s){return *s&&strcmp(s,".")&&strcmp(s,"..")&&!strchr(s,'/')&&strlen(s)<=255;}
+static int app_name(const char *s){size_t n=strlen(s);return component(s)&&n>4&&!strcasecmp(s+n-4,".app");}
+static int safe_target(const char *s){
+    if(!*s||*s=='/')return 0;
+    for(const char *p=s;*p;){const char *q=strchr(p,'/');size_t n=q?(size_t)(q-p):strlen(p);
+        if(n==2&&p[0]=='.'&&p[1]=='.')return 0;
+        if(!q)break;
+        p=q+1;}return 1;
+}
+static void sha(const void *p,size_t n,Byte out[32]){Hash h;hinit(&h);hadd(&h,p,n);hend(&h,out);}
+static void hex(const Byte *key,char n[65]){static const char h[]="0123456789abcdef";
+    for(int i=0;i<32;i++){n[2*i]=h[key[i]>>4];n[2*i+1]=h[key[i]&15];}n[64]=0;}
+static int unhex(const char *s,Byte key[32]){
+    if(strlen(s)!=64)return 0;
+    for(int i=0;i<32;i++){int a=s[2*i],b=s[2*i+1];if(!hexchar(a)||!hexchar(b))return 0;
+        key[i]=(Byte)(((a<='9'?a-'0':a-'a'+10)<<4)|(b<='9'?b-'0':b-'a'+10));}return 1;
+}
+static int readn(int fd,void *b,size_t n){while(n){ssize_t k=read(fd,b,n);if(k<0&&errno==EINTR)continue;
+    if(k<=0){if(!k)errno=EIO;return 0;}b=(Byte*)b+k;n-=(size_t)k;}return 1;}
+static int writen(int fd,const void *b,size_t n){while(n){ssize_t k=write(fd,b,n);if(k<0&&errno==EINTR)continue;
+    if(k<=0){if(!k)errno=EIO;return 0;}b=(const Byte*)b+k;n-=(size_t)k;}return 1;}
+static int durable(int fd){
+#ifdef __APPLE__
+    if(!fcntl(fd,F_FULLFSYNC))return 1;
+    if(errno!=EINVAL&&errno!=ENOTSUP&&errno!=ENOTTY)return 0;
+#endif
+    return !fsync(fd);
+}
+static int rename_excl(int a,const char *an,int b,const char *bn){
+#ifdef __APPLE__
+    return renameatx_np(a,an,b,bn,RENAME_EXCL);
+#else
+    return (int)syscall(SYS_renameat2,a,an,b,bn,1);
+#endif
+}
+static int room(Job *j,int fd,uint64_t bytes){
+    struct statvfs s;if(fstatvfs(fd,&s))return fail(j,errno);
+    uint64_t u=s.f_frsize?s.f_frsize:s.f_bsize;
+    return (u&&bytes<=INT64_MAX&&(bytes+RESERVE+u-1)/u<=s.f_bavail)||fail(j,ENOSPC);
+}
+static int mk(int fd,const char *s){if(mkdirat(fd,s,0700)&&errno!=EEXIST)return -1;return openat(fd,s,DF);}
+static DIR *list(int fd){int v=openat(fd,".",DF);if(v<0)return NULL;DIR *dir=fdopendir(v);if(!dir)close(v);return dir;}
+static struct dirent *next_entry(DIR *d){struct dirent *v;do{errno=0;v=readdir(d);}
+    while(v&&(!strcmp(v->d_name,".")||!strcmp(v->d_name,"..")));return v;}
+static int erase(int parent,const char *name,int depth){
+    if(depth>DEPTH+4){errno=ELOOP;return 0;}
+    struct stat s;if(fstatat(parent,name,&s,AT_SYMLINK_NOFOLLOW))return errno==ENOENT;
+    if(!S_ISDIR(s.st_mode))return !unlinkat(parent,name,0);
+    int fd=openat(parent,name,DF);if(fd<0)return 0;
+    int ok=!fchmod(fd,0700);DIR *d=ok?list(fd):NULL;if(!d)ok=0;
+    while(ok){struct dirent *v=next_entry(d);if(!v){ok=!errno;break;}ok=erase(fd,v->d_name,depth+1);}
+    int e=errno;if(d)closedir(d);close(fd);if(!ok){errno=e;return 0;}return !unlinkat(parent,name,AT_REMOVEDIR);
+}
+static int shard(Job *j,const Byte key[32],int create){int i=key[0]>>4,d=j->shards[i];
+    if(d<0){char n[3];snprintf(n,sizeof(n),"%02x",i);d=create?mk(j->objects,n):openat(j->objects,n,DF);j->shards[i]=d;}return d;}
+static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
+    char name[65];hex(key,name);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
+    int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
+    struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
+    if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
+    if(ok){Byte real[32];sha(p,*n,real);ok=!memcmp(real,key,32);}
+    close(fd);return ok||fail(j,EBADMSG);
+}
+static int reference(Job *j,const Byte key[32],int create){
+    char n[65];hex(key,n);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
+    if(create){if(!linkat(dir,n,j->refs,n,0))return 1;if(errno!=EEXIST)return fail(j,errno);}
+    struct stat a,b;return (!fstatat(dir,n,&a,AT_SYMLINK_NOFOLLOW)&&!fstatat(j->refs,n,&b,AT_SYMLINK_NOFOLLOW)&&
+        S_ISREG(a.st_mode)&&!(a.st_mode&0222)&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino)||fail(j,EBADMSG);
+}
+static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
+    char name[65];hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
+    struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW)){
+        size_t len=0;return load_obj(j,key,j->base,&len)&&((len==n&&!memcmp(p,j->base,n))||fail(j,EBADMSG))&&reference(j,key,1);
+    }
+    if(errno!=ENOENT||!room(j,dir,n+4096))return fail(j,errno);
+    int fd=openat(j->stage,"pending",WF,0600);if(fd<0)return fail(j,errno);
+    int ok=writen(fd,p,n)&&!fchmod(fd,0400)&&durable(fd);if(close(fd))ok=0;
+    if(!ok||rename_excl(j->stage,"pending",dir,name))return fail(j,errno);
+    j->dirty[key[0]>>4]=1;j->s->new_payload_bytes+=n;return reference(j,key,1);
+}
+// A manifest is an endian-stable length-bounded stream, not a serialized struct.
+static int raw(Job *j,void *p,size_t n){if(j->err)return 0;
+    size_t k=j->op==FS_CAPTURE?fwrite(p,1,n,j->mf):fread(p,1,n,j->mf);if(k!=n)return fail(j,j->op==FS_CAPTURE?errno:EBADMSG);
+    hadd(&j->mh,p,n);return 1;}
+static int u64(Job *j,uint64_t *v){Byte b[8]={0};if(j->op==FS_CAPTURE)for(int i=0;i<8;i++)b[i]=(Byte)(*v>>(8*i));
+    if(!raw(j,b,8))return 0;
+    if(j->op!=FS_CAPTURE){*v=0;for(int i=7;i>=0;i--)*v=(*v<<8)|b[i];}return 1;}
+static int word(Job *j,char *s,size_t cap){uint64_t n=j->op==FS_CAPTURE?strlen(s):0;
+    if(!u64(j,&n)||n>=cap||!raw(j,s,(size_t)n)||memchr(s,0,(size_t)n))return fail(j,EBADMSG);
+    s[n]=0;return 1;}
+static int report(Job *j,size_t n){
+    if(j->s->logical_bytes>INT64_MAX-n)return fail(j,EOVERFLOW);
+    j->s->logical_bytes+=n;if(j->progress)j->progress(j->ctx,(int64_t)j->s->logical_bytes,(int64_t)j->total);return running(j);
+}
+#include "FSSnapshotBlocks.h"
+#include "FSSnapshotTree.h"
+#include "FSSnapshotTransactions.h"

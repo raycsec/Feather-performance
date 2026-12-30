@@ -1,0 +1,34 @@
+#ifndef FEATHER_SNAPSHOT_H
+#define FEATHER_SNAPSHOT_H
+#include <stdint.h>
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct {
+    uint64_t logical_bytes, new_payload_bytes, entries, manifest_bytes;
+    char manifest_sha256[65], app_name[256];
+} FSSnapshotStats;
+enum { FS_CAPTURE=1, FS_RESTORE, FS_VALIDATE, FS_DELETE, FS_GC, FS_EXISTS, FS_STREAM };
+/* Positive errno on failure. Capture needs a private, quiescent .app.
+ * Restore publishes a new .app within an existing private directory. */
+int fs_snapshot(int operation,const char *store,const char *uuid,const char *path,
+                int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
+                void *context,FSSnapshotStats *stats);
+/* Synchronous callbacks under a filesystem read lease. Path starts at the
+ * .app name, type is 'D', 'L' or 'F'. Links include target and its length.
+ * Only regular files receive bytes/end_file (including empty files).
+ * Callback buffers live only during the call. Return 0 or positive errno.
+ * All sink output remains provisional until fs_snapshot_stream succeeds. */
+typedef struct {
+    int (*entry)(void *,const char *path,int type,uint32_t mode,int64_t mtime,uint64_t size,const char *target);
+    int (*bytes)(void *,const void *,size_t);
+    int (*end_file)(void *);
+} FSSnapshotSink;
+int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *sink,
+                       int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
+                       void *context,FSSnapshotStats *stats);
+#ifdef __cplusplus
+}
+#endif
+#endif
