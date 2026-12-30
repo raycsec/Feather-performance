@@ -13,7 +13,7 @@ class Presence(unittest.TestCase):
     def setUpClass(cls):
         cls.dir=tempfile.TemporaryDirectory(); cls.base=pathlib.Path(cls.dir.name)
         lib=cls.base/'inspect.so'
-        subprocess.run(['cc','-Wall','-Werror','-fPIC',('-dynamiclib' if platform.system()=='Darwin' else '-shared'),str(ROOT/'Feather/Utilities/SignaturePresence/FPSignaturePresence.c'),'-o',str(lib)],check=True)
+        subprocess.run(['cc','-std=gnu11','-D_POSIX_C_SOURCE=200809L','-Wall','-Werror','-fPIC',('-dynamiclib' if platform.system()=='Darwin' else '-shared'),str(ROOT/'Feather/Utilities/SignaturePresence/FPSignaturePresence.c'),'-o',str(lib)],check=True)
         cls.call=ctypes.CDLL(str(lib)).fp_embedded_signature_present; cls.call.argtypes=[ctypes.c_char_p]
     def check(self,b):
         p=self.base/'check';p.write_bytes(b);return self.call(bytes(p))

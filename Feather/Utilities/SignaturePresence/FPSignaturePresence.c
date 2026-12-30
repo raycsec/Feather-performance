@@ -1,7 +1,15 @@
 /* Identify provisioned-signature candidates without loading or modifying code.
  * This is deliberately NOT a signature, trust, device or revocation validator.
  * Apple remains the installation authority. All reads are bounded. */
+/* Darwin hides O_NOFOLLOW from its strict POSIX namespace. Request the
+ * native declarations before *any* system header; never synthesize flags. */
+#if defined(__APPLE__)
+#ifndef _DARWIN_C_SOURCE
+#define _DARWIN_C_SOURCE 1
+#endif
+#elif !defined(_POSIX_C_SOURCE)
 #define _POSIX_C_SOURCE 200809L
+#endif
 #include "FPSignaturePresence.h"
 #include <stdint.h>
 #include <unistd.h>
@@ -9,6 +17,8 @@
 #include <sys/stat.h>
 #include <errno.h>
 #include <string.h>
+
+_Static_assert(O_NOFOLLOW != 0 && O_CLOEXEC != 0, "native safe-open flags are required");
 
 static uint32_t word(const uint8_t *p,int be) {
     return be ? ((uint32_t)p[0]<<24 | (uint32_t)p[1]<<16 | (uint32_t)p[2]<<8 | p[3])
