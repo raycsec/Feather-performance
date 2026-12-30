@@ -129,6 +129,31 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 			try check((exported["local"] != nil) == full && !String(decoding:data,as:UTF8.self).contains(explicitSecret), "private-by-default sharing")
 		}
 
+		// Exercise the real NSError-domain contract (unknown source messages do not
+		// imply OS rejection). These are local checks, never device attestations.
+		let eligibilityStore = JobDiagnostics(root: root.appendingPathComponent("eligibility"), limit: 1_000_000, defaults: nil)
+		for (code, expected) in [(1, DiagnosticReason.signatureNotDetected), (2, .signingExpired), (3, .signingRevoked)] {
+			let error = NSError(domain: "Feather.InstallEligibility", code: code, userInfo: [NSLocalizedDescriptionKey: explicitSecret])
+			let reason = DiagnosticReason.failure(error)
+			let id = UUID()
+			var attempt = JobLedger()
+			attempt.start(.install, title: "", stage: "Preparing", id: id)
+			attempt.end(id, status: .failed, detail: nil, reason: reason)
+			let job = attempt.records[0]
+			try check(job.visibleIssue?.id == id && job.visibleIssue?.phase == .preparing && reason == expected &&
+				reason != .systemRejected && job.fraction == nil && reason.nextStep != nil, "unsubmitted signing eligibility; no invented delivery or progress")
+			eligibilityStore.record(DiagnosticEvent(.ended, record: job, reason: reason, local: DiagnosticLocal(error: error)))
+			let f = DiagnosticFilter(job: id, errorsOnly: true)
+			let recorded = try await eligibilityStore.page(f).first?.event
+			try check(recorded?.local?.domain == .eligibility && recorded?.local?.code == code, "actual local eligibility code on disk")
+			let url = try await eligibilityStore.export(f, to: outdir)
+			let exported = try String(contentsOf: url, encoding: .utf8)
+			try check(exported.contains(expected.rawValue) && !exported.contains("Feather.InstallEligibility") &&
+				!exported.contains(explicitSecret), "redacted pre-submission export")
+		}
+		try check(DiagnosticReason.failure(NSError(domain: "unknown", code: 3)) == .workerFailed, "never infer revocation from an unrelated code")
+		print("PASS: pre-submission unsigned, expired, revoked reasons remained distinct from a system refusal")
+
 		let journal = JobJournal(file: root.appendingPathComponent("jobs.json"))
 		struct Legacy: Encodable { let version = 1; let jobs: [JobRecord] }
 		try JSONEncoder().encode(Legacy(jobs: [bad])).write(to: journal.file)

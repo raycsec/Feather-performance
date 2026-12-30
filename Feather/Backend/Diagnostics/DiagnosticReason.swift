@@ -40,6 +40,9 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case signingFailure
 	case credentialUnavailable
 	case systemRejected
+	case signatureNotDetected
+	case signingExpired
+	case signingRevoked
 	case selfInstall
 	case otaIdentity
 	case transferExpired
@@ -87,6 +90,9 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .signingIdentity: return issueText("A valid signing identity is required.")
 		case .signingFailure: return issueText("The signer could not finish.")
 		case .credentialUnavailable: return issueText("The signing credential is unavailable.")
+		case .signatureNotDetected: return issueText("No developer signature and profile were detected for installation.")
+		case .signingExpired: return issueText("The package’s signing authorization has expired.")
+		case .signingRevoked: return issueText("The package’s signing authorization is known to be revoked.")
 		case .systemRejected: return issueText("The system did not accept the installation request.")
 		case .selfInstall: return issueText("Feather cannot replace itself in this session.")
 		case .otaIdentity: return issueText("The local transfer identity is unavailable.")
@@ -136,6 +142,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .signingIdentity: return issueText("Select your valid certificate and matching provisioning profile for this app and device.")
 		case .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
 		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")
+		case .signatureNotDetected, .signingExpired, .signingRevoked: return issueText("Nothing was submitted to the system. Sign with your own valid identity and matching profile, or export the package without installing.")
 		case .systemRejected: return issueText("Check device confirmation, trust and profile eligibility. Use a valid build signed for this device.")
 		case .selfInstall: return issueText("Export the package and use a separate authorized installation tool.")
 		case .otaIdentity: return issueText("In Installation settings, select your valid system-trusted localhost TLS identity.")
@@ -159,6 +166,15 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		if error is CancellationError { return .userCancelled }
 		let e = error as NSError // read only its fixed domain and numeric code, never its userInfo
 		switch e.domain {
+		case "Feather.InstallEligibility":
+			// Local pre-submission evidence only. Neither this domain nor a status
+			// checkpoint can stand in for a decision from the device installer.
+			switch e.code {
+			case 1: return .signatureNotDetected
+			case 2: return .signingExpired
+			case 3: return .signingRevoked
+			default: return .workerFailed
+			}
 		case "Feather.ArchiveIO":
 			// FARResult is a stable ABI shared with the archive scanner, including ZIP64.
 			switch e.code {

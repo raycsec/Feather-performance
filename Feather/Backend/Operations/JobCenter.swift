@@ -270,8 +270,11 @@ final class JobCenter: ObservableObject {
 	}
 
 	func issue(_ id: UUID, reason: DiagnosticReason) -> JobIssue {
-		let phase = ledger.records.first(where: { $0.id == id }).flatMap { TaskPhase(rawValue: $0.stage) }
-		return JobIssue(id: id, phase: phase, reason: reason)
+		let job = ledger.records.first(where: { $0.id == id })
+		// A late worker error cannot rewrite the authoritative expiry/cancellation result.
+		if let issue = job?.visibleIssue { return issue }
+		let actual = job?.status == .cancelled ? DiagnosticReason.userCancelled : reason
+		return JobIssue(id: id, phase: job.flatMap { TaskPhase(rawValue: $0.stage) }, reason: actual)
 	}
 
 	private func log(_ action: DiagnosticAction, _ id: UUID, reason: DiagnosticReason? = nil, local: DiagnosticLocal? = nil) {

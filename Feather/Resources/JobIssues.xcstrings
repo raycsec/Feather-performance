@@ -1144,6 +1144,50 @@
           }
         }
       }
+    },
+    "No developer signature and profile were detected for installation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检测到可用于安装的开发者签名和描述文件。"
+          }
+        }
+      }
+    },
+    "The package’s signing authorization has expired.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此安装包的签名授权已过期。"
+          }
+        }
+      }
+    },
+    "The package’s signing authorization is known to be revoked.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已确认此安装包的签名授权被撤销。"
+          }
+        }
+      }
+    },
+    "Nothing was submitted to the system. Sign with your own valid identity and matching profile, or export the package without installing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未向系统提交安装请求。请使用自己的有效签名身份和匹配的描述文件签名，或仅导出安装包而不安装。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

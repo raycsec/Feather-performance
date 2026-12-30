@@ -16,7 +16,7 @@ extension JobCenter {
         let captured = issue(id, reason: reason)
         // A paired proxy failure during installation is not proof that signature
         // verification failed; distinguish it from an explicitly rejected system request.
-        let result = reason == .workerFailed && captured.phase == .installing
+        let result = captured.reason == .workerFailed && captured.phase == .installing
             ? JobIssue(id: id, phase: captured.phase, reason: .deviceInstallFailure) : captured
         if reason == .userCancelled { cancel(id) }
         else { fail(id, message: result.reason.summary, reason: result.reason, local: DiagnosticLocal(error: error)) }
