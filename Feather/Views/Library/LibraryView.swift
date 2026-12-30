@@ -15,11 +15,9 @@ struct LibraryView: View {
 	@StateObject var updateManager = UpdateManager.shared
 	
 	@State private var _selectedInfoAppPresenting: AnyApp?
-	@State private var _selectedSigningAppPresenting: AnyApp?
+	@State private var _selectedSigningAppPresenting: SigningPresentation?
 	@State private var _selectedInstallAppPresenting: AnyApp?
-	@State private var _signingFromFiles = false
-	@State private var _routeToShow:UUID?
-	@State private var _signingRoute:UUID?
+	@State private var _filesPresentation:FilesRoutePresentation?
 	@ObservedObject private var _routes = SigningRoutes.shared
 	@State private var _followUp: LibraryFollowUp?
 	@State private var _routeError = false
@@ -85,7 +83,7 @@ struct LibraryView: View {
 						}
 						ForEach(_routes.records) { route in
 							Button {
-								_routeToShow=route.id; _signingFromFiles=true
+								_filesPresentation=FilesRoutePresentation(routeID:route.id)
 							} label: {
 								VStack(alignment:.leading,spacing:3) {
 									Text(verbatim:RouteWords.heading(route.phase))
@@ -217,13 +215,13 @@ struct LibraryView: View {
 					.presentationDetents([.medium, .large])
 					.presentationDragIndicator(.visible)
 			}
-			.sheet(isPresented: $_signingFromFiles, onDismiss: _openFollowUp) {
-				SignFromFilesView(routeID:_routeToShow) { _followUp = $0 }.showingJobProgress()
+			.sheet(item: $_filesPresentation, onDismiss: _openFollowUp) { item in
+				SignFromFilesView(routeID:item.routeID) { _followUp = $0 }.showingJobProgress()
 			}
-			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: { _signingRoute=nil; _openFollowUp() }) { app in
-				SigningView(app: app.base, routeID:_signingRoute) { _followUp = .installSigned($0) }
+			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: _openFollowUp) { item in
+				SigningView(app: item.app.base, routeID:item.routeID) { _followUp = .installSigned($0) }
 					.showingJobProgress()
-					.compatNavigationTransition(id: app.base.uuid ?? "", ns: _namespace)
+					.compatNavigationTransition(id: item.app.base.uuid ?? "", ns: _namespace)
 			}
 			#if targetEnvironment(macCatalyst)
 			.fileImporter(
@@ -292,13 +290,13 @@ extension LibraryView {
 	/// An imported library selection already has an exact local version: no picker, hash or second import.
 	/// Previously signed rows keep their existing explicit re-sign/installation choices.
 	private var _signingSelection:Binding<AnyApp?> {
-		Binding(get:{ _selectedSigningAppPresenting },set:{ selection in
+		Binding(get:{ _selectedSigningAppPresenting?.app },set:{ selection in
 			guard let selected=selection, selected.base is Imported else {
-				_signingRoute=nil; _selectedSigningAppPresenting=selection; return
+				_selectedSigningAppPresenting=selection.map {SigningPresentation(app:$0,routeID:nil)}; return
 			}
 			do {
 				guard let id=selected.base.uuid.flatMap(UUID.init(uuidString:)) else { throw RouteProblem.unexpected }
-				_signingRoute=try _routes.fromLibrary(id); _selectedSigningAppPresenting=selected
+				_selectedSigningAppPresenting=SigningPresentation(app:selected,routeID:try _routes.fromLibrary(id))
 			} catch { _routeError=true }
 		})
 	}
@@ -306,7 +304,7 @@ extension LibraryView {
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(.localized("Sign from Files"), systemImage: "signature") {
-			_routeToShow=nil; _signingFromFiles = true
+			_filesPresentation=FilesRoutePresentation(routeID:nil)
 		}
 		Button(.localized("Import from Files"), systemImage: "folder") {
 			_isImportingPresenting = true
@@ -326,7 +324,7 @@ extension LibraryView {
 		do {
 			let target=try next.target()
 			if let route=target.signRoute {
-				_signingRoute=route; _selectedSigningAppPresenting=target.app
+				_selectedSigningAppPresenting=SigningPresentation(app:target.app,routeID:route)
 			} else { _selectedInstallAppPresenting=target.app }
 		} catch {
 			_routeError = true

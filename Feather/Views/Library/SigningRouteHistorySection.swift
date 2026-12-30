@@ -1,6 +1,18 @@
 import SwiftUI
 import CoreData
 
+// The source identity and optional route travel in the SAME presentation item. A SwiftUI
+// sheet must not capture a nil/stale separate @State value and bypass the route checkpoint.
+struct SigningPresentation:Identifiable {
+    let id=UUID()
+    let app:AnyApp
+    let routeID:UUID?
+}
+struct FilesRoutePresentation:Identifiable {
+    let id=UUID()
+    let routeID:UUID?
+}
+
 // Shared exact-version lookup for the Library and global task history. No fallback to the latest bundle.
 extension LibraryFollowUp {
     @MainActor func target() throws -> (app:AnyApp,signRoute:UUID?) {
@@ -22,9 +34,8 @@ struct SigningRouteHistorySection:View {
     @ObservedObject private var routes=SigningRoutes.shared
     @State private var selection:SigningRoute?
     @State private var followUp:LibraryFollowUp?
-    @State private var signApp:AnyApp?
+    @State private var signApp:SigningPresentation?
     @State private var installApp:AnyApp?
-    @State private var signRoute:UUID?
     @State private var missing=false
 
     var body:some View {
@@ -47,9 +58,9 @@ struct SigningRouteHistorySection:View {
             .sheet(item:$selection,onDismiss:openFollowUp) { route in
                 SignFromFilesView(routeID:route.id) { followUp=$0 }.showingJobProgress()
             }
-            .fullScreenCover(item:$signApp) { app in
+            .fullScreenCover(item:$signApp) { item in
                 // Routes never invoke the post-sign automatic install option.
-                SigningView(app:app.base,routeID:signRoute,onInstallAfterSigning:{_ in}).showingJobProgress()
+                SigningView(app:item.app.base,routeID:item.routeID,onInstallAfterSigning:{_ in}).showingJobProgress()
             }
             .sheet(item:$installApp) { app in
                 InstallPreviewView(app:app.base,isSharing:false).showingJobProgress()
@@ -65,7 +76,7 @@ struct SigningRouteHistorySection:View {
         followUp=nil
         do {
             let target=try next.target()
-            if let route=target.signRoute {signRoute=route;signApp=target.app}
+            if let route=target.signRoute {signApp=SigningPresentation(app:target.app,routeID:route)}
             else {installApp=target.app}
         } catch {missing=true}
     }
