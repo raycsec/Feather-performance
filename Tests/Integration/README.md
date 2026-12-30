@@ -11,13 +11,15 @@ Apple account is needed to run the portable checks locally.
 | Check | What it establishes | What it cannot establish |
 | --- | --- | --- |
 | `python3 Tests/Integration/test_ipa.py` (Linux/macOS) | The ZIP/plist checker accepts a synthetic layout and rejects missing envelope, host mismatch, bad embed, key/profile filenames and unexpected paths. | A folder named `_CodeSignature` is **not** a valid signature. No build or launch. |
+| `check_stream_patch.py` after preparing submodules | Fixed dependency revision, no whole-IPA read, bounded 1 MiB writes, individual staging cleanup, unchanged pairing/installation invocation, non-nil signer callback. | Source contract only; no real device, peak RSS measurement or signer invocation. |
 | `Tests/ArchiveIO/run.sh`, storage and operation tests | Production reader and storage code on synthesized input, filesystem failure/cancellation cases and ledger transitions; Linux large case is sparse, not an on-device benchmark. | APFS clone behavior depends on filesystem; no OS background-time guarantee. |
 | `mac_ipa.py … fixtures` on macOS | Locally compile a tiny unsigned executable, optionally ad-hoc-sign, package and extract via the production reader. `codesign` must reject the unsigned case, accept the ad-hoc one and reject it after a sealed resource changes. | No developer identity, trust, profile, deployment, or unrelated apps involved. |
-| Release `xcodebuild` + `mac_ipa.py … product` | Generic arm64 iPhoneOS app/embedded widget compile. Real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
+| Release `xcodebuild` + `mac_ipa.py … product` | Generic arm64 iPhoneOS app/embedded widget compile. Production IPA writer and reader; real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
 
 Use the exact local commands in [the workflow](../../.github/workflows/feather-performance.yml)
 on a Mac with Xcode 26.3; initialize pinned submodules and substitute a temporary directory
-for `RUNNER_TEMP`. Build with the **project** lockfile, not the workspace's different pins.
+for `RUNNER_TEMP`. Run `bash Scripts/prepare-performance.sh` after checkout to apply the pinned device-transfer patch.
+Build with the **project** lockfile, not the workspace's different pins.
 Dependencies include SwiftPM source checkouts and checksummed binary XCFrameworks. Do not use
 the upstream `make`/release recipe here: it fetches external TLS key material and modifies the
 bundle after signing. The CI artifact `Feather-CI-no-profile.ipa` contains **no provisioning

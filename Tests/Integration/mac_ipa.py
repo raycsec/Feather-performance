@@ -93,7 +93,8 @@ def check_product(tool, source, settings, ipa, temp):
     sign(app, ENTITLEMENTS)
 
     require(not ipa.exists(), "refuse to overwrite " + str(ipa))
-    pack(payload, ipa)
+    # Publish through the same production writer as export, then validate with Python's independent ZIP implementation.
+    run(tool, "write", app.resolve(), ipa.resolve(), "1")
     verify(ipa)
     # Exercise actual production extraction; inspect what a consumer gets, not the staging tree.
     extracted = temp / "extracted"

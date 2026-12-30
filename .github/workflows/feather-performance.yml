@@ -49,6 +49,10 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+      - name: Apply and verify pinned streaming adapter
+        run: |
+          bash Scripts/prepare-performance.sh
+          python3 Tests/Integration/check_stream_patch.py
       - name: Identify compiler and SDK
         run: |
           xcodebuild -version
