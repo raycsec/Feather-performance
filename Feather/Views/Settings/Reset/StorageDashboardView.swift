@@ -40,7 +40,8 @@ private struct SpaceSlice: Identifiable {
 			.init(title: "Workspaces", bytes: work, color: .yellow, id: 4),
 			.init(title: "Artwork and preserved Files items", bytes: (cache?.0.allocated ?? 0) + (cache?.1.allocated ?? 0), color: .green, id: 5),
 			.init(title: "Diagnostics", bytes: logBytes ?? 0, color: .purple, id: 6),
-			.init(title: "Protected credential files", bytes: scan[.credentials].allocated, color: .gray, id: 7)
+			.init(title: "Protected credential files", bytes: scan[.credentials].allocated, color: .gray, id: 7),
+			.init(title: "Private download inbox", bytes: scan[.downloadInbox].allocated, color: .mint, id: 8)
 		]
 	}
 	var body: some View {
@@ -88,6 +89,13 @@ private struct SpaceSlice: Identifiable {
 				LabeledContent("Past stale-work horizon", value: show(scan?[.staleWork].allocated))
 				LabeledContent("Running jobs", value: String(jobs.jobs.filter { $0.status == .running }.count))
 				Text("Temporary signing materializations and served install archives are owned by their jobs. An older directory is only a cleanup candidate; live leases are protected. This screen cannot remove them.")
+					.font(.footnote).foregroundStyle(.secondary)
+			}
+			Section("Private download inbox") {
+				detail("Completed transfer storage", .downloadInbox)
+				LabeledContent("Handoff directories", value: scan.map { String($0.inboxSlots) } ?? "—")
+				LabeledContent("Incoming draft directories", value: scan.map { String($0.inboxDrafts) } ?? "—")
+				Text("The download service owns these private files. Active imports keep a lease; interrupted handoffs may still resume. Completion, cancellation and expiry are handled by the transfer owner. This screen only measures them.")
 					.font(.footnote).foregroundStyle(.secondary)
 			}
 			Section("Storage details") {

@@ -8,7 +8,7 @@ import Glibc
 #endif
 
 enum StorageRegion: String, CaseIterable, Sendable {
-	case objects, metadata, oldImports, oldSigned, exports, activeWork, recentWork, staleWork, credentials
+	case objects, metadata, oldImports, oldSigned, exports, activeWork, recentWork, staleWork, credentials, downloadInbox
 }
 struct StorageBytes: Sendable {
 	var logical: UInt64 = 0
@@ -20,6 +20,7 @@ struct StorageFootprint: Sendable {
 	var regions: [StorageRegion: StorageBytes] = [:]
 	var leasedWorkspaces = 0
 	var observedStale = 0
+	var inboxSlots = 0, inboxDrafts = 0
 	var partial = false
 	subscript(_ r: StorageRegion) -> StorageBytes { regions[r] ?? StorageBytes() }
 }
@@ -131,6 +132,26 @@ struct StorageFootprintScan {
 		if !ok { incomplete(.metadata) }
 	}
 
+	// The transfer owner's scan() can recover or expire data; the storage screen
+	// must NOT call it. No payload/receipt is opened, no task ID leaves the scan.
+	private mutating func inbox(_ supportFD: Int32) throws {
+		let root = openat(supportFD, "FeatherDownloadInbox-v1", Self.flags)
+		guard root >= 0 else { if errno != ENOENT { incomplete(.downloadInbox) }; return }
+		defer { _ = close(root) }
+		let ok = try Self.children(root) { name in
+			let draft = name.hasPrefix(".incoming-")
+			let token = draft ? String(name.dropFirst(10)) : name
+			var s = stat()
+			if let id = UUID(uuidString: token), id.uuidString == token,
+			   fstatat(root, name, &s, AT_SYMLINK_NOFOLLOW) == 0,
+			   s.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) {
+				if draft { out.inboxDrafts += 1 } else { out.inboxSlots += 1 }
+			}
+			try descend(root, name, region: .downloadInbox)
+		}
+		if !ok { incomplete(.downloadInbox) }
+	}
+
 	private mutating func work(_ tempFD: Int32) throws {
 		let cutoff = staleBefore.timeIntervalSince1970
 		let ok = try Self.children(tempFD) { name in
@@ -163,7 +184,8 @@ struct StorageFootprintScan {
 				try descend(a, group, region: .metadata)
 			}
 			try descend(a, "FeatherPrivate", region: .credentials)
-		} else { incomplete(.metadata); incomplete(.objects); incomplete(.credentials) }
+			try inbox(a)
+		} else { incomplete(.metadata); incomplete(.objects); incomplete(.credentials); incomplete(.downloadInbox) }
 		if d >= 0 {
 			try descend(d, "Unsigned", region: .oldImports); try descend(d, "Signed", region: .oldSigned)
 			try descend(d, "Archives", region: .exports)

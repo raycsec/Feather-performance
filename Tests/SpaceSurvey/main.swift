@@ -45,6 +45,16 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		let sparseSize: UInt64 = (UInt64(30) << 30) + 17
 		let fh = try FileHandle(forWritingTo: exported); try fh.truncate(atOffset: sparseSize); try fh.close()
 		try write(support.appendingPathComponent("FeatherPrivate/restricted-key"),count: 123)
+		let inbox = support.appendingPathComponent("FeatherDownloadInbox-v1")
+		let slot = inbox.appendingPathComponent(UUID().uuidString), draft = inbox.appendingPathComponent(".incoming-" + UUID().uuidString)
+		let spool = slot.appendingPathComponent("archive.ipa"), receipt = slot.appendingPathComponent("receipt.json")
+		let marker = draft.appendingPathComponent("cancelled")
+		try write(spool,count:10003); try write(receipt,count:47); try write(marker,count:0)
+		try fm.linkItem(at:obj,to:draft.appendingPathComponent("already-in-canonical-pool"))
+		try fm.createSymbolicLink(at:inbox.appendingPathComponent(UUID().uuidString),withDestinationURL:outside)
+		try fm.createSymbolicLink(at:slot.appendingPathComponent("outside"),withDestinationURL:outside)
+		try fm.setAttributes([.posixPermissions:0o000],ofItemAtPath:receipt.path)
+		defer { try? fm.setAttributes([.posixPermissions:0o600],ofItemAtPath:receipt.path) }
 		let live = "FeatherSigning_" + UUID().uuidString, stale = "FeatherInstall_" + UUID().uuidString
 		try write(tmp.appendingPathComponent(live+"/App/binary"),count: 16*1024)
 		try write(tmp.appendingPathComponent(stale+"/Package.ipa"),count: 8*1024)
@@ -54,6 +64,10 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		try check(WorkspaceUseLease.active.contains(live), "second owner remains after idempotent release")
 		let report = try await StorageFootprintScan(documents: docs,support:support,temporary:tmp,leases:WorkspaceUseLease.active,
 			staleBefore: Date().addingTimeInterval(3600)).measure()
+		let inboxAllocation = try allocation(spool) + allocation(receipt) + allocation(marker)
+		try check(report.inboxSlots==1 && report.inboxDrafts==1 && report[.downloadInbox].paths==4, "no path identities returned; symlink slot excluded")
+		try check(report[.downloadInbox].logical == 210050 && report[.downloadInbox].allocated == inboxAllocation, "stat-only inbox: unreadable receipts included, canonical hardlinks not double counted")
+		try check(fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:spool.path), "inventory never expires, claims or revokes transfer-owned files")
 		let objectAllocation = try allocation(obj)
 		try check(report[.objects].allocated == objectAllocation && report[.objects].logical == 200_000, "CAS object allocated once")
 		try check(report[.metadata].logical == 172 && report[.metadata].paths == 2, "hardlink refs and unexpected nested data excluded")

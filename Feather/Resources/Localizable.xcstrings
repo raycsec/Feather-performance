@@ -1,6 +1,11 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Private download inbox" : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下载专用暂存区" } } } },
+    "Completed transfer storage" : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已下载文件与交接记录" } } } },
+    "Handoff directories" : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已交接的目录数" } } } },
+    "Incoming draft directories" : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "待交接的草稿目录数" } } } },
+    "The download service owns these private files. Active imports keep a lease; interrupted handoffs may still resume. Completion, cancellation and expiry are handled by the transfer owner. This screen only measures them." : { "extractionState" : "manual", "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "这些私有文件由下载服务管理。导入作业会锁定正在使用的文件；中断的交接可能仍会恢复。完成、取消和过期的回收由下载服务负责；此页仅计量，不删除。" } } } },
       "Adaptive (content-aware)" : {
         "extractionState" : "manual",
         "localizations" : {
