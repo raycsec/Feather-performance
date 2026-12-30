@@ -67,6 +67,50 @@ def strip_copy(app):
     return inventory,clean,stripped
 
 
+def apple_reports_unsigned(bundle):
+    probe=subprocess.run(['/usr/bin/codesign','--display',str(bundle)],capture_output=True,
+                         text=True,env={**os.environ,'LC_ALL':'C','LANG':'C'})
+    require(probe.returncode!=0 and 'not signed at all' in probe.stderr.lower(),'Apple did not explicitly report unsigned: '+bundle.name)
+
+
+def verify_local_archive(archive,app,ios):
+    """Check actual ditto output before publication; Catalyst has a different bundle layout."""
+    import zipfile
+    prefix='Payload/Feather.app/' if ios else 'Feather.app/'
+    images,inventory,envelopes=snapshot(app)
+    require(not envelopes and all(not s['has_lc_code_signature'] for im in images.values() for s in im),'signed local staging')
+    report=verify(archive,unsigned=True) if ios else {'signing':'unsigned','platform':'maccatalyst'}
+    with zipfile.ZipFile(archive) as z:
+        names=z.namelist();require(len(names)==len(set(names)),'duplicate archive member')
+        regular={k for k,v in inventory.items() if v[0]!='dir'}
+        seen=set()
+        for info in z.infolist():
+            path=info.filename
+            if info.is_dir():
+                require(path in ('Payload/',prefix) or
+                        (path.startswith(prefix) and inventory.get(path[len(prefix):-1],(None,))[0]=='dir'),
+                        'unexpected directory in archived output: '+path)
+                continue
+            require(path.startswith(prefix) and path[len(prefix):] in regular,'unexpected local archive member: '+path)
+            name=path[len(prefix):];seen.add(name);p=app/name
+            if p.is_symlink():
+                require(stat.S_ISLNK(info.external_attr>>16) and z.read(info)==os.fsencode(os.readlink(p)), 'symlink changed in archive')
+            else:
+                require(not stat.S_ISLNK(info.external_attr>>16) and (info.external_attr>>16)&0o777==stat.S_IMODE(p.stat().st_mode)&0o777,
+                        'file mode changed in archive: '+name)
+                h=hashlib.sha256()
+                with z.open(info) as f:
+                    for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+                require(h.hexdigest()==sha_file(p),'archived content differs: '+name)
+        require(seen==regular,'missing local archive members')
+        if not ios:
+            plist=plistlib.loads(z.read(prefix+'Contents/Info.plist'))
+            exe=plist['CFBundleExecutable']
+            require(exe==Path(exe).name and plist['CFBundlePackageType']=='APPL' and
+                    any(s['filetype']==2 for s in images.get('Contents/MacOS/'+exe,[])),'invalid Catalyst host image')
+    return report
+
+
 def unsigned(tool,source,settings,output,temp):
     import shutil
     run=lambda *argv,**kwargs:subprocess.run(list(map(str,argv)),check=True,**kwargs)
@@ -100,9 +144,7 @@ def unsigned(tool,source,settings,output,temp):
         plist=plistlib.loads((bundle/'Info.plist').read_bytes())
         exe=bundle/plist['CFBundleExecutable']
         run('xcrun','lipo','-verify_arch','arm64',exe)
-        probe=subprocess.run(['/usr/bin/codesign','--display',str(bundle)],capture_output=True,
-                             text=True,env={**os.environ,'LC_ALL':'C','LANG':'C'})
-        require(probe.returncode!=0 and 'not signed at all' in probe.stderr.lower(),'Apple did not explicitly report unsigned: '+bundle.name)
+        apple_reports_unsigned(bundle)
     report.update(sha256=sha_file(provisional),ipa_bytes=provisional.stat().st_size,source_commit=os.environ.get('GITHUB_SHA'),
                   xcode=run('xcodebuild','-version',capture_output=True,text=True).stdout.strip(),
                   sdk=run('xcrun','--sdk','iphoneos','--show-sdk-version',capture_output=True,text=True).stdout.strip(),

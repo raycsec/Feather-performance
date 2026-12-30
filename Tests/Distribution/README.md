@@ -2,8 +2,8 @@
 
 From the repository root:
 
-- `python3 Tests/Distribution/test_packaging.py` tests publication ordering and refusal cases with stand-in tools. It does not validate Apple signatures.
-- In a Mac checkout with pinned submodules, `make iphoneos` runs the verified adapter preparation, builds the Release iPhoneOS product with Xcode signing disabled, then locally ad-hoc signs nested code, the Live Activity, and the host in that order. It verifies integrity and packages without modifying the signed bundle. `make SIGNING=unsigned` skips manual signing; the linker may still have produced ad-hoc Mach-O signatures. Neither mode embeds a provisioning profile or promises device installation. Mac Catalyst is a separate `make maccatalyst` target.
+- `python3 Tests/Distribution/test_packaging.py` tests publication ordering, archive contents and fail-closed refusal. Linux uses stand-ins only for Apple tool calls. On macOS its extra case uses the real Apple linker, codesign and ditto on an invented bundle, and checks the original remains signed.
+- In a Mac checkout with pinned submodules, `make iphoneos` runs the verified adapter preparation, builds the Release iPhoneOS product with Xcode signing disabled, then locally ad-hoc signs nested code, the Live Activity, and the host in that order. It verifies integrity and packages without modifying the signed bundle. `make SIGNING=unsigned` strips any remaining signatures from a private staging copy of the local product with the same verifier as CI. It publishes `packages/Feather-unsigned.ipa` only after all Mach-O slices, the host and extension, and packaged file bytes pass. Default ad-hoc output remains `packages/Feather.ipa`. Catalyst unsigned similarly verifies its app inside `Feather_Catalyst-unsigned.zip`. Neither mode embeds a provisioning profile or promises device installation. Mac Catalyst is a separate `make maccatalyst` target.
 
 ## Device checks (not simulated by the portable tests)
 

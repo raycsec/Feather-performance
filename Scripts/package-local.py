@@ -2,8 +2,13 @@
 """Package only the local Xcode Release product: no identity, profile or network access."""
 import argparse
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+# Repository-local verifier also exercised by the generic iPhoneOS CI gate.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Tests/Integration"))
+from unsigned import apple_reports_unsigned, strip_copy, verify_local_archive
 
 
 def run(*args):
@@ -54,9 +59,20 @@ def package(platform, mode):
             name = "Feather.entitlements" if ios else "Feather-Catalyst.entitlements"
             sign(app, root / "Feather/Supporting Files" / name)
             run("codesign", "--verify", "--deep", "--strict", app)
+        elif mode == "unsigned":
+            strip_copy(app)
+            for bundle in ([app, app/"PlugIns/FeatherActivity.appex"] if ios else [app]):
+                apple_reports_unsigned(bundle)
+        else:
+            raise ValueError("unrecognized packaging mode")
         # No writes to app after the host is signed. No certificates or profiles are installed.
-        archive = Path(tmp) / ("Feather.ipa" if ios else "Feather_Catalyst.zip")
+        archive_name = "Feather.ipa" if ios else "Feather_Catalyst.zip"
+        if mode == "unsigned":
+            archive_name = "Feather-unsigned.ipa" if ios else "Feather_Catalyst-unsigned.zip"
+        archive = Path(tmp) / archive_name
         run("ditto", "-c", "-k", "--norsrc", "--noextattr", "--keepParent", payload if ios else app, archive)
+        if mode == "unsigned":
+            verify_local_archive(archive, app, ios)
         target = packages / archive.name
         archive.replace(target)
         print(f"{target.name}: {mode}, unprovisioned; this is not a device install test.")
