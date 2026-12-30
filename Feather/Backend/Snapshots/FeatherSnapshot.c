@@ -190,3 +190,5 @@ static int report(Job *j,size_t n){
 #include "FSSnapshotTransactions.h"
 
 #include "FSSnapshotCatalog.h"
+
+#include "FSSnapshotImportCore.h"

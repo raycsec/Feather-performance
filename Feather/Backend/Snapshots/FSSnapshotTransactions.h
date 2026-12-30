@@ -66,13 +66,10 @@ static int restore_capacity(Job *j,int v,int dst,const char *uuid){
     if(!unit||j->total>INT64_MAX||entries>((uint64_t)INT64_MAX-j->total)/unit)return fail(j,ENOSPC);
     return room(j,dst,j->total+entries*unit);
 }
-static int capture(Job *j,const char *path,const char *uuid){
-    if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);
-    char p[PATH_MAX];strcpy(p,path);char *last=strrchr(p,'/');if(!last||last==p||!app_name(last+1))return fail(j,EINVAL);
-    *last++=0;int parent=open(p,DF);if(parent<0)return fail(j,errno);
-    struct stat s;if(!fstatat(j->root,uuid,&s,AT_SYMLINK_NOFOLLOW)||errno!=ENOENT){close(parent);return fail(j,EEXIST);}
-    int app=openat(parent,last,DF);if(app<0){close(parent);return fail(j,errno);}
-    int ok=estimate(j,app,&j->total,0)&&room(j,j->root,4096);close(app);
+static int stage_begin(Job *j,const char *uuid){
+    struct stat s;if(!fstatat(j->root,uuid,&s,AT_SYMLINK_NOFOLLOW))return fail(j,EEXIST);
+    if(errno!=ENOENT)return fail(j,errno);
+    int ok=room(j,j->root,4096);
     if(ok&&j->encode==1){
         struct statvfs fs;if(fstatvfs(j->root,&fs))ok=fail(j,errno);
         else{uint64_t u=fs.f_frsize?fs.f_frsize:fs.f_bsize;
@@ -84,14 +81,10 @@ static int capture(Job *j,const char *path,const char *uuid){
     if(ok&&(mkdirat(j->root,".stage",0700)||(j->stage=openat(j->root,".stage",DF))<0||
         (j->refs=mk(j->stage,"refs"))<0||(j->added=mk(j->stage,"added"))<0))ok=fail(j,errno);
     if(ok){int m=openat(j->stage,"manifest",WF,0600);ok=m<0?fail(j,errno):begin_stream(j,m,uuid);}
-    if(ok){int a=openat(j->stage,"source-audit",O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);
-        if(a<0)ok=fail(j,errno);
-        else if(unlinkat(j->stage,"source-audit",0)||!(j->audit=fdopen(a,"w+b"))){close(a);ok=fail(j,errno);}}
-    if(ok)ok=capture_node(j,parent,last,0)&&running(j);
-    if(ok&&(fflush(j->audit)||fseeko(j->audit,0,SEEK_SET)))ok=fail(j,errno);
-    if(ok)ok=audit_check(j,parent,fgetc(j->audit),0);
-    if(j->audit){fclose(j->audit);j->audit=NULL;}
-    close(parent);
+    return ok;
+}
+static int stage_commit(Job *j,const char *uuid,const char *last){
+    struct stat s;int ok=running(j);
     if(ok&&j->s->logical_bytes!=j->total)ok=fail(j,ESTALE);
     if(ok){int f=fileno(j->mf);
         if(fflush(j->mf)||fchmod(f,0400)||!durable(f)||fstat(f,&s))ok=fail(j,errno);else j->s->manifest_bytes=(uint64_t)s.st_size;}
@@ -105,6 +98,23 @@ static int capture(Job *j,const char *path,const char *uuid){
     if(ok&&fsync(j->root))ok=fail(j,errno);
     if(ok)(void)erase(j->stage,"added",0); // safe to leave after durable commit
     return ok;
+}
+static int capture(Job *j,const char *path,const char *uuid){
+    if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);
+    char p[PATH_MAX];strcpy(p,path);char *last=strrchr(p,'/');if(!last||last==p||!app_name(last+1))return fail(j,EINVAL);
+    *last++=0;int parent=open(p,DF);if(parent<0)return fail(j,errno);
+    int app=openat(parent,last,DF);if(app<0){close(parent);return fail(j,errno);}
+    int ok=estimate(j,app,&j->total,0);close(app);
+    if(ok)ok=stage_begin(j,uuid);
+    if(ok){int a=openat(j->stage,"source-audit",O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);
+        if(a<0)ok=fail(j,errno);
+        else if(unlinkat(j->stage,"source-audit",0)||!(j->audit=fdopen(a,"w+b"))){close(a);ok=fail(j,errno);}}
+    if(ok)ok=capture_node(j,parent,last,0)&&running(j);
+    if(ok&&(fflush(j->audit)||fseeko(j->audit,0,SEEK_SET)))ok=fail(j,errno);
+    if(ok)ok=audit_check(j,parent,fgetc(j->audit),0);
+    if(j->audit){fclose(j->audit);j->audit=NULL;}
+    close(parent);
+    return ok&&stage_commit(j,uuid,last);
 }
 static int one_version(Job *j,const char *uuid,const char *path){
     int v=openat(j->root,uuid,DF);if(v<0)return fail(j,errno);
@@ -146,21 +156,20 @@ static int sweep(Job *j){
         }if(d)closedir(d);}
     j->op=op;return ok&&!j->err;
 }
-static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,int allow_encode,
-        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
-    if(!s||!store||op<FS_CAPTURE||op>FS_STREAM||(op!=FS_GC&&!uuid_ok(uuid)))return EINVAL;
-    memset(s,0,sizeof(*s));
-    if(op==FS_CAPTURE){
-        if(mkdir(store,0700)&&errno!=EEXIST)return errno;
+static int store_open(const char *store,int create){
+    if(create){
+        if(mkdir(store,0700)&&errno!=EEXIST)return -1;
         // The root and newly-created Application Support entry must survive as
         // directory entries too. Do not descend through untrusted input paths.
-        char p[PATH_MAX];if(strlen(store)>=sizeof(p))return ENAMETOOLONG;strcpy(p,store);
+        char p[PATH_MAX];if(strlen(store)>=sizeof(p)){errno=ENAMETOOLONG;return -1;}strcpy(p,store);
         for(int level=0;level<2;level++){char *slash=strrchr(p,'/');if(!slash||slash==p)break;*slash=0;
-            int d=open(p,DF);if(d<0)return errno;int e=fsync(d)?errno:0;close(d);if(e)return e;}
+            int d=open(p,DF);if(d<0)return -1;int e=fsync(d)?errno:0;close(d);if(e){errno=e;return -1;}}
     }
-    int root=open(store,DF);if(root<0)return errno;
-    if(op==FS_EXISTS){struct stat st;int rc=fstatat(root,uuid,&st,AT_SYMLINK_NOFOLLOW)?errno:S_ISDIR(st.st_mode)?0:EBADMSG;close(root);return rc;}
-    Job *j=calloc(1,sizeof(*j));if(!j){close(root);return ENOMEM;}memset(j->shards,-1,sizeof(j->shards));
+    return open(store,DF);
+}
+static Job *job_open(int root,int op,int allow_encode,const FSSnapshotSink *sink,int (*cancelled)(void *),
+            void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
+    Job *j=calloc(1,sizeof(*j));if(!j){close(root);errno=ENOMEM;return NULL;}memset(j->shards,-1,sizeof(j->shards));
     j->s=s;j->root=root;j->stage=j->added=j->refs=j->objects=j->hints=-1;j->op=op;j->sink=sink;j->encode=allow_encode;j->cancel=cancelled;j->progress=progress;j->ctx=ctx;
     int writer=op==FS_CAPTURE||op==FS_DELETE||op==FS_GC,lock=writer?LOCK_EX:LOCK_SH;
     while(running(j)&&flock(root,lock|LOCK_NB)){
@@ -169,17 +178,28 @@ static int operate(int op,const char *store,const char *uuid,const char *path,co
     if(!j->err){j->objects=writer?mk(root,"objects"):openat(root,"objects",DF);j->hints=writer?mk(root,"hints"):-1;
         if(j->objects<0||(writer&&j->hints<0))fail(j,errno);}
     if(!j->err&&writer&&(!reap_stage(j)||!erase(root,".trash",0)))fail(j,errno);
-    if(!j->err)switch(op){
-        case FS_CAPTURE:if(!capture(j,path,uuid))(void)reap_stage(j);break;
-        case FS_RESTORE:case FS_VALIDATE:case FS_STREAM:one_version(j,uuid,path);break;
-        case FS_DELETE:if(renameat(root,uuid,root,".trash")||fsync(root)||!erase(root,".trash",0)){fail(j,errno);break;}sweep(j);break;
-        case FS_GC:sweep(j);break;}
+    return j;
+}
+static int job_close(Job *j){
     close_stream(j);if(j->stage>=0)close(j->stage);
     if(j->added>=0)close(j->added);
     for(int i=0;i<16;i++)if(j->shards[i]>=0)close(j->shards[i]);
     if(j->objects>=0)close(j->objects);
     if(j->hints>=0)close(j->hints);
-    close(root);int e=j->err;free(j);return e;
+    close(j->root);int e=j->err;free(j);return e;
+}
+static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,int allow_encode,
+        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
+    if(!s||!store||op<FS_CAPTURE||op>FS_STREAM||(op!=FS_GC&&!uuid_ok(uuid)))return EINVAL;
+    memset(s,0,sizeof(*s));int root=store_open(store,op==FS_CAPTURE);if(root<0)return errno;
+    if(op==FS_EXISTS){struct stat st;int rc=fstatat(root,uuid,&st,AT_SYMLINK_NOFOLLOW)?errno:S_ISDIR(st.st_mode)?0:EBADMSG;close(root);return rc;}
+    Job *j=job_open(root,op,allow_encode,sink,cancelled,progress,ctx,s);if(!j)return errno;
+    if(!j->err)switch(op){
+        case FS_CAPTURE:if(!capture(j,path,uuid))(void)reap_stage(j);break;
+        case FS_RESTORE:case FS_VALIDATE:case FS_STREAM:one_version(j,uuid,path);break;
+        case FS_DELETE:if(renameat(root,uuid,root,".trash")||fsync(root)||!erase(root,".trash",0)){fail(j,errno);break;}sweep(j);break;
+        case FS_GC:sweep(j);break;}
+    return job_close(j);
 }
 int fs_snapshot(int op,const char *store,const char *uuid,const char *path,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){

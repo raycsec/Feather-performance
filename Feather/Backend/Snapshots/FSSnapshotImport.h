@@ -1,0 +1,33 @@
+#ifndef FEATHER_SNAPSHOT_IMPORT_H
+#define FEATHER_SNAPSHOT_IMPORT_H
+#include "FeatherSnapshot.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct FSSnapshotImport FSSnapshotImport;
+/* Trusted pinned-archive producer: plan ALL members before begin. Submit its
+ * directory/file entries in component-wise ASCII-folded sibling order, DFS.
+ * Root is the actual .app; include every implicit parent directory explicitly.
+ * entry_count includes root/D; logical_bytes counts F only. No link/special
+ * nodes, traversal, case aliases, extra security metadata or lossy conversion.
+ * Mode contains permissions only; mtime is normalized POSIX seconds.
+ * Single thread owns tx; callbacks must not reenter the store. Hold tx only
+ * during actual consumption. Call abort on ALL reader/checksum/source errors.
+ */
+int fs_snapshot_import_begin(const char *store,const char *uuid,uint64_t logical_bytes,
+                             uint64_t entry_count,int encoding_policy,int (*cancelled)(void *),
+                             void (*progress)(void *,int64_t,int64_t),void *context,FSSnapshotImport **out);
+/* sink callbacks accept the FSSnapshotImport* as their opaque context.
+ * Each end_file MUST follow a successful source CRC + declared length check.
+ * Errors stick; once an event is rejected the transaction can never publish. */
+const FSSnapshotSink *fs_snapshot_import_sink(void);
+/* Only commit after the producer's ENTIRE plan, member CRCs and pinned input
+ * identity were verified. Commit/abort both consume *tx and set it to NULL.
+ * A final sync failure has uncertain publication outcome: reconcile the private
+ * pending marker and retain original input. Never publish a row on an error. */
+int fs_snapshot_import_commit(FSSnapshotImport **tx,FSSnapshotStats *result);
+int fs_snapshot_import_abort(FSSnapshotImport **tx);
+#ifdef __cplusplus
+}
+#endif
+#endif
