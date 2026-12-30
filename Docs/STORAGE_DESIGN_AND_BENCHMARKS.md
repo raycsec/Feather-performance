@@ -49,3 +49,9 @@ python3 Tests/StorageAnalysis/export_bench.py --minizip /absolute/Zip/Zip/minizi
 若后续产品更新了选择逻辑，把研究脚本的 `--source-root` 指向本地原始 writer 版本（例如 `bc2d07f` 的工作树），或经核对后指定新产品的 `--adaptive-value`，单独报告新数据。实验只在临时目录生成已知 PNG 的对照 writer，从不修改 checkout。早先测量的 writer 源文件 SHA-256 为 `eefc80387b1a4b440cb5995f732fe710a603e2801d03683e393be1f6fd099305`；记录源码和系统，避免把两个不同版本/主机关联成精确可重复的秒数。
 
 第二次在恢复后的独立 Linux 工作区用上述脚本又跑 15 次（[逐次原始 JSON](../Tests/StorageAnalysis/native-export-linux.json)）。26 个输入总量和五种 IPA 的输出字节数与上表一致；墙钟、CPU 与 VmHWM 并不完全相同。两轮合计 30 次逐成员独立还原；仍不是生产 Adaptive 或 iPhone 的速度数据。
+
+### 真实 Files 预览热路径
+
+使用 Swift 6.1.2 的 `-O` 构建生产 `PublicPreviewCache` actor 与其 C 文件接口。以同一批 **12 张不同 PNG** 运行三次独立空目录：首次建 12 件、另一分类添加相同内容的 12 个引用、第一分类热命中、重启 actor 并热命中。每阶段均与源图片比较实际输出，热路径若调用 render 就直接令测试失败。云 Linux 墙钟中位数依次为 **0.088 / 0.073 / 0.042 / 0.032 秒**。第二分类不会抹除读文件和完整性核验的成本，但没有再落一套 PNG：两类 24 个 refs 仍只保留 12 个 blob（逻辑 9,447,024 B，已分配 9,486,336 B；不含私有索引和目录）。只清一类还剩 12 个，清掉第二类为 0，三轮一致。
+
+复现：`bash Tests/StorageAnalysis/preview_bench.sh`；[逐次 JSON](../Tests/StorageAnalysis/preview-linux.json)。这测的是已生成、无元数据的 PNG 搬运/命中，**没有** UIKit 解码、重采样，也没有清 OS 页缓存。计时含结果字节比较，不含导入素材/工具链；不要把其倍率套用到完整 UI、缓存其他数据或测得的 iPhone 能耗。

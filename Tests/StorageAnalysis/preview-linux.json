@@ -1,0 +1,80 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repetitions": [
+    {
+      "after_clearing_one_then_both_unique_blobs": [
+        12,
+        0
+      ],
+      "cold": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.17266527899982975
+      },
+      "reopen_warm_seconds": 0.06943213099998502,
+      "second_category_same_bytes": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.1256058320000193
+      },
+      "warm": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.09767035000004398
+      }
+    },
+    {
+      "after_clearing_one_then_both_unique_blobs": [
+        12,
+        0
+      ],
+      "cold": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.03891218299986576
+      },
+      "reopen_warm_seconds": 0.014949134000062259,
+      "second_category_same_bytes": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.05679387999998653
+      },
+      "warm": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.031947414000114804
+      }
+    },
+    {
+      "after_clearing_one_then_both_unique_blobs": [
+        12,
+        0
+      ],
+      "cold": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.08827397799996106
+      },
+      "reopen_warm_seconds": 0.03212247699980253,
+      "second_category_same_bytes": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.0727707350001765
+      },
+      "warm": {
+        "blob_allocated": 9486336,
+        "blob_logical": 9447024,
+        "unique_blobs": 12,
+        "wall_seconds": 0.041672400000152265
+      }
+    }
+  ]
+}
