@@ -103,6 +103,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		_createDocumentsDirectories()
 		JobCenter.shared.bootstrap()
 		LibraryPayload.recover(Storage.shared)
+		_ = DownloadManager.shared // Reattach OS transfers and recover received archives independent of the selected tab.
 		JobPaceStore.shared.start()
 		#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
 		if #available(iOS 16.1, *) { JobLiveActivity.shared.start() }
