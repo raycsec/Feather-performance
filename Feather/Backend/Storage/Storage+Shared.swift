@@ -11,7 +11,7 @@ import CoreData
 extension Storage {
 	func getUuidDirectory(for app: AppInfoPresentable) -> URL? {
         guard let raw=app.uuid, let id=UUID(uuidString:raw) else { return nil }
-        return LibraryPayload.displayDirectory(id:id,legacy:LibraryPayload.legacyRoot(id:id,signed:app.isSigned))
+        return LibraryPayload.displayApp(id:id,signed:app.isSigned)?.deletingLastPathComponent()
 	}
 	
 	func getAppDirectory(for app: AppInfoPresentable) -> URL? {
