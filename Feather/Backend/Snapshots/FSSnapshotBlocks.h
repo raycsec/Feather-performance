@@ -14,6 +14,44 @@ static int candidate(Job *j,const Byte *p,size_t n,int which,Byte key[32],size_t
 typedef struct {uint32_t off,len;int equal;} Span;
 static int segment(Job *j,Byte key[32],uint64_t off,uint64_t n){return raw(j,key,32)&&u64(j,&off)&&u64(j,&n);}
 static int single(Job *j,Byte key[32],size_t n){uint64_t one=1;return u64(j,&one)&&segment(j,key,0,n);}
+// Dense signature blobs can contain hundreds of incidental matching bytes.
+// Keep exact changed literals; encode alternating equality-run lengths instead
+// of exploding each run into a separate 48-byte extent record.
+static int save_dense(Job *j,size_t n,Byte bk[32],size_t bn){
+    uint64_t c=MAXSPAN+1,used=0;Byte start=j->original[0]==j->base[0];size_t i=0,literals=0;
+    while(i<n){size_t begin=i;int eq=i<bn&&j->original[i]==j->base[i];i++;
+        while(i<n&&eq==(i<bn&&j->original[i]==j->base[i]))i++;
+        size_t run=i-begin;
+        if(!eq){memcpy(j->patch+literals,j->original+begin,run);literals+=run;}
+        do{if(used>=sizeof(j->recipe))return 0;
+            Byte low=(Byte)(run&127);run>>=7;j->recipe[used++]=low|(run?128:0);
+        }while(run);
+    }
+    if(!literals||used+literals+81>=n)return 0;
+    Byte dk[32];sha(j->patch,literals,dk);
+    return reference(j,bk,1)&&put(j,j->patch,literals,dk)&&u64(j,&c)&&raw(j,bk,32)&&raw(j,dk,32)&&
+        raw(j,&start,1)&&u64(j,&used)&&raw(j,j->recipe,(size_t)used);
+}
+static int restore_dense(Job *j,size_t n){
+    Byte bk[32],dk[32],eq=0;uint64_t used=0;
+    if(!raw(j,bk,32)||!raw(j,dk,32)||!raw(j,&eq,1)||eq>1||!u64(j,&used)||!used||used>sizeof(j->recipe)||
+        !raw(j,j->recipe,(size_t)used)||!reference(j,bk,0)||!reference(j,dk,0))return fail(j,EBADMSG);
+    size_t bn=BLOCK,dn=BLOCK;
+    if(j->op!=FS_GC){
+        j->loaded_n=0;
+        if(!load_obj(j,bk,j->base,&bn)||!load_obj(j,dk,j->patch,&dn))return 0;
+    }
+    size_t i=0,lit=0,pos=0;
+    while(i<used){
+        unsigned shift=0;uint32_t run=0;Byte byte;
+        do{if(i>=used||shift>21)return fail(j,EBADMSG);byte=j->recipe[i++];run|=(uint32_t)(byte&127)<<shift;shift+=7;}while(byte&128);
+        if(!run||run>n-pos)return fail(j,EBADMSG);
+        if(eq){if(pos+run>bn)return fail(j,EBADMSG);if(j->op!=FS_GC)memcpy(j->original+pos,j->base+pos,run);}
+        else{if(lit+run>dn)return fail(j,EBADMSG);if(j->op!=FS_GC)memcpy(j->original+pos,j->patch+lit,run);lit+=run;}
+        pos+=run;eq=!eq;
+    }
+    return (pos==n&&(j->op==FS_GC||lit==dn))||fail(j,EBADMSG);
+}
 static int save_block(Job *j,size_t n){
     Byte key[32];char name[65];sha(j->original,n,key);hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
     struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW))return put(j,j->original,n,key)&&single(j,key,n);
@@ -28,7 +66,8 @@ static int save_block(Job *j,size_t n){
             spans[count++]=(Span){(uint32_t)(equal?start:changed),(uint32_t)(i-start),equal};
             if(!equal){memcpy(j->patch+changed,j->original+start,i-start);changed+=i-start;}
         }
-        if(i<n||!count||changed+count*48>=n)continue;
+        if(i<n){if(save_dense(j,n,bk,bn))return 1;continue;}
+        if(!count||changed+count*48>=n)continue;
         if(!reference(j,bk,1))return 0;
         if(changed){sha(j->patch,changed,dk);if(!put(j,j->patch,changed,dk))return 0;}
         uint64_t c=count;if(!u64(j,&c))return 0;
@@ -40,7 +79,9 @@ static int save_block(Job *j,size_t n){
     return single(j,key,n);
 }
 static int restore_block(Job *j,size_t k){
-    uint64_t c=0;size_t done=0;if(!u64(j,&c)||!c||c>MAXSPAN)return fail(j,EBADMSG);
+    uint64_t c=0;size_t done=0;if(!u64(j,&c)||!c)return fail(j,EBADMSG);
+    if(c==MAXSPAN+1)return restore_dense(j,k);
+    if(c>MAXSPAN)return fail(j,EBADMSG);
     for(uint64_t i=0;i<c;i++){Byte key[32];uint64_t off=0,len=0;
         if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||!reference(j,key,0))return fail(j,EBADMSG);
         if(j->op!=FS_GC){

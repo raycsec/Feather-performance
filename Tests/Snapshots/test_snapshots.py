@@ -1,0 +1,167 @@
+"""Run on Linux or macOS. Generated fixtures only. No app, identity or key is read."""
+import concurrent.futures
+import ctypes as C
+import errno
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import uuid
+
+CORE = Path(__file__).resolve().parents[2] / 'Feather/Backend/Snapshots/FeatherSnapshot.c'
+APPLE = sys.platform == 'darwin'
+BLOCK = 1024 * 1024
+CAPTURE, RESTORE, VALIDATE, DELETE, GC, EXISTS = range(1, 7)
+U, P = C.c_uint64, C.c_void_p
+PROGRESS = C.CFUNCTYPE(None, P, C.c_int64, C.c_int64)
+CANCEL = C.CFUNCTYPE(C.c_int, P)
+class Stats(C.Structure):
+    _fields_ = [(k, U) for k in ('logical_bytes','new_payload_bytes','entries','manifest_bytes')] + [
+        ('seal',C.c_char * 65),('app_name',C.c_char * 256)]
+def lib_at(path):
+    lib = C.CDLL(str(path))
+    lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,P,P,P,C.POINTER(Stats)]
+    return lib
+def build(path):
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-dynamiclib' if APPLE else '-shared',
+                    '-fPIC',str(CORE),'-o',str(path),*(() if APPLE else ('-lcrypto',))],check=True)
+    return lib_at(path)
+def call(lib, op, store, version=None, path=None, cancel=None, progress=None):
+    s = Stats()
+    rc = lib.fs_snapshot(op,os.fsencode(store),version.encode() if version else None,os.fsencode(path) if path else None,
+                         cancel,progress,None,C.byref(s))
+    if rc: raise OSError(rc, os.strerror(rc))
+    return s
+def files(app):
+    result = {}
+    for p in [app,*sorted(app.rglob('*'))]:
+        s = p.lstat()
+        data = os.readlink(p) if p.is_symlink() else None if p.is_dir() else hashlib.sha256(p.read_bytes()).digest()
+        result[str(p.relative_to(app))] = (s.st_mode,s.st_mtime_ns,data)
+    return result
+def new(): return str(uuid.uuid4())
+class Snapshots(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.builddir = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.builddir.cleanup)
+        cls.so = Path(cls.builddir.name) / 'snapshot.so'
+        cls.lib = build(cls.so)
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        self.root = Path(t.name); self.app = self.root/'Library.app'
+        self.app.mkdir(); self.db = self.root/'store'; self.v = new()
+        self.out = self.root/'out'; self.out.mkdir()
+    def runop(self, op, v=None, path=None, **opts):
+        return call(self.lib,op,self.db,v,path,**opts)
+    def capture(self, app=None, v=None):
+        return self.runop(CAPTURE,v or self.v,app or self.app)
+    def test_real_byte_overlay_global_dedup_and_gc(self):
+        # Signing can change Mach-O header and trailing bytes within the SAME block.
+        obj=os.urandom(BLOCK)
+        p=self.app/'Binary'; p.write_bytes(obj); p.chmod(0o751)
+        (self.app/'Localized').mkdir(); (self.app/'Localized'/'OtherName').write_bytes(obj)
+        (self.app/'empty').touch(); (self.app/'link').symlink_to('Binary')
+        os.utime(p,ns=(1710000000123456789,)*2)
+        first=files(self.app); s=self.capture()
+        self.assertEqual((s.logical_bytes,s.new_payload_bytes),(2*BLOCK,BLOCK))
+        self.assertEqual(len(s.seal),64); self.assertGreater(s.manifest_bytes,0)
+        # Another bundle name + different path; no baseline version/path hint.
+        b=self.root/'Renamed.app'; b.mkdir(); q=b/'AnotherExecutable'
+        change1=bytes(x^0xff for x in obj[:17]); change2=bytes(x^0xff for x in obj[-19:])
+        q.write_bytes(change1+obj[17:-19]+change2); q.chmod(0o711)
+        (b/'SharedDifferentPath').write_bytes(obj); (b/'FileLink').symlink_to('AnotherExecutable')
+        second=files(b); v2=new(); d=self.capture(b,v2)
+        self.assertEqual((d.new_payload_bytes,d.logical_bytes),(36,2*BLOCK))
+        self.assertEqual(self.runop(VALIDATE,v2).seal,d.seal)
+        shutil.rmtree(b); shutil.rmtree(self.app)
+        self.runop(RESTORE,self.v,self.out); self.assertEqual(files(self.out/self.app.name),first)
+        self.runop(DELETE,self.v)
+        self.runop(RESTORE,v2,self.out); self.assertEqual(files(self.out/b.name),second)
+        # Materialization is not a writable hardlink into authoritative storage.
+        (self.out/b.name/q.name).write_bytes(b'local mutation')
+        self.assertEqual(self.runop(VALIDATE,v2).seal,d.seal)
+        with self.assertRaises(OSError): self.runop(RESTORE,v2,self.out)
+        self.runop(DELETE,v2)
+        self.assertFalse(list((self.db/'objects').glob('*/*')))
+        self.assertFalse(list((self.db/'hints').iterdir()))
+    def test_dense_signature_literal_ranges(self):
+        a=os.urandom(BLOCK);p=self.app/'App';p.write_bytes(a);self.capture()
+        b=os.urandom(33)+a[33:-130000]+os.urandom(130000)
+        p.write_bytes(b);v=new();s=self.capture(v=v)
+        self.assertEqual(s.new_payload_bytes,sum(x!=y for x,y in zip(a,b)))
+        self.assertLess(s.manifest_bytes,10000)
+        self.runop(RESTORE,v,self.out);self.assertEqual((self.out/self.app.name/'App').read_bytes(),b)
+    def test_damage_never_publishes_output(self):
+        (self.app/'data').write_bytes(os.urandom(BLOCK+125)); s=self.capture()
+        with self.assertRaises(OSError): self.capture() # ID never overwritten
+        self.assertEqual(self.runop(VALIDATE,self.v).seal,s.seal)
+        p=next((self.db/'objects').glob('*/*')); p.chmod(0o600)
+        with p.open('r+b') as f:
+            x=f.read(1);f.seek(0);f.write(bytes([x[0]^0xff]))
+        p.chmod(0o400)
+        for op,dest in [(RESTORE,self.out),(VALIDATE,None)]:
+            with self.assertRaises(OSError): self.runop(op,self.v,dest)
+        self.assertFalse(list(self.out.iterdir()))
+        with self.assertRaises(OSError): self.capture(v=new())
+    def test_manifest_corruption_and_missing_reference_block_gc(self):
+        (self.app/'orig').write_bytes(b'content')
+        self.capture(); (self.db/self.v/'seal').chmod(0o600); (self.db/self.v/'seal').write_bytes(b'X'*32)
+        with self.assertRaises(OSError): self.runop(RESTORE,self.v,self.out)
+        self.assertFalse(list(self.out.iterdir()))
+        next((self.db/self.v/'refs').iterdir()).unlink()
+        with self.assertRaises(OSError): self.runop(GC)
+        self.assertEqual(len(list((self.db/'objects').glob('*/*'))),1)
+    def test_unsupported_input_and_cancellation_never_publish(self):
+        a=self.app/'a';a.write_bytes(os.urandom(3*BLOCK));os.link(a,self.app/'hard')
+        with self.assertRaises(OSError): self.capture()
+        (self.app/'hard').unlink()
+        l=self.app/'outside';l.symlink_to('../outside')
+        with self.assertRaises(OSError): self.capture()
+        l.unlink()
+        done=[False]
+        stop=CANCEL(lambda _:done[0]);progress=PROGRESS(lambda *args:done.__setitem__(0,True))
+        with self.assertRaises(OSError) as caught:self.runop(CAPTURE,self.v,self.app,cancel=stop,progress=progress)
+        self.assertEqual(caught.exception.errno,errno.ECANCELED)
+        self.assertFalse((self.db/self.v).exists());self.assertFalse((self.db/'.stage').exists())
+        self.assertFalse(list((self.db/'objects').glob('*/*')))
+        self.assertTrue(a.exists())
+    def test_interrupted_writer_reopens_and_recovers(self):
+        p=self.app/'a';p.write_bytes(os.urandom(2*BLOCK))
+        # Kill the child exactly after installing a referenced block but before commit.
+        pid=os.fork()
+        if not pid:
+            progress=PROGRESS(lambda *_:os._exit(37))
+            self.runop(CAPTURE,self.v,self.app,progress=progress);os._exit(1)
+        _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),37)
+        self.assertFalse((self.db/self.v).exists());self.assertTrue((self.db/'.stage').exists())
+        self.runop(GC);self.assertFalse(list((self.db/'objects').glob('*/*')))
+        self.capture()
+    def test_reader_lease_blocks_delete(self):
+        (self.app/'a').write_bytes(os.urandom(BLOCK+200));self.capture()
+        first=threading.Event();release=threading.Event()
+        def progress(*_):
+            first.set();release.wait(5)
+        cb=PROGRESS(progress)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            a=pool.submit(self.runop,RESTORE,self.v,self.out,progress=cb)
+            self.assertTrue(first.wait(3))
+            b=pool.submit(self.runop,DELETE,self.v)
+            time.sleep(.12);self.assertFalse(b.done());release.set()
+            a.result();b.result()
+        self.assertEqual(files(self.out/self.app.name),files(self.app))
+    @unittest.skipUnless(hasattr(os,'setxattr'),'xattr setter unavailable')
+    def test_unsupported_xattr_preserves_source(self):
+        p=self.app/'a';p.write_bytes(b'has data fork plus another attribute')
+        os.setxattr(p,'user.snap.fixture',b'test')
+        with self.assertRaises(OSError):self.capture()
+        self.assertEqual(os.getxattr(p,'user.snap.fixture'),b'test')
+        self.assertFalse((self.db/self.v).exists())
+if __name__=='__main__': unittest.main(verbosity=2)
+

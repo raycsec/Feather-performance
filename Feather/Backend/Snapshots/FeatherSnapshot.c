@@ -48,7 +48,7 @@ typedef struct {
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     FILE *mf; Hash mh; uint64_t total; size_t loaded_n,path_len;
-    Byte original[BLOCK],base[BLOCK],patch[BLOCK],loaded[32]; char path[(DEPTH+2)*256];
+    Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
 static int running(Job *j){return !j->err&&(!(j->cancel&&j->cancel(j->ctx))||fail(j,ECANCELED));}
