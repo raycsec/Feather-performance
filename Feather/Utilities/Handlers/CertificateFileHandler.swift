@@ -33,7 +33,7 @@ final class CertificateFileHandler: NSObject {
 		self._keyPassword = password
 		self._certNickname = nickname
 		self._isDefault = isDefault
-				
+
 		super.init()
 	}
 	
