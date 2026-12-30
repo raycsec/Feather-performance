@@ -37,6 +37,10 @@ jobs:
           swiftc --version
           bash Tests/Operations/run.sh
           bash Tests/ByteReporting/run.sh
+          bash Tests/LibraryMarkers/run.sh
+          bash Tests/SigningRoute/run.sh
+          bash Tests/LegacyMigration/run.sh
+          bash Tests/SystemUI/run.sh
           bash Tests/DownloadInbox/run.sh
           bash Tests/SnapshotCodec/run.sh
           bash Tests/Activity/run.sh
@@ -46,9 +50,23 @@ jobs:
           bash Tests/Diagnostics/run.sh
           bash Tests/PrivateMaterials/run.sh
           python3 -B Tests/Snapshots/test_snapshots.py
+          python3 -B Tests/Snapshots/test_import_sink.py
+          python3 -B Tests/SnapshotProjection/test_projection.py
+      - name: Verify public certificate metadata using disposable generated identities
+        run: bash Tests/SigningReview/run.sh
+      - name: Ensure a real Mach-O assembler and linker are present (Ubuntu distribution packages)
+        run: |
+          if ! test -x /usr/lib/llvm-18/bin/ld64.lld; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install --no-install-recommends -y lld-18
+          fi
+          test -x /usr/lib/llvm-18/bin/ld64.lld
       - name: Default memory and packaging policies (no Apple identity)
+        env:
+          FEATHER_TEST_LD64: /usr/lib/llvm-18/bin/ld64.lld
         run: |
           bash Tests/Memory/run.sh
+          python3 Tests/Integration/test_unsigned.py
           python3 Tests/Distribution/test_packaging.py
           python3 Tests/Integration/test_ipa.py
       - name: Metadata recovery and storage cases
@@ -66,6 +84,7 @@ jobs:
         run: |
           bash Tests/SnapshotIPA/run.sh
           bash Tests/ArchiveIdentity/run.sh
+          bash Tests/ArchiveDirect/run.sh
       - name: Production archive reader including sparse multi-GiB ZIP64
         timeout-minutes: 8
         env:
@@ -74,7 +93,8 @@ jobs:
 
   ios:
     needs: portable
-    runs-on: macos-26
+    # Standard x64 Mac host, cross-compiling for arm64 iPhoneOS. Not a larger/paid runner.
+    runs-on: macos-26-intel
     timeout-minutes: 100
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -101,6 +121,10 @@ jobs:
         run: |
           bash Tests/Operations/run.sh
           bash Tests/ByteReporting/run.sh
+          bash Tests/LibraryMarkers/run.sh
+          bash Tests/SigningRoute/run.sh
+          bash Tests/LegacyMigration/run.sh
+          bash Tests/SystemUI/run.sh
           bash Tests/DownloadInbox/run.sh
           bash Tests/SnapshotCodec/run.sh
           bash Tests/Activity/run.sh
@@ -110,7 +134,10 @@ jobs:
           bash Tests/Diagnostics/run.sh
           bash Tests/PrivateMaterials/run.sh
           python3 -B Tests/Snapshots/test_snapshots.py
+          python3 -B Tests/Snapshots/test_import_sink.py
+          python3 -B Tests/SnapshotProjection/test_projection.py
           python3 Tests/Storage/test_extent_store.py
+          python3 Tests/Distribution/test_packaging.py
       - name: Resolve project lockfile
         run: |
           xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
@@ -124,6 +151,7 @@ jobs:
           export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
           bash Tests/ArchiveIO/run.sh
           bash Tests/ArchiveIdentity/run.sh
+          bash Tests/ArchiveDirect/run.sh
           bash Tests/SnapshotIPA/run.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
       - name: Compile Release for generic iPhoneOS (not simulator)
@@ -157,9 +185,32 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
+  simulator:
+    # Device artifacts do not depend on availability of an Apple Silicon simulator slot.
+    needs: ios
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Feather-unsigned
+          path: ${{ runner.temp }}/tested-product
+      - name: Validate same-run asset and prepare the same source revision for simulator
+        run: |
+          (cd "$RUNNER_TEMP/tested-product" && shasum -a 256 -c Feather-unsigned.ipa.sha256)
+          bash Scripts/prepare-performance.sh
+          xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
+            -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
       - name: Run the actual Library, document import, export card and global history on iOS Simulator
         timeout-minutes: 30
         env:
+          FEATHER_TEST_UNSIGNED_IPA: ${{ runner.temp }}/tested-product/Feather-unsigned.ipa
           FEATHER_SIM_SPM: ${{ runner.temp }}/spm
           FEATHER_SIM_RESULT: ${{ runner.temp }}/FeatherSmoke.xcresult
         run: |
