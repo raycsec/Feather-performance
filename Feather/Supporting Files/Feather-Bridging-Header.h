@@ -4,3 +4,6 @@
 
 #include "MachOUtils.h"
 #include "iconPoc.h"
+#include "FeatherArchiveIO.h"
+
+#include "FPSignaturePresence.h"

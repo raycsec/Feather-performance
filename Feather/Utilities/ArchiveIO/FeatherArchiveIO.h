@@ -1,0 +1,43 @@
+#ifndef FEATHER_ARCHIVE_IO_H
+#define FEATHER_ARCHIVE_IO_H
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* A zero total means "scanning" (not a percentage). Return nonzero to stop.
+   All byte counts are logical uncompressed bytes of Payload/ only. */
+typedef int32_t (*FARProgress)(void *context, uint64_t completed, uint64_t total);
+
+typedef enum {
+    FAR_OK = 0,
+    FAR_INVALID_ARCHIVE,
+    FAR_INVALID_PATH,
+    FAR_UNSUPPORTED,
+    FAR_LIMIT,
+    FAR_DISK_SPACE,
+    FAR_IO,
+    FAR_INTEGRITY,
+    FAR_CANCELLED,
+    FAR_NO_APP
+} FARResult;
+
+/* Workspace must be private, new, empty and owned by caller; never point
+   destination at an existing library. Caller removes it on any error.
+   maxBytes = explicit logical output limit (0 = use disk budget only).
+   No writes to source. No network, shell, external process or key handling. */
+FARResult FARExtractIPA(const char *source, const char *workspace, uint64_t maxBytes,
+                        uint64_t reserveBytes, FARProgress progress, void *context);
+
+/* Write Payload/<app basename> from the source tree without staging a copy.
+   Publishes only a complete ZIP by no-clobber hardlink on the destination
+   volume; use private, writable staging on the device. Compression: -1,0..9. */
+FARResult FARWriteIPA(const char *app, const char *destination, int32_t compression,
+                      uint64_t reserveBytes, FARProgress progress, void *context);
+
+#ifdef __cplusplus
+}
+#endif
+#endif
