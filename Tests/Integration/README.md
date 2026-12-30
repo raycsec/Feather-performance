@@ -14,7 +14,7 @@ Apple account is needed to run the portable checks locally.
 | `check_stream_patch.py` after preparing submodules | Fixed dependency revision, no whole-IPA read, bounded 1 MiB writes, individual staging cleanup, unchanged pairing/installation invocation, non-nil signer callback. | Source contract only; no real device, peak RSS measurement or signer invocation. |
 | `Tests/ArchiveIO/run.sh`, storage and operation tests | Production reader and storage code on synthesized input, filesystem failure/cancellation cases and ledger transitions. `Tests/OTATransport/run.sh` exercises bounded range reads and retry accounting on a temporary file; Linux large case is sparse, not an on-device benchmark. | APFS clone behavior depends on filesystem; no OS background-time guarantee. |
 | `mac_ipa.py … fixtures` on macOS | Locally compile a tiny unsigned executable, optionally ad-hoc-sign, package and extract via the production reader. `codesign` must reject the unsigned case, accept the ad-hoc one and reject it after a sealed resource changes. | No developer identity, trust, profile, deployment, or unrelated apps involved. |
-| Release `xcodebuild` + `mac_ipa.py … product` | Generic arm64 iPhoneOS app/embedded widget compile. Production IPA writer and reader; real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
+| Release `xcodebuild` + `mac_ipa.py … adhoc-check` (disposable only) | Generic arm64 iPhoneOS app/embedded widget compile. Production IPA writer and reader; real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
 
 Use the exact local commands in [the workflow](../../.github/workflows/feather-performance.yml)
 on a Mac with Xcode 26.3 (17C529, iPhoneOS SDK 26.2); initialize pinned submodules and substitute a temporary directory
@@ -22,9 +22,14 @@ for `RUNNER_TEMP`. Run `bash Scripts/prepare-performance.sh` after checkout to a
 Build with the **project** lockfile, not the workspace's different pins.
 Dependencies include SwiftPM source checkouts and checksummed binary XCFrameworks. Do not use
 the original upstream `make`/release recipe: that revision fetches external TLS key material and modifies the
-bundle after signing. The fork’s revised local packaging path excludes these downloads; CI directly invokes the checked writer and Apple tools instead. The CI artifact `Feather-CI-no-profile.ipa` contains **no provisioning
-profile**; it is signed only with the no-identity ad-hoc integrity marker. Download from the
-successful run's **Artifacts** section within **1 day**. A failure during package verification produces no IPA artifact.
+bundle after signing. The fork’s revised local packaging path excludes these downloads; CI directly invokes the checked writer and Apple tools instead. Download the **Feather-unsigned** Actions artifact within **1 day**: extract the outer artifact ZIP
+to get `Feather-unsigned.ipa`, `Feather-unsigned.ipa.sha256`, and `Feather-unsigned.verification.json`.
+Run `shasum -a 256 -c Feather-unsigned.ipa.sha256` in that folder. This user IPA carries **no
+profile, signature envelope, or LC_CODE_SIGNATURE in any Mach-O slice**, including host, widget,
+and embedded frameworks. A separate ad-hoc copy is signed only for integrity tests and is discarded.
+The JSON verifies source commit, whole IPA digest/size, iPhoneOS versions/architecture, identifiers,
+WidgetKit and Live Activity plist support. Signed entitlements cannot exist in an unsigned build;
+the independent ad-hoc test checks intended entitlements. The IPA is not device-installable as-is. A failure during package verification produces no IPA artifact.
 
 **On-device acceptance is separate.** On devices owned/authorized for the test, use your
 normal Xcode development provisioning for the host and embedded extension. Keep identities,
@@ -50,4 +55,6 @@ References: [GitHub runner billing/labels](https://docs.github.com/en/actions/re
 The [independent Linux evidence and pending acceptance list (中文)](REVIEW.zh-CN.md)
 records what actually ran before an Apple runner/device became available.
 
-[Simulator UI smoke](../SimulatorUI/README.md) checks the actual app separately from the generic iPhoneOS artifact. If that later step fails, the earlier validated unprovisioned artifact can still exist; neither means a device install passed. [Storage benchmarks (中文)](../../Docs/STORAGE_DESIGN_AND_BENCHMARKS.md) report reproducible per-member verification and actual allocated bytes.
+[Simulator UI smoke](../SimulatorUI/README.md) checks the actual app separately from the generic iPhoneOS artifact. If that later step fails, the earlier validated unsigned artifact can still exist; neither means a device install passed. [Storage benchmarks (中文)](../../Docs/STORAGE_DESIGN_AND_BENCHMARKS.md) report reproducible per-member verification and actual allocated bytes.
+
+To verify a downloaded package independently: `python3 Tests/Integration/verify_ipa.py --unsigned Feather-unsigned.ipa`. On Linux with `clang` and distro `ld64.lld`, `Tests/Integration/test_ipa.py` compiles the same harmless C program in true linker-ad-hoc and unsigned forms; set `FEATHER_TEST_LD64` to a known LLVM cross-linker if needed. No private key, certificate, personal app, or IPA is required.

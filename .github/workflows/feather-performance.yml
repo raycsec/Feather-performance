@@ -135,17 +135,24 @@ jobs:
                 DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
           xcodebuild "${args[@]}" build
           xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
-      - name: Validate nested signatures, entitlements and IPA with the production reader
+      - name: Check ad-hoc nested integrity on a disposable copy (never distributed)
         run: |
-          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" product \
+          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" adhoc-check \
+            "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app" "$RUNNER_TEMP/build-settings.json"
+      - name: Package a separate truly unsigned app and widget; verify all Mach-O slices
+        run: |
+          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" unsigned-product \
             "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app" "$RUNNER_TEMP/build-settings.json" \
-            "$RUNNER_TEMP/Feather-CI-no-profile.ipa"
-          shasum -a 256 "$RUNNER_TEMP/Feather-CI-no-profile.ipa"
-      - name: Save only the checked, unprovisioned CI package
+            "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa"
+          (cd "$RUNNER_TEMP/unsigned-output" && shasum -a 256 -c Feather-unsigned.ipa.sha256)
+      - name: Save verified unsigned IPA, SHA-256 and verification report only
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: Feather-CI-no-profile
-          path: ${{ runner.temp }}/Feather-CI-no-profile.ipa
+          name: Feather-unsigned
+          path: |
+            ${{ runner.temp }}/unsigned-output/Feather-unsigned.ipa
+            ${{ runner.temp }}/unsigned-output/Feather-unsigned.ipa.sha256
+            ${{ runner.temp }}/unsigned-output/Feather-unsigned.verification.json
           retention-days: 1
           compression-level: 0
           if-no-files-found: error

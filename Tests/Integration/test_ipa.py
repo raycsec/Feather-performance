@@ -6,6 +6,7 @@ import unittest
 import zipfile
 
 from verify_ipa import HOST, WIDGET, verify
+from test_unsigned import Unsigned  # run true-unsigned boundary checks in this existing portable CI entry
 
 
 class IPALayout(unittest.TestCase):

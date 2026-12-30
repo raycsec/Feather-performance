@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from verify_ipa import verify, require
+from unsigned import strip_copy, unsigned
 
 ENTITLEMENTS = Path("Feather/Supporting Files/Feather.entitlements")
 WIDGET = Path("PlugIns/FeatherActivity.appex")
@@ -69,6 +70,16 @@ def check_fixture(tool, temp):
             run("codesign", "--verify", "--strict", recovered)
             (recovered / "sentinel.bin").write_bytes(b"changed AFTER signing")
             expect_unverified(recovered)
+            stripped = temp / "reversed" / "Smoke.app"
+            stripped.parent.mkdir()
+            run("ditto", "--norsrc", "--noextattr", toy, stripped)
+            _, images, changed = strip_copy(stripped)
+            require(changed == ["Smoke"] and not images["Smoke"][0]["has_lc_code_signature"],
+                    "our actual Apple ad-hoc fixture was not stripped")
+            require(not (stripped/"_CodeSignature").exists() and (stripped/"sentinel.bin").read_bytes() == bytes(range(256)),
+                    "fixture envelope survived or resource changed")
+            expect_unverified(stripped)
+            run("codesign", "--verify", "--strict", toy)  # source is still signed, proving copy isolation
 
 
 def check_product(tool, source, settings, ipa, temp):
@@ -118,13 +129,18 @@ if __name__ == "__main__":
     parser.add_argument("extractor", type=Path)
     tasks = parser.add_subparsers(dest="task", required=True)
     tasks.add_parser("fixtures")
-    target = tasks.add_parser("product")
-    target.add_argument("app", type=Path)
-    target.add_argument("build_settings", type=Path)
-    target.add_argument("output_ipa", type=Path)
+    for name in ("adhoc-check", "unsigned-product"):
+        target = tasks.add_parser(name)
+        target.add_argument("app", type=Path)
+        target.add_argument("build_settings", type=Path)
+        if name == "unsigned-product":
+            target.add_argument("output_ipa", type=Path)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="feather-ci-") as folder:
+    with tempfile.TemporaryDirectory(prefix="feather-ci-") as scratch:
+        folder=Path(scratch).resolve()
         if args.task == "fixtures":
-            check_fixture(args.extractor.resolve(), Path(folder))
+            check_fixture(args.extractor.resolve(), folder)
+        elif args.task == "adhoc-check":
+            check_product(args.extractor.resolve(), args.app, args.build_settings, folder/"temporary-adhoc-only.ipa", folder)
         else:
-            check_product(args.extractor.resolve(), args.app, args.build_settings, args.output_ipa, Path(folder))
+            unsigned(args.extractor.resolve(), args.app, args.build_settings, args.output_ipa.resolve(), folder)
