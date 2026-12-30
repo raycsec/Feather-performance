@@ -13,3 +13,27 @@ The filename, refs, manifest ranges and version identity still use SHA-256 of th
 - `bash Tests/SnapshotCodec/run.sh` compiles the production codec and tests raw and encoded reads; deterministic noise, CRC-valid PNG, text and generated signature-like literals; 80 bounded random mutations; explicit disable, scratch allocator fault, oversize declarations, size mismatches, truncation, trailing streams, wrong digests and legacy magic collisions.
 - `python3 Tests/Snapshots/test_snapshots.py` exercises the integrated CAS extent writer/reader, reference counts, unchanged inode on reuse, signed/modified trees and corruption rejection.
 - `TMPDIR=/path/on/benchmark-volume PYTHONDONTWRITEBYTECODE=1 python3 Tests/SnapshotCodec/bench.py --files 12 --repeats 5` runs fresh real CAS stores, measures elapsed times with a native clock, native-process peak RSS and actual allocated blocks, captures an additional version under the opposite policy and requires zero new writes, then restores and hashes every file. It reports rotation-balanced trials and medians (max for RSS). Each fixture's files are independent, up to 1 MiB. The signing fixture changes the final 180,000 bytes of each binary with generated repeated records; it does not claim to model encrypted signatures. The PNG fixture uses valid deflated noisy truecolor images. The benchmark only writes inside its unique temporary directory. Use `--files 2 --repeats 1` for a quick CI integration smoke.
+
+## Recorded native comparison
+
+[Per-mode machine-readable results](linux-results.jsonl): Linux x86_64, ext4 on a virtual block device (`/dev/vdb`), 4 KiB blocks, GCC 14.2.0, system zlib 1.4. **Not tmpfs, not iOS or APFS.** 12 files per fixture, 5 fresh stores per mode, mode order rotated. Figures below are measured object-pool allocation after all versions (bytes) and median initial capture / latest restore time (milliseconds); native max RSS is in the JSON. Timings depend on shared host and OS cache, not a speed guarantee.
+
+|Fixture|Mode|Allocated bytes|Cold capture (ms)|Restore (ms)|
+|---|---|---:|---:|---:|
+|text|Raw|12,582,912|135.5|51.7|
+|text|Balanced|12,582,912|140.5|52.5|
+|text|Storage-first|2,457,600|186.0|87.8|
+|png|Raw|9,486,336|127.6|28.3|
+|png|Balanced|9,486,336|140.3|30.5|
+|png|Storage-first|9,486,336|149.7|31.7|
+|random|Raw|12,582,912|104.2|33.5|
+|random|Balanced|12,582,912|112.8|35.3|
+|random|Storage-first|12,582,912|96.0|31.4|
+|signing|Raw|14,745,600|81.6|25.7|
+|signing|Balanced|14,745,600|137.0|45.0|
+|signing|Storage-first|12,828,672|126.7|53.5|
+|obvious|Raw|12,582,912|105.4|64.9|
+|obvious|Balanced|98,304|88.9|33.5|
+|obvious|Storage-first|98,304|138.6|44.7|
+
+The storage-first mode traded CPU and restore time for smaller text and repetitive signing literals. Balanced intentionally skipped ordinary text and the less obvious signing literals while still encoding the highly repetitive fixture. Neither mode encoded noise or pre-compressed PNGs; hot recapture added zero object bytes in every mode. Use speed-first or balanced where latency matters; storage-first is a space choice, not a universal acceleration. RSS includes the whole native snapshot process and can vary between platforms. On-device thermal behavior and actual physical APFS savings require a device run.
