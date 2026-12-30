@@ -12,7 +12,7 @@ Apple account is needed to run the portable checks locally.
 | --- | --- | --- |
 | `python3 Tests/Integration/test_ipa.py` (Linux/macOS) | The ZIP/plist checker accepts a synthetic layout and rejects missing envelope, host mismatch, bad embed, key/profile filenames and unexpected paths. | A folder named `_CodeSignature` is **not** a valid signature. No build or launch. |
 | `check_stream_patch.py` after preparing submodules | Fixed dependency revision, no whole-IPA read, bounded 1 MiB writes, individual staging cleanup, unchanged pairing/installation invocation, non-nil signer callback. | Source contract only; no real device, peak RSS measurement or signer invocation. |
-| `Tests/ArchiveIO/run.sh`, storage and operation tests | Production reader and storage code on synthesized input, filesystem failure/cancellation cases and ledger transitions; Linux large case is sparse, not an on-device benchmark. | APFS clone behavior depends on filesystem; no OS background-time guarantee. |
+| `Tests/ArchiveIO/run.sh`, storage and operation tests | Production reader and storage code on synthesized input, filesystem failure/cancellation cases and ledger transitions. `Tests/OTATransport/run.sh` exercises bounded range reads and retry accounting on a temporary file; Linux large case is sparse, not an on-device benchmark. | APFS clone behavior depends on filesystem; no OS background-time guarantee. |
 | `mac_ipa.py … fixtures` on macOS | Locally compile a tiny unsigned executable, optionally ad-hoc-sign, package and extract via the production reader. `codesign` must reject the unsigned case, accept the ad-hoc one and reject it after a sealed resource changes. | No developer identity, trust, profile, deployment, or unrelated apps involved. |
 | Release `xcodebuild` + `mac_ipa.py … product` | Generic arm64 iPhoneOS app/embedded widget compile. Production IPA writer and reader; real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
 
@@ -46,3 +46,6 @@ References: [GitHub runner billing/labels](https://docs.github.com/en/actions/re
 [runner image](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md),
 [Apple code signatures](https://developer.apple.com/library/archive/technotes/tn2206/),
 [provisioning and entitlements](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles).
+
+The [independent Linux evidence and pending acceptance list (中文)](REVIEW.zh-CN.md)
+records what actually ran before an Apple runner/device became available.
