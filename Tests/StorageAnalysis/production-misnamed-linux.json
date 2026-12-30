@@ -1,0 +1,211 @@
+{
+  "directory": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "26525219fc1f78c28ee5ad31b32cfbe5d7a5199e7819bcb7ef9843fb736246f5",
+    "input_bytes": 18794452,
+    "input_allocated": 18857984,
+    "png_bytes": 9447024,
+    "verified_files": 26,
+    "disguised_extensions": true,
+    "adaptive_value": -2,
+    "medians": {
+      "store": {
+        "wall_seconds": 0.037963744999842675,
+        "cpu_seconds": 0.032673,
+        "image_peak_kib": 1064,
+        "ipa_bytes": 18798266,
+        "persistent_allocated": 18800640,
+        "peak_sampled_output_allocated": 18800640
+      },
+      "fast": {
+        "wall_seconds": 0.9540991430001213,
+        "cpu_seconds": 0.931541,
+        "image_peak_kib": 1444,
+        "ipa_bytes": 10758530,
+        "persistent_allocated": 10760192,
+        "peak_sampled_output_allocated": 10760192
+      },
+      "default": {
+        "wall_seconds": 0.9377690180001537,
+        "cpu_seconds": 0.923516,
+        "image_peak_kib": 1452,
+        "ipa_bytes": 10559091,
+        "persistent_allocated": 10559488,
+        "peak_sampled_output_allocated": 10559488
+      },
+      "best": {
+        "wall_seconds": 1.6380281780000132,
+        "cpu_seconds": 1.611261,
+        "image_peak_kib": 1464,
+        "ipa_bytes": 10545093,
+        "persistent_allocated": 10547200,
+        "peak_sampled_output_allocated": 10547200
+      },
+      "adaptive": {
+        "wall_seconds": 0.159833972999877,
+        "cpu_seconds": 0.148146,
+        "image_peak_kib": 1436,
+        "ipa_bytes": 10755650,
+        "persistent_allocated": 10756096,
+        "peak_sampled_output_allocated": 10756096
+      }
+    },
+    "repetitions": {
+      "store": [
+        {
+          "wall_seconds": 0.037963744999842675,
+          "cpu_seconds": 0.032673,
+          "image_peak_kib": 1064,
+          "ipa_bytes": 18798266,
+          "persistent_allocated": 18800640,
+          "peak_sampled_output_allocated": 18800640
+        }
+      ],
+      "fast": [
+        {
+          "wall_seconds": 0.9540991430001213,
+          "cpu_seconds": 0.931541,
+          "image_peak_kib": 1444,
+          "ipa_bytes": 10758530,
+          "persistent_allocated": 10760192,
+          "peak_sampled_output_allocated": 10760192
+        }
+      ],
+      "default": [
+        {
+          "wall_seconds": 0.9377690180001537,
+          "cpu_seconds": 0.923516,
+          "image_peak_kib": 1452,
+          "ipa_bytes": 10559091,
+          "persistent_allocated": 10559488,
+          "peak_sampled_output_allocated": 10559488
+        }
+      ],
+      "best": [
+        {
+          "wall_seconds": 1.6380281780000132,
+          "cpu_seconds": 1.611261,
+          "image_peak_kib": 1464,
+          "ipa_bytes": 10545093,
+          "persistent_allocated": 10547200,
+          "peak_sampled_output_allocated": 10547200
+        }
+      ],
+      "adaptive": [
+        {
+          "wall_seconds": 0.159833972999877,
+          "cpu_seconds": 0.148146,
+          "image_peak_kib": 1436,
+          "ipa_bytes": 10755650,
+          "persistent_allocated": 10756096,
+          "peak_sampled_output_allocated": 10756096
+        }
+      ]
+    }
+  },
+  "snapshot": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "f9bda8b1d6054c65724e80ecc4203dca0fb6d11a77fb8b69795eda1c49a4e209",
+    "backend": "snapshot",
+    "input_bytes": 18794452,
+    "input_allocated": 18857984,
+    "png_bytes": 9447024,
+    "verified_files": 26,
+    "disguised_extensions": true,
+    "adaptive_value": -2,
+    "medians": {
+      "store": {
+        "wall_seconds": 0.06473555200000192,
+        "cpu_seconds": 0.063848,
+        "image_peak_kib": 3968,
+        "ipa_bytes": 18798752,
+        "persistent_allocated": 18800640,
+        "peak_sampled_output_allocated": 18800640
+      },
+      "fast": {
+        "wall_seconds": 0.4927863850000449,
+        "cpu_seconds": 0.491387,
+        "image_peak_kib": 4352,
+        "ipa_bytes": 10759016,
+        "persistent_allocated": 10760192,
+        "peak_sampled_output_allocated": 10760192
+      },
+      "default": {
+        "wall_seconds": 1.0318470720001187,
+        "cpu_seconds": 1.005714,
+        "image_peak_kib": 4352,
+        "ipa_bytes": 10559577,
+        "persistent_allocated": 10563584,
+        "peak_sampled_output_allocated": 10563584
+      },
+      "best": {
+        "wall_seconds": 1.286381788999961,
+        "cpu_seconds": 1.278889,
+        "image_peak_kib": 4352,
+        "ipa_bytes": 10545579,
+        "persistent_allocated": 10547200,
+        "peak_sampled_output_allocated": 10547200
+      },
+      "adaptive": {
+        "wall_seconds": 0.2557056619998548,
+        "cpu_seconds": 0.250315,
+        "image_peak_kib": 4352,
+        "ipa_bytes": 10756136,
+        "persistent_allocated": 10760192,
+        "peak_sampled_output_allocated": 10760192
+      }
+    },
+    "repetitions": {
+      "store": [
+        {
+          "wall_seconds": 0.06473555200000192,
+          "cpu_seconds": 0.063848,
+          "image_peak_kib": 3968,
+          "ipa_bytes": 18798752,
+          "persistent_allocated": 18800640,
+          "peak_sampled_output_allocated": 18800640
+        }
+      ],
+      "fast": [
+        {
+          "wall_seconds": 0.4927863850000449,
+          "cpu_seconds": 0.491387,
+          "image_peak_kib": 4352,
+          "ipa_bytes": 10759016,
+          "persistent_allocated": 10760192,
+          "peak_sampled_output_allocated": 10760192
+        }
+      ],
+      "default": [
+        {
+          "wall_seconds": 1.0318470720001187,
+          "cpu_seconds": 1.005714,
+          "image_peak_kib": 4352,
+          "ipa_bytes": 10559577,
+          "persistent_allocated": 10563584,
+          "peak_sampled_output_allocated": 10563584
+        }
+      ],
+      "best": [
+        {
+          "wall_seconds": 1.286381788999961,
+          "cpu_seconds": 1.278889,
+          "image_peak_kib": 4352,
+          "ipa_bytes": 10545579,
+          "persistent_allocated": 10547200,
+          "peak_sampled_output_allocated": 10547200
+        }
+      ],
+      "adaptive": [
+        {
+          "wall_seconds": 0.2557056619998548,
+          "cpu_seconds": 0.250315,
+          "image_peak_kib": 4352,
+          "ipa_bytes": 10756136,
+          "persistent_allocated": 10760192,
+          "peak_sampled_output_allocated": 10760192
+        }
+      ]
+    }
+  }
+}

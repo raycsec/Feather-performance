@@ -31,15 +31,15 @@ def png(seed):
             + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
 
 
-def fixture(app):
+def fixture(app, disguise=False):
     app.mkdir()
     (app/"Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier":"org.example.bench",
                                                   "CFBundleExecutable":"Fake"}))
     (app/"Fake").write_bytes(b"layout fixture only, not executable code\n")
     (app/"Fake").chmod(0o755)
     for i in range(12):
-        (app/f"tile-{i}.png").write_bytes(png(42+i))
-        with (app/f"records-{i}.jsonl").open("wb") as f:
+        (app/(f"tile-{i}.opaque" if disguise else f"tile-{i}.png")).write_bytes(png(42+i))
+        with (app/(f"records-{i}.png" if disguise else f"records-{i}.jsonl")).open("wb") as f:
             for j in range(12000):
                 f.write(('{"tile":%d,"row":%d,"label":"measured fixture","a":%d,"b":%d}\n'
                          % (i, j, j % 512, (17*j+i) % 997)).encode())
@@ -58,7 +58,7 @@ def allocated(folder):
     return sum(files.values())
 
 
-def build(repo, dep, temp, experimental):
+def build(repo, dep, temp, experimental, cas):
     for row in (repo/"Tests/ArchiveIO/minizip.sha256").read_text().splitlines():
         digest, filename = row.split("  ", 1)
         if sha((dep/filename).read_bytes()) != digest:
@@ -71,6 +71,13 @@ def build(repo, dep, temp, experimental):
         obj = temp/(unit+".o")
         subprocess.run(cc+["-I", dep/"include", "-c", dep/(unit+".c"), "-o",obj],check=True)
         objs.append(obj)
+    if cas:
+        store = repo/"Feather/Backend/Snapshots"
+        runner = temp/"cas-native"
+        subprocess.run(cc+["-I",src,"-I",store,src/"FARStreamWriter.c",store/"FeatherSnapshot.c",
+                           Path(__file__).with_name("cas_runner.c"), *objs,"-pthread","-lz",
+                           *([] if platform.system()=="Darwin" else ["-lcrypto"]),"-o",runner],check=True)
+        return runner, runner
     def link(c, name):
         runner = temp/name
         subprocess.run(cc+["-I", src, c, repo/"Tests/ArchiveIO/runner.c", *objs, "-pthread","-lz","-o", runner],check=True)
@@ -107,7 +114,7 @@ def run(runner, app, outdir, level, name, expected):
         if len(members) != len(expected) or {m.filename for m in members} != set(expected):
             raise ValueError("member set changed")
         for m in members:
-            method = 0 if name == "store" or (name in {"known-png-store+fast","adaptive"} and m.filename.endswith(".png")) else 8
+            method = 0 if name == "store" or (name in {"known-png-store+fast","adaptive"} and Path(m.filename).name.startswith("tile-")) else 8
             if sha(a.read(m)) != expected[m.filename] or m.compress_type != method:
                 raise ValueError((m.filename, m.compress_type, method))
     persistent = allocated(outdir)
@@ -122,10 +129,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--source-root", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--minizip", type=Path, required=True, help="Zip 2.1.2 /Zip/minizip, verified against manifest")
+    ap.add_argument("--cas", action="store_true", help="measure real leased snapshot-to-IPA export; capture once before timing")
+    ap.add_argument("--disguise-extensions", action="store_true", help="give real PNGs .opaque and plain JSONL .png; intended for native Adaptive only")
     ap.add_argument("--repetitions", type=int, default=3)
     ap.add_argument("--work-parent", type=Path)
-    ap.add_argument("--adaptive-value",type=int,help="use native new Adaptive enum value instead of the literal baseline experiment")
+    policy = ap.add_mutually_exclusive_group()
+    policy.add_argument("--adaptive-value",type=int, default=-2, help="production Adaptive value (default: -2)")
+    policy.add_argument("--baseline-experiment",action="store_true", help="use historical pre-Adaptive writer; controlled prototype on known test files only")
     args = ap.parse_args()
+    if args.cas and args.baseline_experiment:
+        ap.error("literal baseline only available for directory writer")
+    if args.disguise_extensions and args.baseline_experiment:
+        ap.error("misleading extension test is for production Adaptive only")
     if args.repetitions <= 0:
         ap.error("positive repetitions required")
     repo = args.source_root.resolve()
@@ -133,20 +148,26 @@ def main():
         t = Path(t).resolve()
         if shutil.disk_usage(t).free < 150 * 2**20:
             raise ValueError("at least 150 MiB free required")
-        native, variant = build(repo,args.minizip.resolve(),t,args.adaptive_value is None)
+        native, variant = build(repo,args.minizip.resolve(),t,args.baseline_experiment,args.cas)
         app, out = t/"Fixture.app", t/"out"
         out.mkdir()
-        expected = fixture(app)
+        expected = fixture(app, args.disguise_extensions)
+        input_for_export = app
+        if args.cas:
+            input_for_export = t/"cas"
+            subprocess.run([native,"capture",input_for_export,app],check=True)
         strategies = [("store",native,0),("fast",native,1),("default",native,-1),("best",native,9)]
-        strategies.append(("known-png-store+fast",variant,1) if args.adaptive_value is None else ("adaptive",native,args.adaptive_value))
+        strategies.append(("known-png-store+fast",variant,1) if args.baseline_experiment else ("adaptive",native,args.adaptive_value))
         rows = {k:[] for k,_,_ in strategies}
         for n in range(args.repetitions):
             i = (2*n) % len(strategies)
             for k,runner,level in strategies[i:]+strategies[:i]:
-                rows[k].append(run(runner,app,out,level,k,expected))
-        print(json.dumps(dict(platform=platform.platform(), source_sha256=sha((repo/"Feather/Utilities/ArchiveIO/FeatherArchiveIO.c").read_bytes()),
+                rows[k].append(run(runner,input_for_export,out,level,k,expected))
+        print(json.dumps(dict(platform=platform.platform(), source_sha256=sha((repo/"Feather/Utilities/ArchiveIO"/("FARStreamWriter.c" if args.cas else "FeatherArchiveIO.c")).read_bytes()),
+                              backend="snapshot" if args.cas else "directory",
                               input_bytes=sum(p.stat().st_size for p in app.iterdir()),input_allocated=allocated(app),
-                              png_bytes=sum(p.stat().st_size for p in app.glob("*.png")), verified_files=len(expected),
+                              png_bytes=sum(p.stat().st_size for p in app.glob("tile-*")), verified_files=len(expected),
+                              disguised_extensions=args.disguise_extensions, adaptive_value=None if args.baseline_experiment else args.adaptive_value,
                               medians={k:{m:statistics.median(v[m] for v in rr) for m in rr[0]} for k,rr in rows.items()},
                               repetitions=rows),indent=2))
 

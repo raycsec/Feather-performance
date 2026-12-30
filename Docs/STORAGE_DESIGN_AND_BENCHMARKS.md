@@ -46,7 +46,7 @@
 python3 Tests/StorageAnalysis/export_bench.py --minizip /absolute/Zip/Zip/minizip > export-comparison.json
 ```
 
-若后续产品更新了选择逻辑，把研究脚本的 `--source-root` 指向本地原始 writer 版本（例如 `bc2d07f` 的工作树），或经核对后指定新产品的 `--adaptive-value`，单独报告新数据。实验只在临时目录生成已知 PNG 的对照 writer，从不修改 checkout。早先测量的 writer 源文件 SHA-256 为 `eefc80387b1a4b440cb5995f732fe710a603e2801d03683e393be1f6fd099305`；记录源码和系统，避免把两个不同版本/主机关联成精确可重复的秒数。
+默认测实际生产 Adaptive（`-2`）；要复现上表较早的**实验**，加 `--baseline-experiment --source-root /path/to/bc2d07f-worktree`，只在临时目录中为已知 PNG 创建对照 writer，从不修改 checkout。早先测量的 writer 源文件 SHA-256 为 `eefc80387b1a4b440cb5995f732fe710a603e2801d03683e393be1f6fd099305`；记录源码和系统，避免把两个不同版本/主机关联成精确可重复的秒数。
 
 第二次在恢复后的独立 Linux 工作区用上述脚本又跑 15 次（[逐次原始 JSON](../Tests/StorageAnalysis/native-export-linux.json)）。26 个输入总量和五种 IPA 的输出字节数与上表一致；墙钟、CPU 与 VmHWM 并不完全相同。两轮合计 30 次逐成员独立还原；仍不是生产 Adaptive 或 iPhone 的速度数据。
 
@@ -55,3 +55,28 @@ python3 Tests/StorageAnalysis/export_bench.py --minizip /absolute/Zip/Zip/minizi
 使用 Swift 6.1.2 的 `-O` 构建生产 `PublicPreviewCache` actor 与其 C 文件接口。以同一批 **12 张不同 PNG** 运行三次独立空目录：首次建 12 件、另一分类添加相同内容的 12 个引用、第一分类热命中、重启 actor 并热命中。每阶段均与源图片比较实际输出，热路径若调用 render 就直接令测试失败。云 Linux 墙钟中位数依次为 **0.088 / 0.073 / 0.042 / 0.032 秒**。第二分类不会抹除读文件和完整性核验的成本，但没有再落一套 PNG：两类 24 个 refs 仍只保留 12 个 blob（逻辑 9,447,024 B，已分配 9,486,336 B；不含私有索引和目录）。只清一类还剩 12 个，清掉第二类为 0，三轮一致。
 
 复现：`bash Tests/StorageAnalysis/preview_bench.sh`；[逐次 JSON](../Tests/StorageAnalysis/preview-linux.json)。这测的是已生成、无元数据的 PNG 搬运/命中，**没有** UIKit 解码、重采样，也没有清 OS 页缓存。计时含结果字节比较，不含导入素材/工具链；不要把其倍率套用到完整 UI、缓存其他数据或测得的 iPhone 能耗。
+
+## 生产 Adaptive：目录与 CAS 直出分别实测
+
+`34fb837` / `cdfe50a` 已将有界头部判断接入目录写出及快照写出（不是上表的实验实现）。`-2` 新选项只改变每个 ZIP 成员使用 STORE 还是 DEFLATE 1；现有四种显式选择保留。识别已知格式头是压缩成本提示，不是媒体真实性验证；错误提示最多影响大小/耗时，不能改变解包字节。只有 CAS 路径预先捕获一次；下面计时**不含捕获**，真实 `FARWriteSnapshotIPA` 持读租约、直接写临时目标并在校验成功后发布，没有物化一棵临时 .app。目录路径使用实际 `FARWriteIPA`。两种情况下都以独立 ZIP 解码器验证 26 个成员、方法与源 SHA-256；不同 ZIP 容器字节数并不表示 payload 不同。
+
+| 写出路径 | 档位 | 墙钟 s | CPU s | 进程 VmHWM KiB | IPA B | 输出采样峰值/最终分配 B（本轮二者相同） |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 目录 | STORE | 0.0769 | 0.071246 | 1036 | 18,798,242 | 18,800,640 |
+| 目录 | 1 | 0.5158 | 0.513885 | 1432 | 10,758,506 | 10,760,192 |
+| 目录 | 默认 | 0.6588 | 0.649038 | 1444 | 10,559,067 | 10,559,488 |
+| 目录 | 9 | 1.2013 | 1.187830 | 1464 | 10,545,069 | 10,547,200 |
+| 目录 | Adaptive | 0.1043 | 0.091086 | 1428 | 10,755,626 | 10,756,096 |
+| 快照直出 | STORE | 0.0813 | 0.078390 | 3968 | 18,798,728 | 18,800,640 |
+| 快照直出 | 1 | 0.4199 | 0.416472 | 4352 | 10,758,992 | 10,760,192 |
+| 快照直出 | 默认 | 0.6983 | 0.690908 | 4352 | 10,559,553 | 10,563,584 |
+| 快照直出 | 9 | 1.2798 | 1.276690 | 4352 | 10,545,555 | 10,547,200 |
+| 快照直出 | Adaptive | 0.2344 | 0.229688 | 4352 | 10,756,112 | 10,760,192 |
+
+每档三次、交错顺序、普通（非稀疏）18,794,452 B 输入。直接导出并非所有 CPU 路径都比读普通目录快：快照还对对象/字节流做核验；节省的是完整中间副本和长期重复版本。表中容量不含已存在的输入树与 CAS，不用来推断“实际释放了某某 MB”。[目录版本原始数据](../Tests/StorageAnalysis/production-directory-linux.json)、[快照直出原始数据](../Tests/StorageAnalysis/production-snapshot-linux.json)。在两种 writer 上另各跑五个档位，共 10 个输出：12 张真 PNG 改成 `.opaque`，12 份 JSONL 冒用 `.png`。真实 Adaptive 仍对前者 STORE、后者 DEFLATE，每个成员摘要一致（[逐次数据](../Tests/StorageAnalysis/production-misnamed-linux.json)）。这不是 iOS SDK 构建或手机测量。
+
+```sh
+python3 Tests/StorageAnalysis/export_bench.py --adaptive-value -2 --minizip /absolute/Zip/Zip/minizip
+python3 Tests/StorageAnalysis/export_bench.py --cas --adaptive-value -2 --minizip /absolute/Zip/Zip/minizip
+# 在以上任意一路增加 --disguise-extensions --repetitions 1，重做后缀反例
+```
