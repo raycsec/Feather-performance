@@ -4,7 +4,7 @@ Verified input, not a claim of an Apple run: the [upstream IDevice v0.1.57 relea
 
 The harness creates and deletes **only a fresh simulator**. It copies the Xcode project temporarily and adds a separate UI-testing target that depends on Feather itself; no mocks, privileged launch switches, app-source changes, keys, external IPAs or paired devices. It builds the real app with its Widget extension, seeds the disposable app's Documents with an invented unsigned/not-runnable IPA, opens it normally with [XCUIApplication.open(_:)](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/open(_:)), and inspects what SwiftUI actually exposes:
 
-1. Empty Library and visible Import control.
+1. In Settings → Archive & Compression, verify the two fresh defaults, select legacy IPA export **None**, select all three **New library data** policies in turn and verify the export picker did not move. Terminate and relaunch Feather; re-read compact library policy and **None** export from the actual controls. Then open the empty Library and verify its Import control. No additional screenshots or test-only setting writes.
 2. Incoming document produces a real imported row and **Sign**, not “signature detected” or an iOS trust result.
 3. User long-presses **Export** (never **Install** or **Sign**). It is the real shared export/install session card. Observe the share affordance after export; the terminal card must not show a numeric progress percentage.
 4. Open global Tasks from Settings; actual Export history must be present.
