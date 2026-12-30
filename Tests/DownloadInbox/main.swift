@@ -1,0 +1,134 @@
+// Native disk fixtures only. Never touch Documents, a real OS session, a credential or a real library.
+import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
+
+let fm=FileManager.default
+func expect(_ condition:@autoclosure () throws ->Bool,_ failure:String) throws {
+    if try !condition() { fatalError(failure) }
+}
+func rejects(_ work:()throws->Void) ->Bool { do { try work(); return false } catch { return true } }
+let signature=Data([0x50,0x4b,0x03,0x04]) + Data(repeating:0x77,count:82)
+let bytes=Int64(signature.count),row=String(repeating:"a",count:64)
+func identity(_ id:UUID)->InboxIdentity {
+    InboxIdentity(jobID:id,rowKey:row,manual:true,source:InboxSource(repositoryKey:String(repeating:"d",count:64),bundleID:"test.synthetic",version:"1.0"))
+}
+func fixture(_ dir:URL,_ content:Data=signature)throws->URL {
+    let u=dir.appendingPathComponent(UUID().uuidString)
+    try content.write(to:u); return u
+}
+let ok=TransferResponse(status:200,expected:bytes,range:nil,encoding:nil)
+func inbox(_ dir:URL)->DownloadInbox { DownloadInbox(root:dir.appendingPathComponent("inbox")) }
+func journal(_ dir:URL)->JobJournal { JobJournal(file:dir.appendingPathComponent("journal.json")) }
+func crashWorker(_ dir:URL,id:UUID,point:String)throws {
+    let store=inbox(dir),key=identity(id),time=Date(),db=journal(dir)
+    var jobs=JobLedger()
+    _=jobs.start(.download,title:"https://example.invalid/?secret=NOT-STORED",stage:"Downloading",id:id,systemTransfer:true,now:time)
+    try db.write(jobs.records)
+    let r=try store.receive(systemFile:fixture(dir),identity:key,response:ok,now:time)
+    if point=="delivery" {
+        // Recreate the exact names/durable contents of the pre-publication boundary.
+        let root=dir.appendingPathComponent("inbox")
+        try fm.moveItem(at:root.appendingPathComponent(id.uuidString),to:root.appendingPathComponent(".incoming-"+id.uuidString))
+        _exit(23)
+    }
+    try expect(jobs.restoreInbox(id,foreground:false),"live handoff")
+    _=jobs.acceptTransferHandoff(id); try db.write(jobs.records)
+    let claim=try store.claim(id,previous:r.publication)
+    try expect(claim.receipt.publication != nil,"publication marker not written")
+    if point=="cancel" {
+        // Simulate the harder case: cancelled inbox but STALE independent running journal.
+        try store.revoke(id)
+        try expect(fm.fileExists(atPath:claim.file.path),"unlinked leased archive")
+    }
+    // Exit WITHOUT releasing claim/finishing/cleaning. Kernel tears down this process's state.
+    _exit(23)
+}
+if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="worker" {
+    try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:UUID(uuidString:CommandLine.arguments[3])!,point:CommandLine.arguments[4])
+    fatalError("worker did not stop")
+}
+let dir=fm.temporaryDirectory.appendingPathComponent("download-inbox-test-"+UUID().uuidString,isDirectory:true)
+try fm.createDirectory(at:dir,withIntermediateDirectories:true)
+defer { try? fm.removeItem(at:dir) }
+func subdir()throws->URL {
+    let u=dir.appendingPathComponent(UUID().uuidString,isDirectory:true); try fm.createDirectory(at:u,withIntermediateDirectories:false); return u
+}
+for point in ["delivery","in-flight","cancel"] {
+    let d=try subdir(),p=Process(),id=UUID()
+    p.executableURL=URL(fileURLWithPath:CommandLine.arguments[0])
+    p.arguments=["worker",d.path,id.uuidString,point]; try p.run(); p.waitUntilExit()
+    try expect(p.terminationStatus==23,"wrong worker termination")
+    let store=inbox(d),scan=try store.scan()
+    var jobs=JobLedger(); jobs.recover(try journal(d).read(),message:"relaunch")
+    try expect(jobs.records.first?.status == .interrupted,"cold run cannot auto-continue")
+    if point=="cancel" { try expect(scan.ready.isEmpty,"revoked archive resurrected"); continue }
+    try expect(scan.ready.count==1,"failed to salvage previously delivered bytes")
+    let r=scan.ready[0]
+    try expect(r.identity==identity(id) && r.bytes==bytes,"recovered wrong transfer")
+    try expect(!jobs.restoreInbox(id,foreground:false),"interrupted CPU or cold transfer started in background")
+    try expect(jobs.restoreInbox(id,foreground:true),"authorized foreground could not resume")
+    try expect(jobs.acceptTransferHandoff(id),"missing separate CPU handoff")
+    let c=try store.claim(id,previous:r.publication)
+    try expect(r.publication != c.receipt.publication && (r.publication != nil)==(point=="in-flight"),"crash-time publication attempt not distinguished")
+    try expect(try Data(contentsOf:c.file)==signature,"reopened archive damaged")
+    let receiptBytes=try Data(contentsOf:c.file.deletingLastPathComponent().appendingPathComponent("receipt.json"))
+    let dict=try JSONSerialization.jsonObject(with:receiptBytes) as! [String:Any]
+    let key=dict["identity"] as! [String:Any],source=key["source"] as! [String:Any]
+    try expect(Set(key.keys)==["jobID","rowKey","manual","source"] && Set(source.keys)==["repositoryKey","bundleID","version"],"unapproved identity fields")
+    let durable=String(decoding:try Data(contentsOf:journal(d).file)+receiptBytes,as:UTF8.self)
+    try expect(!durable.contains("://") && !durable.contains("NOT-STORED"),"sensitive URL leaked to disk")
+    var gate=DownloadEventGate(),acks=0
+    gate.accept { acks+=1 }; gate.event(); gate.drained(); gate.drained()
+    try expect(acks==1 && fm.fileExists(atPath:c.file.path),"completion waited for the CPU reader")
+    gate.event(); gate.drained(); gate.accept { acks+=1 }
+    try expect(acks==2,"reversed system callbacks not acknowledged exactly once")
+    try store.release(c,retain:false)
+    try expect(try store.scan().ready.isEmpty,"original retained after import")
+}
+let d=try subdir(),store=inbox(d),id=UUID(),key=identity(id)
+let partial=TransferResponse(status:206,expected:bytes-12,range:"bytes 12-\(bytes-1)/\(bytes)",encoding:"identity")
+try partial.validate(fileSize:bytes)
+try TransferResponse(status:200,expected:nil,range:nil,encoding:nil).validate(fileSize:bytes)
+for r in [TransferResponse(status:404,expected:bytes,range:nil,encoding:nil),
+          TransferResponse(status:206,expected:bytes,range:"bytes 4-50/543",encoding:nil),
+          TransferResponse(status:200,expected:bytes+1,range:nil,encoding:nil)] {
+    let src=try fixture(d)
+    try expect(rejects { _=try store.receive(systemFile:src,identity:key,response:r) },"bad HTTP output accepted")
+    try expect(try Data(contentsOf:src)==signature,"error handler removed unowned file")
+}
+let bad=try fixture(d,Data(repeating:0x20,count:86)),outside=try fixture(d),link=d.appendingPathComponent("link")
+try fm.createSymbolicLink(at:link,withDestinationURL:outside)
+for u in [bad,link] { try expect(rejects { _=try store.receive(systemFile:u,identity:key,response:ok) },"non-archive accepted") }
+try expect(!InboxIdentity(jobID:id,rowKey:"https://example.invalid/sensitive",manual:false,source:nil).valid,"source URL accepted")
+try expect(!InboxSource(repositoryKey:row,bundleID:"a?token=b",version:nil).valid,"unsafe hint accepted")
+let r=try store.receive(systemFile:fixture(d),identity:key,response:ok)
+let dup=try fixture(d)
+try expect(try store.receive(systemFile:dup,identity:key,response:ok)==r && fm.fileExists(atPath:dup.path),"duplicate overwrote prior file or took duplicate")
+let c=try store.claim(id,previous:nil)
+try expect(rejects { _=try store.claim(id,previous:nil) },"multiple readers leased same archive")
+try store.discard(id)
+let later=r.received.addingTimeInterval(3*86400)
+try expect(try store.scan(now:later).expired.isEmpty && fm.fileExists(atPath:c.file.path),"TTL deleted active reader")
+try store.release(c,retain:true)
+try expect(try store.scan(now:later).expired==[id],"expired unleased archive retained")
+try expect(try Data(contentsOf:outside)==signature,"outside file mutated")
+for terminal in [JobStatus.failed,.cancelled,.succeeded,.handedOff] {
+    var j=JobLedger(); _=j.start(.download,title:"",stage:"",id:id,systemTransfer:true); _=j.end(id,status:terminal,detail:nil)
+    try expect(!j.restoreInbox(id,foreground:true),"revived terminal job")
+}
+for kind in [JobKind.download,.importApp,.install,.sign,.export] {
+    var j=JobLedger(); _=j.start(kind,title:"",stage:"",id:id)
+    try expect(!j.restoreInbox(id,foreground:true),"receipt created authorization")
+}
+let cap=DownloadInbox(root:try subdir().appendingPathComponent("inbox"),limits:.init(maxEntries:1,maxFileBytes:bytes,totalBytes:bytes,ttl:24))
+let candidates=try (0..<4).map { _ in (try fixture(d),identity(UUID())) }
+DispatchQueue.concurrentPerform(iterations:candidates.count) { i in
+    let (src,k)=candidates[i]; _=try? cap.receive(systemFile:src,identity:k,response:ok)
+}
+let winners=try cap.scan().ready
+try expect(winners.count==1 && candidates.filter({fm.fileExists(atPath:$0.0.path)}).count==3,"capacity/admission lost or overcommitted a file")
+print("PASS: durable download receipt and job journal across 3 actual process exits; protected ownership, HTTP/range/size gates, foreground authorization, leases/TTL/capacity, cancellation and independent system completion")
