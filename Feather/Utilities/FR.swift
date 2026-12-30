@@ -17,6 +17,19 @@ enum FR {
         _ ipa: URL, download: Download? = nil, sourceProvenance: SourceAppProvenance? = nil,
         completion: @escaping (Error?) -> Void
     ) {
+        runImport(ipa, download: download, sourceProvenance: sourceProvenance) { result in
+            switch result { case .success: completion(nil); case .failure(let error): completion(error) }
+        }
+    }
+
+    static func importForSigning(_ url: URL, completion: @escaping (Result<String, Error>) -> Void) {
+        runImport(url, download: nil, sourceProvenance: nil, completion: completion)
+    }
+
+    private static func runImport(
+        _ ipa: URL, download: Download?, sourceProvenance: SourceAppProvenance?,
+        completion: @escaping (Result<String, Error>) -> Void
+    ) {
         Task.detached(priority: .utility) {
             let jobs = await JobCenter.shared
             let signal = TransferCancellation()
@@ -53,16 +66,17 @@ enum FR {
             try? await handler.clean()
             await jobs.release(id)
             await MainActor.run {
-                if let failure { jobs.stopWithError(id, failure, description: "Import failed. Check available space and the source package.") }
-                else { jobs.finish(id) }
-                completion(failure)
+                if let failure {
+                    jobs.stopWithError(id, failure, description: "Import failed. Check available space and the source package.")
+                    completion(.failure(failure))
+                } else { jobs.finish(id); completion(.success(handler.libraryID)) }
             }
         }
     }
 
     static func signPackageFile(
         _ app: AppInfoPresentable, using options: Options, icon: UIImage?, certificate: CertificatePair?,
-        completion: @escaping (Error?) -> Void
+        completion: @escaping (Result<String, Error>) -> Void
     ) {
         Task { @MainActor in
             let jobs = JobCenter.shared
@@ -78,7 +92,7 @@ enum FR {
                   !options.removeProvisioning, options.appEntitlementsFile == nil, !options.mergeEntitlements,
                   options.removeFiles.isEmpty else {
                 jobs.fail(id, message: "A valid signing identity and standard provisioning are required.")
-                completion(SigningFileHandlerError.standardSigningRequired); return
+                completion(.failure(SigningFileHandlerError.standardSigningRequired)); return
             }
             let handler = SigningHandler(app: app, options: options)
             handler.appIcon = icon; handler.appCertificate = identity
@@ -106,9 +120,10 @@ enum FR {
                 } catch { failure = error }
                 try? await handler.clean(); await jobs.release(id)
                 await MainActor.run {
-                    if let failure { jobs.stopWithError(id, failure, description: "Signing failed. No new signed entry was published.") }
-                    else { jobs.finish(id) }
-                    completion(failure)
+                    if let failure {
+                        jobs.stopWithError(id, failure, description: "Signing failed. No new signed entry was published.")
+                        completion(.failure(failure))
+                    } else { jobs.finish(id); completion(.success(handler.libraryID)) }
                 }
             }
         }
@@ -174,31 +189,6 @@ enum FR {
 		HeartbeatManager.shared.start(true)
 	}
 	
-	static func downloadSSLCertificates(
-		from urlString: String,
-		completion: @escaping (Bool) -> Void
-	) {
-		let generator = UINotificationFeedbackGenerator()
-		generator.prepare()
-		
-		NBFetchService().fetch(from: urlString) { (result: Result<ServerView.ServerPackModel, Error>) in
-			switch result {
-			case .success(let pack):
-				do {
-					try FileManager.forceWrite(content: pack.key, to: "server.pem")
-					try FileManager.forceWrite(content: pack.cert, to: "server.crt")
-					try FileManager.forceWrite(content: pack.info.domains.commonName, to: "commonName.txt")
-					generator.notificationOccurred(.success)
-					completion(true)
-				} catch {
-					completion(false)
-				}
-			case .failure(_):
-				completion(false)
-			}
-		}
-	}
-	
 	static func handleSource(
 		_ urlString: String,
 		competion: @escaping () -> Void
@@ -227,64 +217,9 @@ enum FR {
 		}
 	}
 	
-	static func exportCertificateAndOpenUrl(using template: String) {
-		// Helper that performs the export for a given certificate
-		func performExport(for certificate: CertificatePair) {
-			guard
-				let certificateKeyFile = Storage.shared.getFile(.certificate, from: certificate),
-				let certificateKeyFileData = try? Data(contentsOf: certificateKeyFile)
-			else {
-				return
-			}
-			
-			let base64encodedCert = certificateKeyFileData.base64EncodedString()
-			
-			var allowedQueryParamAndKey = NSCharacterSet.urlQueryAllowed
-			allowedQueryParamAndKey.remove(charactersIn: ";/?:@&=+$, ")
-			
-			guard let encodedCert = base64encodedCert.addingPercentEncoding(withAllowedCharacters: allowedQueryParamAndKey) else {
-				return
-			}
-			
-			let urlStr = template
-				.replacingOccurrences(of: "$(BASE64_CERT)", with: encodedCert)
-				.replacingOccurrences(of: "$(PASSWORD)", with: certificate.password ?? "")
-			
-			guard let callbackUrl = URL(string: urlStr) else {
-				return
-			}
-			
-			UIApplication.shared.open(callbackUrl)
-		}
-		
-		let certificates = Storage.shared.getAllCertificates()
-		guard !certificates.isEmpty else { return }
-		
-		DispatchQueue.main.async {
-			var selectionActions: [UIAlertAction] = []
-			
-			for cert in certificates {
-				var title: String
-				let decoded = Storage.shared.getProvisionFileDecoded(for: cert)
-				
-				title = cert.nickname ?? decoded?.Name ?? .localized("Unknown")
-				
-				if let getTaskAllow = decoded?.Entitlements?["get-task-allow"]?.value as? Bool, getTaskAllow == true {
-					title += " (" + .localized("Development") + ")"
-				}
-				
-				let selectAction = UIAlertAction(title: title, style: .default) { _ in
-					performExport(for: cert)
-				}
-				selectionActions.append(selectAction)
-			}
-			
-			UIAlertController.showAlertWithCancel(
-				title: .localized("Export Certificate"),
-				message: .localized("Do you want to export your certificate to an external app? That app will be able to sign apps using your certificate."),
-				style: .alert,
-				actions: selectionActions
-			)
-		}
-	}
+    static func exportCertificateAndOpenUrl(using template: String) {
+        // Custom URLs can be invoked by other apps. Never send a PKCS#12 key or
+        // its password to a caller-selected URL (including an encoded callback).
+        UIAlertController.showAlertWithOk(title: .localized("Certificate"), message: .localized("Certificate export through external URLs is not supported."))
+    }
 }
