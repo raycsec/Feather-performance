@@ -50,7 +50,7 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
     FSSnapshotImport *t=ctx;if(!t)return EINVAL;Job *j=t->j;
     if(!running(j))return j->err;
     if(t->file||!path||strnlen(path,FI_PATH)>=FI_PATH||!path[0]||t->stats.entries>=t->expected)return import_errno(j,EBADMSG);
-    if((type!='D'&&type!='F')||link||mode>0777)return import_errno(j,ENOTSUP);
+    if((type!='D'&&type!='F')||link||mode>0777||(type=='D'&&(mode&0500)!=0500))return import_errno(j,ENOTSUP);
     if((type=='D'&&size)||(type=='F'&&size>j->total-t->stats.logical_bytes))return import_errno(j,EBADMSG);
     const char *slash=strrchr(path,'/'),*leaf=slash?slash+1:path;
     if(!fi_component(leaf))return import_errno(j,EINVAL);

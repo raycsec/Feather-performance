@@ -68,7 +68,7 @@ class ImportSink(unittest.TestCase):
         self.assertEqual((dst/'Two.app/Empty').stat().st_mode&0o777,0o711)
     def test_rejected_events_poison_transaction(self):
         app='Demo.app'
-        for event in ('ancestor','duplicate','case','dot','unicode','prefix','oversize','underrun','uncounted','missinginfo','link'):
+        for event in ('ancestor','duplicate','case','dot','unicode','prefix','oversize','underrun','uncounted','missinginfo','link','no_traverse'):
             with self.subTest(event=event):
                 v=new();t=Writer(self.lib,self.db,v,2,5);self.addCleanup(t.abort);self.assertEqual(t.dir(app),0)
                 if event=='ancestor':rc=t.beginfile(app+'/missing/child',1)
@@ -82,6 +82,7 @@ class ImportSink(unittest.TestCase):
                     self.assertEqual(t.beginfile(app+'/A',1),0);rc=t.data(b'xx')
                 elif event=='underrun':
                     self.assertEqual(t.beginfile(app+'/A',2),0);self.assertEqual(t.data(b'x'),0);rc=t.sink.end(t.tx)
+                elif event=='no_traverse':rc=t.dir(app+'/legal-but-read-only-no-traversal',0o400)
                 elif event=='link':
                     rc=t.sink.entry(t.tx,(app+'/l').encode(),ord('L'),0o777,1,1,b'a')
                 elif event=='missinginfo':self.assertEqual(t.file(app+'/NoInfo',b'xx'),0);rc=-1
