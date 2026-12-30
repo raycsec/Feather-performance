@@ -20,6 +20,7 @@ struct SigningView: View {
 	@State private var _isFilePickerPresenting = false
 	@State private var _isImagePickerPresenting = false
 	@State private var _isSigning = false
+	@State private var issue: JobIssue?
 	@State private var _selectedPhoto: PhotosPickerItem? = nil
 	@State var appIcon: UIImage?
 	
@@ -36,9 +37,11 @@ struct SigningView: View {
 	}
 	
 	var app: AppInfoPresentable
+	let routeID:UUID?
 	let onInstallAfterSigning: (String) -> Void
 	
-	init(app: AppInfoPresentable, onInstallAfterSigning: @escaping (String) -> Void) {
+	init(app: AppInfoPresentable, routeID: UUID? = nil, onInstallAfterSigning: @escaping (String) -> Void) {
+		self.routeID=routeID
 		self.onInstallAfterSigning = onInstallAfterSigning
 		self.app = app
 		let storedCert = UserDefaults.standard.integer(forKey: "feather.selectedCert")
@@ -49,6 +52,7 @@ struct SigningView: View {
 	var body: some View {
 		NBNavigationView("", displayMode: .inline) {
 			Form {
+				if let issue { JobIssueView(issue: issue) }
 				_customizationOptions(for: app)
 				_cert()
 				_customizationProperties()
@@ -242,36 +246,43 @@ extension SigningView {
 			return
 		}
 
+		guard !_isSigning else { return }
+		let attempt:RouteAttempt
+		do {
+			if let routeID {
+				guard let imported=app.uuid.flatMap(UUID.init(uuidString:)) else { throw RouteProblem.unexpected }
+				// This checkpoint is the explicit confirmation boundary. Nothing persists the chosen key or options.
+				attempt=try SigningRoutes.shared.userConfirmed(routeID,imported:imported)
+			} else { attempt=RouteAttempt() }
+		} catch {
+			UIAlertController.showAlertWithOk(title:.localized("Error"),message:RouteWords.text("Cannot confirm this route. Reopen its exact library item and check storage."),isCancel:true)
+			return
+		}
 		let generator = UIImpactFeedbackGenerator(style: .light)
 		generator.impactOccurred()
+		issue = nil
 		_isSigning = true
 		
 		FR.signPackageFile(
 			app,
 			using: _temporaryOptions,
 			icon: appIcon,
-			certificate: _selectedCert()
+			certificate: _selectedCert(), jobID:attempt.jobID, publicationID:attempt.publicationID
 		) { result in
+			if let routeID { SigningRoutes.shared.returned(routeID,attempt:attempt,result:result) }
 			switch result {
 			case .failure(let error):
-				let ok = UIAlertAction(title: .localized("Dismiss"), style: .cancel) { _ in
-					dismiss()
-				}
-				
-				UIAlertController.showAlert(
-					title: "Error",
-					message: error.localizedDescription,
-					actions: [ok]
-				)
+				_isSigning = false
+				issue = JobIssue.safe(error)
 			case .success(let signedUUID):
 				if
-					_temporaryOptions.post_deleteAppAfterSigned,
+					routeID == nil, _temporaryOptions.post_deleteAppAfterSigned,
 					!app.isSigned
 				{
 					Storage.shared.deleteApp(for: app)
 				}
 				
-				if _temporaryOptions.post_installAppAfterSigned {
+				if routeID == nil && _temporaryOptions.post_installAppAfterSigned {
 					onInstallAfterSigning(signedUUID)
 				}
 				dismiss()

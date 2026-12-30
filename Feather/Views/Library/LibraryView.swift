@@ -18,6 +18,9 @@ struct LibraryView: View {
 	@State private var _selectedSigningAppPresenting: AnyApp?
 	@State private var _selectedInstallAppPresenting: AnyApp?
 	@State private var _signingFromFiles = false
+	@State private var _routeToShow:UUID?
+	@State private var _signingRoute:UUID?
+	@ObservedObject private var _routes = SigningRoutes.shared
 	@State private var _followUp: LibraryFollowUp?
 	@State private var _routeError = false
 	@State private var _isImportingPresenting = false
@@ -75,6 +78,23 @@ struct LibraryView: View {
 	var body: some View {
 		NBNavigationView(.localized("Library")) {
 			NBListAdaptable {
+				if !_routes.records.isEmpty || _routes.unavailable {
+					Section(RouteWords.text("Files signing routes")) {
+						if _routes.unavailable {
+							Button(RouteWords.text("Reload")) { _routes.refresh() }
+						}
+						ForEach(_routes.records) { route in
+							Button {
+								_routeToShow=route.id; _signingFromFiles=true
+							} label: {
+								VStack(alignment:.leading,spacing:3) {
+									Text(verbatim:RouteWords.heading(route.phase))
+									Text(route.created,style:.time).font(.caption).foregroundStyle(.secondary)
+								}
+							}
+						}
+					}
+				}
 				if
 					!_filteredSignedApps.isEmpty,
 					_selectedScope == .all || _selectedScope == .signed
@@ -87,7 +107,7 @@ struct LibraryView: View {
 							LibraryCellView(
 								app: app,
 								selectedInfoAppPresenting: $_selectedInfoAppPresenting,
-								selectedSigningAppPresenting: $_selectedSigningAppPresenting,
+								selectedSigningAppPresenting: _signingSelection,
 								selectedInstallAppPresenting: $_selectedInstallAppPresenting,
 								selectedAppUUIDs: $_selectedAppUUIDs
 							)
@@ -108,7 +128,7 @@ struct LibraryView: View {
 							LibraryCellView(
 								app: app,
 								selectedInfoAppPresenting: $_selectedInfoAppPresenting,
-								selectedSigningAppPresenting: $_selectedSigningAppPresenting,
+								selectedSigningAppPresenting: _signingSelection,
 								selectedInstallAppPresenting: $_selectedInstallAppPresenting,
 								selectedAppUUIDs: $_selectedAppUUIDs
 							)
@@ -127,7 +147,7 @@ struct LibraryView: View {
 			.overlay {
 				if
 					_filteredSignedApps.isEmpty,
-					_filteredImportedApps.isEmpty
+					_filteredImportedApps.isEmpty, _routes.records.isEmpty, !_routes.unavailable
 				{
 					if #available(iOS 17, *) {
 						ContentUnavailableView {
@@ -198,10 +218,10 @@ struct LibraryView: View {
 					.presentationDragIndicator(.visible)
 			}
 			.sheet(isPresented: $_signingFromFiles, onDismiss: _openFollowUp) {
-				SignFromFilesView { _followUp = $0 }.showingJobProgress()
+				SignFromFilesView(routeID:_routeToShow) { _followUp = $0 }.showingJobProgress()
 			}
-			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: _openFollowUp) { app in
-				SigningView(app: app.base) { _followUp = .installSigned($0) }
+			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: { _signingRoute=nil; _openFollowUp() }) { app in
+				SigningView(app: app.base, routeID:_signingRoute) { _followUp = .installSigned($0) }
 					.showingJobProgress()
 					.compatNavigationTransition(id: app.base.uuid ?? "", ns: _namespace)
 			}
@@ -254,6 +274,7 @@ struct LibraryView: View {
 			} message: {
 				Text(.localized("This item is no longer available. No other app was selected."))
 			}
+			.onReceive(NotificationCenter.default.publisher(for:UIApplication.didBecomeActiveNotification)) { _ in _routes.refresh() }
 			.onChange(of: _editMode) { mode in
 				if mode == .inactive {
 					_selectedAppUUIDs.removeAll()
@@ -268,10 +289,24 @@ struct LibraryView: View {
 
 // MARK: - Extension: View
 extension LibraryView {
+	/// An imported library selection already has an exact local version: no picker, hash or second import.
+	/// Previously signed rows keep their existing explicit re-sign/installation choices.
+	private var _signingSelection:Binding<AnyApp?> {
+		Binding(get:{ _selectedSigningAppPresenting },set:{ selection in
+			guard let selected=selection, selected.base is Imported else {
+				_signingRoute=nil; _selectedSigningAppPresenting=selection; return
+			}
+			do {
+				guard let id=selected.base.uuid.flatMap(UUID.init(uuidString:)) else { throw RouteProblem.unexpected }
+				_signingRoute=try _routes.fromLibrary(id); _selectedSigningAppPresenting=selected
+			} catch { _routeError=true }
+		})
+	}
+
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(.localized("Sign from Files"), systemImage: "signature") {
-			_signingFromFiles = true
+			_routeToShow=nil; _signingFromFiles = true
 		}
 		Button(.localized("Import from Files"), systemImage: "folder") {
 			_isImportingPresenting = true
@@ -303,8 +338,9 @@ extension LibraryView {
 			case .installImported(let uuid):
 				let app: Imported = try exact(Imported.fetchRequest(), uuid)
 				_selectedInstallAppPresenting = AnyApp(base: app)
-			case .signImported(let uuid):
+			case .signImported(let uuid,let route):
 				let app: Imported = try exact(Imported.fetchRequest(), uuid)
+				_signingRoute=route
 				_selectedSigningAppPresenting = AnyApp(base: app)
 			}
 		} catch {

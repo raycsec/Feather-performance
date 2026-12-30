@@ -10,7 +10,7 @@ enum RoutePhase: String, Codable, Sendable {
     case needsFile, importing, chooseIdentity, signing, reviewAndConfirm, signed, keptExisting
     var complete: Bool { self == .signed || self == .keptExisting }
 }
-enum RouteNote: String, Codable, Sendable { case reselectFile, importFailed, signingInterrupted, signingFailed, libraryItemMissing }
+enum RouteNote: String, Codable, Sendable { case reselectFile, importFailed, signingInterrupted, signingFailed, libraryItemMissing, signedItemMissing }
 struct RouteAttempt: Codable, Equatable, Sendable {
     let jobID: UUID
     let publicationID: UUID
@@ -44,6 +44,16 @@ struct RouteBook: Codable {
         guard routes.count<Self.limit else { throw RouteProblem.limit }
         let route=SigningRoute(id:UUID(),created:now,updated:now,phase:.importing,importAttempt:new)
         routes.insert(route,at:0); return route
+    }
+    mutating func fromLibrary(_ imported:UUID,now:Date=Date()) throws -> SigningRoute {
+        if let existing=routes.first(where:{$0.importedID==imported && !$0.phase.complete}) {
+            guard [.chooseIdentity,.reviewAndConfirm].contains(existing.phase) else {throw RouteProblem.unexpected}
+            return existing
+        }
+        if routes.count>=Self.limit,let done=routes.lastIndex(where:{$0.phase.complete}) {routes.remove(at:done)}
+        guard routes.count<Self.limit else {throw RouteProblem.limit}
+        let r=SigningRoute(id:UUID(),created:now,updated:now,phase:.chooseIdentity,importedID:imported)
+        routes.insert(r,at:0);return r
     }
     // A nil result is a factual worker failure, never permission to sign anyway.
     mutating func imported(_ id:UUID, job:UUID, result:UUID?) throws {
@@ -98,9 +108,27 @@ struct RouteBook: Codable {
             case .chooseIdentity,.reviewAndConfirm:
                 guard let input=r.importedID else { throw RouteProblem.unreadable }
                 if try !has(.imported,input) { r.phase = .needsFile; r.note = .libraryItemMissing; r.importedID=nil }
+            case .signed:
+                guard let id=r.signedID else {throw RouteProblem.unreadable}
+                r.note = try has(.signed,id) ? nil : .signedItemMissing
             default: continue
             }
             if r != routes[i] { r.updated=now; routes[i]=r }
+        }
+    }
+    var valid:Bool {
+        guard version==1,routes.count<=Self.limit,Set(routes.map(\.id)).count==routes.count else {return false}
+        let attempts=routes.flatMap { [$0.importAttempt?.jobID,$0.signAttempt?.jobID].compactMap { $0 } }
+        guard Set(attempts).count==attempts.count else {return false}
+        return routes.allSatisfy { r in
+            if r.phase != .signed && r.signedID != nil { return false }
+            switch r.phase {
+            case .needsFile: return r.importedID==nil
+            case .importing: return r.importAttempt != nil && r.importedID==nil
+            case .chooseIdentity,.keptExisting: return r.importedID != nil
+            case .signing,.reviewAndConfirm: return r.importedID != nil && r.signAttempt != nil
+            case .signed: return r.importedID != nil && r.signedID != nil && r.signAttempt?.publicationID==r.signedID
+            }
         }
     }
     private mutating func change(_ id:UUID,_ allowed:[RoutePhase],now:Date=Date(),_ body:(inout SigningRoute)throws->Void)throws->SigningRoute {
@@ -139,7 +167,7 @@ struct RouteJournal {
         let h=FileHandle(fileDescriptor:fd,closeOnDealloc:true)
         guard let data=try h.read(upToCount:65536),data.count==s.st_size else {throw RouteProblem.unreadable}
         let book=try JSONDecoder().decode(RouteBook.self,from:data)
-        guard book.version==1,book.routes.count<=RouteBook.limit,Set(book.routes.map(\.id)).count==book.routes.count else { throw RouteProblem.unreadable }
+        guard book.valid else { throw RouteProblem.unreadable }
         return book
     }
     func write(_ book:RouteBook)throws {

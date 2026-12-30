@@ -1,122 +1,135 @@
-// This flow only selects an archive. The regular importer owns coordinated,
-// security-scoped reads and the job, and never writes to the selected URL.
+// Only deliberate picker and confirmation actions can dispatch work. A dismissed sheet owns no worker.
 import SwiftUI
 import NimbleExtensions
 import NimbleViews
 
 enum LibraryFollowUp {
-	case signImported(String)
-	case installImported(String)
-	case installSigned(String)
+    case signImported(String, route:UUID)
+    case installImported(String)
+    case installSigned(String)
+}
+
+enum RouteWords {
+    static func text(_ key:String)->String { NSLocalizedString(key,tableName:"SigningRoutes",comment:"") }
+    static func heading(_ p:RoutePhase)->String {
+        switch p {
+        case .needsFile: return text("Choose the archive again")
+        case .importing: return text("1 · Importing the archive")
+        case .chooseIdentity: return text("2 · Choose an identity and confirm")
+        case .signing: return text("3 · Signing the library copy")
+        case .reviewAndConfirm: return text("Review and confirm again")
+        case .signed: return text("Signed copy was saved")
+        case .keptExisting: return text("Existing signature kept")
+        }
+    }
+    static func detail(_ n:RouteNote)->String {
+        switch n {
+        case .reselectFile: return text("Files access ended before a library result was confirmed. Select the intended archive again. No bookmark was saved.")
+        case .signedItemMissing: return text("The previously signed library item is no longer available.")
+        case .importFailed: return text("Import did not finish. Check the file and available storage, then choose a file to retry.")
+        case .libraryItemMissing: return text("The exact imported item is no longer in the Library. No other item was substituted.")
+        case .signingInterrupted: return text("Signing stopped before a signed library entry was confirmed. Nothing will be re-signed until you review the identity and confirm again.")
+        case .signingFailed: return text("No signed result was confirmed. Check the identity, then review and confirm a new attempt.")
+        }
+    }
 }
 
 struct SignFromFilesView: View {
-	@Environment(\.dismiss) private var dismiss
-	let followUp: (LibraryFollowUp) -> Void
-	@State private var picking = false
-	@State private var pickerDismissed = true
-	@State private var readyToSign: String?
-	@State private var waiting = false
-	@State private var followWhenReady = true
-	@State private var signedCandidate: String?
-	@State private var message: String?
-
-	var body: some View {
-		NavigationStack {
-			Form {
-				if let uuid = signedCandidate {
-					Section {
-						Button(.localized("Install with existing signature")) { finish(.installImported(uuid)) }
-						Button(.localized("Re-sign")) { finish(.signImported(uuid)) }
-					} header: {
-						Text(.localized("Signature detected"))
-					} footer: {
-						Text(.localized("No signature has been verified yet. Install without changing the app, or explicitly re-sign with your own identity. iOS makes the final verification."))
-					}
-				} else if waiting {
-					Section {
-						ProgressView(.localized("Importing from Files"))
-						Button(.localized("Continue in Library")) { close() }
-					} footer: {
-						Text(.localized("The import can finish without opening signing options. Find the imported app in your Library."))
-					}
-				} else {
-					Section {
-						Button(.localized("Choose IPA or TIPA"), systemImage: "folder") {
-							#if !targetEnvironment(macCatalyst)
-							pickerDismissed = false
-							#endif
-							picking = true
-						}
-					} footer: {
-						Text(.localized("Choose an archive from Files or an external drive. Feather reads the original in place; extraction and signing use private staging on this device. The source is never modified."))
-					}
-					if let message { Text(verbatim: message).foregroundStyle(.secondary) }
-				}
-			}
-			.navigationTitle(.localized("Sign from Files"))
-			.toolbar {
-				ToolbarItem(placement: .cancellationAction) {
-					Button(.localized("Close")) { close() }
-				}
-			}
-			.interactiveDismissDisabled(waiting)
-			#if targetEnvironment(macCatalyst)
-			.fileImporter(isPresented: $picking, allowedContentTypes: [.ipa, .tipa]) { result in
-				switch result {
-				case .success(let file): read(file)
-				case .failure(let error):
-					if (error as NSError).code != NSUserCancelledError { message = error.localizedDescription }
-				}
-			}
-			#else
-			.sheet(isPresented: $picking, onDismiss: {
-				pickerDismissed = true
-				openSigningIfReady()
-			}) {
-				FileImporterRepresentableView(allowedContentTypes: [.ipa, .tipa], asCopy: false) { urls in
-					picking = false
-					if let file = urls.first { read(file) }
-				}
-				.ignoresSafeArea()
-			}
-			#endif
-		}
-	}
-
-	private func read(_ file: URL) {
-		guard !waiting else { return }
-		waiting = true; message = nil
-		FR.importForSigning(file) { result in
-			Task { @MainActor in
-				switch result {
-				case .success(let uuid):
-					let hint = await Task.detached(priority: .utility) { ImportInspection.hasHint(uuid) }.value
-					guard followWhenReady else { return }
-					waiting = false
-					if hint { signedCandidate = uuid } else {
-						readyToSign = uuid; openSigningIfReady()
-					}
-				case .failure(let error):
-					guard followWhenReady else { return }
-					waiting = false; message = error.localizedDescription
-				}
-			}
-		}
-	}
-
-	private func openSigningIfReady() {
-		guard pickerDismissed, followWhenReady, let uuid = readyToSign else { return }
-		readyToSign = nil; finish(.signImported(uuid))
-	}
-
-	private func close() {
-		followWhenReady = false
-		dismiss()
-	}
-
-	private func finish(_ route: LibraryFollowUp) {
-		followUp(route)
-		close()
-	}
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var routes=SigningRoutes.shared
+    @ObservedObject private var jobs=JobCenter.shared
+    @State var routeID:UUID?
+    let followUp:(LibraryFollowUp)->Void
+    @State private var picking=false
+    @State private var message:String?
+    var body:some View {
+        NavigationStack {
+            Form {
+                if routes.unavailable {
+                    Text(verbatim:RouteWords.text("Route history is unavailable. Unlock the device and check storage before continuing."))
+                    Button(RouteWords.text("Reload")) { routes.refresh() }
+                } else if let r=routes.record(routeID) {
+                    Section {
+                        Text(verbatim:RouteWords.heading(r.phase)).font(.headline)
+                        if let note=r.note { Text(verbatim:RouteWords.detail(note)).font(.footnote) }
+                        if r.phase == .needsFile { choose }
+                        if [.chooseIdentity,.reviewAndConfirm].contains(r.phase),let input=r.importedID {
+                            let candidate=ImportInspection.hasHint(input.uuidString)
+                            if candidate {
+                                Text(.localized("No signature has been verified yet. Install without changing the app, or explicitly re-sign with your own identity. iOS makes the final verification."))
+                                Button(.localized("Install with existing signature")) {
+                                    do {
+                                        try routes.existing(r.id,imported:input)
+                                        finish(.installImported(input.uuidString))
+                                    } catch { failed() }
+                                }
+                            }
+                            Button {
+                                finish(.signImported(input.uuidString,route:r.id))
+                            } label: {
+                                if candidate { Text(.localized("Re-sign")) }
+                                else { Text(verbatim:RouteWords.text("Review signing options")) }
+                            }
+                        }
+                        if !r.phase.complete {
+                            Text(verbatim:RouteWords.text("You can close this screen. Continue the route from Library; signing requires a valid identity and your confirmation."))
+                                .foregroundStyle(.secondary).font(.footnote)
+                        }
+                    }
+                    if let child=r.importAttempt { childSection(RouteWords.text("Import attempt"),child) }
+                    if let child=r.signAttempt { childSection(RouteWords.text("Signing attempt"),child) }
+                    if ![RoutePhase.importing,.signing].contains(r.phase) {
+                        Button(RouteWords.text("Remove route from history"),role:.destructive) {
+                            do { try routes.forget(r.id);dismiss() } catch { failed() }
+                        }
+                    }
+                } else if routeID == nil {
+                    Section {
+                        choose
+                    } footer: {
+                        Text(.localized("Choose an archive from Files or an external drive. Feather reads the original in place; extraction and signing use private staging on this device. The source is never modified."))
+                    }
+                } else {
+                    Text(verbatim:RouteWords.text("Route not found. No other item was selected."))
+                }
+                if let message { Text(verbatim:message).foregroundStyle(.secondary) }
+            }
+            .navigationTitle(.localized("Sign from Files"))
+            .toolbar { ToolbarItem(placement:.cancellationAction) { Button(.localized("Close")) { dismiss() } } }
+            .onAppear { routes.refresh() }
+            #if targetEnvironment(macCatalyst)
+            .fileImporter(isPresented:$picking,allowedContentTypes:[.ipa,.tipa]) { result in
+                if case .success(let file)=result { read(file) }
+            }
+            #else
+            .sheet(isPresented:$picking) {
+                FileImporterRepresentableView(allowedContentTypes:[.ipa,.tipa],asCopy:false) { urls in
+                    picking=false; if let file=urls.first { read(file) }
+                }.ignoresSafeArea()
+            }
+            #endif
+        }
+    }
+    private var choose:some View {
+        Button(.localized("Choose IPA or TIPA"),systemImage:"folder") { picking=true }
+    }
+    private func read(_ file:URL) {
+        do { routeID=try routes.importFile(file,resuming:routeID);message=nil } catch { failed() }
+    }
+    private func failed() { message=RouteWords.text("The route could not be updated. Check storage and remaining routes, then try again.") }
+    private func finish(_ next:LibraryFollowUp) { followUp(next);dismiss() }
+    private func childSection(_ title:String,_ a:RouteAttempt)->some View {
+        Section(title) {
+            if let j=jobs.jobs.first(where:{$0.id==a.jobID}) {
+                let state=j.publicState(activeCount:1)
+                Text(verbatim:state.heading)
+                if j.status == .running {
+                    JobBar(state:state)
+                    if let text=state.percent {Text(verbatim:text).monospacedDigit()}
+                    JobTimingView(job:j)
+                    if jobs.canCancel(j.id) { Button(TaskWords.text("Cancel"),role:.destructive) { jobs.cancel(j.id) } }
+                }
+            } else { Text(verbatim:RouteWords.text("No live child measurement is available.")) }
+        }
+    }
 }

@@ -1,0 +1,256 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Choose the archive again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新选择归档"
+          }
+        }
+      }
+    },
+    "1 · Importing the archive": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · 正在导入归档"
+          }
+        }
+      }
+    },
+    "2 · Choose an identity and confirm": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · 选择签名身份并确认"
+          }
+        }
+      }
+    },
+    "3 · Signing the library copy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · 正在签名资料库副本"
+          }
+        }
+      }
+    },
+    "Review and confirm again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查并确认"
+          }
+        }
+      }
+    },
+    "Existing signature kept": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保留原有签名"
+          }
+        }
+      }
+    },
+    "Files access ended before a library result was confirmed. Select the intended archive again. No bookmark was saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入结果确认前，文件访问已结束。请重新选择要导入的归档。没有保存文件书签。"
+          }
+        }
+      }
+    },
+    "Import did not finish. Check the file and available storage, then choose a file to retry.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入未完成。请检查文件和可用空间，然后重新选择文件。"
+          }
+        }
+      }
+    },
+    "The exact imported item is no longer in the Library. No other item was substituted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原导入版本已不在资料库中，未使用其他版本替代。"
+          }
+        }
+      }
+    },
+    "Signing stopped before a signed library entry was confirmed. Nothing will be re-signed until you review the identity and confirm again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能确认生成了已签名的资料库条目。请检查签名身份并再次确认；系统不会自动重新签名。"
+          }
+        }
+      }
+    },
+    "No signed result was confirmed. Check the identity, then review and confirm a new attempt.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未确认得到签名结果。请检查身份并确认新的签名尝试。"
+          }
+        }
+      }
+    },
+    "Route history is unavailable. Unlock the device and check storage before continuing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法读取或保存操作流程。请解锁设备并检查存储空间。"
+          }
+        }
+      }
+    },
+    "Reload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新载入"
+          }
+        }
+      }
+    },
+    "Review signing options": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查签名选项"
+          }
+        }
+      }
+    },
+    "You can close this screen. Continue the route from Library; signing requires a valid identity and your confirmation.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以关闭此页，之后从资料库继续。签名需要有效身份及你的确认。"
+          }
+        }
+      }
+    },
+    "Import attempt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入任务"
+          }
+        }
+      }
+    },
+    "Signing attempt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名任务"
+          }
+        }
+      }
+    },
+    "Remove route from history": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从历史记录中移除此流程"
+          }
+        }
+      }
+    },
+    "Route not found. No other item was selected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到该流程，未选择其他条目。"
+          }
+        }
+      }
+    },
+    "The route could not be updated. Check storage and remaining routes, then try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法更新此流程。请检查剩余空间与未完成流程后再试。"
+          }
+        }
+      }
+    },
+    "No live child measurement is available.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无此子任务的实时测量数据。"
+          }
+        }
+      }
+    },
+    "Cannot confirm this route. Reopen its exact library item and check storage.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法确认此流程。请检查存储空间并重新打开原资料库条目。"
+          }
+        }
+      }
+    },
+    "Files signing routes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件签名流程"
+          }
+        }
+      }
+    },
+    "Signed copy was saved": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存签名副本"
+          }
+        }
+      }
+    },
+    "The previously signed library item is no longer available.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此前签名的条目已不在资料库中。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
