@@ -41,35 +41,59 @@ enum FR {
             } else {
                 await jobs.start(.importApp, title: "Import", stage: "Preparing", id: id) { signal.cancel() }
             }
-            var failure: Error?
+            var failure: Error?, ownsSlot = false
+            var returnedID = handler.libraryID
+            var reservation: ArchiveImportReservation?
             do {
-                try await jobs.acquire(id, resource: .io)
+                try await jobs.acquire(id, resource: .io); ownsSlot = true
                 try await jobs.checkRunning(id)
                 await jobs.progress(id, stage: "Reading")
-                try await handler.copy()
-                await jobs.progress(id, stage: "Extracting")
-                try await handler.extract(progress: { done, total in
-                    Task { @MainActor in jobs.progress(id, stage: "Extracting", current: done, total: total, unit: .bytes) }
-                }, isCancelled: { signal.isCancelled })
-                try await jobs.checkRunning(id)
-                await jobs.progress(id, stage: "Checking signature")
-                try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { done, total in
-                    Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current: done, total: total, unit: .items) }
+                let decision = try await ArchiveImportIndex.shared.resolve(source: ipa, hashProgress: { completed, total in
+                    Task { @MainActor in jobs.progress(id, stage: "Reading", current: completed, total: total, unit: .bytes) }
+                }, isCancelled: { signal.isCancelled }, validate: { receipt in
+                    guard await MainActor.run(body: { (try? LibraryPayload.exists("Imported", receipt.versionID, storage: .shared)) == true }),
+                          LibraryPayload.hasProjection(receipt.versionID),
+                          BundleSnapshots.shared.hasVersion(receipt.versionID) else { return false }
+                    // A receipt is an optimization hint. Reuse only after the private
+                    // manifest and every referenced object validate against the current bytes.
+                    let verified = try await BundleSnapshots.shared.validate(version: receipt.versionID, cancelled: { signal.isCancelled })
+                    return verified == receipt.manifestSHA256
+                }, extract: { pinned in
+                    try await handler.copy()
+                    await jobs.progress(id, stage: "Extracting")
+                    try await handler.extract(source: pinned, progress: { n, total in
+                        Task { @MainActor in jobs.progress(id, stage: "Extracting", current:n, total:total, unit:.bytes) }
+                    }, isCancelled: { signal.isCancelled })
                 })
-                try await jobs.checkRunning(id)
-                await jobs.progress(id, stage: "Saving")
-                // Publication is a short transaction. Do not offer cancellation between move and DB save.
-                await jobs.setCancellation(id, handler: nil)
-                try await handler.move()
-                try await handler.addToDatabase()
+                switch decision {
+                case .reused(let receipt): returnedID = receipt.versionID.uuidString
+                case .extracted(let locked):
+                    reservation = locked
+                    try await jobs.checkRunning(id)
+                    await jobs.progress(id, stage: "Checking signature")
+                    try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { n, total in
+                        Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current:n, total:total, unit:.bytes) }
+                    })
+                    try await jobs.checkRunning(id)
+                    await jobs.progress(id, stage: "Saving")
+                    await jobs.setCancellation(id,handler:nil)
+                    try await handler.addToDatabase()
+                    if let uuid=UUID(uuidString:handler.libraryID), let seal=handler.manifestSHA256 {
+                        // The durable DB is already committed; an index error is a later
+                        // cache miss, not a reason to delete the user's saved application.
+                        try? locked.publish(versionID:uuid,manifestSHA256:seal)
+                    }
+                }
             } catch { failure = error }
+            reservation?.close()
             try? await handler.clean()
-            await jobs.release(id)
+            if ownsSlot { await jobs.release(id) }
+            let finalID = returnedID, outcome = failure
             await MainActor.run {
-                if let failure {
-                    jobs.stopWithError(id, failure, description: "Import failed. Check available space and the source package.")
-                    completion(.failure(failure))
-                } else { jobs.finish(id); completion(.success(handler.libraryID)) }
+                if let outcome {
+                    jobs.stopWithError(id, outcome, description: "Import failed. Check available space and the source package.")
+                    completion(.failure(outcome))
+                } else { jobs.finish(id); completion(.success(finalID)) }
             }
         }
     }
@@ -83,7 +107,7 @@ enum FR {
             let cancel = TransferCancellation()
             let id = jobs.start(.sign, title: "Sign", stage: "Preparing") { cancel.cancel() }
             guard let identity = certificate, identity.revoked != true, identity.expiration.map({ $0 > Date() }) ?? true,
-                  let original = Storage.shared.getAppDirectory(for: app),
+                  let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
                   let profile = Storage.shared.getFile(.provision, from: identity),
                   let key = Storage.shared.getFile(.certificate, from: identity), options.signingOption == .default,
                   !options.ppqProtection, !options.dynamicProtection,
@@ -94,6 +118,7 @@ enum FR {
                 jobs.fail(id, message: "A valid signing identity and standard provisioning are required.")
                 completion(.failure(SigningFileHandlerError.standardSigningRequired)); return
             }
+            let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
             let handler = SigningHandler(app: app, options: options)
             handler.appIcon = icon; handler.appCertificate = identity
             guard let password = try? Storage.shared.certificatePassword(identity) else {
@@ -101,27 +126,28 @@ enum FR {
                 completion(.failure(CredentialError.unavailable)); return
             }
             Task.detached(priority: .utility) {
-                var failure: Error?
+                var failure: Error?, ownsSlot = false
                 do {
-                    try await jobs.acquire(id, resource: .sign)
+                    try await jobs.acquire(id, resource: .sign); ownsSlot = true
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Preparing signing copy")
-                    try await handler.copy(from: original)
+                    try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },progress:{ n,total in
+                        Task { @MainActor in jobs.progress(id,stage:"Preparing signing copy",current:n,total:total,unit:.bytes) }
+                    })
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Signing")
                     try await handler.signAuthorized(profile: profile, key: key, password: password)
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Optimizing storage")
-                    try await handler.optimize(matching: original, isCancelled: { cancel.isCancelled }, progress: { done, total in
-                        Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current: done, total: total, unit: .items) }
+                    try await handler.publishSnapshot(isCancelled: { cancel.isCancelled }, progress: { done, total in
+                        Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current: done, total: total, unit: .bytes) }
                     })
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Saving")
                     await jobs.setCancellation(id, handler: nil)
-                    try await handler.move()
                     try await handler.addToDatabase()
                 } catch { failure = error }
-                try? await handler.clean(); await jobs.release(id)
+                try? await handler.clean(); if ownsSlot { await jobs.release(id) }
                 await MainActor.run {
                     if let failure {
                         jobs.stopWithError(id, failure, description: "Signing failed. No new signed entry was published.")

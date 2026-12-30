@@ -3,9 +3,10 @@ import Foundation
 
 struct ArchiveHandler {
     let workspace: URL
-    let appURL: URL
-    init(appURL: URL) {
-        self.appURL = appURL
+    let id: UUID
+    let legacy: URL
+    init(id: UUID, legacy: URL) {
+        self.id=id; self.legacy=legacy
         workspace = FileManager.default.temporaryDirectory.appendingPathComponent("FeatherInstall_" + UUID().uuidString, isDirectory: true)
     }
     func archive(progress: @escaping FeatherArchiveIO.ProgressUpdate, isCancelled: @escaping FeatherArchiveIO.CancellationCheck) async throws -> URL {
@@ -13,8 +14,15 @@ struct ArchiveHandler {
         let target = workspace.appendingPathComponent("Package.ipa")
         // Persisted picker order: No compression / Speed / Default / Best. Invalid legacy values use default.
         let levels = [0, 1, -1, 9], chosen = Self.getCompressionLevel()
-        try await FeatherArchiveIO.writeIPA(app: appURL, to: target, compression: levels.indices.contains(chosen) ? levels[chosen] : -1,
-                                            progress: progress, isCancelled: isCancelled)
+        let level = levels.indices.contains(chosen) ? levels[chosen] : -1
+        if BundleSnapshots.shared.hasVersion(id) {
+            // Verify and stream leased immutable spans directly to ZIP64; no full restored .app.
+            try await SnapshotIPA.write(version:id,to:target,compression:level,progress:progress,isCancelled:isCancelled)
+        } else {
+            guard !LibraryPayload.hasProjection(id) else { throw LibraryPayload.Problem.unavailable }
+            let appURL=try ImportInspection.application(in:legacy)
+            try await FeatherArchiveIO.writeIPA(app:appURL,to:target,compression:level,progress:progress,isCancelled:isCancelled)
+        }
         return target
     }
     func export(_ file: URL, name: String) throws -> URL {

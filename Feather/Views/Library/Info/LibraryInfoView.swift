@@ -24,20 +24,22 @@ struct LibraryInfoView: View {
 				
 				_infoSection(for: app)
 				_certSection(for: app)
-				_bundleSection(for: app)
-				_executableSection(for: app)
+                if let raw=app.uuid,let id=UUID(uuidString:raw),!LibraryPayload.hasProjection(id) {
+                    _bundleSection(for:app); _executableSection(for:app)
+                }
 				
-				Section {
-					#if targetEnvironment(macCatalyst)
-					Button(.localized("Open in Finder"), systemImage: "folder") {
-						UIApplication.open(Storage.shared.getUuidDirectory(for: app)!)
-					}
-					#else
-					Button(.localized("Open in Files"), systemImage: "folder") {
-						UIApplication.open(Storage.shared.getUuidDirectory(for: app)!.toSharedDocumentsURL()!)
-					}
-					#endif
-				}
+                if let raw=app.uuid,let id=UUID(uuidString:raw),LibraryPayload.hasProjection(id) {
+                    Section { Label("Shared unpacked objects",systemImage:"square.stack.3d.up")
+                        Text("Use Export to create an IPA. The library keeps no duplicate package archive.").font(.footnote) }
+                } else if let dir=Storage.shared.getUuidDirectory(for:app) {
+                    Section {
+                        #if targetEnvironment(macCatalyst)
+                        Button(.localized("Open in Finder"),systemImage:"folder") { UIApplication.open(dir) }
+                        #else
+                        Button(.localized("Open in Files"),systemImage:"folder") { if let u=dir.toSharedDocumentsURL(){ UIApplication.open(u) } }
+                        #endif
+                    }
+                }
 			}
 			.toolbar {
 				NBToolbarButton(role: .close)

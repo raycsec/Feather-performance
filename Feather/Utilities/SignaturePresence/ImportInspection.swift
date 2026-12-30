@@ -44,6 +44,8 @@ enum ImportInspection {
 
     static func hasHint(_ uuid: String?) -> Bool {
         guard let uuid, UUID(uuidString: uuid) != nil else { return false }
-        return FileManager.default.fileExists(atPath: FileManager.default.unsigned(uuid).appendingPathComponent(markerName).path)
+        let id = UUID(uuidString:uuid)!
+        let dir = LibraryPayload.displayDirectory(id:id,legacy:FileManager.default.unsigned(uuid))
+        return FileManager.default.fileExists(atPath:dir.appendingPathComponent(markerName).path)
     }
 }

@@ -39,20 +39,12 @@ final class SigningHandler: NSObject {
 		super.init()
 	}
 	
-	func copy(from appUrl: URL) async throws {
-
-		try _fileManager.createDirectoryIfNeeded(at: _uniqueWorkDir)
-		
-		let movedAppURL = _uniqueWorkDir.appendingPathComponent(appUrl.lastPathComponent)
-		
-		try _fileManager.copyItem(at: appUrl, to: movedAppURL)
-		_movedAppPath = movedAppURL
-		Logger.misc.info("[\(self._uuid)] Moved Payload to: \(movedAppURL.path)")
-	}
-	
-    private var ownsPublishedTree = false
+    private var captured = false
     private var saved = false
-
+    func makeWritableCopy(id:UUID, legacy:URL, cancelled:@escaping @Sendable ()->Bool, progress:@escaping @Sendable (Int64,Int64)->Void) async throws {
+        try _fileManager.createDirectoryIfNeeded(at:_uniqueWorkDir)
+        _movedAppPath = try await LibraryPayload.stage(id:id,legacy:legacy,into:_uniqueWorkDir,cancelled:cancelled,progress:progress)
+    }
     // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
     // Do not publish a result until the signer reports successful completion.
     func signAuthorized(profile: URL, key: URL, password: String) async throws {
@@ -70,32 +62,13 @@ final class SigningHandler: NSObject {
         guard result, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
     }
 
-    func optimize(matching: URL, isCancelled: @escaping @Sendable () -> Bool, progress: @escaping @Sendable (Int64,Int64) -> Void) async throws {
-        guard let stage = _movedAppPath else { throw SigningFileHandlerError.appNotFound }
-        try await BundleExtentStore.compact(stagedTree: stage, matching: matching, isCancelled: isCancelled, progress: progress)
+    func publishSnapshot(isCancelled:@escaping @Sendable ()->Bool,progress:@escaping @Sendable (Int64,Int64)->Void) async throws {
+        guard let u=_movedAppPath, let id=UUID(uuidString:_uuid) else { throw SigningFileHandlerError.appNotFound }
+        _ = try await LibraryPayload.capture(u,id:id,signatureHint:true,cancelled:isCancelled,progress:progress)
+        captured = true
     }
-
-	func move() async throws {
-		guard let movedAppPath = _movedAppPath else {
-			throw SigningFileHandlerError.appNotFound
-		}
-		
-		var destinationURL = try await _directory()
-		
-		try _fileManager.createDirectory(at: destinationURL, withIntermediateDirectories: false)
-		ownsPublishedTree = true
-		
-		destinationURL = destinationURL.appendingPathComponent(movedAppPath.lastPathComponent)
-		
-		try _fileManager.moveItem(at: movedAppPath, to: destinationURL)
-		Logger.misc.info("[\(self._uuid)] Moved App to: \(destinationURL.path)")
-		
-		try? _fileManager.removeItem(at: _uniqueWorkDir)
-	}
-	
     func addToDatabase() async throws {
-        let root = try await _directory()
-        let url = try ImportInspection.application(in: root)
+        guard let url=_movedAppPath, let id=UUID(uuidString:_uuid),captured else { throw SigningFileHandlerError.appNotFound }
         try await MainActor.run {
             guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
             let storage = Storage.shared
@@ -105,18 +78,14 @@ final class SigningHandler: NSObject {
             do { try storage.context.save() } catch { storage.context.delete(row); throw error }
             storage.copySourceMetadata(from: _app.uuid, to: _uuid, kind: .signed)
         }
-        saved = true
+        saved = true; LibraryPayload.published(id)
     }
 
-	private func _directory() async throws -> URL {
-		// Documents/Feather/Signed/\(UUID)
-		_fileManager.signed(_uuid)
-	}
-	
-	func clean() async throws {
-		if ownsPublishedTree && !saved { try _fileManager.removeFileIfNeeded(at: try await _directory()) }
-		try _fileManager.removeFileIfNeeded(at: _uniqueWorkDir)
-	}
+    func clean() async throws {
+        defer { try? _fileManager.removeFileIfNeeded(at:_uniqueWorkDir) }
+        if captured && !saved, let id=UUID(uuidString:_uuid) { try await LibraryPayload.abort(id) }
+    }
+
 }
 
 extension SigningHandler {

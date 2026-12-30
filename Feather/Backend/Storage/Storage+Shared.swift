@@ -10,10 +10,8 @@ import CoreData
 // MARK: - Class extension: Apps (Shared)
 extension Storage {
 	func getUuidDirectory(for app: AppInfoPresentable) -> URL? {
-		guard let uuid = app.uuid else { return nil }
-		return app.isSigned
-			? FileManager.default.signed(uuid)
-			: FileManager.default.unsigned(uuid)
+        guard let raw=app.uuid, let id=UUID(uuidString:raw) else { return nil }
+        return LibraryPayload.displayDirectory(id:id,legacy:LibraryPayload.legacyRoot(id:id,signed:app.isSigned))
 	}
 	
 	func getAppDirectory(for app: AppInfoPresentable) -> URL? {
@@ -21,19 +19,21 @@ extension Storage {
 		return FileManager.default.getPath(in: url, for: "app")
 	}
 	
-	func deleteApp(for app: AppInfoPresentable) {
-		do {
-			if let url = getUuidDirectory(for: app) {
-				try? FileManager.default.removeItem(at: url)
-			}
-			deleteSourceMetadata(for: app.uuid)
-			if let object = app as? NSManagedObject {
-				context.delete(object)
-			}
-			saveContext()
-		}
-	}
-	
+    func deleteApp(for app: AppInfoPresentable) {
+        guard let object=app as? NSManagedObject, let raw=app.uuid, let id=UUID(uuidString:raw) else { return }
+        let snap=LibraryPayload.hasProjection(id) || BundleSnapshots.shared.hasVersion(id)
+        let old=LibraryPayload.legacyRoot(id:id,signed:app.isSigned)
+        do {
+            if snap { try LibraryPayload.writeMarker("deleting",id:id) }
+            context.delete(object); try context.save()
+        } catch { context.rollback(); return }
+        deleteSourceMetadata(for: raw)
+        Task.detached(priority:.utility) {
+            if snap { try? await LibraryPayload.abort(id) }
+            else { try? FileManager.default.removeFileIfNeeded(at:old) }
+        }
+    }
+
 	func getCertificate(from app: AppInfoPresentable) -> CertificatePair? {
 		if let signed = app as? Signed {
 			return signed.certificate

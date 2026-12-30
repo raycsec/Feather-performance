@@ -86,9 +86,9 @@ final class InstallSession: ObservableObject {
     private func execute() async {
         let id = operationID, jobs = JobCenter.shared, signal = cancelSignal
         do {
-            guard let appURL = Storage.shared.getAppDirectory(for: app), let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
+            guard let raw=app.uuid, let idVersion=UUID(uuidString:raw), let appURL = Storage.shared.getAppDirectory(for: app), let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
             guard exporting || bid != Bundle.main.bundleIdentifier else { throw InstallSessionFailure.unsafeSelfInstall }
-            let staging = ArchiveHandler(appURL: appURL)
+            let staging = ArchiveHandler(id:idVersion,legacy:LibraryPayload.legacyRoot(id:idVersion,signed:app.isSigned))
             archive = staging
             try await take(.io)
             try jobs.checkRunning(id)
