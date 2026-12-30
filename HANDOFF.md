@@ -1,2 +1,6 @@
 # 续接
-先读 `CURRENT_PROGRESS.md`，再读取分支提交记录和 `Tests/` 中的真实入口。提交有实测证据时更新工程记录；不能以静态检查取代 Xcode 或真机验收。不要给上游仓库开 PR；远程 CI 仅针对经用户同意的独立开发分支。驻留、安装和签名必须服从 iOS 平台限制。工程仅使用合成或用户授权的测试材料，不存放开发证书、私钥、配对文件、用户 IPA、临时授权链接。
+1. 从 [功能分支](https://github.com/raycsec/Feather-performance/tree/work/performance-background) 的真实当前 HEAD 继续，阅读 CURRENT_PROGRESS.md、Actions 的相应提交记录与最近测试。
+2. 使用 `git submodule update --init --recursive`、`bash Scripts/prepare-performance.sh`。该脚本只对固定上游子模块应用受检查的软件适配；不覆盖不明本地改动，不下载证书。
+3. Linux/Apple 分平台的命令在 `.github/workflows/feather-performance.yml`；签名前检查 profile、App Group 和目标能力，不提供或上传钥匙。CI 产物必须按日志区分未授权 ad-hoc 结构核验和真实设备安装。
+4. 所有新写入优先真实不可变 snapshot，旧库保持兼容。签名工作区/临时包不可当作确认安装。持久日志、用户文件、可回收缓存、权威对象分别管理，外置源始终只读。
+5. **未完成**项目以 CURRENT_PROGRESS.md、对应 commit 的实际 macOS 作业与合规真机清单为准，绝不复用更老版本冒充当前。不要给上游创建 PR、写 main 或自动发正式版。
