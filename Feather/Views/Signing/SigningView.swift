@@ -36,8 +36,10 @@ struct SigningView: View {
 	}
 	
 	var app: AppInfoPresentable
+	let onInstallAfterSigning: (String) -> Void
 	
-	init(app: AppInfoPresentable) {
+	init(app: AppInfoPresentable, onInstallAfterSigning: @escaping (String) -> Void) {
+		self.onInstallAfterSigning = onInstallAfterSigning
 		self.app = app
 		let storedCert = UserDefaults.standard.integer(forKey: "feather.selectedCert")
 		__temporaryCertificate = State(initialValue: storedCert)
@@ -49,7 +51,7 @@ struct SigningView: View {
 			Form {
 				_customizationOptions(for: app)
 				_cert()
-				_customizationProperties(for: app)
+				_customizationProperties()
 				
 				// horrible
 				Rectangle()
@@ -123,16 +125,6 @@ struct SigningView: View {
 			.animation(.smooth, value: _isSigning)
 		}
 		.onAppear {
-			// ppq protection
-			if
-				_optionsManager.options.ppqProtection,
-				let identifier = app.identifier,
-				let cert = _selectedCert(),
-				cert.ppQCheck
-			{
-				_temporaryOptions.appIdentifier = "\(identifier).\(_optionsManager.options.ppqString)"
-			}
-			
 			if
 				let currentBundleId = app.identifier,
 				let newBundleId = _temporaryOptions.identifiers[currentBundleId]
@@ -204,44 +196,16 @@ extension SigningView {
 					)
 				}
 			} else {
-				Text(.localized("No Certificate"))
-					.font(.footnote)
-					.foregroundColor(.disabled())
+				NavigationLink(destination: CertificatesView(selectedCert: $_temporaryCertificate)) {
+					Label(.localized("Choose or import a signing identity"), systemImage: "checkmark.seal")
+				}
 			}
 		}
 	}
 	
 	@ViewBuilder
-	private func _customizationProperties(for app: AppInfoPresentable) -> some View {
+	private func _customizationProperties() -> some View {
 		NBSection(.localized("Advanced")) {
-			DisclosureGroup(.localized("Modify")) {
-				NavigationLink(.localized("Existing Dylibs")) {
-					SigningDylibView(
-						app: app,
-						options: $_temporaryOptions.optional()
-					)
-				}
-				
-				NavigationLink(.localized("Frameworks & PlugIns")) {
-					SigningFrameworksView(
-						app: app,
-						options: $_temporaryOptions.optional()
-					)
-				}
-			
-				NavigationLink(.localized("Entitlements") + " (BETA)") {
-					SigningEntitlementsView(
-						bindingValue: $_temporaryOptions.appEntitlementsFile
-					)
-				}
-				
-				NavigationLink(.localized("Tweaks")) {
-					SigningTweaksView(
-						options: $_temporaryOptions
-					)
-				}
-			}
-			
 			NavigationLink(.localized("Properties")) {
 				Form { SigningOptionsView(
 					options: $_temporaryOptions,
@@ -268,7 +232,7 @@ extension SigningView {
 extension SigningView {
 	private func _start() {
 		guard
-			_selectedCert() != nil || _temporaryOptions.signingOption != .default
+			_selectedCert() != nil
 		else {
 			UIAlertController.showAlertWithOk(
 				title: .localized("No Certificate"),
@@ -287,8 +251,9 @@ extension SigningView {
 			using: _temporaryOptions,
 			icon: appIcon,
 			certificate: _selectedCert()
-		) { error in
-			if let error {
+		) { result in
+			switch result {
+			case .failure(let error):
 				let ok = UIAlertAction(title: .localized("Dismiss"), style: .cancel) { _ in
 					dismiss()
 				}
@@ -298,7 +263,7 @@ extension SigningView {
 					message: error.localizedDescription,
 					actions: [ok]
 				)
-			} else {
+			case .success(let signedUUID):
 				if
 					_temporaryOptions.post_deleteAppAfterSigned,
 					!app.isSigned
@@ -307,9 +272,7 @@ extension SigningView {
 				}
 				
 				if _temporaryOptions.post_installAppAfterSigned {
-					DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-						NotificationCenter.default.post(name: Notification.Name("Feather.installApp"), object: nil)
-					}
+					onInstallAfterSigning(signedUUID)
 				}
 				dismiss()
 			}

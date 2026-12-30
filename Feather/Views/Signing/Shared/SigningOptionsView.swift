@@ -15,19 +15,6 @@ struct SigningOptionsView: View {
 	
 	// MARK: Body
 	var body: some View {
-		if (temporaryOptions == nil) {
-			NBSection(.localized("Protection")) {
-				_toggle(
-					.localized("PPQ Protection"),
-					systemImage: "shield",
-					isOn: $options.ppqProtection,
-					temporaryValue: temporaryOptions?.ppqProtection
-				)
-			} footer: {
-				Text(.localized("Enabling any protection will append a random string to the bundleidentifiers of the apps you sign, this is to ensure your Apple ID does not get flagged by Apple. However, when using a signing service you can ignore this."))
-			}
-		}
-		
 		NBSection(.localized("General")) {
 			Self.picker(
 				.localized("Appearance"),
@@ -42,40 +29,6 @@ struct SigningOptionsView: View {
 				selection: $options.minimumAppRequirement,
 				values: Options.MinimumAppRequirement.allCases
 			)
-		}
-		
-		Section {
-			Self.picker(
-				.localized("Signing Type"),
-				systemImage: "signature",
-				selection: $options.signingOption,
-				values: Options.SigningOption.allCases
-			)
-		}
-		
-		if (temporaryOptions == nil) {
-			NBSection(.localized("Tweaks")) {
-				Self.picker(
-					.localized("Injection Path"),
-					systemImage: "doc.badge.gearshape",
-					selection: $options.injectPath,
-					values: Options.InjectPath.allCases
-				)
-				
-				Self.picker(
-					.localized("Injection Folder"),
-					systemImage: "folder.badge.gearshape",
-					selection: $options.injectFolder,
-					values: Options.InjectFolder.allCases
-				)
-				
-				_toggle(
-					.localized("Inject into Extensions"),
-					systemImage: "syringe",
-					isOn: $options.injectIntoExtensions,
-					temporaryValue: temporaryOptions?.injectIntoExtensions
-				)
-			}
 		}
 		
 		NBSection(.localized("App Features")) {
@@ -123,14 +76,6 @@ struct SigningOptionsView: View {
 				temporaryValue: temporaryOptions?.removeURLScheme
 			)
 			
-			_toggle(
-				.localized("Remove Provisioning"),
-				systemImage: "doc.badge.gearshape",
-				isOn: $options.removeProvisioning,
-				temporaryValue: temporaryOptions?.removeProvisioning
-			)
-		} footer: {
-			Text(.localized("Removing the provisioning file will exclude the mobileprovision file from being embedded inside of the application when signing, to help prevent any detection."))
 		}
 		
 		Section {
@@ -161,40 +106,13 @@ struct SigningOptionsView: View {
 			Text(.localized("This will delete your imported application after signing, to save on using unneeded space."))
 		}
 		
-		Section {
-			_toggle(
-				.localized("Merge Entitlements"),
-				systemImage: "doc.plaintext",
-				isOn: $options.mergeEntitlements,
-				temporaryValue: temporaryOptions?.mergeEntitlements
-			).disabled(options.appEntitlementsFile != nil)
-		} footer: {
-			Text(.localized("This option merges entitlements with the embedded entitlements from the app you're signing."))
-		}
-		
-		NBSection(.localized("Experiments")) {			
-			_toggle(
-				.localized("Replace Substrate with ElleKit"),
-				systemImage: "pencil",
-				isOn: $options.experiment_replaceSubstrateWithEllekit,
-				temporaryValue: temporaryOptions?.experiment_replaceSubstrateWithEllekit
-			)
-			
+		NBSection(.localized("Appearance")) {
 			_toggle(
 				.localized("Disable Liquid Glass"),
 				systemImage: "18.circle",
 				isOn: $options.experiment_disableLiquidGlass,
 				temporaryValue: temporaryOptions?.experiment_disableLiquidGlass
-			).disabled(options.experiment_supportLiquidGlass)
-			
-			_toggle(
-				.localized("Enable Liquid Glass"),
-				systemImage: "26.circle",
-				isOn: $options.experiment_supportLiquidGlass,
-				temporaryValue: temporaryOptions?.experiment_supportLiquidGlass
-			).disabled(options.experiment_disableLiquidGlass)
-		} footer: {
-			Text(.localized("This option force converts apps to try to use the new liquid glass redesign iOS 26 introduced, this may not work for all applications due to differing frameworks."))
+			)
 		}
 	}
 	

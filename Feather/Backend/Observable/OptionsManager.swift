@@ -35,7 +35,9 @@ class OptionsManager: ObservableObject {
 				}
 				
 				let mergedData = try JSONSerialization.data(withJSONObject: mergedDict)
-				self.options = try JSONDecoder().decode(Options.self, from: mergedData)
+				let decoded = try JSONDecoder().decode(Options.self, from: mergedData)
+				self.options = decoded.standardProvisioning
+				if self.options != decoded { saveOptions() }
 				return
 			} catch {
 				print("Failed to decode or merge options, falling back to defaults :/ \(error)")
@@ -135,6 +137,24 @@ struct Options: Codable, Equatable {
 	/// This will delete your imported application after signing, to save on using unneeded space.
 	var post_deleteAppAfterSigned: Bool
 	
+	/// Migrate pre-fork preferences. Hidden legacy switches must not prevent a normal sign.
+	var standardProvisioning: Self {
+		var value = self
+		value.signingOption = .default
+		value.ppqProtection = false
+		value.dynamicProtection = false
+		value.appEntitlementsFile = nil
+		value.mergeEntitlements = false
+		value.removeProvisioning = false
+		value.injectionFiles = []
+		value.disInjectionFiles = []
+		value.removeFiles = []
+		value.injectIntoExtensions = false
+		value.experiment_replaceSubstrateWithEllekit = false
+		value.experiment_supportLiquidGlass = false
+		return value
+	}
+
 	// MARK: - Defaults
 	static let defaultOptions = Options(
 		

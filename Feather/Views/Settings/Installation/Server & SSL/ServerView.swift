@@ -1,94 +1,91 @@
-//
-//  ServerView.swift
-//  Feather
-//
-//  Created by samara on 6.05.2025.
-//
-
 import SwiftUI
-import NimbleJSON
-import NimbleViews
+import NimbleExtensions
+import UniformTypeIdentifiers
 
-// MARK: - Extension: Model
-extension ServerView {
-	struct ServerPackModel: Decodable {
-		var cert: String
-		var ca: String
-		var key: String
-		var info: ServerPackInfo
-		
-		private enum CodingKeys: String, CodingKey {
-			case cert, ca, key1, key2, info
+struct ServerView: View {
+	@State private var showImport = false
+
+	var body: some View {
+		Section {
+			Button(.localized("Import localhost TLS identity"), systemImage: "lock.doc") { showImport = true }
+		} header: {
+			Text(.localized("Local HTTPS identity"))
+		} footer: {
+			Text(.localized("Use your own TLS identity valid for localhost, already trusted by this device. Its private copy is not visible in Files. Feather never downloads keys or changes device trust. Without this identity, use authorized paired installation."))
 		}
-		
-		init(from decoder: Decoder) throws {
-			let container = try decoder.container(keyedBy: CodingKeys.self)
-			cert = try container.decode(String.self, forKey: .cert)
-			ca = try container.decode(String.self, forKey: .ca)
-			let key1 = try container.decode(String.self, forKey: .key1)
-			let key2 = try container.decode(String.self, forKey: .key2)
-			key = key1 + key2
-			info = try container.decode(ServerPackInfo.self, forKey: .info)
-		}
-		
-		struct ServerPackInfo: Decodable {
-			var issuer: Domains
-			var domains: Domains
-		}
-		
-		struct Domains: Decodable {
-			var commonName: String
-			
-			private enum CodingKeys: String, CodingKey {
-				case commonName = "commonName"
-			}
+		.sheet(isPresented: $showImport) {
+			IdentityImportView().showingJobProgress()
 		}
 	}
 }
 
-// MARK: - View
-struct ServerView: View {
-	@AppStorage("Feather.ipFix") private var _ipFix: Bool = false
-	@AppStorage("Feather.serverMethod") private var _serverMethod: Int = 0
-	private let _serverMethods: [String] = [.localized("Fully Local"), .localized("Semi Local")]
-	
-	private let _dataService = NBFetchService()
-	private let _serverPackUrl = "https://backloop.dev/pack.json"
-	
-	// MARK: Body
+private struct IdentityImportView: View {
+	@Environment(\.dismiss) private var dismiss
+	@State private var chain: URL?
+	@State private var key: URL?
+	@State private var choosingKey = false
+	@State private var choosing = false
+	@State private var saving = false
+	@State private var message: String?
+
 	var body: some View {
-		Group {
-			Section {
-				Picker(.localized("Server Type"), systemImage: "server.rack", selection: $_serverMethod) {
-					ForEach(_serverMethods.indices, id: \.description) { index in
-						Text(_serverMethods[index]).tag(index)
+		NavigationStack {
+			Form {
+				Section {
+					Button {
+						choosingKey = false; choosing = true
+					} label: {
+						Label("chain.pem", systemImage: chain == nil ? "doc" : "checkmark.circle")
 					}
+					Button {
+						choosingKey = true; choosing = true
+					} label: {
+						Label("private-key.pem", systemImage: key == nil ? "key" : "checkmark.circle")
+					}
+				} footer: {
+					Text(.localized("Select the certificate chain (leaf first) and matching PEM private key separately. Only choose files you control. The originals are read, never modified."))
 				}
-				Toggle(.localized("Only use localhost address"), systemImage: "lifepreserver", isOn: $_ipFix)
-					.disabled(_serverMethod != 1)
+				Button(.localized("Save TLS identity")) { save() }
+					.disabled(saving || chain == nil || key == nil)
+				if saving { ProgressView() }
+				if let message { Text(verbatim: message) }
 			}
-			
-			Section {
-				Button(.localized("Update SSL Certificates"), systemImage: "arrow.down.doc") {
-					FR.downloadSSLCertificates(from: _serverPackUrl) { success in
-						if success {
-							DispatchQueue.main.async {
-								UIAlertController.showAlertWithOk(
-									title: .localized("SSL Certificates"),
-									message: .localized("Certificates updated successfully.")
-								)
-							}
-						} else {
-							DispatchQueue.main.async {
-								UIAlertController.showAlertWithOk(
-									title: .localized("SSL Certificates"),
-									message: .localized("Failed to download, check your internet connection and try again.")
-								)
-							}
-						}
-					}
+			.disabled(saving)
+			.navigationTitle(.localized("Local HTTPS identity"))
+			.toolbar {
+				ToolbarItem(placement: .cancellationAction) {
+					Button(.localized("Done")) { dismiss() }.disabled(saving)
 				}
 			}
+			.fileImporter(isPresented: $choosing, allowedContentTypes: [.data]) { result in
+				do {
+					let url = try result.get()
+					if choosingKey { key = url } else { chain = url }
+					message = nil
+				} catch {
+					if (error as NSError).code != NSUserCancelledError {
+						message = .localized("The selected file could not be opened.")
+					}
+				}
+			}
+			.interactiveDismissDisabled(saving)
+		}
+	}
+
+	private func save() {
+		guard !saving, let chain, let key else { return }
+		saving = true; message = nil
+		Task { @MainActor in
+			do {
+				try await Task.detached(priority: .utility) {
+					try OTAIdentityImporter.replace(chain: chain, privateKey: key)
+				}.value
+				self.chain = nil; self.key = nil
+				message = .localized("TLS identity saved privately.")
+			} catch {
+				message = .localized("Import failed. Check file access, that each PEM is at most 256 KiB, and that the key matches a trusted localhost certificate. Any previous identity is unchanged.")
+			}
+			saving = false
 		}
 	}
 }

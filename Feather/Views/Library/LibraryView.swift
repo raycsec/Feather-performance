@@ -17,6 +17,9 @@ struct LibraryView: View {
 	@State private var _selectedInfoAppPresenting: AnyApp?
 	@State private var _selectedSigningAppPresenting: AnyApp?
 	@State private var _selectedInstallAppPresenting: AnyApp?
+	@State private var _signingFromFiles = false
+	@State private var _followUp: LibraryFollowUp?
+	@State private var _routeError = false
 	@State private var _isImportingPresenting = false
 	@State private var _isDownloadingPresenting = false
 	@State private var _alertDownloadString: String = "" // for _isDownloadingPresenting
@@ -194,8 +197,11 @@ struct LibraryView: View {
 					.presentationDetents([.medium, .large])
 					.presentationDragIndicator(.visible)
 			}
-			.fullScreenCover(item: $_selectedSigningAppPresenting) { app in
-				SigningView(app: app.base)
+			.sheet(isPresented: $_signingFromFiles, onDismiss: _openFollowUp) {
+				SignFromFilesView { _followUp = $0 }.showingJobProgress()
+			}
+			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: _openFollowUp) { app in
+				SigningView(app: app.base) { _followUp = .installSigned($0) }
 					.showingJobProgress()
 					.compatNavigationTransition(id: app.base.uuid ?? "", ns: _namespace)
 			}
@@ -243,10 +249,10 @@ struct LibraryView: View {
 					}
 				}
 			}
-			.onReceive(NotificationCenter.default.publisher(for: Notification.Name("Feather.installApp"))) { _ in
-				if let latest = _signedApps.first {
-					_selectedInstallAppPresenting = AnyApp(base: latest)
-				}
+			.alert(.localized("Library item unavailable"), isPresented: $_routeError) {
+				Button(.localized("OK"), role: .cancel) {}
+			} message: {
+				Text(.localized("This item is no longer available. No other app was selected."))
 			}
 			.onChange(of: _editMode) { mode in
 				if mode == .inactive {
@@ -264,11 +270,45 @@ struct LibraryView: View {
 extension LibraryView {
 	@ViewBuilder
 	private func _importActions() -> some View {
+		Button(.localized("Sign from Files"), systemImage: "signature") {
+			_signingFromFiles = true
+		}
 		Button(.localized("Import from Files"), systemImage: "folder") {
 			_isImportingPresenting = true
 		}
 		Button(.localized("Import from URL"), systemImage: "globe") {
 			_isDownloadingPresenting = true
+		}
+	}
+}
+
+// Consume only an exact, committed result after the preceding sheet has actually dismissed.
+extension LibraryView {
+	@MainActor
+	private func _openFollowUp() {
+		guard let next = _followUp else { return }
+		_followUp = nil
+		func exact<T: NSManagedObject>(_ request: NSFetchRequest<T>, _ uuid: String) throws -> T {
+			request.predicate = NSPredicate(format: "uuid == %@", uuid)
+			request.fetchLimit = 2
+			let rows = try Storage.shared.context.fetch(request)
+			guard rows.count == 1, let row = rows.first, !row.isDeleted else { throw CocoaError(.fileNoSuchFile) }
+			return row
+		}
+		do {
+			switch next {
+			case .installSigned(let uuid):
+				let app: Signed = try exact(Signed.fetchRequest(), uuid)
+				_selectedInstallAppPresenting = AnyApp(base: app)
+			case .installImported(let uuid):
+				let app: Imported = try exact(Imported.fetchRequest(), uuid)
+				_selectedInstallAppPresenting = AnyApp(base: app)
+			case .signImported(let uuid):
+				let app: Imported = try exact(Imported.fetchRequest(), uuid)
+				_selectedSigningAppPresenting = AnyApp(base: app)
+			}
+		} catch {
+			_routeError = true
 		}
 	}
 }

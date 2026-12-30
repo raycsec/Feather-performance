@@ -1,6 +1,259 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Choose IPA or TIPA" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 IPA 或 TIPA"
+          }
+        }
+      }
+    },
+    "Choose an archive from Files or an external drive. Feather reads the original in place; extraction and signing use private staging on this device. The source is never modified." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从“文件”或外接驱动器选择安装包。Feather 就地只读原包，在此设备的私有临时空间解包和签名，不会写回来源文件。"
+          }
+        }
+      }
+    },
+    "Choose or import a signing identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择或导入签名身份"
+          }
+        }
+      }
+    },
+    "Continue in Library" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回资料库继续"
+          }
+        }
+      }
+    },
+    "Import failed. Check file access, that each PEM is at most 256 KiB, and that the key matches a trusted localhost certificate. Any previous identity is unchanged." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入失败。请确认文件可读、每个 PEM 不超过 256 KiB，且私钥与已获信任的 localhost 证书匹配。原有身份未更改。"
+          }
+        }
+      }
+    },
+    "Import localhost TLS identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入 localhost TLS 身份"
+          }
+        }
+      }
+    },
+    "Importing from Files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在从“文件”导入"
+          }
+        }
+      }
+    },
+    "Install with existing signature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留现有签名并安装"
+          }
+        }
+      }
+    },
+    "Library item unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资料库项目不可用"
+          }
+        }
+      }
+    },
+    "Local HTTPS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地 HTTPS"
+          }
+        }
+      }
+    },
+    "Local HTTPS hands the package to iOS over loopback. Paired installation uses an authorized pairing record for your own device. iOS verifies the application in either case." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地 HTTPS 通过设备回环地址将安装包交给 iOS。配对安装使用你自己设备上已授权的配对记录。两种方式都由 iOS 验证应用。"
+          }
+        }
+      }
+    },
+    "Local HTTPS identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地 HTTPS 身份"
+          }
+        }
+      }
+    },
+    "No signature has been verified yet. Install without changing the app, or explicitly re-sign with your own identity. iOS makes the final verification." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检测到签名不代表验证通过。你可以不改动应用直接安装，也可以选择用自己的身份重新签名。最终由 iOS 验证。"
+          }
+        }
+      }
+    },
+    "Paired device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对设备"
+          }
+        }
+      }
+    },
+    "Save TLS identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存 TLS 身份"
+          }
+        }
+      }
+    },
+    "Select the certificate chain (leaf first) and matching PEM private key separately. Only choose files you control. The originals are read, never modified." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分别选择证书链（叶证书在前）和匹配的 PEM 私钥。请仅选择你自己管理的文件。Feather 只读原文件，不会改写。"
+          }
+        }
+      }
+    },
+    "Sign from Files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从“文件”直接签名"
+          }
+        }
+      }
+    },
+    "Signature detected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检测到签名"
+          }
+        }
+      }
+    },
+    "TLS identity saved privately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS 身份已保存到应用私有目录。"
+          }
+        }
+      }
+    },
+    "The import can finish without opening signing options. Find the imported app in your Library." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入可继续进行，不再自动打开签名选项。完成后可在资料库中找到此应用。"
+          }
+        }
+      }
+    },
+    "The selected file could not be opened." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开所选文件。"
+          }
+        }
+      }
+    },
+    "This item is no longer available. No other app was selected." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到该项目，未选取其他应用。"
+          }
+        }
+      }
+    },
+    "Use your own TLS identity valid for localhost, already trusted by this device. Its private copy is not visible in Files. Feather never downloads keys or changes device trust. Without this identity, use authorized paired installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择你自己的 localhost TLS 身份。证书必须已获此设备信任；导入后的私有副本在“文件”中不可见。Feather 不会下载密钥，也不会更改系统信任设置。若没有此身份，请使用已授权的配对安装。"
+          }
+        }
+      }
+    },
     "%lld Apps" : {
       "comment" : "Repository app count",
       "extractionState" : "manual",
