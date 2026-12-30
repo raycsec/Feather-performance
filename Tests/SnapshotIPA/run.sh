@@ -25,3 +25,13 @@ cc -std=gnu11 -fPIC -O2 -Wall -Wextra -Werror -c "$w/FARStreamWriter.c" -o "$wor
 cc -std=gnu11 -fPIC -O2 -c "$c/FeatherSnapshot.c" -o "$work/store.o"
 cc "$libflag" "$work/writer.o" "$work/store.o" "$work/ioapi.o" "$work/zip.o" -lz $crypto -o "$work/exportlib"
 python3 -B "$root/Tests/SnapshotIPA/verify.py" "$work/exportlib" "$work"
+if command -v "${SWIFTC:-swiftc}" >/dev/null 2>&1; then
+  # Import only our small C declarations, exactly as the app does.
+  printf '#include "%s"\n#include "%s"\n' "$w/FARStreamWriter.h" "$c/FeatherSnapshot.h" > "$work/api.h"
+  target=""
+  if [ "$(uname -s)" = Darwin ]; then target="-target $(uname -m)-apple-macosx13.0"; fi
+  "${SWIFTC:-swiftc}" $target -module-cache-path "$work/cache" -swift-version 5 -parse-as-library \
+    -import-objc-header "$work/api.h" "$c/BundleSnapshots.swift" "$w/SnapshotIPA.swift" "$root/Tests/SnapshotIPA/SwiftSmoke.swift" \
+    "$work/store.o" "$work/writer.o" "$work/ioapi.o" "$work/zip.o" -lz $crypto -o "$work/swift-smoke"
+  "$work/swift-smoke" "$work/swift-fixture"
+fi

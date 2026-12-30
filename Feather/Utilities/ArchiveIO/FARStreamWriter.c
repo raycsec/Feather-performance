@@ -6,6 +6,7 @@
 #define _FILE_OFFSET_BITS 64
 #endif
 #include "FARStreamWriter.h"
+#include "FARCompressionPolicy.h"
 #include "../../Backend/Snapshots/FeatherSnapshot.h"
 #include "../../../ThirdPartyNotices/ArchiveIOMiniZip/zip.h"
 #include <errno.h>
@@ -32,6 +33,13 @@ struct Stream {
     int dir, fd, err, level, regular, infoSeen;
     uint64_t reserve, untilSpaceCheck, central, remaining;
     char root[256];
+    /* Only adaptive members need to delay their header until the first
+       verified chunk arrives. No data buffer, sniff pass or rewind. */
+    char member[SZIP_PATH];
+    zip_fileinfo meta;
+    unsigned char extra[9];
+    unsigned extraLen;
+    int awaitingPrefix;
     zipFile zip;
     int (*stop)(void *);
     void (*notify)(void *,int64_t,int64_t);
@@ -80,7 +88,10 @@ static uLong ZCALLBACK io_read(voidpf ctx,voidpf file,void *data,uLong n) {
 static uLong ZCALLBACK io_write(voidpf ctx,voidpf file,const void *data,uLong n) {
     struct Stream *s=ctx;
     if(s->err)return 0;
-    if(n>s->untilSpaceCheck && (s->err=room(s,n))!=0)return 0;
+    if(n>s->untilSpaceCheck){
+        if(stopped(s)){s->err=ECANCELED;return 0;}
+        if((s->err=room(s,n))!=0)return 0;
+    }
     s->untilSpaceCheck=n>=s->untilSpaceCheck?0:s->untilSpaceCheck-n;
     size_t actual=fwrite(data,1,n,file);
     if(actual<n)s->err=errno?errno:EIO;
@@ -116,15 +127,13 @@ static int valid_path(const char *p) {
     }
 }
 
-static int level_for(struct Stream *s,const char *path,uint64_t size) {
-    if(s->level!=-2)return s->level;
-    const char *suffix=strrchr(path,'.');
-    static const char *const packed[]={".png",".jpg",".jpeg",".zip",".gz",".mp4",".heic",".webp",".ipa",".woff2"};
-    if(size<64)return 0;
-    for(size_t i=0;suffix&&i<sizeof(packed)/sizeof(*packed);i++)if(!strcasecmp(suffix,packed[i]))return 0;
-    return Z_DEFAULT_COMPRESSION;
-}
 static int zip_error(struct Stream *s) { return s->err?s->err:EIO; }
+static int open_member(struct Stream *s,int level,uint64_t size) {
+    int large=size>=UINT32_MAX || (level!=0 && size>=UINT32_MAX-(8u<<20));
+    return zipOpenNewFileInZip4_64(s->zip,s->member,&s->meta,s->extra,s->extraLen,s->extra,s->extraLen,NULL,
+        level?Z_DEFLATED:0,level,0,-MAX_WBITS,DEF_MEM_LEVEL,Z_DEFAULT_STRATEGY,NULL,0,(3u<<8)|45,1u<<11,large)
+        ==ZIP_OK?0:zip_error(s);
+}
 static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp,uint64_t size,const char *target) {
     struct Stream *s=ctx;
     if(stopped(s))return ECANCELED;
@@ -132,15 +141,17 @@ static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp
     const char *slash=strchr(path,'/');
     size_t rootlen=slash?(size_t)(slash-path):strlen(path);
     if(!*s->root){
-        if(type!='D'||slash||rootlen<=4||strcmp(path+rootlen-4,".app"))return EBADMSG;
+        if(type!='D'||slash||rootlen<=4||strcasecmp(path+rootlen-4,".app"))return EBADMSG;
         memcpy(s->root,path,rootlen+1);
     }else if(!slash||strlen(s->root)!=rootlen||memcmp(s->root,path,rootlen))return EBADMSG;
     if(type!='F'&&type!='D'&&type!='L')return EINVAL;
+    /* IPA transfer is not a special-permission installer. Do not silently
+       change metadata, and never publish privileged modes to a ZIP client. */
+    if(mode & ~0777u)return ENOTSUP;
     if(type=='L'&&(!valid_path(target)||strlen(target)!=size))return EBADMSG;
     if(type=='D'&&size)return EBADMSG;
-    char name[SZIP_PATH];
-    int len=snprintf(name,sizeof(name),"Payload/%s%s",path,type=='D'?"/":"");
-    if(len<=0||(size_t)len>=sizeof(name))return ENAMETOOLONG;
+    int len=snprintf(s->member,sizeof(s->member),"Payload/%s%s",path,type=='D'?"/":"");
+    if(len<=0||(size_t)len>=sizeof(s->member))return ENAMETOOLONG;
     s->central+=(uint64_t)len+256;
     if(s->central>SZIP_CENTRAL_MAX)return EFBIG;
     if(slash&&type=='F'&&!strcmp(slash,"/Info.plist"))s->infoSeen=1;
@@ -159,12 +170,16 @@ static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp
     }
     unsigned char ut[]={0x55,0x54,5,0,1,(unsigned char)stamp,(unsigned char)((uint64_t)stamp>>8),
         (unsigned char)((uint64_t)stamp>>16),(unsigned char)((uint64_t)stamp>>24)};
-    unsigned ulen=(stamp>=0&&stamp<=INT32_MAX)?sizeof(ut):0;
-    int level=type=='F'?level_for(s,path,size):0;
-    int large=size>=UINT32_MAX || (level!=0 && size>=UINT32_MAX-(8u<<20));
-    if(zipOpenNewFileInZip4_64(s->zip,name,&meta,ut,ulen,ut,ulen,NULL,level?Z_DEFLATED:0,level,0,
-        -MAX_WBITS,DEF_MEM_LEVEL,Z_DEFAULT_STRATEGY,NULL,0,(3u<<8)|45,1u<<11,large)!=ZIP_OK)return zip_error(s);
-    if(type=='F'){s->remaining=size;s->regular=1;return 0;}
+    s->meta=meta;memcpy(s->extra,ut,sizeof(ut));
+    s->extraLen=(stamp>=0&&stamp<=INT32_MAX)?sizeof(ut):0;
+    if(type=='F'){
+        s->remaining=size;
+        s->regular=1;
+        s->awaitingPrefix=(s->level==-2 && size>0);
+        if(s->awaitingPrefix)return 0;
+    }
+    int level=type!='F'||s->level==-2?0:s->level;
+    int rc=open_member(s,level,size);if(rc||type=='F')return rc;
     if(type=='L'&&zipWriteInFileInZip(s->zip,target,(unsigned)size)!=ZIP_OK)return zip_error(s);
     return zipCloseFileInZip(s->zip)==ZIP_OK?0:zip_error(s);
 }
@@ -172,6 +187,12 @@ static int bytes(void *ctx,const void *data,size_t count) {
     struct Stream *s=ctx;
     if(!s->regular||count>s->remaining)return EBADMSG;
     const unsigned char *p=data;
+    if(count&&s->awaitingPrefix){
+        if(stopped(s))return ECANCELED;
+        int level=far_adaptive_level(p,count<64?count:64);
+        int rc=open_member(s,level,s->remaining);if(rc)return rc;
+        s->awaitingPrefix=0;
+    }
     while(count){
         if(stopped(s))return ECANCELED;
         unsigned k=count>65536?65536:(unsigned)count;

@@ -1,6 +1,6 @@
 """End-to-end only: link the app's real C snapshot store + MiniZip + writer."""
 import ctypes as C
-import errno, hashlib, os, pathlib, plistlib, shutil, stat, sys, threading, time, uuid, zipfile
+import errno, hashlib, os, pathlib, plistlib, shutil, stat, struct, sys, threading, time, uuid, zipfile, zlib
 
 lib = C.CDLL(sys.argv[1])
 base = pathlib.Path(sys.argv[2]); store = base/"cas"; dest = base/"out"; dest.mkdir()
@@ -22,9 +22,15 @@ ids = [str(uuid.uuid4()).encode() for _ in range(3)]
 app=base/"Pair.app"; app.mkdir()
 (app/"_CodeSignature").mkdir();(app/"Empty").mkdir(); (app/"Alias").symlink_to("Resources.bin")
 rng = os.urandom(2*1024*1024+31)
-reusable = b'F'*220000
+# A real one-pixel PNG, intentionally named .json. Plaintext masquerading
+# as .png must *not* be classified as compressed.
+def png_chunk(tag, data):
+    return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data))
+png = (bytes.fromhex("89504e470d0a1a0a") + png_chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,2,0,0,0))
+       + png_chunk(b"IDAT",zlib.compress(b"\0\0\x80\xff")) + png_chunk(b"IEND",b""))
+reusable = (b'{"ordinary":"text"}\n')*15000
 common = {"Info.plist":plistlib.dumps({"CFBundleExecutable":"Exe","CFBundleVersion":"1"}),
-          "Resources.bin":rng,"Picture.png":reusable,"Zero":b""}
+          "Resources.bin":rng,"Picture.png":reusable,"Image.json":png,"Zero":b""}
 variants = [
     {"Exe":b"fixture exec A", "_CodeSignature/CodeResources":b"simulated signature 1"},
     {"Exe":b"fixture exec B", "_CodeSignature/CodeResources":b"simulated signature 2"},
@@ -56,7 +62,9 @@ def verify(ver, level, output):
         assert stat.S_ISLNK(z.getinfo(root+"Alias").external_attr >> 16) and z.read(root+"Alias")==b"Resources.bin"
         assert z.getinfo(root+"Exe").external_attr >>16 == (stat.S_IFREG | (0o755 if i==0 else 0o711))
         assert z.getinfo(root+"Exe").date_time == time.gmtime(1700000000)[:6]
-        assert z.getinfo(root+"Picture.png").compress_type==(zipfile.ZIP_STORED if level in [0,-2] else zipfile.ZIP_DEFLATED)
+        assert z.getinfo(root+"Picture.png").compress_type==(zipfile.ZIP_STORED if level==0 else zipfile.ZIP_DEFLATED)
+        assert z.getinfo(root+"Image.json").compress_type==(zipfile.ZIP_STORED if level in [0,-2] else zipfile.ZIP_DEFLATED)
+        if level==-2: assert z.getinfo(root+"Zero").compress_type==zipfile.ZIP_STORED
     assert stat.S_IMODE(output.stat().st_mode)==0o600
 
 for i,level in enumerate([0,1,-1,9,-2,1]):
@@ -95,6 +103,17 @@ a.join(10);g.join(10)
 assert sorted(results)==[("gc",0),("write",0)],results
 verify(ids[0],1,out);out.unlink()
 
+# The store can represent more names/permissions than a portable IPA should
+# publish. Fail rather than change the bytes, follow links, or drop set-id.
+bad=base/"Unsafe.app";bad.mkdir();(bad/"Info.plist").write_bytes(b"stub")
+(bad/"badlink").symlink_to("wrong\\name"); badver=ids[2]
+assert operation(1,badver,bad)[0]==0
+assert archive(badver,dest/"unsupported.ipa")==errno.EBADMSG and not list(dest.iterdir())
+(bad/"badlink").unlink()
+(bad/"file").write_bytes(b"do not execute");(bad/"file").chmod(0o4755)
+badver=str(uuid.uuid4()).encode();assert operation(1,badver,bad)[0]==0
+assert archive(badver,dest/"special.ipa")==errno.ENOTSUP and not list(dest.iterdir())
+
 # Late seal failure must discard a completely streamed archive; object SHA
 # mismatch must also fail without publication. Never repair bad private input.
 seal=store/ids[0].decode()/"seal"; old=seal.read_bytes()
@@ -108,3 +127,28 @@ with missing.open("r+b") as f:
 missing.chmod(0o400)
 assert archive(ids[0],dest/"bad.ipa")==errno.EBADMSG and not list(dest.iterdir())
 print("PASS real CAS -> streamed ZIP: versions/physical sharing, 5 levels, exact bytes/CRC/modes/time/links, one provisional file, GC exclusion, late SHA/cancel/disk/no-clobber")
+
+if os.environ.get("FEATHER_LARGE_SNAPSHOT_TEST") == "1":
+    # Independent store: previous fixtures intentionally damaged their CAS.
+    store = base/"large-cas"; ver = str(uuid.uuid4()).encode(); app=base/"Big.app"; app.mkdir()
+    (app/"Info.plist").write_bytes(b"test")
+    size=2**32+65537; big=app/"extent"
+    with big.open("wb") as f:
+        f.seek(size-4);f.write(b"TAIL")
+    rc,s=operation(1,ver,app);assert rc==0 and s.logical==size+4,(rc,s.logical)
+    assert s.new<3*1024*1024,"repeated zero extents must be physically shared"
+    shutil.rmtree(app);out=dest/"big.ipa"
+    assert archive(ver,out,1)==0
+    with zipfile.ZipFile(out) as z:
+        info=z.getinfo("Payload/Big.app/extent")
+        assert info.file_size==size and info.extract_version>=45
+        digest=hashlib.sha256();expected=hashlib.sha256();zero=bytes(1024*1024)
+        with z.open(info) as f:
+            # Reading to EOF independently verifies MiniZip's stored CRC.
+            while data:=f.read(len(zero)):digest.update(data)
+        n=size-4
+        while n:
+            k=min(n,len(zero));expected.update(zero[:k]);n-=k
+        expected.update(b"TAIL")
+        assert digest.digest()==expected.digest()
+    print(f"PASS real {size:,}-byte member -> ZIP64, {s.new:,} unique object bytes, {out.stat().st_size:,}-byte IPA")
