@@ -147,7 +147,7 @@ struct JobHistoryView: View {
 			} else if let detail = job.detail, !detail.isEmpty {
 				Text(verbatim: detail).font(.footnote)
 			}
-			if job.status == .running, center.canCancel(job.id) {
+			if center.canCancel(job.id) {
 				Button(TaskWords.text("Cancel"), role: .destructive) { center.cancel(job.id) }
 					.buttonStyle(.borderless)
 			}

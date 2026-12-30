@@ -156,6 +156,16 @@ struct JobLedger {
 		return true
 	}
 
+	func canRevokeDormant(_ id:UUID)->Bool {
+		records.contains { $0.id==id && $0.kind == .download && $0.status == .interrupted &&
+			($0.awaitingSystemTransfer==true || $0.hasStagedArchive==true) }
+	}
+	mutating func revokeDormant(_ id:UUID,now:Date=Date())->Bool {
+		guard canRevokeDormant(id),let i=records.firstIndex(where:{$0.id==id}) else{return false}
+		records[i].status = .cancelled;records[i].terminalReason = .userCancelled;records[i].detail=nil
+		records[i].awaitingSystemTransfer=nil;records[i].hasStagedArchive=nil;records[i].downloadRetryAt=nil
+		records[i].downloadRetryDeadline=nil;records[i].updatedAt=now;trim();return true
+	}
 	mutating func noteDetachedRetry(_ id:UUID)->Bool {
 		guard let i=records.firstIndex(where:{$0.id==id && $0.status == .interrupted && $0.awaitingSystemTransfer==true &&
 			($0.downloadRetryCount ?? 0)>0 && $0.terminalReason != .downloadSourceUnavailable}) else{return false}

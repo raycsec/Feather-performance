@@ -142,6 +142,14 @@ final class DownloadManager: NSObject, ObservableObject {
         Task.detached(priority:.utility) { try? DownloadInbox.shared.revoke(dl.jobID) }
         downloads.removeAll { $0.jobID == dl.jobID }
     }
+    func revokeDormant(_ id:UUID) {
+        retryProbes.removeValue(forKey:id)?.cancel()
+        systemSession.getAllTasks { tasks in
+            for task in tasks where Self.token(task)?.identity.jobID==id { task.cancel() }
+        }
+        Task.detached(priority:.utility){try? DownloadInbox.shared.revoke(id)}
+        downloads.removeAll{$0.jobID==id}
+    }
     func cancelDownload(_ dl: Download) {
         JobCenter.shared.cancel(dl.jobID); cancelTransfer(dl)
     }

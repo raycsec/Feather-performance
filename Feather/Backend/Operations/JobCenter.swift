@@ -245,7 +245,7 @@ final class JobCenter: ObservableObject {
 		}
 	}
 
-	func canCancel(_ id: UUID) -> Bool { onCancel[id] != nil || waiters[id] != nil }
+	func canCancel(_ id: UUID) -> Bool { onCancel[id] != nil || waiters[id] != nil || (!persistenceUnavailable && ledger.canRevokeDormant(id)) }
 	/// A workflow may switch from a cancellable download to a non-preemptible native commit.
 	func setCancellation(_ id: UUID, handler: (() -> Void)?) {
 		guard ledger.records.contains(where: { $0.id == id && $0.status == .running }) else { return }
@@ -283,7 +283,18 @@ final class JobCenter: ObservableObject {
 	/// The transport finished, but iOS has not given Feather a verified installation result.
 	func handoff(_ id: UUID, detail: String) { end(id, .handedOff, detail) }
 	func fail(_ id: UUID, message: String, reason: DiagnosticReason = .workerFailed, local: DiagnosticLocal? = nil) { end(id, .failed, message, reason: reason, local: local) }
-	func cancel(_ id: UUID) { end(id, .cancelled, nil) }
+	func cancel(_ id: UUID) {
+		// A user can revoke dormant download authorization even before the daemon reattaches.
+		if ledger.canRevokeDormant(id) {
+			guard mayWrite,!persistenceUnavailable else{return}
+			var updated=ledger;guard updated.revokeDormant(id) else{return}
+			let snapshot=updated.records,store=journal
+			do {try writeQueue.sync {try store.writeDurably(snapshot)}} catch {persistenceUnavailable=true;return}
+			ledger=updated;log(.ended,id,reason:.userCancelled);publish()
+			DownloadManager.shared.revokeDormant(id);return
+		}
+		end(id,.cancelled,nil)
+	}
 	func interrupt(_ id: UUID, message: String, reason: DiagnosticReason = .interrupted) { end(id, .interrupted, message, reason: reason) }
 
 	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?, reason override: DiagnosticReason? = nil, local: DiagnosticLocal? = nil) {
