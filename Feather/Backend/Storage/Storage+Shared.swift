@@ -27,12 +27,11 @@ extension Storage {
         struct Target {
             let id: UUID
             let row: NSManagedObjectID
-            let legacy: URL
         }
         let targets = apps.compactMap { app -> Target? in
             guard let object = app as? NSManagedObject, !object.objectID.isTemporaryID,
                   let raw = app.uuid, let id = UUID(uuidString: raw) else { return nil }
-            return Target(id: id, row: object.objectID, legacy: LibraryPayload.legacyRoot(id: id, signed: app.isSigned))
+            return Target(id:id,row:object.objectID)
         }
         guard !targets.isEmpty, let ownership = try? LegacyVersionLease.acquire(Set(targets.map(\.id))) else { return }
         let writer = container.newBackgroundContext()
