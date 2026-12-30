@@ -30,6 +30,32 @@ extension LibraryFollowUp {
     }
 }
 
+/// Distinguish concurrent rows without persisting or publishing source names/paths. An already
+/// committed display name is looked up only for this local view; the route ID also distinguishes
+/// multiple attempts for the same version, or transfers not yet identified by the library.
+struct SigningRouteLabel:View {
+    let route:SigningRoute
+    @State private var localName:String?
+    var body:some View {
+        VStack(alignment:.leading,spacing:3) {
+            if let localName { Text(verbatim:localName).font(.headline).lineLimit(2) }
+            Text(verbatim:RouteWords.heading(route.phase))
+            HStack {
+                Text(route.created,style:.time)
+                Text(verbatim:String(route.id.uuidString.prefix(8))).monospaced()
+            }.foregroundStyle(.secondary).font(.caption)
+        }
+        .task(id:route.importedID) { @MainActor in
+            localName=nil
+            guard let id=route.importedID else {return}
+            let q: NSFetchRequest<Imported>=Imported.fetchRequest()
+            q.predicate=NSPredicate(format:"uuid == %@",id.uuidString);q.fetchLimit=2
+            guard let rows=try? Storage.shared.context.fetch(q),rows.count==1,let name=rows.first?.name else {return}
+            localName=String(name.trimmingCharacters(in:.whitespacesAndNewlines).prefix(120))
+        }
+    }
+}
+
 struct SigningRouteHistorySection:View {
     @ObservedObject private var routes=SigningRoutes.shared
     @State private var selection:SigningRoute?
@@ -48,10 +74,7 @@ struct SigningRouteHistorySection:View {
                     Button {
                         selection=route
                     } label: {
-                        VStack(alignment:.leading) {
-                            Text(verbatim:RouteWords.heading(route.phase))
-                            Text(route.created,style:.date).foregroundStyle(.secondary).font(.caption)
-                        }
+                        SigningRouteLabel(route:route)
                     }
                 }
             }

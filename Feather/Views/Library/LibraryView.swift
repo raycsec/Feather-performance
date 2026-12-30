@@ -85,10 +85,7 @@ struct LibraryView: View {
 							Button {
 								_filesPresentation=FilesRoutePresentation(routeID:route.id)
 							} label: {
-								VStack(alignment:.leading,spacing:3) {
-									Text(verbatim:RouteWords.heading(route.phase))
-									Text(route.created,style:.time).font(.caption).foregroundStyle(.secondary)
-								}
+								SigningRouteLabel(route:route)
 							}
 						}
 					}
