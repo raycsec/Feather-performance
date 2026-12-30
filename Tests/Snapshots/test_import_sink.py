@@ -2,6 +2,8 @@
 import concurrent.futures
 import ctypes as C
 import errno
+import hashlib
+import zlib
 import os
 from pathlib import Path
 import tempfile
@@ -42,13 +44,21 @@ class ImportSink(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         t=tempfile.TemporaryDirectory();cls.addClassCleanup(t.cleanup)
-        cls.lib=build(Path(t.name)/'core.so')
+        probe=Path(t.name)/'clock.c'
+        probe.write_text('#include <stdint.h>\nstatic uint64_t n=1700000000,space=UINT64_MAX;\nuint64_t fs_test_now(void){return n;} void fs_set_now(uint64_t v){n=v;}\nuint64_t fs_test_available_bytes(void){return space;} void fs_set_free(uint64_t v){space=v;}\n')
+        cls.lib=build(Path(t.name)/'core.so',['-DFEATHER_SNAPSHOT_TEST_CLOCK','-DFEATHER_SNAPSHOT_TEST_CAPACITY',str(probe)])
+        cls.lib.fs_set_now.argtypes=cls.lib.fs_set_free.argtypes=[U]
+        cls.lib.fs_snapshot_import_checkpoint_enable.argtypes=[P,P,U,C.c_uint32]
+        cls.lib.fs_snapshot_import_resume_member.argtypes=[P,U,C.c_uint32,C.POINTER(C.c_int)]
+        cls.lib.fs_snapshot_checkpoint_info.argtypes=[C.c_char_p,P,C.POINTER(U)]
+        cls.lib.fs_snapshot_checkpoint_discard.argtypes=[C.c_char_p,C.c_char_p]
         cls.lib.fs_snapshot_import_sink.argtypes=[];cls.lib.fs_snapshot_import_sink.restype=C.POINTER(Sink)
         cls.lib.fs_snapshot_import_begin.argtypes=[C.c_char_p,C.c_char_p,U,U,C.c_int,P,P,P,C.POINTER(P)]
         cls.lib.fs_snapshot_import_abort.argtypes=[C.POINTER(P)]
         cls.lib.fs_snapshot_import_commit.argtypes=[C.POINTER(P),C.POINTER(Stats)]
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=Path(t.name);self.db=self.root/'store'
+        self.lib.fs_set_now(1700000000);self.lib.fs_set_free((1<<64)-1)
     def test_direct_cross_package_delta_without_source_tree(self):
         original=os.urandom(BLOCK);info=b'own synthetic metadata';a,b=new(),new()
         for version,payload,name in [(a,original,'One'),(b,b'X'+original[1:-1]+b'Z','Two')]:
@@ -109,6 +119,66 @@ class ImportSink(unittest.TestCase):
         _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),33)
         self.assertTrue((self.db/'.stage').exists());self.assertFalse((self.db/v).exists())
         call(self.lib,GC,self.db);self.assertFalse(list((self.db/'objects').glob('*/*')))
+    def checkpoint_info(self):
+        token=C.create_string_buffer(65);size=U()
+        rc=self.lib.fs_snapshot_checkpoint_info(bytes(self.db),token,C.byref(size))
+        return rc,token.value,size.value
+    def checkpoint_job(self,data,key,crc,expected_hit=0):
+        w=Writer(self.lib,self.db,new(),len(data)+1,3);self.addCleanup(w.abort)
+        self.assertEqual(self.lib.fs_snapshot_import_checkpoint_enable(w.tx,key,123456,1),0)
+        self.assertEqual(w.dir('A.app'),0);self.assertEqual(w.beginfile('A.app/Big',len(data)),0)
+        hit=C.c_int()
+        rc=self.lib.fs_snapshot_import_resume_member(w.tx,2,crc,C.byref(hit))
+        self.assertEqual(hit.value,expected_hit);return w,rc
+    def checkpoint_crash(self,data,key,crc):
+        pid=os.fork()
+        if not pid:
+            try:
+                w,rc=self.checkpoint_job(data,key,crc);assert rc==0 and w.data(data)==0 and w.sink.end(w.tx)==0
+            except BaseException:os._exit(1)
+            os._exit(44)
+        _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),44)
+        self.assertTrue((self.db/'.resume-v1'/'receipt').is_file())
+        call(self.lib,GC,self.db) # previous process is gone: time for a different writer/GC
+    def test_checkpoint_generation_locks_retention_and_targeted_reclamation(self):
+        data=os.urandom(BLOCK)*8;key=hashlib.sha256(b'test source fingerprint').digest();crc=zlib.crc32(data)
+        old=None
+        for retire in ('manual','expiry','low_space'):
+            self.lib.fs_set_now(1700000000);self.lib.fs_set_free((1<<64)-1)
+            self.checkpoint_crash(data,key,crc)
+            rc,token,sz=self.checkpoint_info();self.assertEqual((rc,len(token),sz),(0,64,len(data)))
+            if old:self.assertNotEqual(token,old)
+            old=token
+            self.assertEqual(self.lib.fs_snapshot_checkpoint_discard(bytes(self.db),b'0'*64),errno.ESTALE)
+            if retire=='manual':
+                other=Writer(self.lib,self.db,new(),1,2)
+                try:
+                    self.assertEqual(self.checkpoint_info()[0],errno.EBUSY)
+                    self.assertEqual(self.lib.fs_snapshot_checkpoint_discard(bytes(self.db),token),errno.EBUSY)
+                finally:self.assertEqual(other.abort(),0)
+                self.assertEqual(self.lib.fs_snapshot_checkpoint_discard(bytes(self.db),token),0)
+            elif retire=='expiry':self.lib.fs_set_now(1700000000+86400)
+            else:self.lib.fs_set_free(36*BLOCK)
+            self.assertEqual(self.checkpoint_info(),(0,b'',0))
+            self.assertFalse(list((self.db/'objects').glob('*/*'))) # not accumulating discarded copies
+    def test_checkpoint_crc_mode_and_corruption_are_not_trusted(self):
+        data=os.urandom(BLOCK)*8;key=hashlib.sha256(b'test source fingerprint').digest();crc=zlib.crc32(data)
+        w,rc=self.checkpoint_job(data,key,crc^1);self.assertEqual(rc,0)
+        self.assertEqual(w.data(data),0);self.assertEqual(w.sink.end(w.tx),errno.EBADMSG)
+        self.assertEqual(w.abort(),0);self.assertFalse((self.db/'.resume-v1').exists())
+        self.checkpoint_crash(data,key,crc)
+        # Same original hash/size/schema but producer using different entry CRC:
+        # cannot silently accept the cached member, and normal abort clears it.
+        w,rc=self.checkpoint_job(data,key,crc^1);self.assertEqual(rc,errno.EBADMSG);self.assertEqual(w.abort(),0)
+        self.assertEqual(self.checkpoint_info(),(0,b'',0))
+        self.checkpoint_crash(data,key,crc)
+        obj=next((self.db/'objects').glob('*/*'));obj.chmod(0o600)
+        with obj.open('r+b') as f:
+            x=f.read(1);f.seek(0);f.write(bytes([x[0]^1]))
+        obj.chmod(0o400)
+        w,rc=self.checkpoint_job(data,key,crc);self.assertNotEqual(rc,0)
+        self.assertNotEqual(w.commit()[0],0);self.assertTrue(obj.exists()) # no deletion of damaged canonical data
+        self.assertFalse(any(len(p.name)==36 for p in self.db.iterdir()))
     def test_directory_descriptor_selects_the_original_child(self):
         parent=self.root/'library';parent.mkdir();app=parent/'A.app';app.mkdir();(app/'Info.plist').write_bytes(b'pinned')
         d=os.open(parent,os.O_RDONLY|os.O_DIRECTORY)

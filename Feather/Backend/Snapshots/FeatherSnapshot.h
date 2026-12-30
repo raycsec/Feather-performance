@@ -45,6 +45,11 @@ int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *
  * subset of verified orphans already removed; live references are untouched. */
 int fs_snapshot_gc_preview(const char *store,int (*cancelled)(void *),void *context,uint64_t *count,uint64_t *allocated);
 int fs_snapshot_gc_collect(const char *store,int (*cancelled)(void *),void *context,uint64_t *count,uint64_t *allocated);
+/* Explicit checkpoint inspection/cleanup. Never follows a source URL. Busy
+ * active work returns EBUSY, replaced token ESTALE. No checkpoint => empty
+ * token/zero bytes. pinned_logical is NOT extra or reclaimable allocation. */
+int fs_snapshot_checkpoint_info(const char *store,char token[65],uint64_t *pinned_logical);
+int fs_snapshot_checkpoint_discard(const char *store,const char *expected_token);
 /* Bounded metadata read under one shared lease. No payload scans.
  * added_known=0 for pre-summary format; added is historical insertion,
  * not exclusive or necessarily reclaimable physical storage. */

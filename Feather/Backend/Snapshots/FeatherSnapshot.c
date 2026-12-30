@@ -54,7 +54,7 @@ typedef struct {
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
     void *catalog_ctx; Hash body_hash; int hashing_body;
     FILE *mf,*audit; Hash mh; uint64_t total,manifest_written; size_t loaded_n,path_len;
-    Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32]; char path[(DEPTH+2)*256];
+    Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32],written_block_sha[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
 static int running(Job *j){return !j->err&&(!(j->cancel&&j->cancel(j->ctx))||fail(j,ECANCELED));}

@@ -4,15 +4,18 @@
 #include "FSSnapshotImport.h"
 enum { FI_MAX_ENTRIES=1000000, FI_PATH=4096 };
 typedef struct {size_t plen;char last[256];} FIFrame;
+typedef struct FIResume FIResume;
 struct FSSnapshotImport {
     Job *j;FSSnapshotStats stats;uint64_t expected;
     FIFrame dirs[DEPTH+1];unsigned depth;
     char uuid[37],app[256],active_path[FI_PATH];int info;
     int proto[2];Meta defaults[2];
+    FIResume *cp;char leaf[256];uint32_t entry_mode;int64_t entry_mtime;uint64_t entry_size;
     Hash file_hash;uint64_t remaining;size_t buffered;int file,plan_started;
 };
 static const char *const prototype_name[2]={"import-template-file","import-template-dir"};
 static int import_errno(Job *j,int err){fail(j,err);return j->err;}
+#include "FSSnapshotCheckpoint.h"
 static int fi_make_templates(FSSnapshotImport *t){
     Job *j=t->j;
     for(int i=0;i<2;i++){
@@ -83,6 +86,7 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
         // This version is only usable if the root Info.plist can be projected.
         if(t->depth==1&&!strcmp(name,"Info.plist")){if(!size||size>4*1024*1024)return import_errno(j,EFBIG);t->info=1;}
         if(!u64(j,&size))return j->err;
+        if(t->cp){strcpy(t->leaf,leaf);t->entry_mode=mode;t->entry_mtime=mtime;t->entry_size=size;t->cp->tracking=0;t->cp->offered=0;}
         t->file=1;t->remaining=size;t->buffered=0;hinit(&t->file_hash);
     }
     t->stats.entries++;return 0;
@@ -90,7 +94,13 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
 static int fi_flush(FSSnapshotImport *t){
     if(!t->buffered)return 0;
     size_t n=t->buffered;t->buffered=0;
-    return save_block(t->j,n)&&report(t->j,n)?0:t->j->err;
+    if(!save_block(t->j,n)||!report(t->j,n))return t->j->err;
+    if(t->cp&&t->cp->tracking){
+        FIResume *c=t->cp;if(c->blocks>=CP_MAX_BLOCKS)return import_errno(t->j,EOVERFLOW);
+        memcpy(c->rec.keys[c->blocks++],t->j->written_block_sha,32);
+        c->actual_crc=(uint32_t)crc32(c->actual_crc,t->j->original,(uInt)n);
+    }
+    return 0;
 }
 static int fi_bytes(void *ctx,const void *buffer,size_t n){
     FSSnapshotImport *t=ctx;if(!t)return EINVAL;Job *j=t->j;
@@ -108,7 +118,8 @@ static int fi_file_end(void *ctx){
     if(!t->file||t->remaining)return import_errno(j,EBADMSG);
     if(fi_flush(t))return j->err;
     Byte h[32];hend(&t->file_hash,h);if(!raw(j,h,32))return j->err;
-    t->file=0;return 0;
+    t->file=0;
+    return t->cp&&t->cp->tracking?cp_seal(t,h):0;
 }
 const FSSnapshotSink *fs_snapshot_import_sink(void){
     static const FSSnapshotSink sink={fi_entry,fi_bytes,fi_file_end};return &sink;
@@ -131,7 +142,11 @@ int fs_snapshot_import_abort(FSSnapshotImport **owner){
     FSSnapshotImport *t=*owner;*owner=NULL;if(!t)return 0;
     (void)fi_drop_templates(t);Job *j=t->j;close_stream(j);
     // No directory cleanup until job_open actually acquired the store writer lock.
-    int e=(t->plan_started&&!reap_stage(j))?(errno?errno:EIO):0;(void)job_close(j);free(t);return e;
+    // A normal cancel/error is an abort, never a scheduling request. Only
+    // abrupt process loss (no abort) leaves a completed checkpoint.
+    int e=(t->plan_started&&!reap_stage(j))?(errno?errno:EIO):0;
+    int cp_e=t->cp&&t->cp->owned?cp_remove(j,CP_READY,t->cp->rec.seal):0;
+    (void)job_close(j);free(t->cp);free(t);return e?e:cp_e;
 }
 int fs_snapshot_import_commit(FSSnapshotImport **owner,FSSnapshotStats *s){
     if(!owner||!*owner)return EINVAL;
@@ -142,7 +157,10 @@ int fs_snapshot_import_commit(FSSnapshotImport **owner,FSSnapshotStats *s){
     int e=fi_drop_templates(t);if(e)fail(j,e);
     if(!j->err)(void)stage_commit(j,t->uuid,t->app);
     if(j->err){e=j->err;(void)fs_snapshot_import_abort(owner);return e;}
-    *s=t->stats;*owner=NULL;job_close(j);free(t);return 0;
+    // A committed version now owns all live references. Checkpoint cleanup is
+    // best effort *after* genuine commit; never turn success into data loss.
+    if(t->cp&&t->cp->owned)(void)cp_remove(j,CP_READY,t->cp->rec.seal);
+    *s=t->stats;*owner=NULL;job_close(j);free(t->cp);free(t);return 0;
 }
 
 int fs_snapshot_capture_at(const char *store,const char *uuid,int parent_fd,const char *name,int policy,

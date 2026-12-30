@@ -107,6 +107,30 @@ struct BundleSnapshots: Sendable {
         }
         return try await withTaskCancellationHandler(operation: { try await job.value }, onCancel: { probe.stop() })
     }
+    /// Explicit maintenance, nonblocking when another operation owns the store.
+    /// Retires an expired slot; bytes describe logical coverage, not allocation.
+    func memberCheckpoint() async throws -> (token: String, pinnedBytes: UInt64)? {
+        try Task.checkCancellation()
+        let path = root.path
+        return try await Task.detached(priority: .utility) { () throws -> (String, UInt64)? in
+            var token = [CChar](repeating: 0, count: 65)
+            var covered: UInt64 = 0
+            let rc = fs_snapshot_checkpoint_info(path, &token, &covered)
+            guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
+            guard covered != 0 else { return nil }
+            let value = token.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
+            return (value, covered)
+        }.value
+    }
+    /// The confirmation is bound to the generation inspected by the user.
+    func discardMemberCheckpoint(expected: String) async throws {
+        try Task.checkCancellation()
+        let path = root.path
+        try await Task.detached(priority: .utility) {
+            let rc = fs_snapshot_checkpoint_discard(path, expected)
+            guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
+        }.value
+    }
     private final class SummaryCollector: @unchecked Sendable {
         // Only the synchronous visitor on the detached operation's one thread touches rows.
         var rows: [UUID: BundleStorageSummary] = [:]

@@ -26,6 +26,16 @@ int fs_snapshot_import_begin(const char *store,const char *uuid,uint64_t logical
  * Each end_file MUST follow a successful source CRC + declared length check.
  * Errors stick; once an event is rejected the transaction can never publish. */
 const FSSnapshotSink *fs_snapshot_import_sink(void);
+/* Optional single complete-member restart. Bind only a complete SHA-256 of
+ * the SAME unchanged pinned original. For schema=1 call resume_member AFTER
+ * each F entry (including small/empty ones), before reading its payload.
+ * ordinal is the 1-based normalized DFS entry count INCLUDING all directories.
+ * The producer must verify current central entry metadata/source identity.
+ * restored=1: this exact member was already verified through end_file by CAS;
+ * do not inflate or end it again. 0: ordinary full inflate/CRC/end_file.
+ * Only the first economical, simple-recipe member can occupy the global slot. */
+int fs_snapshot_import_checkpoint_enable(FSSnapshotImport *tx,const uint8_t source_sha256[32],uint64_t original_size,uint32_t plan_schema);
+int fs_snapshot_import_resume_member(FSSnapshotImport *tx,uint64_t ordinal,uint32_t crc,int *restored);
 /* Only commit after the producer's ENTIRE plan, member CRCs and pinned input
  * identity were verified. Commit/abort both consume *tx and set it to NULL.
  * A final sync failure has uncertain publication outcome: reconcile the private

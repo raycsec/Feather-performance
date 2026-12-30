@@ -6,12 +6,19 @@ static int gc_directory(Job *j,int fd,dev_t dev){
     struct stat st;if(fstat(fd,&st))return fail(j,errno);
     return (S_ISDIR(st.st_mode)&&st.st_uid==geteuid()&&st.st_dev==dev&&(st.st_mode&07777)==0700)||fail(j,EBADMSG);
 }
-static int gc_versions(Job *j){
+static int gc_versions(Job *j,int skip_leased_stage){
     DIR *d=list(j->root);if(!d)return fail(j,errno);
     int ok=1;while(ok&&running(j)){
         struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}
         const char *n=v->d_name;
         if(!strcmp(n,"objects")||!strcmp(n,"hints"))continue;
+        // A checkpoint pins only canonical inodes. Like an external hard link
+        // it cannot make an object single-link/reclaimable. Never sweep inside.
+        if(!strcmp(n,".resume-v1")||!strcmp(n,".resume-build-v1")){
+            int f=openat(j->root,n,DF);if(f<0){ok=fail(j,errno);break;}
+            struct stat st;ok=!fstat(j->root,&st)&&gc_directory(j,f,st.st_dev);close(f);if(!ok)fail(j,EBADMSG);continue;
+        }
+        if(skip_leased_stage&&!strcmp(n,".stage"))continue;
         if(!strcmp(n,".stage")||!strcmp(n,".trash")){ok=fail(j,EBUSY);break;}
         if(!uuid_ok(n)){ok=fail(j,EBADMSG);break;}
         memset(j->s,0,sizeof(*j->s));ok=one_version(j,n,NULL);
@@ -80,7 +87,7 @@ static int gc_sweep(Job *j,int apply,uint64_t *count,uint64_t *bytes){
     struct stat s;if(fstat(j->root,&s))return fail(j,errno);
     int op=j->op;j->op=FS_GC;
     int ok=gc_directory(j,j->root,s.st_dev)&&gc_directory(j,j->objects,s.st_dev)&&gc_directory(j,j->hints,s.st_dev)&&
-        gc_versions(j)&&gc_hints(j,0)&&gc_objects(j,s.st_dev,0,count,bytes);
+        gc_versions(j,0)&&gc_hints(j,0)&&gc_objects(j,s.st_dev,0,count,bytes);
     // Full-store preflight completed with ZERO unlinks. Rewalk while holding
     // the same exclusive lease and recheck every actual candidate immediately
     // before unlinking. This uses bounded RAM and needs no scratch disk.
