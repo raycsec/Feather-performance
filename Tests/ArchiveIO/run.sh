@@ -23,6 +23,10 @@ for unit in ioapi unzip zip; do
 done
 cc -std=gnu11 -O2 -I"$root/Feather/Utilities/ArchiveIO" \
   "$root/Tests/ArchiveIO/runner.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/runner"
+cc -std=gnu11 -Wall -Wextra -Werror -O2 -I"$root/Feather/Utilities/ArchiveIO" \
+  "$root/Tests/Memory/roundtrip.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/roundtrip"
+mkdir "$work/roundtrip-files"
+"$work/roundtrip" "$work/roundtrip-files"
 if command -v swiftc >/dev/null 2>&1; then
   swift_target=""
   if [ "$(uname -s)" = Darwin ]; then swift_target="-target $(uname -m)-apple-macosx13.0"; fi
