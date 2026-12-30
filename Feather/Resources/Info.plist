@@ -36,6 +36,12 @@
 				<string>thewonderofyou.Feather.tipa</string>
 			</array>
 		</dict>
+        <dict>
+            <key>CFBundleTypeName</key><string>Inspect a selected archive</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key><array><string>public.zip-archive</string><string>public.data</string></array>
+        </dict>
 	</array>
 	<key>CFBundleIcons</key>
 	<dict>

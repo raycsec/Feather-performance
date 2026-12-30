@@ -81,13 +81,11 @@ struct FeatherApp: App {
 					]
 				)
 			}
-		} else {
-			if url.pathExtension == "ipa" || url.pathExtension == "tipa" {
-				FR.handlePackageFile(url) { _ in }
-
-				return
-			}
-		}
+        } else if url.isFileURL {
+            ExternalDocumentRouter.route([url], accepted: { selected in
+                FR.handlePackageFile(selected) { _ in }
+            })
+        }
 	}
 }
 
@@ -122,7 +120,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 			}()
 			let dataCache = try? DataCache(name: "thewonderofyou.Feather.datacache") // disk cache
 			let imageCache = Nuke.ImageCache() // memory cache
-			dataCache?.sizeLimit = 500 * 1024 * 1024
+			dataCache?.sizeLimit = NetworkImageBudget.limit
 			imageCache.costLimit = 100 * 1024 * 1024
 			$0.dataCache = dataCache
 			$0.imageCache = imageCache

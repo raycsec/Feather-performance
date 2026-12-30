@@ -1,0 +1,246 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "document.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot import this file"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法导入此文件"
+          }
+        }
+      }
+    },
+    "document.appArchive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App archive layout found. Signature and device compatibility are not verified."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已识别应用归档结构；尚未验证签名或设备兼容性。"
+          }
+        }
+      }
+    },
+    "document.zip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a ZIP archive, not an app archive. Choose an IPA containing an app and its Info.plist."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是普通 ZIP，不是应用归档。请选择包含应用及其 Info.plist 的 IPA。"
+          }
+        }
+      }
+    },
+    "document.plist": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a property list, not an app. Use its intended settings page."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是属性列表，不是应用。请前往对应的设置页面。"
+          }
+        }
+      }
+    },
+    "document.certificate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a public certificate, not an app archive. Review signing materials in Settings → Certificates."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是公钥证书，不是应用归档。请前往“设置 → 证书”核对签名材料。"
+          }
+        }
+      }
+    },
+    "document.publicKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a public key, not an IPA or a signing identity. It was not imported."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是公钥，不是 IPA 或签名身份，未导入。"
+          }
+        }
+      }
+    },
+    "document.pkcs12": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a PKCS#12 container. Use Settings → Certificates; no password was attempted and nothing was imported."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是 PKCS#12 容器。请使用“设置 → 证书”；未尝试密码，也未导入文件。"
+          }
+        }
+      }
+    },
+    "document.profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This looks like a provisioning profile, not an app. Use Settings → Certificates. Apple trust was not checked."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这看起来是描述文件，不是应用。请使用“设置 → 证书”；尚未检查 Apple 信任。"
+          }
+        }
+      }
+    },
+    "document.privateMaterial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This appears to be private key material. Keep it private; it cannot enter the app library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这看起来是私钥材料。请妥善保管，不能导入应用库。"
+          }
+        }
+      }
+    },
+    "document.unknown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The contents do not identify a supported app archive. Renaming it does not change its type."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未从内容识别出受支持的应用归档。修改扩展名不会改变文件类型。"
+          }
+        }
+      }
+    },
+    "document.damaged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The container or app metadata is damaged or incomplete. Re-export a complete copy from its source."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "容器或应用元数据损坏或不完整。请从来源重新导出完整副本。"
+          }
+        }
+      }
+    },
+    "document.ambiguous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file contains conflicting container or app layouts. Choose an archive containing exactly one app."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "容器或应用布局存在歧义。请选择仅包含一个应用的归档。"
+          }
+        }
+      }
+    },
+    "document.limited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspection reached a supported limit or found an unsupported archive. Choose fewer items or re-export a standard ZIP/IPA."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超出识别限制或为不支持的归档。请减少选择的文件，或重新导出标准 ZIP/IPA。"
+          }
+        }
+      }
+    },
+    "document.unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file changed, was disconnected, or is not readable. Select the current local file again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件已变化、设备已断开，或文件不可读。请重新选择当前本地文件。"
+          }
+        }
+      }
+    },
+    "document.cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspection was cancelled. No file was imported."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消识别。未导入文件。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

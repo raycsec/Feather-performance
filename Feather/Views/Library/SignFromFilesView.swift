@@ -40,6 +40,8 @@ struct SignFromFilesView: View {
     @ObservedObject private var jobs=JobCenter.shared
     @State var routeID:UUID?
     let followUp:(LibraryFollowUp)->Void
+    @State private var recognition: Task<Void,Never>?
+    @State private var recognitionID: UUID?
     @State private var picking=false
     @State private var message:String?
     var body:some View {
@@ -55,8 +57,8 @@ struct SignFromFilesView: View {
                         if r.phase == .needsFile { choose }
                         if [.chooseIdentity,.reviewAndConfirm].contains(r.phase),let input=r.importedID {
                             let candidate=ImportInspection.hasHint(input.uuidString)
+                            LibraryEvidenceView(uuid: input.uuidString)
                             if candidate {
-                                Text(.localized("No signature has been verified yet. Install without changing the app, or explicitly re-sign with your own identity. iOS makes the final verification."))
                                 Button(.localized("Install with existing signature")) {
                                     do {
                                         try routes.existing(r.id,imported:input)
@@ -111,13 +113,14 @@ struct SignFromFilesView: View {
             .navigationTitle(.localized("Sign from Files"))
             .toolbar { ToolbarItem(placement:.cancellationAction) { Button(.localized("Close")) { dismiss() } } }
             .onAppear { routes.refresh() }
+            .onDisappear { recognitionID=nil; recognition?.cancel(); recognition=nil }
             #if targetEnvironment(macCatalyst)
-            .fileImporter(isPresented:$picking,allowedContentTypes:[.ipa,.tipa]) { result in
+            .fileImporter(isPresented:$picking,allowedContentTypes:ExternalDocumentRouter.selectionTypes) { result in
                 if case .success(let file)=result { read(file) }
             }
             #else
             .sheet(isPresented:$picking) {
-                FileImporterRepresentableView(allowedContentTypes:[.ipa,.tipa],asCopy:false) { urls in
+                FileImporterRepresentableView(allowedContentTypes:ExternalDocumentRouter.selectionTypes,asCopy:false) { urls in
                     picking=false; if let file=urls.first { read(file) }
                 }.ignoresSafeArea()
             }
@@ -128,7 +131,14 @@ struct SignFromFilesView: View {
         Button(.localized("Choose IPA or TIPA"),systemImage:"folder") { picking=true }
     }
     private func read(_ file:URL) {
-        do { routeID=try routes.importFile(file,resuming:routeID);message=nil } catch { failed() }
+        recognition?.cancel()
+        let selection=UUID(); recognitionID=selection
+        recognition=ExternalDocumentRouter.route([file], accepted: { selected in
+            guard recognitionID==selection else {return}; recognitionID=nil
+            do { routeID=try routes.importFile(selected,resuming:routeID);message=nil } catch { failed() }
+        }, rejected: { reason in
+            guard recognitionID==selection else {return}; recognitionID=nil; message=reason
+        })
     }
     private func failed() { message=RouteWords.text("The route could not be updated. Check storage and remaining routes, then try again.") }
     private func finish(_ next:LibraryFollowUp) { followUp(next);dismiss() }

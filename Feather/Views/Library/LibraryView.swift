@@ -223,30 +223,22 @@ struct LibraryView: View {
 			#if targetEnvironment(macCatalyst)
 			.fileImporter(
 				isPresented: $_isImportingPresenting,
-				allowedContentTypes: [.ipa, .tipa],
+				allowedContentTypes: ExternalDocumentRouter.selectionTypes,
 				allowsMultipleSelection: true
 			) { result in
 				guard let urls = try? result.get() else { return }
-				for url in urls {
-					let id = "FeatherManualDownload_\(UUID().uuidString)"
-					let dl = downloadManager.startArchive(from: url, id: id)
-					try? downloadManager.handlePachageFile(url: url, dl: dl)
-				}
+				routePicked(urls)
 			}
 			#else
 			.sheet(isPresented: $_isImportingPresenting) {
 				FileImporterRepresentableView(
-					allowedContentTypes:  [.ipa, .tipa],
+					allowedContentTypes: ExternalDocumentRouter.selectionTypes,
 					allowsMultipleSelection: true,
 					asCopy: false,
 					onDocumentsPicked: { urls in
 						guard !urls.isEmpty else { return }
 						
-						for url in urls {
-							let id = "FeatherManualDownload_\(UUID().uuidString)"
-							let dl = downloadManager.startArchive(from: url, id: id)
-							try? downloadManager.handlePachageFile(url: url, dl: dl)
-						}
+						routePicked(urls)
 					}
 				)
 				.ignoresSafeArea()
@@ -298,6 +290,13 @@ extension LibraryView {
 		})
 	}
 
+    private func routePicked(_ urls:[URL]) {
+        ExternalDocumentRouter.route(urls, accepted: { url in
+            let id = "FeatherManualDownload_\(UUID().uuidString)"
+            let dl = downloadManager.startArchive(from:url,id:id)
+            try? downloadManager.handlePachageFile(url:url,dl:dl)
+        })
+    }
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(.localized("Sign from Files"), systemImage: "signature") {

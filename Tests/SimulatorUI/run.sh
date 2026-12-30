@@ -31,7 +31,7 @@ bundle="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plis
 xcrun simctl install "$device" "$app"
 container="$(xcrun simctl get_app_container "$device" "$bundle" data)"
 [[ -d "$container/Documents" ]]
-fixture="$container/Documents/Feather CI Document.ipa"
+fixture="$container/Documents/Feather CI Document.ZIP"
 python3 -B - "$fixture" <<'PY'
 import pathlib,plistlib,sys,zipfile
 dest=pathlib.Path(sys.argv[1])
