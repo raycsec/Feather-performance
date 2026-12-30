@@ -1,6 +1,83 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+      "Adaptive (content-aware)" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "自适应（按内容选择）"
+            }
+          }
+        }
+      },
+      "This setting controls exported IPA files, not the library on this device." : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "此设置仅控制导出的 IPA 文件，不影响此设备上的资料库。"
+            }
+          }
+        }
+      },
+      "Fastest writes" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "优先写入速度"
+            }
+          }
+        }
+      },
+      "Balanced storage" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "平衡存储与速度"
+            }
+          }
+        }
+      },
+      "Prefer smaller storage" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "优先节省空间"
+            }
+          }
+        }
+      },
+      "New library data" : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "新增资料库存储方式"
+            }
+          }
+        }
+      },
+      "Identical data is reused in every mode. Fastest writes stores new data without compression. Balanced compresses obvious repeats; smaller storage also tests other promising data. Changes do not rewrite your library. Power and memory limits take priority." : {
+        "extractionState" : "manual",
+        "localizations" : {
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "所有模式都会复用相同数据。优先写入速度不压缩新增数据；平衡模式压缩明显重复的内容；优先节省空间会尝试更多有压缩潜力的内容。更改设置不会重写已有资料库，电量和内存限制优先。"
+            }
+          }
+        }
+      },
     "Storage management" : {
       "extractionState" : "manual",
       "localizations" : {
