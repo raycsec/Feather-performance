@@ -167,18 +167,20 @@ extension ResetView {
 		Storage.shared.clearContext(request: AltSource.fetchRequest())
 	}
 	
-	static func deleteSignedApps() {
-		Storage.shared.deleteSourceMetadata(kind: .signed)
-		Storage.shared.clearContext(request: Signed.fetchRequest())
-		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.signed)
-	}
-	
-	static func deleteImportedApps() {
-		Storage.shared.deleteSourceMetadata(kind: .imported)
-		Storage.shared.clearContext(request: Imported.fetchRequest())
-		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.unsigned)
-	}
-	
+    static func deleteSignedApps() {
+        let storage = Storage.shared
+        // Explicit reset still uses per-version reference removal; it must not
+        // bulk-remove directories containing unrelated or currently leased objects.
+        do { for item in try storage.context.fetch(Signed.fetchRequest()) { storage.deleteApp(for: item) } }
+        catch { return }
+    }
+
+    static func deleteImportedApps() {
+        let storage = Storage.shared
+        do { for item in try storage.context.fetch(Imported.fetchRequest()) { storage.deleteApp(for: item) } }
+        catch { return }
+    }
+
 	static func resetCertificates(resetAll: Bool = false) {
 		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
 		do {
