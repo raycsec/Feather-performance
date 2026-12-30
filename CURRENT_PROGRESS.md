@@ -1,6 +1,6 @@
 # Feather Performance · 当前进度
 
-**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均因托管容量未获机器；同源 Intel 模拟器补验正在运行，真机未测。**
+**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均因托管容量未获机器；首轮 Intel 模拟器补验未通过：合成 ZIP 在文档识别入口被拒绝。正在区分输入交付和应用行为，真机未测。**
 
 [构建与完整日志](https://github.com/raycsec/Feather-performance/actions/runs/52827007544) · [GitHub Actions 制品](https://github.com/raycsec/Feather-performance/actions/runs/52827007544/artifacts/18274206600)（有保留期限、可能需要登录） · [本次验证报告](Docs/build-evidence/0712d370-unsigned.json)。源 `0712d370f740d69ec30161568021c45919ff496d`，Xcode 26.3 / iPhoneOS 26.2，包内版本/构建号为上游源码中的 2.10.0。IPA 自身 15,105,940 B、SHA-256 `570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01`。提取同次制品后独立检查 128 个成员 CRC、主程序/Widget 扩展/OpenSSL arm64、0 个签名 load command、0 个签名信封和 0 个 profile。该包不能直接安装到普通 iPhone；需要适合目标设备和扩展的合法签名。
 
@@ -56,3 +56,5 @@
 ### 同源模拟器补验（设备 IPA 不变）
 - 原 ARM 模拟器作业两次均未取得托管机器：第一次与仅重试该作业的第二次都为零步骤，GitHub 明确注明 arm64 capacity。没有把排队、取消或 Linux 测试记作 ARM UI 通过。
 - 另发起[标准 Intel 模拟器补充作业](https://github.com/raycsec/Feather-performance/actions/runs/52837457268)。验证配置来自 `4136e1f`，应用、项目、两个 XCTest、原始设备 IPA 与源 SHA 仍严格固定 `0712d37`，仅读取该已核验的公开 artifact ID 18274206600。该作业只构建模拟器应用，不重新产出或签名设备包；若成功，只上传四张约定的合成截图和验证报告。是否通过以该独立作业实际结论为准。
+
+- 首次 Intel 补验已实际构建并启动模拟器应用，经过设置选择、重启和 Library 页面；打开合成只读 ZIP 后，应用发出“Cannot import this file”提示，系统测试默认点击 OK 后未出现库条目。45m31s 的作业失败、没有发布四张验证截图；第二个使用真实 IPA 的中文场景未执行。冻结源的生产识别器与导入/兼容回退在相同 66,699 B fixture 上通过本地逐字节复核；该结果不等于失败的 iOS 入口已通过。正对测试发送方可读文件/实际容器与真实提示分类作一次有界诊断，不改变已验证的设备 IPA。

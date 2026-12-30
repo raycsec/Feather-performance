@@ -1,0 +1,473 @@
+--- a/Tests/SimulatorUI/FeatherSmoke.swift
++++ b/Tests/SimulatorUI/FeatherSmoke.swift
+@@ -8,6 +8,80 @@
+         app = XCUIApplication()
+         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+     }
++
++    private struct Fixture: Decodable { let name, sha256: String; let bytes: Int64 }
++    private struct Reply: Decodable { let step, nonce, path, sha256: String; let readOnly: Bool; let bytes: Int64 }
++    private enum FixtureError: Error { case invalidContract, rendezvousFailed, timedOut }
++
++    // A sandbox-safe channel under the XCTest RUNNER'S Documents, not an AUT launch
++    // hook. Only fixed rounds and a per-case nonce. simctl resolves the current AUT
++    // after launch and verifies the fixture's exact read-only bytes before replying.
++    private func fixtureURL(_ step: String, _ key: String) throws -> URL {
++        let env = ProcessInfo.processInfo.environment
++        guard let nonce = env["FEATHER_SMOKE_NONCE"], UUID(uuidString: nonce) != nil,
++              let raw = env["FEATHER_SMOKE_FIXTURES"],
++              let all = try? JSONDecoder().decode([String:Fixture].self, from: Data(raw.utf8)),
++              let expected = all[key], expected.bytes > 0, !expected.name.contains("/"),
++              let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
++            throw FixtureError.invalidContract
++        }
++        let stem = "feather-ci-" + nonce + "-" + step
++        let reply = folder.appendingPathComponent(stem + ".json")
++        do {
++            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
++            try Data("ready".utf8).write(to: folder.appendingPathComponent(stem + ".req"), options: .atomic)
++        } catch { throw FixtureError.rendezvousFailed }
++        let until = ProcessInfo.processInfo.systemUptime + 35
++        while ProcessInfo.processInfo.systemUptime < until {
++            if FileManager.default.fileExists(atPath: reply.path) {
++                guard let data = try? Data(contentsOf: reply), data.count <= 8192,
++                      let ack = try? JSONDecoder().decode(Reply.self, from: data), ack.readOnly,
++                      ack.nonce == nonce, ack.step == step, ack.sha256 == expected.sha256, ack.bytes == expected.bytes
++                else { throw FixtureError.rendezvousFailed }
++                let url = URL(fileURLWithPath: ack.path)
++                guard url.lastPathComponent == expected.name, url.deletingLastPathComponent().lastPathComponent == "Documents"
++                else { throw FixtureError.invalidContract }
++                return url
++            }
++            Thread.sleep(forTimeInterval: 0.12)
++        }
++        throw FixtureError.timedOut
++    }
++
++    // Capture this specific guidance before any tab tap can let the default
++    // interruption handler silently swallow it. Never print an arbitrary alert.
++    private func openExpectedArchive(_ key: String, library: String) throws {
++        let raw = try XCTUnwrap(ProcessInfo.processInfo.environment["FEATHER_SMOKE_ROUTE_LABELS"])
++        let choices = try JSONDecoder().decode([String:String].self, from: Data(raw.utf8))
++        func refusal(_ alert: XCUIElement) -> String? {
++            guard alert.exists, choices[alert.label] == "document.title" else { return nil }
++            return alert.staticTexts.allElementsBoundByIndex.map(\.label)
++                .compactMap { choices[$0] }.first { $0 != "document.title" } ?? "document.unmapped"
++        }
++        var interrupted: String?
++        let token = addUIInterruptionMonitor(withDescription:"Report an unexpected document refusal") { alert in
++            guard let code = refusal(alert) else { return false }
++            interrupted = code
++            // One affirmative acknowledgement, never an approval dialog.
++            guard alert.buttons.count == 1 else { return false }
++            alert.buttons.firstMatch.tap()
++            return true
++        }
++        defer { removeUIInterruptionMonitor(token) }
++        app.open(try fixtureURL("open", key))
++        let earlyRefusal = interrupted ?? refusal(app.alerts.firstMatch)
++        do { _ = try fixtureURL("post", key) }
++        catch {
++            if let code = earlyRefusal ?? refusal(app.alerts.firstMatch) {
++                XCTFail("Production preflight refused input: " + code + "; post-open fixture verification also failed")
++                return
++            }
++            throw error
++        }
++        if let code = earlyRefusal ?? refusal(app.alerts.firstMatch) { XCTFail("Production preflight refused input: " + code); return }
++        tapTab(library)
++        if let code = interrupted ?? refusal(app.alerts.firstMatch) { XCTFail("Production preflight refused input: " + code) }
++    }
+     private func shot(_ name: String) {
+         let evidence = XCTAttachment(data: XCUIScreen.main.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
+         evidence.name = name
+@@ -67,19 +141,16 @@
+         XCTAssertTrue(back.isHittable); back.tap()
+     }
+     func testRealLibraryDocumentExportAndHistory() throws {
+-        let path = try XCTUnwrap(ProcessInfo.processInfo.environment["FEATHER_SMOKE_DOCUMENT"])
+-        // This is a test-runner input, NOT a launch argument understood by the app.
+-        let document = URL(fileURLWithPath: path)
+         app.launch()
+         XCTAssertTrue(app.wait(for:.runningForeground,timeout:15))
++        _ = try fixtureURL("start", "FEATHER_SMOKE_DOCUMENT")
+         checkIndependentStorageSettings()
+         tapTab("Library")
+         let importMenu = app.buttons["Import"].firstMatch
+         XCTAssertTrue(importMenu.waitForExistence(timeout:10))
+         shot("01-library")
+         // Public LaunchServices document-open entry (same production onOpenURL as Files).
+-        app.open(document)
+-        tapTab("Library")
++        try openExpectedArchive("FEATHER_SMOKE_DOCUMENT", library: "Library")
+         let fixture = app.descendants(matching: .any).matching(NSPredicate(format:"identifier == %@ AND label CONTAINS %@", "library.item.summary", "CI Local Fixture")).firstMatch
+         XCTAssertTrue(fixture.waitForExistence(timeout:45), "Synthetic document was not imported")
+         let sign = app.buttons["Sign"].firstMatch
+@@ -121,9 +192,6 @@
+         let p = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == YES AND enabled == YES"), object: item)
+         XCTAssertEqual(XCTWaiter.wait(for: [p], timeout: timeout), .completed)
+     }
+-    private func document(_ env: [String: String], _ key: String) throws -> URL {
+-        URL(fileURLWithPath: try XCTUnwrap(env[key]))
+-    }
+     private func launchChinese() {
+         app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+         app.launch()
+@@ -136,19 +204,19 @@
+         let env = ProcessInfo.processInfo.environment
+         let sha = try XCTUnwrap(env["FEATHER_SMOKE_SHA256"])
+         XCTAssertNotNil(sha.range(of: "^[0-9a-f]{64}$", options: .regularExpression))
+-        let archive = try document(env, "FEATHER_SMOKE_FROZEN")
+-        XCTAssertEqual(archive.lastPathComponent, "Frozen-" + String(sha.prefix(12)) + ".ZIP")
+         let bundle = try XCTUnwrap(env["FEATHER_SMOKE_BUNDLE"]), name = try XCTUnwrap(env["FEATHER_SMOKE_NAME"])
+         let lower = try XCTUnwrap(env["FEATHER_SMOKE_MEMBER_MIN"].flatMap(Int.init))
+         // This is intentionally pinned to the same runtime selected by simctl, not host macOS.
+         let os = ProcessInfo.processInfo.operatingSystemVersion
+         XCTAssertEqual(os.majorVersion, 26); XCTAssertEqual(os.minorVersion, 2)
+-        launchChinese(); tapTab("资源库")
++        launchChinese()
++        let archive = try fixtureURL("start", "FEATHER_SMOKE_FROZEN")
++        XCTAssertEqual(archive.lastPathComponent, "Frozen-" + String(sha.prefix(12)) + ".ZIP")
++        tapTab("资源库")
+         let summary = app.descendants(matching: .any).matching(NSPredicate(
+             format:"identifier == %@ AND label CONTAINS %@ AND label CONTAINS %@", "library.item.summary", bundle, name)).firstMatch
+         XCTAssertFalse(summary.exists, "Each scenario must start in a fresh app container")
+-        app.open(archive)
+-        tapTab("资源库")
++        try openExpectedArchive("FEATHER_SMOKE_FROZEN", library: "资源库")
+         XCTAssertTrue(summary.waitForExistence(timeout: 135), "Frozen device artifact never became the expected library row")
+         summary.press(forDuration: 1.1)
+         let info = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", "library.context.info", "显示信息")).firstMatch
+@@ -182,7 +250,8 @@
+ 
+         // Process relaunch confirms a published import, not an in-memory placeholder.
+         app.terminate(); launchChinese(); tapTab("资源库"); XCTAssertTrue(summary.waitForExistence(timeout: 20))
+-        app.open(try document(env,"FEATHER_SMOKE_MULTI"))
++        app.open(try fixtureURL("multi", "FEATHER_SMOKE_MULTI"))
++        _ = try fixtureURL("multiPost", "FEATHER_SMOKE_MULTI")
+         let alert = app.alerts.firstMatch
+         XCTAssertTrue(alert.waitForExistence(timeout: 20))
+         XCTAssertTrue(alert.descendants(matching:.staticText).matching(NSPredicate(format:"label CONTAINS %@", "请选择仅包含一个应用的归档")).firstMatch.exists,
+@@ -195,7 +264,9 @@
+         let allocation = element("storage.measuredAllocation")
+         XCTAssertTrue(allocation.waitForExistence(timeout: 25), "Storage measurements must actually finish")
+         app.terminate(); launchChinese(); tapTab("资源库")
+-        app.open(try document(env,"FEATHER_SMOKE_BAD")); tapTab("设置")
++        app.open(try fixtureURL("bad", "FEATHER_SMOKE_BAD"))
++        _ = try fixtureURL("badPost", "FEATHER_SMOKE_BAD")
++        tapTab("设置")
+         let history = element("settings.jobs"); reveal(history); history.tap()
+         let terminal = element("job.issue.integrityMismatch")
+         XCTAssertTrue(terminal.waitForExistence(timeout: 45), "Wait for actual terminal failure, not a guessed delay")
+--- a/Tests/SimulatorUI/run.sh
++++ b/Tests/SimulatorUI/run.sh
+@@ -32,37 +32,78 @@
+ bundle="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")"
+ runfiles=("$work"/derived/Build/Products/*.xctestrun); [[ "${#runfiles[@]}" == 1 && -f "${runfiles[0]}" ]]
+ run_case() {
+-  local caseName="$1" method="$2" container
++  local caseName="$1" method="$2" container runner nonce cache checker
++  nonce="$(uuidgen)"
++  runner="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$work/derived/Build/Products/Debug-iphonesimulator/FeatherSmoke-Runner.app/Info.plist")"
++  [[ "$bundle" == thewonderofyou.Feather && "$runner" == org.example.feather.ci.Smoke.xctrunner ]]
++  # Remove a preceding failed invocation's app before seeding this separate case.
++  if xcrun simctl get_app_container "$device" "$bundle" data >/dev/null 2>&1; then xcrun simctl uninstall "$device" "$bundle"; fi
+   # Fresh app and preferences for EVERY test; no read of another test's defaults/rows.
+   xcrun simctl install "$device" "$app"
+   container="$(xcrun simctl get_app_container "$device" "$bundle" data)"
+-  python3 -B Tests/SimulatorUI/seed.py "$caseName" "$container" "$work/$caseName.json"
++  cache="$work/$caseName-inputs"
++  mkdir -p "$cache/Documents"
++  python3 -B Tests/SimulatorUI/seed.py "$caseName" "$cache" "$work/$caseName.json"
++  local fixtureArgs=("$caseName" "$device" "$bundle" "$runner" "$container" "$work/$caseName.json" "$cache/Documents" "$nonce")
++  python3 -B Tests/SimulatorUI/handshake.py prime "${fixtureArgs[@]}"
+   # Keep the xctestrun in the ORIGINAL Products directory: __TESTROOT__ is relative to it.
+   local spec="$(dirname "${runfiles[0]}")/$caseName.xctestrun"
+-  python3 -B - "${runfiles[0]}" "$spec" "$work/$caseName.json" <<'PY_SPEC'
++  python3 -B - "${runfiles[0]}" "$spec" "$work/$caseName.json" "$nonce" <<'PY_SPEC'
+ import pathlib,plistlib,sys,json
+-src,out,env=map(pathlib.Path,sys.argv[1:])
++src,out,env=map(pathlib.Path,sys.argv[1:4])
+ spec=plistlib.loads(src.read_bytes())
+ targets=[t for c in spec.get('TestConfigurations',[]) for t in c.get('TestTargets',[])]
+ if not targets: targets=[v for v in spec.values() if isinstance(v,dict)]
+ matched=[t for t in targets if t.get('BlueprintName')=='FeatherSmoke' or 'FeatherSmoke' in t.get('TestBundlePath','')]
+ if len(matched)!=1 or not matched[0].get('IsUITestBundle'):raise SystemExit("not precisely one UI test target")
+-matched[0].setdefault('EnvironmentVariables',{}).update(json.loads(env.read_bytes()))
++meta=json.loads(env.read_bytes()); target=matched[0].setdefault('EnvironmentVariables',{})
++# No old AUT or host-cache absolute paths given to XCTest. The verified live URL
++# is obtained only after the running AUT and runner complete the private rendezvous.
++pathKeys={'FEATHER_SMOKE_DOCUMENT','FEATHER_SMOKE_FROZEN','FEATHER_SMOKE_BAD','FEATHER_SMOKE_MULTI'}
++target.update({k:v for k,v in meta.items() if k not in pathKeys})
++target['FEATHER_SMOKE_NONCE']=sys.argv[4]
++# Test runner only; fixed values from the frozen app's English/Chinese catalog.
++catalog=json.loads(pathlib.Path('Feather/Resources/ExternalDocuments.xcstrings').read_bytes())['strings']
++matched[0]['EnvironmentVariables']['FEATHER_SMOKE_ROUTE_LABELS']=json.dumps({
++ v['stringUnit']['value']:k for k,translations in catalog.items()
++ for lang,v in translations['localizations'].items() if lang in ('en','zh-Hans')})
+ out.write_bytes(plistlib.dumps(spec))
+ PY_SPEC
++  local uiStatus=0 live handshakeStatus=0
++  python3 -B Tests/SimulatorUI/handshake.py serve "${fixtureArgs[@]}" &
++  checker=$!
++  trap 'kill "$checker" 2>/dev/null || :; wait "$checker" 2>/dev/null || :' EXIT
+   xcodebuild test-without-building -xctestrun "$spec" -destination "platform=iOS Simulator,id=$device" \
+     "-only-testing:FeatherSmoke/FeatherSmoke/$method" -parallel-testing-enabled NO \
+-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 450 -resultBundlePath "$work/$caseName.xcresult"
+-  if [[ "$caseName" == frozen ]]; then
+-    python3 -B Tests/SimulatorUI/seed.py verify "$container" "$work/$caseName.json"
++    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 450 -resultBundlePath "$work/$caseName.xcresult" || uiStatus=$?
++  # A passing XCTest must have completed every required rendezvous. On failure
++  # the checker may still be expecting a later step; terminate only this case's child.
++  if (( uiStatus != 0 )); then kill "$checker" 2>/dev/null || :; fi
++  wait "$checker" || handshakeStatus=$?
++  trap - EXIT
++  # Inspect the ACTIVE container before uninstalling; never guess another simulator container.
++  if ! live="$(xcrun simctl get_app_container "$device" "$bundle" data)"; then echo "FEATHER_SMOKE_TRIAGE noActiveAppContainer"; return 1; fi
++  if (( uiStatus != 0 || handshakeStatus != 0 )); then
++    python3 -B Tests/SimulatorUI/triage.py "$container" "$live" "$work/$caseName.json" "$caseName" "$device" || :
++    return 1
+   fi
++  python3 -B Tests/SimulatorUI/seed.py verify "$live" "$work/$caseName.json"
+   xcrun simctl uninstall "$device" "$bundle"
+ }
+-run_case synthetic testRealLibraryDocumentExportAndHistory
++# Do not invoke a shell function in "if run_case/||": bash suppresses errexit throughout it.
++set +e
++( set -e; run_case synthetic testRealLibraryDocumentExportAndHistory )
++syntheticStatus=$?
++set -e
+ # Set and reload system language only on the fresh, throwaway simulator; never on the host.
+ xcrun simctl spawn "$device" defaults write NSGlobalDomain AppleLanguages -array zh-Hans en
+ xcrun simctl spawn "$device" defaults write NSGlobalDomain AppleLocale -string zh_CN
+ xcrun simctl shutdown "$device"; xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" -b
+ xcrun simctl spawn "$device" defaults read NSGlobalDomain AppleLanguages | grep -Eq 'zh-Hans'
+-run_case frozen testFrozenDevicePackageInChinese
++set +e
++( set -e; run_case frozen testFrozenDevicePackageInChinese )
++frozenStatus=$?
++set -e
++printf 'Independent XCUITest exit codes: synthetic=%d frozen=%d\n' "$syntheticStatus" "$frozenStatus"
++if (( syntheticStatus != 0 || frozenStatus != 0 )); then exit 1; fi
+ xcrun xcresulttool merge "$work/synthetic.xcresult" "$work/frozen.xcresult" --output-path "$FEATHER_SIM_RESULT"
+--- a/Tests/SimulatorUI/seed.py
++++ b/Tests/SimulatorUI/seed.py
+@@ -56,20 +56,22 @@
+     if not docs.is_dir(): raise ValueError("missing app Documents")
+     if a.mode=="verify":
+         meta=json.loads(a.manifest.read_bytes())
+-        name=pathlib.Path(meta["FEATHER_SMOKE_FROZEN"])
++        key="FEATHER_SMOKE_FROZEN" if "FEATHER_SMOKE_FROZEN" in meta else "FEATHER_SMOKE_DOCUMENT"
++        name=docs/pathlib.Path(meta[key]).name
+         h=meta["FEATHER_SMOKE_SHA256"]; n=int(meta["FEATHER_SMOKE_BYTES"])
+-        if name.parent!=docs or name.stat().st_size!=n or digest(name)!=h: raise ValueError("source changed")
++        expected="Frozen-"+h[:12]+".ZIP" if key=="FEATHER_SMOKE_FROZEN" else "Feather CI Document.ZIP"
++        if name.parent!=docs or name.name!=expected or name.is_symlink() or not name.is_file() or stat.S_IMODE(name.stat().st_mode)!=0o444 or name.stat().st_size!=n or digest(name)!=h: raise ValueError("source changed")
+         record=a.container/"Library/Application Support/FeatherOriginalImportIndex-v1/records"/(h+"-"+str(n)+".json")
+         if record.stat().st_size>65536: raise ValueError("unexpected receipt")
+         receipt=json.loads(record.read_bytes())
+         if receipt["schema"]!=1 or receipt["original"]!={"byteCount":n,"sha256":h}: raise ValueError("no matching committed receipt for device artifact")
+         uuid.UUID(receipt["versionID"])
+         if not re.fullmatch("[0-9a-f]{64}",receipt["manifestSHA256"]): raise ValueError("missing sealed import")
+-        print("Verified unchanged frozen archive and the running app's exact-byte import receipt:", h)
++        print("Verified unchanged scenario archive and the running app's exact-byte import receipt:", h)
+         return
+     if a.mode=="synthetic":
+         item=docs/"Feather CI Document.ZIP"; fixture(item,["CI Local Fixture"])
+-        env={"FEATHER_SMOKE_DOCUMENT":str(item)}
++        env={"FEATHER_SMOKE_DOCUMENT":str(item),"FEATHER_SMOKE_BYTES":str(item.stat().st_size),"FEATHER_SMOKE_SHA256":digest(item)}
+     else:
+         source=pathlib.Path(os.environ["FEATHER_TEST_UNSIGNED_IPA"])
+         h=os.environ["FEATHER_TEST_UNSIGNED_SHA256"]
+@@ -85,7 +87,12 @@
+         env={"FEATHER_SMOKE_FROZEN":str(frozen),"FEATHER_SMOKE_SHA256":h,"FEATHER_SMOKE_BYTES":str(frozen.stat().st_size),
+              "FEATHER_SMOKE_NAME":title,"FEATHER_SMOKE_BUNDLE":bid,"FEATHER_SMOKE_MEMBER_MIN":str(lower),
+              "FEATHER_SMOKE_BAD":str(broken),"FEATHER_SMOKE_MULTI":str(ambiguous)}
++    paths={k:pathlib.Path(v) for k,v in env.items() if k in {"FEATHER_SMOKE_DOCUMENT","FEATHER_SMOKE_FROZEN","FEATHER_SMOKE_BAD","FEATHER_SMOKE_MULTI"}}
++    env["FEATHER_SMOKE_FIXTURES"]=json.dumps({
++        k:dict(name=p.name,sha256=digest(p),bytes=p.stat().st_size) for k,p in paths.items()})
+     a.manifest.write_text(json.dumps(env))
+ 
+ 
+-if __name__=="__main__": main()
++if __name__=="__main__":
++    try: main()
++    except Exception: raise SystemExit("Fixture contract or sealed original receipt check failed") from None
+--- /dev/null
++++ b/Tests/SimulatorUI/handshake.py
+@@ -0,0 +1,104 @@
++"""Private file rendezvous. No listener, simulator search, product hook, or IDs in output."""
++import hashlib, json, os, pathlib, re, shutil, stat, subprocess, sys, tempfile, time, uuid
++
++LIMIT=1<<30
++SYN="Feather CI Document.ZIP"
++def require(ok):
++    if not ok: raise ValueError("fixture contract mismatch")
++def uuidstr(s):
++    try:return str(uuid.UUID(s)).lower()==s.lower()
++    except (ValueError,TypeError):return False
++def validroot(p,dev):
++    require(uuidstr(dev) and uuidstr(p.name) and
++        p.parts[-8:-1]==("CoreSimulator","Devices",dev,"data","Containers","Data","Application"))
++    return p
++def docs(root):
++    d=root/"Documents"; require(d.is_dir() and not d.is_symlink() and d.resolve()==root.resolve()/"Documents")
++    return d
++def lookup(dev,bid):
++    r=subprocess.run(["xcrun","simctl","get_app_container",dev,bid,"data"],text=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=10)
++    if r.returncode: return None
++    return validroot(pathlib.Path(r.stdout.strip()),dev)
++def readfile(p):
++    # Never follow links or consume arbitrary data. Digest streaming read through the exact file descriptor.
++    with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK),"rb") as f:
++        st=os.fstat(f.fileno()); require(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<st.st_size<=LIMIT)
++        h=hashlib.sha256()
++        while data:=f.read(1<<20): h.update(data)
++        return (st.st_size,h.hexdigest(),stat.S_IMODE(st.st_mode))
++def status(p,expect):
++    try:return "exactReadOnly" if readfile(p)==expect else "mismatch"
++    except FileNotFoundError:return "missing"
++    except (ValueError,OSError):return "unreadable"
++def inventory(meta,cache,case):
++    key="FEATHER_SMOKE_DOCUMENT" if case=="synthetic" else "FEATHER_SMOKE_FROZEN"
++    h=meta["FEATHER_SMOKE_SHA256"]; require(bool(re.fullmatch("[a-f0-9]{64}",h)))
++    main=SYN if case=="synthetic" else "Frozen-"+h[:12]+".ZIP"
++    require(pathlib.Path(meta[key]).name==main)
++    files=[main] if case=="synthetic" else [main,"Two Apps.ipa","Damaged Build.zip"]
++    pairs={name:readfile(cache/name) for name in files}
++    require(pairs[main]==(int(meta["FEATHER_SMOKE_BYTES"]),h,0o444) and all(v[2]==0o444 for v in pairs.values()))
++    return main,pairs
++def staged(live,cache,pairs,allowcopy):
++    d=docs(live)
++    for name,expect in pairs.items():
++        p=d/name; observed=status(p,expect)
++        if observed=="missing" and allowcopy:
++            # Exclusive creation. Never "fix" a corrupt, writable, already-tested or unexpected file.
++            with (cache/name).open("rb") as f, p.open("xb") as g:
++                shutil.copyfileobj(f,g,1<<20);g.flush();os.fchmod(g.fileno(),0o444)
++            observed=status(p,expect)
++        require(observed=="exactReadOnly")
++def atomic_reply(dst,obj):
++    with tempfile.NamedTemporaryFile(dir=dst.parent, prefix=".feather-ack-", delete=False) as out:
++        f=pathlib.Path(out.name)
++        try:
++            out.write(json.dumps(obj).encode());out.flush();os.fchmod(out.fileno(),0o444)
++        except:
++            f.unlink(missing_ok=True);raise
++    try:os.replace(f,dst)
++    finally:f.unlink(missing_ok=True)
++def run(args):
++    op,case,dev,app,runner,old,meta,cache,nonce=args
++    require(case in ("synthetic","frozen") and op in ("prime","serve") and uuidstr(nonce) and uuidstr(dev))
++    require(app=="thewonderofyou.Feather" and runner=="org.example.feather.ci.Smoke.xctrunner")
++    old=validroot(pathlib.Path(old),dev);cache=pathlib.Path(cache)
++    meta=json.loads(pathlib.Path(meta).read_bytes());main,pairs=inventory(meta,cache,case)
++    if op=="prime":
++        require(lookup(dev,app)==old)
++        staged(old,cache,pairs,True);return
++    rounds={"start":main,"open":main,"post":main}
++    if case=="frozen": rounds.update(multi="Two Apps.ipa",multiPost="Two Apps.ipa",bad="Damaged Build.zip",badPost="Damaged Build.zip")
++    deadline=time.monotonic()+840
++    runnerRoot=None;lastDiscovery=0
++    for step,name in rounds.items():
++        while time.monotonic()<deadline:
++            now=time.monotonic()
++            if runnerRoot is None or not runnerRoot.exists() or step=="start":
++                if now-lastDiscovery>2:
++                    runnerRoot=lookup(dev,runner);lastDiscovery=now
++            if runnerRoot is not None and (runnerRoot/"Documents").is_dir():
++                d=docs(runnerRoot); ident="feather-ci-"+nonce+"-"+step; request=d/(ident+".req")
++                if not request.is_symlink() and request.exists() and request.stat().st_size==5 and request.read_bytes()==b"ready":break
++            time.sleep(.12)
++        else:raise TimeoutError()
++        ack=d/(ident+".json")
++        try:
++            live=lookup(dev,app); require(live is not None)
++            previous=status(old/"Documents"/name,pairs[name])
++            before=status(docs(live)/name,pairs[name])
++            print("FEATHER_FIXTURE phase=%s case=%s sameContainer=%s old=%s activeBefore=%s"%(step,case,old==live,previous,before),flush=True)
++            # At first app launch only, seed missing inputs if XCTest actually changed the data container.
++            # Later disappearance/modification, or missing data in the original container, must FAIL.
++            staged(live,cache,pairs,step=="start" and live!=old)
++            require(lookup(dev,app)==live)
++            n,h,mode=pairs[name]
++            print("FEATHER_FIXTURE verified phase=%s case=%s regular=1 readOnly=1 bytes=%d sha256=%s"%(step,case,n,h),flush=True)
++            atomic_reply(ack,dict(step=step,nonce=nonce,path=str(docs(live)/name),bytes=n,sha256=h,readOnly=True))
++        except Exception:
++            atomic_reply(ack,dict(error="fixtureVerificationFailed"));raise
++
++if __name__=="__main__":
++    try:run(sys.argv[1:])
++    except Exception:
++        print("FEATHER_FIXTURE host verification failed",flush=True);raise SystemExit(1)
+--- /dev/null
++++ b/Tests/SimulatorUI/triage.py
+@@ -0,0 +1,68 @@
++"""Read ONLY selected synthetic/frozen-fixture facts within this disposable simulator. No paths, UUIDs or raw text leave this process."""
++import hashlib, json, os, pathlib, re, stat, sys
++
++def digest(path):
++    h=hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1<<20),b""): h.update(chunk)
++    return h.hexdigest()
++
++def summarize(seeded, live, env, case):
++    # Host supplies simctl-resolved private roots; never scan other data containers.
++    key="FEATHER_SMOKE_DOCUMENT" if case=="synthetic" else "FEATHER_SMOKE_FROZEN"
++    original=pathlib.Path(env[key]); name=original.name
++    h=env["FEATHER_SMOKE_SHA256"]; n=int(env["FEATHER_SMOKE_BYTES"])
++    if not re.fullmatch(r"[a-f0-9]{64}",h) or not (0<n<=1<<30): raise ValueError
++    if name!=("Feather CI Document.ZIP" if case=="synthetic" else "Frozen-"+h[:12]+".ZIP"):raise ValueError
++    def safe(p,root):
++        if not p.resolve().is_relative_to(root.resolve()) or p.is_symlink(): return False
++        try:return stat.S_ISREG(p.stat().st_mode)
++        except OSError:return False
++    def probe(root):
++        p=root/"Documents"/name
++        if not safe(p,root):return "missing"
++        if p.stat().st_size!=n:return "wrongSize"
++        return "exact" if digest(p)==h else "wrongBytes"
++    result=dict(case=case,containerSame=seeded==live,seededFile=probe(seeded),activeFile=probe(live))
++    support=live/"Library/Application Support"
++    r=support/"FeatherOriginalImportIndex-v1/records"/(h+"-"+str(n)+".json")
++    result["committedReceipt"]=False
++    if safe(r,live) and r.stat().st_size<=65536:
++        data=json.loads(r.read_bytes())
++        result["committedReceipt"]=data.get("schema")==1 and data.get("original")==dict(sha256=h,byteCount=n) and bool(re.fullmatch("[0-9a-f]{64}",str(data.get("manifestSHA256","")))) and bool(re.fullmatch(r"(?i)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",str(data.get("versionID",""))))
++    root=support/"FeatherTaskDiagnostics"
++    seen=[]
++    if not root.is_symlink() and root.is_dir() and root.resolve().is_relative_to(live.resolve()):
++        # Bounded file/data counts; select only actual import events and known enums; never print local or UUID.
++        files=[]
++        with os.scandir(root) as it:
++            for i,e in enumerate(it):
++                if i>=1024:break
++                if re.fullmatch(r"[0-9]{19}\.jsonl",e.name):files.append(root/e.name)
++        for p in sorted(files, reverse=True)[:2]:
++            if not safe(p,live) or not 0<p.stat().st_size<=65536:continue
++            for raw in reversed(p.read_bytes().splitlines()[-24:]):
++                if len(raw)>8192:continue
++                try:v=json.loads(raw)
++                except ValueError:continue
++                if v.get("kind")!="importApp":continue
++                ev={}
++                for key,choices in (("kind",["importApp"]),("status",["running","succeeded","failed","interrupted","cancelled"]),("phase",["Preparing","Waiting for a slot","Reading","Extracting","Optimizing storage","Saving","Importing directly to library","Completed","Failed"]),("reason",["finished","workerFailed","invalidArchive","integrityMismatch","unsafePath","notReadable","accessDenied","fileMissing","archiveFailure","sourceChanged","preflightSpace","diskFull","invalidInfo","missingInfo","packageLayout","libraryUnavailable"])):
++                    if v.get(key) in choices:ev[key]=v[key]
++                if ev not in seen:seen.append(ev)
++                if len(seen)>=4:break
++            if len(seen)>=4:break
++    result["recentImportEvents"]=seen
++    return result
++
++if __name__=="__main__":
++    try:
++        seeded,live=map(pathlib.Path,sys.argv[1:3]);case=sys.argv[4];udid=sys.argv[5]
++        if case not in ("synthetic","frozen") or not re.fullmatch(r"[0-9A-Fa-f-]{36}",udid):raise ValueError
++        # Both paths MUST be app data roots on precisely the new simulator allocated by this run.
++        for root in (seeded,live):
++            if root.parts[-8:-1]!=("CoreSimulator","Devices",udid,"data","Containers","Data","Application") or not re.fullmatch(r"[0-9A-Fa-f-]{36}",root.name):raise ValueError
++        print("FEATHER_SMOKE_TRIAGE "+json.dumps(summarize(seeded,live,json.loads(pathlib.Path(sys.argv[3]).read_bytes()),case),sort_keys=True))
++    except Exception:
++        print("FEATHER_SMOKE_TRIAGE unavailable")
++        raise SystemExit(1)

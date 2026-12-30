@@ -1,6 +1,5 @@
-# Verification only. Commit the exact trigger ONLY after the original ARM retry
-# again ends with a hosted-capacity failure before ANY step. No release or device build.
-name: Frozen Feather UI – Intel simulator
+# One authorized diagnostic follow-up to the failed first Intel UI test. No release or device build.
+name: Frozen Feather UI – Intel diagnostic harness
 on:
   push:
     branches: [work/performance-background]
@@ -12,7 +11,7 @@ permissions:
 jobs:
   frozen_ui:
     if: >-
-      github.event_name == 'push' &&
+      github.event_name == 'push' && github.run_attempt == '1' &&
       github.repository == 'raycsec/Feather-performance' &&
       github.event.repository.visibility == 'public' &&
       github.ref == 'refs/heads/work/performance-background' &&
@@ -23,12 +22,14 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - name: Read only the verification helper from the triggering commit
+      - name: Read only the diagnostic control and reviewed test-only patch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: verification
           ref: ${{ github.sha }}
-          sparse-checkout: /Tests/SimulatorUI/intel_fallback.py
+          sparse-checkout: |
+            /Tests/SimulatorUI/intel_fallback.py
+            /Tests/SimulatorUI/diagnostic-harness.patch
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Check out the immutable device-build source and public submodules separately
@@ -48,14 +49,14 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/frozen-artifact
           digest-mismatch: error
-      - name: Check source, artifact, runtime and real simulator binary slices; run unchanged UI cases
+      - name: Verify frozen app and diagnostic harness, run both independent real UI cases
         working-directory: frozen
         timeout-minutes: 68
         run: python3 -B ../verification/Tests/SimulatorUI/intel_fallback.py
       - name: Save exactly four allowlisted PNGs and the verification summary on success
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: Feather-Simulator-Screenshots-Intel
+          name: Feather-Simulator-Screenshots-Intel-Diagnostic
           path: |
             ${{ runner.temp }}/verified-intel/01-library.png
             ${{ runner.temp }}/verified-intel/02-unprovisioned-import.png

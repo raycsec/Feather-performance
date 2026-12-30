@@ -2,3 +2,6 @@
 # Preserve exact upstream patch context, including indentation in removed lines.
 Patches/*.patch -whitespace
 ThirdPartyNotices/** -whitespace
+
+# A SHA-pinned test-only unified diff must retain its blank context line prefixes.
+Tests/SimulatorUI/diagnostic-harness.patch -whitespace
