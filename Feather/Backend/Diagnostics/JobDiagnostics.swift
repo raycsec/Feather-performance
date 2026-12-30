@@ -8,6 +8,10 @@ final class JobDiagnostics: @unchecked Sendable {
 	private let queue = DispatchQueue(label: "Feather.Diagnostics", qos: .utility)
 	private let defaults: UserDefaults?
 	private let disk: DiagnosticRing
+	private let intake = NSLock()
+	private var mailbox: [DiagnosticEvent] = []
+	private var mailboxOmissions = 0
+	private var draining = false
 	private var pending: [DiagnosticEvent] = []
 	private var flushScheduled = false
 	private var retryAfter: TimeInterval = 0
@@ -21,18 +25,33 @@ final class JobDiagnostics: @unchecked Sendable {
 	}
 
 	func record(_ event: DiagnosticEvent) {
-		queue.async {
-			if ProcessInfo.processInfo.systemUptime < self.retryAfter { self.lost += 1; return }
-			self.pending.append(event)
-			// Critical edges aren't delayed by the progress batch timer.
-			if event.action != .sample || self.pending.count >= 24 { self.flush(); return }
-			if !self.flushScheduled {
-				self.flushScheduled = true
-				self.queue.asyncAfter(deadline: .now() + 0.5) {
-					self.flushScheduled = false
-					self.flush()
-				}
+		// A slow Files provider or a full disk must not build an unbounded queue
+		// of closures. Prefer retaining a lifecycle edge over a sampled tick.
+		intake.lock()
+		if mailbox.count >= 256 {
+			if event.action != .sample, let i = mailbox.firstIndex(where: { $0.action == .sample }) {
+				mailbox.remove(at: i); mailboxOmissions += 1
+			} else {
+				mailboxOmissions += 1; intake.unlock(); return
 			}
+		}
+		mailbox.append(event)
+		if !draining { draining = true; queue.async { self.drain() } }
+		intake.unlock()
+	}
+
+	private func drain() {
+		intake.lock()
+		let batch = mailbox, omissions = mailboxOmissions
+		mailbox.removeAll(keepingCapacity: true); mailboxOmissions = 0; draining = false
+		intake.unlock()
+		lost += omissions
+		if ProcessInfo.processInfo.systemUptime < retryAfter { lost += batch.count; return }
+		pending.append(contentsOf: batch)
+		if batch.contains(where: { $0.action != .sample }) || pending.count >= 24 { flush(); return }
+		if !flushScheduled {
+			flushScheduled = true
+			queue.asyncAfter(deadline: .now() + 0.5) { self.flushScheduled = false; self.flush() }
 		}
 	}
 

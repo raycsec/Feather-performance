@@ -80,6 +80,9 @@ struct SettingsView: View {
 					NavigationLink(destination: ConfigurationView()) {
 						Label(.localized("Signing Options"), systemImage: "signature")
 					}
+					NavigationLink(destination: DiagnosticsView()) {
+						Label(TaskWords.text("Task diagnostics"), systemImage: "list.bullet.rectangle")
+					}
 					NavigationLink(destination: JobHistoryView()) {
 						Label(TaskWords.text("Tasks"), systemImage: "list.bullet")
 					}

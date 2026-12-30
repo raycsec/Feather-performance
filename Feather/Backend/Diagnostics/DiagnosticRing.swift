@@ -56,7 +56,10 @@ final class DiagnosticRing {
 		#endif
 		numbers = []
 		for item in try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
-			if item.lastPathComponent == ".pending" { try fm.removeItem(at: item); continue }
+			if item.lastPathComponent == ".pending" {
+				guard (try metadata(item).st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else { throw DiagnosticError.corrupt }
+				try fm.removeItem(at: item); continue
+			}
 			let stem = item.deletingPathExtension().lastPathComponent
 			guard item.pathExtension == "jsonl", stem.utf8.count == 19, let n = Int64(stem), n >= 0,
 				url(n).lastPathComponent == item.lastPathComponent else { throw DiagnosticError.corrupt }

@@ -67,6 +67,28 @@
         }
       }
     },
+    "All tasks": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部任务"
+          }
+        }
+      }
+    },
+    "Apply task filter": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按此任务筛选"
+          }
+        }
+      }
+    },
     "Awaiting update": {
       "extractionState": "manual",
       "localizations": {
@@ -122,6 +144,17 @@
         }
       }
     },
+    "Clear matching events": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除匹配的事件"
+          }
+        }
+      }
+    },
     "Completed": {
       "extractionState": "manual",
       "localizations": {
@@ -133,6 +166,39 @@
         }
       }
     },
+    "Confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认"
+          }
+        }
+      }
+    },
+    "Could not access or update logs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问或更新日志。"
+          }
+        }
+      }
+    },
+    "Delete matching log events?": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除匹配的日志事件？"
+          }
+        }
+      }
+    },
     "Development": {
       "extractionState": "manual",
       "localizations": {
@@ -140,6 +206,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "开发"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "诊断日志"
+          }
+        }
+      }
+    },
+    "Disk usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磁盘占用"
           }
         }
       }
@@ -188,6 +276,28 @@
         }
       }
     },
+    "Enter a complete task UUID.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入完整的任务 UUID。"
+          }
+        }
+      }
+    },
+    "Errors and interruptions only": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅错误和中断"
+          }
+        }
+      }
+    },
     "Est. stage left %@": {
       "extractionState": "manual",
       "localizations": {
@@ -199,6 +309,17 @@
         }
       }
     },
+    "Events (newest first)": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件（最新优先）"
+          }
+        }
+      }
+    },
     "Export": {
       "extractionState": "manual",
       "localizations": {
@@ -206,6 +327,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出"
+          }
+        }
+      }
+    },
+    "Export filtered logs": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出筛选后的日志"
           }
         }
       }
@@ -320,6 +452,17 @@
         }
       }
     },
+    "No matching events": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有匹配的事件"
+          }
+        }
+      }
+    },
     "No tasks yet": {
       "extractionState": "manual",
       "localizations": {
@@ -327,6 +470,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无任务"
+          }
+        }
+      }
+    },
+    "Oldest segments rotate out at the selected limit. Logs omit file names, addresses and credentials.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到容量上限时移除最早的日志段。不记录文件名、网址或凭据。"
           }
         }
       }
@@ -397,6 +551,39 @@
         }
       }
     },
+    "Reduce retention and evict old segments?": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降低上限并移除旧日志段？"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新"
+          }
+        }
+      }
+    },
+    "Retention limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志容量上限"
+          }
+        }
+      }
+    },
     "Return to the original screen to retry.": {
       "extractionState": "manual",
       "localizations": {
@@ -441,6 +628,17 @@
         }
       }
     },
+    "Show older events": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示更早的事件"
+          }
+        }
+      }
+    },
     "Shows all tasks": {
       "extractionState": "manual",
       "localizations": {
@@ -452,6 +650,17 @@
         }
       }
     },
+    "Shows only this task": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅显示此任务"
+          }
+        }
+      }
+    },
     "Signing": {
       "extractionState": "manual",
       "localizations": {
@@ -459,6 +668,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "签名"
+          }
+        }
+      }
+    },
+    "Some diagnostics could not be saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分诊断事件未能保存。"
           }
         }
       }
@@ -481,6 +701,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "本阶段暂无可靠时间估算"
+          }
+        }
+      }
+    },
+    "Task UUID (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务 UUID（可选）"
+          }
+        }
+      }
+    },
+    "Task diagnostics": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务日志"
           }
         }
       }
@@ -514,6 +756,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "已用时"
+          }
+        }
+      }
+    },
+    "Unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         }
       }
