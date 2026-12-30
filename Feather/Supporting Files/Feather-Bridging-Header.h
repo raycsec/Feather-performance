@@ -13,3 +13,6 @@
 #include "FeatherPreviewFiles.h"
 
 #include "FeatherSnapshot.h"
+
+#include "FARDirectCapture.h"
+#include "FSSnapshotImport.h"

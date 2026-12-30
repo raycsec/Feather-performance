@@ -17,12 +17,12 @@ struct ArchiveHandler {
         // Persisted picker order: No compression / Speed / Default / Best. Invalid legacy values use default.
         let levels = [0, 1, -1, 9, -2], chosen = Self.getCompressionLevel()
         let level = levels.indices.contains(chosen) ? levels[chosen] : -2
-        if BundleSnapshots.shared.hasVersion(id) {
+        if LibraryPayload.publishedSnapshot(id) {
             // Verify and stream leased immutable spans directly to ZIP64; no full restored .app.
             try await SnapshotIPA.write(version:id,to:target,compression:level,progress:progress,isCancelled:isCancelled)
         } else {
-            guard !LibraryPayload.hasProjection(id) else { throw LibraryPayload.Problem.unavailable }
-            let appURL=try ImportInspection.application(in:legacy)
+            let appURL=try await LibraryPayload.stage(id:id,legacy:legacy,into:workspace,forSigning:false,cancelled:isCancelled,progress:progress)
+            defer {try? FileManager.default.removeItem(at:appURL)}
             try await FeatherArchiveIO.writeIPA(app:appURL,to:target,compression:level,progress:progress,isCancelled:isCancelled)
         }
         return target

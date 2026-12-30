@@ -13,7 +13,7 @@ enum LibraryPayload {
     static func projection(_ id: UUID) -> URL { directory("views",id) }
     static func hasProjection(_ id: UUID) -> Bool { FileManager.default.fileExists(atPath: projection(id).path) }
     static func legacyRoot(id: UUID, signed: Bool) -> URL { signed ? FileManager.default.signed(id.uuidString) : FileManager.default.unsigned(id.uuidString) }
-    static func displayDirectory(id: UUID, legacy: URL) -> URL { hasProjection(id) || BundleSnapshots.shared.hasVersion(id) ? projection(id) : legacy }
+    static func displayDirectory(id: UUID, legacy: URL) -> URL { !migrationPending(id) && (hasProjection(id) || BundleSnapshots.shared.hasVersion(id)) ? projection(id) : legacy }
 
     static func writeMarker(_ group: String, id: UUID) throws {
         let marker = directory(group,id), fm=FileManager.default
@@ -23,6 +23,8 @@ enum LibraryPayload {
     /// Authorize only a new, app-owned UUID. An existing pending marker belongs to another
     /// attempt or recovery: never overwrite it, use its data, or delete its version.
     static func reserveCapture(_ id: UUID) throws {
+        let reservation = try LegacyVersionLease.acquire([id]); defer { reservation.release() }
+        guard !migrationPending(id) else { throw Problem.collision }
         let marker = directory("pending", id)
         try LibraryWriteMarker.reserve(marker)
         do {
@@ -79,16 +81,22 @@ enum LibraryPayload {
         if signatureHint { try Data([1]).write(to:draft.appendingPathComponent(ImportInspection.markerName)) }
         try fm.moveItem(at:draft,to:target)
     }
-    static func stage(id: UUID, legacy: URL, into dest: URL, cancelled: @escaping @Sendable ()->Bool,
+    static func stage(id: UUID, legacy: URL, into dest: URL, forSigning: Bool = true, cancelled: @escaping @Sendable ()->Bool,
                       progress: @escaping @Sendable (Int64,Int64)->Void) async throws -> URL {
-        if BundleSnapshots.shared.hasVersion(id) {
-            return try await BundleSnapshots.shared.materialize(version:id,into:dest,cancelled:cancelled,progress:progress)
+        let result: URL
+        if publishedSnapshot(id) {
+            result = try await BundleSnapshots.shared.materialize(version:id,into:dest,cancelled:cancelled,progress:progress)
+        } else {
+            let reading=try LegacyVersionLease.acquire([id]); defer {reading.release()}
+            guard (migrationPending(id) || !hasProjection(id)),!cancelled() else { throw Problem.unavailable }
+            let source = try legacySource(id:id,legacy:legacy)
+            result = try await LegacySnapshotIO.stage(source,into:dest,cancelled:cancelled,progress:progress)
         }
-        guard !hasProjection(id),!cancelled() else { throw Problem.unavailable }
-        let source=try ImportInspection.application(in:legacy), target=dest.appendingPathComponent(source.lastPathComponent)
-        try FileManager.default.copyItem(at:source,to:target)
-        if cancelled() { throw CancellationError() }
-        return target
+        if forSigning {
+            do {try await LegacySigningAdmission.check(result,cancelled:cancelled)}
+            catch {try? FileManager.default.removeItem(at:result);throw error}
+        }
+        return result
     }
     @MainActor static func exists(_ name:String, _ id:UUID, storage:Storage) throws -> Bool {
         let request=NSFetchRequest<NSFetchRequestResult>(entityName:name)

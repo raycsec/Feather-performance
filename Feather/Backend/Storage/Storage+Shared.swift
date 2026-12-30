@@ -15,8 +15,8 @@ extension Storage {
 	}
 	
 	func getAppDirectory(for app: AppInfoPresentable) -> URL? {
-		guard let url = getUuidDirectory(for: app) else { return nil }
-		return FileManager.default.getPath(in: url, for: "app")
+		guard let raw=app.uuid, let id=UUID(uuidString:raw) else {return nil}
+		return LibraryPayload.displayApp(id:id,signed:app.isSigned)
 	}
 	
     /// Capture Core Data identities on the calling UI context, then commit an
@@ -34,12 +34,13 @@ extension Storage {
                   let raw = app.uuid, let id = UUID(uuidString: raw) else { return nil }
             return Target(id: id, row: object.objectID, legacy: LibraryPayload.legacyRoot(id: id, signed: app.isSigned))
         }
-        guard !targets.isEmpty else { return }
+        guard !targets.isEmpty, let ownership = try? LegacyVersionLease.acquire(Set(targets.map(\.id))) else { return }
         let writer = container.newBackgroundContext()
         writer.perform {
             var committed = [(Target, Bool)]()
             do {
                 for target in targets {
+                    guard !LibraryPayload.migrationPending(target.id) else { throw LegacyIssue.busy }
                     let row = try writer.existingObject(with: target.row)
                     let snapshot = LibraryPayload.hasProjection(target.id) || BundleSnapshots.shared.hasVersion(target.id)
                     if snapshot { try LibraryPayload.writeMarker("deleting", id: target.id) }
@@ -51,13 +52,16 @@ extension Storage {
                 }
                 try writer.save()
             } catch {
+                ownership.release()
                 writer.rollback() // only this private transaction
                 return           // retain source files and markers on a failed/locked DB
             }
             Task.detached(priority: .utility) {
+                defer {ownership.release()}
                 for (target, snapshot) in committed {
                     if snapshot { try? await LibraryPayload.abort(target.id) }
-                    else { try? FileManager.default.removeFileIfNeeded(at: target.legacy) }
+                    // Historical Files paths carry no trustworthy ownership record.
+                    // Delete the selected database row; do not recursively erase mutable Files content.
                 }
             }
         }
