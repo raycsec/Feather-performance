@@ -30,6 +30,26 @@ enum SnapshotIPA {
 		}
 	}
 
+	// Pool identity only, never a successful integrity/installation check. The
+	// full replay must return this exact digest before any shared output exists.
+	static func generation(store: URL, version: UUID, cancelled: @escaping Check) async throws -> String {
+		let probe = Transfer(cancelled, { _,_ in })
+		let reader = Task.detached(priority: .utility) { () throws -> String in
+			if probe.shouldStop() { throw CancellationError() }
+			var digest = [CChar](repeating: 0, count: 65)
+			let rc = withExtendedLifetime(probe) {
+				fs_snapshot_generation(store.path, version.uuidString.lowercased(), &digest, { raw in
+					guard let raw else { return 1 }
+					return Unmanaged<Transfer>.fromOpaque(raw).takeUnretainedValue().shouldStop() ? 1 : 0
+				}, Unmanaged.passUnretained(probe).toOpaque())
+			}
+			if rc == ECANCELED { throw CancellationError() }
+			guard rc == 0 else { throw NSError(domain:NSPOSIXErrorDomain,code:Int(rc)) }
+			return String(cString: digest)
+		}
+		return try await withTaskCancellationHandler(operation: { try await reader.value }, onCancel: { probe.stop() })
+	}
+
 	static func write(version: UUID, to output: URL, compression: Int,
 		progress: @escaping Progress = { _, _ in }, isCancelled: @escaping Check = { false }) async throws {
 		let store = BundleSnapshots.shared.root
@@ -37,7 +57,7 @@ enum SnapshotIPA {
 			progress: progress, isCancelled: isCancelled)
 	}
 
-	static func write(store: URL, version: UUID, to output: URL, compression: Int,
+	static func write(store: URL, version: UUID, generation: String? = nil, to output: URL, compression: Int,
 		progress: @escaping Progress, isCancelled: @escaping Check) async throws {
 		guard (-2...9).contains(compression), store.isFileURL, output.isFileURL else {
 			throw NSError(domain: "Feather.SnapshotIPA", code: Int(EINVAL))
@@ -49,7 +69,7 @@ enum SnapshotIPA {
 				let status = withExtendedLifetime(transfer) {
 					store.withUnsafeFileSystemRepresentation { source in
 						output.withUnsafeFileSystemRepresentation { dest in
-							FARWriteSnapshotIPA(source, id, dest, Int32(compression), 64 << 20, { raw in
+							FARWriteSnapshotIPAForGeneration(source, id, generation, dest, Int32(compression), 64 << 20, { raw in
 								guard let raw else { return 1 }
 								return Unmanaged<Transfer>.fromOpaque(raw).takeUnretainedValue().shouldStop() ? 1 : 0
 							}, { raw, done, total in

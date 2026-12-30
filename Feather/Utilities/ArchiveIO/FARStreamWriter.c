@@ -222,7 +222,7 @@ static int outside_store(int d,const char *store) {
     }
     close(cur);return ok;
 }
-int FARWriteSnapshotIPA(const char *store,const char *uuid,const char *dest,int compression,uint64_t reserve,
+int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,
                         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context) {
     if(!store||!uuid||!dest||compression< -2||compression>9||strlen(dest)>=SZIP_PATH)return EINVAL;
     const char *slash=strrchr(dest,'/');
@@ -257,6 +257,7 @@ int FARWriteSnapshotIPA(const char *store,const char *uuid,const char *dest,int 
     const FSSnapshotSink sink={.entry=begin,.bytes=bytes,.end_file=end};
     FSSnapshotStats stats={0};
     err=fs_snapshot_stream(store,uuid,&sink,stopped,notify,&s,&stats);
+    if(!err&&generation&&strcmp(stats.manifest_sha256,generation))err=ESTALE;
     if(!err&&(s.regular||!s.infoSeen))err=EBADMSG;
     /* Even a failure must let MiniZip reclaim the compression/central state;
        avoid emitting an expensive central directory to a doomed output. */
@@ -271,4 +272,9 @@ done:
     if(s.fd>=0)close(s.fd);
     if(created)unlinkat(s.dir,part,0);
     close(s.dir);return err;
+}
+
+int FARWriteSnapshotIPA(const char *store,const char *uuid,const char *dest,int compression,uint64_t reserve,
+                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context){
+    return FARWriteSnapshotIPAForGeneration(store,uuid,NULL,dest,compression,reserve,cancelled,progress,context);
 }

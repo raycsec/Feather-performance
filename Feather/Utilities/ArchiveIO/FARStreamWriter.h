@@ -14,6 +14,15 @@ int FARWriteSnapshotIPA(const char *store, const char *uuid, const char *destina
                         int compression, uint64_t reserve,
                         int (*cancelled)(void *), void (*progress)(void *, int64_t, int64_t),
                         void *context);
+/* As above; an optional expected generation is compared against the actual
+   verified replay digest BEFORE publication. Mismatch => ESTALE, no output. */
+int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *destination,
+                        int compression,uint64_t reserve,int (*cancelled)(void *),
+                        void (*progress)(void *,int64_t,int64_t),void *context);
+/* Source MUST be the private Package.ipa workspace. Only Documents/Archives
+   is an export target. No Files URL is ever accepted as a source or cleaned. */
+int FARExportPrivateIPA(const char *workspace,const char *documents,const char *name,int exclusive,
+                        int (*cancelled)(void *),void *context);
 #ifdef __cplusplus
 }
 #endif

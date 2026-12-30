@@ -54,6 +54,8 @@ int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_
  * Small-file callback output is provisional until success. Range (1..65536
  * bytes) copies nothing on failure; verifies the complete sealed recipe and
  * all touched objects, not the bytes of untouched objects. Not a trust API. */
+/* Lightweight committed generation identifier for coalescing; not content verification. */
+int fs_snapshot_generation(const char *store,const char *uuid,char out[65],int (*cancelled)(void *),void *context);
 int fs_snapshot_member_stat(const char *store,const char *uuid,const char *generation,const char *path,
                             int *kind,uint64_t *size,int (*cancelled)(void *),void *context);
 int fs_snapshot_read_generation(const char *store,const char *uuid,const char *generation,const char *path,uint64_t max_bytes,

@@ -123,7 +123,7 @@ typedef struct {
     FSPageVisit visit;int (*bytes)(void *,const void *,size_t);
     char *generation_out;uint64_t *next;int *more;
     int *stat_kind;uint64_t *stat_size;
-    void *range_out;size_t range_count;uint64_t range_off;
+    void *range_out;size_t range_count;uint64_t range_off;int seal_only;
 } Query;
 static int noop_entry(void *ctx,const char *p,int t,uint32_t m,int64_t time,uint64_t n,const char *link){
     (void)ctx;(void)p;(void)t;(void)m;(void)time;(void)n;(void)link;return 0;}
@@ -210,6 +210,7 @@ static int catalog_request(const char *store,const char *uuid,Query *q,int (*can
         if(e)break;
         int v=openat(root,uuid,DF);if(v<0){e=errno;break;}
         CatHead src;int retry=0;e=cat_identity(v,uuid,&src);
+        if(!e&&q->seal_only){hex(src.seal,q->generation_out);close(v);break;}
         if(!e&&attempt)e=cat_build(j,v,uuid,&src);
         Catalog c;cat_init(&c);
         if(!e){e=cat_open(v,&c,&src);if(e)retry=e==ENOENT||e==EBADMSG;}
@@ -260,4 +261,9 @@ int fs_snapshot_read_range(const char *store,const char *uuid,const char *gen,co
     if(!gen||!buffer||!count||count>65536||!cat_valid_path(path))return EINVAL;
     Query q={.path=path,.generation=gen,.range_out=buffer,.range_off=offset,.range_count=count};
     return catalog_request(store,uuid,&q,cancel,ctx);
+}
+
+int fs_snapshot_generation(const char *store,const char *uuid,char out[65],int (*cancel)(void *),void *ctx){
+    if(!out)return EINVAL;
+    Query q={.seal_only=1,.generation_out=out};return catalog_request(store,uuid,&q,cancel,ctx);
 }
