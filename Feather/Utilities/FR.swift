@@ -22,8 +22,8 @@ enum FR {
         }
     }
 
-    static func importForSigning(_ url: URL, completion: @escaping (Result<String, Error>) -> Void) {
-        runImport(url, download: nil, sourceProvenance: nil, completion: completion)
+    static func importForSigning(_ url: URL, download: Download? = nil, completion: @escaping (Result<String, Error>) -> Void) {
+        runImport(url, download: download, sourceProvenance: nil, completion: completion)
     }
 
     private static func runImport(
@@ -107,12 +107,13 @@ enum FR {
 
     static func signPackageFile(
         _ app: AppInfoPresentable, using options: Options, icon: UIImage?, certificate: CertificatePair?,
+        jobID: UUID = UUID(), publicationID: UUID = UUID(),
         completion: @escaping (Result<String, Error>) -> Void
     ) {
         Task { @MainActor in
             let jobs = JobCenter.shared
             let cancel = TransferCancellation()
-            let id = jobs.start(.sign, title: "Sign", stage: "Preparing") { cancel.cancel() }
+            let id = jobs.start(.sign, title: "Sign", stage: "Preparing", id: jobID) { cancel.cancel() }
             guard let identity = certificate, identity.revoked != true, identity.expiration.map({ $0 > Date() }) ?? true,
                   let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
                   let profile = Storage.shared.getFile(.provision, from: identity),
@@ -126,7 +127,7 @@ enum FR {
                 completion(.failure(SigningFileHandlerError.standardSigningRequired)); return
             }
             let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
-            let handler = SigningHandler(app: app, options: options)
+            let handler = SigningHandler(app: app, options: options, publicationID: publicationID)
             handler.appIcon = icon; handler.appCertificate = identity
             guard let password = try? Storage.shared.certificatePassword(identity) else {
                 jobs.fail(id, message: "Signing credential unavailable. Unlock this device and check the identity.")
