@@ -17,21 +17,17 @@ struct CertificatesCellView: View {
 	// MARK: Body
 	var body: some View {
 		VStack(spacing: 6) {
-			let title = {
-				var title = cert.nickname ?? data?.Name ?? .localized("Unknown")
-				
-				if let getTaskAllow = data?.Entitlements?["get-task-allow"]?.value as? Bool, getTaskAllow == true {
-					title = "🐞 \(title)"
+			HStack(spacing: 6) {
+				if data?.Entitlements?["get-task-allow"]?.value as? Bool == true {
+					Image(systemName: "ladybug")
+						.accessibilityLabel(TaskWords.text("Development"))
 				}
-				
-				return title
-			}()
-			
-			NBTitleWithSubtitleView(
-				title: title,
-				subtitle: data?.AppIDName ?? .localized("Unknown")
-			)
-			
+				NBTitleWithSubtitleView(
+					title: cert.nickname ?? data?.Name ?? .localized("Unknown"),
+					subtitle: data?.AppIDName ?? .localized("Unknown")
+				)
+			}
+
 			_certInfoPill(data: cert)
 		}
 		.frame(height: 80)

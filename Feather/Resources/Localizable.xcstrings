@@ -828,91 +828,91 @@
         }
       }
     },
-    "💜 This couldn't of been done without my sponsors!" : {
+    "This couldn't have been done without my sponsors!" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 هذا لم يكن ليتحقق لولا داعمونا!"
+            "value" : "هذا لم يكن ليتحقق لولا داعمونا!"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜Nebylo by to možné bez mých sponzorů!"
+            "value" : "Nebylo by to možné bez mých sponzorů!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Ohne meine Sponsoren wäre das alles nicht möglich!"
+            "value" : "Ohne meine Sponsoren wäre das alles nicht möglich!"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 This couldn't of been done without my sponsors!"
+            "value" : "This couldn't have been done without my sponsors!"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Ini tidak akan bisa dilakukan tanpa sponsor saya!"
+            "value" : "Ini tidak akan bisa dilakukan tanpa sponsor saya!"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Questo non era stato possibile creare senza i miei sostenitori!"
+            "value" : "Questo non era stato possibile creare senza i miei sostenitori!"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 スポンサーの皆さまのおかげで実現できました！"
+            "value" : "スポンサーの皆さまのおかげで実現できました！"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 후원자분들이 아니었다면 이 일을 해낼 수 없었을 거예요!"
+            "value" : "후원자분들이 아니었다면 이 일을 해낼 수 없었을 거예요!"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Be mano rėmėjų to nebūtų įvykę!"
+            "value" : "Be mano rėmėjų to nebūtų įvykę!"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 To nie byłoby możliwe bez moich sponsorów!"
+            "value" : "To nie byłoby możliwe bez moich sponsorów!"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Без моих спонсоров этого бы не случилось!"
+            "value" : "Без моих спонсоров этого бы не случилось!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Sponsorlarım olmadan başarılamazdı!"
+            "value" : "Sponsorlarım olmadan başarılamazdı!"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜 Điều này không thể thực hiện được nếu không có các nhà tài trợ của tôi!"
+            "value" : "Điều này không thể thực hiện được nếu không có các nhà tài trợ của tôi!"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "💜感谢捐赠者们的贡献与一路以来的支持！"
+            "value" : "感谢捐赠者们的贡献与一路以来的支持！"
           }
         }
       }

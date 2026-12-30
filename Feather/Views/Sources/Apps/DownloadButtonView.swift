@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Combine
 import AltSourceKit
 import NimbleViews
 
@@ -16,30 +15,11 @@ struct DownloadButtonView: View {
 	let app: ASRepository.App
 	@ObservedObject private var downloadManager = DownloadManager.shared
 
-	@State private var downloadProgress: Double = 0
-	@State private var cancellable: AnyCancellable?
-
 	var body: some View {
 		ZStack {
 			if let currentDownload = downloadManager.getDownload(by: app.currentUniqueId) {
-				ZStack {
-					Circle()
-						.trim(from: 0, to: downloadProgress)
-						.stroke(Color.accentColor, style: StrokeStyle(lineWidth: 2.3, lineCap: .round))
-						.rotationEffect(.degrees(-90))
-						.frame(width: 31, height: 31)
-						.animation(.smooth, value: downloadProgress)
-
-					Image(systemName: downloadProgress >= 0.75 ? "archivebox" : "square.fill")
-						.foregroundStyle(.tint)
-						.font(.footnote).bold()
-				}
-				.onTapGesture {
-					if downloadProgress <= 0.75 {
-						downloadManager.cancelDownload(currentDownload)
-					}
-				}
-				.compatTransition()
+				SourceTransferButton(download: currentDownload)
+					.compatTransition()
 			} else {
 				Button {
 					if let url = app.currentDownloadUrl {
@@ -63,34 +43,42 @@ struct DownloadButtonView: View {
 				.compatTransition()
 			}
 		}
-		.onAppear(perform: setupObserver)
-		.onDisappear { cancellable?.cancel() }
-		.onChange(of: downloadManager.downloads.description) { _ in
-			setupObserver()
-		}
 		.animation(.easeInOut(duration: 0.3), value: downloadManager.getDownload(by: app.currentUniqueId) != nil)
 	}
 
-	private func setupObserver() {
-		cancellable?.cancel()
-		guard let download = downloadManager.getDownload(by: app.currentUniqueId) else {
-			downloadProgress = 0
-			return
-		}
-		downloadProgress = download.overallProgress
-
-		let publisher = Publishers.CombineLatest(
-			download.$progress,
-			download.$unpackageProgress
-		)
-
-		cancellable = publisher.sink { _, _ in
-			downloadProgress = download.overallProgress
-		}
-	}
-	
 	private func _sourceProvenance() -> SourceAppProvenance? {
 		guard let source else { return nil }
 		return SourceAppProvenance(sourceURL: sourceURL, repository: source, app: app)
+	}
+}
+
+// Only active download rows subscribe to progress; idle catalog cells do not
+// rebuild for every byte/entry. Cancellation follows real capability, not 75%.
+private struct SourceTransferButton: View {
+	let download: Download
+	@ObservedObject private var center = JobCenter.shared
+
+	var body: some View {
+		let job = center.jobs.first(where: { $0.id == download.jobID })
+		let state = job?.publicState(activeCount: 1)
+		let canCancel = job?.status == .running && center.canCancel(download.jobID)
+		Button {
+			guard canCancel else { return }
+			DownloadManager.shared.cancelDownload(download)
+		} label: {
+			HStack(spacing: 5) {
+				if let percent = state?.percent {
+					Text(verbatim: percent).font(.caption).monospacedDigit()
+				} else {
+					ProgressView().controlSize(.small)
+				}
+				Image(systemName: canCancel ? "stop.circle" : "archivebox")
+			}
+			.frame(minHeight: 44)
+		}
+		.buttonStyle(.borderless)
+		.disabled(!canCancel)
+		.accessibilityLabel(canCancel ? TaskWords.text("Cancel download") : (state?.heading ?? TaskWords.text("Preparing")))
+		.accessibilityValue(state?.percent ?? TaskWords.text("In progress"))
 	}
 }

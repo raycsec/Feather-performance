@@ -75,6 +75,7 @@ struct ExtendedTabbarView: View {
 		.tabViewCustomization($customization)
 		.sheet(isPresented: $_isAddingPresenting) {
 			SourcesAddView()
+				.showingJobProgress()
 				.presentationDetents([.medium])
 		}
 	}

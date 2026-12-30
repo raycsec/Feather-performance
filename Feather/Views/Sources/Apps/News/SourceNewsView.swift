@@ -54,6 +54,7 @@ struct SourceNewsView: View {
 		}
 		.fullScreenCover(item: $_selectedNewsPresenting) { new in
 			SourceNewsCardInfoView(new: new)
+				.showingJobProgress()
 				.compatNavigationTransition(id: new.id, ns: _namespace)
 		}
 	}

@@ -59,7 +59,7 @@ struct AboutView: View {
 			}
 			
 			NBSection(.localized("Sponsors")) {
-				Text(.localized("💜 This couldn't of been done without my sponsors!"))
+				Label(.localized("This couldn't have been done without my sponsors!"), systemImage: "heart")
 					.foregroundStyle(.secondary)
 					.padding(.vertical, 2)
 				AsyncImage(url: pngURL) { phase in

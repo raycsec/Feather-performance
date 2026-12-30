@@ -16,36 +16,30 @@ struct FeatherApp: App {
 	
 	let heartbeat = HeartbeatManager.shared
 	
-	@StateObject var downloadManager = DownloadManager.shared
 	let storage = Storage.shared
 	
 	var body: some Scene {
 		WindowGroup {
-			VStack {
-				DownloadHeaderView(downloadManager: downloadManager)
-					.transition(.move(edge: .top).combined(with: .opacity))
-				VariedTabbarView()
-					.environment(\.managedObjectContext, storage.context)
-					.onOpenURL(perform: _handleURL)
-					.transition(.move(edge: .top).combined(with: .opacity))
-			}
-			.animation(.smooth, value: downloadManager.manualDownloads.description)
-			.onReceive(NotificationCenter.default.publisher(for: .heartbeatInvalidHost)) { _ in
-				DispatchQueue.main.async {
-					UIAlertController.showAlertWithOk(
-						title: "InvalidHostID",
-						message: .localized("Your pairing file is invalid and is incompatible with your device, please import a valid pairing file.")
-					)
+			VariedTabbarView()
+				.environment(\.managedObjectContext, storage.context)
+				.onOpenURL(perform: _handleURL)
+				.showingJobProgress()
+				.onReceive(NotificationCenter.default.publisher(for: .heartbeatInvalidHost)) { _ in
+					DispatchQueue.main.async {
+						UIAlertController.showAlertWithOk(
+							title: "InvalidHostID",
+							message: .localized("Your pairing file is invalid and is incompatible with your device, please import a valid pairing file.")
+						)
+					}
 				}
-			}
-			// dear god help me
-			.onAppear {
-				if let style = UIUserInterfaceStyle(rawValue: UserDefaults.standard.integer(forKey: "Feather.userInterfaceStyle")) {
-					UIApplication.topViewController()?.view.window?.overrideUserInterfaceStyle = style
+				// dear god help me
+				.onAppear {
+					if let style = UIUserInterfaceStyle(rawValue: UserDefaults.standard.integer(forKey: "Feather.userInterfaceStyle")) {
+						UIApplication.topViewController()?.view.window?.overrideUserInterfaceStyle = style
+					}
+
+					UIApplication.topViewController()?.view.window?.tintColor = UIColor(Color(hex: UserDefaults.standard.string(forKey: "Feather.userTintColor") ?? "#848ef9"))
 				}
-				
-				UIApplication.topViewController()?.view.window?.tintColor = UIColor(Color(hex: UserDefaults.standard.string(forKey: "Feather.userTintColor") ?? "#848ef9"))
-			}
 		}
 	}
 	
@@ -138,13 +132,8 @@ struct FeatherApp: App {
 			}
 		} else {
 			if url.pathExtension == "ipa" || url.pathExtension == "tipa" {
-				if FileManager.default.isFileFromFileProvider(at: url) {
-					guard url.startAccessingSecurityScopedResource() else { return }
-					FR.handlePackageFile(url) { _ in }
-				} else {
-					FR.handlePackageFile(url) { _ in }
-				}
-				
+				FR.handlePackageFile(url) { _ in }
+
 				return
 			}
 		}
@@ -158,7 +147,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 	) -> Bool {
 		_createPipeline()
 		_createDocumentsDirectories()
-		ResetView.clearWorkCache()
+		JobCenter.shared.bootstrap()
+		#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
+		if #available(iOS 16.1, *) { JobLiveActivity.shared.start() }
+		#endif
 		_addDefaultCertificates()
 		return true
 	}

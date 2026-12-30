@@ -213,6 +213,7 @@ struct SourceAppsDetailView: View {
 					screenshotURLs: screenshotURLs,
 					initialIndex: _selectedScreenshotIndex
 				)
+				.showingJobProgress()
 			}
 		}
 	}

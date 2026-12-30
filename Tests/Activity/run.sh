@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+if [ "$(uname -s)" = Darwin ]; then
+	set -- -target "$(uname -m)-apple-macosx13.0"
+else
+	set --
+fi
+swiftc "$@" Feather/Backend/Operations/JobLedger.swift SharedProgress/TaskPresentation.swift \
+	Feather/Views/Jobs/JobPresentation.swift Tests/Activity/main.swift -o "$tmp/test"
+"$tmp/test"

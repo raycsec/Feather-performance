@@ -107,6 +107,7 @@ struct SourcesView: View {
 			}
 			.sheet(isPresented: $_isAddingPresenting) {
 				SourcesAddView()
+					.showingJobProgress()
 			}
 		}
 		.task(id: Array(_sources)) {

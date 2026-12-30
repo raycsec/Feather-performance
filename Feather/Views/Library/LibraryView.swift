@@ -186,14 +186,17 @@ struct LibraryView: View {
 			.environment(\.editMode, $_editMode)
 			.sheet(item: $_selectedInfoAppPresenting) { app in
 				LibraryInfoView(app: app.base)
+					.showingJobProgress()
 			}
 			.sheet(item: $_selectedInstallAppPresenting) { app in
 				InstallPreviewView(app: app.base, isSharing: app.archive)
-					.presentationDetents([.height(200)])
+					.showingJobProgress()
+					.presentationDetents([.height(265), .large])
 					.presentationDragIndicator(.visible)
 			}
 			.fullScreenCover(item: $_selectedSigningAppPresenting) { app in
 				SigningView(app: app.base)
+					.showingJobProgress()
 					.compatNavigationTransition(id: app.base.uuid ?? "", ns: _namespace)
 			}
 			#if targetEnvironment(macCatalyst)

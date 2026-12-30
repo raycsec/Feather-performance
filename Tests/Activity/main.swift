@@ -1,0 +1,36 @@
+import Foundation
+
+// Runs on a Swift host without ActivityKit, signing identities, or device data.
+let sample = UUID()
+func record(_ stage: String, _ current: Int64?, _ total: Int64?, kind: JobKind = .importApp) -> JobRecord {
+	JobRecord(id: sample, kind: kind, title: "private-package.ipa", startedAt: Date(),
+		updatedAt: Date(), stage: stage, current: current, total: total, unit: .bytes,
+		detail: "private-certificate.p12")
+}
+
+let measured = record("Extracting", 1, 8).publicState(activeCount: 2)
+precondition(measured.phase == .extracting && measured.fraction == 0.125)
+let expected = 0.125.formatted(.percent.precision(.fractionLength(1)))
+precondition(measured.percent == expected && measured.additionalCountLabel != nil)
+let half = record("Reading", 1, 2).publicState(activeCount: 1)
+precondition(half.percent == 0.5.formatted(.percent.precision(.fractionLength(1))))
+for (done, total): (Int64?, Int64?) in [(nil, nil), (8, nil), (0, 0), (-1, 5), (5, 2)] {
+	precondition(record("Reading", done, total).publicState(activeCount: 1).percent == nil)
+}
+let unknown = record("Reading", 12000, nil).publicState(activeCount: 1)
+precondition(unknown.measurement != nil && unknown.additionalCountLabel == nil)
+
+var job = record("private-stage-with-filename", 100, 100)
+let payload = job.publicState(activeCount: 1)
+precondition(payload.phase == nil)
+let text = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
+precondition(!text.contains("private-") && !text.contains(sample.uuidString))
+
+for (status, phase): (JobStatus, TaskPhase) in [(.succeeded, .completed), (.failed, .failed), (.cancelled, .cancelled), (.interrupted, .interrupted)] {
+	job.status = status
+	precondition(job.publicState(activeCount: 0).phase == phase)
+}
+job.status = .succeeded
+job.stage = "Handed to system"
+precondition(job.publicState(activeCount: 0).phase == .handedOff)
+print("PASS: task presentation, stage measurement, terminal state and lock-screen redaction")

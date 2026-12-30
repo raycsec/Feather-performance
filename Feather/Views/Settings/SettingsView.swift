@@ -77,6 +77,9 @@ struct SettingsView: View {
 					NavigationLink(destination: ConfigurationView()) {
 						Label(.localized("Signing Options"), systemImage: "signature")
 					}
+					NavigationLink(destination: JobHistoryView()) {
+						Label(TaskWords.text("Tasks"), systemImage: "list.bullet")
+					}
 					NavigationLink(destination: ArchiveView()) {
 						Label(.localized("Archive & Compression"), systemImage: "archivebox")
 					}

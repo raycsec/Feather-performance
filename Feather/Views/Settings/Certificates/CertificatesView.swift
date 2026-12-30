@@ -73,9 +73,11 @@ struct CertificatesView: View {
 		}
 		.sheet(item: $_isSelectedInfoPresenting) { cert in
 			CertificatesInfoView(cert: cert)
+				.showingJobProgress()
 		}
 		.sheet(isPresented: $_isAddingPresenting) {
 			CertificatesAddView()
+				.showingJobProgress()
 				.presentationDetents([.medium])
 		}
 		.alert(.localized("Change Nickname"), isPresented: $_isRenamingPresenting, presenting: _certToRename) { cert in

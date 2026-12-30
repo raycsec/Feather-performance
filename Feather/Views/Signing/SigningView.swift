@@ -94,7 +94,10 @@ struct SigningView: View {
 					appIcon = nil
 				}
 			}
-			.sheet(isPresented: $_isAltPickerPresenting) { SigningAlternativeIconView(app: app, appIcon: $appIcon, isModifing: .constant(true)) }
+			.sheet(isPresented: $_isAltPickerPresenting) {
+				SigningAlternativeIconView(app: app, appIcon: $appIcon, isModifing: .constant(true))
+					.showingJobProgress()
+			}
 			.sheet(isPresented: $_isFilePickerPresenting) {
 				FileImporterRepresentableView(
 					allowedContentTypes:  [.image],
