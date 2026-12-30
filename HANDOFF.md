@@ -6,4 +6,6 @@
 5. **未完成**项目以 CURRENT_PROGRESS.md、对应 commit 的实际 macOS 作业与合规真机清单为准，绝不复用更老版本冒充当前。不要给上游创建 PR、写 main 或自动发正式版。
 
 - 后台收件箱、独立库编码偏好和细粒度签名读数的入口/复现分别见 `Tests/DownloadInbox/`、`Tests/SnapshotCodec/`、`Tests/SigningResources/`、`Tests/ByteReporting/`。真机验证要记录系统版本、文件来源、外接介质及挂起/恢复事件。普通留档不包含证书、设备标识、URL 查询参数或私人文件。
-- 特别跟踪第一次导入的瞬间空间：已导入的同一原件可以由精确身份复用，不同新原件仍可能需要首轮解包工作区，不能把稳态去重误称峰值为零。
+- 特别跟踪第一次导入的瞬间空间：已导入的同一原件可以由精确身份复用，符合条件的新原件现可直接进入 CAS；兼容回退仍可能需要首轮解包工作区，不能把稳态去重误称峰值为零。
+
+- [第二轮 CI 的 Mac](https://github.com/raycsec/Feather-performance/actions/runs/52809474250/job/163468002234) 没有获取 hosted runner，零 Apple 步骤执行。不要因此声明 Apple 构建失败在某一行，也不要把 Linux 通过声明为 IPA 已成品。最终工件名称是 `Feather-unsigned.ipa`；只接受同次 SHA/sha256/未签验证报告。

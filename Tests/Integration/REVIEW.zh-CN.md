@@ -1,3 +1,5 @@
+> 此为早期提交的评审记录，非当前运行状态。请以 [CURRENT_PROGRESS](../../CURRENT_PROGRESS.md) 和目标 SHA 的 Actions 为准。旧名 Feather-CI-no-profile 已由独立且真正未签名的 Feather-unsigned.ipa 验证目标取代。
+
 # 独立验收记录（云 Linux 快照）
 
 本记录区分运行过的测试、静态检查、已配置但尚未运行的 CI。操作均在独立分支

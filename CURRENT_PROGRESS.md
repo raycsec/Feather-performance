@@ -1,10 +1,10 @@
 # Feather Performance · 当前进度
 
-**阶段：已集成开发分支，实际 GitHub Linux 验收通过一次；正在等 macOS 编译。尚未发布正式 IPA。** 这不是对真机后台运行、iPhone 安装或所有待提交改动的验收。
+**阶段：已集成开发分支，实际 GitHub Linux 验收通过一次；上一轮标准 ARM Mac 未获取到机器，已拆分平台门，待最终 SHA 运行。尚未发布正式 IPA。** 这不是对真机后台运行、iPhone 安装或所有待提交改动的验收。
 
 - 上游：[claration/Feather](https://github.com/claration/Feather)，默认分支基线 `dcd33d8483120d6c59cf20add4993e9920c39226`；当时最新上游预制版 v2.10.1（`34fbda1`）。保留原项目及组件许可证。
 - 开发：[独立 fork 功能分支](https://github.com/raycsec/Feather-performance/tree/work/performance-background)，持续分步提交。普通 WIP 不占用 Mac；只在标记 `[ci-ready]` 的功能分支提交运行完整 CI。
-- [第一次正式运行](https://github.com/raycsec/Feather-performance/actions/runs/52808918520) 在 Linux 检出一处未处理系统返回值，未进入 Xcode。保留严格检查而修复。`7a4acac` 的[第二次正式运行](https://github.com/raycsec/Feather-performance/actions/runs/52809474250) 已通过 GitHub 实际 Linux portable 门，iOS/macOS 门待完成。后续新提交须再验。
+- [第一次正式运行](https://github.com/raycsec/Feather-performance/actions/runs/52808918520) 在 Linux 检出一处未处理系统返回值，未进入 Xcode。保留严格检查而修复。`7a4acac` 的[第二次正式运行](https://github.com/raycsec/Feather-performance/actions/runs/52809474250) 已通过 GitHub 实际 Linux portable 门，ARM macOS 步骤未启动：GitHub 明确报告 hosted runner 多次未领取，受 ARM 容量约束。没有产生 IPA。新工作流将设备编译及未签包核验放到公开仓库标准 Intel Mac，之后用独立 Apple Silicon 模拟器打开同次输出；均须以对应 SHA 的实际结果为准。
 
 | 工程面 | 已实现 / 实际证据 | 限制 |
 |---|---|---|
@@ -31,4 +31,6 @@
 - [20 GiB 逻辑样本](Tests/Snapshots/linux-20gib-ext4.json)：真实 ext4 上完整读取重复的稀疏文件，第二版本仅改 26 B，只新写 26 B 对象内容；完整物化所需容量超过卷剩余空间，写任何目标文件前就返回错误。不是 20 GiB 唯一资源吞吐测试。
 - [正常签名的资源读取测试](Tests/SigningResources)：64 KiB 缓冲单遍获取格式原用的标准摘要。根目录普通资源有真实字节分母，其余签名子阶段保持不确定；多 GiB 字节核算和低内存读取已测，不把资源吞吐当整体签名速率。
 - [进度回压](Tests/ByteReporting)：每个活动阶段只保留最新字节样本；正常运行最多每秒八次定时投递并在阶段边界交付最后的真值，避免冻结/忙碌主线程后积压大量任务。百万次回调、结束后迟到回调、实时部分样本已验。
-- **仍在开发：** 首次导入未知原件目前要先解包到临时目录，然后进入去重库。常驻库不重复存整包，但该流程可能短时同时占用解包树和新增数据。正在为兼容的输入增加直接归档成员流→存储事务的路径；没有真实接通及对照验证前，不把它计为已完成。
+- **首次导入已接直接流式入库**：符合预检的 ZIP/IPA 从固定只读文件描述符直接逐成员进入 CAS，验证 CRC/长度、结构、源身份后才发布，不落完整解包树。标准 Payload、可安全识别的旧布局、无序和隐式目录均有夹具。复杂无损兼容情况在发布前退回传统受限解包；坏 CRC、空间不足或源变化不会静默绕过。分清缺主 .app、多个候选、缺/损坏元数据，实际完整包导入无须先签名；没有合格候选不发起安装。参见 [真实直接入库](Tests/ArchiveDirect)、[按需签名结构投影](Tests/SnapshotProjection)。
+- 同一非稀疏 IPA 90,088,211 B / 展开137,367,259 B / 70 个文件，3 轮交替的 [ext4 对照](Tests/Snapshots/linux-pinned-cold-ext4.json)：首入库中位 2.890 → 1.938 秒；工作区峰值 226,988,032 → 89,374,720 B。两路均从原件指纹至最终 IPA 独立 CRC、SHA、模式验证；包括导出的全链时间 6.491 → 6.488 秒，并非每环节都更快。另有 32,212,254,723 B 的真实读取/CRC/入库/全库复核；该专项源为稀疏零值高复用合成数据，绝非普通游戏包或手机性能保证。
+- [同一冻结版本打包仅写一次](Tests/SnapshotIPA)、[导入→确认→签名的持久路线](Tests/SigningRoute)、[按证书/主应用/扩展核对授权](Tests/SigningReview) 已接；自动操作不替用户确认签名或重复系统安装。普通证书详情仅展示公开资料，离线不能证明 Apple 信任/当前撤销。
