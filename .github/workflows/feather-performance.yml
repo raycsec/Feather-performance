@@ -106,10 +106,12 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - name: Apply and verify pinned streaming adapter
+        id: adapters
         run: |
           bash Scripts/prepare-performance.sh
           python3 Tests/Integration/check_stream_patch.py
       - name: Identify compiler and SDK
+        id: sdk
         run: |
           test -d "$DEVELOPER_DIR"
           xcodebuild -version
@@ -119,32 +121,25 @@ jobs:
           case "$sdk" in 26.2|26.2.*) ;; *) exit 1 ;; esac
           xcrun swift --version
           git submodule status --recursive
-      - name: Job state transitions and APFS storage cases
-        run: |
-          bash Tests/Operations/run.sh
-          bash Tests/ByteReporting/run.sh
-          bash Tests/LibraryMarkers/run.sh
-          bash Tests/SigningRoute/run.sh
-          bash Tests/LegacyMigration/run.sh
-          bash Tests/SystemUI/run.sh
-          bash Tests/DownloadInbox/run.sh
-          bash Tests/SnapshotCodec/run.sh
-          bash Tests/Activity/run.sh
-          bash Tests/OTATransport/run.sh
-          bash Tests/PreviewCache/run.sh
-          bash Tests/SpaceSurvey/run.sh
-          bash Tests/Diagnostics/run.sh
-          bash Tests/PrivateMaterials/run.sh
-          python3 -B Tests/Snapshots/test_snapshots.py
-          python3 -B Tests/Snapshots/test_import_sink.py
-          python3 -B Tests/SnapshotProjection/test_projection.py
-          python3 Tests/Storage/test_extent_store.py
-          python3 Tests/Distribution/test_packaging.py
       - name: Resolve project lockfile
+        id: resolve
         run: |
           xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
             -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+      - name: Compile Release for generic iPhoneOS (not simulator)
+        shell: bash
+        run: |
+          args=(-project Feather.xcodeproj -scheme Feather -configuration Release
+                -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived"
+                -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile
+                DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
+          xcodebuild "${args[@]}" build
+          xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
+      - name: Report all independent native macOS suites (never suppress a failing check)
+        if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
+        run: bash Scripts/check-macos-native.sh
       - name: Archive reader plus unsigned and ad-hoc import round trips
+        if: ${{ !cancelled() && steps.resolve.outcome == 'success' && steps.sdk.outcome == 'success' }}
         shell: bash
         run: |
           dirs=("$RUNNER_TEMP"/spm/checkouts/*/Zip/minizip)
@@ -160,15 +155,6 @@ jobs:
           bash Tests/ArchiveDirect/run.sh
           bash Tests/SnapshotIPA/run.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
-      - name: Compile Release for generic iPhoneOS (not simulator)
-        shell: bash
-        run: |
-          args=(-project Feather.xcodeproj -scheme Feather -configuration Release
-                -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived"
-                -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile
-                DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
-          xcodebuild "${args[@]}" build
-          xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
       - name: Check ad-hoc nested integrity on a disposable copy (never distributed)
         run: |
           python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" adhoc-check \
