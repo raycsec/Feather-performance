@@ -141,3 +141,48 @@ _ = running.end(cancelledDownload, status: .cancelled, detail: nil)
 try check(!running.restoreTransfer(cancelledDownload), "never reattach cancelled transfers")
 print("PASS: admission limits, fair waiting, transfer handoff and relaunch")
 print("PASS: job lifecycle, journal recovery, late events, bounded history and safe workspace cleanup")
+
+// Reproducible policy/throughput tests use injected clocks and operating conditions, never host speed.
+let healthy=JobEnvironment(foreground:true,cores:6,thermal:false,lowPower:false,memoryWarning:false,availableMemory:2<<30,freeDisk:10<<30)
+func adaptiveChecks() throws {
+    let big=UUID(),next=UUID(),small=UUID(),net=UUID(),device=UUID()
+    var a=JobAdmission()
+    _=a.enqueue(big,resource:.io,inputBytes:20<<30,now:0);_=a.enqueue(next,resource:.io,inputBytes:20<<30,now:0)
+    try check(a.admit(healthy,now:0).grants==[big],"bounded spare slot held briefly")
+    _=a.enqueue(net,resource:.network,now:0.1);_=a.enqueue(device,resource:.deviceInstall,now:0.1)
+    try check(a.admit(healthy,now:0.1).grants==[net,device],"reserve must not block independent lanes")
+    _=a.enqueue(small,resource:.io,inputBytes:32<<10,now:0.2)
+    try check(a.admit(healthy,now:0.2).grants==[small],"late small input starts alongside 20GiB input")
+    a.release(small)
+    try check(a.admit(healthy,now:2).grants==[next],"bulk borrows unused spare")
+    for policy in [JobEnvironment(foreground:false,cores:8,thermal:false,lowPower:false,memoryWarning:false,availableMemory:2<<30,freeDisk:8<<30),
+                   .init(foreground:true,cores:8,thermal:true,lowPower:false,memoryWarning:false,availableMemory:2<<30,freeDisk:8<<30),
+                   .init(foreground:true,cores:8,thermal:false,lowPower:false,memoryWarning:false,availableMemory:12<<20,freeDisk:8<<30),
+                   .init(foreground:true,cores:8,thermal:false,lowPower:false,memoryWarning:false,availableMemory:2<<30,freeDisk:64<<20)] {
+        try check(a.admit(policy,now:3).grants.isEmpty && a.active.count==4 && a.summary(policy).ioLimit==1,"pressure must not evict native work")
+    }
+    var b=JobAdmission()
+    let request=UUID()
+    _=b.enqueue(request,resource:.io,inputBytes:8<<30,minimumScratchBytes:11<<30,now:0)
+    try check(b.admit(healthy,now:0).rejectSpace==[request],"proven minimum cannot fit")
+    let one=UUID(),two=UUID();_=b.enqueue(one,resource:.io,minimumScratchBytes:6<<30,now:0);_=b.enqueue(two,resource:.io,minimumScratchBytes:6<<30,now:0)
+    try check(b.admit(healthy,now:0).grants==[one],"combined minimum cannot overcommit")
+    b.release(one);try check(b.admit(healthy,now:1).grants==[two],"released reservation")
+    var storm=JobAdmission();let ids=(0..<1000).map{_ in UUID()}
+    for (i,id) in ids.enumerated() {
+        let ok=storm.enqueue(id,resource:[JobResource.io,.network,.sign,.deviceInstall][i%4],inputBytes:i%3==0 ? 1<<30:64<<10,now:0)
+        try check(ok==(i<JobAdmission.maxPending),"bounded pressure")
+    }
+    let withdrawn=Set(ids.prefix(JobAdmission.maxPending).enumerated().compactMap{$0.offset%7==0 ? $0.element:nil})
+    withdrawn.forEach{storm.withdraw($0)}
+    var seen=Set<UUID>()
+    for tick in 0..<80 {
+        let grants=storm.admit(healthy,now:Double(tick)).grants,s=storm.summary(healthy)
+        try check(s.activeSign<=1 && s.activeDevice<=1 && s.activeIO<=2 && s.activeNetwork<=2,"overcommitted resource")
+        for id in grants {try check(!withdrawn.contains(id) && seen.insert(id).inserted,"cancelled/duplicate grant")}
+        for id in Array(storm.active.keys){storm.release(id)}
+    }
+    try check(seen.count==JobAdmission.maxPending-withdrawn.count && storm.pending.isEmpty,"starved mixed queue")
+}
+try adaptiveChecks()
+print("PASS: injected pressure, real lane limits, late small vs 20GiB, disk reservations, 1000 submissions, withdrawal and fair draining")

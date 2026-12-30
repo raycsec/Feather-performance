@@ -1,7 +1,7 @@
 import Foundation
 
 /// Portable events contain only controlled values. Optional local metadata is removed by default on sharing.
-enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context }
+enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context, queued, admitted }
 struct DiagnosticEvent: Codable, Identifiable {
 	let id: UUID
 	let at: Date
@@ -55,6 +55,8 @@ struct DiagnosticSummary {
 extension DiagnosticAction {
 	var title: String {
 		switch self {
+		case .queued: return issueText("Waiting for capacity")
+		case .admitted: return issueText("Resource granted")
 		case .started: return issueText("Task started")
 		case .phase: return issueText("Stage changed")
 		case .sample: return issueText("Progress sample")

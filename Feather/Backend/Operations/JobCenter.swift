@@ -10,6 +10,12 @@ final class JobCenter: ObservableObject {
 	@Published private(set) var jobs: [JobRecord] = []
 	@Published private(set) var systemActivityJobIDs: Set<UUID> = []
 	@Published private(set) var persistenceUnavailable = false
+	@Published private(set) var capacity = JobCapacityState()
+	private var schedulingWake:Task<Void,Never>?
+	private var freeDisk:Int64?
+	private var checkingDisk=false
+	private var diskStamp = -Double.infinity
+	private var memoryWarningUntil = -Double.infinity
 
 	private var ledger = JobLedger()
 	private var onCancel: [UUID: () -> Void] = [:]
@@ -60,7 +66,8 @@ final class JobCenter: ObservableObject {
 				MainActor.assumeIsolated { self?.checkpoint(immediate: true); JobDiagnostics.shared.flushSoon() }
 			})
 		_ = ProcessInfo.processInfo.thermalState // Required before subscribing to thermal changes.
-		for name in [ProcessInfo.thermalStateDidChangeNotification, Notification.Name.NSProcessInfoPowerStateDidChange] {
+		for name in [ProcessInfo.thermalStateDidChangeNotification, Notification.Name.NSProcessInfoPowerStateDidChange,
+                     UIApplication.didEnterBackgroundNotification,UIApplication.didBecomeActiveNotification] {
 			observers.append(nc.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
 				MainActor.assumeIsolated { self?.admitWaitingJobs() }
 			})
@@ -68,6 +75,8 @@ final class JobCenter: ObservableObject {
 		observers.append(nc.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
 			MainActor.assumeIsolated {
 				FeatherMemoryBudget.noteMemoryWarning()
+				self?.memoryWarningUntil=ProcessInfo.processInfo.systemUptime+120
+				self?.admitWaitingJobs()
 				DispatchQueue.main.asyncAfter(deadline: .now() + 120) { [weak self] in self?.admitWaitingJobs() }
 			}
 		})
@@ -154,20 +163,21 @@ final class JobCenter: ObservableObject {
 
 	/// Acquire before starting CPU or staging I/O, not after dispatching it. Call release on **all**
 	/// paths only after native code exits. Cancellation cannot preempt an in-flight native signer.
-	func acquire(_ id: UUID, resource: JobResource) async throws {
+	func acquire(_ id: UUID, resource: JobResource, inputBytes:Int64?=nil, minimumScratchBytes:Int64?=nil) async throws {
 		try checkRunning(id)
 		try await withTaskCancellationHandler {
 			try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
 				do { try checkRunning(id) }
 				catch { continuation.resume(throwing: error); return }
-				guard admission.enqueue(id, resource: resource) else {
-					continuation.resume(throwing: JobSchedulingError.alreadyAcquired)
+				guard admission.enqueue(id, resource: resource,inputBytes:inputBytes,minimumScratchBytes:minimumScratchBytes) else {
+					continuation.resume(throwing: admission.pending.count>=JobAdmission.maxPending ? JobSchedulingError.queueFull : JobSchedulingError.alreadyAcquired)
 					return
 				}
 				waiters[id] = continuation
 				admitWaitingJobs()
 				if waiters[id] != nil {
 					progress(id, stage: JobLedger.waitingStage)
+					log(.queued,id)
 				}
 			}
 		} onCancel: {
@@ -186,12 +196,38 @@ final class JobCenter: ObservableObject {
 	private func withdraw(_ id: UUID) {
 		admission.withdraw(id)
 		waiters.removeValue(forKey: id)?.resume(throwing: CancellationError())
+		admitWaitingJobs()
 	}
 
 	private func admitWaitingJobs() {
-		let constrained = FeatherMemoryBudget.current().constrained
-		for id in admission.admit(constrained: constrained) {
-			waiters.removeValue(forKey: id)?.resume()
+		let info=ProcessInfo.processInfo, now=ProcessInfo.processInfo.systemUptime
+		// Volume queries can block on a provider/disk. Only query our own private staging volume on a worker.
+		if !admission.pending.isEmpty, !checkingDisk, now-diskStamp>4 {
+			checkingDisk=true
+			let root=FileManager.default.temporaryDirectory
+			Task {
+				let bytes=await Task.detached(priority:.utility) {
+					((try? FileManager.default.attributesOfFileSystem(forPath:root.path)[.systemFreeSize]) as? NSNumber)?.int64Value
+				}.value
+				freeDisk=bytes;diskStamp=ProcessInfo.processInfo.systemUptime;checkingDisk=false;admitWaitingJobs()
+			}
+		}
+		let mem=FMBAvailableBytes()
+		let env=JobEnvironment(foreground:UIApplication.shared.applicationState == .active,cores:info.activeProcessorCount,
+			thermal:info.thermalState != .nominal,lowPower:info.isLowPowerModeEnabled,memoryWarning:now<memoryWarningUntil,
+			availableMemory:mem==0 ? nil:mem,freeDisk:now-diskStamp<=10 ? freeDisk:nil,diskProbePending:checkingDisk)
+		let result=admission.admit(env,now:now)
+		for id in result.grants {log(.admitted,id);waiters.removeValue(forKey:id)?.resume()}
+		for id in result.rejectSpace { waiters.removeValue(forKey:id)?.resume(throwing:JobSchedulingError.noScratchSpace) }
+		let state=admission.summary(env)
+		if capacity != state {capacity=state}
+		schedulingWake?.cancel();schedulingWake=nil
+		if !admission.pending.isEmpty {
+			let delay=min(result.wakeAfter ?? 5,5)
+			schedulingWake=Task { @MainActor [weak self] in
+				do {try await Task.sleep(nanoseconds:UInt64(max(0.02,delay)*1e9))} catch {return}
+				self?.admitWaitingJobs()
+			}
 		}
 	}
 
@@ -310,18 +346,24 @@ final class JobCenter: ObservableObject {
 		else { writeQueue.async(execute: write) }
 	}
 
+	var abandonedSharedWorkspaceCutoff: Date { launchTime }
 	var staleWorkspaceCutoff: Date { launchTime.addingTimeInterval(-24 * 60 * 60) }
 
 	func cleanStaleWorkspaces() {
 		guard !ledger.records.contains(where: { $0.status == .running }) else { return }
 		// No prior-process operation is resumed with its old staging folder; new attempts use fresh UUIDs.
-		let cutoff = staleWorkspaceCutoff
+		let cutoff = staleWorkspaceCutoff, sharedCutoff = launchTime
 		let root = FileManager.default.temporaryDirectory
 		cleanupQueue.async {
-			let count = JobWorkspaceCleaner.sweep(root: root, before: cutoff, protectedNames: WorkspaceUseLease.active)
+			let count = JobWorkspaceCleaner.sweep(root: root, before: cutoff, protectedNames: WorkspaceUseLease.active, sharedBefore:sharedCutoff)
 			JobDiagnostics.shared.record(DiagnosticEvent(.housekeeping, reason: .cleanupSweep, itemCount: Int64(count)))
 		}
 	}
 }
 
-private enum JobSchedulingError: Error { case alreadyAcquired }
+private enum JobSchedulingError: DiagnosticReasonProviding {
+	case alreadyAcquired,queueFull,noScratchSpace
+	var diagnosticReason:DiagnosticReason {
+		switch self {case .noScratchSpace:return .preflightSpace;case .queueFull:return .schedulerCapacity;case .alreadyAcquired:return .workerFailed}
+	}
+}

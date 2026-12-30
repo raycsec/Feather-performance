@@ -10,6 +10,7 @@ protocol DiagnosticReasonProviding: Error { var diagnosticReason: DiagnosticReas
 enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case workerFailed
 	case inboxCapacity
+	case schedulerCapacity
 	case inboxExpired
 	case inboxUnavailable
 	case incompleteDownload
@@ -59,6 +60,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 
 	var summary: String {
 		switch self {
+		case .schedulerCapacity: return issueText("The task queue is full.")
 		case .inboxCapacity: return issueText("The download inbox has reached its limit.")
 		case .inboxExpired: return issueText("The temporary downloaded package expired.")
 		case .inboxUnavailable: return issueText("The downloaded package is not available for import.")
@@ -111,6 +113,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	}
 	var nextStep: String? {
 		switch self {
+		case .schedulerCapacity: return issueText("Let queued work finish or cancel an unneeded task before retrying.")
 		case .inboxCapacity: return issueText("Finish pending imports or use a smaller package before downloading again.")
 		case .inboxExpired: return issueText("Download the original package again.")
 		case .inboxUnavailable: return issueText("Unlock the device and return to Feather. Check for a pending import before downloading again.")
