@@ -20,27 +20,39 @@ enum LibraryPayload {
         try fm.createDirectory(at: marker.deletingLastPathComponent(), withIntermediateDirectories:true)
         if !fm.fileExists(atPath: marker.path) { try Data([1]).write(to: marker, options:.withoutOverwriting) }
     }
+    /// Authorize only a new, app-owned UUID. An existing pending marker belongs to another
+    /// attempt or recovery: never overwrite it, use its data, or delete its version.
+    static func reserveCapture(_ id: UUID) throws {
+        let marker = directory("pending", id)
+        try LibraryWriteMarker.reserve(marker)
+        do {
+            guard !(try LibraryWriteMarker.exists(projection(id))), !(try BundleSnapshots.shared.versionExistsForWrite(id))
+            else { throw Problem.collision }
+        } catch {
+            try? FileManager.default.removeItem(at: marker)
+            throw error
+        }
+    }
     static func published(_ id: UUID) { try? FileManager.default.removeItem(at: directory("pending",id)) }
     static func abort(_ id: UUID) async throws {
         let fm=FileManager.default
-        if BundleSnapshots.shared.hasVersion(id) { try await BundleSnapshots.shared.removeVersion(id) }
-        if hasProjection(id) { try fm.removeItem(at: projection(id)) }
+        if try BundleSnapshots.shared.versionExistsForWrite(id) { try await BundleSnapshots.shared.removeVersion(id) }
+        if try LibraryWriteMarker.exists(projection(id)) { try fm.removeItem(at: projection(id)) }
         published(id); try? fm.removeItem(at: directory("deleting",id))
     }
 
     static func capture(_ source: URL, id: UUID, signatureHint: Bool, cancelled: @escaping @Sendable ()->Bool,
                         progress: @escaping @Sendable (Int64,Int64)->Void) async throws -> String {
-        guard !hasProjection(id), !BundleSnapshots.shared.hasVersion(id) else { throw Problem.collision }
-        try writeMarker("pending",id:id)
-        var captured = false
+        try reserveCapture(id)
         do {
             let stats = try await BundleSnapshots.shared.capture(app:source,version:id,cancelled:cancelled,progress:progress)
-            captured = true
             if cancelled() { throw CancellationError() }
             try publishProjection(source, id:id, signatureHint:signatureHint)
             return stats.manifestSHA256
         } catch {
-            if captured { try await abort(id) } else { published(id) }
+            // A failure after a final rename can have an uncertain commit outcome.
+            // We own this UUID; reconcile it, and keep the marker if cleanup itself fails.
+            try? await abort(id)
             throw error
         }
     }

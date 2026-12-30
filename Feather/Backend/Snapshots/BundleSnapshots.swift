@@ -3,6 +3,14 @@ import Foundation
 enum BundleSnapshotEncodingPolicy: Int, CaseIterable, Sendable {
     case speed = 0, balanced = 1, compact = 2
     static let defaultsKey = "FeatherSnapshotEncodingPolicy-v1"
+    /// Same bounded encoding choice for capture from a private directory or a pinned archive.
+    static var effectiveValue: Int {
+        #if os(iOS) || os(macOS)
+        let process = ProcessInfo.processInfo
+        if process.isLowPowerModeEnabled || process.thermalState == .serious || process.thermalState == .critical { return speed.rawValue }
+        #endif
+        return current.rawValue
+    }
     static var current: Self {
         guard let value = UserDefaults.standard.object(forKey: defaultsKey) as? NSNumber,
               let policy = Self(rawValue: value.intValue) else { return .balanced }
@@ -44,6 +52,15 @@ struct BundleSnapshots: Sendable {
         var s = FSSnapshotStats()
         return fs_snapshot(Int32(FS_EXISTS), root.path, id.uuidString.lowercased(), nil, nil, nil, nil, &s) == 0
     }
+    /// Strict lookup for ownership/recovery. The boolean display hint above must not authorize deletion.
+    func versionExistsForWrite(_ id: UUID) throws -> Bool {
+        var stats = FSSnapshotStats()
+        let rc = fs_snapshot(Int32(FS_EXISTS), root.path, id.uuidString.lowercased(), nil, nil, nil, nil, &stats)
+        if rc == 0 { return true }
+        if rc == ENOENT { return false }
+        throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc))
+    }
+
     @discardableResult
     func capture(app: URL, version: UUID, cancelled: @escaping Cancel = { false },
                  progress: @escaping Progress = { _, _ in }) async throws -> BundleSnapshotStats {
@@ -120,11 +137,7 @@ struct BundleSnapshots: Sendable {
             let rc = withExtendedLifetime(probe) {
                 let ctx = Unmanaged.passUnretained(probe).toOpaque()
                 if op == FS_CAPTURE {
-                    var encode = Int32(BundleSnapshotEncodingPolicy.current.rawValue)
-                    #if os(iOS) || os(macOS)
-                    let process = ProcessInfo.processInfo
-                    if process.isLowPowerModeEnabled || process.thermalState == .serious || process.thermalState == .critical { encode = 0 }
-                    #endif
+                    let encode = Int32(BundleSnapshotEncodingPolicy.effectiveValue)
                     return fs_snapshot_capture_policy(store.path, version?.uuidString.lowercased(), path?.path,
                                                       encode, check, notify, ctx, &value)
                 }
