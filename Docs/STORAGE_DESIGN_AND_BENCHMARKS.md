@@ -37,3 +37,13 @@
 3. **热复用**：`Tests/PreviewCache/run.sh` 用真实生产 actor 核对同 key 命中不再运行 render、两个分类同字节只留一份、失效后重建、活跃租约拒绝清理、外部替换保护及两种崩溃窗口幂等。预览缓存不是任意 IPA 导出缓存；没有存活版本身份和策略/编码器版本组合键，就不要缓存成品包。保持成品仅省下一次打包，代价是长期额外占用接近整份 IPA，文件一旦有变化必须失效。
 4. **并发与恢复**：`Tests/ArchiveIO/run.sh` 的多线程、CRC/取消/空间预检；`Tests/Storage/test_extent_store.py` 比对签名树/COW 隔离；私有 snapshot 的删除/GC 应单独跑其生产 harness 并在缺对象/坏 manifest/掉电、ENOSPC 后验证旧版本可恢复。只有已执行的测试可计入结论。
 5. **Apple 侧门槛**：`[ci-ready]` 或指定分支手动调度仅是触发条件；核对仓库、head SHA、job 结论与 artifact，不能把 workflow YAML、Linux 编译或提交文字当作 Xcode 成功。iOS 真机仍需在自己帐号/设备上测试 APFS、授权 profile、安装/取消、后台到期并用 Instruments 测 footprint 与能耗。无证据时明确写「未验证」。
+
+### 复现上述对照
+
+使用自有 checkout 与已经解析的 Zip 2.1.2 的 `Zip/minizip` 目录；脚本核验源文件摘要，不联网、不读取用户 IPA。安装 Python 3.9+、C 编译器、zlib 与系统头文件，保留至少 150 MiB 空间。
+
+```sh
+python3 Tests/StorageAnalysis/export_bench.py --minizip /absolute/Zip/Zip/minizip > export-comparison.json
+```
+
+若后续产品更新了选择逻辑，把研究脚本的 `--source-root` 指向本地原始 writer 版本（例如 `bc2d07f` 的工作树），或经核对后指定新产品的 `--adaptive-value`，单独报告新数据。实验只在临时目录生成已知 PNG 的对照 writer，从不修改 checkout。早先测量的 writer 源文件 SHA-256 为 `eefc80387b1a4b440cb5995f732fe710a603e2801d03683e393be1f6fd099305`；记录源码和系统，避免把两个不同版本/主机关联成精确可重复的秒数。
