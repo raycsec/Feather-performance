@@ -10,7 +10,7 @@ import SwiftUI
 
 final class AppFileHandler: NSObject, @unchecked Sendable {
 	private let _fileManager = FileManager.default
-	private let _uuid = UUID().uuidString
+	private let _uuid: String
 	var libraryID: String { _uuid }
 	private var _workspaceLease: WorkspaceUseLease?
 	private let _uniqueWorkDir: URL
@@ -27,12 +27,15 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
 		download: Download? = nil,
 		sourceProvenance: SourceAppProvenance? = nil
 	) {
+		// A durable inbox attempt records its actual publication UUID before processing.
+		// Scratch staging always has a fresh UUID, independent of that library identity.
+		self._uuid = (download?.inboxVersionID ?? UUID()).uuidString
 		self._ipa = ipa
 		self._install = install
 		self._download = download
 		self._sourceProvenance = sourceProvenance ?? download?.sourceProvenance
 		self._uniqueWorkDir = _fileManager.temporaryDirectory
-			.appendingPathComponent("FeatherImport_\(_uuid)", isDirectory: true)
+			.appendingPathComponent("FeatherImport_\(UUID().uuidString)", isDirectory: true)
 		
 		super.init()
 		_workspaceLease = WorkspaceUseLease(_uniqueWorkDir.lastPathComponent)

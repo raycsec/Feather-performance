@@ -9,13 +9,15 @@ final class BackgroundTaskManager {
 	static let shared = BackgroundTaskManager()
 	private var assertions: [UUID: UIBackgroundTaskIdentifier] = [:]
 	private var expiration: [UUID: () -> Void] = [:]
+	private var generations: [UUID: UUID] = [:]
 	private var nativeIDs: [UUID: String] = [:]
 	private var nativeTasks: [UUID: BGTask] = [:]
 	private var lastReported: [UUID: PublicTaskState] = [:]
 
 	/// True when an iOS 26 request was accepted, so a second custom Live Activity isn't needed.
 	func start(_ id: UUID, kind: JobKind, expired: @escaping () -> Void) -> Bool {
-		expiration[id] = expired
+		let generation=UUID()
+		generations[id]=generation; expiration[id] = expired
 		let title: String
 		switch kind {
 		case .download: title = NSLocalizedString("Downloading", comment: "")
@@ -26,7 +28,7 @@ final class BackgroundTaskManager {
 		}
 		if #available(iOS 26.0, *), UIApplication.shared.applicationState != .background,
 			let bundleID = Bundle.main.bundleIdentifier {
-			let key = "\(bundleID).userTask.\(id.uuidString)"
+			let key = "\(bundleID).userTask.\(UUID().uuidString)" // New grant generation even for a resumed inbox job.
 			// Continued processing (unlike deferred BGProcessingTask) supports dynamic identifiers
 			// registered for a specific user action. The plist permits $(PRODUCT_BUNDLE_IDENTIFIER).userTask.*.
 			let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: key, using: .main) { [weak self] task in
@@ -44,7 +46,7 @@ final class BackgroundTaskManager {
 					}
 					self.nativeTasks[id] = native
 					native.expirationHandler = { [weak self] in
-						Task { @MainActor in self?.expire(id) }
+						Task { @MainActor in self?.expire(id,generation) }
 					}
 					if let record = JobCenter.shared.jobs.first(where: { $0.id == id }) {
 						self.report(record)
@@ -66,7 +68,7 @@ final class BackgroundTaskManager {
 		}
 
 		let assertion = UIApplication.shared.beginBackgroundTask(withName: title) { [weak self] in
-			MainActor.assumeIsolated { self?.expire(id) }
+			MainActor.assumeIsolated { self?.expire(id,generation) }
 		}
 		if assertion != .invalid { assertions[id] = assertion }
 		return false
@@ -92,6 +94,7 @@ final class BackgroundTaskManager {
 
 	func stop(_ id: UUID, success: Bool, handedOff: Bool = false) {
 		expiration.removeValue(forKey: id)
+		generations.removeValue(forKey:id)
 		lastReported.removeValue(forKey: id)
 		if let task = nativeTasks.removeValue(forKey: id) {
 			task.expirationHandler = nil
@@ -108,10 +111,10 @@ final class BackgroundTaskManager {
 		}
 	}
 
-	private func expire(_ id: UUID) {
+	private func expire(_ id: UUID, _ generation:UUID) {
 		// JobCenter records the checkpoint and cancels/interrupts the worker before a retry can be issued.
 		// Expiration races with normal completion; both routes are main-actor isolated and idempotent.
-		guard let handler = expiration[id] else { return }
+		guard generations[id] == generation, let handler = expiration[id] else { return }
 		handler()
 		stop(id, success: false)
 	}

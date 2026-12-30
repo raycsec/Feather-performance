@@ -42,7 +42,7 @@ struct InboxReceipt: Codable, Equatable, Sendable {
 }
 struct InboxClaim: Sendable { let receipt: InboxReceipt; let file: URL; let token: UUID }
 struct InboxScan { var ready: [InboxReceipt] = []; var expired: [UUID] = [] }
-enum InboxError: Error { case invalid, capacity, unavailable, busy, partialTransfer }
+enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer }
 
 struct TransferResponse {
 	let status: Int
@@ -179,10 +179,11 @@ final class DownloadInbox: @unchecked Sendable {
 		for (id,d,isStage) in try elements() {
 			// Leased native I/O may continue until the caller actually returns.
 			guard leases[id]==nil, (try? isDir(d))==true else { continue }
+			if try info(d.appendingPathComponent("cancelled")) != nil { try remove(d); continue }
 			guard let r=try? receipt(d,id:id) else {
 				// Never erase inaccessible/protected data merely because a read failed.
 				// A recognized draft left without a receipt is safe to remove after its own TTL.
-				if isStage, (try? info(meta(d)))==nil, let time=try? d.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate,
+				if let time=try? d.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate,
 					now.timeIntervalSince(time)>limits.ttl { try remove(d); list.expired.append(id) }
 				continue
 			}
@@ -239,11 +240,11 @@ final class DownloadInbox: @unchecked Sendable {
 			}
 		}
 	}
-	func claim(_ id:UUID) throws -> InboxClaim {
+	func claim(_ id:UUID, previous:UUID?) throws -> InboxClaim {
 		try locked {
 			guard leases[id]==nil else { throw InboxError.busy }
 			let d=slot(id); var r=try receipt(d,id:id)
-			guard try checkedFile(payload(d))==r.bytes else { throw InboxError.invalid }
+			guard try info(d.appendingPathComponent("cancelled"))==nil, r.publication==previous, try checkedFile(payload(d))==r.bytes else { throw InboxError.invalid }
 			r.publication=UUID(); try write(r,to:d)
 			let token=UUID(); leases[id]=token
 			return InboxClaim(receipt:r,file:payload(d),token:token)
@@ -254,14 +255,46 @@ final class DownloadInbox: @unchecked Sendable {
 			let id=c.receipt.identity.jobID
 			guard leases[id]==c.token else { return }
 			leases.removeValue(forKey:id)
-			if !retain { try remove(slot(id)) }
+			let cancelled=try info(slot(id).appendingPathComponent("cancelled")) != nil
+			if !retain || cancelled { try remove(slot(id)) }
 		}
 	}
+	/// Mark a leased file non-replayable without unlinking it under the active reader. Even if the
+	/// next process has an old job checkpoint, an explicit cancellation tombstone wins.
+	func revoke(_ id: UUID) throws {
+		try locked {
+			try prepare()
+			for d in [slot(id),stage(id)] where try isDir(d) {
+				if leases[id] == nil { try remove(d); continue }
+				let mark=d.appendingPathComponent("cancelled")
+				let fd=open(mark.path,O_WRONLY|O_CREAT|O_NOFOLLOW|O_CLOEXEC,0o600)
+				guard fd>=0 else { throw InboxError.unavailable }
+				let success=fsync(fd)==0; _ = close(fd)
+				guard success else { throw InboxError.unavailable }; try syncDir(d)
+			}
+		}
+	}
+
 	/// Caller supplies an owned job UUID only; never delete a picker or URLSession pathname.
 	func discard(_ id:UUID)throws {
 		try locked {
 			guard leases[id]==nil else { return }
 			try prepare(); try remove(slot(id)); try remove(stage(id))
 		}
+	}
+}
+
+/// Main-queue adapter for the two Apple callbacks, which can arrive in either order.
+/// Not an import completion barrier. One system handler is acknowledged exactly once per delivery.
+struct DownloadEventGate {
+	private var pending: [() -> Void] = []
+	private var didDrain = false
+	mutating func event() { didDrain = false }
+	mutating func accept(_ completion: @escaping () -> Void) { pending.append(completion); deliver() }
+	mutating func drained() { didDrain = true; deliver() }
+	private mutating func deliver() {
+		guard didDrain, !pending.isEmpty else { return }
+		let callbacks=pending; pending=[]; didDrain=false
+		for completion in callbacks { completion() }
 	}
 }

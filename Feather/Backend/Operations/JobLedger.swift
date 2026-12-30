@@ -20,6 +20,8 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	// Only a matching live task in our background URLSession may be reattached on relaunch.
 	// nil for CPU work and all explicit terminal results. Optional for journal compatibility.
 	var awaitingSystemTransfer: Bool?
+	// A private, fully-received package may be resumed; never use this for signing/device installation.
+	var hasStagedArchive: Bool?
 
 	// This is the fraction of the *current stage*, never a weighted estimate of the job.
 	var fraction: Double? {
@@ -81,6 +83,7 @@ struct JobLedger {
 		guard status != .running, let i = records.firstIndex(where: { $0.id == id && $0.status == .running }) else { return false }
 		records[i].status = status
 		records[i].awaitingSystemTransfer = nil
+		if status != .interrupted { records[i].hasStagedArchive = nil }
 		records[i].detail = detail.map { String($0.prefix(420)) }
 		records[i].updatedAt = now
 		retiredStages.removeValue(forKey: id)
@@ -92,7 +95,7 @@ struct JobLedger {
 	/// The caller must positively match this id to a real OS background transfer before invoking.
 	mutating func restoreTransfer(_ id: UUID, now: Date = Date()) -> Bool {
 		guard let i = records.firstIndex(where: {
-			$0.id == id && $0.kind == .download && $0.awaitingSystemTransfer == true &&
+			$0.id == id && $0.kind == .download && $0.hasStagedArchive != true && $0.awaitingSystemTransfer == true &&
 			($0.status == .interrupted || $0.status == .running)
 		}) else { return false }
 		if records[i].status == .interrupted {
@@ -106,6 +109,23 @@ struct JobLedger {
 		return true
 	}
 
+	/// A verified inbox record plus an existing transfer authorization are BOTH required.
+	mutating func restoreInbox(_ id: UUID, foreground: Bool, now: Date = Date()) -> Bool {
+		guard let i = records.firstIndex(where: {
+			$0.id == id && $0.kind == .download && ($0.hasStagedArchive == true || $0.awaitingSystemTransfer == true)
+		}) else { return false }
+		switch records[i].status {
+		case .running: guard records[i].awaitingSystemTransfer == true else { return false }
+		case .interrupted: guard foreground else { return false }
+		default: return false
+		}
+		retiredStages.removeValue(forKey:id); stageBeforeWaiting.removeValue(forKey:id)
+		records[i].status = .running; records[i].detail = nil; records[i].updatedAt = now
+		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = true
+		records[i].stage = "Preparing"; records[i].current = nil; records[i].total = nil
+		return true
+	}
+
 	mutating func acceptTransferHandoff(_ id: UUID) -> Bool {
 		guard let i = records.firstIndex(where: {
 			$0.id == id && $0.status == .running && $0.awaitingSystemTransfer == true
@@ -114,12 +134,23 @@ struct JobLedger {
 		return true
 	}
 
+	mutating func mergeRecovered(_ snapshot: [JobRecord], message: String) {
+		var prior=JobLedger(); prior.recover(snapshot,message:message)
+		let ids=Set(records.map(\.id))
+		records.append(contentsOf:prior.records.filter { !ids.contains($0.id) })
+		trim()
+	}
 	private mutating func trim() {
 		// A long-running job may finish after many younger attempts. Keep its fresh terminal result,
 		// while retaining the stable creation order of the visible records.
 		let terminal = records.filter { $0.status != .running }
 		guard terminal.count > Self.historyLimit else { return }
-		let keep = Set(terminal.sorted { $0.updatedAt > $1.updatedAt }.prefix(Self.historyLimit).map(\.id))
+		let newest = terminal.sorted { $0.updatedAt > $1.updatedAt }
+		// Do not evict positive authorization for an interrupted, still-live inbox receipt simply
+		// because unrelated imports completed. Keep this extra reservation bounded even on bad clocks.
+		let pending = newest.lazy.filter { $0.kind == .download && $0.status == .interrupted &&
+			($0.hasStagedArchive == true || $0.awaitingSystemTransfer == true) }.prefix(16)
+		let keep = Set(newest.prefix(Self.historyLimit).map(\.id)).union(pending.map(\.id))
 		records.removeAll { $0.status != .running && !keep.contains($0.id) }
 	}
 
@@ -164,7 +195,7 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer)
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive)
 	}
 
 	func write(_ jobs: [JobRecord]) throws {

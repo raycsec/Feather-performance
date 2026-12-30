@@ -103,6 +103,35 @@ final class JobCenter: ObservableObject {
 		return true
 	}
 
+	/// A pre-first-unlock launch is not proof a journal was empty. Reconcile old attempts without
+	/// overwriting any fresh in-process action; never replace an unreadable/newer protected journal.
+	func reconcileJournalAfterUnlock() -> Bool {
+		bootstrap()
+		guard persistenceUnavailable else { return true }
+		guard UIApplication.shared.isProtectedDataAvailable else { return false }
+		do {
+			if !mayWrite {
+				ledger.mergeRecovered(try journal.read(),message:"Previous session was interrupted.")
+				mayWrite=true
+			}
+			let current=ledger.records, store=journal
+			try writeQueue.sync { try store.write(current) }
+			persistenceUnavailable=false
+			publish(); return true
+		} catch { return false }
+	}
+
+	/// Called only for a filesystem-validated ready receipt in our app-owned inbox.
+	func restoreInbox(_ id: UUID, foreground: Bool, onCancel handler: @escaping () -> Void) -> Bool {
+		bootstrap()
+		guard !persistenceUnavailable, ledger.restoreInbox(id, foreground:foreground) else { return false }
+		onCancel[id] = handler
+		log(.restored, id, reason: .resumedTransfer)
+		checkpoint(immediate: true); publish()
+		return true
+	}
+
+
 	func requestProcessingTime(_ id: UUID) {
 		guard ledger.acceptTransferHandoff(id) else { return }
 		checkpoint(immediate: true)
