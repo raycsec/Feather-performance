@@ -143,6 +143,29 @@ class Snapshots(unittest.TestCase):
         self.assertFalse((self.db/self.v).exists());self.assertTrue((self.db/'.stage').exists())
         self.runop(GC);self.assertFalse(list((self.db/'objects').glob('*/*')))
         self.capture()
+    def test_late_source_mutation_rejects_capture(self):
+        a=self.app/'a';b=self.app/'b';a.write_bytes(os.urandom(BLOCK));b.write_bytes(os.urandom(BLOCK))
+        initial=[p.stat().st_mtime_ns for p in (a,b)]
+        def progress(_,done,total):
+            if done==total:
+                for p,m in zip((a,b),initial):
+                    with p.open('r+b') as f:f.write(b'late')
+                    os.utime(p,ns=(m,m))  # size and mtime alone are insufficient
+        with self.assertRaises(OSError):self.runop(CAPTURE,self.v,self.app,progress=PROGRESS(progress))
+        self.assertFalse((self.db/self.v).exists())
+    def test_bounded_summary_seal_and_older_format(self):
+        visitor=C.CFUNCTYPE(C.c_int,P,C.c_char_p,U,U,C.c_int);rows={}
+        def visit(_,id,logical,added,known):
+            rows[id.decode()]=(logical,added,known);return 0
+        cb=visitor(visit);api=self.lib.fs_snapshot_versions
+        api.argtypes=[C.c_char_p,visitor,P,P]
+        (self.app/'x').write_bytes(b'123');self.capture()
+        self.assertEqual(api(os.fsencode(self.db),cb,None,None),0)
+        self.assertEqual(rows[self.v],(3,3,1))
+        p=self.db/self.v/'summary';p.chmod(0o600);p.write_bytes(b'broken')
+        self.assertNotEqual(api(os.fsencode(self.db),cb,None,None),0)
+        p.unlink();self.assertEqual(api(os.fsencode(self.db),cb,None,None),0)
+        self.assertEqual(rows[self.v],(3,0,0))
     def test_reader_lease_blocks_delete(self):
         (self.app/'a').write_bytes(os.urandom(BLOCK+200));self.capture()
         first=threading.Event();release=threading.Event()

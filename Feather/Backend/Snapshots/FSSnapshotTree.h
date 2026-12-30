@@ -35,7 +35,7 @@ static int set_meta(Job *j,int fd,int parent,const char *name,char type,Meta *m)
     struct timespec t[2]={{.tv_nsec=UTIME_OMIT},{.tv_sec=(time_t)m->sec,.tv_nsec=(long)m->ns}};
     if(type=='L'){
 #ifdef __APPLE__
-        if(fchmodat(parent,name,(mode_t)m->mode,AT_SYMLINK_NOFOLLOW))return fail(j,errno);
+        struct stat st;if(fstat(fd,&st)||((st.st_mode&07777)!=m->mode&&fchmodat(parent,name,(mode_t)m->mode,AT_SYMLINK_NOFOLLOW)))return fail(j,errno);
 #endif
         if(utimensat(parent,name,t,AT_SYMLINK_NOFOLLOW))return fail(j,errno);
     }else if(fchmod(fd,(mode_t)m->mode)||futimens(fd,t))return fail(j,errno);
@@ -62,6 +62,39 @@ static int estimate(Job *j,int fd,uint64_t *bytes,unsigned depth){
         else if(!S_ISLNK(s.st_mode))ok=fail(j,ENOTSUP);
     }closedir(d);return ok&&!j->err;
 }
+// Source must be owned and quiescent. Recheck all already-read members just
+// before commit, not just the file open at the time a mutation happens. This
+// is an unlinked, operation-local identity journal, never resident library data.
+static int audit_note(Job *j,char type,const char *name,const struct stat *s){
+    Byte n=(Byte)strlen(name);
+    return (fputc(type,j->audit)!=EOF&&fputc(n,j->audit)!=EOF&&fwrite(name,1,n,j->audit)==n&&
+            fwrite(s,sizeof(*s),1,j->audit)==1)||fail(j,errno);
+}
+static int audit_check(Job *j,int parent,int type,int depth){
+    if(!running(j))return 0;
+    if(depth>DEPTH||!(type=='D'||type=='F'||type=='L'))return fail(j,EBADMSG);
+    int n=fgetc(j->audit);char name[256];struct stat before,now;
+    if(n<=0||fread(name,1,(size_t)n,j->audit)!=(size_t)n||fread(&before,sizeof(before),1,j->audit)!=1)return fail(j,EIO);
+    name[n]=0;if(!component(name)||fstatat(parent,name,&now,AT_SYMLINK_NOFOLLOW)||!stable(before,now))return fail(j,ESTALE);
+    if(type=='D'){int d=openat(parent,name,DF);if(d<0)return fail(j,errno);
+        int ok=1,c;while((c=fgetc(j->audit))!='E'){if(!(ok=audit_check(j,d,c,depth+1)))break;}close(d);
+        if(!ok)return 0;}
+    return 1;
+}
+#ifdef __APPLE__
+static int probe_metadata(Job *j,char type,Meta *m){
+    // Verify exact birthtime, link handling, protection-class support and
+    // inherited ACL/xattr behavior on the actual private volume before commit.
+    const char *n="metadata-probe";int fd=-1;
+    if(type=='D'){if(!mkdirat(j->stage,n,0700))fd=openat(j->stage,n,DF);}
+    else if(type=='F')fd=openat(j->stage,n,WF,0600);
+    else if(!symlinkat("not-followed",j->stage,n))fd=openat(j->stage,n,O_SYMLINK|O_CLOEXEC);
+    if(fd<0)return fail(j,errno);
+    int ok=set_meta(j,fd,j->stage,n,type,m);close(fd);
+    if(unlinkat(j->stage,n,type=='D'?AT_REMOVEDIR:0))ok=fail(j,errno);
+    return ok;
+}
+#endif
 static int capture_node(Job *j,int parent,char *name,int depth){
     if(depth>DEPTH||!component(name))return fail(j,EINVAL);
     if(!running(j))return 0;
@@ -76,6 +109,10 @@ static int capture_node(Job *j,int parent,char *name,int depth){
     if(type!='L'&&fd<0)return fail(j,errno);
     int ok=1;if(fd>=0&&(fstat(fd,&after)||!stable(s,after)))ok=fail(j,ESTALE);
     Meta m={0};if(ok)ok=metadata(j,fd,parent,name,s,&m)&&raw(j,&type,1)&&word(j,name,256)&&meta_io(j,&m);
+    if(ok)ok=audit_note(j,type,name,&s);
+#ifdef __APPLE__
+    if(ok)ok=probe_metadata(j,type,&m);
+#endif
     j->s->entries++;
     if(ok&&type=='F'){
         uint64_t n=(uint64_t)s.st_size;Hash h;hinit(&h);ok=u64(j,&n);
@@ -88,7 +125,7 @@ static int capture_node(Job *j,int parent,char *name,int depth){
         while(ok&&running(j)){struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}
             ok=capture_node(j,fd,v->d_name,depth+1);}
         if(d)closedir(d);
-        char end='E';if(ok)ok=raw(j,&end,1);
+        char end='E';if(ok)ok=raw(j,&end,1)&&(fputc(end,j->audit)!=EOF||fail(j,errno));
     }else if(ok){char target[PATH_MAX+1];ssize_t k=readlinkat(parent,name,target,PATH_MAX);
         if(k<=0||k>=PATH_MAX)ok=fail(j,ENOTSUP);
         else{target[k]=0;ok=safe_target(target)?word(j,target,sizeof(target)):fail(j,ENOTSUP);}

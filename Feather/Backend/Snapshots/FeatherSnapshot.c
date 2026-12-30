@@ -47,7 +47,7 @@ typedef struct {
     int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16];
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
-    FILE *mf; Hash mh; uint64_t total; size_t loaded_n,path_len;
+    FILE *mf,*audit; Hash mh; uint64_t total; size_t loaded_n,path_len;
     Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}

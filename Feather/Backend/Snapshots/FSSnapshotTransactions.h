@@ -56,7 +56,13 @@ static int capture(Job *j,const char *path,const char *uuid){
     if(ok&&(mkdirat(j->root,".stage",0700)||(j->stage=openat(j->root,".stage",DF))<0||
         (j->refs=mk(j->stage,"refs"))<0||(j->added=mk(j->stage,"added"))<0))ok=fail(j,errno);
     if(ok){int m=openat(j->stage,"manifest",WF,0600);ok=m<0?fail(j,errno):begin_stream(j,m,uuid);}
+    if(ok){int a=openat(j->stage,"source-audit",O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);
+        if(a<0)ok=fail(j,errno);
+        else if(unlinkat(j->stage,"source-audit",0)||!(j->audit=fdopen(a,"w+b"))){close(a);ok=fail(j,errno);}}
     if(ok)ok=capture_node(j,parent,last,0)&&running(j);
+    if(ok&&(fflush(j->audit)||fseeko(j->audit,0,SEEK_SET)))ok=fail(j,errno);
+    if(ok)ok=audit_check(j,parent,fgetc(j->audit),0);
+    if(j->audit){fclose(j->audit);j->audit=NULL;}
     close(parent);
     if(ok&&j->s->logical_bytes!=j->total)ok=fail(j,ESTALE);
     if(ok){int f=fileno(j->mf);
@@ -115,7 +121,15 @@ static int sweep(Job *j){
 static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(!s||!store||op<FS_CAPTURE||op>FS_STREAM||(op!=FS_GC&&!uuid_ok(uuid)))return EINVAL;
-    memset(s,0,sizeof(*s));if(op==FS_CAPTURE&&mkdir(store,0700)&&errno!=EEXIST)return errno;
+    memset(s,0,sizeof(*s));
+    if(op==FS_CAPTURE){
+        if(mkdir(store,0700)&&errno!=EEXIST)return errno;
+        // The root and newly-created Application Support entry must survive as
+        // directory entries too. Do not descend through untrusted input paths.
+        char p[PATH_MAX];if(strlen(store)>=sizeof(p))return ENAMETOOLONG;strcpy(p,store);
+        for(int level=0;level<2;level++){char *slash=strrchr(p,'/');if(!slash||slash==p)break;*slash=0;
+            int d=open(p,DF);if(d<0)return errno;int e=fsync(d)?errno:0;close(d);if(e)return e;}
+    }
     int root=open(store,DF);if(root<0)return errno;
     if(op==FS_EXISTS){struct stat st;int rc=fstatat(root,uuid,&st,AT_SYMLINK_NOFOLLOW)?errno:S_ISDIR(st.st_mode)?0:EBADMSG;close(root);return rc;}
     Job *j=calloc(1,sizeof(*j));if(!j){close(root);return ENOMEM;}memset(j->shards,-1,sizeof(j->shards));
