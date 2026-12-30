@@ -4,3 +4,6 @@
 3. Linux/Apple 分平台的命令在 `.github/workflows/feather-performance.yml`；签名前检查 profile、App Group 和目标能力，不提供或上传钥匙。CI 产物必须按日志区分未授权 ad-hoc 结构核验和真实设备安装。
 4. 所有新写入优先真实不可变 snapshot，旧库保持兼容。签名工作区/临时包不可当作确认安装。持久日志、用户文件、可回收缓存、权威对象分别管理，外置源始终只读。
 5. **未完成**项目以 CURRENT_PROGRESS.md、对应 commit 的实际 macOS 作业与合规真机清单为准，绝不复用更老版本冒充当前。不要给上游创建 PR、写 main 或自动发正式版。
+
+- 后台收件箱、独立库编码偏好和细粒度签名读数的入口/复现分别见 `Tests/DownloadInbox/`、`Tests/SnapshotCodec/`、`Tests/SigningResources/`、`Tests/ByteReporting/`。真机验证要记录系统版本、文件来源、外接介质及挂起/恢复事件。普通留档不包含证书、设备标识、URL 查询参数或私人文件。
+- 特别跟踪第一次导入的瞬间空间：已导入的同一原件可以由精确身份复用，不同新原件仍可能需要首轮解包工作区，不能把稳态去重误称峰值为零。
