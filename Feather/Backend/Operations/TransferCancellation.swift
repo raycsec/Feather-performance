@@ -13,9 +13,13 @@ extension JobCenter {
     @discardableResult
     func stopWithError(_ id: UUID, _ error: Error, description _: String = "") -> JobIssue {
         let reason = DiagnosticReason.failure(error)
-        let result = issue(id, reason: reason)
+        let captured = issue(id, reason: reason)
+        // A paired proxy failure during installation is not proof that signature
+        // verification failed; distinguish it from an explicitly rejected system request.
+        let result = reason == .workerFailed && captured.phase == .installing
+            ? JobIssue(id: id, phase: captured.phase, reason: .deviceInstallFailure) : captured
         if reason == .userCancelled { cancel(id) }
-        else { fail(id, message: reason.summary, reason: reason, local: DiagnosticLocal(error: error)) }
+        else { fail(id, message: result.reason.summary, reason: result.reason, local: DiagnosticLocal(error: error)) }
         return result
     }
 }

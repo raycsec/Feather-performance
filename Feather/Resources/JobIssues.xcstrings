@@ -1034,6 +1034,116 @@
           }
         }
       }
+    },
+    "The download inbox has reached its limit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载收件箱已达到上限。"
+          }
+        }
+      }
+    },
+    "Finish pending imports or use a smaller package before downloading again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先完成待处理的导入，或选择较小的安装包后重新下载。"
+          }
+        }
+      }
+    },
+    "The temporary downloaded package expired.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "临时下载的安装包已过期。"
+          }
+        }
+      }
+    },
+    "Download the original package again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请重新下载原始安装包。"
+          }
+        }
+      }
+    },
+    "The downloaded package is not available for import.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载的安装包暂时无法导入。"
+          }
+        }
+      }
+    },
+    "Unlock the device and return to Feather. Check for a pending import before downloading again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁设备后返回 Feather。再次下载前，先检查是否已有待导入项目。"
+          }
+        }
+      }
+    },
+    "The server did not deliver a complete package.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器未交付完整安装包。"
+          }
+        }
+      }
+    },
+    "Check the connection and source, then download the complete package again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核对连接和下载来源，重新下载完整安装包。"
+          }
+        }
+      }
+    },
+    "The device installation session did not finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备安装会话未完成。"
+          }
+        }
+      }
+    },
+    "Check the connection, pairing and any message on the device before retrying.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试前先检查连接、配对以及设备上的系统提示。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

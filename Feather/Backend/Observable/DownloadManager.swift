@@ -156,7 +156,7 @@ final class DownloadManager: NSObject, ObservableObject {
             do {
                 let list=try await Task.detached(priority:.utility) { try DownloadInbox.shared.scan() }.value
                 guard UIApplication.shared.applicationState == .active else { return }
-                for id in list.expired { markUnavailable(id, message:"The temporary downloaded archive expired. Download it again.") }
+                for id in list.expired { markExpired(id) }
                 for receipt in list.ready where !fresh.values.contains(where:{$0.identity.jobID==receipt.identity.jobID}) {
                     begin(receipt,fromCallback:false)
                 }
@@ -165,9 +165,9 @@ final class DownloadManager: NSObject, ObservableObject {
             }
         }
     }
-    private func markUnavailable(_ id:UUID,message:String) {
+    private func markExpired(_ id:UUID) {
         let jobs=JobCenter.shared
-        if jobs.restoreInbox(id,foreground:true,onCancel:{}) { jobs.fail(id,message:message) }
+        if jobs.restoreInbox(id,foreground:true,onCancel:{}) { jobs.fail(id,message:DiagnosticReason.inboxExpired.summary,reason:.inboxExpired) }
     }
     private func begin(_ receipt:InboxReceipt,fromCallback:Bool) {
         let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
@@ -209,7 +209,7 @@ final class DownloadManager: NSObject, ObservableObject {
                     try jobs.checkRunning(id)
                     jobs.progress(id,stage:"Reading")
                     guard BundleSnapshots.shared.hasVersion(publication), LibraryPayload.hasProjection(publication) else {
-                        jobs.fail(id,message:"An import entry already exists but its files are unavailable. Check the Library.")
+                        jobs.fail(id,message:DiagnosticReason.libraryUnavailable.summary,reason:.libraryUnavailable)
                         discard(id); forget(id); return
                     }
                     _ = try await BundleSnapshots.shared.validate(version:publication,cancelled:{ validationSignal.isCancelled })
@@ -238,7 +238,8 @@ final class DownloadManager: NSObject, ObservableObject {
                 // Inability to inspect the library or claim a protected receipt is not proof the
                 // input vanished. Keep it for a later unlocked foreground instead of redownloading.
                 jobs.setCancellation(id,handler:nil)
-                jobs.interrupt(id,message:"Downloaded archive could not be opened. Unlock the device and return to Feather.")
+                let reason = DiagnosticReason.failure(error)
+                jobs.interrupt(id,message:DiagnosticReason.inboxUnavailable.summary,reason:reason == .workerFailed ? .inboxUnavailable : reason)
                 forget(id)
             }
         }
@@ -255,19 +256,17 @@ extension DownloadManager: URLSessionDownloadDelegate {
             let response=TransferResponse(http:http)
             let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response) { expired in
                 DispatchQueue.main.async {
-                    for id in expired { self.markUnavailable(id,message:"The temporary downloaded archive expired. Download it again.") }
+                    for id in expired { self.markExpired(id) }
                 }
             }
             DispatchQueue.main.async { self.completionGate.event(); self.fresh[task.taskIdentifier]=receipt }
         } catch {
             // A UUID collision/late duplicate is not authority to fail or remove an existing import.
             if (error as? InboxError) == .conflict { return }
-            let message = (error as? InboxError) == .capacity ? "Temporary archive inbox is full. Finish pending imports and try again." :
-                "Download was incomplete or could not be saved. Check storage and retry."
             DispatchQueue.main.async {
                 self.completionGate.event()
                 guard !self.processing.contains(key.jobID) else { return }
-                if self.reconnect(task) != nil { JobCenter.shared.fail(key.jobID,message:message); self.forget(key.jobID); self.discard(key.jobID) }
+                if self.reconnect(task) != nil { JobCenter.shared.stopWithError(key.jobID,error); self.forget(key.jobID); self.discard(key.jobID) }
             }
         }
     }
@@ -295,8 +294,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
                 if receipt != nil { self.discard(key.jobID) }
                 return
             }
-            if (error as NSError).code==NSURLErrorCancelled { JobCenter.shared.cancel(dl.jobID) }
-            else { JobCenter.shared.fail(dl.jobID,message:"Download failed. Retry when connected.") }
+            JobCenter.shared.stopWithError(dl.jobID,error)
             self.forget(dl.jobID); self.discard(dl.jobID)
         }
     }

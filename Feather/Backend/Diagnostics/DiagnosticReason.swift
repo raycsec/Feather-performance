@@ -9,6 +9,11 @@ protocol DiagnosticReasonProviding: Error { var diagnosticReason: DiagnosticReas
 
 enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case workerFailed
+	case inboxCapacity
+	case inboxExpired
+	case inboxUnavailable
+	case incompleteDownload
+	case deviceInstallFailure
 	case diskFull
 	case preflightSpace
 	case accessDenied
@@ -51,6 +56,11 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 
 	var summary: String {
 		switch self {
+		case .inboxCapacity: return issueText("The download inbox has reached its limit.")
+		case .inboxExpired: return issueText("The temporary downloaded package expired.")
+		case .inboxUnavailable: return issueText("The downloaded package is not available for import.")
+		case .incompleteDownload: return issueText("The server did not deliver a complete package.")
+		case .deviceInstallFailure: return issueText("The device installation session did not finish.")
 		case .workerFailed: return issueText("The task could not finish.")
 		case .diskFull: return issueText("Storage filled up during the task.")
 		case .preflightSpace: return issueText("Not enough space to start this stage.")
@@ -95,6 +105,11 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	}
 	var nextStep: String? {
 		switch self {
+		case .inboxCapacity: return issueText("Finish pending imports or use a smaller package before downloading again.")
+		case .inboxExpired: return issueText("Download the original package again.")
+		case .inboxUnavailable: return issueText("Unlock the device and return to Feather. Check for a pending import before downloading again.")
+		case .incompleteDownload: return issueText("Check the connection and source, then download the complete package again.")
+		case .deviceInstallFailure: return issueText("Check the connection, pairing and any message on the device before retrying.")
 		case .workerFailed: return issueText("Check the stage below and retry from the original screen.")
 		case .diskFull: return issueText("Free space on the destination volume, then retry.")
 		case .preflightSpace: return issueText("Free space on the staging volume; compressed size is not the space needed to extract.")

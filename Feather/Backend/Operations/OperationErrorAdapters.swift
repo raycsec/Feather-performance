@@ -60,3 +60,13 @@ extension OTATransportError: DiagnosticReasonProviding {
 		}
 	}
 }
+
+extension InboxError: DiagnosticReasonProviding {
+	var diagnosticReason: DiagnosticReason {
+		switch self {
+		case .capacity: return .inboxCapacity
+		case .partialTransfer: return .incompleteDownload
+		case .invalid, .busy, .unavailable, .conflict: return .inboxUnavailable
+		}
+	}
+}
