@@ -15,7 +15,7 @@
 #else
 #include <openssl/evp.h>
 #endif
-struct FAIFile { int fd; struct stat original; char *name; };
+struct FAIFile { int fd; struct stat original; char *name; uint8_t originalSHA[32]; int hasSHA; };
 static int same(const struct stat *a,const struct stat *b) {
     if(a->st_dev!=b->st_dev || a->st_ino!=b->st_ino || a->st_size!=b->st_size ||
        a->st_mode!=b->st_mode || !S_ISREG(b->st_mode)) return 0;
@@ -52,6 +52,7 @@ int32_t FAIDescriptor(const FAIFile *p){return p?p->fd:-1;}
 int32_t FAIFingerprint(FAIFile *p,uint8_t digest[32],uint64_t *byteCount,
                        uint32_t chunkBytes,FAIProgress cb,void *ctx){
     if(!p||!digest||!byteCount) return 1;
+    p->hasSHA=0;
     if(!FAIUnchanged(p)) return 3;
     size_t chunk=chunkBytes < (64u<<10)?(64u<<10):chunkBytes>(1u<<20)?(1u<<20):chunkBytes;
     uint8_t *buf=malloc(chunk); if(!buf)return 1;
@@ -90,8 +91,12 @@ int32_t FAIFingerprint(FAIFile *p,uint8_t digest[32],uint64_t *byteCount,
 #ifndef __APPLE__
     EVP_MD_CTX_free(hash);
 #endif
-    if(!result)*byteCount=done;
+    if(!result){memcpy(p->originalSHA,digest,32);p->hasSHA=1;*byteCount=done;}
     free(buf);return result;
+}
+int32_t FAIRecordedOriginal(const FAIFile *p,uint8_t out[32],uint64_t *bytes){
+    if(!p||!out||!bytes||!p->hasSHA||!FAIUnchanged(p))return 0;
+    memcpy(out,p->originalSHA,32);*bytes=(uint64_t)p->original.st_size;return 1;
 }
 int32_t FAIDigestBytes(const void *src,uint32_t length,uint8_t digest[32]){
     if(!src||!length||!digest)return 1;

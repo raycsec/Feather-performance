@@ -23,14 +23,17 @@ static int32_t observe(void *ctx,uint64_t done,uint64_t total) {
 int main(int argc,char **argv){
     assert(argc==5);
     FAIFile *p=FAIOpen(argv[1]);assert(p);
-    uint8_t d[32];uint64_t n=0;struct observation obs={0};
+    uint8_t d[32],saved[32];uint64_t n=0,recorded=0;struct observation obs={0};
+    assert(!FAIRecordedOriginal(p,saved,&recorded));
     assert(!FAIFingerprint(p,d,&n,64u<<10,observe,&obs));
     assert(n==obs.last && n==obs.total && obs.calls>100);
+    assert(FAIRecordedOriginal(p,saved,&recorded)&&recorded==n&&!memcmp(d,saved,32));
     char hex[65];
     for(int i=0;i<32;i++)snprintf(hex+2*i,3,"%02x",d[i]);
     assert(!strcmp(hex,argv[3]));
     struct observation cancel={.after=65536};
     assert(FAIFingerprint(p,d,&n,64u<<10,observe,&cancel)==2 && cancel.last==65536);
+    assert(!FAIRecordedOriginal(p,saved,&recorded));
     // Read both native lanes on the same pinned fd without reopening by path.
     assert(FARExtractPinnedIPA(FAIDescriptor(p),argv[2],0,2,64u<<10,NULL,NULL)==FAR_OK);
     char txt[8192];snprintf(txt,sizeof(txt),"%s/Payload/Fixture.app/asset-3",argv[2]);
