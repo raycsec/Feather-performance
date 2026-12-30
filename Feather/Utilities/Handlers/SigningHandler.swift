@@ -64,7 +64,7 @@ final class SigningHandler: NSObject {
         }
         try await _modifyDict(using: dict, with: _options, to: app)
         if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
-        if let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
+        if _options.changeLanguageFilesForCustomDisplayName, let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
         let result = Zsign.sign(appPath: app.path, provisionPath: profile.path, p12Path: key.path,
                                 p12Password: password, adhoc: false, removeProvision: false, completion: { _ in })
         guard result, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }

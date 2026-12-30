@@ -15,7 +15,7 @@ class Presence(unittest.TestCase):
         lib=cls.base/'inspect.so'
         subprocess.run(['cc','-Wall','-Werror','-fPIC',('-dynamiclib' if platform.system()=='Darwin' else '-shared'),str(ROOT/'Feather/Utilities/SignaturePresence/FPSignaturePresence.c'),'-o',str(lib)],check=True)
         cls.call=ctypes.CDLL(str(lib)).fp_embedded_signature_present; cls.call.argtypes=[ctypes.c_char_p]
-    def check(self,b): 
+    def check(self,b):
         p=self.base/'check';p.write_bytes(b);return self.call(bytes(p))
     def test_detects_structure_not_trust(self):self.assertEqual(self.check(example()),1)
     def test_unsigned(self):self.assertEqual(self.check(b'not a signed executable'),0)

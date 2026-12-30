@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Preserve exact upstream patch context, including indentation in removed lines.
+Patches/*.patch -whitespace
