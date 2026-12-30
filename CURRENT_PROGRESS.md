@@ -42,3 +42,5 @@
 - 最终流程为：同一冻结 Git SHA 的 Ubuntu 便携测试 → 标准 Intel macOS 上用 Xcode 26.3 / iPhoneOS 26.2 SDK 交叉编译 arm64，核验并输出真正没有签名的 `Feather-unsigned.ipa`、sha256及报告 → 单独 Apple Silicon 模拟器取得同次制品，先校验 SHA 和 source_commit，然后作为**数据**导入，不安装/执行那个设备包。只有对应步骤真的运行通过，才报告 Apple 构建和 UI 通过。完整环节证据与真机边界见 [PIPELINE_ACCEPTANCE](Docs/PIPELINE_ACCEPTANCE.md)。
 
 - [冻结提交 c7eba5e 的实际 CI](https://github.com/raycsec/Feather-performance/actions/runs/52815694327)：同 SHA 独立 Linux 干净树及 GitHub Ubuntu 验收通过。标准 Intel Mac 真实领取作业、确认 Xcode/SDK 并通过调度压力、进度通道、私有标记、签名路线、旧库迁移、原生 UI 静态检查。随后独立下载收件箱测试组无详细诊断退出 1；当时尚未进入应用编译，**没有发布 IPA**。下一次为该临时 HTTP 夹具增补可靠就绪与阶段诊断；先编译设备目标、再汇总所有独立 Mac 测试，任一必要检查失败仍不可上传产物。
+
+- **03:00+08:00 实际运行中**：[同 SHA 设备构建与验收](https://github.com/raycsec/Feather-performance/actions/runs/52817192832)，冻结源 `ef1f7024d4b7e3bd7d50dd4a32962a80921cc1d9`。GitHub Ubuntu 通过；标准 Intel Mac 已通过 SDK 身份、解析项目锁定依赖，并开始为真实 generic iPhoneOS/arm64 编译 Release。**开始编译不等于编译通过**；此时还没有经核验的 IPA、模拟器通过或真机安装记录。此文档的后续提交不会更改该运行的冻结代码。
