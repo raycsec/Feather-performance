@@ -29,7 +29,9 @@ struct LibraryInfoView: View {
                 }
 				
                 if let raw=app.uuid,let id=UUID(uuidString:raw),LibraryPayload.hasProjection(id) {
-                    Section { Label("Shared unpacked objects",systemImage:"square.stack.3d.up")
+                    Section {
+                        NavigationLink { SnapshotContentsView(version:id) } label: { Label("Package Contents",systemImage:"folder") }
+                        Label("Shared unpacked objects",systemImage:"square.stack.3d.up")
                         Text("Use Export to create an IPA. The library keeps no duplicate package archive.").font(.footnote) }
                 } else if let dir=Storage.shared.getUuidDirectory(for:app) {
                     Section {
