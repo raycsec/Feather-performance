@@ -19,15 +19,26 @@ jobs:
     # Standard runners are free for PUBLIC repositories. Never run on upstream or private/undetermined visibility.
     if: github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && github.repository == 'raycsec/Feather-performance' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ci-ready]'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          submodules: recursive
           persist-credentials: false
+      - name: Verify fully pinned adapters and bounded, authorized signing-resource reads
+        timeout-minutes: 7
+        run: |
+          bash Scripts/prepare-performance.sh
+          python3 Tests/Integration/check_stream_patch.py
+          python3 Tests/SigningResources/test_prepare.py
+          bash Tests/SigningResources/run.sh --large
       - name: Portable Swift runtime, progress and bounded transfer cases
         run: |
           swiftc --version
           bash Tests/Operations/run.sh
+          bash Tests/ByteReporting/run.sh
+          bash Tests/DownloadInbox/run.sh
+          bash Tests/SnapshotCodec/run.sh
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
@@ -89,6 +100,9 @@ jobs:
       - name: Job state transitions and APFS storage cases
         run: |
           bash Tests/Operations/run.sh
+          bash Tests/ByteReporting/run.sh
+          bash Tests/DownloadInbox/run.sh
+          bash Tests/SnapshotCodec/run.sh
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
