@@ -83,7 +83,7 @@ private struct SnapshotItemView: View {
             } else if ["txt","md","json","strings"].contains(URL(fileURLWithPath:entry.path).pathExtension.lowercased()),
                       let text=String(data:data.prefix(4096),encoding:.utf8) {
                 preview=String(text.prefix(1500))
-            } else { preview = "\(data.count) bytes verified.\n" + data.prefix(32).map { String(format:"%02x",$0) }.joined(separator:" ") }
+            } else { preview = String(format:NSLocalizedString("%@ bytes verified.",comment:"Verified member preview"), data.count.formatted()) + "\n" + data.prefix(32).map { String(format:"%02x",$0) }.joined(separator:" ") }
         } catch { preview=JobIssue.safe(error).reason.summary }
     }
 }
