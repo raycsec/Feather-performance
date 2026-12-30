@@ -1,0 +1,37 @@
+import Foundation
+let t=URL(fileURLWithPath:CommandLine.arguments[1]), key=t.appendingPathComponent("local.p12")
+func input(_ n:String) -> ReviewInputs {
+    PublicSigningInputs.inspect(t.appendingPathComponent(n+".mobileprovision"),key:key,password:"")
+}
+for (file,kind) in [("Selected.pem",1),("Selected.der",1),("pub.pem",2),("pub.der",2),("local.p12",3),("Selected.key",0),("live.mobileprovision",0)] {
+    let data=try Data(contentsOf:t.appendingPathComponent(file))
+    precondition(PublicSigningInputs.publicContainerKind(data)==kind)
+    precondition(PublicSigningInputs.publicContainerKind(data+Data([23,42]))==0)
+}
+let a=input("live"); let summary=a.summary()
+precondition(!summary.blocked && summary.kind=="Development (declared)" && summary.devices==1)
+precondition(summary.leaf?.subject.contains("Fixture Selected")==true && summary.leaf?.issuer.contains("Fixture Selected")==true)
+precondition(summary.leaf?.sha256.count==64 && summary.leaf?.serial.isEmpty==false)
+precondition(summary.checks.first(where:{$0.label=="Authorized certificate"})?.verdict == .matches)
+precondition(input("expired").summary().blocked && input("mismatch").summary().blocked)
+precondition(a.summary(now: Date.distantFuture).checks.first(where:{$0.label=="Certificate dates"})?.verdict == .blocked)
+let short=Data([1,2,3]), bad=t.appendingPathComponent("bad");try short.write(to:bad)
+precondition(PublicSigningInputs.profilePayload(bad)==nil && PublicSigningInputs.profilePayload(t.appendingPathComponent("live.plist"))==nil)
+let cms=t.appendingPathComponent("live.mobileprovision"); try (Data(contentsOf:cms)+short).write(to:bad)
+precondition(PublicSigningInputs.profilePayload(bad)==nil)
+let root=t.appendingPathComponent("Own.app")
+let report=try ReviewTargets.review(app:root,inputs:a,cancelled:{false})
+precondition(report.targets.count==2 && report.blocked)
+precondition(report.targets[0].checks.allSatisfy {$0.verdict != .blocked})
+let ext=report.targets[1]
+precondition(ext.bundleID=="org.alien.widget" && ext.checks.first(where:{$0.label=="Target App ID"})?.verdict == .blocked)
+precondition(ext.checks.first(where:{$0.label=="com.apple.security.application-groups"})?.verdict == .blocked)
+let unk=ext.checks.first(where:{$0.label=="test.unknown"})
+precondition(unk?.verdict == .unknown && unk?.actual == nil)
+precondition(ReviewClaims.compare("get-task-allow",request:NSNumber(value:7),grants:a.grants) == .unknown)
+precondition(ReviewClaims.pattern("P*X","PREFIX",allowStar:true) == .unknown)
+precondition(ReviewClaims.compare("keychain-access-groups",request:["PREFIX1234ok"],grants:a.grants) == .blocked)
+try short.write(to:root.appendingPathComponent("Shape"))
+let unsupported=try ReviewTargets.review(app:root,inputs:a,cancelled:{false})
+precondition(unsupported.targets[0].checks.contains {$0.label=="Original entitlements" && $0.verdict == .unknown})
+print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong profile, independent extension claims, wildcard/unknown/private and malformed inputs")

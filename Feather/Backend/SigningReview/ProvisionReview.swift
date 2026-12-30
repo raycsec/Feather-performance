@@ -1,0 +1,164 @@
+import Foundation
+import CoreFoundation
+
+struct PublicLeaf: Sendable {
+    let subject, issuer, serial, sha256: String
+    let start, end: Date
+}
+
+enum ReviewVerdict: String, Sendable { case matches = "Matches inspected values", blocked = "Incompatible", unknown = "Needs verification" }
+struct ReviewCheck: Sendable, Identifiable {
+    let label: String
+    let verdict: ReviewVerdict
+    let note: String
+    let actual: String?
+    var id: String { label }
+    init(_ label: String, _ verdict: ReviewVerdict, _ note: String, _ actual: String? = nil) {
+        self.label=label; self.verdict=verdict; self.note=note; self.actual=actual
+    }
+}
+struct ReviewTarget: Sendable, Identifiable {
+    let id: Int, bundleID: String?, main: Bool, checks: [ReviewCheck]
+}
+struct SignatureReview: Sendable, Identifiable {
+    let id = UUID()
+    let leaf: PublicLeaf?
+    let profileName: String?, teamName: String?
+    let kind: String, team: String?, grantID: String?, expiration: Date?, devices: Int?, allDevices: Bool
+    let checks, profileGrants: [ReviewCheck]
+    let hasReviewableIdentityAndProfile: Bool
+    var targets: [ReviewTarget] = []
+    var permitsConfirmation: Bool { hasReviewableIdentityAndProfile && !blocked }
+    var blocked: Bool { checks.contains { $0.verdict == .blocked } || targets.contains { $0.checks.contains { $0.verdict == .blocked } } }
+}
+struct ReviewInputs {
+    let profile: [String:Any]?
+    let identity: PublicLeaf?
+    let allowed: [String]?
+    var grants: [String:Any]? { profile?["Entitlements"] as? [String:Any] }
+
+    func summary(now: Date = Date()) -> SignatureReview {
+        let end = profile?["ExpirationDate"] as? Date, start = profile?["CreationDate"] as? Date
+        let all = ReviewClaims.boolean(profile?["ProvisionsAllDevices"]) == true
+        let devices = (profile?["ProvisionedDevices"] as? [String])?.count
+        let platforms = profile?["Platform"] as? [String]
+        let debug = ReviewClaims.boolean(grants?["get-task-allow"])
+        var kind = "Unrecognized profile type"
+        if platforms?.contains("iOS") == true {
+            if all && devices == nil { kind = "In-house distribution (declared)" }
+            else if !all, let devices, devices > 0, let debug { kind = debug ? "Development (declared)" : "Ad Hoc distribution (declared)" }
+            else if !all, profile?["ProvisionedDevices"] == nil, debug == false { kind = "App Store distribution (inferred)" }
+        }
+        var checks = [ReviewCheck]()
+        if let identity {
+            checks.append(.init("Certificate dates", (now < identity.start || now >= identity.end) ? .blocked : .matches,
+                                (now < identity.start || now >= identity.end) ? "Choose a currently valid signing certificate." : "Dates are current; trust is not established."))
+        } else { checks.append(.init("Certificate dates", .unknown,"Unlock the device and check the selected identity.")) }
+        if profile == nil {
+            checks.append(.init("CMS profile container",.unknown,"Select an intact provisioning profile from your developer account."))
+        }
+        if let end, end <= now || (start.map { $0 > now } ?? false) {
+            checks.append(.init("Profile dates",.blocked,"Download a current profile from your developer account."))
+        } else { checks.append(.init("Profile dates", start != nil && end != nil ? .matches : .unknown,"Dates are not a trust decision.")) }
+        if let identity, let allowed {
+            let ok = allowed.contains(identity.sha256)
+            checks.append(.init("Authorized certificate",ok ? .matches : .blocked,
+                                ok ? "The selected leaf is listed in the profile." : "Select a profile that lists this certificate."))
+        } else { checks.append(.init("Authorized certificate",.unknown,"Certificate membership could not be determined.")) }
+        checks.append(.init("Trust and revocation",.unknown,"Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation."))
+        let list = (grants ?? [:]).keys.sorted().map { key in ReviewCheck(key,.unknown,ReviewClaims.explanation(key),ReviewClaims.display(grants?[key], key:key)) }
+        return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
+                               grantID:grants?["application-identifier"] as? String,expiration:end,devices:devices,allDevices:all,
+                               checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && identity != nil && grants != nil)
+    }
+    func target(_ n: Int, id: String?, requested: [String:Any]?) -> ReviewTarget {
+        var checks = [ReviewCheck]()
+        let v = ReviewClaims.bundleID(id, grant:grants?["application-identifier"] as? String, prefixes:profile?["ApplicationIdentifierPrefix"] as? [String])
+        checks.append(.init("Target App ID",v,v == .blocked ? "Use an App ID and profile covering this specific bundle." : "Compared against the selected profile, not another target."))
+        if let requested {
+            for k in requested.keys.sorted() {
+                let v = ReviewClaims.compare(k, request:requested[k], grants:grants)
+                checks.append(.init(k,v,v == .blocked ? "Enable this capability for the target and regenerate its profile." : ReviewClaims.explanation(k),
+                                    ReviewClaims.display(requested[k],key:k)))
+            }
+        } else { checks.append(.init("Original entitlements",.unknown,"Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification.")) }
+        return .init(id:n,bundleID:id,main:n==0,checks:checks)
+    }
+}
+
+enum ReviewClaims {
+    static let descriptions: [String:String] = [
+        "application-identifier":"App identity is derived from the selected profile and target bundle ID.",
+        "com.apple.developer.team-identifier":"The signing team is derived from the new identity.",
+        "keychain-access-groups":"Shares Keychain items between authorized apps.",
+        "com.apple.security.application-groups":"Shares an app-group container with approved targets.",
+        "aps-environment":"Selects the development or production push-notification environment.",
+        "com.apple.developer.associated-domains":"Associates the app with approved web domains.",
+        "com.apple.developer.icloud-container-identifiers":"Authorizes specific iCloud containers.",
+        "com.apple.developer.icloud-services":"Authorizes declared iCloud services.",
+        "com.apple.developer.ubiquity-kvstore-identifier":"Authorizes the named iCloud key-value store.",
+        "get-task-allow":"Allows an authorized debugger to attach.",
+        "com.apple.developer.kernel.increased-memory-limit":"Requests a larger memory limit on supported devices.",
+        "com.apple.developer.kernel.extended-virtual-addressing":"Requests additional virtual address space on supported devices."
+    ]
+    static func explanation(_ k: String) -> String { descriptions[k] ?? "Unrecognized entitlement; check Apple's documentation." }
+    static func boolean(_ v: Any?) -> Bool? {
+        guard let n = v as? NSNumber, CFGetTypeID(n) == CFBooleanGetTypeID() else { return nil }; return n.boolValue
+    }
+    static func display(_ v: Any?, key: String) -> String? {
+        if let b = boolean(v) { return b ? "true" : "false" }
+        guard descriptions[key] != nil else { return nil } // Arbitrary custom strings may contain private data.
+        if let s = v as? String { return String(s.prefix(1024)) }
+        if let a = v as? [String], a.count <= 128 { return a.map { String($0.prefix(256)) }.joined(separator:"\n") }
+        return nil
+    }
+    static func pattern(_ expected: String, _ candidate: String, allowStar: Bool) -> ReviewVerdict {
+        guard !expected.isEmpty, !candidate.isEmpty, !candidate.contains("*"), !candidate.contains("$("), !expected.contains("$(") else { return .unknown }
+        if expected == candidate { return .matches }
+        if !expected.contains("*") { return .blocked }
+        guard allowStar, expected.last == "*", expected.filter({ $0 == "*" }).count == 1 else { return .unknown }
+        return candidate.hasPrefix(expected.dropLast()) ? .matches : .blocked
+    }
+    static func bundleID(_ id: String?, grant: String?, prefixes: [String]?) -> ReviewVerdict {
+        guard let id, !id.isEmpty, id.utf8.count <= 255, id.range(of: "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*$", options: .regularExpression) != nil, let grant, let dot = grant.firstIndex(of:".") else { return .unknown }
+        let prefix = String(grant[..<dot]); guard !prefix.isEmpty, prefixes?.contains(prefix) != false else { return .unknown }
+        return pattern(String(grant[grant.index(after:dot)...]),id,allowStar:true)
+    }
+    static func compare(_ key: String, request: Any?, grants: [String:Any]?) -> ReviewVerdict {
+        guard descriptions[key] != nil, let grants else { return .unknown }
+        if key == "application-identifier" || key == "com.apple.developer.team-identifier" {
+            // Resigning may reassign these identifiers. A difference in the *old*
+            // signature alone is not grounds to reject the new target identity.
+            guard let original=request as? String, let allowed=grants[key] as? String else { return .unknown }
+            return pattern(allowed,original,allowStar:key=="application-identifier") == .matches ? .matches : .unknown
+        }
+        let allowStar = ["keychain-access-groups","com.apple.developer.ubiquity-kvstore-identifier",
+                         "com.apple.developer.associated-domains","com.apple.developer.icloud-container-identifiers"].contains(key)
+        if let b = boolean(request) {
+            guard ["get-task-allow","com.apple.developer.kernel.increased-memory-limit","com.apple.developer.kernel.extended-virtual-addressing"].contains(key) else { return .unknown }
+            if !b { return .matches } // false isn't a request for the capability
+            guard let grant = grants[key] else { return .blocked }
+            return boolean(grant).map { $0 ? .matches : .blocked } ?? .unknown
+        }
+        let strings = ["aps-environment","com.apple.developer.ubiquity-kvstore-identifier"]
+        let arrays = ["keychain-access-groups","com.apple.security.application-groups","com.apple.developer.associated-domains",
+                      "com.apple.developer.icloud-container-identifiers","com.apple.developer.icloud-services"]
+        let values: [String]
+        if strings.contains(key), let r = request as? String { values = [r] }
+        else if arrays.contains(key), let a = request as? [String] { values = a }
+        else { return .unknown }
+        guard !values.isEmpty else { return .matches }
+        guard let grant = grants[key] else { return .blocked }
+        let options: [String]
+        if let s = grant as? String, strings.contains(key) || (allowStar && s == "*") { options = [s] }
+        else if let a = grant as? [String], arrays.contains(key) { options = a }
+        else { return .unknown }
+        var unknown = false
+        for v in values {
+            let rs = options.map { pattern($0,v,allowStar: allowStar) }
+            if rs.contains(.matches) { continue }
+            if rs.contains(.unknown) { unknown = true } else { return .blocked }
+        }
+        return unknown ? .unknown : .matches
+    }
+}

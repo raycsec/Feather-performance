@@ -21,22 +21,7 @@ class CertificateReader: NSObject {
 	private func _readAndDecode() -> Certificate? {
 		guard let file = file else { return nil }
 		
-		do {
-			let fileData = try Data(contentsOf: file)
-			
-			guard let xmlRange = fileData.range(of: Data("<?xml".utf8)) else {
-				Logger.misc.error("XML start not found")
-				return nil
-			}
-			
-			let xmlData = fileData.subdata(in: xmlRange.lowerBound..<fileData.endIndex)
-			
-			let decoder = PropertyListDecoder()
-			let data = try decoder.decode(Certificate.self, from: xmlData)
-			return data
-		} catch {
-			Logger.misc.error("Error extracting certificate: \(error.localizedDescription)")
-			return nil
-		}
+		guard let payload = PublicSigningInputs.profilePayload(file) else { return nil }
+		return try? PropertyListDecoder().decode(Certificate.self, from: payload)
 	}
 }

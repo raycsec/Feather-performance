@@ -1,0 +1,114 @@
+#include "PublicSigningMetadata.h"
+#include <openssl/cms.h>
+#include <openssl/evp.h>
+#include <openssl/pkcs12.h>
+#include <openssl/x509.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <time.h>
+#define MAX_FILE (16u * 1024 * 1024)
+
+void pm_free(void *p) { free(p); }
+void pm_clear_certificate(PMCertificate *c) {
+    if (!c) return;
+    free(c->subject); free(c->issuer); free(c->serial); free(c->sha256); free(c->notBefore); free(c->notAfter);
+    memset(c, 0, sizeof(*c));
+}
+static char *dn(const X509_NAME *name) {
+    BIO *b = BIO_new(BIO_s_mem()); char *text = NULL, *ret = NULL;
+    if (b && name && X509_NAME_print_ex(b, name, 0, XN_FLAG_RFC2253) >= 0) {
+        long n = BIO_get_mem_data(b, &text);
+        if (n >= 0 && n <= 8192 && (ret = calloc((size_t)n + 1, 1)) && n) memcpy(ret, text, (size_t)n);
+    }
+    BIO_free(b); return ret;
+}
+static char *hex(const unsigned char *p, size_t n) {
+    if (!p || !n || n > 256) return NULL;
+    static const char digits[] = "0123456789ABCDEF"; char *s = malloc(2*n+1);
+    if (!s) return NULL;
+    for (size_t i = 0; i < n; ++i) { s[2*i] = digits[p[i] >> 4]; s[2*i+1] = digits[p[i] & 15]; }
+    s[2*n] = 0; return s;
+}
+static char *date(const ASN1_TIME *in) {
+    struct tm t = {0}; char buf[32];
+    if (!in || !ASN1_TIME_to_tm(in, &t) || snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02dZ",
+        t.tm_year+1900, t.tm_mon+1, t.tm_mday, t.tm_hour,t.tm_min,t.tm_sec) != 20) return NULL;
+    return strdup(buf);
+}
+static int metadata(X509 *x, PMCertificate *out) {
+    unsigned char d[EVP_MAX_MD_SIZE]; unsigned int n = 0;
+    const ASN1_INTEGER *serial = X509_get0_serialNumber(x);
+    if (!serial || X509_digest(x, EVP_sha256(), d, &n) != 1 || n != 32) return 0;
+    out->subject = dn(X509_get_subject_name(x)); out->issuer = dn(X509_get_issuer_name(x));
+    out->serial = hex(ASN1_STRING_get0_data(serial), ASN1_STRING_length(serial));
+    out->sha256 = hex(d,n);
+    out->notBefore = date(X509_get0_notBefore(x)); out->notAfter = date(X509_get0_notAfter(x));
+    if (out->subject && out->issuer && out->serial && out->sha256 && out->notBefore && out->notAfter) return 1;
+    pm_clear_certificate(out); return 0;
+}
+int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
+    if (!out || !p || !password || !n || n > MAX_FILE) return 0;
+    memset(out, 0, sizeof(*out));
+    const unsigned char *pos = p; PKCS12 *bag = d2i_PKCS12(NULL,&pos,(long)n);
+    EVP_PKEY *key = NULL; X509 *x = NULL;
+    int ok = bag && pos == p+n && PKCS12_parse(bag, password, &key, &x, NULL) == 1 && key && x && metadata(x,out);
+    EVP_PKEY_free(key); X509_free(x); PKCS12_free(bag); return ok;
+}
+int pm_certificate(const uint8_t *p, size_t n, PMCertificate *out) {
+    if (!out || !p || !n || n > 256*1024) return 0;
+    memset(out,0,sizeof(*out)); const unsigned char *pos = p;
+    X509 *x = d2i_X509(NULL,&pos,(long)n); int ok = x && pos == p+n && metadata(x,out);
+    X509_free(x); return ok;
+}
+int pm_profile_content(const uint8_t *p,size_t n,uint8_t **bytes,size_t *len) {
+    if (!bytes || !len) return 0;
+    *bytes = NULL; *len = 0;
+    if (!p || !n || n > MAX_FILE) return 0;
+    const unsigned char *pos = p; CMS_ContentInfo *cms = d2i_CMS_ContentInfo(NULL,&pos,(long)n);
+    if (cms && pos == p+n && OBJ_obj2nid(CMS_get0_type(cms)) == NID_pkcs7_signed &&
+        OBJ_obj2nid(CMS_get0_eContentType(cms)) == NID_pkcs7_data &&
+        sk_CMS_SignerInfo_num(CMS_get0_SignerInfos(cms)) > 0) {
+        ASN1_OCTET_STRING **body = CMS_get0_content(cms);
+        int size = body && *body ? ASN1_STRING_length(*body) : 0;
+        if (size > 0 && (size_t)size <= MAX_FILE && (*bytes = malloc((size_t)size))) {
+            memcpy(*bytes, ASN1_STRING_get0_data(*body),(size_t)size); *len=(size_t)size;
+        }
+    }
+    CMS_ContentInfo_free(cms); return *bytes != NULL;
+}
+
+#include <openssl/pem.h>
+static int space_byte(unsigned char c) { return c==' ' || c=='\t' || c=='\r' || c=='\n'; }
+static int der_kind(const uint8_t *p, size_t n, int hint) {
+    const unsigned char *end=p+n,*pos=p; int ok;
+    if (!hint || hint==1) {
+        X509 *x=d2i_X509(NULL,&pos,(long)n); ok=x && pos==end; X509_free(x); if (ok) return 1;
+    }
+    if (!hint || hint==2) {
+        pos=p; EVP_PKEY *pub=d2i_PUBKEY(NULL,&pos,(long)n); ok=pub && pos==end; EVP_PKEY_free(pub); if (ok) return 2;
+    }
+    if (!hint) {
+        pos=p; PKCS12 *bag=d2i_PKCS12(NULL,&pos,(long)n);
+        STACK_OF(PKCS7) *safes = bag && pos==end ? PKCS12_unpack_authsafes(bag) : NULL;
+        ok=safes && sk_PKCS7_num(safes)>0; sk_PKCS7_pop_free(safes,PKCS7_free); PKCS12_free(bag);
+        if (ok) return 3;
+    }
+    return 0;
+}
+int pm_public_container_kind(const uint8_t *p, size_t n) {
+    if (!p || !n || n>(1u<<20)) return 0;
+    if (*p==0x30) return der_kind(p,n,0);
+    while (n && space_byte(*p)) { ++p; --n; }
+    const char *cert="-----BEGIN CERTIFICATE-----", *pub="-----BEGIN PUBLIC KEY-----";
+    if (!(n>=strlen(cert) && !memcmp(p,cert,strlen(cert))) && !(n>=strlen(pub) && !memcmp(p,pub,strlen(pub)))) return 0;
+    BIO *in=BIO_new_mem_buf(p,(int)n); char *name=NULL,*header=NULL; unsigned char *body=NULL; long len=0;
+    int kind=0;
+    if (in && PEM_read_bio(in,&name,&header,&body,&len)==1 && name && header && !*header && body && len>0) {
+        char *tail=NULL; long rest=BIO_get_mem_data(in,&tail);
+        int clean=rest>=0; for (long i=0;i<rest;++i) if (!space_byte((unsigned char)tail[i])) clean=0;
+        int hint=!strcmp(name,"CERTIFICATE") ? 1 : !strcmp(name,"PUBLIC KEY") ? 2 : 0;
+        if (clean && hint) kind=der_kind(body,(size_t)len,hint);
+    }
+    OPENSSL_free(name); OPENSSL_free(header); OPENSSL_free(body); BIO_free(in); return kind;
+}
