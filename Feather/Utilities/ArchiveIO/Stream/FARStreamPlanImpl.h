@@ -134,6 +134,20 @@ static FARResult local_fields(int fd,unzFile zip,const unz_file_info64 *m,const 
     if(unzCloseCurrentFile(zip)!=UNZ_OK && r==FAR_OK)r=FAR_INTEGRITY;
     return r;
 }
+static FARResult preflight_link(unzFile z,uint64_t size){
+    if(size==0||size>=FAR_PATH)return FAR_INVALID_PATH;
+    if(unzOpenCurrentFile(z)!=UNZ_OK)return FAR_INVALID_ARCHIVE;
+    char target[FAR_PATH];uint64_t have=0;FARResult r=FAR_OK;
+    for(;;){int n=unzReadCurrentFile(z,target+have,(unsigned)(FAR_PATH-have));
+        if(n==0)break;
+        if(n<0||(uint64_t)n>size-have){r=FAR_INTEGRITY;break;}
+        have+=(uint64_t)n;
+    }
+    if(unzCloseCurrentFile(z)!=UNZ_OK && r==FAR_OK)r=FAR_INTEGRITY;
+    if(r==FAR_OK && have!=size)r=FAR_INTEGRITY;
+    if(r==FAR_OK && !safe_name(target,(size_t)have,0))r=FAR_INVALID_PATH;
+    return r;
+}
 static int needs_parent(const char *previous,const char *path,size_t n){
     return !previous || strncmp(previous,path,n) || (previous[n]!='/' && previous[n]!=0);
 }
@@ -177,6 +191,7 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
                     unsigned c=(unsigned char)relative[i];if(c<32 || c>126)fallback=1;
                     if(c=='/')++depth;
                 }
+                if(kind==S_IFLNK){r=preflight_link(z,m.uncompressed_size);if(r)goto end;}
                 if(depth>96 || kind==S_IFLNK || ((m.external_fa>>16)&07000u) || (m.flag&~(2u|4u|8u|2048u)))fallback=1;
                 continue;
             }

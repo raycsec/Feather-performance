@@ -109,12 +109,12 @@ final class ArchivePinnedSource: @unchecked Sendable {
 			return p
 		}
 	}
-	private func borrow<T>(_ body: (OpaquePointer) throws -> T) throws -> T {
+	func borrow<T>(recheck: Bool = true, _ body: (OpaquePointer) throws -> T) throws -> T {
 		lock.lock(); defer { lock.unlock() }
 		guard let file else { throw ArchiveIdentityError.unavailable }
 		guard FAIUnchanged(file) == 1 else { throw ArchiveIdentityError.changed }
 		let result = try body(file)
-		guard FAIUnchanged(file) == 1 else { throw ArchiveIdentityError.changed }
+		guard !recheck || FAIUnchanged(file) == 1 else { throw ArchiveIdentityError.changed }
 		return result
 	}
 	fileprivate func check() throws { try borrow { _ in () } }
@@ -173,7 +173,7 @@ private final class IdentityResultBox<T>: @unchecked Sendable {
 	}
 }
 
-private final class IdentityFileAccess: @unchecked Sendable {
+final class IdentityFileAccess: @unchecked Sendable {
 	#if canImport(Darwin)
 	let coordinator = NSFileCoordinator(filePresenter:nil)
 	func cancel() { coordinator.cancel() }

@@ -1,0 +1,45 @@
+import Foundation
+
+private final class Box: @unchecked Sendable {
+	private let mutex=NSLock()
+	private var value:DirectArchiveCapture?
+	func put(_ v:DirectArchiveCapture){mutex.lock(); value=v; mutex.unlock()}
+	func get()->DirectArchiveCapture? {mutex.lock();defer{mutex.unlock()};return value}
+}
+@main struct DirectCheck {
+	static func main() async throws {
+		let root=URL(fileURLWithPath:CommandLine.arguments[1],isDirectory:true)
+		let hub=ArchiveImportIndex(root:root.appendingPathComponent("original-identities"))
+		let source=root.appendingPathComponent("standard.ipa"), store=root.appendingPathComponent("swift-cas")
+		let id=UUID(), box=Box()
+		let first=try await hub.resolve(source:source,hashProgress:{_,_ in},isCancelled:{false},validate:{_ in false},extract:{ pin in
+			guard let captured=try await pin.captureDirect(store:store,version:id,encoding:0,progress:{_,_ in},isCancelled:{false})
+			else{fatalError("standard member set unexpectedly fell back")}
+			box.put(captured)
+		})
+		guard case .extracted(let lease)=first,let captured=box.get() else{fatalError("missing capture ownership")}
+		precondition(captured.appName=="Test.app" && captured.manifestSHA256.count==64)
+		try lease.publish(versionID:id,manifestSHA256:captured.manifestSHA256)
+		let second=try await hub.resolve(source:source,hashProgress:{_,_ in},isCancelled:{false},validate:{ record in
+			var stats=FSSnapshotStats()
+			let rc=fs_snapshot(Int32(FS_VALIDATE),store.path,record.versionID.uuidString.lowercased(),nil,nil,nil,nil,&stats)
+			let sha=withUnsafeBytes(of:&stats.manifest_sha256){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
+			return rc==0 && sha==record.manifestSHA256
+		},extract:{_ in fatalError("identical import was decoded again")})
+		guard case .reused(let receipt)=second, receipt.versionID==id else{fatalError("verified receipt not reused")}
+
+		let legacy=root.appendingPathComponent("unicode-fallback.ipa"), fallbackID=UUID()
+		let compatibility=root.appendingPathComponent("compatibility",isDirectory:true)
+		try FileManager.default.createDirectory(at:compatibility,withIntermediateDirectories:false)
+		let decision=try await hub.resolve(source:legacy,hashProgress:{_,_ in},isCancelled:{false},validate:{_ in false},extract:{pin in
+			let d=try await pin.captureDirect(store:store,version:fallbackID,encoding:0,progress:{_,_ in},isCancelled:{false})
+			precondition(d==nil)
+			var stats=FSSnapshotStats()
+			precondition(fs_snapshot(Int32(FS_EXISTS),store.path,fallbackID.uuidString.lowercased(),nil,nil,nil,nil,&stats) != 0)
+			try await pin.extract(to:compatibility,progress:{_,_ in},isCancelled:{false})
+		})
+		guard case .extracted(let l)=decision else{fatalError("unexpected compatibility result")};l.close()
+		precondition(FileManager.default.fileExists(atPath:compatibility.appendingPathComponent("Payload/Test.app/合法资源").path))
+		print("PASS: Swift coordinated pinned source -> direct CAS, durable receipt reused with no second decode, compatibility fallback on the same fd without publishing")
+	}
+}

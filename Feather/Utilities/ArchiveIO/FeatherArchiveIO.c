@@ -132,7 +132,13 @@ static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len
     /* ZIP tools sometimes prefix each relative name with "./". Only a
        leading dot component is normalized; embedded/traversing paths fail. */
     size_t skip=0;
-    while(*len-skip>2 && name[skip]=='.' && name[skip+1]=='/')skip+=2;
+    while(*len-skip>=2 && name[skip]=='.' && name[skip+1]=='/')skip+=2;
+    if(skip && skip==*len){
+        const unsigned type=((unsigned)(m->external_fa>>16))&S_IFMT;
+        if((type && type!=S_IFDIR) || m->uncompressed_size || m->crc)return FAR_INVALID_PATH;
+        if(m->disk_num_start || (m->flag&(1u|64u)) || (m->compression_method && m->compression_method!=Z_DEFLATED))return FAR_UNSUPPORTED;
+        name[0]=0;*len=0;*kind=S_IFDIR;return FAR_OK;
+    }
     if(skip){*len-=skip;memmove(name,name+skip,*len);}
     if (!safe_name(name, *len, 1)) return FAR_INVALID_PATH;
     name[*len] = '\0';
@@ -282,6 +288,7 @@ static FARResult extract_one(struct FARLane *lane, unz_file_info64 m, char *name
     return result;
 }
 #include "Stream/FARLayout.h"
+#include "Stream/FARDocumentProbe.h"
 /* Readers walk the central directory independently. This avoids a per-entry
    pointer table; decoding and writes only happen once, on the chosen lane.
    Greedy byte balancing is deterministic even when lane speeds differ. */
