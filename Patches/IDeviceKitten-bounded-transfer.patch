@@ -1,0 +1,108 @@
+diff --git a/Sources/IDeviceSwift/InstallationProxy/InstallationProxy.swift b/Sources/IDeviceSwift/InstallationProxy/InstallationProxy.swift
+index 62ad145..58ea3ce 100644
+--- a/Sources/IDeviceSwift/InstallationProxy/InstallationProxy.swift
++++ b/Sources/IDeviceSwift/InstallationProxy/InstallationProxy.swift
+@@ -25,7 +25,10 @@ public class InstallationProxy: Identifiable, ObservableObject {
+ 		self.viewModel = viewModel
+ 	}
+ 	
+-	public func install(at url: URL, suspend: Bool = false) async throws {
++	public func install(at url: URL, suspend: Bool = false,
++                        bytesSent: @escaping @Sendable (Int64, Int64) -> Void = { _, _ in },
++                        isCancelled: @escaping @Sendable () -> Bool = { false },
++                        beforeInstall: @escaping @Sendable () async throws -> Void = {}) async throws {
+ 		var afcClient: AfcClientHandle?
+ 		var fileHandle: AfcFileHandle?
+ 		var installproxy: InstallationProxyClientHandle?
+@@ -90,46 +93,51 @@ public class InstallationProxy: Identifiable, ObservableObject {
+ 				throw IDeviceSwiftError(afc_file_open_result)
+ 			}
+ 			
+-			print("2")
+-			
+-			try await self._updateStatus(with: .sendingPayload)
+-			
+-			guard let fileHandle = fileHandle else {
+-				throw IDeviceSwiftError(message: "Missing File Handle")
+-			}
+-			
+-			let data = try Data(contentsOf: url)
+-			let totalSize = data.count
+-			let chunkSize = 64 * 1024 * 1024 // 67mb
+-			var totalBytesWritten = 0
+-			
+-			guard let rawBuffer = data.withUnsafeBytes({ $0.baseAddress })?.assumingMemoryBound(to: UInt8.self) else {
+-				throw IDeviceSwiftError(message: "Error writing to AFC")
+-			}
+-			
+-			while totalBytesWritten < totalSize {
+-				let bytesLeft = totalSize - totalBytesWritten
+-				let bytesToWrite = min(chunkSize, bytesLeft)
+-				let writePtr = rawBuffer.advanced(by: totalBytesWritten)
+-				
+-				let result = afc_file_write(fileHandle, writePtr, bytesToWrite)
+-				if result != nil {
+-					throw IDeviceSwiftError(result)
+-				}
+-				
+-				totalBytesWritten += bytesToWrite
+-				
+-				let progress = Double(totalBytesWritten) / Double(totalSize)
+-				try await self._updateUploadProgress(with: progress)
+-			}
+-			
+-			print(2)
+-			
+-			let afc_file_close_result = afc_file_close(fileHandle)
+-			guard afc_file_close_result == nil else {
+-				throw IDeviceSwiftError(afc_file_close_result)
+-			}
+-			
++            // Only this attempt owns this exact UUID path. Leave the shared staging directory alone.
++            defer {
++                if let removeError = afc_remove_path(afcClient, remoteDir) { idevice_error_free(removeError) }
++            }
++            guard let remoteFile = fileHandle else { throw IDeviceSwiftError(message: "Missing file handle") }
++            var closed = false
++            defer {
++                if !closed, let closeError = afc_file_close(remoteFile) { idevice_error_free(closeError) }
++            }
++            try await self._updateStatus(with: .sendingPayload)
++            let source = try FileHandle(forReadingFrom: url)
++            defer { try? source.close() }
++            let length = try source.seekToEnd()
++            guard length > 0, length <= UInt64(Int64.max) else { throw IDeviceSwiftError(message: "Invalid IPA size") }
++            try source.seek(toOffset: 0)
++            let totalSize = Int64(length)
++            var sent: Int64 = 0
++            var lastReport = -Double.infinity
++            bytesSent(0, totalSize)
++            while sent < totalSize {
++                if isCancelled() || Task.isCancelled { throw CancellationError() }
++                let cap = Int(min(1024 * 1024, totalSize - sent))
++                guard let chunk = try source.read(upToCount: cap), !chunk.isEmpty else {
++                    throw IDeviceSwiftError(message: "Incomplete IPA")
++                }
++                // Pointer lives only within this synchronous write; <=1 MiB resident per transfer.
++                try chunk.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
++                    guard let base = raw.bindMemory(to: UInt8.self).baseAddress else {
++                        throw IDeviceSwiftError(message: "Missing transfer bytes")
++                    }
++                    if let error = afc_file_write(remoteFile, base, chunk.count) { throw IDeviceSwiftError(error) }
++                }
++                sent += Int64(chunk.count)
++                let now = ProcessInfo.processInfo.systemUptime
++                if sent == totalSize || now - lastReport >= 0.20 {
++                    lastReport = now; bytesSent(sent, totalSize)
++                    try await self._updateUploadProgress(with: Double(sent) / Double(totalSize))
++                }
++            }
++            if isCancelled() { throw CancellationError() }
++            closed = true  // FFI consumes the file handle even on error.
++            if let error = afc_file_close(remoteFile) { throw IDeviceSwiftError(error) }
++            try await beforeInstall()
++            if isCancelled() { throw CancellationError() }
++
+ 			try await self._updateStatus(with: .installing)
+ 			
+ 			
