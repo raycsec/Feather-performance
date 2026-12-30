@@ -31,6 +31,8 @@ jobs:
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
+          bash Tests/SpaceSurvey/run.sh
+          bash Tests/Diagnostics/run.sh
           bash Tests/PrivateMaterials/run.sh
           python3 -B Tests/Snapshots/test_snapshots.py
       - name: Default memory and packaging policies (no Apple identity)
@@ -90,6 +92,8 @@ jobs:
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
+          bash Tests/SpaceSurvey/run.sh
+          bash Tests/Diagnostics/run.sh
           bash Tests/PrivateMaterials/run.sh
           python3 -B Tests/Snapshots/test_snapshots.py
           python3 Tests/Storage/test_extent_store.py
