@@ -1560,6 +1560,76 @@
           }
         }
       }
+    },
+    "Automatic download retries have ended.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用完自动下载重试次数或已超时。"
+          }
+        }
+      }
+    },
+    "No matching system transfer has reconnected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚无匹配的系统传输重新连接。"
+          }
+        }
+      }
+    },
+    "The download server rejected the request.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载服务器拒绝了此请求。"
+          }
+        }
+      }
+    },
+    "Check network access and select the original source again. No source address was saved in task history.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查网络并重新选择原始来源。任务历史不会保存源地址。"
+          }
+        }
+      }
+    },
+    "Download retries used": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用下载重试次数"
+          }
+        }
+      }
+    },
+    "Earliest next transfer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次传输最早时间"
+          }
+        }
+      }
+    },
+    "The system may wait longer for connectivity.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统可能继续等待网络连接。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -35,6 +35,7 @@ final class DownloadManager: NSObject, ObservableObject {
     private var systemSession: URLSession!
     private var completionGate = DownloadEventGate()
     private var processing = Set<UUID>()
+    private var retryProbes:[UUID:Task<Void,Never>]=[:]
     private var scanInProgress = false
     private var fresh: [Int:InboxReceipt] = [:]
     private var cancellationObserver: AnyCancellable?
@@ -44,12 +45,18 @@ final class DownloadManager: NSObject, ObservableObject {
     nonisolated private static func digest(_ value: String) -> String {
         SHA256.hash(data: Data(value.utf8)).map { String(format:"%02x",$0) }.joined()
     }
-    nonisolated private static func decode(_ task: URLSessionTask) -> InboxIdentity? {
+    nonisolated private static func token(_ task:URLSessionTask)->DownloadRetryToken? {
         guard let value = task.taskDescription, value.utf8.count <= 16384, let data=value.data(using:.utf8) else { return nil }
-        if let v=try? JSONDecoder().decode(InboxIdentity.self,from:data),v.valid { return v }
+        if let t=try? JSONDecoder().decode(DownloadRetryToken.self,from:data),t.valid {return t}
+        if let v=try? JSONDecoder().decode(InboxIdentity.self,from:data),v.valid {return DownloadRetryToken(identity:v,generation:0,validator:nil)}
         // Compatibility with already running v1 tasks. Their old id may embed a URL. Never persist it again.
         guard let legacy=try? JSONDecoder().decode(LegacyIdentity.self,from:data) else { return nil }
-        return InboxIdentity(jobID:legacy.jobID,rowKey:digest(legacy.id),manual:legacy.id.hasPrefix("FeatherManualDownload_"),source:nil)
+        return DownloadRetryToken(identity:InboxIdentity(jobID:legacy.jobID,rowKey:digest(legacy.id),manual:legacy.id.hasPrefix("FeatherManualDownload_"),source:nil),generation:0,validator:nil)
+    }
+    nonisolated private static func decode(_ task:URLSessionTask)->InboxIdentity? {token(task)?.identity}
+    nonisolated private static func fingerprint(_ r:HTTPURLResponse)->DownloadValidator? {
+        guard let url=r.url,let tag=DownloadRetry.strongTag(r.value(forHTTPHeaderField:"ETag")),let n=DownloadRetry.total(r) else{return nil}
+        return DownloadValidator(digest:digest(url.absoluteString+"\u{0}"+tag),length:n)
     }
     private static func sourceHint(_ p:SourceAppProvenance?) -> InboxSource? {
         guard let p, let repo=Storage.shared.getSources().first(where:{$0.sourceURL==p.sourceRepositoryURL}),
@@ -95,14 +102,24 @@ final class DownloadManager: NSObject, ObservableObject {
         DispatchQueue.main.async { self.recoverForeground() }
     }
     private func reconnect(_ task: URLSessionDownloadTask) -> Download? {
+        guard let token=Self.token(task) else{return nil}
+        let key=token.identity
+        guard let row=JobCenter.shared.jobs.first(where:{$0.id==key.jobID}), (row.downloadRetryCount ?? 0)==token.generation,
+              row.awaitingSystemTransfer==true,[JobStatus.running,.interrupted].contains(row.status) else{return nil}
         if let dl=downloads.first(where:{$0.task?.taskIdentifier==task.taskIdentifier}) { return dl }
-        guard let key=Self.decode(task), let source=task.originalRequest?.url,
-              !processing.contains(key.jobID) else { return nil }
+        guard !processing.contains(key.jobID) else{return nil}
+        let source=task.originalRequest?.url ?? task.currentRequest?.url ?? URL(fileURLWithPath:"/Download.ipa")
         let download=Download(id:key.rowKey,jobID:key.jobID,url:source,sourceProvenance:Self.provenance(key.source))
         download.rowKey=key.rowKey; download.manual=key.manual; download.task=task
         guard JobCenter.shared.restoreTransfer(key.jobID,title:"Download",onCancel:{ [weak self] in self?.cancelTransfer(download) }) else { return nil }
-        if let clean=try? JSONEncoder().encode(key) { task.taskDescription=String(data:clean,encoding:.utf8) }
-        downloads.append(download); return download
+        if let clean=try? JSONEncoder().encode(token) { task.taskDescription=String(data:clean,encoding:.utf8) }
+        downloads.append(download)
+        if token.generation>0,task.state == .suspended {
+            // The process can die after reserving the generation but before calling resume().
+            if let end=row.downloadRetryDeadline,end<Date() { JobCenter.shared.fail(key.jobID,message:"Retry window expired.",reason:.transferExpired);task.cancel();forget(key.jobID);return nil }
+            task.resume()
+        }
+        return download
     }
     func startDownload(from url: URL, id: String = UUID().uuidString, sourceProvenance: SourceAppProvenance? = nil) -> Download {
         let rowKey=Self.digest(id)
@@ -120,6 +137,7 @@ final class DownloadManager: NSObject, ObservableObject {
     }
     func resumeDownload(_ download: Download) { download.task?.resume() }
     private func cancelTransfer(_ dl: Download) {
+        retryProbes.removeValue(forKey:dl.jobID)?.cancel()
         dl.task?.cancel()
         Task.detached(priority:.utility) { try? DownloadInbox.shared.revoke(dl.jobID) }
         downloads.removeAll { $0.jobID == dl.jobID }
@@ -157,6 +175,17 @@ final class DownloadManager: NSObject, ObservableObject {
                 let list=try await Task.detached(priority:.utility) { try DownloadInbox.shared.scan() }.value
                 guard UIApplication.shared.applicationState == .active else { return }
                 for id in list.expired { markExpired(id) }
+                let readyIDs=Set(list.ready.map{$0.identity.jobID})
+                systemSession.getAllTasks { tasks in
+                    let ids=Set(tasks.compactMap{Self.token($0)?.identity.jobID})
+                    DispatchQueue.main.async {
+                        guard UIApplication.shared.applicationState == .active,UIApplication.shared.isProtectedDataAvailable else{return}
+                        for row in JobCenter.shared.jobs where !ids.contains(row.id) && !readyIDs.contains(row.id) &&
+                            !self.processing.contains(row.id) && !self.fresh.values.contains(where:{$0.identity.jobID==row.id}) {
+                            JobCenter.shared.noteDetachedRetry(row.id)
+                        }
+                    }
+                }
                 for receipt in list.ready where !fresh.values.contains(where:{$0.identity.jobID==receipt.identity.jobID}) {
                     begin(receipt,fromCallback:false)
                 }
@@ -173,6 +202,7 @@ final class DownloadManager: NSObject, ObservableObject {
         let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
         guard !processing.contains(id) else { return }
         jobs.bootstrap()
+        if let old=jobs.jobs.first(where:{$0.id==id}), (old.downloadRetryCount ?? 0) != (receipt.generation ?? 0) {discard(id);return}
         if let old=jobs.jobs.first(where:{$0.id==id}), [.failed,.cancelled,.succeeded,.handedOff].contains(old.status) {
             discard(id); return
         }
@@ -244,17 +274,91 @@ final class DownloadManager: NSObject, ObservableObject {
             }
         }
     }
+    /// Reserve once before dispatch. A delayed background task remains OS-owned across suspension.
+    /// Never schedule signing, importing or device installation here.
+    private func retry(_ task:URLSessionDownloadTask,http:HTTPURLResponse?,error:NSError?)->Bool {
+        guard let token=Self.token(task),let dl=reconnect(task), let current=JobCenter.shared.jobs.first(where:{$0.id==dl.jobID}),
+              let original=task.originalRequest,let url=original.url, ["http","https"].contains(url.scheme?.lowercased() ?? ""),
+              (original.httpMethod ?? "GET")=="GET" else{return false}
+        let transient=DownloadRetry.transient(status:error==nil ? http?.statusCode:nil,error:error)
+        guard transient else{return false}
+        let decision=DownloadRetry.plan(previous:token.generation,deadline:current.downloadRetryDeadline,transient:transient,
+            retryAfter:http?.value(forHTTPHeaderField:"Retry-After"),now:Date(),jitter:Double.random(in:0...1))
+        guard case .scheduled(let due,let deadline)=decision else {
+            JobCenter.shared.fail(dl.jobID,message:"Automatic retry limit reached. Select the source to try again.",reason:.downloadRetriesEnded)
+            forget(dl.jobID);return true
+        }
+        let key=dl.jobID
+        guard JobCenter.shared.reserveDownloadRetry(key,previous:token.generation,due:due,deadline:deadline) else{return false}
+        dl.progress=0;dl.bytesDownloaded=0;dl.totalBytes=0
+        var base=original
+        base.setValue(nil,forHTTPHeaderField:"Range");base.setValue(nil,forHTTPHeaderField:"If-Range")
+        // A response to an HTTP error page is NOT a representation validator.
+        let representation=http.flatMap { [200,206].contains($0.statusCode) && $0.url==url ? $0:nil }
+        let tag=representation.flatMap{DownloadRetry.strongTag($0.value(forHTTPHeaderField:"ETag"))}
+        let known=representation.flatMap(Self.fingerprint) ?? token.validator
+        if let tag {base.setValue(tag,forHTTPHeaderField:"If-Match")}
+        let opaque=error?.userInfo["NSURLSessionDownloadTaskResumeData"] as? Data
+        let next=DownloadRetryToken(identity:token.identity,generation:token.generation+1,validator:known)
+        func dispatch(_ resume:Data?) {
+            guard let row=JobCenter.shared.jobs.first(where:{$0.id==key}),row.status == .running,row.awaitingSystemTransfer==true,row.downloadRetryCount==next.generation else{return}
+            guard Date()<=deadline else {JobCenter.shared.fail(key,message:"Retry window expired.",reason:.downloadRetriesEnded);forget(key);return}
+            guard let payload=try? JSONEncoder().encode(next) else{return}
+            let t:URLSessionDownloadTask
+            if let resume {t=systemSession.downloadTask(withResumeData:resume)}
+            else {t=systemSession.downloadTask(with:base)} // fresh full GET; never manually splice an offset
+            t.taskDescription=String(decoding:payload,as:UTF8.self);t.earliestBeginDate=due
+            dl.task=t;t.resume()
+        }
+        // Use Apple-provided opaque data only after positively checking the same HTTPS resource,
+        // strong ETag and full representation length. Never decode or persist it in our app.
+        if UIApplication.shared.applicationState == .active, url.scheme?.lowercased()=="https",let opaque,!opaque.isEmpty,
+           opaque.count<=512<<10, let tag,let known {
+            retryProbes[key]=Task { @MainActor in
+                let outcome=await RetryOriginProbe.check(url:url,tag:tag,length:known.length)
+                retryProbes.removeValue(forKey:key)
+                guard !Task.isCancelled else{return}
+                if case .changed=outcome {JobCenter.shared.fail(key,message:"The source changed; select it again.",reason:.sourceChanged);forget(key);return}
+                if case .same=outcome {dispatch(opaque)} else {dispatch(nil)}
+            }
+        } else {dispatch(nil)}
+        return true
+    }
     private func forget(_ id:UUID) { processing.remove(id); revokedIDs.remove(id); downloads.removeAll { $0.jobID==id } }
     func resumeEvents(_ completion:@escaping ()->Void) { completionGate.accept(completion) }
 }
 
 extension DownloadManager: URLSessionDownloadDelegate {
     nonisolated func urlSession(_ session:URLSession,downloadTask task:URLSessionDownloadTask,didFinishDownloadingTo location:URL) {
-        guard let key=Self.decode(task) else { return }
+        guard let token=Self.token(task) else{return}
+        let key=token.identity
+        // The session's delegate is serial and never the main queue. Before taking an OS temp,
+        // discard superseded/cancelled deliveries. A pre-unlock journal is reconciled after unlock.
+        let admitted=DispatchQueue.main.sync { ()->Bool in
+            if JobCenter.shared.persistenceUnavailable {return true}
+            guard let row=JobCenter.shared.jobs.first(where:{$0.id==key.jobID}) else{return false}
+            return (row.downloadRetryCount ?? 0)==token.generation && [.running,.interrupted].contains(row.status)
+        }
+        guard admitted else{return}
         do {
             guard let http=task.response as? HTTPURLResponse else { throw InboxError.partialTransfer }
+            if DownloadRetry.transient(status:http.statusCode,error:nil) {
+                DispatchQueue.main.async {
+                    self.completionGate.event()
+                    if !self.retry(task,http:http,error:nil),self.reconnect(task) != nil {
+                        JobCenter.shared.fail(key.jobID,message:"Download could not be retried.",reason:.transportFailure);self.forget(key.jobID)
+                    }
+                }
+                return
+            }
+            if let guardValue=token.validator,[200,206,412].contains(http.statusCode),Self.fingerprint(http) != guardValue {throw RetrySourceChanged()}
+            if http.statusCode==206,token.validator==nil,let range=http.value(forHTTPHeaderField:"Content-Range"),!range.hasPrefix("bytes 0-") {
+                let requested=DownloadRetry.strongTag(task.currentRequest?.value(forHTTPHeaderField:"If-Range"))
+                guard let requested,requested==DownloadRetry.strongTag(http.value(forHTTPHeaderField:"ETag")) else{throw RetrySourceChanged()}
+            }
+            guard [200,206].contains(http.statusCode) else {throw RetryHTTPRejected()}
             let response=TransferResponse(http:http)
-            let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response) { expired in
+            let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response,generation:token.generation) { expired in
                 DispatchQueue.main.async {
                     for id in expired { self.markExpired(id) }
                 }
@@ -285,11 +389,14 @@ extension DownloadManager: URLSessionDownloadDelegate {
         DispatchQueue.main.async {
             self.completionGate.event()
             let receipt=self.fresh.removeValue(forKey:task.taskIdentifier)
+            if let token=Self.token(task),let row=JobCenter.shared.jobs.first(where:{$0.id==key.jobID}),
+               (row.downloadRetryCount ?? 0) != token.generation {return}
             guard let error else {
                 if let receipt { self.begin(receipt,fromCallback:true) }
                 return
             }
             guard !self.processing.contains(key.jobID) else { return }
+            if self.retry(task,http:task.response as? HTTPURLResponse,error:error as NSError) {return}
             guard let dl=self.reconnect(task) else {
                 if receipt != nil { self.discard(key.jobID) }
                 return
@@ -313,3 +420,22 @@ extension AppDelegate {
         DownloadManager.shared.resumeEvents(completionHandler)
     }
 }
+
+private struct RetrySourceChanged:DiagnosticReasonProviding { let diagnosticReason:DiagnosticReason = .sourceChanged }
+private final class RetryOriginProbe:NSObject,URLSessionTaskDelegate {
+    static func check(url:URL,tag:String,length:Int64) async ->DownloadRetry.Probe {
+        let config=URLSessionConfiguration.ephemeral
+        config.urlCache=nil;config.urlCredentialStorage=nil;config.httpCookieStorage=nil
+        config.timeoutIntervalForRequest=3;config.timeoutIntervalForResource=4
+        let session=URLSession(configuration:config,delegate:RetryOriginProbe(),delegateQueue:nil)
+        defer {session.invalidateAndCancel()}
+        var request=URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:3)
+        request.httpMethod="HEAD";request.setValue(tag,forHTTPHeaderField:"If-Match")
+        guard let (_,response)=try? await session.data(for:request) else{return .unknown}
+        return DownloadRetry.probe(response as? HTTPURLResponse,url:url,tag:tag,length:length)
+    }
+    func urlSession(_ session:URLSession,task:URLSessionTask,willPerformHTTPRedirection response:HTTPURLResponse,
+                    newRequest request:URLRequest,completionHandler:@escaping (URLRequest?)->Void){completionHandler(nil)}
+}
+
+private struct RetryHTTPRejected:DiagnosticReasonProviding {let diagnosticReason:DiagnosticReason = .downloadRejected}

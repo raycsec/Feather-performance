@@ -23,6 +23,9 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	// A private, fully-received package may be resumed; never use this for signing/device installation.
 	var hasStagedArchive: Bool?
 	var terminalReason: DiagnosticReason?
+	var downloadRetryCount:Int?
+	var downloadRetryAt:Date?
+	var downloadRetryDeadline:Date?
 
 	// This is the fraction of the *current stage*, never a weighted estimate of the job.
 	var fraction: Double? {
@@ -72,6 +75,7 @@ struct JobLedger {
 		}
 		guard stage != old.stage || unit != old.unit || current != old.current || total != old.total else { return false }
 		records[i].stage = stage
+		if stage=="Downloading" {records[i].downloadRetryAt=nil}
 		records[i].unit = unit
 		records[i].current = current
 		records[i].total = total
@@ -85,6 +89,7 @@ struct JobLedger {
 		records[i].status = status
 		records[i].terminalReason = reason
 		records[i].awaitingSystemTransfer = nil
+		if status != .interrupted {records[i].downloadRetryAt=nil;records[i].downloadRetryDeadline=nil}
 		if status != .interrupted { records[i].hasStagedArchive = nil }
 		records[i].detail = detail.map { String($0.prefix(420)) }
 		records[i].updatedAt = now
@@ -112,6 +117,26 @@ struct JobLedger {
 		return true
 	}
 
+	// Only a known live daemon transfer can request a retry. A native signing/install failure cannot.
+	mutating func reserveDownloadRetry(_ id:UUID,previous:Int,at due:Date,deadline:Date,now:Date=Date())->Bool {
+		guard (0..<3).contains(previous),due<=deadline,deadline>now,let i=records.firstIndex(where:{
+			$0.id==id && $0.kind == .download && $0.status == .running && $0.awaitingSystemTransfer==true &&
+			$0.hasStagedArchive != true && ($0.downloadRetryCount ?? 0)==previous
+		}) else{return false}
+		records[i].downloadRetryCount=previous+1;records[i].downloadRetryAt=due;records[i].downloadRetryDeadline=deadline
+		records[i].updatedAt=now;records[i].stage="Waiting for network retry"
+		records[i].current=nil;records[i].total=nil;records[i].unit = .bytes;retiredStages.removeValue(forKey:id)
+		return true
+	}
+
+	mutating func noteDetachedRetry(_ id:UUID)->Bool {
+		guard let i=records.firstIndex(where:{$0.id==id && $0.status == .interrupted && $0.awaitingSystemTransfer==true &&
+			($0.downloadRetryCount ?? 0)>0 && $0.terminalReason != .downloadSourceUnavailable}) else{return false}
+		records[i].terminalReason = .downloadSourceUnavailable
+		// A later genuine OS delivery may still reattach; absence is not proof of final failure.
+		return true
+	}
+
 	/// A verified inbox record plus an existing transfer authorization are BOTH required.
 	mutating func restoreInbox(_ id: UUID, foreground: Bool, now: Date = Date()) -> Bool {
 		guard let i = records.firstIndex(where: {
@@ -125,6 +150,7 @@ struct JobLedger {
 		retiredStages.removeValue(forKey:id); stageBeforeWaiting.removeValue(forKey:id)
 		records[i].terminalReason = nil
 		records[i].status = .running; records[i].detail = nil; records[i].updatedAt = now
+		records[i].downloadRetryAt=nil;records[i].downloadRetryDeadline=nil
 		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = true
 		records[i].stage = "Preparing"; records[i].current = nil; records[i].total = nil
 		return true
@@ -200,7 +226,7 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason)
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline)
 	}
 
 	func write(_ jobs: [JobRecord]) throws {

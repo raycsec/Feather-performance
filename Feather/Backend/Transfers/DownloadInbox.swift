@@ -42,6 +42,7 @@ struct InboxReceipt: Codable, Equatable, Sendable {
 	// This is a per-attempt library UUID, NOT a filesystem path. Check for an actual committed row
 	// before retry. An interrupted uncommitted CAS capture is cleaned by the normal library journal.
 	var publication: UUID?
+	var generation:Int?
 }
 struct InboxClaim: Sendable { let receipt: InboxReceipt; let file: URL; let token: UUID }
 struct InboxScan { var ready: [InboxReceipt] = []; var expired: [UUID] = [] }
@@ -216,17 +217,17 @@ final class DownloadInbox: @unchecked Sendable {
 
 	/// Call *only* from didFinishDownloadingTo for an OS-provided temporary URL; synchronous on the
 	/// session's serial utility delegate queue. No extraction or CAS work delays URLSession completion.
-	func receive(systemFile src:URL,identity:InboxIdentity,response:TransferResponse,now:Date=Date(),
+	func receive(systemFile src:URL,identity:InboxIdentity,response:TransferResponse,now:Date=Date(),generation:Int=0,
 		expired:([UUID])->Void = { _ in }) throws -> InboxReceipt {
 		try locked {
-			guard identity.valid,src.isFileURL else { throw InboxError.invalid }
+			guard (0...3).contains(generation),identity.valid,src.isFileURL else { throw InboxError.invalid }
 			try prepare()
 			let scan=try enumerate(now:now)
 			if !scan.expired.isEmpty { expired(scan.expired) }
 			let dest=slot(identity.jobID), draft=stage(identity.jobID)
 			if try info(dest) != nil {
 				let existing=try receipt(dest,id:identity.jobID)
-				guard existing.identity==identity,try info(dest.appendingPathComponent("cancelled"))==nil,
+				guard (existing.generation ?? 0)==generation,existing.identity==identity,try info(dest.appendingPathComponent("cancelled"))==nil,
 					try checkedFile(payload(dest))==existing.bytes else { throw InboxError.conflict }
 				// A second delegate delivery can never invalidate or overwrite previously accepted
 				// bytes, even if its HTTP response is now a small error page. The OS keeps its temp.
@@ -248,7 +249,7 @@ final class DownloadInbox: @unchecked Sendable {
 			var tookFile=false
 			do {
 				try protect(draft,directory:true)
-				let r=InboxReceipt(version:1,identity:identity,bytes:size,received:now,publication:nil)
+				let r=InboxReceipt(version:1,identity:identity,bytes:size,received:now,publication:nil,generation:generation==0 ? nil:generation)
 				try write(r,to:draft); try syncDir(root)
 				try exclusive(src,payload(draft)); tookFile=true // EXDEV is an error, never fall back to a multi-GB copy.
 				guard try checkedFile(payload(draft),flush:true)==size else { throw InboxError.partialTransfer }

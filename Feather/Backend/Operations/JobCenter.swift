@@ -141,6 +141,20 @@ final class JobCenter: ObservableObject {
 	}
 
 
+	// Flush authorization for the new generation BEFORE resuming its OS task. No raw request or
+	// resume data is ever serialized; an inaccessible/failed journal means no automatic dispatch.
+	func reserveDownloadRetry(_ id:UUID,previous:Int,due:Date,deadline:Date)->Bool {
+		guard mayWrite,!persistenceUnavailable else{return false}
+		var updated=ledger
+		guard updated.reserveDownloadRetry(id,previous:previous,at:due,deadline:deadline) else{return false}
+		let snapshot=updated.records,store=journal
+		do {try writeQueue.sync {try store.write(snapshot)}} catch {persistenceUnavailable=true;return false}
+		ledger=updated;log(.phase,id);publish();return true
+	}
+
+	func noteDetachedRetry(_ id:UUID) {
+		if ledger.noteDetachedRetry(id) {log(.recovery,id,reason:.downloadSourceUnavailable);checkpoint(immediate:true);publish()}
+	}
 	func requestProcessingTime(_ id: UUID) {
 		guard ledger.acceptTransferHandoff(id) else { return }
 		checkpoint(immediate: true)

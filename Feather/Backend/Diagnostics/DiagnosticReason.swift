@@ -11,6 +11,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case workerFailed
 	case inboxCapacity
 	case schedulerCapacity
+	case downloadRetriesEnded,downloadSourceUnavailable,downloadRejected
 	case inboxExpired
 	case inboxUnavailable
 	case incompleteDownload
@@ -60,6 +61,9 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 
 	var summary: String {
 		switch self {
+		case .downloadRetriesEnded:return issueText("Automatic download retries have ended.")
+		case .downloadSourceUnavailable:return issueText("No matching system transfer has reconnected.")
+		case .downloadRejected:return issueText("The download server rejected the request.")
 		case .schedulerCapacity: return issueText("The task queue is full.")
 		case .inboxCapacity: return issueText("The download inbox has reached its limit.")
 		case .inboxExpired: return issueText("The temporary downloaded package expired.")
@@ -113,6 +117,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	}
 	var nextStep: String? {
 		switch self {
+		case .downloadRetriesEnded,.downloadSourceUnavailable,.downloadRejected:return issueText("Check network access and select the original source again. No source address was saved in task history.")
 		case .schedulerCapacity: return issueText("Let queued work finish or cancel an unneeded task before retrying.")
 		case .inboxCapacity: return issueText("Finish pending imports or use a smaller package before downloading again.")
 		case .inboxExpired: return issueText("Download the original package again.")

@@ -3,11 +3,25 @@
   "strings": {
     "Importing directly to library": {
       "extractionState": "manual",
-      "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在直接导入资料库" } } }
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在直接导入资料库"
+          }
+        }
+      }
     },
     "Verifying stored data": {
       "extractionState": "manual",
-      "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在核对已存储的数据" } } }
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在核对已存储的数据"
+          }
+        }
+      }
     },
     "%@ bytes": {
       "extractionState": "manual",
@@ -819,6 +833,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待确认"
+          }
+        }
+      }
+    },
+    "Waiting for network retry": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待网络重试"
           }
         }
       }
