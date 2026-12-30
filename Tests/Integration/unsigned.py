@@ -145,6 +145,20 @@ def unsigned(tool,source,settings,output,temp):
         exe=bundle/plist['CFBundleExecutable']
         run('xcrun','lipo','-verify_arch','arm64',exe)
         apple_reports_unsigned(bundle)
+    # The selected, pinned OpenSSL device XCFramework is dynamic. A structurally valid ZIP
+    # with a missing @rpath target cannot launch even though unsigned/architecture checks pass.
+    relative_framework='Frameworks/OpenSSL.framework/OpenSSL'
+    require(relative_framework in clean, 'missing embedded arm64 OpenSSL framework')
+    run('xcrun','lipo','-verify_arch','arm64',restored/relative_framework)
+    install_name='@rpath/OpenSSL.framework/OpenSSL'
+    consumers=[]
+    for image_path in clean:
+        if image_path==relative_framework:continue
+        deps=run('xcrun','otool','-arch','arm64','-L',restored/image_path,capture_output=True,text=True).stdout
+        if any(line.strip().split(' (',1)[0]==install_name for line in deps.splitlines()[1:]):
+            consumers.append(image_path)
+    require(consumers, 'no compiled client resolves the expected pinned dynamic framework')
+    report.update(embedded_openssl_arm64=True,openssl_clients=sorted(consumers))
     report.update(sha256=sha_file(provisional),ipa_bytes=provisional.stat().st_size,source_commit=os.environ.get('GITHUB_SHA'),
                   xcode=run('xcodebuild','-version',capture_output=True,text=True).stdout.strip(),
                   sdk=run('xcrun','--sdk','iphoneos','--show-sdk-version',capture_output=True,text=True).stdout.strip(),
