@@ -1,0 +1,121 @@
+{
+  "platform": "Linux x86_64",
+  "fixture_volume": "tmpfs",
+  "compiler": "GCC 14.2.0",
+  "openssl": "3.5.10",
+  "input_buffer_bytes": 65536,
+  "large_new_probe_limit_address_space_bytes": 268435456,
+  "caveat": "Elapsed time around resource digest only. Shared worker, other concurrent compilation/tests, warm cache, three different A/B samples; neither real flash nor a full app sign.",
+  "input_kind": "64 MiB deterministic allocated bytes for A/B; larger files are sparse with nonzero beginning, middle and end. All logical bytes actually consumed.",
+  "checks": [
+    "hashlib SHA-1 and SHA-256, independent process",
+    "GNU sha1sum/sha256sum additionally on short and >4 GiB fixture",
+    "original and patched CodeResources match byte-for-byte on a mixed smaller bundle",
+    "SHAFile implementation identical in both adapter revisions; v2 additionally checks mandatory Info.plist metadata"
+  ],
+  "runs": [
+    {
+      "test": "large_reader_matrix",
+      "adapter_commit": "a430308",
+      "samples": [
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.22758,
+          "process_peak_rss_kib": 69540,
+          "reader": "pinned-mmap",
+          "sample_mib_s": 281.22
+        },
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.181527,
+          "process_peak_rss_kib": 17948,
+          "reader": "bounded",
+          "sample_mib_s": 352.56
+        },
+        {
+          "logical_bytes": 4294979641,
+          "read_seconds": 8.250426,
+          "process_peak_rss_kib": 12348,
+          "reader": "bounded",
+          "sample_mib_s": 496.46
+        },
+        {
+          "logical_bytes": 20000000000,
+          "read_seconds": 43.250965,
+          "process_peak_rss_kib": 12348,
+          "reader": "bounded",
+          "sample_mib_s": 441.0
+        },
+        {
+          "logical_bytes": 30000000000,
+          "read_seconds": 59.738422,
+          "process_peak_rss_kib": 12348,
+          "reader": "bounded",
+          "sample_mib_s": 478.93
+        }
+      ]
+    },
+    {
+      "test": "large_manifest",
+      "adapter_commit": "a430308",
+      "samples": [
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.171133,
+          "process_peak_rss_kib": 69660,
+          "reader": "pinned-mmap",
+          "sample_mib_s": 373.98
+        },
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.499975,
+          "process_peak_rss_kib": 17976,
+          "reader": "bounded",
+          "sample_mib_s": 128.01
+        },
+        {
+          "logical_bytes": 4294979641,
+          "read_seconds": 8.650554,
+          "process_peak_rss_kib": 12376,
+          "reader": "bounded",
+          "sample_mib_s": 473.5
+        }
+      ],
+      "main_resource_manifest": {
+        "intermediate_updates": 40,
+        "total_bytes": 4295307890
+      }
+    },
+    {
+      "test": "mandatory_plist_and_large_manifest",
+      "adapter_commit": "14486f3",
+      "samples": [
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.185226,
+          "process_peak_rss_kib": 69676,
+          "reader": "pinned-mmap",
+          "sample_mib_s": 345.52
+        },
+        {
+          "logical_bytes": 67108864,
+          "read_seconds": 0.098391,
+          "process_peak_rss_kib": 17812,
+          "reader": "bounded",
+          "sample_mib_s": 650.47
+        },
+        {
+          "logical_bytes": 4294979641,
+          "read_seconds": 6.862036,
+          "process_peak_rss_kib": 12212,
+          "reader": "bounded",
+          "sample_mib_s": 596.91
+        }
+      ],
+      "main_resource_manifest": {
+        "intermediate_updates": 41,
+        "total_bytes": 4295307890
+      }
+    }
+  ]
+}
