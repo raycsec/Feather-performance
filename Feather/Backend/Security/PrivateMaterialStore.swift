@@ -136,6 +136,7 @@ final class PrivateMaterialMigration {
 	let documents: URL, support: URL
 	private let lock = NSLock()
 	private var scanned = false, incomplete = false
+	private var retryAfter: TimeInterval = 0
 	var issues: Bool { lock.lock(); defer { lock.unlock() }; return incomplete }
 	var root: URL { support.appendingPathComponent("FeatherPrivate",isDirectory:true) }
 	init(documents:URL,support:URL) { self.documents = documents; self.support = support }
@@ -187,11 +188,18 @@ final class PrivateMaterialMigration {
 
 	func prepare() throws {
 		lock.lock(); defer { lock.unlock() }
-		if scanned { _ = try MaterialDir(support).dir("FeatherPrivate"); return }
+		let now = ProcessInfo.processInfo.systemUptime
+		// Multiple cells can request the same identity during a File Provider conflict. Serve the
+		// existing private copy instead of repeatedly traversing public files on every redraw.
+		if scanned || (incomplete && now < retryAfter) {
+			_ = try MaterialDir(support).dir("FeatherPrivate")
+			return
+		}
 		try FileManager.default.createDirectory(at:support,withIntermediateDirectories:true)
 		let s = try MaterialDir(support), base = try s.dir("FeatherPrivate",create:true)
 		let certs = try base.dir("Certificates",create:true), quarantine = try base.dir("LegacyUntrusted",create:true)
 		let back = try base.dir(".recovery",create:true), backCert = try back.dir("Certificates",create:true)
+		try MaterialDir(support.deletingLastPathComponent()).sync()
 		try s.sync(); try base.sync(); try back.sync()
 		for dir in [base,certs,quarantine] {
 			for n in try dir.names() where n.hasPrefix(".stage-") && Self.validID(String(n.dropFirst(7))) {
@@ -212,7 +220,7 @@ final class PrivateMaterialMigration {
 				attempt { try migrate(id,layout:.certificate,from:old,to:certs,recovery:backCert) }
 			}
 		}
-		incomplete = problem; scanned = !problem
+		incomplete = problem; scanned = !problem; retryAfter = now + 5
 	}
 	func privateDirectory(_ id:String) throws -> URL {
 		try prepare(); guard Self.validID(id) else { throw MaterialError.unsafe }

@@ -7,7 +7,6 @@
 
 import Foundation
 
-
 final class CertificateFileHandler: NSObject {
 	private let _fileManager = FileManager.default
 	private let _uuid = UUID().uuidString
