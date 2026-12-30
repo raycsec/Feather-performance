@@ -1,0 +1,5 @@
+# Native artwork and accessibility checks
+
+`bash Tests/SystemUI/run.sh` statically checks app, widget, shared Swift and string catalogs for default emoji-presentation scalars, presentation selectors/keycaps, typed check or cross icons and hard-coded non-brand raster `Image` names. Functional icons use SF Symbols; owner-supplied artwork, app icons, screenshots, filenames, display names and localized text are never rewritten. Static checks do **not** demonstrate visual correctness or VoiceOver operation.
+
+Device/simulator checklist: open Library, sign/installation sheets, job/history, certificate details, storage/clear preview and Settings with English and Simplified Chinese. Toggle light/dark, larger Dynamic Type and VoiceOver. Ensure actions have spoken labels, status is not conveyed using color alone, values/actions wrap or are reachable, and decorative SF art is skipped. Examine Lock Screen and each supported Dynamic Island region **on a capable, authorized device**. Catalyst/iPad navigation and external providers require their respective host or device. See `Tests/SimulatorUI` for automated acceptance and its limits.
