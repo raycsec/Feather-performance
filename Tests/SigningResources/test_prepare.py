@@ -18,6 +18,16 @@ with tempfile.TemporaryDirectory() as folder:
         r = subprocess.run(["bash", temp / "Scripts/prepare-performance.sh"], capture_output=True)
         assert r.returncode == expected, r.stderr
     prepare(0)
+    bundle = temp / "Zsign/src/bundle.cpp"
+    # Known v1 from the first adapter: only these metadata checks were absent.
+    generated = bundle.read_bytes()
+    v1 = generated.replace(b'if (!jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str())) return false;',
+                           b'jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str());', 1)
+    begin = v1.index(b"bool ZBundle::GenerateCodeResources(")
+    v1 = v1[:begin] + v1[begin:].replace(b'\n\tif (strBundleExe.empty()) return false;', b'', 1)
+    bundle.write_bytes(v1)
+    prepare(0)
+    assert bundle.read_bytes() == generated
     target = temp / "Zsign/src/common/sha.cpp"
     after = target.read_bytes()
     prepare(0)

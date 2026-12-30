@@ -1,5 +1,5 @@
 diff --git a/src/bundle.cpp b/src/bundle.cpp
-index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f62e522ea5 100644
+index e41613ba5992f7d58af12b53d6de269e1632ae76..4ca04cdfefd34a6f498434e19ce9bde50bbba3e0 100644
 --- a/src/bundle.cpp
 +++ b/src/bundle.cpp
 @@ -4,6 +4,7 @@
@@ -10,7 +10,7 @@ index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f6
  
  ZBundle::ZBundle()
  {
-@@ -155,14 +156,16 @@ bool ZBundle::GetObjectsToSign(const string& strFolder, jvalue& jvInfo)
+@@ -155,18 +156,21 @@ bool ZBundle::GetObjectsToSign(const string& strFolder, jvalue& jvInfo)
  bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
  {
  	set<string> setFiles;
@@ -28,8 +28,14 @@ index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f6
 +	}, true) || stopped) return false;
  
  	jvalue jvInfo;
- 	jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str());
-@@ -180,6 +183,44 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+-	jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str());
++	if (!jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str())) return false;
+ 	string strBundleExe = jvInfo["CFBundleExecutable"];
++	if (strBundleExe.empty()) return false;
+ 
+ #ifdef _WIN32
+ 	iconv ic;
+@@ -180,6 +184,44 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
  	jvCodeRes["files"] = jvalue(jvalue::E_OBJECT);
  	jvCodeRes["files2"] = jvalue(jvalue::E_OBJECT);
  
@@ -74,7 +80,7 @@ index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f6
  	for (string strKey : setFiles) {
  		if (m_bRemoveProvision && strKey == "embedded.mobileprovision") {
  			string strProvFile = strFolder + "/embedded.mobileprovision";
-@@ -191,7 +232,7 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+@@ -191,7 +233,7 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
  		string strFile = strFolder + "/" + strKey;
  		string strSHA1Base64;
  		string strSHA256Base64;
@@ -83,7 +89,7 @@ index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f6
  
  #ifdef _WIN32
  		strKey = ic.A2U8(strKey);
-@@ -227,6 +268,13 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+@@ -227,6 +269,13 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
  		}
  	}
  

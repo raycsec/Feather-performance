@@ -40,7 +40,7 @@ sub="$root/Zsign"
 patch="$root/Patches/Zsign-resource-stream.patch"
 expected=c4ba9da4283031c07efa03bce42c4b8602d22e73
 [ "$(git -C "$sub" rev-parse HEAD)" = "$expected" ] || { echo "Initialize the pinned Zsign submodule first." >&2; exit 1; }
-images='ba3af9f3a21ddb5b456b49bc81fdc8f62e522ea5 src/bundle.cpp
+images='4ca04cdfefd34a6f498434e19ce9bde50bbba3e0 src/bundle.cpp
 9185972489c6ba158b73b3f22cd229a50bfe9302 src/bundle.h
 1191270bf8e00bcf112f6babc821759df16ba229 src/common/fs.cpp
 d1dab14a67b810aa682ae3a23838cb90e2a9a0c4 src/common/fs.h
@@ -52,12 +52,25 @@ check_images() {
     local mode="$1" post path want actual
     while read -r post path; do
         want="$post"
+        if [ "$mode" = previous ] && [ "$path" = src/bundle.cpp ]; then want="ba3af9f3a21ddb5b456b49bc81fdc8f62e522ea5"; fi
         if [ "$mode" = before ]; then want="$(git -C "$sub" rev-parse "$expected:$path")" || return 1; fi
         actual="$(git -C "$sub" hash-object "$path")" || return 1
         [ "$actual" = "$want" ] || return 1
         git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$images"
 }
+# Upgrade only a fully verified v1 postimage (same working tree AND untouched index).
+if check_images previous; then
+    sign_tmp=$(mktemp -d)
+    # Preserve any earlier, independent dependency cleanup trap.
+    (
+        trap 'rm -rf "$sign_tmp"' EXIT
+        git -C "$sub" archive "$expected" src swift | tar -x -C "$sign_tmp"
+        (cd "$sign_tmp" && git apply --no-index "$patch")
+        test "$(git -C "$sub" hash-object "$sign_tmp/src/bundle.cpp")" = "4ca04cdfefd34a6f498434e19ce9bde50bbba3e0"
+        cp "$sign_tmp/src/bundle.cpp" "$sub/src/bundle.cpp"
+    )
+fi
 if ! check_images after; then
     check_images before || { echo "Unexpected Zsign source; refusing mixed/local edits." >&2; exit 1; }
     git -C "$sub" apply --check "$patch"

@@ -85,6 +85,17 @@ with tempfile.TemporaryDirectory() as work:
         check_hash(app / name, sums=True)
         assert run("base64", app / name).stdout.split()[:2] == [base64.b64encode(x) for x in expected]
     run("cancelManifest", app, 1)
+    # The resolver must not silently hash the executable as an ordinary
+    # resource if the mandatory metadata is missing or cannot be parsed.
+    info = app / "Info.plist"
+    original = info.read_bytes()
+    info.unlink()
+    run("manifest", app, 1)
+    info.write_bytes(b"not a plist")
+    run("manifest", app, 1)
+    info.write_bytes(plistlib.dumps({}))
+    run("manifest", app, 1)
+    info.write_bytes(original)
     missing = app / "missing"
     for p in (app, missing):
         run("hash", p, 1)
