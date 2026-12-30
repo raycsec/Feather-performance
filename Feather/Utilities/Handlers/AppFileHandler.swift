@@ -64,13 +64,13 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
     }
     func addToDatabase() async throws {
         guard let app = stagedApp, let uuid=UUID(uuidString:_uuid), captured else { throw ImportInspection.Failure.invalidPayload }
+        let metadata = try LibraryAppMetadata.read(app)
         try await MainActor.run {
-            guard let b = Bundle(url: app), let id = b.bundleIdentifier else { throw ImportInspection.Failure.invalidPayload }
             let storage = Storage.shared
             let row = Imported(context: storage.context)
             row.uuid = _uuid; row.source = _sourceProvenance?.sourceRepositoryURL; row.date = Date()
-            row.identifier = id; row.name = b.name.isEmpty ? id : b.name; row.icon = b.iconFileName
-            row.version = b.version
+            row.identifier = metadata.identifier; row.name = metadata.displayName; row.icon = metadata.icon
+            row.version = metadata.version
             do { try storage.context.save() } catch { storage.context.delete(row); throw error }
             if let provenance = _sourceProvenance {
                 storage.addSourceMetadata(for: _uuid, kind: .imported, provenance: provenance)

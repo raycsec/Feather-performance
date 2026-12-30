@@ -112,7 +112,8 @@ extension LibraryInfoView {
 			}
 			NavigationLink(.localized("Entitlements")) {
 				if 
-					let path = Bundle(url: Storage.shared.getAppDirectory(for: app)!)?.executableURL?.path,
+					let directory = Storage.shared.getAppDirectory(for: app),
+					let path = Bundle(url: directory)?.executableURL?.path,
 					let data = LCGetMachOEntitlements(path),
 					let rawDict = (try? PropertyListSerialization.propertyList(
 						from: data,
