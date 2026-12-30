@@ -128,7 +128,7 @@ final class InstallSession: ObservableObject {
                 give(); try await take(.deviceInstall)
                 try jobs.checkRunning(id)
                 jobs.progress(id, stage: "Waiting for confirmation")
-                let transport = try await ServerInstaller.start(app: app, packageURL: package, progress: { [weak self] sent, total in
+                let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: Bundle(url: appURL)?.object(forInfoDictionaryKey: "CFBundleVersion") as? String, progress: { [weak self] sent, total in
                     guard let self, !self.ended else { return }
                     jobs.progress(id, stage: "Sending package", current: sent, total: total, unit: .bytes)
                 }, delivered: { [weak self] in self?.delivered() }, expired: { [weak self] in self?.expired() })
