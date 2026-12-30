@@ -28,6 +28,11 @@ typedef struct {
 int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *sink,
                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
                        void *context,FSSnapshotStats *stats);
+/* Bounded metadata read under one shared lease. No payload scans.
+ * added_known=0 for pre-summary format; added is historical insertion,
+ * not exclusive or necessarily reclaimable physical storage. */
+typedef int (*FSSummaryVisit)(void *,const char *uuid,uint64_t logical,uint64_t added,int added_known);
+int fs_snapshot_versions(const char *store,FSSummaryVisit visit,int (*cancelled)(void *),void *context);
 #ifdef __cplusplus
 }
 #endif

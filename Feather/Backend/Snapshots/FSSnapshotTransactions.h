@@ -35,6 +35,17 @@ static int reap_stage(Job *j){
         }if(d)closedir(d);close(a);
     }close(stage);return ok&&erase(j->root,".stage",0);
 }
+static uint64_t lo64(const Byte *b){uint64_t v=0;for(int i=7;i>=0;i--)v=(v<<8)|b[i];return v;}
+static void pack64(Byte *p,uint64_t n){for(int i=0;i<8;i++)p[i]=(Byte)(n>>(8*i));}
+static void summary_digest(const char *uuid,const Byte seal[32],Byte b[72],Byte out[32]){
+    Hash h;hinit(&h);hadd(&h,uuid,36);hadd(&h,seal,32);hadd(&h,b,40);hend(&h,out);
+}
+static int write_summary(Job *j,const char *uuid,const Byte seal[32]){
+    Byte b[72]={0};memcpy(b,"FSSUM01",8);pack64(b+8,j->s->logical_bytes);pack64(b+16,j->s->new_payload_bytes);
+    pack64(b+24,j->s->entries);pack64(b+32,j->s->manifest_bytes);summary_digest(uuid,seal,b,b+40);
+    int fd=openat(j->stage,"summary",WF,0400);if(fd<0)return fail(j,errno);
+    int ok=writen(fd,b,sizeof(b))&&durable(fd);if(close(fd))ok=0;return ok||fail(j,errno);
+}
 static int capture(Job *j,const char *path,const char *uuid){
     if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);
     char p[PATH_MAX];strcpy(p,path);char *last=strrchr(p,'/');if(!last||last==p||!app_name(last+1))return fail(j,EINVAL);
@@ -52,7 +63,7 @@ static int capture(Job *j,const char *path,const char *uuid){
         if(fflush(j->mf)||fchmod(f,0400)||!durable(f)||fstat(f,&s))ok=fail(j,errno);else j->s->manifest_bytes=(uint64_t)s.st_size;}
     if(ok){Byte seal[32];hend(&j->mh,seal);hex(seal,j->s->manifest_sha256);strcpy(j->s->app_name,last);
         int f=openat(j->stage,"seal",WF,0400);if(f<0)ok=fail(j,errno);
-        else{ok=(writen(f,seal,32)&&durable(f))||fail(j,errno);close(f);}}
+        else{ok=(writen(f,seal,32)&&durable(f))||fail(j,errno);close(f);if(ok)ok=write_summary(j,uuid,seal);}}
     for(int i=0;ok&&i<16;i++)if(j->dirty[i]&&fsync(j->shards[i]))ok=fail(j,errno);
     if(ok&&(fsync(j->objects)||fsync(j->refs)||fsync(j->added)||fsync(j->stage)))ok=fail(j,errno);
     close_stream(j);if(ok)ok=running(j);
@@ -137,4 +148,31 @@ int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(!sink||!sink->entry||!sink->bytes||!sink->end_file)return EINVAL;
     return operate(FS_STREAM,store,uuid,NULL,sink,cancelled,progress,ctx,s);
+}
+
+static int read_summary(int v,const char *uuid,FSSummaryVisit visit,void *ctx){
+    Byte header[52],seal[32],summary[72],hash[32];struct stat st;
+    int m=openat(v,"manifest",RF);if(m<0)return errno;
+    int ok=!fstat(m,&st)&&S_ISREG(st.st_mode)&&readn(m,header,sizeof(header))&&!memcmp(header,"FSOBJ01",8)&&!memcmp(header+8,uuid,36);
+    close(m);if(!ok)return EBADMSG;
+    uint64_t logical=lo64(header+44),manifest=(uint64_t)st.st_size;if(logical>INT64_MAX)return EBADMSG;
+    int s=openat(v,"seal",RF);if(s<0)return errno;
+    ok=!fstat(s,&st)&&S_ISREG(st.st_mode)&&st.st_size==32&&readn(s,seal,32);close(s);if(!ok)return EBADMSG;
+    int fd=openat(v,"summary",RF);if(fd<0)return errno==ENOENT?visit(ctx,uuid,logical,0,0):errno;
+    ok=!fstat(fd,&st)&&S_ISREG(st.st_mode)&&st.st_size==72&&readn(fd,summary,72);close(fd);if(!ok)return EBADMSG;
+    summary_digest(uuid,seal,summary,hash);
+    if(memcmp(summary,"FSSUM01",8)||memcmp(hash,summary+40,32)||lo64(summary+8)!=logical||lo64(summary+32)!=manifest)return EBADMSG;
+    return visit(ctx,uuid,logical,lo64(summary+16),1);
+}
+int fs_snapshot_versions(const char *store,FSSummaryVisit visit,int (*cancelled)(void *),void *ctx){
+    if(!store||!visit)return EINVAL;
+    int root=open(store,DF);if(root<0)return errno==ENOENT?0:errno;
+    int e=0;while(flock(root,LOCK_SH|LOCK_NB)){if(errno!=EWOULDBLOCK&&errno!=EAGAIN&&errno!=EINTR){e=errno;break;}
+        if(cancelled&&cancelled(ctx)){e=ECANCELED;break;}struct timespec t={0,50000000};nanosleep(&t,NULL);}
+    DIR *d=NULL;if(!e&&!(d=list(root)))e=errno;
+    while(!e){if(cancelled&&cancelled(ctx)){e=ECANCELED;break;}
+        struct dirent *v=next_entry(d);if(!v){e=errno;break;}if(!uuid_ok(v->d_name))continue;
+        int f=openat(root,v->d_name,DF);if(f<0){e=errno;break;}e=read_summary(f,v->d_name,visit,ctx);close(f);}
+    if(d)closedir(d);
+    close(root);return e;
 }

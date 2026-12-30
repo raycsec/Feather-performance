@@ -1,5 +1,11 @@
 import Foundation
 
+struct BundleStorageSummary: Sendable {
+    let logicalBytes: UInt64
+    /// Historical payload newly inserted when this version committed (not physical exclusive size).
+    let newPayloadBytes: UInt64?
+}
+
 struct BundleSnapshotStats: Sendable {
     let logicalBytes: UInt64
     /// New uncompressed object payload, excluding filesystem rounding and metadata.
@@ -46,6 +52,29 @@ struct BundleSnapshots: Sendable {
         catch let error as NSError where error.domain == NSPOSIXErrorDomain && error.code == Int(ENOENT) {
             if FileManager.default.fileExists(atPath: root.path) { throw error }
         }
+    }
+    private final class SummaryCollector: @unchecked Sendable {
+        // Only the synchronous visitor on the detached operation's one thread touches rows.
+        var rows: [UUID: BundleStorageSummary] = [:]
+    }
+    func storageVersions() async throws -> [UUID: BundleStorageSummary] {
+        try Task.checkCancellation()
+        let store = root
+        let job = Task.detached(priority: .utility) {
+            let rows = SummaryCollector()
+            let rc = withExtendedLifetime(rows) {
+                fs_snapshot_versions(store.path, { ctx, id, logical, added, known in
+                    guard let ctx, let id, let key = UUID(uuidString: String(cString: id)) else { return EINVAL }
+                    Unmanaged<SummaryCollector>.fromOpaque(ctx).takeUnretainedValue().rows[key] =
+                        BundleStorageSummary(logicalBytes: logical, newPayloadBytes: known != 0 ? added : nil)
+                    return 0
+                }, { _ in Task.isCancelled ? 1 : 0 }, Unmanaged.passUnretained(rows).toOpaque())
+            }
+            if rc == ECANCELED { throw CancellationError() }
+            guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
+            return rows.rows
+        }
+        return try await withTaskCancellationHandler(operation: { try await job.value }, onCancel: { job.cancel() })
     }
     private final class Probe: @unchecked Sendable {
         let cancel: Cancel
