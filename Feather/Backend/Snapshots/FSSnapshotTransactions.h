@@ -7,12 +7,13 @@ static int begin_stream(Job *j,int fd,const char *uuid){
     return 1;
 }
 static void close_stream(Job *j){if(j->mf){fclose(j->mf);j->mf=NULL;}if(j->refs>=0){close(j->refs);j->refs=-1;}}
+static int restore_capacity(Job *j,int version,int dst,const char *uuid);
 static int replay(Job *j,int dir,int dst,const char *uuid){
     if((j->refs=openat(dir,"refs",DF))<0)return fail(j,errno);
     int m=openat(dir,"manifest",RF);if(m<0)return fail(j,errno);
     struct stat s;if(fstat(m,&s)||!S_ISREG(s.st_mode)||s.st_size<52){close(m);return fail(j,EBADMSG);}
     j->s->manifest_bytes=(uint64_t)s.st_size;
-    char type=0;if(!begin_stream(j,m,uuid)||(j->op==FS_RESTORE&&!room(j,dst,j->total))||
+    char type=0;if(!begin_stream(j,m,uuid)||(j->op==FS_RESTORE&&!restore_capacity(j,dir,dst,uuid))||
         !raw(j,&type,1)||!replay_node(j,dst,type,0))return 0;
     Byte got[32],expected[32];hend(&j->mh,got);
     if(fgetc(j->mf)!=EOF||ferror(j->mf)||j->s->logical_bytes!=j->total)return fail(j,EBADMSG);
@@ -45,6 +46,25 @@ static int write_summary(Job *j,const char *uuid,const Byte seal[32]){
     pack64(b+24,j->s->entries);pack64(b+32,j->s->manifest_bytes);pack64(b+40,j->s->new_stored_bytes);summary_digest(uuid,seal,b,48,b+48);
     int fd=openat(j->stage,"summary",WF,0400);if(fd<0)return fail(j,errno);
     int ok=writen(fd,b,sizeof(b))&&durable(fd);if(close(fd))ok=0;return ok||fail(j,errno);
+}
+static int restore_capacity(Job *j,int v,int dst,const char *uuid){
+    // Logical size alone badly underestimates a million tiny resources. Allow
+    // a full target allocation unit of tail rounding + directory/inode overhead
+    // per member. Old/missing summaries take a conservative format upper bound.
+    uint64_t entries=j->s->manifest_bytes/74+1;
+    Byte b[80],seal[32],hash[32];struct stat st;int fd=openat(v,"summary",RF);
+    if(fd>=0){int ok=!fstat(fd,&st)&&S_ISREG(st.st_mode)&&(st.st_size==72||st.st_size==80)&&readn(fd,b,(size_t)st.st_size);
+        close(fd);if(ok){size_t len=(size_t)st.st_size-32;fd=openat(v,"seal",RF);
+            if(fd>=0){ok=readn(fd,seal,32);close(fd);}else ok=0;
+            if(ok){summary_digest(uuid,seal,b,len,hash);
+                uint64_t n=lo64(b+24);
+                if(!memcmp(b,len==40?"FSSUM01":"FSSUM02",8)&&!memcmp(hash,b+len,32)&&lo64(b+8)==j->total&&
+                    lo64(b+32)==j->s->manifest_bytes&&n&&n<=entries)entries=n;}
+        }}
+    struct statvfs fs;if(fstatvfs(dst,&fs))return fail(j,errno);
+    uint64_t unit=(fs.f_frsize?fs.f_frsize:fs.f_bsize)+512;
+    if(!unit||j->total>INT64_MAX||entries>((uint64_t)INT64_MAX-j->total)/unit)return fail(j,ENOSPC);
+    return room(j,dst,j->total+entries*unit);
 }
 static int capture(Job *j,const char *path,const char *uuid){
     if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);

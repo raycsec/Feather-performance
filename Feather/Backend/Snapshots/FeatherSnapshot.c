@@ -53,7 +53,7 @@ typedef struct {
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
     void *catalog_ctx; Hash body_hash; int hashing_body;
-    FILE *mf,*audit; Hash mh; uint64_t total; size_t loaded_n,path_len;
+    FILE *mf,*audit; Hash mh; uint64_t total,manifest_written; size_t loaded_n,path_len;
     Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
@@ -101,8 +101,12 @@ static int rename_excl(int a,const char *an,int b,const char *bn){
 }
 static int room(Job *j,int fd,uint64_t bytes){
     struct statvfs s;if(fstatvfs(fd,&s))return fail(j,errno);
-    uint64_t u=s.f_frsize?s.f_frsize:s.f_bsize;
-    return (u&&bytes<=INT64_MAX&&(bytes+RESERVE+u-1)/u<=s.f_bavail)||fail(j,ENOSPC);
+    uint64_t u=s.f_frsize?s.f_frsize:s.f_bsize,available=s.f_bavail;
+#ifdef FEATHER_SNAPSHOT_TEST_CAPACITY
+    extern uint64_t fs_test_available_bytes(void);
+    if(u&&fs_test_available_bytes()/u<available)available=fs_test_available_bytes()/u;
+#endif
+    return (u&&bytes<=INT64_MAX&&(bytes+RESERVE+u-1)/u<=available)||fail(j,ENOSPC);
 }
 static int mk(int fd,const char *s){if(mkdirat(fd,s,0700)&&errno!=EEXIST)return -1;return openat(fd,s,DF);}
 static DIR *list(int fd){int v=openat(fd,".",DF);if(v<0)return NULL;DIR *dir=fdopendir(v);if(!dir)close(v);return dir;}
@@ -166,6 +170,9 @@ static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
 }
 // A manifest is an endian-stable length-bounded stream, not a serialized struct.
 static int raw(Job *j,void *p,size_t n){if(j->err)return 0;
+    if(j->op==FS_CAPTURE){uint64_t now=j->manifest_written+n;
+        if((now>>17)!=(j->manifest_written>>17)&&!room(j,j->stage,256*1024))return 0;
+        j->manifest_written=now;}
     size_t k=j->op==FS_CAPTURE?fwrite(p,1,n,j->mf):fread(p,1,n,j->mf);if(k!=n)return fail(j,j->op==FS_CAPTURE?errno:EBADMSG);
     hadd(&j->mh,p,n);if(j->hashing_body)hadd(&j->body_hash,p,n);return 1;}
 static int u64(Job *j,uint64_t *v){Byte b[8]={0};if(j->op==FS_CAPTURE)for(int i=0;i<8;i++)b[i]=(Byte)(*v>>(8*i));

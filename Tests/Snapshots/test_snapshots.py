@@ -30,9 +30,9 @@ def lib_at(path):
     assert C.sizeof(Stats)==lib.fs_snapshot_stats_size(), "stale foreign-function output buffer layout"
     lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,P,P,P,C.POINTER(Stats)]
     return lib
-def build(path):
+def build(path, extra=()):
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-dynamiclib' if APPLE else '-shared',
-                    '-fPIC',str(CORE),'-lz','-o',str(path),*(() if APPLE else ('-lcrypto',))],check=True)
+                    '-fPIC',*extra,str(CORE),'-lz','-o',str(path),*(() if APPLE else ('-lcrypto',))],check=True)
     return lib_at(path)
 def call(lib, op, store, version=None, path=None, cancel=None, progress=None):
     s = Stats()
@@ -166,6 +166,17 @@ class Snapshots(unittest.TestCase):
         next((self.db/self.v/'refs').iterdir()).unlink()
         with self.assertRaises(OSError): self.runop(GC)
         self.assertEqual(len(list((self.db/'objects').glob('*/*'))),1)
+    def test_preflight_includes_tiny_file_allocations(self):
+        # Substitute only the maximum available-byte reading. Do not fill a disk.
+        cap=self.root/'limit.c';cap.write_text('#include <stdint.h>\nstatic uint64_t cap=UINT64_MAX;\nvoid set_free(uint64_t n){cap=n;}\nuint64_t fs_test_available_bytes(void){return cap;}\n')
+        lib=build(self.root/'capacity.so',['-DFEATHER_SNAPSHOT_TEST_CAPACITY',str(cap)])
+        for i in range(200):(self.app/f'tiny-{i}').write_bytes(b'x')
+        call(lib,CAPTURE,self.db,self.v,self.app)
+        lib.set_free.argtypes=[U];lib.set_free(32*1024**2+64*1024)
+        progress=[];cb=PROGRESS(lambda _,n,total:progress.append(n))
+        with self.assertRaises(OSError) as e:call(lib,RESTORE,self.db,self.v,self.out,progress=cb)
+        self.assertEqual(e.exception.errno,errno.ENOSPC);self.assertEqual(progress,[])
+        self.assertFalse(list(self.out.iterdir()))
     def test_unsupported_input_and_cancellation_never_publish(self):
         a=self.app/'a';a.write_bytes(os.urandom(3*BLOCK));os.link(a,self.app/'hard')
         with self.assertRaises(OSError): self.capture()
