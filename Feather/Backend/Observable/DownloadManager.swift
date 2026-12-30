@@ -138,8 +138,11 @@ final class DownloadManager: NSObject, ObservableObject {
 
     // External provider and picker URLs never enter the inbox and are never removed by this manager.
     func handlePachageFile(url: URL, dl: Download) throws {
-        FR.handlePackageFile(url,download:dl) { _ in
-            DispatchQueue.main.async { self.downloads.removeAll { $0.jobID==dl.jobID } }
+        FR.handlePackageFile(url,download:dl) { error in
+            DispatchQueue.main.async {
+                self.downloads.removeAll { $0.jobID==dl.jobID }
+                if error != nil { UINotificationFeedbackGenerator().notificationOccurred(.error) }
+            }
         }
     }
     private func discard(_ id:UUID) { Task.detached(priority:.utility) { try? DownloadInbox.shared.discard(id) } }
@@ -199,6 +202,12 @@ final class DownloadManager: NSObject, ObservableObject {
             do {
                 // Critical crash window: Core Data committed but the app hadn't acknowledged the inbox.
                 if let publication=receipt.publication, try LibraryPayload.exists("Imported",publication,storage:.shared) {
+                    // Cross-process post-commit verification can stream a large version too.
+                    // It participates in the same bounded IO scheduler as ordinary imports.
+                    try await jobs.acquire(id,resource:.io)
+                    defer { jobs.release(id) }
+                    try jobs.checkRunning(id)
+                    jobs.progress(id,stage:"Reading")
                     guard BundleSnapshots.shared.hasVersion(publication), LibraryPayload.hasProjection(publication) else {
                         jobs.fail(id,message:"An import entry already exists but its files are unavailable. Check the Library.")
                         discard(id); forget(id); return
