@@ -1,6 +1,600 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Storage management" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "储存空间管理"
+          }
+        }
+      }
+    },
+    "Measured file allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实测文件占用"
+          }
+        }
+      }
+    },
+    "Shared objects" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享数据块"
+          }
+        }
+      }
+    },
+    "Library metadata" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资料库元数据"
+          }
+        }
+      }
+    },
+    "Legacy bundles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版已解包应用"
+          }
+        }
+      }
+    },
+    "Saved IPA archives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导出的 IPA"
+          }
+        }
+      }
+    },
+    "Workspaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "临时工作区"
+          }
+        }
+      }
+    },
+    "Artwork and preserved Files items" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览图片与保留的文件"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "诊断日志"
+          }
+        }
+      }
+    },
+    "Protected credential files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受保护的凭据文件"
+          }
+        }
+      }
+    },
+    "Measuring file allocations…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在统计文件占用…"
+          }
+        }
+      }
+    },
+    "Partial scan: unavailable or changing entries were not counted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅完成部分统计：不可用或正在变化的项目未计入。"
+          }
+        }
+      }
+    },
+    "Last scan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次扫描"
+          }
+        }
+      }
+    },
+    "Volume available now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卷上当前可用空间"
+          }
+        }
+      }
+    },
+    "Volume capacity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卷总容量"
+          }
+        }
+      }
+    },
+    "Rescan storage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新扫描"
+          }
+        }
+      }
+    },
+    "These are allocated file blocks in the measured categories, not device-wide use or guaranteed free space. Shared object references and hard links are not counted twice. APFS clone allocations may overlap." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以上只统计各分类中文件实际分配的块，不是整台设备的用量，也不代表可释放空间。共享对象引用和硬链接不重复计算；APFS 克隆的分配量可能重叠。"
+          }
+        }
+      }
+    },
+    "Library versions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资料库版本"
+          }
+        }
+      }
+    },
+    "Stored versions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快照版本数"
+          }
+        }
+      }
+    },
+    "All versions, logical payload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有快照的逻辑数据量"
+          }
+        }
+      }
+    },
+    "Unique object payload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "去重后的对象内容大小"
+          }
+        }
+      }
+    },
+    "Object pool allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享对象池磁盘占用"
+          }
+        }
+      }
+    },
+    "Latest signing: newly stored payload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一次签名：新增存储内容"
+          }
+        }
+      }
+    },
+    "Signing additions with measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有实测记录的签名新增量"
+          }
+        }
+      }
+    },
+    "Signed versions measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已测量的签名版本"
+          }
+        }
+      }
+    },
+    "Signing additions count new uncompressed object bytes at commit, not physical bytes freed by deleting a signed version. Older versions without a receipt remain unmeasured." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名新增量为保存该版本时新增的未压缩对象字节，并非删除该版本能释放的磁盘空间。没有历史记录的旧版本会标为未测量。"
+          }
+        }
+      }
+    },
+    "Workspaces and leases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "临时工作区与使用状态"
+          }
+        }
+      }
+    },
+    "Leased workspace allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用的工作区占用"
+          }
+        }
+      }
+    },
+    "Observed leased directories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用的工作区数"
+          }
+        }
+      }
+    },
+    "Other current workspaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他近期工作区"
+          }
+        }
+      }
+    },
+    "Past stale-work horizon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已超过旧工作区保留期"
+          }
+        }
+      }
+    },
+    "Running jobs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进行中的任务"
+          }
+        }
+      }
+    },
+    "Temporary signing materializations and served install archives are owned by their jobs. An older directory is only a cleanup candidate; live leases are protected. This screen cannot remove them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名临时副本和正在提供给安装服务的归档由对应任务管理。超过保留期只表示可供系统检查；仍在使用的工作区受保护，不能从此页面删除。"
+          }
+        }
+      }
+    },
+    "Storage details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各类空间明细"
+          }
+        }
+      }
+    },
+    "Legacy imported bundles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版导入的完整应用"
+          }
+        }
+      }
+    },
+    "Legacy signed bundles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版签名的完整应用"
+          }
+        }
+      }
+    },
+    "Private metadata and library projections" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私有索引与资料库显示数据"
+          }
+        }
+      }
+    },
+    "Committed log segments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存的日志段数"
+          }
+        }
+      }
+    },
+    "Private log allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私有日志磁盘占用"
+          }
+        }
+      }
+    },
+    "Private network cache (reported size)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私有网络缓存（缓存服务报告）"
+          }
+        }
+      }
+    },
+    "Private categories expose totals only. Keychain contents, external sources and the system’s own caches are not scanned. Durable library versions, exports, credentials and private indexes have no cleanup action here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "私有分类只显示合计，不扫描钥匙串内容、外部来源或系统缓存。此处不能清理资料库版本、导出的安装包、凭据或私有索引。"
+          }
+        }
+      }
+    },
+    "Rebuildable previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可重新生成的预览"
+          }
+        }
+      }
+    },
+    "Managed preview allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已管理预览的磁盘占用"
+          }
+        }
+      }
+    },
+    "Other Files allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“文件”中其他项目的占用"
+          }
+        }
+      }
+    },
+    "Review and clear selected previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看并清理选定预览"
+          }
+        }
+      }
+    },
+    "Not measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未测量"
+          }
+        }
+      }
+    },
+    "Logical:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逻辑大小："
+          }
+        }
+      }
+    },
+    "Allocated:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘占用："
+          }
+        }
+      }
+    },
+    "In use" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用中"
+          }
+        }
+      }
+    },
+    "Last cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次清理"
+          }
+        }
+      }
+    },
+    "Verified allocation unlinked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已确认删除的文件分配量"
+          }
+        }
+      }
+    },
+    "Observed volume free-space change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实测卷可用空间变化"
+          }
+        }
+      }
+    },
+    "Free-space changes also reflect other activity on the device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卷可用空间还会受设备上其他活动影响。"
+          }
+        }
+      }
+    },
+    "Estimated removable allocation: %@. Shared and modified files are kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预计可删除的文件分配量：%@。共享文件和被修改的文件会保留。"
+          }
+        }
+      }
+    },
     "Preview cache" : {
       "extractionState" : "manual",
       "localizations" : {
