@@ -1,0 +1,98 @@
+name: Feather performance CI
+on:
+  push:
+    branches: [work/performance-background]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feather-performance-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  portable:
+    # Standard runners are free for PUBLIC repositories. Never run on upstream or private/undetermined visibility.
+    if: github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && github.repository != 'claration/Feather'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: IPA layout regressions (no Apple SDK)
+        run: python3 Tests/Integration/test_ipa.py
+      - name: Metadata recovery and storage cases
+        run: |
+          python3 Tests/Storage/test_store_startup.py
+          python3 Tests/SignaturePresence/test_presence.py
+          python3 Tests/Activity/verify.py
+          python3 Tests/Storage/test_extent_store.py
+      - name: Production archive reader including sparse multi-GiB ZIP64
+        timeout-minutes: 8
+        env:
+          FEATHER_LARGE_TEST: '1'
+        run: bash Tests/ArchiveIO/run.sh
+
+  ios:
+    needs: portable
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Identify compiler and SDK
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun swift --version
+          git submodule status --recursive
+      - name: Job state transitions and APFS storage cases
+        run: |
+          bash Tests/Operations/run.sh
+          bash Tests/Activity/run.sh
+          python3 Tests/Storage/test_extent_store.py
+      - name: Resolve project lockfile
+        run: |
+          xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
+            -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+      - name: Archive reader plus unsigned and ad-hoc import round trips
+        shell: bash
+        run: |
+          dirs=("$RUNNER_TEMP"/spm/checkouts/*/Zip/minizip)
+          test "${#dirs[@]}" -eq 1 && test -f "${dirs[0]}/unzip.c"
+          export MINIZIP_DIR="${dirs[0]}"
+          export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
+          bash Tests/ArchiveIO/run.sh
+          python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
+      - name: Compile Release for generic iPhoneOS (not simulator)
+        shell: bash
+        run: |
+          args=(-project Feather.xcodeproj -scheme Feather -configuration Release
+                -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived"
+                -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile
+                DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
+          xcodebuild "${args[@]}" build
+          xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
+      - name: Validate nested signatures, entitlements and IPA with the production reader
+        run: |
+          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" product \
+            "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app" "$RUNNER_TEMP/build-settings.json" \
+            "$RUNNER_TEMP/Feather-CI-no-profile.ipa"
+          shasum -a 256 "$RUNNER_TEMP/Feather-CI-no-profile.ipa"
+      - name: Save only the checked, unprovisioned CI package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Feather-CI-no-profile
+          path: ${{ runner.temp }}/Feather-CI-no-profile.ipa
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
