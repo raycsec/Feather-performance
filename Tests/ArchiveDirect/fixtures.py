@@ -65,6 +65,7 @@ neg('type-conflict',items+[(head+'b/other',b'x',F)],2)
 with warnings.catch_warnings():
  warnings.simplefilter('ignore',UserWarning);neg('dup',items+[(head+'b',b'x',F)],2)
 neg('unsafe-link',items+[(head+'alias',b'../escape',L)],2)
+neg('readonly-dir-fallback',items+[(head+'legacydir/',b'',0o40555)],15)
 neg('links-fallback',items+[(head+'alias',b'a/b/c',L)],15)
 neg('unicode-fallback',items+[(head+'合法资源',b'x',F)],15)
 neg('foreign-extra-fallback',items+[(head+'extra',b'x',F,struct.pack('<HHB',0xcafe,1,1))],15)

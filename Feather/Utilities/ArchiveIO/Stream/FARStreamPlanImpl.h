@@ -169,11 +169,13 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
     if(global.number_entry>FAR_ENTRIES){r=FAR_LIMIT;goto end;}
     for(unsigned pass=0;pass<2;++pass){
         unz_file_info64 m;char raw[FAR_PATH],path[FAR_PATH];unsigned char extra[4096];
-        struct FARLayout layout={0};uint64_t ordinal=0,total=0;
+        struct FARLayout layout={0};uint64_t ordinal=0,total=0,cdBytes=0;
         size_t used=0,names=0;
         int rc=unzGoToFirstFile2(z,&m,raw,sizeof(raw),extra,sizeof(extra),NULL,0);
         for(;rc==UNZ_OK;rc=unzGoToNextFile2(z,&m,raw,sizeof(raw),extra,sizeof(extra),NULL,0)){
             if(++ordinal>global.number_entry){r=FAR_INVALID_ARCHIVE;goto end;}
+            cdBytes+=46u+(uint64_t)m.size_filename+m.size_file_extra+m.size_file_comment;
+            if(cdBytes>(UINT64_C(128)<<20)){r=FAR_LIMIT;goto end;}
             if(cb && cb(user,0,0)){r=FAR_CANCELLED;goto end;}
             if(!m.size_filename||m.size_filename>=FAR_PATH){r=FAR_INVALID_PATH;goto end;}
             memcpy(path,raw,m.size_filename);int kind,shape;size_t n;
@@ -201,6 +203,7 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
             node->type=kind==S_IFDIR?'D':'F';node->size=m.uncompressed_size;node->crc=(uint32_t)m.crc;
             node->mode=(uint32_t)(m.external_fa>>16)&0777;
             if(node->mode<0400)node->mode=node->type=='D'?0755:0644;
+            if(node->type=='D' && (node->mode & 0700u)!=0700u)fallback=1;
             node->mtime=dos_mtime((uint32_t)m.dosDate,p->implicitTime);
             if(node->mtime<0)fallback=1;
             if(m.size_file_extra>sizeof(extra))fallback=1;
@@ -257,7 +260,16 @@ FARResult FARReplayStream(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *
         err=sink->entry(sinkContext,node->path,node->type,node->mode,node->mtime,node->size,NULL);
         if(err){r=FAR_IO;break;}++count;
         if(node->type=='D')continue;
-        if(unzGoToFilePos64(z,&node->pos)!=UNZ_OK || unzOpenCurrentFile(z)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;break;}
+        unz_file_info64 current;
+        char currentName[FAR_PATH];int currentKind,shape;size_t currentLen;
+        if(unzGoToFilePos64(z,&node->pos)!=UNZ_OK ||
+           unzGetCurrentFileInfo64(z,&current,currentName,sizeof(currentName),NULL,0,NULL,0)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;break;}
+        r=(FARResult)classify(&current,currentName,&currentKind,&currentLen);
+        if(r==FAR_OK)r=map_layout(currentName,&currentLen,currentKind,&shape);
+        if(r!=FAR_OK)break;
+        if(strncmp(currentName,"Payload/",8)||strcmp(currentName+8,node->path)||
+           currentKind!=S_IFREG||current.uncompressed_size!=node->size||current.crc!=node->crc){r=FAR_INTEGRITY;break;}
+        if(unzOpenCurrentFile(z)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;break;}
         uint64_t sent=0;
         for(;;){
             int n=unzReadCurrentFile(z,buf,chunk);

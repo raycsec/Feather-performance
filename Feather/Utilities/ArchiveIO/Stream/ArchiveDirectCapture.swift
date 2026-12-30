@@ -47,9 +47,18 @@ extension ArchivePinnedSource {
 										   },Unmanaged.passUnretained(control).toOpaque(),&out)
 					}
 					if status==FAR_STREAM_FALLBACK{return nil}
-					if status==FAR_IO && out.sink_errno != 0{
-						throw NSError(domain:NSPOSIXErrorDomain,code:Int(out.sink_errno),
-									  userInfo:["FeatherCommitAttempted":out.commit_attempted != 0])
+					if status != FAR_OK && (out.commit_attempted != 0 || out.abort_errno != 0) {
+						// A late sync or rollback error cannot prove that no object
+						// exists. Preserve only our private recovery marker; never
+						// remove a pre-existing UUID on the basis of this error.
+						let posix = out.sink_errno != 0 ? out.sink_errno : out.abort_errno
+						throw NSError(domain: posix != 0 ? NSPOSIXErrorDomain : "Feather.ArchiveIO",
+									  code: posix != 0 ? Int(posix) : Int(status.rawValue),
+									  userInfo:["FeatherCommitAttempted":out.commit_attempted != 0,
+												"FeatherCleanupUncertain":true,"FeatherAbortErrno":Int(out.abort_errno)])
+					}
+					if status==FAR_IO && out.sink_errno != 0 {
+						throw NSError(domain:NSPOSIXErrorDomain,code:Int(out.sink_errno))
 					}
 					try FeatherArchiveIO.check(status)
 					let name=withUnsafeBytes(of:&out.snapshot.app_name){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
