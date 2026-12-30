@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include "FeatherMemoryBudget.h"
+#include "Identity/ArchiveIdentityNative.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -44,6 +45,8 @@ FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, ui
 FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
                                   uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
                                   FARExtractionStats *stats, FARProgress progress, void *context);
+FARResult FARExtractPinnedIPA(int fd, const char *workspace, uint64_t reserve, unsigned workers,
+                              unsigned chunkBytes, FARProgress cb, void *context);
 FARResult FARWriteIPAWithBudget(const char *app, const char *destination, int32_t compression,
                                 uint64_t reserveBytes, unsigned chunkBytes, FARProgress progress, void *context);
 

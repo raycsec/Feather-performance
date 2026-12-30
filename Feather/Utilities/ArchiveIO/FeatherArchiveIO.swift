@@ -48,7 +48,7 @@ enum FeatherArchiveIO {
 		return Unmanaged<Transfer>.fromOpaque(context).takeUnretainedValue().tick(done, total)
 	}
 
-	private static func check(_ result: FARResult) throws {
+	static func check(_ result: FARResult) throws {
 		if result == FAR_OK { return }
 		if result == FAR_CANCELLED { throw CancellationError() }
 		let message: String

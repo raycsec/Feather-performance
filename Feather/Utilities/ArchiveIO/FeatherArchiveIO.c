@@ -106,7 +106,7 @@ static int open_parent(int root, char *path, char **leaf) {
 }
 
 static int write_all(int fd, const unsigned char *p, size_t n) {
-    if (n == FAR_BLOCK && p[0] == 0 && p[n - 1] == 0 && memcmp(p, zeros, n) == 0) {
+    if (n >= (64u << 10) && n <= FAR_BLOCK && p[0] == 0 && p[n - 1] == 0 && memcmp(p, zeros, n) == 0) {
         return lseek(fd, (off_t)n, SEEK_CUR) != (off_t)-1;
     }
     while (n) {
@@ -182,10 +182,21 @@ static void release_workers(unsigned n) {
     pthread_mutex_lock(&workersLock); occupied -= n;
     pthread_cond_broadcast(&workersAvailable); pthread_mutex_unlock(&workersLock);
 }
-static unzFile open_source(const char *source) {
-    zlib_filefunc64_def funcs; fill_fopen64_filefunc(&funcs);
-    funcs.zopendisk64_file = no_other_disk;
+#include "Identity/PinnedZipInput.h"
+static unzFile open_source(const char *source, int fd) {
+    zlib_filefunc64_def funcs;
+    if (fd >= 0) {
+        memset(&funcs,0,sizeof(funcs));
+        funcs.zopen64_file=far_fd_open; funcs.zread_file=far_fd_read; funcs.zwrite_file=far_fd_write;
+        funcs.ztell64_file=far_fd_tell; funcs.zseek64_file=far_fd_seek; funcs.zclose_file=far_fd_close;
+        funcs.zerror_file=far_fd_error; funcs.zopendisk64_file=no_other_disk;
+        return unzOpen2_64((const void *)((uintptr_t)fd + 1),&funcs);
+    }
+    fill_fopen64_filefunc(&funcs); funcs.zopendisk64_file=no_other_disk;
     return unzOpen2_64(source,&funcs);
+}
+static int source_stat(const char *source, int fd, struct stat *s) {
+    return fd >= 0 ? fstat(fd,s) : stat(source,s);
 }
 /* C progress callbacks from multiple readers are serialized. Never race
    Swift observers and never report a regression or an invented percentage. */
@@ -303,18 +314,18 @@ FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, ui
                                    FARProgress progress, void *context) {
     return FARExtractIPAWithBudget(source,workspace,maxBytes,reserveBytes,maxWorkers,FAR_BLOCK,stats,progress,context);
 }
-FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
+static FARResult extract_source(const char *source,int fd, const char *workspace, uint64_t maxBytes,
                                   uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
                                   FARExtractionStats *stats, FARProgress progress, void *context) {
     if (chunkBytes != (64u << 10) && chunkBytes != FAR_BLOCK) return FAR_LIMIT;
     if (stats) memset(stats,0,sizeof(*stats));
-    if (!source || !workspace) return FAR_IO;
+    if ((!source && fd < 0) || !workspace) return FAR_IO;
     struct stat st;
-    if (stat(source,&st) || !S_ISREG(st.st_mode)) return FAR_IO;
+    if (source_stat(source,fd,&st) || !S_ISREG(st.st_mode)) return FAR_IO;
     int root=open(workspace,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if (root<0) return sys_error();
     if (!empty_dir(root)) { close(root); return FAR_IO; }
-    unzFile zip=open_source(source);
+    unzFile zip=open_source(source,fd);
     if (!zip) { close(root); return FAR_INVALID_ARCHIVE; }
     struct FARPool pool={.block=chunkBytes,.root=root,.progress=progress,.context=context,.reserve=reserveBytes};
     if (pthread_mutex_init(&pool.lock,NULL)) { close(root);unzClose(zip);return FAR_IO; }
@@ -370,7 +381,7 @@ FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uin
     int started=0;
     pool.width=granted;
     if(granted==2){
-        lanes[1].zip=open_source(source);
+        lanes[1].zip=open_source(source,fd);
         if(lanes[1].zip) started=pthread_create(&thread,NULL,inflate_members,&lanes[1])==0;
         if(!started) pool.width=1;
     }
@@ -380,10 +391,20 @@ FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uin
     release_workers(granted);
     result=pool.error;
     struct stat end;
-    if(result==FAR_OK && (pool.done!=total || stat(source,&end) || !unchanged(st,end))) result=FAR_INTEGRITY;
+    if(result==FAR_OK && (pool.done!=total || source_stat(source,fd,&end) || !unchanged(st,end))) result=FAR_INTEGRITY;
     if(stats){stats->workerCount=pool.width;stats->workerBytes[0]=pool.bytes[0];stats->workerBytes[1]=pool.bytes[1];}
 cleanup:
     pthread_mutex_destroy(&pool.lock);unzClose(zip);close(root);return result;
+}
+FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
+                                  uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
+                                  FARExtractionStats *stats, FARProgress progress, void *context) {
+    return extract_source(source,-1,workspace,maxBytes,reserveBytes,maxWorkers,chunkBytes,stats,progress,context);
+}
+FARResult FARExtractPinnedIPA(int fd, const char *workspace, uint64_t reserve, unsigned workers,
+                              unsigned chunkBytes, FARProgress cb, void *context) {
+    if(fd<0)return FAR_IO;
+    return extract_source(NULL,fd,workspace,0,reserve,workers,chunkBytes,NULL,cb,context);
 }
 FARResult FARExtractIPA(const char *source,const char *workspace,uint64_t maxBytes,uint64_t reserveBytes,
                         FARProgress progress,void *context){
