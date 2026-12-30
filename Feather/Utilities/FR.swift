@@ -136,7 +136,15 @@ enum FR {
                     })
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Signing")
-                    try await handler.signAuthorized(profile: profile, key: key, password: password)
+                    try await handler.signAuthorized(profile: profile, key: key, password: password,
+                                                     cancelled: { cancel.isCancelled }) { finished, read, total in
+                        if finished {
+                            await jobs.progress(id, stage: TaskPhase.finishingSignature.rawValue)
+                        } else {
+                            await jobs.progress(id, stage: TaskPhase.readingMainResources.rawValue,
+                                                current: read, total: total, unit: .bytes)
+                        }
+                    }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Optimizing storage")
                     try await handler.publishSnapshot(isCancelled: { cancel.isCancelled }, progress: { done, total in

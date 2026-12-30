@@ -49,7 +49,9 @@ final class SigningHandler: NSObject {
     }
     // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
     // Do not publish a result until the signer reports successful completion.
-    func signAuthorized(profile: URL, key: URL, password: String) async throws {
+    func signAuthorized(profile: URL, key: URL, password: String,
+                        cancelled: @escaping @Sendable () -> Bool,
+                        progress: @escaping @Sendable (Bool, Int64, Int64) async -> Void) async throws {
         guard let app = _movedAppPath,
               let dict = NSDictionary(contentsOf: app.appendingPathComponent("Info.plist"))?.mutableCopy() as? NSMutableDictionary
         else { throw SigningFileHandlerError.infoPlistNotFound }
@@ -59,9 +61,22 @@ final class SigningHandler: NSObject {
         try await _modifyDict(using: dict, with: _options, to: app)
         if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
         if _options.changeLanguageFilesForCustomDisplayName, let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
-        let result = Zsign.sign(appPath: app.path, provisionPath: profile.path, p12Path: key.path,
-                                p12Password: password, adhoc: false, removeProvision: false, completion: { _ in })
-        guard result, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
+        guard !cancelled() else { throw CancellationError() }
+        // One FIFO consumer, bounded backlog. No delayed read callback may move
+        // the job back into signing after snapshotting/publication starts.
+        typealias Sample = (finished: Bool, read: Int64, total: Int64)
+        let (samples, sink) = AsyncStream<Sample>.makeStream(bufferingPolicy: .bufferingNewest(2))
+        let reporter = Task {
+            for await sample in samples { await progress(sample.finished, sample.read, sample.total) }
+        }
+        let result = zsign_standard_resources(app.path, profile.path, key.path, password,
+                                               { cancelled() },
+                                               { finished, read, total in _ = sink.yield((finished, read, total)) },
+                                               { _ in })
+        sink.finish()
+        await reporter.value
+        guard !cancelled() else { throw CancellationError() }
+        guard result == 0, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
     }
 
     func publishSnapshot(isCancelled:@escaping @Sendable ()->Bool,progress:@escaping @Sendable (Int64,Int64)->Void) async throws {

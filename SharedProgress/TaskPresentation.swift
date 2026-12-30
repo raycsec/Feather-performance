@@ -31,6 +31,7 @@ enum TaskPhase: String, Codable, Hashable {
 	case preparing = "Preparing", downloading = "Downloading", reading = "Reading"
 	case extracting = "Extracting", checking = "Checking signature", optimizing = "Optimizing storage"
 	case saving = "Saving", copying = "Preparing signing copy", signing = "Signing"
+	case readingMainResources = "Reading main bundle resources", finishingSignature = "Finishing signature"
 	case packaging = "Packaging", exporting = "Exporting", waiting = "Waiting for confirmation"
 	case sendingManifest = "Sending manifest", sendingPackage = "Sending package", installing = "Installing"
 	case handedOff = "Handed to system", completed = "Completed"
