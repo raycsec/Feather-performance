@@ -9,5 +9,5 @@ else
 	set --
 fi
 swiftc "$@" Feather/Backend/Operations/JobLedger.swift SharedProgress/TaskPresentation.swift \
-	Feather/Views/Jobs/JobPresentation.swift Tests/Activity/main.swift -o "$tmp/test"
+	Feather/Views/Jobs/JobPresentation.swift Feather/Views/Jobs/JobPace.swift Tests/Activity/main.swift -o "$tmp/test"
 "$tmp/test"

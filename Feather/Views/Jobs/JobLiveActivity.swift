@@ -80,7 +80,7 @@ final class JobLiveActivity {
 		}
 		guard !suppressed, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
-		let state = job.publicState(activeCount: eligible.count)
+		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: eligible.count)
 		let now = ProcessInfo.processInfo.systemUptime
 		if let activity {
 			guard lastState != state || primaryID != job.id else { return }
@@ -100,7 +100,7 @@ final class JobLiveActivity {
 			}
 			wake?.cancel(); wake = nil
 			if #available(iOS 16.2, *) {
-				await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(120)))
+				await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(state.estimate == nil ? 120 : 12)))
 			} else {
 				await activity.update(using: state)
 			}
@@ -108,7 +108,7 @@ final class JobLiveActivity {
 			guard UIApplication.shared.applicationState == .active, deniedID != job.id else { return }
 			do {
 				if #available(iOS 16.2, *) {
-					activity = try Live.request(attributes: FeatherTaskAttributes(), content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(120)), pushType: nil)
+					activity = try Live.request(attributes: FeatherTaskAttributes(), content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(state.estimate == nil ? 120 : 12)), pushType: nil)
 				} else {
 					activity = try Live.request(attributes: FeatherTaskAttributes(), contentState: state, pushType: nil)
 				}

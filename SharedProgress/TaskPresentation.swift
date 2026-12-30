@@ -27,6 +27,7 @@ enum TaskOperation: String, Codable, Hashable {
 }
 
 enum TaskPhase: String, Codable, Hashable {
+	case waitingForSlot = "Waiting for a slot"
 	case preparing = "Preparing", downloading = "Downloading", reading = "Reading"
 	case extracting = "Extracting", checking = "Checking signature", optimizing = "Optimizing storage"
 	case saving = "Saving", copying = "Preparing signing copy", signing = "Signing"
@@ -48,13 +49,59 @@ enum TaskWords {
 	}
 }
 
+struct PublicTaskEstimate: Codable, Hashable {
+	let unitsPerSecond: Double
+	let remainingSeconds: Double
+}
+
+extension TaskWords {
+	static func format(_ key: String, _ value: String) -> String {
+		String(format: text(key), value)
+	}
+
+	static func duration(_ interval: TimeInterval) -> String {
+		guard interval.isFinite, interval < Double(Int64.max) else { return "—" }
+		let seconds = Int64(max(0, interval))
+		if seconds >= 3600 { return String(format: "%lld:%02lld:%02lld", seconds / 3600, (seconds / 60) % 60, seconds % 60) }
+		return String(format: "%lld:%02lld", seconds / 60, seconds % 60)
+	}
+}
+
 struct PublicTaskState: Codable, Hashable {
 	let operation: TaskOperation
+	let startedAt: Date
 	let phase: TaskPhase?
 	let unit: TaskCountUnit
 	let current: Int64?
 	let total: Int64?
 	let activeCount: Int
+	var estimate: PublicTaskEstimate?
+
+	var exactMeasurement: String? {
+		guard unit == .bytes, let current, current >= 0 else { return measurement }
+		let counts = total.flatMap { $0 >= current && $0 > 0 ? "\(current.formatted()) / \($0.formatted())" : nil } ?? current.formatted()
+		return TaskWords.format("%@ bytes", counts)
+	}
+
+	var sampleSpeed: String? {
+		guard let rate = estimate?.unitsPerSecond, rate.isFinite, rate > 0 else { return nil }
+		switch unit {
+		case .bytes:
+			let n = rate.rounded()
+			let bytes = n >= Double(Int64.max) ? Int64.max : Int64(n)
+			return TaskWords.format("%@/s", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))
+		case .items:
+			return TaskWords.format("%@ items/s", rate.formatted(.number.precision(.fractionLength(1))))
+		case .percent:
+			guard let total, total > 0 else { return nil }
+			return TaskWords.format("%@/s", TaskWords.percent(rate / Double(total)))
+		}
+	}
+
+	var sampleETA: String? {
+		guard let eta = estimate?.remainingSeconds, eta.isFinite, eta > 0 else { return nil }
+		return TaskWords.format("Est. stage left %@", TaskWords.duration(eta.rounded(.up)))
+	}
 
 	var heading: String { phase.map { TaskWords.text($0.rawValue) } ?? operation.title }
 

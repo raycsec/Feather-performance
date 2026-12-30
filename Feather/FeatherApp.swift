@@ -148,6 +148,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		_createPipeline()
 		_createDocumentsDirectories()
 		JobCenter.shared.bootstrap()
+		JobPaceStore.shared.start()
 		#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
 		if #available(iOS 16.1, *) { JobLiveActivity.shared.start() }
 		#endif

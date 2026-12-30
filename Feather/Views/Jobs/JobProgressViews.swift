@@ -15,7 +15,7 @@ private struct JobBanner: View {
 
 	var body: some View {
 		let active = center.jobs.filter { $0.status == .running }
-		Group {
+		VStack(spacing: 0) {
 			if let primary = active.last {
 				let state = primary.publicState(activeCount: active.count)
 				Button {
@@ -32,13 +32,14 @@ private struct JobBanner: View {
 									.accessibilityLabel(state.additionalCountLabel ?? "")
 							}
 							Spacer(minLength: 0)
-							Text(verbatim: state.percent ?? state.measurement ?? TaskWords.text("In progress"))
+							Text(verbatim: state.percent ?? TaskWords.text("In progress"))
 								.font(.caption).monospacedDigit().lineLimit(2)
 							Image(systemName: "chevron.down")
 								.font(.caption2).accessibilityHidden(true)
 						}
 						.font(.subheadline.weight(.medium))
 						JobBar(state: state)
+						JobTimingView(job: primary, compact: true)
 					}
 					.padding(.horizontal)
 					.padding(.vertical, 5)
@@ -64,7 +65,7 @@ private struct JobBanner: View {
 	}
 }
 
-private struct JobBar: View {
+struct JobBar: View {
 	let state: PublicTaskState
 
 	var body: some View {
@@ -122,9 +123,9 @@ struct JobHistoryView: View {
 			.foregroundStyle(.secondary)
 			if job.status == .running {
 				JobBar(state: state)
-				if let measurement = state.measurement {
-					Text(verbatim: measurement).font(.caption).foregroundStyle(.secondary)
-				}
+			}
+			if job.status != .interrupted {
+				JobTimingView(job: job)
 			}
 			if let detail = job.detail, !detail.isEmpty {
 				Text(verbatim: detail).font(.footnote)

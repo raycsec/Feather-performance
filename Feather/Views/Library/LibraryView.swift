@@ -191,7 +191,7 @@ struct LibraryView: View {
 			.sheet(item: $_selectedInstallAppPresenting) { app in
 				InstallPreviewView(app: app.base, isSharing: app.archive)
 					.showingJobProgress()
-					.presentationDetents([.height(265), .large])
+					.presentationDetents([.medium, .large])
 					.presentationDragIndicator(.visible)
 			}
 			.fullScreenCover(item: $_selectedSigningAppPresenting) { app in

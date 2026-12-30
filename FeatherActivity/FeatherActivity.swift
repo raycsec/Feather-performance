@@ -94,8 +94,24 @@ private struct TaskDetails: View {
 					ProgressView().progressViewStyle(.linear)
 						.accessibilityLabel(TaskWords.text("In progress"))
 				}
-				if let measurement = state.measurement {
-					Text(verbatim: measurement).font(.caption).foregroundStyle(.secondary)
+				HStack {
+					if let measurement = state.measurement { Text(verbatim: measurement) }
+					Spacer(minLength: 4)
+					if state.startedAt < Date.distantFuture {
+						Label {
+							Text(timerInterval: state.startedAt...Date.distantFuture, countsDown: false)
+								.monospacedDigit()
+						} icon: {
+							Image(systemName: "clock")
+						}
+						.accessibilityLabel(Text(verbatim: TaskWords.text("Time elapsed")))
+						.accessibilityValue(Text(state.startedAt, style: .timer))
+					}
+				}
+				.font(.caption).foregroundStyle(.secondary)
+				if let speed = state.sampleSpeed, let eta = state.sampleETA {
+					Text(verbatim: TaskWords.format("Last sample: %@", speed + " · " + eta))
+						.font(.caption2).foregroundStyle(.secondary)
 				}
 			}
 		}

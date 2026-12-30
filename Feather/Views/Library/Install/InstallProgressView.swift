@@ -10,13 +10,40 @@ import IDeviceSwift
 
 struct InstallProgressView: View {
 	var app: AppInfoPresentable
-	@ObservedObject var viewModel: InstallerStatusViewModel
+
+	let jobID: UUID
+	@ObservedObject private var center = JobCenter.shared
+
+	init(app: AppInfoPresentable, viewModel _: InstallerStatusViewModel, jobID: UUID) {
+		self.app = app
+		self.jobID = jobID
+	}
 
 	var body: some View {
-		// The global task banner is the sole measured progress indicator. A
-		// stage-weighted pie on this icon could imply invented install progress.
-		FRAppIconView(app: app)
-			.frame(width: 54, height: 54)
-			.accessibilityHidden(true)
+		HStack(alignment: .top, spacing: 12) {
+			FRAppIconView(app: app)
+				.frame(width: 40, height: 40)
+				.accessibilityHidden(true)
+			if let job = center.jobs.first(where: { $0.id == jobID }) {
+				let state = job.publicState(activeCount: 1)
+				VStack(alignment: .leading, spacing: 5) {
+					HStack {
+						Text(verbatim: state.heading)
+						Spacer()
+						if let percent = state.percent, job.status == .running {
+							Text(verbatim: percent).monospacedDigit()
+						}
+					}
+					.font(.subheadline.weight(.medium))
+					if job.status == .running { JobBar(state: state) }
+					if job.status != .interrupted { JobTimingView(job: job) }
+					if let detail = job.detail { Text(verbatim: detail).font(.caption) }
+				}
+			} else {
+				Text(verbatim: TaskWords.text("Preparing")).foregroundStyle(.secondary)
+			}
+		}
+		.padding(.horizontal)
+		.accessibilityElement(children: .combine)
 	}
 }

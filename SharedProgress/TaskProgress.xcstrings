@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ bytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 字节"
+          }
+        }
+      }
+    },
     "%@ items": {
       "extractionState": "manual",
       "localizations": {
@@ -8,6 +19,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 项"
+          }
+        }
+      }
+    },
+    "%@ items/s": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 项/秒"
+          }
+        }
+      }
+    },
+    "%@/s": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/秒"
           }
         }
       }
@@ -144,6 +177,28 @@
         }
       }
     },
+    "Elapsed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用时 %@"
+          }
+        }
+      }
+    },
+    "Est. stage left %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本阶段预计剩余 %@"
+          }
+        }
+      }
+    },
     "Export": {
       "extractionState": "manual",
       "localizations": {
@@ -250,6 +305,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "已中断"
+          }
+        }
+      }
+    },
+    "Last sample: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次采样：%@"
           }
         }
       }
@@ -397,6 +463,28 @@
         }
       }
     },
+    "Stage %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本阶段用时 %@"
+          }
+        }
+      }
+    },
+    "Stage estimate unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本阶段暂无可靠时间估算"
+          }
+        }
+      }
+    },
     "Task history could not be saved or loaded.": {
       "extractionState": "manual",
       "localizations": {
@@ -415,6 +503,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务"
+          }
+        }
+      }
+    },
+    "Time elapsed": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用时"
+          }
+        }
+      }
+    },
+    "Waiting for a slot": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在排队"
           }
         }
       }

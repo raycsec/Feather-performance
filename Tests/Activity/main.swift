@@ -34,3 +34,27 @@ job.status = .succeeded
 job.stage = "Handed to system"
 precondition(job.publicState(activeCount: 0).phase == .handedOff)
 print("PASS: task presentation, stage measurement, terminal state and lock-screen redaction")
+
+var transfer = record("Downloading", 0, 200)
+var window = JobPaceWindow(job: transfer)
+for sample in 0...3 {
+	transfer.current = Int64(sample * 10)
+	window.record(transfer, at: Double(sample))
+	if sample < 3 { precondition(window.estimate(for: transfer, at: Double(sample)) == nil) }
+}
+precondition(window.estimate(for: transfer, at: 3)?.unitsPerSecond == 10)
+precondition(window.estimate(for: transfer, at: 3)?.remainingSeconds == 17)
+precondition(window.estimate(for: transfer, at: 9) == nil, "Stalled measurements must expire")
+transfer.current = 99
+window.record(transfer, at: 4)
+precondition(window.estimate(for: transfer, at: 4) == nil, "Do not extrapolate bursty data")
+transfer.stage = "Extracting"
+window.record(transfer, at: 4.1)
+precondition(window.estimate(for: transfer, at: 4.1) == nil, "Never forecast a new stage from an old rate")
+transfer.total = nil
+for n in 1...6 {
+	transfer.current = Int64(100 + n)
+	window.record(transfer, at: Double(5 + n))
+}
+precondition(window.estimate(for: transfer, at: 11) == nil, "Unknown total is not a phase estimate")
+print("PASS: pace warmup, measured units/second, phase ETA, bursts, stall and reset")
