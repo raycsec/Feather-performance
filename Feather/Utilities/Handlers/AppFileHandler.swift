@@ -60,6 +60,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
                        examiningProjection: @escaping @Sendable () async -> Void) async throws -> Bool {
         guard let id = UUID(uuidString: _uuid) else { throw ImportInspection.Failure.invalidPayload }
         try LibraryPayload.reserveCapture(id)
+        var owned = false
         do {
             guard let info = try await source.captureDirect(store: BundleSnapshots.shared.root, version: id,
                                                              encoding: BundleSnapshotEncodingPolicy.effectiveValue,
@@ -68,6 +69,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
                 LibraryPayload.published(id)
                 return false
             }
+            owned = true
             if cancelled() { throw CancellationError() }
             await examiningProjection()
             let view = try await LibraryPayload.publishSnapshotProjection(id: id, appName: info.appName,
@@ -82,7 +84,8 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
             try await LibraryPayload.abort(id)
             return false
         } catch {
-            try? await LibraryPayload.abort(id) // failed cleanup leaves the owned write-ahead marker intact
+            if owned { try? await LibraryPayload.abort(id) }
+            else { LibraryPayload.preserveUnownedFailure(id, error: error) }
             throw error
         }
     }

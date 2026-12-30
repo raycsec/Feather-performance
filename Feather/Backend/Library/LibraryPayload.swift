@@ -28,12 +28,32 @@ enum LibraryPayload {
         let marker = directory("pending", id)
         try LibraryWriteMarker.reserve(marker)
         do {
-            guard !(try LibraryWriteMarker.exists(projection(id))), !(try BundleSnapshots.shared.versionExistsForWrite(id))
+            guard !(try LibraryWriteMarker.exists(directory("unconfirmed", id))), !(try LibraryWriteMarker.exists(projection(id))),
+                  !(try BundleSnapshots.shared.versionExistsForWrite(id))
             else { throw Problem.collision }
         } catch {
             try? FileManager.default.removeItem(at: marker)
             throw error
         }
+    }
+    /// On a negative/uncertain native result, do not remove a version that the
+    /// caller never received ownership of. A separate quarantine marker is never
+    /// interpreted by launch-time cleanup as permission to erase an existing version.
+    static func preserveUnownedFailure(_ id: UUID, error: Error) {
+        let ns = error as NSError
+        if ns.domain == NSPOSIXErrorDomain && ns.code == Int(EEXIST) {
+            published(id)
+            return
+        }
+        if (try? BundleSnapshots.shared.versionExistsForWrite(id)) == false {
+            published(id)
+            return
+        }
+        let source = directory("pending", id), uncertain = directory("unconfirmed", id)
+        do {
+            try FileManager.default.createDirectory(at: uncertain.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try FileManager.default.moveItem(at: source, to: uncertain)
+        } catch { /* Keep original evidence. Never erase a version to repair a bookkeeping error. */ }
     }
     static func published(_ id: UUID) { try? FileManager.default.removeItem(at: directory("pending",id)) }
     static func abort(_ id: UUID) async throws {
@@ -46,15 +66,15 @@ enum LibraryPayload {
     static func capture(_ source: URL, id: UUID, signatureHint: Bool, cancelled: @escaping @Sendable ()->Bool,
                         progress: @escaping @Sendable (Int64,Int64)->Void) async throws -> String {
         try reserveCapture(id)
+        var owned = false
         do {
             let stats = try await BundleSnapshots.shared.capture(app:source,version:id,cancelled:cancelled,progress:progress)
+            owned = true
             if cancelled() { throw CancellationError() }
             try publishProjection(source, id:id, signatureHint:signatureHint)
             return stats.manifestSHA256
         } catch {
-            // A failure after a final rename can have an uncertain commit outcome.
-            // We own this UUID; reconcile it, and keep the marker if cleanup itself fails.
-            try? await abort(id)
+            if owned { try? await abort(id) } else { preserveUnownedFailure(id, error: error) }
             throw error
         }
     }
