@@ -14,7 +14,8 @@ extension JobRecord {
 		let phase: TaskPhase?
 		switch status {
 		case .running: phase = TaskPhase(rawValue: stage)
-		case .succeeded: phase = stage == TaskPhase.handedOff.rawValue ? .handedOff : .completed
+		case .succeeded: phase = .completed
+		case .handedOff: phase = .handedOff
 		case .failed: phase = .failed
 		case .cancelled: phase = .cancelled
 		case .interrupted: phase = .interrupted

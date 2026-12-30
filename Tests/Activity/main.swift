@@ -30,8 +30,8 @@ for (status, phase): (JobStatus, TaskPhase) in [(.succeeded, .completed), (.fail
 	job.status = status
 	precondition(job.publicState(activeCount: 0).phase == phase)
 }
-job.status = .succeeded
-job.stage = "Handed to system"
+job.status = .handedOff
+job.stage = "Sending package"
 precondition(job.publicState(activeCount: 0).phase == .handedOff)
 print("PASS: task presentation, stage measurement, terminal state and lock-screen redaction")
 
