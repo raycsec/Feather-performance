@@ -66,7 +66,7 @@ import Nuke
             leases:WorkspaceUseLease.active,staleBefore:jobs.staleWorkspaceCutoff,sharedBefore:jobs.abandonedSharedWorkspaceCutoff).measure()
     }
     private func refresh()async {
-        images=imageCache?.totalSize;http=URLCache.shared.currentDiskUsage;httpLimit=URLCache.shared.diskCapacity
+        images=await PrivateImageCacheMeter.size();http=URLCache.shared.currentDiskUsage;httpLimit=URLCache.shared.diskCapacity
         let scan=try? await survey();workEstimate=scan?[.staleWork].allocated
     }
     private func prepare(_ category:Category) {
@@ -76,7 +76,7 @@ import Nuke
             notice=nil;lastChange=nil;lastVolume=nil;candidateCount=nil
             do {
                 switch category {
-                case .images:estimate=imageCache.map{UInt64(max(0,$0.totalSize))}
+                case .images:estimate=await PrivateImageCacheMeter.size().map{UInt64(max(0,$0))}
                 case .http:estimate=UInt64(max(0,URLCache.shared.currentDiskUsage))
                 case .work:let scan=try await survey();guard !scan[.recentWork].partial && !scan[.staleWork].partial else {throw LegacyIssue.unavailable};estimate=scan[.staleWork].allocated;candidateCount=UInt64(scan.observedStale)
                 case .orphans:let preview=try await BundleSnapshots.shared.garbagePreview();estimate=preview.allocatedBytes;candidateCount=preview.count
@@ -94,9 +94,9 @@ import Nuke
             switch category {
             case .images:
                 guard let provider=imageCache else{throw LegacyIssue.unavailable}
-                before=UInt64(max(0,provider.totalSize));provider.removeAll()
+                before=await PrivateImageCacheMeter.size().map{UInt64(max(0,$0))};provider.removeAll()
                 // An asynchronous provider is not observed as zero until it says so.
-                try? await Task.sleep(nanoseconds:300_000_000);after=UInt64(max(0,provider.totalSize))
+                try? await Task.sleep(nanoseconds:300_000_000);after=await PrivateImageCacheMeter.size().map{UInt64(max(0,$0))}
             case .http:
                 before=UInt64(max(0,URLCache.shared.currentDiskUsage));ResponseCacheCleanup.clear(.shared)
                 after=UInt64(max(0,URLCache.shared.currentDiskUsage))

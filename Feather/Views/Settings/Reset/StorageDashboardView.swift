@@ -182,7 +182,7 @@ private struct SpaceSlice: Identifiable {
 		} else { snapshotsLogical = nil; signedDelta = nil; latestDelta = nil; latestStored = nil; coverage = nil }
 		let logs = await JobDiagnostics.shared.summary()
 		logBytes = logs.available ? UInt64(max(0,logs.usedBytes)) : nil; logFiles = logs.available ? logs.files : nil
-		networkReported = (ImagePipeline.shared.configuration.dataCache as? DataCache)?.totalSize
+		networkReported = await PrivateImageCacheMeter.size()
 		lastScan = Date()
 	}
 }
