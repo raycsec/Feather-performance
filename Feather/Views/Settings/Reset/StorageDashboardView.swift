@@ -101,6 +101,7 @@ private struct SpaceSlice: Identifiable {
 			Section("Storage details") {
 				detail("Legacy imported bundles", .oldImports)
 				detail("Legacy signed bundles", .oldSigned)
+				NavigationLink("Review legacy library migration",destination:LegacyMigrationView())
 				detail("Saved IPA archives", .exports)
 				detail("Private metadata and library projections", .metadata)
 				detail("Protected credential files", .credentials)

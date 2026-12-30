@@ -56,6 +56,34 @@ private func refuse(_ f:()async throws->Void)async throws{do{try await f()}catch
         try fm.removeItem(at:escape)
         try fm.createDirectory(at:v.appendingPathComponent("Second.app"),withIntermediateDirectories:false)
         try await refuse{_=try LegacyLibraryAnchor(anchor:docs,components:["Signed",id.uuidString],strict:false)}
+        try fm.removeItem(at:v.appendingPathComponent("Second.app"))
+        let views=t.appendingPathComponent("private-views"), adoptionStore=t.appendingPathComponent("adopted")
+        let marker=views.appendingPathComponent("migration/"+id.uuidString), projection=views.appendingPathComponent("views/"+id.uuidString)
+        var publishFails=true,dbPresent=true
+        func adopt()async throws {
+            try await LegacyAdoption.perform(id:id,signed:true,identifier:"org.fixture.owned",documents:docs,views:views,store:adoptionStore,policy:0,checkRow:{
+                guard dbPresent else {throw LegacyIssue.inconsistent}
+            },versionExists:{
+                var stats=FSSnapshotStats();let r=fs_snapshot(Int32(FS_EXISTS),adoptionStore.path,id.uuidString.lowercased(),nil,nil,nil,nil,&stats)
+                if r==ENOENT{return false};guard r==0 else{throw LegacyIssue.inconsistent};return true
+            },readInfo:{
+                let available=t.appendingPathComponent(UUID().uuidString);try fm.createDirectory(at:available,withIntermediateDirectories:false)
+                defer{try? fm.removeItem(at:available)}
+                let data=try await LegacySnapshotIO.operate(store:adoptionStore,id:id,into:available)
+                return try Data(contentsOf:available.appendingPathComponent(data.name+"/Info.plist"))
+            },publish:{r in
+                guard !publishFails else{throw CancellationError()}
+                let out=projection.appendingPathComponent(r.name);try fm.createDirectory(at:out,withIntermediateDirectories:true)
+                try infoBytes.write(to:out.appendingPathComponent("Info.plist"))
+            },progress:{_,_ in})
+        }
+        dbPresent=false;try await refuse{try await adopt()};try check(!fm.fileExists(atPath:marker.path),"no DB authority => no marker")
+        dbPresent=true;try await refuse{try await adopt()};try check(fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:file.path),"interruption after CAS commit preserves original and separate marker")
+        publishFails=false;try await adopt()
+        try check(!fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:projection.path) && (try Data(contentsOf:file))==signed,"resumed version publishes without deleting or mutating source")
+        let before=try fm.attributesOfItem(atPath:projection.path)[.systemFileNumber] as? NSNumber
+        try await adopt();let after=try fm.attributesOfItem(atPath:projection.path)[.systemFileNumber] as? NSNumber
+        try check(before==after,"already committed version not overwritten")
         let relocated=docs.appendingPathComponent("Actual");try fm.moveItem(at:docs.appendingPathComponent("Signed"),to:relocated)
         try fm.createSymbolicLink(at:docs.appendingPathComponent("Signed"),withDestinationURL:relocated)
         try await refuse{try src.verify()};try await refuse{_=try LegacyLibraryAnchor(anchor:docs,components:["Signed",id.uuidString],strict:false)}

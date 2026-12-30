@@ -44,7 +44,7 @@ final class LegacyLibraryAnchor: @unchecked Sendable {
         }
     }
     /// Only fixed caller-selected anchors/components, not an external URL or a name from a receipt.
-    init(anchor: URL, components parts: [String], strict: Bool) throws {
+    init(anchor: URL, components parts: [String], strict: Bool, privateProjectionEvidence:Bool=false) throws {
         let root = open(anchor.path, Self.flags)
         guard root >= 0 else { throw LegacyIssue.unavailable }
         var opened=[root], path=anchor
@@ -57,7 +57,7 @@ final class LegacyLibraryAnchor: @unchecked Sendable {
                 opened.append(f);path.appendPathComponent(n,isDirectory:true)
             }
             let version=opened[opened.count-1]
-            var match:(String,stat)?, entries=0
+            var match:(String,stat)?, entries=0,seenCandidate=false,seenEvidence=false
             try Self.names(version) { n in
                 entries+=1; guard entries<=128 else { throw LegacyIssue.unsafe }
                 var s=stat()
@@ -66,14 +66,29 @@ final class LegacyLibraryAnchor: @unchecked Sendable {
                     guard match==nil,n.utf8.count>4,s.st_mode & mode_t(S_IFMT)==mode_t(S_IFDIR) else { throw LegacyIssue.unsafe }
                     match=(n,s)
                 } else if strict {
-                    guard n=="Feather-signature-candidate-v1", s.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG),
-                          s.st_nlink==1,s.st_size==1 else { throw LegacyIssue.unsafe }
+                    guard s.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG),s.st_nlink==1,s.st_size==1 else {throw LegacyIssue.unsafe}
+                    if n=="Feather-signature-candidate-v1" {guard !seenEvidence else{throw LegacyIssue.unsafe};seenCandidate=true}
+                    else if privateProjectionEvidence && n=="Feather-signature-evidence-v1" && !seenCandidate {
+                        var byte:UInt8=0;let h=openat(version,n,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC)
+                        guard h>=0 else {throw LegacyIssue.unsafe};defer{_=close(h)}
+                        guard read(h,&byte,1)==1,(2...4).contains(byte) else{throw LegacyIssue.unsafe};seenEvidence=true
+                    } else {throw LegacyIssue.unsafe}
                 }
             }
             guard let match else { throw LegacyIssue.unsafe }
             self.fd=version; name=match.0; appStatus=match.1; hierarchy=opened; components=parts
             url=path.appendingPathComponent(match.0,isDirectory:true)
         } catch { for f in opened.reversed(){_=close(f)}; throw error }
+    }
+    func readInfo() throws -> Data {
+        let app=openat(fd,name,Self.flags);guard app>=0 else {throw LegacyIssue.changed};defer{_=close(app)}
+        var a=stat();guard fstat(app,&a)==0,a.st_dev==appStatus.st_dev,a.st_ino==appStatus.st_ino else {throw LegacyIssue.changed}
+        let info=openat(app,"Info.plist",O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC)
+        guard info>=0 else {throw LegacyIssue.unsafe};let h=FileHandle(fileDescriptor:info,closeOnDealloc:true)
+        var s=stat()
+        guard fstat(info,&s)==0,s.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG),s.st_nlink==1,
+              s.st_size>0,s.st_size<=4<<20,let data=try h.read(upToCount:Int(s.st_size)+1),data.count==Int(s.st_size) else {throw LegacyIssue.unsafe}
+        return data
     }
     func verify() throws {
         for (i,n) in components.enumerated() {

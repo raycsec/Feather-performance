@@ -122,6 +122,7 @@ struct StorageFootprintScan {
 			let v = openat(c, version, Self.flags)
 			guard v >= 0 else { if errno != ENOENT { incomplete(.metadata) }; return }
 			defer { _ = close(v) }
+			try descend(v,"catalog-v1",region:.metadata)
 			for name in ["manifest", "seal", "summary"] {
 				var s = stat()
 				if fstatat(v, name, &s, AT_SYMLINK_NOFOLLOW) == 0, s.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG) {
