@@ -52,3 +52,7 @@
 - [ef1f702 的 Apple 实际结果](https://github.com/raycsec/Feather-performance/actions/runs/52817192832/job/163495271792)：项目依赖解析成功，真正的 iPhoneOS 编译报告三个 SwiftUI 源位置的问题（两页的多变量 `@State`、诊断 ViewBuilder 内的 Void 表达式），未生成可验收产品。独立 Mac 测试中，真实收件箱 HTTP/跨进程回归现已通过；剩余一个失败的宿主测试来自严格 POSIX 头命名空间遮住 Darwin 原生 `O_NOFOLLOW`。修复方向是显式请求 Darwin 命名空间并强制真正的安全标志非零，不能去掉 no-follow。下一次冻结运行仍需核验整套，不沿用旧包。
 
 - [d56beca 的 Mac 运行](https://github.com/raycsec/Feather-performance/actions/runs/52820847672/job/163508159189)：真正 arm64 iPhoneOS Release 已编译成功；所有独立 Darwin/签名结构/ZIP 往返测试完成。单独临时 ad-hoc 试验副本进入最后架构核验时，Apple `lipo -verify_arch` 将放在参数尾部的可执行文件路径误当架构名而退出，并非架构已被判不合格。将文件放在操作参数前并用实际自建 arm64 正例、x86_64 缺失负例保护；真正 unsigned 输出也用同一正确检查。上次未上传未经完整验证的产品。
+
+### 同源模拟器补验（设备 IPA 不变）
+- 原 ARM 模拟器作业两次均未取得托管机器：第一次与仅重试该作业的第二次都为零步骤，GitHub 明确注明 arm64 capacity。没有把排队、取消或 Linux 测试记作 ARM UI 通过。
+- 另发起[标准 Intel 模拟器补充作业](https://github.com/raycsec/Feather-performance/actions/runs/52837457268)。验证配置来自 `4136e1f`，应用、项目、两个 XCTest、原始设备 IPA 与源 SHA 仍严格固定 `0712d37`，仅读取该已核验的公开 artifact ID 18274206600。该作业只构建模拟器应用，不重新产出或签名设备包；若成功，只上传四张约定的合成截图和验证报告。是否通过以该独立作业实际结论为准。
