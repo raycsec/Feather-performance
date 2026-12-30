@@ -54,8 +54,9 @@ struct BundleSnapshots: Sendable {
         let result = try await run(Int32(FS_RESTORE), version, directory, cancelled, progress)
         return directory.appendingPathComponent(result.appName, isDirectory: true)
     }
-    func validate(version: UUID, cancelled: @escaping Cancel = { false }) async throws -> String {
-        try await run(Int32(FS_VALIDATE), version, nil, cancelled, { _, _ in }).manifestSHA256
+    func validate(version: UUID, cancelled: @escaping Cancel = { false },
+                  progress: @escaping Progress = { _, _ in }) async throws -> String {
+        try await run(Int32(FS_VALIDATE), version, nil, cancelled, progress).manifestSHA256
     }
     func removeVersion(_ id: UUID) async throws {
         _ = try await run(Int32(FS_DELETE), id, nil, { false }, { _, _ in })

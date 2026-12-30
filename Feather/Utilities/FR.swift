@@ -44,26 +44,32 @@ enum FR {
             var failure: Error?, ownsSlot = false
             var returnedID = handler.libraryID
             var reservation: ArchiveImportReservation?
+            var readingGate: ByteSampleGate?
             do {
                 try await jobs.acquire(id, resource: .io); ownsSlot = true
                 try await jobs.checkRunning(id)
                 await jobs.progress(id, stage: "Reading")
-                let decision = try await ArchiveImportIndex.shared.resolve(source: ipa, hashProgress: { completed, total in
-                    Task { @MainActor in jobs.progress(id, stage: "Reading", current: completed, total: total, unit: .bytes) }
-                }, isCancelled: { signal.isCancelled }, validate: { receipt in
+                let reading = await jobs.byteGate(id, stage: .reading)
+                readingGate = reading
+                let decision = try await ArchiveImportIndex.shared.resolve(source: ipa, hashProgress: { reading.offer($0, $1) },
+                                                                         isCancelled: { signal.isCancelled }, validate: { receipt in
+                    await reading.finish()
                     guard await MainActor.run(body: { (try? LibraryPayload.exists("Imported", receipt.versionID, storage: .shared)) == true }),
                           LibraryPayload.hasProjection(receipt.versionID),
                           BundleSnapshots.shared.hasVersion(receipt.versionID) else { return false }
                     // A receipt is an optimization hint. Reuse only after the private
                     // manifest and every referenced object validate against the current bytes.
-                    let verified = try await BundleSnapshots.shared.validate(version: receipt.versionID, cancelled: { signal.isCancelled })
+                    let verified = try await jobs.measuringBytes(id, stage: .verifyingLibrary) { samples in
+                        try await BundleSnapshots.shared.validate(version: receipt.versionID, cancelled: { signal.isCancelled },
+                                                                  progress: { samples.offer($0, $1) })
+                    }
                     return verified == receipt.manifestSHA256
                 }, extract: { pinned in
+                    await reading.finish()
                     try await handler.copy()
-                    await jobs.progress(id, stage: "Extracting")
-                    try await handler.extract(source: pinned, progress: { n, total in
-                        Task { @MainActor in jobs.progress(id, stage: "Extracting", current:n, total:total, unit:.bytes) }
-                    }, isCancelled: { signal.isCancelled })
+                    try await jobs.measuringBytes(id, stage: .extracting) { samples in
+                        try await handler.extract(source: pinned, progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled })
+                    }
                 })
                 switch decision {
                 case .reused(let receipt): returnedID = receipt.versionID.uuidString
@@ -71,9 +77,9 @@ enum FR {
                     reservation = locked
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Checking signature")
-                    try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { n, total in
-                        Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current:n, total:total, unit:.bytes) }
-                    })
+                    try await jobs.measuringBytes(id, stage: .optimizing, announce: false) { samples in
+                        try await handler.prepareForPublication(isCancelled: { signal.isCancelled }, progress: { samples.offer($0, $1) })
+                    }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Saving")
                     await jobs.setCancellation(id,handler:nil)
@@ -85,6 +91,7 @@ enum FR {
                     }
                 }
             } catch { failure = error }
+            await readingGate?.finish()
             reservation?.close()
             try? await handler.clean()
             if ownsSlot { await jobs.release(id) }
@@ -130,10 +137,10 @@ enum FR {
                 do {
                     try await jobs.acquire(id, resource: .sign); ownsSlot = true
                     try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Preparing signing copy")
-                    try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },progress:{ n,total in
-                        Task { @MainActor in jobs.progress(id,stage:"Preparing signing copy",current:n,total:total,unit:.bytes) }
-                    })
+                    try await jobs.measuringBytes(id, stage: .copying) { samples in
+                        try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },
+                                                           progress:{ samples.offer($0, $1) })
+                    }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Signing")
                     try await handler.signAuthorized(profile: profile, key: key, password: password,
@@ -146,10 +153,9 @@ enum FR {
                         }
                     }
                     try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Optimizing storage")
-                    try await handler.publishSnapshot(isCancelled: { cancel.isCancelled }, progress: { done, total in
-                        Task { @MainActor in jobs.progress(id, stage: "Optimizing storage", current: done, total: total, unit: .bytes) }
-                    })
+                    try await jobs.measuringBytes(id, stage: .optimizing) { samples in
+                        try await handler.publishSnapshot(isCancelled: { cancel.isCancelled }, progress: { samples.offer($0, $1) })
+                    }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Saving")
                     await jobs.setCancellation(id, handler: nil)

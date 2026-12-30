@@ -1,6 +1,10 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Verifying stored data": {
+      "extractionState": "manual",
+      "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在核对已存储的数据" } } }
+    },
     "%@ bytes": {
       "extractionState": "manual",
       "localizations": {

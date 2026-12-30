@@ -92,10 +92,9 @@ final class InstallSession: ObservableObject {
             archive = staging
             try await take(.io)
             try jobs.checkRunning(id)
-            jobs.progress(id, stage: "Packaging")
-            let package = try await staging.archive(progress: { written, total in
-                Task { @MainActor in jobs.progress(id, stage: "Packaging", current: written, total: total, unit: .bytes) }
-            }, isCancelled: { signal.isCancelled })
+            let package = try await jobs.measuringBytes(id, stage: .packaging) { samples in
+                try await staging.archive(progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled })
+            }
             try jobs.checkRunning(id)
             if exporting {
                 jobs.progress(id, stage: "Exporting")
@@ -114,12 +113,14 @@ final class InstallSession: ObservableObject {
                     }
                 }.store(in: &observers)
                 let proxy = InstallationProxy(viewModel: model)
-                try await proxy.install(at: package, suspend: false, bytesSent: { sent, total in
-                    Task { @MainActor in jobs.progress(id, stage: "Sending package", current: sent, total: total, unit: .bytes) }
-                }, isCancelled: { signal.isCancelled }, beforeInstall: { [weak self] in
-                    guard let self else { throw CancellationError() }
-                    try await self.enterDevicePhase()
-                })
+                try await jobs.measuringBytes(id, stage: .sendingPackage, announce: false) { samples in
+                    try await proxy.install(at: package, suspend: false, bytesSent: { samples.offer($0, $1) },
+                                            isCancelled: { signal.isCancelled }, beforeInstall: { [weak self] in
+                        await samples.finish()
+                        guard let self else { throw CancellationError() }
+                        try await self.enterDevicePhase()
+                    })
+                }
                 try jobs.checkRunning(id)
                 // The device installation proxy returned without error; no polling/private status API.
                 confirmedInstall = true; jobs.finish(id, detail: "The paired device reported installation success.")
