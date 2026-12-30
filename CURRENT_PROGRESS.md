@@ -1,6 +1,6 @@
 # Feather Performance · 当前进度
 
-**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；同源 ARM 模拟器门在排队，真机未测。**
+**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均因托管容量未获机器；同源 Intel 模拟器补验正在运行，真机未测。**
 
 [构建与完整日志](https://github.com/raycsec/Feather-performance/actions/runs/52827007544) · [GitHub Actions 制品](https://github.com/raycsec/Feather-performance/actions/runs/52827007544/artifacts/18274206600)（有保留期限、可能需要登录） · [本次验证报告](Docs/build-evidence/0712d370-unsigned.json)。源 `0712d370f740d69ec30161568021c45919ff496d`，Xcode 26.3 / iPhoneOS 26.2，包内版本/构建号为上游源码中的 2.10.0。IPA 自身 15,105,940 B、SHA-256 `570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01`。提取同次制品后独立检查 128 个成员 CRC、主程序/Widget 扩展/OpenSSL arm64、0 个签名 load command、0 个签名信封和 0 个 profile。该包不能直接安装到普通 iPhone；需要适合目标设备和扩展的合法签名。
 
