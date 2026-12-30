@@ -47,7 +47,7 @@ final class FeatherSmoke: XCTestCase {
         let share = app.buttons.matching(NSPredicate(format:"label CONTAINS[c] %@", "Share")).firstMatch
         XCTAssertTrue(share.waitForExistence(timeout:30), "Export must complete before the test dismisses its card")
         // Terminal card must not render a fictitious measurable stage fraction.
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format:"label MATCHES %@", "^[0-9]+%$")).firstMatch.exists)
+        XCTAssertFalse(app.descendants(matching:.any).matching(NSPredicate(format:"label MATCHES %@", ".*[0-9]+([.,][0-9]+)? ?%.*")).firstMatch.exists)
         shot("03-export-session")
         close.tap()
         tapTab("Settings")

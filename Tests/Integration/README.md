@@ -24,7 +24,7 @@ Dependencies include SwiftPM source checkouts and checksummed binary XCFramework
 the original upstream `make`/release recipe: that revision fetches external TLS key material and modifies the
 bundle after signing. The fork’s revised local packaging path excludes these downloads; CI directly invokes the checked writer and Apple tools instead. The CI artifact `Feather-CI-no-profile.ipa` contains **no provisioning
 profile**; it is signed only with the no-identity ad-hoc integrity marker. Download from the
-successful run's **Artifacts** section within **1 day**. No artifact is published on failure.
+successful run's **Artifacts** section within **1 day**. A failure during package verification produces no IPA artifact.
 
 **On-device acceptance is separate.** On devices owned/authorized for the test, use your
 normal Xcode development provisioning for the host and embedded extension. Keep identities,
@@ -49,3 +49,5 @@ References: [GitHub runner billing/labels](https://docs.github.com/en/actions/re
 
 The [independent Linux evidence and pending acceptance list (中文)](REVIEW.zh-CN.md)
 records what actually ran before an Apple runner/device became available.
+
+[Simulator UI smoke](../SimulatorUI/README.md) checks the actual app separately from the generic iPhoneOS artifact. If that later step fails, the earlier validated unprovisioned artifact can still exist; neither means a device install passed. [Storage benchmarks (中文)](../../Docs/STORAGE_DESIGN_AND_BENCHMARKS.md) report reproducible per-member verification and actual allocated bytes.
