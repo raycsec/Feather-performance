@@ -78,6 +78,20 @@ struct SignFromFilesView: View {
                     }
                     if let child=r.importAttempt { childSection(RouteWords.text("Import attempt"),child) }
                     if let child=r.signAttempt { childSection(RouteWords.text("Signing attempt"),child) }
+                    if let prior=r.priorChildren,!prior.isEmpty {
+                        Section {
+                            DisclosureGroup(RouteWords.text("Previous attempts")) {
+                                ForEach(prior.reversed(),id:\.jobID) { child in
+                                    let row=jobs.jobs.first(where:{$0.id==child.jobID})
+                                    VStack(alignment:.leading) {
+                                        Text(verbatim:RouteWords.text(child.kind == .imported ? "Import attempt" : "Signing attempt"))
+                                        Text(verbatim:row?.publicState(activeCount:1).heading ?? RouteWords.text("No live child measurement is available."))
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if ![RoutePhase.importing,.signing].contains(r.phase) {
                         Button(RouteWords.text("Remove route from history"),role:.destructive) {
                             do { try routes.forget(r.id);dismiss() } catch { failed() }

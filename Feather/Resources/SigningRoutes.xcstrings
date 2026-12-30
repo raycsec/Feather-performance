@@ -250,6 +250,16 @@
           }
         }
       }
+    },
+    "Previous attempts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之前的尝试"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

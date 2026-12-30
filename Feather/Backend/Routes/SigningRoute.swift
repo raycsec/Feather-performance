@@ -16,6 +16,11 @@ struct RouteAttempt: Codable, Equatable, Sendable {
     let publicationID: UUID
     init(jobID:UUID=UUID(),publicationID:UUID=UUID()) { self.jobID=jobID; self.publicationID=publicationID }
 }
+struct PriorRouteChild:Codable,Equatable,Sendable {
+    enum Kind:String,Codable,Sendable {case imported,signed}
+    let jobID:UUID
+    let kind:Kind
+}
 struct SigningRoute: Codable, Identifiable, Equatable, Sendable {
     let id:UUID
     let created:Date
@@ -26,6 +31,11 @@ struct SigningRoute: Codable, Identifiable, Equatable, Sendable {
     var signAttempt:RouteAttempt?
     var importedID:UUID?
     var signedID:UUID?
+    var priorChildren:[PriorRouteChild]?
+    mutating func archive(_ job:UUID?,as kind:PriorRouteChild.Kind) {
+        guard let job else{return}
+        priorChildren=Array(((priorChildren ?? [])+[PriorRouteChild(jobID:job,kind:kind)]).suffix(8))
+    }
 }
 enum RouteProblem:Error { case unexpected, limit, unreadable }
 enum RouteResultKind { case imported, signed }
@@ -38,7 +48,9 @@ struct RouteBook: Codable {
     mutating func beginImport(route id:UUID?, now:Date=Date()) throws -> SigningRoute {
         let new=RouteAttempt()
         if let id { return try change(id,[.needsFile],now:now) {
-            $0.phase = .importing; $0.note=nil; $0.importAttempt=new
+            $0.archive($0.importAttempt?.jobID,as:.imported)
+            $0.archive($0.signAttempt?.jobID,as:.signed)
+            $0.phase = .importing; $0.note=nil; $0.importAttempt=new; $0.signAttempt=nil
         } }
         if routes.count>=Self.limit, let done=routes.lastIndex(where:{$0.phase.complete}) { routes.remove(at:done) }
         guard routes.count<Self.limit else { throw RouteProblem.limit }
@@ -68,6 +80,7 @@ struct RouteBook: Codable {
         let a=RouteAttempt()
         _=try change(id,[.chooseIdentity,.reviewAndConfirm]) { r in
             guard r.importedID==imported else { throw RouteProblem.unexpected }
+            r.archive(r.signAttempt?.jobID,as:.signed)
             r.phase = .signing; r.signAttempt=a; r.note=nil
         }
         return a
@@ -119,7 +132,8 @@ struct RouteBook: Codable {
     var valid:Bool {
         guard version==1,routes.count<=Self.limit,Set(routes.map(\.id)).count==routes.count else {return false}
         let attempts=routes.flatMap { [$0.importAttempt?.jobID,$0.signAttempt?.jobID].compactMap { $0 } }
-        guard Set(attempts).count==attempts.count else {return false}
+        let prior=routes.flatMap { ($0.priorChildren ?? []).map(\.jobID) }
+        guard routes.allSatisfy({($0.priorChildren?.count ?? 0)<=8}),Set(attempts+prior).count==attempts.count+prior.count else {return false}
         return routes.allSatisfy { r in
             if r.phase != .signed && r.signedID != nil { return false }
             switch r.phase {

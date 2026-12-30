@@ -66,7 +66,8 @@ for point in ["duringImport","importCommitted","waitingForIdentity","beforeSigne
         try expect(r.phase == .reviewAndConfirm && r.note == .signingInterrupted,"signing auto-replayed after restart")
         try expect(rejects { _=try b.confirmSigning(id,imported:UUID()) },"different app accepted")
         let a=try b.confirmSigning(id,imported:r.importedID!)
-        try expect(a != r.signAttempt,"new explicit confirmation reused stale signer identity")
+        try expect(a != r.signAttempt && b.route(id)?.priorChildren?.last?.jobID==r.signAttempt?.jobID,"new explicit confirmation reused or lost stale signer identity")
+        try j.write(b); b=try j.read()
         try expect(rejects {_=try b.confirmSigning(id,imported:r.importedID!)},"double tap starts second signer")
         try expect(rejects {try b.signed(id,job:r.signAttempt!.jobID,result:nil)},"late callback ended newer attempt")
     default:
@@ -79,7 +80,7 @@ for point in ["duringImport","importCommitted","waitingForIdentity","beforeSigne
     try expect(try db.call("count","imported",id)==(point=="duringImport" ? 0 : 1),"duplicated import")
     let doc=try JSONSerialization.jsonObject(with:Data(contentsOf:j.directory.appendingPathComponent("routes-v1.json"))) as! [String:Any]
     let row=(doc["routes"] as! [[String:Any]])[0]
-    try expect(Set(row.keys).isSubset(of:["id","created","updated","phase","note","importAttempt","signAttempt","importedID","signedID"]),"unexpected persisted fields")
+    try expect(Set(row.keys).isSubset(of:["id","created","updated","phase","note","importAttempt","signAttempt","importedID","signedID","priorChildren"]),"unexpected persisted fields")
     for key in ["importAttempt","signAttempt"] {if let a=row[key] as? [String:Any] {try expect(Set(a.keys)==["jobID","publicationID"],"worker params persisted")}}
 }
 var book=RouteBook()
