@@ -41,7 +41,6 @@ struct FRIconCellView: View {
 	}
 	
 	var standardIcon: some View {
-		Image("App_Unknown")
-			.appIconStyle(size: size, isCircle: isCircle)
+		FRPlaceholderSymbol(size: size)
 	}
 }

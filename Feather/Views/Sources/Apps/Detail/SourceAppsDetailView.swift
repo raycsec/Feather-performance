@@ -219,15 +219,13 @@ struct SourceAppsDetailView: View {
 	}
 	
 	var standardIcon: some View {
-		Image("App_Unknown").appIconStyle(size: 111, isCircle: false)
+		FRPlaceholderSymbol(size: 111)
 	}
 	
 	var standardHeader: some View {
-		Image("App_Unknown")
-			.resizable()
-			.aspectRatio(contentMode: .fill)
-			.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-			.clipped()
+		Color(uiColor: .secondarySystemGroupedBackground)
+            .overlay { FRPlaceholderSymbol(name: "square.dashed", size: 72) }
+            .accessibilityHidden(true)
 	}
 }
 

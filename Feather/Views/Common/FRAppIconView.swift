@@ -138,8 +138,7 @@ struct FRAppIconView: View {
 				Image(uiImage: image)
 					.appIconStyle(size: size)
 			} else {
-				Image("App_Unknown")
-					.appIconStyle(size: size)
+				FRPlaceholderSymbol(size: size)
 			}
 		}
 		.task(id: "\(appearance.rawValue)\(selectedColorHex)\(shouldTintIcons)\(shouldChangeIconsBasedOffStyle)") {

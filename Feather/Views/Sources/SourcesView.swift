@@ -42,7 +42,7 @@ struct SourcesView: View {
 						} label: {
 							let isRegular = horizontalSizeClass != .compact
 							HStack(spacing: 18) {
-								Image("Repositories").appIconStyle()
+								FRPlaceholderSymbol(name: "folder", size: 56)
 								NBTitleWithSubtitleView(
 									title: .localized("All Repositories"),
 									subtitle: .localized("See all apps from your sources")
