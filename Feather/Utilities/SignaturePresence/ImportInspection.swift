@@ -51,9 +51,9 @@ enum ImportInspection {
     }
 
     static func hasHint(_ uuid: String?) -> Bool {
-        guard let uuid, UUID(uuidString: uuid) != nil else { return false }
-        let id = UUID(uuidString:uuid)!
-        let dir = LibraryPayload.displayDirectory(id:id,legacy:FileManager.default.unsigned(uuid))
-        return FileManager.default.fileExists(atPath:dir.appendingPathComponent(markerName).path)
+        guard let uuid, let id = UUID(uuidString: uuid), LibraryPayload.publishedSnapshot(id) else { return false }
+        // A user-visible legacy folder can contain unrelated files. Only the
+        // library's private marker for this particular immutable version is a UI hint.
+        return LibraryWriteMarker.isVersionOne(LibraryPayload.projection(id).appendingPathComponent(markerName))
     }
 }

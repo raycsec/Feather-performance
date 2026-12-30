@@ -202,9 +202,11 @@ extension LibraryCellView {
 				selectedInstallAppPresenting = AnyApp(base: app, archive: true)
 			}
 		} else {
-			Button(.localized("Install"), systemImage: "square.and.arrow.down") {
-				selectedInstallAppPresenting = AnyApp(base: app)
-			}
+            if detectedSignature {
+                Button(.localized("Install"), systemImage: "square.and.arrow.down") {
+                    selectedInstallAppPresenting = AnyApp(base: app)
+                }
+            }
             Button(.localized("Sign"), systemImage:"signature") { selectedSigningAppPresenting = AnyApp(base:app) }
             Button(.localized("Export"), systemImage:"square.and.arrow.up") { selectedInstallAppPresenting = AnyApp(base:app,archive:true) }
 		}
