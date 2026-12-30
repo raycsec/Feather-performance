@@ -1673,6 +1673,46 @@
           }
         }
       }
+    },
+    "Archive publication facts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "归档入库计数"
+          }
+        }
+      }
+    },
+    "Newly inflated bytes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次实际新解包字节"
+          }
+        }
+      }
+    },
+    "Fully verified reused bytes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经完整核验复用的字节"
+          }
+        }
+      }
+    },
+    "Complete members restored": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整恢复的成员数"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

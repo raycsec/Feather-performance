@@ -158,6 +158,7 @@ struct DiagnosticsView: View {
 			if let elapsed = event.elapsedSeconds {
 				Text(verbatim: TaskWords.format("Elapsed %@", TaskWords.duration(elapsed))).font(.caption)
 			}
+			if let facts=event.archiveReuse { ArchiveReuseDetails(facts:facts) }
 			if let speed = event.unitsPerSecond, let unit = event.unit {
 				if unit == .percent, let total = event.total, total > 0 {
 					Text(verbatim: TaskWords.percent(speed / Double(total)) + "/s").font(.caption)

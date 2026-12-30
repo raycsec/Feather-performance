@@ -1,7 +1,7 @@
 import Foundation
 
 /// Portable events contain only controlled values. Optional local metadata is removed by default on sharing.
-enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context, queued, admitted }
+enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context, queued, admitted, archiveFacts }
 struct DiagnosticEvent: Codable, Identifiable {
 	let id: UUID
 	let at: Date
@@ -16,10 +16,12 @@ struct DiagnosticEvent: Codable, Identifiable {
 	let total: Int64?
 	let elapsedSeconds: Double?
 	let unitsPerSecond: Double?
+	let archiveReuse:ArchiveReuseFacts?
 	var local: DiagnosticLocal?
 
 	init(_ action: DiagnosticAction, record: JobRecord? = nil, reason: DiagnosticReason? = nil,
 		 rate: Double? = nil, local: DiagnosticLocal? = nil, itemCount: Int64? = nil, at date: Date = Date()) {
+		self.archiveReuse = action == .archiveFacts ? record?.archiveReuse:nil
 		self.local = local?.isEmpty == false ? local : nil
 		self.id = UUID(); self.at = date; self.job = record?.id; self.action = action
 		self.kind = record?.kind; self.phase = record.flatMap { TaskPhase(rawValue: $0.stage) }
@@ -55,6 +57,7 @@ struct DiagnosticSummary {
 extension DiagnosticAction {
 	var title: String {
 		switch self {
+		case .archiveFacts:return issueText("Archive publication facts")
 		case .queued: return issueText("Waiting for capacity")
 		case .admitted: return issueText("Resource granted")
 		case .started: return issueText("Task started")

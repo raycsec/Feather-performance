@@ -223,3 +223,19 @@ func mixedLoad() throws {
     print("PASS: 8000 mixed completions; peak waiters=\(peak), scheduling ticks=\(clock), host test seconds=\(String(format:"%.3f",ProcessInfo.processInfo.systemUptime-started)) (no simulated device throughput claim)")
 }
 try mixedLoad()
+var factual=JobLedger();let importRow=UUID(),nonImport=UUID(),down=UUID()
+_=factual.start(.importApp,title:"",stage:"Saving",id:importRow)
+_=factual.start(.install,title:"",stage:"Installing",id:nonImport)
+_=factual.start(.download,title:"",stage:"Downloading",id:down,systemTransfer:true)
+_=factual.progress(importRow,stage:"Saving",current:7,total:8,unit:.items)
+let sample=factual.records.first{$0.id==importRow}!
+try check(!factual.noteArchiveReuse(nonImport,inflated:1,resumed:0,members:0) && !factual.noteArchiveReuse(down,inflated:1,resumed:0,members:0),"non-import/daemon transfer cannot publish extraction facts")
+try check(!factual.noteArchiveReuse(importRow,inflated:.max,resumed:4,members:1) && !factual.noteArchiveReuse(importRow,inflated:UInt64(Int64.max),resumed:1,members:1),"overflow")
+try check(!factual.noteArchiveReuse(importRow,inflated:4,resumed:8,members:0),"reuse cannot claim bytes without verified members")
+try check(factual.noteArchiveReuse(importRow,inflated:27,resumed:65,members:2),"valid archive facts")
+let tagged=factual.records.first{$0.id==importRow}!
+try check(tagged.stage==sample.stage && tagged.current==sample.current && tagged.total==sample.total && tagged.updatedAt==sample.updatedAt,"publication distorted speed")
+_=factual.end(importRow,status:.succeeded,detail:nil)
+try check(!factual.noteArchiveReuse(importRow,inflated:100,resumed:10,members:1),"late native callback overwrote success")
+try journal.write(factual.records);try check(try journal.read().first{$0.id==importRow}?.archiveReuse==ArchiveReuseFacts(inflated:27,resumed:65,members:2),"redacted terminal journal dropped facts")
+print("PASS: verified archive publication counters persist without changing stage/speed; late, wrong-kind and overflowing samples rejected")

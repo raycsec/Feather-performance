@@ -314,6 +314,11 @@ final class JobCenter: ObservableObject {
 		if status == .cancelled || status == .interrupted { stopWorker?() }
 	}
 
+	func noteArchiveReuse(_ id:UUID,inflated:UInt64,resumed:UInt64,members:UInt64) {
+		guard ledger.noteArchiveReuse(id,inflated:inflated,resumed:resumed,members:members) else{return}
+		log(.archiveFacts,id);checkpoint(immediate:true);publish()
+	}
+
 	func noteInput(_ id: UUID, archive: URL? = nil, bundleID: String? = nil) {
 		let local = DiagnosticLocal(archive: archive, bundleID: bundleID)
 		if !local.isEmpty { log(.context, id, local: local) }

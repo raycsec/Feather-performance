@@ -126,6 +126,7 @@ struct JobHistoryView: View {
 			if job.status == .running {
 				JobBar(state: state)
 			}
+			if let facts=job.archiveReuse { ArchiveReuseDetails(facts:facts) }
 			if let attempts=job.downloadRetryCount {
 				LabeledContent(issueText("Download retries used"),value:"\(attempts) / 3")
 				if [JobStatus.running,.interrupted].contains(job.status) {

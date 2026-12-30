@@ -10,6 +10,14 @@ enum JobKind: String, Codable, Sendable { case download, importApp, sign, instal
 enum JobStatus: String, Codable, Sendable { case running, succeeded, handedOff, failed, cancelled, interrupted }
 enum JobUnit: String, Codable, Sendable { case bytes, items, percent }
 
+/// Verified publication facts, never a network/IO progress sample or an estimate of on-disk size.
+struct ArchiveReuseFacts:Codable,Equatable,Sendable {
+	let inflated:Int64, resumed:Int64, members:Int64
+	var valid:Bool {
+		inflated>=0 && resumed>=0 && members>=0 && inflated<=Int64.max-resumed && (resumed==0 || members>0)
+	}
+}
+
 struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	let id: UUID
 	let kind: JobKind
@@ -31,6 +39,7 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	var downloadRetryCount:Int?
 	var downloadRetryAt:Date?
 	var downloadRetryDeadline:Date?
+	var archiveReuse:ArchiveReuseFacts?
 
 	// This is the fraction of the *current stage*, never a weighted estimate of the job.
 	var fraction: Double? {
@@ -101,6 +110,19 @@ struct JobLedger {
 		retiredStages.removeValue(forKey: id)
 		stageBeforeWaiting.removeValue(forKey: id)
 		trim()
+		return true
+	}
+
+	@discardableResult
+	mutating func noteArchiveReuse(_ id:UUID,inflated:UInt64,resumed:UInt64,members:UInt64)->Bool {
+		guard let a=Int64(exactly:inflated),let b=Int64(exactly:resumed),let m=Int64(exactly:members) else{return false}
+		let facts=ArchiveReuseFacts(inflated:a,resumed:b,members:m)
+		guard facts.valid,let i=records.firstIndex(where:{
+			$0.id==id && $0.status == .running && ($0.kind == .importApp || $0.kind == .download) &&
+			$0.awaitingSystemTransfer != true && $0.archiveReuse==nil
+		}) else{return false}
+		records[i].archiveReuse=facts
+		// Do not touch current, total, stage or updatedAt: this must not generate a synthetic pace.
 		return true
 	}
 
@@ -231,7 +253,7 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline)
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline,archiveReuse:source.archiveReuse.flatMap{$0.valid ? $0:nil})
 	}
 
 	/// A generation authorizes a second OS request. Make both the replacement file and its

@@ -15,3 +15,16 @@ struct JobCapacityView:View {
         }
     }
 }
+
+struct ArchiveReuseDetails:View {
+	let facts:ArchiveReuseFacts
+	var body:some View {
+		VStack(alignment:.leading,spacing:3) {
+			LabeledContent(issueText("Newly inflated bytes"),value:facts.inflated.formatted())
+			if facts.members>0 {
+				LabeledContent(issueText("Fully verified reused bytes"),value:facts.resumed.formatted())
+				LabeledContent(issueText("Complete members restored"),value:facts.members.formatted())
+			}
+		}.font(.footnote).monospacedDigit()
+	}
+}
