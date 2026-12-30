@@ -44,7 +44,7 @@ static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;
 static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
 typedef unsigned char Byte;
 typedef struct {
-    int root,objects,hints,stage,refs,err,op,shards[16]; Byte dirty[16];
+    int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16];
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     FILE *mf; Hash mh; uint64_t total; size_t loaded_n,path_len;
@@ -135,7 +135,7 @@ static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
     if(errno!=ENOENT||!room(j,dir,n+4096))return fail(j,errno);
     int fd=openat(j->stage,"pending",WF,0600);if(fd<0)return fail(j,errno);
     int ok=writen(fd,p,n)&&!fchmod(fd,0400)&&durable(fd);if(close(fd))ok=0;
-    if(!ok||rename_excl(j->stage,"pending",dir,name))return fail(j,errno);
+    if(!ok||linkat(j->stage,"pending",j->added,name,0)||rename_excl(j->stage,"pending",dir,name))return fail(j,errno);
     j->dirty[key[0]>>4]=1;j->s->new_payload_bytes+=n;return reference(j,key,1);
 }
 // A manifest is an endian-stable length-bounded stream, not a serialized struct.

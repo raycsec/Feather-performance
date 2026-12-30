@@ -1,0 +1,54 @@
+// Implementation detail, included only by FeatherSnapshot.c. Matching samples
+// are only hints; the candidate must pass its own SHA and exact byte comparison.
+static int anchor(const Byte *p,size_t n,int i,char name[65]){
+    size_t off=i?4096:128;if(n<off+64)return 0;Byte h[32];sha(p+off,64,h);hex(h,name);return 1;
+}
+static int candidate(Job *j,const Byte *p,size_t n,int which,Byte key[32],size_t *bn){
+    char hint[65],name[66];if(!anchor(p,n,which,hint))return 0;
+    ssize_t k=readlinkat(j->hints,hint,name,65);if(k!=64)return 0;name[k]=0;
+    if(!unhex(name,key))return 0;
+    int dir=shard(j,key,0);struct stat s;
+    if(dir<0||fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW))return 0;
+    return load_obj(j,key,j->base,bn);
+}
+typedef struct {uint32_t off,len;int equal;} Span;
+static int segment(Job *j,Byte key[32],uint64_t off,uint64_t n){return raw(j,key,32)&&u64(j,&off)&&u64(j,&n);}
+static int single(Job *j,Byte key[32],size_t n){uint64_t one=1;return u64(j,&one)&&segment(j,key,0,n);}
+static int save_block(Job *j,size_t n){
+    Byte key[32];char name[65];sha(j->original,n,key);hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
+    struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW))return put(j,j->original,n,key)&&single(j,key,n);
+    if(errno!=ENOENT)return fail(j,errno);
+    for(int w=0;w<2&&!j->err;w++){
+        Byte bk[32],dk[32];size_t bn=0;
+        if(!candidate(j,j->original,n,w,bk,&bn))continue;
+        Span spans[MAXSPAN];unsigned count=0;size_t changed=0,i=0;
+        while(i<n&&count<MAXSPAN){
+            int equal=i<bn&&j->original[i]==j->base[i];size_t start=i++;
+            while(i<n&&equal==(i<bn&&j->original[i]==j->base[i]))i++;
+            spans[count++]=(Span){(uint32_t)(equal?start:changed),(uint32_t)(i-start),equal};
+            if(!equal){memcpy(j->patch+changed,j->original+start,i-start);changed+=i-start;}
+        }
+        if(i<n||!count||changed+count*48>=n)continue;
+        if(!reference(j,bk,1))return 0;
+        if(changed){sha(j->patch,changed,dk);if(!put(j,j->patch,changed,dk))return 0;}
+        uint64_t c=count;if(!u64(j,&c))return 0;
+        for(unsigned k=0;k<count;k++)if(!segment(j,spans[k].equal?bk:dk,spans[k].off,spans[k].len))return 0;
+        return 1;
+    }
+    if(j->err||!put(j,j->original,n,key))return 0;
+    for(int w=0;w<2;w++){char hint[65];if(anchor(j->original,n,w,hint))(void)symlinkat(name,j->hints,hint);}
+    return single(j,key,n);
+}
+static int restore_block(Job *j,size_t k){
+    uint64_t c=0;size_t done=0;if(!u64(j,&c)||!c||c>MAXSPAN)return fail(j,EBADMSG);
+    for(uint64_t i=0;i<c;i++){Byte key[32];uint64_t off=0,len=0;
+        if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||!reference(j,key,0))return fail(j,EBADMSG);
+        if(j->op!=FS_GC){
+            if(!j->loaded_n||memcmp(j->loaded,key,32)){
+                if(!load_obj(j,key,j->base,&j->loaded_n))return 0;
+                memcpy(j->loaded,key,32);}
+            if(off+len>j->loaded_n)return fail(j,EBADMSG);
+            memcpy(j->original+done,j->base+off,(size_t)len);}
+        done+=(size_t)len;
+    }return done==k||fail(j,EBADMSG);
+}
