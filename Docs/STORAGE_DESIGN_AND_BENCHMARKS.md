@@ -47,3 +47,5 @@ python3 Tests/StorageAnalysis/export_bench.py --minizip /absolute/Zip/Zip/minizi
 ```
 
 若后续产品更新了选择逻辑，把研究脚本的 `--source-root` 指向本地原始 writer 版本（例如 `bc2d07f` 的工作树），或经核对后指定新产品的 `--adaptive-value`，单独报告新数据。实验只在临时目录生成已知 PNG 的对照 writer，从不修改 checkout。早先测量的 writer 源文件 SHA-256 为 `eefc80387b1a4b440cb5995f732fe710a603e2801d03683e393be1f6fd099305`；记录源码和系统，避免把两个不同版本/主机关联成精确可重复的秒数。
+
+第二次在恢复后的独立 Linux 工作区用上述脚本又跑 15 次（[逐次原始 JSON](../Tests/StorageAnalysis/native-export-linux.json)）。26 个输入总量和五种 IPA 的输出字节数与上表一致；墙钟、CPU 与 VmHWM 并不完全相同。两轮合计 30 次逐成员独立还原；仍不是生产 Adaptive 或 iPhone 的速度数据。
