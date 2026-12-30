@@ -96,6 +96,10 @@ enum FR {
                     await jobs.progress(id, stage: "Saving")
                     await jobs.setCancellation(id,handler:nil)
                     try await handler.addToDatabase()
+                    if let proof = handler.directEvidence {
+                        await jobs.noteArchiveReuse(id, inflated: proof.inflatedBytes, resumed: proof.resumedBytes,
+                                                    members: proof.resumedMembers)
+                    }
                     if let uuid=UUID(uuidString:handler.libraryID), let seal=handler.manifestSHA256 {
                         // The durable DB is already committed; an index error is a later
                         // cache miss, not a reason to delete the user's saved application.

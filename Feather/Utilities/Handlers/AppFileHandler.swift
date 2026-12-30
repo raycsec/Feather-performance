@@ -51,6 +51,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
     private var saved = false
     private var stagedApp: URL?
     private(set) var manifestSHA256: String?
+    private(set) var directEvidence: DirectArchiveCapture?
     var preparedForPublication: Bool { captured && stagedApp != nil && manifestSHA256 != nil }
 
     /// nil/false is for a known compatibility boundary only. CRC, source change,
@@ -75,6 +76,7 @@ final class AppFileHandler: NSObject, @unchecked Sendable {
             let view = try await LibraryPayload.publishSnapshotProjection(id: id, appName: info.appName,
                                                                          generation: info.manifestSHA256, cancelled: cancelled)
             stagedApp = view
+            directEvidence = info
             manifestSHA256 = info.manifestSHA256
             captured = true
             return true
