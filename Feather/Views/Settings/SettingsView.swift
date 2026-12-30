@@ -13,6 +13,9 @@ import IDeviceSwift
 
 // MARK: - View
 struct SettingsView: View {
+	@AppStorage("Feather.privateMigrationNeedsReview") private var privateWarning = false
+	@AppStorage("Feather.secretMigrationNeedsReview") private var secretWarning = false
+
 	@AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
 	@State private var _currentIcon: String? = UIApplication.shared.alternateIconName
 	
@@ -137,11 +140,11 @@ extension SettingsView {
 			Button(.localized("Open Archives"), systemImage: "folder") {
 				UIApplication.open(FileManager.default.archives.toSharedDocumentsURL()!)
 			}
-			Button(.localized("Open Certificates"), systemImage: "folder") {
-				UIApplication.open(FileManager.default.certificates.toSharedDocumentsURL()!)
+			if privateWarning || secretWarning {
+				Label(.localized("Some legacy credentials could not be moved. Unlock the device and reopen Feather. Conflicting originals are preserved, not overwritten."), systemImage: "exclamationmark.triangle")
 			}
 		} footer: {
-			Text(.localized("All of the apps files are contained in the documents directory, here are some quick links to these."))
+			Text(.localized("Library documents are available in Files. Imported credentials are stored privately on this device."))
 		}
 	}
 }

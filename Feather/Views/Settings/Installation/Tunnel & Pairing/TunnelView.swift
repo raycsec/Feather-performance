@@ -73,11 +73,13 @@ struct TunnelView: View {
 		}
 		.sheet(isPresented: $_isImportingPairingPresenting) {
 			FileImporterRepresentableView(
-				allowedContentTypes:  [.xmlPropertyList, .plist, .mobiledevicepairing],
+				allowedContentTypes: [.xmlPropertyList, .plist, .mobiledevicepairing], asCopy: false,
 				onDocumentsPicked: { urls in
 					guard let selectedFileURL = urls.first else { return }
-					FR.movePairing(selectedFileURL)
-					doesHavePairingFile = true
+					FR.movePairing(selectedFileURL) { success in
+						if success { doesHavePairingFile = true }
+						else { Storage.showCredentialAccessError() }
+					}
 				}
 			)
 			.ignoresSafeArea()

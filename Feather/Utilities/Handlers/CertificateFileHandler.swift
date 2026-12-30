@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import OSLog
+
 
 final class CertificateFileHandler: NSObject {
 	private let _fileManager = FileManager.default
@@ -19,6 +19,7 @@ final class CertificateFileHandler: NSObject {
 	private let _isDefault: Bool
 	
 	private var _certPair: Certificate?
+	private var preparedFolder: URL?
 	
 	init(
 		key: URL,
@@ -32,43 +33,34 @@ final class CertificateFileHandler: NSObject {
 		self._keyPassword = password
 		self._certNickname = nickname
 		self._isDefault = isDefault
-		
-		_certPair = CertificateReader(provision).decoded
-		
+				
 		super.init()
 	}
 	
 	func copy() async throws {
-		guard
-			(_certPair != nil)
-		else {
+		let folder = try PrivateMaterialStore.saveCertificate(_uuid, key: _key, profile: _provision)
+		let profile = folder.appendingPathComponent("profile.mobileprovision")
+		guard FR.checkPasswordForCertificate(for: folder.appendingPathComponent("identity.p12"),
+			with: _keyPassword ?? "", using: profile), let decoded = CertificateReader(profile).decoded else {
+			try? _fileManager.removeItem(at: folder)
 			throw CertificateFileHandlerError.certNotValid
 		}
-		
-		let destinationURL = try await _directory()
+		preparedFolder = folder; _certPair = decoded
+	}
 
-		try _fileManager.createDirectory(at: destinationURL, withIntermediateDirectories: true)
-		try _fileManager.copyItem(at: _key, to: destinationURL.appendingPathComponent(_key.lastPathComponent))
-		try _fileManager.copyItem(at: _provision, to: destinationURL.appendingPathComponent(_provision.lastPathComponent))
-	}
-	
-	func addToDatabase() async throws {
-		
-		Storage.shared.addCertificate(
-			uuid: _uuid,
-			password: _keyPassword,
-			nickname: _certNickname,
-			ppq: _certPair?.PPQCheck ?? false,
-			expiration: _certPair?.ExpirationDate ?? Date(),
-			isDefault: _isDefault
-		) { _ in
-			Logger.misc.info("[\(self._uuid)] Added to database")
+	@MainActor func addToDatabase() async throws {
+		do {
+			try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+				Storage.shared.addCertificate(uuid: _uuid, password: _keyPassword, nickname: _certNickname,
+					ppq: _certPair?.PPQCheck ?? false, expiration: _certPair?.ExpirationDate ?? Date(),
+					isDefault: _isDefault) { error in
+						if let error { continuation.resume(throwing: error) } else { continuation.resume() }
+					}
+			}
+		} catch {
+			if let preparedFolder { try? _fileManager.removeItem(at: preparedFolder) }
+			throw error
 		}
-	}
-	
-	private func _directory() async throws -> URL {
-		// Documents/Feather/Certificates/\(UUID)
-		_fileManager.certificates(_uuid)
 	}
 }
 

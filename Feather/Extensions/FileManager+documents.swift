@@ -33,12 +33,4 @@ extension FileManager {
 		unsigned.appendingPathComponent(uuid)
 	}
 	
-	/// Gives apps Certificates directory
-	var certificates: URL {
-		URL.documentsDirectory.appendingPathComponent("Certificates")
-	}
-	/// Gives apps Certificates directory with a UUID appending path
-	func certificates(_ uuid: String) -> URL {
-		certificates.appendingPathComponent(uuid)
-	}
 }

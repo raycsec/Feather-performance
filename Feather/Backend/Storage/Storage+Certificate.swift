@@ -6,7 +6,8 @@
 //
 
 import CoreData
-import UIKit.UIImpactFeedbackGenerator
+import UIKit
+import NimbleExtensions
 import Zsign
 
 // MARK: - Class extension: certificate
@@ -22,24 +23,30 @@ extension Storage {
 	) {
 		let generator = UIImpactFeedbackGenerator(style: .light)
 		
+		do { try CertificateSecret.insert(Data((password ?? "").utf8), for: uuid) }
+		catch { completion(error); return }
 		let new = CertificatePair(context: context)
 		new.uuid = uuid
 		new.date = Date()
-		new.password = password
+		new.password = nil
 		new.ppQCheck = ppq
 		new.expiration = expiration
 		new.nickname = nickname
 		new.isDefault = isDefault
+		do { try context.save() }
+		catch { context.delete(new); try? CertificateSecret.remove(uuid); completion(error); return }
 		Storage.shared.revokagedCertificate(for: new)
-		saveContext()
 		generator.impactOccurred()
 		completion(nil)
 	}
 	
 	func deleteCertificate(for cert: CertificatePair) {
-		if let url = getUuidDirectory(for: cert) {
-			try? FileManager.default.removeItem(at: url)
-		}
+		guard let id = cert.uuid else { return }
+		do {
+			_ = try certificatePassword(cert) // Do not partially delete while the keychain is locked.
+			try PrivateMaterialStore.deleteCertificates(id)
+			try CertificateSecret.remove(id)
+		} catch { Self.showCredentialAccessError(); return }
 		context.delete(cert)
 		saveContext()
 	}
@@ -59,12 +66,13 @@ extension Storage {
 	}
 	
 	func revokagedCertificate(for cert: CertificatePair) {
-		guard !cert.revoked else { return }
+		guard !cert.revoked, let password = try? certificatePassword(cert),
+			let profile = getFile(.provision, from: cert), let key = getFile(.certificate, from: cert) else { return }
 		
 		Zsign.checkRevokage(
-			provisionPath: Storage.shared.getFile(.provision, from: cert)?.path ?? "",
-			p12Path: Storage.shared.getFile(.certificate, from: cert)?.path ?? "",
-			p12Password: cert.password ?? ""
+			provisionPath: profile.path,
+			p12Path: key.path,
+			p12Password: password
 		) { (status, _, _) in
 			if status == 1 {
 				DispatchQueue.main.async {
@@ -85,7 +93,9 @@ extension Storage {
 			return nil
 		}
 		
-		return FileManager.default.getPath(in: url, for: type.rawValue)
+		let matches = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil,
+			options: [.skipsHiddenFiles]))?.filter { $0.pathExtension.lowercased() == type.rawValue }
+		return matches?.count == 1 ? matches?.first : nil
 	}
 	
 	func getProvisionFileDecoded(for cert: CertificatePair) -> Certificate? {
@@ -102,12 +112,48 @@ extension Storage {
 			return nil
 		}
 		
-		return FileManager.default.certificates(uuid)
+		return try? PrivateMaterialStore.certificateDirectory(uuid)
 	}
 	
 	func getAllCertificates() -> [CertificatePair] {
 		let fetchRequest: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
 		fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \CertificatePair.date, ascending: false)]
 		return (try? context.fetch(fetchRequest)) ?? []
+	}
+}
+
+extension Storage {
+	// Context-queue only. The optional legacy field stays in the model for existing stores.
+	func certificatePassword(_ cert: CertificatePair) throws -> String {
+		guard let id = cert.uuid, let ctx = cert.managedObjectContext, !cert.isDeleted else { throw CredentialError.invalid }
+		let legacy = cert.password
+		return try SecretMigration.resolve(legacy: legacy, read: { try CertificateSecret.read(id) },
+			insert: { try CertificateSecret.insert($0, for: id) }, retire: {
+				cert.password = nil
+				do { try ctx.save() } catch { cert.password = legacy; throw error }
+			})
+	}
+
+	func migrateCertificatePasswords() {
+		// Use the same context queue as explicit deletion/import; never resurrect a deleted secret
+		// using a stale background-context object. Only small per-identity items are handled here.
+		context.perform {
+			let request: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
+			request.predicate = NSPredicate(format: "password != nil")
+			request.fetchBatchSize = 16
+			do {
+				var issue = false
+				for cert in try self.context.fetch(request) {
+					do { _ = try self.certificatePassword(cert) } catch { issue = true }
+				}
+				UserDefaults.standard.set(issue, forKey: "Feather.secretMigrationNeedsReview")
+			} catch { UserDefaults.standard.set(true, forKey: "Feather.secretMigrationNeedsReview") }
+		}
+	}
+	static func showCredentialAccessError() {
+		DispatchQueue.main.async {
+			UIAlertController.showAlertWithOk(title: .localized("Certificates"),
+				message: .localized("Unlock this device and resolve any conflicting legacy credentials before retrying. No legacy credential was overwritten."))
+		}
 	}
 }

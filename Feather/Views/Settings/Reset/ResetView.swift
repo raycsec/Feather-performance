@@ -182,7 +182,9 @@ extension ResetView {
 	static func resetCertificates(resetAll: Bool = false) {
 		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
 		do {
-			let ids = Storage.shared.getAllCertificates().compactMap(\.uuid)
+			let certs = Storage.shared.getAllCertificates()
+			for cert in certs { _ = try Storage.shared.certificatePassword(cert) }
+			let ids = certs.compactMap(\.uuid)
 			try PrivateMaterialStore.deleteCertificates()
 			for id in ids { try CertificateSecret.remove(id) }
 			Storage.shared.clearContext(request: CertificatePair.fetchRequest())

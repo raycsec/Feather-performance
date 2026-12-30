@@ -123,25 +123,20 @@ extension CertificatesAddView {
 // MARK: - Extension: View (import)
 extension CertificatesAddView {
 	private func _saveCertificate() {
-		guard
-			let p12URL = _p12URL,
-			let provisionURL = _provisionURL,
-			FR.checkPasswordForCertificate(for: p12URL, with: _p12Password, using: provisionURL)
-		else {
-			UIAlertController.showAlertWithOk(
-				title: .localized("Bad Password"),
-				message: .localized("Please check the password and try again.")
-			)
-			return
-		}
-		
+		guard let p12URL = _p12URL, let provisionURL = _provisionURL else { return }
+
 		FR.handleCertificateFiles(
 			p12URL: p12URL,
 			provisionURL: provisionURL,
 			p12Password: _p12Password,
 			certificateName: _certificateName
-		) { _ in
-			dismiss()
+		) { error in
+			guard error == nil else {
+				UIAlertController.showAlertWithOk(title: .localized("Certificate"),
+					message: .localized("Import failed. Unlock the device and check the selected certificate, profile and password."))
+				return
+			}
+			_p12Password = ""; dismiss()
 		}
 	}
 }

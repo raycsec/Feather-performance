@@ -96,7 +96,10 @@ enum FR {
             }
             let handler = SigningHandler(app: app, options: options)
             handler.appIcon = icon; handler.appCertificate = identity
-            let password = identity.password ?? ""
+            guard let password = try? Storage.shared.certificatePassword(identity) else {
+                jobs.fail(id, message: "Signing credential unavailable. Unlock this device and check the identity.")
+                completion(.failure(CredentialError.unavailable)); return
+            }
             Task.detached(priority: .utility) {
                 var failure: Error?
                 do {
@@ -178,17 +181,15 @@ enum FR {
 		return true
 	}
 	
-	static func movePairing(_ url: URL) {
-		let fileManager = FileManager.default
-		let dest = URL.documentsDirectory.appendingPathComponent("pairingFile.plist")
-		
-		try? fileManager.removeFileIfNeeded(at: dest)
-		
-		try? fileManager.copyItem(at: url, to: dest)
-		
-		HeartbeatManager.shared.start(true)
+	static func movePairing(_ url: URL, completion: @escaping (Bool) -> Void) {
+		Task.detached(priority: .utility) {
+			do {
+				try PrivateMaterialStore.importPairing(url)
+				await MainActor.run { HeartbeatManager.shared.start(true); completion(true) }
+			} catch { await MainActor.run { completion(false) } }
+		}
 	}
-	
+
 	static func handleSource(
 		_ urlString: String,
 		competion: @escaping () -> Void
