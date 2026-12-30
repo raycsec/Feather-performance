@@ -13,7 +13,7 @@ import OSLog
 
 final class SigningHandler: NSObject {
 	private let _fileManager = FileManager.default
-	private let _uuid = UUID().uuidString
+	private let _uuid: String
 	var libraryID: String { _uuid }
 	private var _movedAppPath: URL?
 	// using uuid string is the best way to find the
@@ -32,7 +32,8 @@ final class SigningHandler: NSObject {
 	var appIcon: UIImage?
 	var appCertificate: CertificatePair?
 	
-	init(app: AppInfoPresentable, options: Options = OptionsManager.shared.options) {
+	init(app: AppInfoPresentable, options: Options = OptionsManager.shared.options, publicationID: UUID = UUID()) {
+		self._uuid = publicationID.uuidString
 		self._app = app
 		self._options = options
 		self._uniqueWorkDir = _fileManager.temporaryDirectory
