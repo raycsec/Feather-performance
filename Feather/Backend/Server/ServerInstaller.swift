@@ -1,111 +1,172 @@
-//
-//  Server.swift
-//  feather
-//
-//  Created by samara on 22.08.2024.
-//  Copyright © 2024 Lakr Aream. All Rights Reserved.
-//  ORIGINALLY LICENSED UNDER GPL-3.0, MODIFIED FOR USE FOR FEATHER
-//
-
+// A scoped, loopback-only OTA handoff. No result from this server is proof
+// of device receipt, app verification, user approval, or installation.
 import Foundation
 import Vapor
-import NIOSSL
-import NIOTLS
-import SwiftUI
-import IDeviceSwift
 
-// MARK: - Class
-class ServerInstaller: Identifiable, ObservableObject {
-	let id = UUID()
-	let port = Int.random(in: 4000...8000)
-	private var _needsShutdown = false
-	
-	var packageUrl: URL?
-	var app: AppInfoPresentable
-	@ObservedObject var viewModel: InstallerStatusViewModel
-	private var _server: Application?
+final class ServerInstaller: @unchecked Sendable {
+	typealias Progress = @MainActor @Sendable (Int64, Int64) -> Void
+	typealias Notice = @MainActor @Sendable () -> Void
 
-	init(app: AppInfoPresentable, viewModel: InstallerStatusViewModel) throws {
-		self.app = app
-		self.viewModel = viewModel
-		try _setup()
-		try _configureRoutes()
-		try _server?.server.start()
-		_needsShutdown = true
-	}
-	
-	deinit {
-		_shutdownServer()
-	}
-	
-	private func _setup() throws {
-		self._server = try? setupApp(port: port)
-	}
-		
-	private func _configureRoutes() throws {
-		_server?.get("*") { [weak self] req in
-			guard let self else { return Response(status: .badGateway) }
-			switch req.url.path {
-			case plistEndpoint.path:
-				self._updateStatus(.sendingManifest)
-				return Response(status: .ok, version: req.version, headers: [
-					"Content-Type": "text/xml",
-				], body: .init(data: installManifestData))
-			case displayImageSmallEndpoint.path:
-				return Response(status: .ok, version: req.version, headers: [
-					"Content-Type": "image/png",
-				], body: .init(data: displayImageSmallData))
-			case displayImageLargeEndpoint.path:
-				return Response(status: .ok, version: req.version, headers: [
-					"Content-Type": "image/png",
-				], body: .init(data: displayImageLargeData))
-			case payloadEndpoint.path:
-				guard let packageUrl = packageUrl else {
-					return Response(status: .notFound)
-				}
-				
-				self._updateStatus(.sendingPayload)
-				
-				return req.fileio.streamFile(
-					at: packageUrl.path
-				) { result in
-					switch result {
-					case .success:
-						self._updateStatus(.installing)
-					case .failure(let error):
-						self._updateStatus(.broken(error))
-					}
+	let installURL: URL
+	private let payload: OTAPayload
+	private let progress: Progress
+	private let delivered: Notice
+	private let expired: Notice
+	private let lifecycle = NSLock()
+	private var server: Application?
+	private let loops: MultiThreadedEventLoopGroup
+	private let timer: DispatchSourceTimer
+	@MainActor private var lastSent: Int64 = 0
+	@MainActor private var reportedDelivery = false
 
-				}
-			case "/install":
-				var headers = HTTPHeaders()
-				headers.add(name: .contentType, value: "text/html")
-				return Response(status: .ok, headers: headers, body: .init(string: self.html))
-			default:
-				return Response(status: .notFound)
+	@MainActor static func start(
+		app: AppInfoPresentable, packageURL: URL, bundleVersion: String? = nil, progress: @escaping Progress,
+		delivered: @escaping Notice, expired: @escaping Notice
+	) async throws -> ServerInstaller {
+		let metadata = try OTAMetadata(app: app, bundleVersion: bundleVersion)
+		let session = try await Task.detached(priority: .userInitiated) {
+			try ServerInstaller(metadata: metadata, packageURL: packageURL,
+				progress: progress, delivered: delivered, expired: expired)
+		}.value
+		if Task.isCancelled {
+			session.close()
+			throw CancellationError()
+		}
+		return session
+	}
+
+	convenience init(
+		app: AppInfoPresentable, packageURL: URL, bundleVersion: String? = nil, progress: @escaping Progress,
+		delivered: @escaping Notice, expired: @escaping Notice
+	) throws {
+		try self.init(metadata: OTAMetadata(app: app, bundleVersion: bundleVersion), packageURL: packageURL,
+			progress: progress, delivered: delivered, expired: expired)
+	}
+
+	private init(
+		metadata: OTAMetadata, packageURL: URL, progress: @escaping Progress,
+		delivered: @escaping Notice, expired: @escaping Notice
+	) throws {
+		let tls = try OTAIdentity.configuration(in: OTAIdentity.directory())
+		let payload = try OTAPayload(url: packageURL)
+		let token = UUID().uuidString.lowercased()
+		let small = try OTAMetadata.icon(57), large = try OTAMetadata.icon(512)
+		// Own one loop so timed-out, non-reading clients cannot outlive
+		// their session on a process-wide singleton after graceful shutdown.
+		let loops = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+		let app = Application(.production, .shared(loops))
+		self.loops = loops
+		self.payload = payload
+		self.progress = progress
+		self.delivered = delivered
+		self.expired = expired
+		// No request logging or telemetry: routes contain an ephemeral capability.
+		app.logger.logLevel = .critical
+		app.middleware = .init()
+		app.http.server.configuration = .init(hostname: "127.0.0.1", port: 0, backlog: 8,
+			requestDecompression: .disabled, supportPipelining: false, supportVersions: [.one],
+			tlsConfiguration: tls, reportMetrics: false, logger: app.logger, shutdownTimeout: .seconds(2))
+		app.routes.defaultMaxBodySize = "1kb"
+		app.get(.catchall) { _ in Response(status: .notFound) }
+		let base = app.grouped(.constant(token))
+		base.get("manifest.plist") { req -> Response in
+			guard payload.snapshot.open, let port = req.application.http.server.shared.localAddress?.port,
+			      let data = try? metadata.manifest(port: port, token: token) else { return Response(status: .gone) }
+			return Self.asset(data, mime: "text/xml")
+		}
+		base.get("small.png") { _ in payload.snapshot.open ? Self.asset(small, mime: "image/png") : Response(status: .gone) }
+		base.get("large.png") { _ in payload.snapshot.open ? Self.asset(large, mime: "image/png") : Response(status: .gone) }
+		base.get("app.ipa") { req in Self.respond(req, payload: payload, token: token) }
+		do {
+			try app.server.start()
+			guard let port = app.http.server.shared.localAddress?.port, port > 0 else { throw OTATransportError.unavailable }
+			self.installURL = try OTAMetadata.installURL(port: port, token: token)
+		} catch {
+			app.server.shutdown()
+			app.shutdown()
+			try? loops.syncShutdownGracefully()
+			throw OTATransportError.unavailable
+		}
+		self.server = app
+		self.timer = DispatchSource.makeTimerSource(queue: .main)
+		timer.schedule(deadline: .now(), repeating: .milliseconds(250), leeway: .milliseconds(25))
+		timer.setEventHandler { [weak self] in
+			MainActor.assumeIsolated { self?.poll() }
+		}
+		timer.resume()
+	}
+
+	private static func asset(_ data: Data, mime: String) -> Response {
+		Response(status: .ok, headers: ["Content-Type": mime, "Cache-Control": "no-store"], body: .init(data: data))
+	}
+
+	private static func respond(_ req: Request, payload: OTAPayload, token: String) -> Response {
+		let etag = "\"\(token)\""
+		let values = req.headers["Range"]
+		var headers: HTTPHeaders = ["Content-Type": "application/octet-stream",
+			"Cache-Control": "no-store", "Accept-Ranges": "bytes", "ETag": etag]
+		do {
+			guard values.count <= 1 else { throw OTATransportError.invalidRange }
+			let validator = req.headers.first(name: "If-Range")
+			let rangeHeader = validator == nil || validator == etag ? values.first : nil
+			let span = try OTARange.parse(rangeHeader, size: payload.size)
+			let transfer = try payload.admit(span)
+			if rangeHeader != nil {
+				headers.add(name: "Content-Range", value: "bytes \(span.lowerBound)-\(span.upperBound - 1)/\(payload.size)")
 			}
+			let body = Response.Body(asyncStream: { writer in
+				do {
+					try await transfer.stream(write: { data in
+						try await writer.write(.buffer(ByteBufferAllocator().buffer(bytes: data)))
+					}, finish: { try await writer.write(.end) })
+				} catch {
+					// Only the individual response fails. Do not leak file paths or
+					// invalidate another request's file descriptor.
+					try await writer.write(.error(OTATransportError.unavailable))
+				}
+			}, count: Int(span.upperBound - span.lowerBound))
+			return Response(status: rangeHeader == nil ? .ok : .partialContent, headers: headers, body: body)
+		} catch OTATransportError.busy {
+			return Response(status: .serviceUnavailable, headers: ["Retry-After": "1"])
+		} catch OTATransportError.closed {
+			return Response(status: .gone)
+		} catch {
+			return Response(status: .rangeNotSatisfiable, headers: ["Content-Range": "bytes */\(payload.size)"])
 		}
 	}
-	
-	private func _shutdownServer() {
-		guard _needsShutdown else { return }
-		
-		_needsShutdown = false
-		_server?.server.shutdown()
-		_server?.shutdown()
-	}
-	
-	private func _updateStatus(_ newStatus: InstallerStatusViewModel.InstallerStatus) {
-		DispatchQueue.main.async {
-			self.viewModel.status = newStatus
+
+	@MainActor private func poll() {
+		let snapshot = payload.snapshot
+		guard snapshot.open else { return }
+		if snapshot.sent != lastSent {
+			lastSent = snapshot.sent
+			progress(snapshot.sent, payload.size)
+		}
+		if snapshot.delivered && !reportedDelivery {
+			reportedDelivery = true
+			delivered()
+		}
+		if payload.expireIfNeeded() {
+			close()
+			expired()
 		}
 	}
-		
-	func getServerMethod() -> Int {
-		UserDefaults.standard.integer(forKey: "Feather.serverMethod")
+
+	// Idempotent; closes admission immediately; Vapor drains on a worker
+	// (not on a NIO event loop or the UI). Never unlinks a caller's IPA.
+	func close() {
+		lifecycle.lock()
+		let app = server
+		server = nil
+		lifecycle.unlock()
+		guard let app else { return }
+		payload.close()
+		timer.cancel()
+		DispatchQueue.global(qos: .utility).async { [loops] in
+			app.server.shutdown()
+			app.shutdown()
+			try? loops.syncShutdownGracefully()
+		}
 	}
-	
-	func getIPFix() -> Bool {
-		UserDefaults.standard.bool(forKey: "Feather.ipFix")
-	}
+	deinit { close() }
 }

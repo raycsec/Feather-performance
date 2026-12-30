@@ -1,136 +1,68 @@
-//
-//  Server+Compute.swift
-//  feather
-//
-//  Created by samara on 22.08.2024.
-//  Copyright © 2024 Lakr Aream. All Rights Reserved.
-//  ORIGINALLY LICENSED UNDER GPL-3.0, MODIFIED FOR USE FOR FEATHER
-//
-
+// Only immutable metadata crosses out of the caller's Core Data context.
 import Foundation
-import UIKit.UIGraphicsImageRenderer
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
 
-extension ServerInstaller {
-	var plistEndpoint: URL {
-		var comps = URLComponents()
-		comps.scheme = self.getServerMethod() == 1 ? "http" : "https"
-		comps.host = sni()
-		comps.path = "/\(id).plist"
-		comps.port = port
-		return comps.url!
-	}
+struct OTAMetadata: Sendable {
+	let identifier: String
+	let version: String
+	let title: String
 
-	var payloadEndpoint: URL {
-		var comps = URLComponents()
-		comps.scheme = self.getServerMethod() == 1 ? "http" : "https"
-		comps.host = sni()
-		comps.path = "/\(id).ipa"
-		comps.port = port
-		return comps.url!
-	}
-	
-	var pageEndpoint: URL {
-		var comps = URLComponents()
-		comps.scheme = self.getServerMethod() == 1 ? "http" : "https"
-		comps.host = sni()
-		comps.path = "/install"
-		comps.port = port
-		return comps.url!
-	}
-	
-	var externalServerLink: String {
-		let baseUrl = "https://api.palera.in/genPlist?bundleid=\(app.identifier!)&name=\(app.name!)&version=\(app.version!)&fetchurl=\(self.payloadEndpoint.absoluteString)"
-		let encodedBaseUrl = baseUrl.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!
-		let finalEncodedUrl = encodedBaseUrl.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
-		
-		return finalEncodedUrl
-	}
-
-	var iTunesLink: String {
-		_iTunesLink(with: plistEndpoint.absoluteString)
-	}
-	
-	var iTunesLinkExternal: String {
-		_iTunesLink(with: externalServerLink)
-	}
-	
-	private func _iTunesLink(with url: String) -> String {
-		return "itms-services://?action=download-manifest&url=\(url)"
-	}
-
-	var displayImageSmallEndpoint: URL {
-		var comps = URLComponents()
-		comps.scheme = "https"
-		comps.host = sni()
-		comps.path = "/app57x57.png"
-		comps.port = port
-		return comps.url!
-	}
-
-	var displayImageLargeEndpoint: URL {
-		var comps = URLComponents()
-		comps.scheme = "https"
-		comps.host = sni()
-		comps.path = "/app512x512.png"
-		comps.port = port
-		return comps.url!
-	}
-	
-	var displayImageSmallData: Data {
-		_createIcon(57)
-	}
-	
-	var displayImageLargeData: Data {
-		_createIcon(512)
-	}
-	
-	private func _createIcon(_ r: CGFloat) -> Data {
-		let renderer = UIGraphicsImageRenderer(size: .init(width: r, height: r))
-		let image = renderer.image { ctx in
-			UIColor.tintColor.setFill()
-			ctx.fill(.init(x: 0, y: 0, width: r, height: r))
+	init(app: AppInfoPresentable, bundleVersion: String?) throws {
+		guard let id = app.identifier, !id.isEmpty, let version = bundleVersion ?? app.version, !version.isEmpty else {
+			throw OTATransportError.metadata
 		}
-		return image.pngData()!
+		self.identifier = id
+		self.version = version
+		self.title = app.name ?? id
 	}
 
-	var html: String {
-		"""
-		<html style="background-color: black;">
-		<script type="text/javascript">window.location="\(iTunesLinkExternal)"</script>
-		</html>
-		"""
+	static func endpoint(port: Int, token: String, asset: String) -> URL? {
+		var c = URLComponents()
+		c.scheme = "https"
+		c.host = "localhost"
+		c.port = port
+		c.path = "/\(token)/\(asset)"
+		return c.url
 	}
 
-	var installManifest: [String: Any] {[
-		"items": [[
-			"assets": [
-				[
-					"kind": "software-package",
-					"url": payloadEndpoint.absoluteString,
-				],
-				[
-					"kind": "display-image",
-					"url": displayImageSmallEndpoint.absoluteString,
-				],
-				[
-					"kind": "full-size-image",
-					"url": displayImageLargeEndpoint.absoluteString,
-				],
-			],
-			"metadata": [
-				"bundle-identifier": app.identifier,
-				"bundle-version": app.version,
-				"kind": "software",
-				"title": app.name,
-			],
-		],],
-	]}
+	static func installURL(port: Int, token: String) throws -> URL {
+		guard let manifest = endpoint(port: port, token: token, asset: "manifest.plist") else {
+			throw OTATransportError.unavailable
+		}
+		var c = URLComponents()
+		c.scheme = "itms-services"
+		c.host = ""
+		c.queryItems = [.init(name: "action", value: "download-manifest"), .init(name: "url", value: manifest.absoluteString)]
+		guard let url = c.url else { throw OTATransportError.unavailable }
+		return url
+	}
 
-	var installManifestData: Data {
-		(try? PropertyListSerialization.data(
-			fromPropertyList: installManifest,
-			format: .xml,
-			options: .zero
-		)) ?? .init()
+	func manifest(port: Int, token: String) throws -> Data {
+		let assets = try [("software-package", "app.ipa"), ("display-image", "small.png"), ("full-size-image", "large.png")]
+			.map { (kind, path) -> [String: String] in
+				guard let url = Self.endpoint(port: port, token: token, asset: path) else { throw OTATransportError.unavailable }
+				return ["kind": kind, "url": url.absoluteString]
+			}
+		let info = ["bundle-identifier": identifier, "bundle-version": version, "kind": "software", "title": title]
+		return try PropertyListSerialization.data(fromPropertyList: ["items": [["assets": assets, "metadata": info]]],
+			format: .xml, options: 0)
+	}
+
+	// No user artwork/filenames or remote image URL in the manifest.
+	static func icon(_ side: Int) throws -> Data {
+		guard let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8,
+			bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+			bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { throw OTATransportError.unavailable }
+		context.setFillColor(red: 0.15, green: 0.41, blue: 0.67, alpha: 1)
+		context.fill(CGRect(x: 0, y: 0, width: CGFloat(side), height: CGFloat(side)))
+		let data = NSMutableData()
+		guard let image = context.makeImage(),
+		      let destination = CGImageDestinationCreateWithData(data as CFMutableData, UTType.png.identifier as CFString, 1, nil)
+		else { throw OTATransportError.unavailable }
+		CGImageDestinationAddImage(destination, image, nil)
+		guard CGImageDestinationFinalize(destination) else { throw OTATransportError.unavailable }
+		return data as Data
 	}
 }

@@ -1,135 +1,75 @@
-//
-//  Server+TLS.swift
-//  feather
-//
-//  Created by samara on 22.08.2024.
-//  Copyright © 2024 Lakr Aream. All Rights Reserved.
-//  ORIGINALLY LICENSED UNDER GPL-3.0, MODIFIED FOR USE FOR FEATHER
-//
-
+// Local OTA never fetches an identity, changes trust settings, consults
+// legacy downloaded credentials, or falls back to a cleartext listener.
 import Foundation
+import Darwin
+import Security
 import NIOSSL
-import NIOTLS
-import Vapor
-import SystemConfiguration.CaptiveNetwork
 
-// MARK: - Class extension: TLS/Setup
-extension ServerInstaller {
-	// MARK: Setup
-	static let env: Environment = {
-		var env = try! Environment.detect()
-		try! LoggingSystem.bootstrap(from: &env)
-		return env
-	}()
-	
-	func setupApp(port: Int) throws -> Application {
-		let app = Application(Self.env)
-		app.threadPool = .init(numberOfThreads: 1)
-		
-		if getServerMethod() != 1 {
-			if let tls = try tls() {
-				app.http.server.configuration.tlsConfiguration = tls
-			}
-		}
-		
-		app.http.server.configuration.hostname = sni()
-		app.http.server.configuration.tcpNoDelay = true
-		app.http.server.configuration.address = .hostname("0.0.0.0", port: port)
-		app.http.server.configuration.port = port
-		app.routes.defaultMaxBodySize = "128mb"
-		app.routes.caseInsensitive = false
-		
-		return app
-	}
-	
-	// MARK: Files/IP
-	func sni() -> String {
-		let localhost = "127.0.0.1"
-		
-		if getServerMethod() == 1 {
-			return !self.getIPFix()
-				? (Self.getLocalAddress() ?? localhost)
-				: localhost
-		} else {
-			return readCommonName() ?? localhost
-		}
-	}
-	
-	func tls() throws -> TLSConfiguration? {
-		guard
-			let crt = Self.getUrl("server", ext: "crt"),
-			let pem = Self.getUrl("server", ext: "pem")
-		else {
-			return nil
-		}
-		
-		return try TLSConfiguration.makeServerConfiguration(
-			certificateChain: NIOSSLCertificate.fromPEMFile(crt.path).map {
-				NIOSSLCertificateSource.certificate($0)
-			},
-			privateKey: .privateKey(
-				try NIOSSLPrivateKey(file: pem.path, format: .pem)
-			)
-		)
-	}
-	
-	func readCommonName() -> String? {
-		guard let url = Self.getUrl("commonName", ext: "txt") else {
-			return nil
-		}
-		
-		return try? String(contentsOf: url, encoding: .utf8)
-			.trimmingCharacters(in: .whitespacesAndNewlines)
-	}
-}
+enum OTAIdentity {
+	private static let lock = NSRecursiveLock()
 
-extension ServerInstaller {
-	static func getUrl(_ name: String, ext: String) -> URL? {
-		let fileManager = FileManager.default
-		
-		let documentsURL = URL.documentsDirectory.appendingPathComponent("\(name).\(ext)")
-		let bundlesURL = Bundle.main.url(forResource: name, withExtension: ext)
-		
-		if fileManager.fileExists(atPath: documentsURL.path) {
-			return documentsURL
-		}
-		
-		if let bundlesURL, fileManager.fileExists(atPath: bundlesURL.path) {
-			return bundlesURL
-		}
-		
-		return nil
+	static func synchronized<T>(_ operation: () throws -> T) rethrows -> T {
+		lock.lock(); defer { lock.unlock() }
+		return try operation()
 	}
-	
-	static func getLocalAddress() -> String? {
-		var address: String?
-		var ifaddr: UnsafeMutablePointer<ifaddrs>?
-		
-		if getifaddrs(&ifaddr) == 0 {
-			var ptr = ifaddr
-			while ptr != nil {
-				let interface = ptr!.pointee
-				let addrFamily = interface.ifa_addr.pointee.sa_family
-				
-				if addrFamily == UInt8(AF_INET) {
-					
-					let name = String(cString: interface.ifa_name)
-					if name == "en0" || name == "pdp_ip0" {
-						
-						var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-						if getnameinfo(interface.ifa_addr, socklen_t(interface.ifa_addr.pointee.sa_len),
-						               &hostname, socklen_t(hostname.count),
-						               nil, socklen_t(0), NI_NUMERICHOST) == 0 {
-							address = String(cString: hostname)
-						}
-						
-					}
+
+	static func directory() throws -> URL {
+		try PrivateMaterialStore.prepare()
+		return PrivateMaterialStore.root.appendingPathComponent("OTAIdentity", isDirectory: true)
+	}
+
+	static func validate(directory: URL) throws {
+		_ = try configuration(in: directory)
+	}
+
+	static func configuration(in folder: URL) throws -> TLSConfiguration {
+		do {
+			func read(_ name: String) throws -> [UInt8] {
+				let fd = folder.appendingPathComponent(name).withUnsafeFileSystemRepresentation { path in
+					path.map { Darwin.open($0, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK) } ?? -1
 				}
-				ptr = ptr!.pointee.ifa_next
+				guard fd >= 0 else { throw OTATransportError.identity }
+				let h = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+				var info = stat()
+				let limit = 256 * 1024
+				guard fstat(fd, &info) == 0, (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG),
+				      info.st_size > 0, info.st_size <= limit,
+				      let data = try h.read(upToCount: limit + 1), data.count == Int(info.st_size)
+				else { throw OTATransportError.identity }
+				return Array(data)
 			}
-			freeifaddrs(ifaddr)
+
+			let (chainBytes, keyBytes) = try synchronized {
+				var info = stat()
+				guard lstat(folder.path, &info) == 0, (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR) else {
+					throw OTATransportError.identity
+				}
+				return try (read("chain.pem"), read("private-key.pem"))
+			}
+			let certs = try NIOSSLCertificate.fromPEMBytes(chainBytes)
+			guard (1...16).contains(certs.count) else { throw OTATransportError.identity }
+			let chain = try certs.map { cert -> SecCertificate in
+				let der = Data(try cert.toDERBytes()) as CFData
+				guard let certificate = SecCertificateCreateWithData(nil, der) else { throw OTATransportError.identity }
+				return certificate
+			}
+			let policy = SecPolicyCreateSSL(true, "localhost" as CFString)
+			var result: SecTrust?
+			guard SecTrustCreateWithCertificates(chain as CFArray, policy, &result) == errSecSuccess,
+			      let trust = result, SecTrustSetNetworkFetchAllowed(trust, false) == errSecSuccess,
+			      SecTrustEvaluateWithError(trust, nil) else { throw OTATransportError.identity }
+
+			// No interactive stdin prompts or cached passphrases in a mobile server.
+			let noPrompt: NIOSSLPassphraseCallback<[UInt8]> = { _ in throw OTATransportError.identity }
+			let key = try NIOSSLPrivateKey(bytes: keyBytes, format: .pem, passphraseCallback: noPrompt)
+			let tls = TLSConfiguration.makeServerConfiguration(
+				certificateChain: certs.map { .certificate($0) }, privateKey: .privateKey(key)
+			)
+			// Validate configuration before exposing the manifest URL.
+			_ = try NIOSSLContext(configuration: tls)
+			return tls
+		} catch {
+			throw OTATransportError.identity
 		}
-		
-		return address
 	}
 }
