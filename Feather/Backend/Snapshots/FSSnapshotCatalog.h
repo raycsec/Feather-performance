@@ -237,14 +237,18 @@ static int cat_valid_path(const char *path){
         p=q+1;}
     return 1;
 }
-int fs_snapshot_read_generation(const char *store,const char *uuid,const char *gen,const char *path,uint64_t max,
+static int cat_read(const char *store,const char *uuid,const char *gen,const char *path,uint64_t max,
                      int (*bytes)(void *,const void *,size_t),int (*cancel)(void *),void *ctx){
     if(!cat_valid_path(path)||max>CAT_READ_MAX||!bytes)return EINVAL;
     Query q={.path=path,.generation=gen,.max=max,.bytes=bytes};return catalog_request(store,uuid,&q,cancel,ctx);
 }
+int fs_snapshot_read_generation(const char *store,const char *uuid,const char *gen,const char *path,uint64_t max,
+                     int (*bytes)(void *,const void *,size_t),int (*cancel)(void *),void *ctx){
+    return gen?cat_read(store,uuid,gen,path,max,bytes,cancel,ctx):EINVAL;
+}
 int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_t max,int (*bytes)(void *,const void *,size_t),
                      int (*cancel)(void *),void *ctx){
-    return fs_snapshot_read_generation(store,uuid,NULL,path,max,bytes,cancel,ctx);
+    return cat_read(store,uuid,NULL,path,max,bytes,cancel,ctx);
 }
 int fs_snapshot_member_stat(const char *store,const char *uuid,const char *gen,const char *path,
                             int *kind,uint64_t *size,int (*cancel)(void *),void *ctx){

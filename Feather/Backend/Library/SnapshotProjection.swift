@@ -6,7 +6,7 @@ import Darwin
 #else
 import Glibc
 @_silgen_name("renameat2")
-private func projectionRename(_ a: Int32, _ source: String, _ b: Int32, _ target: String, _ flags: UInt32) -> Int32
+private func projectionRename(_ a: Int32, _ source: UnsafePointer<CChar>, _ b: Int32, _ target: UnsafePointer<CChar>, _ flags: UInt32) -> Int32
 #endif
 
 enum SnapshotProjectionError: LocalizedError {
@@ -73,7 +73,7 @@ enum SnapshotProjection {
 				guard let raw, let out else { return EINVAL }
 				let x = Unmanaged<Lookup>.fromOpaque(raw).takeUnretainedValue()
 				let rc = fs_snapshot_read_range(x.root, x.id, x.generation, x.executable,
-					at, out, count, Self.check, raw)
+					at, out, count, Lookup.check, raw)
 				if rc != 0 { x.rangeError = rc }
 				return rc
 			}, pointer)
@@ -168,7 +168,9 @@ enum SnapshotProjection {
 			#if canImport(Darwin)
 			let rc = renamex_np(draft.path, target.path, UInt32(RENAME_EXCL))
 			#else
-			let rc = projectionRename(AT_FDCWD, draft.path, AT_FDCWD, target.path, 1)
+			let rc = draft.path.withCString { src in target.path.withCString { dst in
+				projectionRename(AT_FDCWD, src, AT_FDCWD, dst, 1)
+			} }
 			#endif
 			guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
 			return target.appendingPathComponent(appName, isDirectory: true)
