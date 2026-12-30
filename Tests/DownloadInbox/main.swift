@@ -76,14 +76,16 @@ func crashWorker(_ dir:URL,id:UUID,point:String)throws {
 }
 do {
 if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="worker" {
-    try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:UUID(uuidString:CommandLine.arguments[3])!,point:CommandLine.arguments[4])
-    fatalError("worker did not stop")
+    guard let id=UUID(uuidString:CommandLine.arguments[3]),["delivery","in-flight","cancel"].contains(CommandLine.arguments[4]) else{stop(64,"invalid crash-worker arguments")}
+    try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:id,point:CommandLine.arguments[4])
+    stop(73,"crash worker did not terminate at the boundary")
 }
 // Process 1: receive an actual HTTP 503 Retry-After, reserve a generation in the production
 // journal, then terminate before acknowledgement. No URL or opaque resume data is saved here.
 if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="retry-worker" {
-    let root=URL(fileURLWithPath:CommandLine.arguments[2]),id=UUID(uuidString:CommandLine.arguments[3])!
-    let url=URL(string:"http://127.0.0.1:\(CommandLine.arguments[4])/retry")!, store=journal(root)
+    guard let id=UUID(uuidString:CommandLine.arguments[3]),let port=UInt16(CommandLine.arguments[4]),port>0 else {stop(64,"invalid retry-worker arguments")}
+    let root=URL(fileURLWithPath:CommandLine.arguments[2])
+    let url=URL(string:"http://127.0.0.1:\(port)/retry")!, store=journal(root)
     var b=JobLedger();_=b.start(.download,title:"sensitive source must not be persisted",stage:"Downloading",id:id,systemTransfer:true)
     try store.write(b.records)
     let started=b
@@ -118,6 +120,12 @@ final class LocalDelegate:NSObject, URLSessionDownloadDelegate, @unchecked Senda
         guard let response=downloadTask.response as? HTTPURLResponse else{stop(69,"missing download response")}
         note("phase=receive-temp generation=\(generation) status=\(response.statusCode) expected-length=\(response.expectedContentLength)")
         guard response.statusCode==200 && response.expectedContentLength<0 else{stop(69,"unknown-length HTTP 200 assertion")}
+        // Shape, not location: if Darwin returns an alias or a short body, the new log can
+        // distinguish that from the fixture not starting without weakening the ownership checks.
+        var info=stat()
+        if lstat(location.path,&info)==0 {
+            note("temp-shape regular=\(info.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG)) links=\(info.st_nlink) bytes=\(info.st_size)")
+        }
         do { _=try store.receive(systemFile:location,identity:key,response:TransferResponse(http:response),generation:generation) }
         catch {stop(71,"temporary URL handoff generation=\(generation)",error:error)}
     }
@@ -176,8 +184,9 @@ for point in ["delivery","in-flight","cancel"] {
     try expect(r.publication != c.receipt.publication && (r.publication != nil)==(point=="in-flight"),"crash-time publication attempt not distinguished")
     try expect(try Data(contentsOf:c.file)==signature,"reopened archive damaged")
     let receiptBytes=try Data(contentsOf:c.file.deletingLastPathComponent().appendingPathComponent("receipt.json"))
-    let dict=try JSONSerialization.jsonObject(with:receiptBytes) as! [String:Any]
-    let key=dict["identity"] as! [String:Any],source=key["source"] as! [String:Any]
+    guard let dict=try JSONSerialization.jsonObject(with:receiptBytes) as? [String:Any],
+          let key=dict["identity"] as? [String:Any],let source=key["source"] as? [String:Any]
+    else {stop(73,"receipt JSON schema assertion")}
     try expect(Set(key.keys)==["jobID","rowKey","manual","source"] && Set(source.keys)==["repositoryKey","bundleID","version"],"unapproved identity fields")
     let durable=String(decoding:try Data(contentsOf:journal(d).file)+receiptBytes,as:UTF8.self)
     try expect(!durable.contains("://") && !durable.contains("NOT-STORED"),"sensitive URL leaked to disk")
@@ -189,6 +198,7 @@ for point in ["delivery","in-flight","cancel"] {
     try store.release(c,retain:false)
     try expect(try store.scan().ready.isEmpty,"original retained after import")
 }
+note("phase=http-envelope-ownership-and-negative-cases")
 let d=try subdir(),store=inbox(d),id=UUID(),key=identity(id)
 let partial=TransferResponse(status:206,expected:bytes-12,range:"bytes 12-\(bytes-1)/\(bytes)",encoding:"identity")
 try partial.validate(fileSize:bytes)
@@ -245,6 +255,7 @@ let report=try damaged.scan(now:Date().addingTimeInterval(3*86400))
 try expect(report.expired==[emptyID] && fm.fileExists(atPath:slot.appendingPathComponent("archive.ipa").path),"TTL deleted inaccessible/newer committed record or leaked an empty draft")
 print("PASS: durable download receipt and job journal across 3 actual process exits; protected ownership, HTTP/range/size gates, foreground authorization, leases/TTL/capacity, cancellation and independent system completion")
 
+note("phase=retry-policy-and-generation-fences")
 let now=Date(timeIntervalSince1970:1735689600)
 for status in [404,401,403,412,400] {try expect(!DownloadRetry.transient(status:status,error:nil),"permanent status retried")}
 for code in [NSURLErrorCancelled,NSURLErrorServerCertificateUntrusted] {try expect(!DownloadRetry.transient(status:nil,error:NSError(domain:NSURLErrorDomain,code:code)),"unsafe retry")}
