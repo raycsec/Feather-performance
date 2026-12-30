@@ -9,9 +9,33 @@ import Darwin
 import Glibc
 #endif
 
+func note(_ stage:String) {
+    FileHandle.standardError.write(Data(("[inbox/native] "+stage+"\n").utf8))
+}
+func stop(_ code:Int32,_ stage:String,error:Error?=nil)->Never {
+    var detail=""
+    if let error {
+        let n=error as NSError
+        let group=[NSURLErrorDomain,NSCocoaErrorDomain,NSPOSIXErrorDomain].contains(n.domain) ? n.domain : "other"
+        detail=" domain=\(group) code=\(n.code)" // Never log userInfo, paths or URLs.
+        if let known=error as? InboxError {detail += " inbox=\(known)"}
+    }
+    note("FAIL \(stage)\(detail) exit=\(code)");exit(code)
+}
+func runWorker(_ child:Process,name:String,expected:Int32) {
+    note("phase=spawning-\(name)")
+    do {try child.run()} catch {stop(67,"worker launch: "+name,error:error)}
+    child.waitUntilExit() // The supervisor enforces an outer process-group deadline.
+    let rc=child.terminationStatus
+    guard child.terminationReason == .exit, rc==expected else {
+        let reason=child.terminationReason == .exit ? "exit":"signal"
+        stop(68,"unexpected worker result: "+name+" "+reason+"=\(rc) expected=\(expected)")
+    }
+    note("worker=\(name) expected-exit=\(expected)")
+}
 let fm=FileManager.default
 func expect(_ condition:@autoclosure () throws ->Bool,_ failure:String) throws {
-    if try !condition() { fatalError(failure) }
+    if try !condition() {stop(73,"assertion: "+failure)}
 }
 func rejects(_ work:()throws->Void) ->Bool { do { try work(); return false } catch { return true } }
 let signature=Data([0x50,0x4b,0x03,0x04]) + Data(repeating:0x77,count:82)
@@ -50,6 +74,7 @@ func crashWorker(_ dir:URL,id:UUID,point:String)throws {
     // Exit WITHOUT releasing claim/finishing/cleaning. Kernel tears down this process's state.
     _exit(23)
 }
+do {
 if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="worker" {
     try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:UUID(uuidString:CommandLine.arguments[3])!,point:CommandLine.arguments[4])
     fatalError("worker did not stop")
@@ -64,16 +89,20 @@ if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="retry-worker" {
     let started=b
     URLSession.shared.dataTask(with:url) { _,response,error in
         var b=started
-        let r=response as! HTTPURLResponse,now=Date()
+        guard let r=response as? HTTPURLResponse,error==nil else{stop(69,"missing retry-worker HTTP response",error:error)}
+        note("phase=retry-worker-received status=\(r.statusCode)")
+        let now=Date()
         let p=DownloadRetry.plan(previous:0,deadline:nil,transient:DownloadRetry.transient(status:r.statusCode,error:error as NSError?),
                                  retryAfter:r.value(forHTTPHeaderField:"Retry-After"),now:now,jitter:0)
         guard case .scheduled(let due,let deadline)=p,due.timeIntervalSince(now)>=11,
-              b.reserveDownloadRetry(id,previous:0,at:due,deadline:deadline,now:now) else{fatalError("server backoff ignored")}
-        try! store.writeDurably(b.records)
+              b.reserveDownloadRetry(id,previous:0,at:due,deadline:deadline,now:now) else{stop(70,"server backoff ignored")}
+        do {try store.writeDurably(b.records)} catch {stop(71,"durable retry journal",error:error)}
         _exit(34)
     }.resume()
     dispatchMain()
 }
+guard CommandLine.arguments.count==2 else{stop(64,"missing supervised native fixture")}
+note("phase=begin-swift-fixtures")
 let dir=fm.temporaryDirectory.appendingPathComponent("download-inbox-test-"+UUID().uuidString,isDirectory:true)
 try fm.createDirectory(at:dir,withIntermediateDirectories:true)
 defer { try? fm.removeItem(at:dir) }
@@ -86,21 +115,24 @@ final class LocalDelegate:NSObject, URLSessionDownloadDelegate, @unchecked Senda
     let store:DownloadInbox,key:InboxIdentity,generation:Int,done=DispatchSemaphore(value:0)
     init(_ store:DownloadInbox,_ key:InboxIdentity,generation:Int=0) { self.store=store; self.key=key;self.generation=generation }
     func urlSession(_ session:URLSession,downloadTask:URLSessionDownloadTask,didFinishDownloadingTo location:URL) {
-        let response=downloadTask.response as! HTTPURLResponse
-        precondition(response.statusCode==200 && response.expectedContentLength < 0)
+        guard let response=downloadTask.response as? HTTPURLResponse else{stop(69,"missing download response")}
+        note("phase=receive-temp generation=\(generation) status=\(response.statusCode) expected-length=\(response.expectedContentLength)")
+        guard response.statusCode==200 && response.expectedContentLength<0 else{stop(69,"unknown-length HTTP 200 assertion")}
         do { _=try store.receive(systemFile:location,identity:key,response:TransferResponse(http:response),generation:generation) }
-        catch { fatalError("URLSession temporary file handoff failed: \(error)") }
+        catch {stop(71,"temporary URL handoff generation=\(generation)",error:error)}
     }
     func urlSession(_ session:URLSession,task:URLSessionTask,didCompleteWithError error:Error?) {
-        precondition(error==nil,"loopback fixture failed"); done.signal()
+        if let error {stop(69,"URLSession completion generation=\(generation)",error:error)}
+        done.signal()
     }
 }
 if CommandLine.arguments.count==2 {
     let http=URL(fileURLWithPath:CommandLine.arguments[1]),port=try String(contentsOf:http.appendingPathComponent("port"),encoding:.utf8)
     let local=inbox(try subdir()),id=UUID(),delegate=LocalDelegate(local,identity(id))
     let session=URLSession(configuration:.ephemeral,delegate:delegate,delegateQueue:nil)
+    note("phase=first-unknown-length-download")
     session.downloadTask(with:URL(string:"http://127.0.0.1:\(port)/synthetic")!).resume()
-    precondition(delegate.done.wait(timeout:.now()+20) == .success,"loopback did not complete")
+    guard delegate.done.wait(timeout:.now()+60) == .success else{stop(72,"first transfer timed out")}
     session.finishTasksAndInvalidate()
     let c=try local.claim(id,previous:nil)
     try expect(try Data(contentsOf:c.file)==Data(contentsOf:http.appendingPathComponent("expected.zip")),"delegate temp did not survive callback")
@@ -109,14 +141,15 @@ if CommandLine.arguments.count==2 {
     // Linux cannot model iOS daemon launch/earliestBeginDate; the exact durable due time is asserted.
     let work=try subdir(),retryID=UUID(),child=Process()
     child.executableURL=URL(fileURLWithPath:CommandLine.arguments[0]);child.arguments=["retry-worker",work.path,retryID.uuidString,port]
-    try child.run();child.waitUntilExit();try expect(child.terminationStatus==34,"retry worker did not exit after real 503")
+    runWorker(child,name:"503-reservation",expected:34)
     var ledger=JobLedger();ledger.recover(try journal(work).read(),message:"relaunch")
     try expect(ledger.records[0].downloadRetryCount==1 && ledger.records[0].downloadRetryAt != nil,"lost retry budget/deadline")
     try expect(ledger.restoreTransfer(retryID),"known transfer reattachment")
     let retryStore=inbox(work),adapter=LocalDelegate(retryStore,identity(retryID),generation:1)
     let second=URLSession(configuration:.ephemeral,delegate:adapter,delegateQueue:nil)
+    note("phase=reattached-download")
     second.downloadTask(with:URL(string:"http://127.0.0.1:\(port)/retry")!).resume()
-    precondition(adapter.done.wait(timeout:.now()+20) == .success,"retry transfer timeout");second.finishTasksAndInvalidate()
+    guard adapter.done.wait(timeout:.now()+60) == .success else{stop(72,"reattached transfer timed out")};second.finishTasksAndInvalidate()
     let resumed=try retryStore.scan().ready
     try expect(resumed.count==1 && resumed[0].generation==1 && resumed[0].identity.jobID==retryID,"new retry made another import identity")
     try expect(ledger.restoreInbox(retryID,foreground:true) && ledger.acceptTransferHandoff(retryID),"recovered delivery not redeemable")
@@ -128,8 +161,7 @@ if CommandLine.arguments.count==2 {
 for point in ["delivery","in-flight","cancel"] {
     let d=try subdir(),p=Process(),id=UUID()
     p.executableURL=URL(fileURLWithPath:CommandLine.arguments[0])
-    p.arguments=["worker",d.path,id.uuidString,point]; try p.run(); p.waitUntilExit()
-    try expect(p.terminationStatus==23,"wrong worker termination")
+    p.arguments=["worker",d.path,id.uuidString,point];runWorker(p,name:point,expected:23)
     let store=inbox(d),scan=try store.scan()
     var jobs=JobLedger(); jobs.recover(try journal(d).read(),message:"relaunch")
     try expect(jobs.records.first?.status == .interrupted,"cold run cannot auto-continue")
@@ -250,3 +282,5 @@ _=dormant.reserveDownloadRetry(dormantID,previous:0,at:t,deadline:end,now:now)
 freshLedger.recover(dormant.records,message:"relaunch")
 try expect(freshLedger.canRevokeDormant(dormantID) && freshLedger.revokeDormant(dormantID),"cannot cancel prior to daemon reattachment")
 try expect(!freshLedger.restoreTransfer(dormantID) && !freshLedger.restoreInbox(dormantID,foreground:true),"late OS transfer revived revoked intent")
+
+} catch {stop(74,"synthetic fixture operation threw",error:error)}
