@@ -2,10 +2,18 @@ import SwiftUI
 
 @MainActor struct LegacyMigrationView: View {
     @ObservedObject private var jobs=JobCenter.shared
-    @State private var rows:[LegacyVersionChoice]=[], selected:LegacyVersionChoice?
-    @State private var logical:UInt64?, allocated:UInt64?, complete=false, reviewed=false
-    @State private var running=false, message:LocalizedStringKey?, confirming=false
-    @State private var op:Task<Void,Never>?, transferred:Int64=0,total:Int64=0
+    @State private var rows: [LegacyVersionChoice] = []
+    @State private var selected: LegacyVersionChoice?
+    @State private var logical: UInt64?
+    @State private var allocated: UInt64?
+    @State private var complete = false
+    @State private var reviewed = false
+    @State private var running = false
+    @State private var message: LocalizedStringKey?
+    @State private var confirming = false
+    @State private var op: Task<Void, Never>?
+    @State private var transferred: Int64 = 0
+    @State private var total: Int64 = 0
     private func size(_ n:UInt64)->String {ByteCountFormatter.string(fromByteCount:Int64(clamping:n),countStyle:.file)}
     var body: some View {
         List {

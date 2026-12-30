@@ -5,12 +5,21 @@ import Nuke
     private enum Category:String,Identifiable {case images,http,work,orphans,checkpoint;var id:String{rawValue}}
     @ObservedObject private var jobs=JobCenter.shared
     @AppStorage(NetworkImageBudget.key) private var imageMiB=500
-    @State private var images:Int?,http:Int?,httpLimit:Int?,workEstimate:UInt64?
+    @State private var images: Int?
+    @State private var http: Int?
+    @State private var httpLimit: Int?
+    @State private var workEstimate: UInt64?
     @State private var previewWork:Task<Void,Never>?
-    @State private var busy=false,selection:Category?,estimate:UInt64?,candidateCount:UInt64?
+    @State private var busy = false
+    @State private var selection: Category?
+    @State private var estimate: UInt64?
+    @State private var candidateCount: UInt64?
     @State private var measuringPool=false
-    @State private var checkpointToken:String?, checkpointCoverage:UInt64?
-    @State private var lastChange:Int64?,lastVolume:Int64?,notice:LocalizedStringKey?
+    @State private var checkpointToken: String?
+    @State private var checkpointCoverage: UInt64?
+    @State private var lastChange: Int64?
+    @State private var lastVolume: Int64?
+    @State private var notice: LocalizedStringKey?
     private var active:Bool {jobs.jobs.contains{$0.status == .running}}
     private var imageCache:DataCache? {ImagePipeline.shared.configuration.dataCache as? DataCache}
     private func size(_ n:Int64)->String {ByteCountFormatter.string(fromByteCount:n,countStyle:.file)}
