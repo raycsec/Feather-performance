@@ -243,16 +243,20 @@
         }
       }
     },
-    "Latest signing: newly stored payload" : {
+    "Latest signing: new logical payload" : {
       "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近一次签名：新增存储内容"
+            "value" : "最近一次签名：新增逻辑内容大小"
           }
         }
       }
+    },
+    "Latest signing: new stored representation" : {
+      "extractionState" : "manual",
+      "localizations" : { "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近签名：新增对象的存储表示大小" } } }
     },
     "Signing additions with measurements" : {
       "extractionState" : "manual",

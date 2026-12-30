@@ -67,10 +67,12 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		lease2.release(); try check(WorkspaceUseLease.active.isEmpty, "lease eventually released")
 		let prior = UUID(), missing = UUID()
 		let versions = [prior:VersionSpaceMeasurement(logical:65536, insertedAtCommit:100),
-		                id:VersionSpaceMeasurement(logical:65536, insertedAtCommit:12)]
+		                id:VersionSpaceMeasurement(logical:65536, insertedAtCommit:12,storedAtCommit:7)]
 		let totals = VersionSpaceTotals(versions,signedNewestFirst:[missing,id])
 		try check(totals.logical == 131072 && totals.signedInsertions == 12 && totals.signedCoverage == 1 &&
 		          totals.signedCount == 2 && totals.latestSigning == nil, "no inference for missing signed delta")
+		let encoded = VersionSpaceTotals(versions,signedNewestFirst:[id])
+		try check(encoded.latestSigning == 12 && encoded.latestStored == 7 && totals.latestStored == nil, "encoded sizes separate from raw and missing remains unknown")
 		try check(VersionSpaceTotals(versions,signedNewestFirst:nil).signedInsertions == nil, "unavailable DB is not zero")
 		try check(fm.fileExists(atPath: exported.path) && fm.fileExists(atPath: outside.appendingPathComponent("secret").path), "survey never mutates origins")
 		print("PASS: storage inventory, no-follow, cross-category inode dedup, 30 GiB sparse archive, independent leases, precise/unknown signing delta")

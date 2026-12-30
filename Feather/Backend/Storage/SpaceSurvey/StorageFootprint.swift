@@ -176,11 +176,16 @@ struct StorageFootprintScan {
 struct VersionSpaceMeasurement: Sendable {
 	let logical: UInt64
 	let insertedAtCommit: UInt64?
+	let storedAtCommit: UInt64?
+	init(logical: UInt64, insertedAtCommit: UInt64?, storedAtCommit: UInt64? = nil) {
+		self.logical = logical; self.insertedAtCommit = insertedAtCommit; self.storedAtCommit = storedAtCommit
+	}
 }
 struct VersionSpaceTotals: Sendable {
 	let logical: UInt64?
 	let signedInsertions: UInt64?
 	let latestSigning: UInt64?
+	let latestStored: UInt64?
 	let signedCoverage: Int
 	let signedCount: Int?
 	init(_ versions: [UUID: VersionSpaceMeasurement], signedNewestFirst: [UUID]?) {
@@ -196,6 +201,7 @@ struct VersionSpaceTotals: Sendable {
 		logical = sum(versions.values.map(\.logical))
 		signedCount = signedNewestFirst?.count
 		latestSigning = signedNewestFirst?.first.flatMap { versions[$0]?.insertedAtCommit }
+		latestStored = signedNewestFirst?.first.flatMap { versions[$0]?.storedAtCommit }
 		let measured = (signedNewestFirst ?? []).compactMap { versions[$0]?.insertedAtCommit }
 		signedCoverage = measured.count
 		signedInsertions = signedNewestFirst == nil || (measured.isEmpty && signedCount != 0) ? nil : sum(measured)

@@ -17,6 +17,7 @@ private struct SpaceSlice: Identifiable {
 	@State private var versionCount: Int?
 	@State private var signedDelta: UInt64?
 	@State private var latestDelta: UInt64?
+	@State private var latestStored: UInt64?
 	@State private var coverage: (Int, Int)?
 	@State private var logBytes: UInt64?
 	@State private var logFiles: Int?
@@ -73,7 +74,8 @@ private struct SpaceSlice: Identifiable {
 				LabeledContent("All versions, logical payload", value: show(snapshotsLogical))
 				LabeledContent("Unique objects, stored representation", value: show(scan?[.objects].logical))
 				LabeledContent("Object pool allocation", value: show(scan?[.objects].allocated))
-				LabeledContent("Latest signing: newly stored payload", value: show(latestDelta))
+				LabeledContent("Latest signing: new logical payload", value: show(latestDelta))
+				LabeledContent("Latest signing: new stored representation", value: show(latestStored))
 				LabeledContent("Signing additions with measurements", value: show(signedDelta))
 				if let coverage { LabeledContent("Signed versions measured", value: "\(coverage.0) / \(coverage.1)") }
 				Text("Signing additions count new uncompressed object bytes at commit, not physical bytes freed by deleting a signed version. Older versions without a receipt remain unmeasured.")
@@ -147,11 +149,11 @@ private struct SpaceSlice: Identifiable {
 		guard !Task.isCancelled else { return }
 		versionCount = summaries?.count
 		if let sums = summaries {
-			let totals = VersionSpaceTotals(sums.mapValues { VersionSpaceMeasurement(logical: $0.logicalBytes, insertedAtCommit: $0.newPayloadBytes) },
+			let totals = VersionSpaceTotals(sums.mapValues { VersionSpaceMeasurement(logical: $0.logicalBytes, insertedAtCommit: $0.newPayloadBytes, storedAtCommit: $0.newStoredBytes) },
 			                               signedNewestFirst: try? signedIDs())
-			snapshotsLogical = totals.logical; signedDelta = totals.signedInsertions; latestDelta = totals.latestSigning
+			snapshotsLogical = totals.logical; signedDelta = totals.signedInsertions; latestDelta = totals.latestSigning; latestStored = totals.latestStored
 			coverage = totals.signedCount.map { (totals.signedCoverage, $0) }
-		} else { snapshotsLogical = nil; signedDelta = nil; latestDelta = nil; coverage = nil }
+		} else { snapshotsLogical = nil; signedDelta = nil; latestDelta = nil; latestStored = nil; coverage = nil }
 		let logs = await JobDiagnostics.shared.summary()
 		logBytes = logs.available ? UInt64(max(0,logs.usedBytes)) : nil; logFiles = logs.available ? logs.files : nil
 		networkReported = (ImagePipeline.shared.configuration.dataCache as? DataCache)?.totalSize
