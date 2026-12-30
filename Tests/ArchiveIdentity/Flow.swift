@@ -16,33 +16,39 @@ func hashFile(_ url: URL) throws -> String {
 	guard FAIFingerprint(f,&out,&size,65536,nil,nil)==0 else { throw ArchiveIdentityError.changed }
 	return out.map { String(format:"%02x",$0) }.joined()
 }
-func manifest(_ base: URL) throws -> String {
-	let fm = FileManager.default
-	guard let en = fm.enumerator(at:base,includingPropertiesForKeys:[.isRegularFileKey]) else { throw ArchiveIdentityError.unavailable }
-	var rows = [String]()
-	for case let f as URL in en {
-		if try f.resourceValues(forKeys:[.isRegularFileKey]).isRegularFile == true {
-			let name = String(f.path.dropFirst(base.path.count+1))
-			rows.append(name + "\u{0}" + (try hashFile(f)))
-		}
-	}
-	guard !rows.isEmpty else { throw ArchiveIdentityError.unavailable }
-	return try digest(Data(rows.sorted().joined(separator:"\n").utf8))
-}
 actor TestCatalog {
+	// Real production snapshot capture/validation on a dedicated test root.
+	// Only the application-specific Core Data query is represented in memory.
+	private let cas:URL
 	private var versions = [UUID:URL]()
-	private var extracts = 0
-	func counted() { extracts += 1 }
-	func count() -> Int { extracts }
-	func register(_ id:UUID,_ tree:URL) throws -> String {
-		let token = try manifest(tree); versions[id]=tree; return token
+	private var extracts=0
+	init(cas:URL){self.cas=cas}
+	private func operation(_ op:Int32,_ id:UUID,_ source:URL?=nil) throws -> String{
+		var stats=FSSnapshotStats()
+		let code=fs_snapshot(op,cas.path,id.uuidString.lowercased(),source?.path,nil,nil,nil,&stats)
+		guard code==0 else{throw NSError(domain:NSPOSIXErrorDomain,code:Int(code))}
+		return withUnsafeBytes(of:&stats.manifest_sha256){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
 	}
-	func valid(_ r:ArchiveImportReceipt) throws -> Bool {
-		guard let tree=versions[r.versionID] else {return false}
-		return try manifest(tree)==r.manifestSHA256
+	func counted(){extracts+=1}
+	func count()->Int{extracts}
+	func register(_ id:UUID,_ tree:URL)throws->String{
+		let token=try operation(Int32(FS_CAPTURE),id,tree.appendingPathComponent("Payload/Fixture.app"))
+		versions[id]=tree
+		return token
 	}
-	func location(_ id:UUID) -> URL? { versions[id] }
-	func forget(_ id:UUID) { versions[id]=nil }
+	func valid(_ receipt:ArchiveImportReceipt)throws->Bool{
+		guard let tree=versions[receipt.versionID],
+			  FileManager.default.fileExists(atPath:tree.appendingPathComponent("Payload/Fixture.app/Info.plist").path)
+		else{return false}
+		return try operation(Int32(FS_VALIDATE),receipt.versionID)==receipt.manifestSHA256
+	}
+	func location(_ id:UUID)->URL?{versions[id]}
+	func replaceForRollback(_ id:UUID)throws{
+		guard let tree=versions[id] else{throw ArchiveIdentityError.unavailable}
+		_=try operation(Int32(FS_DELETE),id)
+		_=try operation(Int32(FS_CAPTURE),id,tree.appendingPathComponent("Payload/Fixture.app"))
+	}
+	func forget(_ id:UUID){versions[id]=nil}
 }
 final class Flag: @unchecked Sendable {
 	let lock=NSLock(); private var b=false
@@ -103,7 +109,7 @@ struct Harness: Sendable {
 		try fm.copyItem(at:original,to:copy)
 		let age=Date(timeIntervalSince1970:1600000000)
 		for url in [original,other] { try fm.setAttributes([.modificationDate:age],ofItemAtPath:url.path) }
-		let root=work.appendingPathComponent("index"),catalog=TestCatalog()
+		let root=work.appendingPathComponent("index"),catalog=TestCatalog(cas:work.appendingPathComponent("real-snapshots"))
 		let h=Harness(index:ArchiveImportIndex(root:root),catalog:catalog,work:work)
 		var ids=[UUID]()
 		try await withThrowingTaskGroup(of:UUID.self){ group in
@@ -124,6 +130,7 @@ struct Harness: Sendable {
 		// snapshot bytes no longer match the receipt. Keep the old version.
 		let loc=await catalog.location(a)!
 		try Data("locally changed projection".utf8).write(to:loc.appendingPathComponent("Payload/Fixture.app/Info.plist"))
+		try await catalog.replaceForRollback(a)
 		let rolled=try await h.run(original)
 		precondition(rolled != a)
 		await catalog.forget(rolled)
@@ -141,7 +148,7 @@ struct Harness: Sendable {
 		precondition(corrected != b && corrected != healed)
 		let record=try JSONDecoder().decode(ArchiveImportReceipt.self,from:Data(contentsOf:firstRecord))
 		precondition(record.original.sha256==expected && record.versionID==corrected)
-		print("PASS: stale projected bytes, deleted database version, truncated receipt and cross-key receipt cannot be reused")
+		print("PASS: real CAS root rollback under same UUID, deleted catalog row, truncated receipt and cross-key receipt cannot be reused")
 
 		// No pathname handoff between hashing and decompression. A replacement
 		// in the live verifier must fail before the extract callback runs.

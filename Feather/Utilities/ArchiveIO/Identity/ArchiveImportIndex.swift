@@ -232,6 +232,9 @@ final class ArchiveImportReservation: @unchecked Sendable {
 		let record = try ArchiveImportReceipt.make(fingerprint, versionID, manifestSHA256)
 		let encoded = try JSONEncoder().encode(record)
 		try encoded.write(to:recordURL,options:.atomic)
+		// One successful durable-commit receipt per owner. Never let a reused
+		// reservation replace it with another library version.
+		FAIUnlock(fd); fd = -1
 	}
 	func close() {
 		mutex.lock(); defer { mutex.unlock() }

@@ -17,6 +17,8 @@ PY
 io="$root/Feather/Utilities/ArchiveIO"
 cc -std=gnu11 -O2 -Wall -Wextra -Werror -c "$io/FeatherArchiveIO.c" -o "$work/io.o"
 cc -std=gnu11 -O2 -Wall -Wextra -Werror -c "$io/Identity/ArchiveIdentityNative.c" -o "$work/id.o"
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -c "$root/Feather/Backend/Snapshots/FeatherSnapshot.c" -o "$work/snap.o"
+printf '#include "%s"\n#include "%s"\n' "$io/FeatherArchiveIO.h" "$root/Feather/Backend/Snapshots/FeatherSnapshot.h" > "$work/testbridge.h"
 for unit in ioapi unzip zip; do
   cc -std=gnu11 -O2 -I"$MINIZIP_DIR/include" -c "$MINIZIP_DIR/$unit.c" -o "$work/$unit.o"
 done
@@ -26,8 +28,12 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror -I"$io" "$root/Tests/ArchiveIdentity/nat
 python3 -B "$root/Tests/ArchiveIdentity/make_fixtures.py" "$work"
 mkdir "$work/native-out"
 "$work/native" "$work/original.ipa" "$work/native-out" "$(cat "$work/expected.sha")" "$work/lock"
+if [ "${FEATHER_ID_LARGE:-0}" = 1 ]; then
+  mkdir "$work/large-out"
+  "$work/native" "$work/large-original.ipa" "$work/large-out" "$(cat "$work/expected-large.sha")" "$work/large-lock"
+fi
 if [ "${FEATHER_NATIVE_ONLY:-0}" = 1 ]; then exit 0; fi
-swiftc $target -swift-version 5 -O -parse-as-library -module-cache-path "$work/modules" -import-objc-header "$io/FeatherArchiveIO.h" \
+swiftc $target -swift-version 5 -O -parse-as-library -module-cache-path "$work/modules" -import-objc-header "$work/testbridge.h" \
  "$io/FeatherArchiveIO.swift" "$io/FeatherMemoryBudget.swift" "$io/Identity/ArchiveImportIndex.swift" "$root/Tests/ArchiveIdentity/Flow.swift" \
  "$work"/*.o -lz $system_crypto -o "$work/swift-flow"
 "$work/swift-flow" "$work"
