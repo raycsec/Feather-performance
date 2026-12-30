@@ -41,7 +41,7 @@ struct ReviewInputs {
     func summary(now: Date = Date()) -> SignatureReview {
         let end = profile?["ExpirationDate"] as? Date, start = profile?["CreationDate"] as? Date
         let all = ReviewClaims.boolean(profile?["ProvisionsAllDevices"]) == true
-        let devices = (profile?["ProvisionedDevices"] as? [String])?.count
+        let devices = (profile?["ProvisionedDevices"] as? [String]).map { Set($0).count }
         let platforms = profile?["Platform"] as? [String]
         let debug = ReviewClaims.boolean(grants?["get-task-allow"])
         var kind = "Unrecognized profile type"
@@ -58,6 +58,7 @@ struct ReviewInputs {
         if profile == nil {
             checks.append(.init("CMS profile container",.unknown,"Select an intact provisioning profile from your developer account."))
         }
+        if grants == nil { checks.append(.init("Profile entitlements",.unknown,"Cannot read the entitlement dictionary. Select a current profile for this target.")) }
         if let end, end <= now || (start.map { $0 > now } ?? false) {
             checks.append(.init("Profile dates",.blocked,"Download a current profile from your developer account."))
         } else { checks.append(.init("Profile dates", start != nil && end != nil ? .matches : .unknown,"Dates are not a trust decision.")) }
@@ -106,6 +107,9 @@ enum ReviewClaims {
         "com.apple.developer.icloud-container-identifiers":"Authorizes specific iCloud containers.",
         "com.apple.developer.icloud-services":"Authorizes declared iCloud services.",
         "com.apple.developer.ubiquity-kvstore-identifier":"Authorizes the named iCloud key-value store.",
+        "com.apple.developer.applesignin":"Allows the app to offer Sign in with Apple.",
+        "com.apple.developer.in-app-payments":"Authorizes the listed Apple Pay merchant identifiers.",
+        "com.apple.developer.healthkit":"Allows the app to request access to HealthKit; user consent is separate.",
         "get-task-allow":"Allows an authorized debugger to attach.",
         "com.apple.developer.kernel.increased-memory-limit":"Requests a larger memory limit on supported devices.",
         "com.apple.developer.kernel.extended-virtual-addressing":"Requests additional virtual address space on supported devices."
@@ -144,13 +148,13 @@ enum ReviewClaims {
         let allowStar = ["keychain-access-groups","com.apple.developer.ubiquity-kvstore-identifier",
                          "com.apple.developer.associated-domains","com.apple.developer.icloud-container-identifiers"].contains(key)
         if let b = boolean(request) {
-            guard ["get-task-allow","com.apple.developer.kernel.increased-memory-limit","com.apple.developer.kernel.extended-virtual-addressing"].contains(key) else { return .unknown }
+            guard ["get-task-allow","com.apple.developer.healthkit","com.apple.developer.kernel.increased-memory-limit","com.apple.developer.kernel.extended-virtual-addressing"].contains(key) else { return .unknown }
             if !b { return .matches } // false isn't a request for the capability
             guard let grant = grants[key] else { return .blocked }
             return boolean(grant).map { $0 ? .matches : .blocked } ?? .unknown
         }
         let strings = ["aps-environment","com.apple.developer.ubiquity-kvstore-identifier"]
-        let arrays = ["keychain-access-groups","com.apple.security.application-groups","com.apple.developer.associated-domains",
+        let arrays = ["com.apple.developer.applesignin","com.apple.developer.in-app-payments","keychain-access-groups","com.apple.security.application-groups","com.apple.developer.associated-domains",
                       "com.apple.developer.icloud-container-identifiers","com.apple.developer.icloud-services"]
         let values: [String]
         if strings.contains(key), let r = request as? String { values = [r] }

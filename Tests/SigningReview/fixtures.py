@@ -1,6 +1,7 @@
-import datetime, plistlib, struct, sys
+import datetime, hashlib, plistlib, struct, sys
 from pathlib import Path
 t=Path(sys.argv[1])
+(t/"expected-sha256").write_text(hashlib.sha256((t/"Selected.der").read_bytes()).hexdigest().upper())
 now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 g={"application-identifier":"PREFIX1234.org.fixture.*","com.apple.developer.team-identifier":"TEAM123456",
    "keychain-access-groups":["PREFIX1234.*"],"get-task-allow":True,"aps-environment":"development"}

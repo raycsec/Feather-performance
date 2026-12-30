@@ -6,36 +6,12 @@ enum ReviewWords {
 
 @MainActor final class SignatureReviewGate: ObservableObject {
     @Published var presented: SignatureReview?
-    private var available = true
-    private var pending: CheckedContinuation<Bool,Never>?
-    private var watchdog: Task<Void,Never>?
-    func appeared() { available = true }
-    func left() { available = false; decide(false) }
-    func decide(_ accept: Bool) {
-        let canProceed = presented?.permitsConfirmation == true
-        let completion = pending; pending=nil; watchdog?.cancel(); watchdog=nil; presented=nil
-        completion?.resume(returning:accept && canProceed)
-    }
+    private let consent = SigningConsent()
+    func appeared() { consent.appeared() }
+    func left() { consent.left() }
+    func decide(_ accept: Bool) { consent.decide(accept) }
     func ask(_ report: SignatureReview, cancelled: @escaping @Sendable () -> Bool) async -> Bool {
-        guard available, pending == nil, !cancelled(), !Task.isCancelled else { return false }
-        return await withTaskCancellationHandler {
-            await withCheckedContinuation { completion in
-                pending=completion; presented=report
-                let deadline=ProcessInfo.processInfo.systemUptime+300
-                // The job's native/background cancellation signal isn't async.
-                // Buttons resolve immediately; only expiration/cancel needs an infrequent poll.
-                watchdog=Task { [weak self] in
-                    while !Task.isCancelled {
-                        do { try await Task.sleep(nanoseconds:1_000_000_000) } catch { return }
-                        if cancelled() || ProcessInfo.processInfo.systemUptime >= deadline {
-                            self?.decide(false); return
-                        }
-                    }
-                }
-            }
-        } onCancel: {
-            Task { @MainActor [weak self] in self?.decide(false) }
-        }
+        await consent.ask(report,cancelled:cancelled) { [weak self] in self?.presented=$0 }
     }
 }
 
@@ -59,8 +35,12 @@ struct SignatureReviewSections: View {
             field("Profile name",report.profileName); field("Team name",report.teamName)
             field("Profile type",ReviewWords.t(report.kind)); field("Team ID",report.team)
             field("Authorized App ID",report.grantID); field("Profile expiration",report.expiration?.formatted())
-            if let devices = report.devices { field("Provisioned device count",String(devices)) }
-            else { field("Device scope", ReviewWords.t(report.allDevices ? "All devices (declared)" : "No explicit device list")) }
+            if let devices = report.devices {
+                field("Device scope",ReviewWords.t(report.allDevices ? "Needs verification" : "Listed devices only"))
+                field("Provisioned device count",String(devices))
+            } else {
+                field("Device scope",ReviewWords.t(report.allDevices ? "All devices (declared)" : "No explicit device list"))
+            }
             DisclosureGroup(ReviewWords.t("Profile entitlement keys and values")) {
                 ForEach(report.profileGrants) { c in
                     VStack(alignment:.leading) {
