@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory() as folder:
         r = subprocess.run(["bash", temp / "Scripts/prepare-performance.sh"], capture_output=True)
         assert r.returncode == expected, r.stderr
     prepare(0)
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-identity.patch"],check=True)
     bundle = temp / "Zsign/src/bundle.cpp"
     # Known v1 from the first adapter: only these metadata checks were absent.
     generated = bundle.read_bytes()

@@ -38,7 +38,13 @@ enum PublicSigningInputs {
                           sha256: String(cString: digest), start: since, end: until)
     }
     static func inspect(_ profile: URL?, key: URL?, password: String?) -> ReviewInputs {
-        let profileData = profile.flatMap(profilePayload)
+        let envelope = profile.flatMap { boundedFile($0,max:16<<20) }
+        let profileData = envelope.flatMap { profilePayload($0) }
+        let digest = envelope.flatMap { data -> Data? in
+            var bytes = [UInt8](repeating:0,count:32)
+            let ok = data.withUnsafeBytes { pm_profile_digest($0.bindMemory(to:UInt8.self).baseAddress,$0.count,&bytes) }
+            return ok == 1 ? Data(bytes) : nil
+        }
         let dict = profileData.flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String:Any] }
         let cert = key.flatMap { boundedFile($0, max: 16<<20) }.flatMap { bytes in password.flatMap { extract(bytes,password:$0) } }
         let allowed = dict?["DeveloperCertificates"] as? [Data]
@@ -47,6 +53,6 @@ enum PublicSigningInputs {
             let hashes = allowed.compactMap { extract($0,password:nil)?.sha256 }
             digests = hashes.count == allowed.count ? hashes : nil
         } else { digests = nil }
-        return ReviewInputs(profile: dict, identity: cert, allowed: digests)
+        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest)
     }
 }

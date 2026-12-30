@@ -12,3 +12,5 @@ void pm_clear_certificate(PMCertificate *c);
 // Read-only format hint (<=1 MiB): 1 X509, 2 SubjectPublicKeyInfo, 3 PKCS12, 0 unknown.
 // No password, private-key decoding, trust decision or output bytes.
 int pm_public_container_kind(const uint8_t *p, size_t n);
+// Stable binding of the exact public CMS envelope. Not a trust or revocation check.
+int pm_profile_digest(const uint8_t *p, size_t n, uint8_t out[32]);

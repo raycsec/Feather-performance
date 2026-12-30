@@ -69,3 +69,4 @@ print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong prof
 }
 await testConsent(summary, report)
 print("PASS: only explicit confirmation of an eligible report proceeds; incompatible, declined, cancelled and abandoned work does not.")
+try await concurrentReviewFixture(t, summary)

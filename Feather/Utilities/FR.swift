@@ -139,56 +139,89 @@ enum FR {
                 completion(.failure(jobs.stopWithError(id, SigningFileHandlerError.standardSigningRequired))); return
             }
             let storedFlag = identity.revoked, storedExpired = identity.expiration.map { $0 <= Date() } ?? false
+            let selectedID = identity.uuid
+            let validateRecord: @MainActor () throws -> Void = {
+                guard let selectedID, identity.uuid == selectedID, !identity.isDeleted,
+                      identity.managedObjectContext === Storage.shared.context, !identity.revoked,
+                      identity.expiration.map({ $0 > Date() }) ?? true,
+                      Storage.shared.getFile(.provision,from:identity) == profile,
+                      Storage.shared.getFile(.certificate,from:identity) == key
+                else { throw JobIssue(reason:.signingReviewChanged) }
+            }
+            let livePassword: @MainActor () throws -> String = {
+                try validateRecord()
+                // An absent item is not a fresh authorization for an empty password.
+                // Legitimate empty passwords are stored as present zero-length data.
+                guard let selectedID, let raw = try? CertificateSecret.read(selectedID),
+                      let current = String(data:raw,encoding:.utf8) else { throw JobIssue(reason:.signingReviewChanged) }
+                return current
+            }
             let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
             let handler = SigningHandler(app: app, options: options, publicationID: publicationID)
             handler.appIcon = icon; handler.appCertificate = identity
-            guard let password = try? Storage.shared.certificatePassword(identity) else {
-                completion(.failure(jobs.stopWithError(id, CredentialError.unavailable))); return
-            }
+            let initialPassword: @MainActor () throws -> String = { try Storage.shared.certificatePassword(identity) }
             Task.detached(priority: .utility) {
-                var failure: Error?, ownsSlot = false
+                var failure: Error?
                 do {
-                    try await jobs.acquire(id, resource: .sign); ownsSlot = true
-                    try await jobs.checkRunning(id)
-                    let inputs = PublicSigningInputs.inspect(profile, key:key, password:password)
-                    let preliminary = inputs.preliminary(savedFlag:storedFlag, storedExpired:storedExpired)
-                    if !preliminary.permitsConfirmation {
-                        // A known identity/profile blocker needs no multi-GB working copy.
-                        await jobs.progress(id, stage: "Waiting for confirmation")
-                        _ = await review(preliminary,{ cancel.isCancelled })
+                    try await SigningJobPhases.run(acquire:{ lane in
+                        try await jobs.acquire(id,resource:lane == .prepare ? .io : .sign)
+                    },release:{ await jobs.release(id) },prepare:{ () async throws -> PreparedSignatureReview in
                         try await jobs.checkRunning(id)
-                        throw SigningFileHandlerError.standardSigningRequired
-                    }
-                    try await jobs.measuringBytes(id, stage: .copying) { samples in
-                        try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },
-                                                           progress:{ samples.offer($0, $1) })
-                    }
-                    try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Checking signature")
-                    try await handler.signAuthorized(profile: profile, key: key, password: password, inputs: inputs,
-                                                     cancelled: { cancel.isCancelled }, review: { report in
-                        await jobs.progress(id, stage: "Waiting for confirmation")
-                        let confirmed = await review(report,{ cancel.isCancelled })
-                        if confirmed && report.permitsConfirmation { await jobs.progress(id, stage: "Signing") }
-                        return confirmed
-                    }) { finished, read, total in
-                        if finished {
-                            await jobs.progress(id, stage: TaskPhase.finishingSignature.rawValue)
-                        } else {
-                            await jobs.progress(id, stage: TaskPhase.readingMainResources.rawValue,
-                                                current: read, total: total, unit: .bytes)
+                        let inputs=PublicSigningInputs.inspect(profile,key:key,password:try await initialPassword())
+                        let preliminary=inputs.preliminary(savedFlag:storedFlag,storedExpired:storedExpired)
+                        let binding=ReviewedSigningMaterial(inputs)
+                        if !preliminary.permitsConfirmation || binding == nil {
+                            return PreparedSignatureReview(report:preliminary,binding:nil)
                         }
-                    }
-                    try await jobs.checkRunning(id)
-                    try await jobs.measuringBytes(id, stage: .optimizing) { samples in
-                        try await handler.publishSnapshot(isCancelled: { cancel.isCancelled }, progress: { samples.offer($0, $1) })
-                    }
-                    try await jobs.checkRunning(id)
-                    await jobs.progress(id, stage: "Saving")
-                    await jobs.setCancellation(id, handler: nil)
-                    try await handler.addToDatabase()
+                        try await jobs.measuringBytes(id, stage: .copying) { samples in
+                            try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },
+                                                               progress:{ samples.offer($0,$1) })
+                        }
+                        try await jobs.checkRunning(id)
+                        await jobs.progress(id, stage:"Checking signature")
+                        let report=try await handler.prepareReview(inputs:inputs,cancelled:{ cancel.isCancelled })
+                        return PreparedSignatureReview(report:report,binding:binding)
+                    },consent:{ prepared in
+                        try await jobs.checkRunning(id)
+                        await jobs.progress(id,stage:"Waiting for confirmation")
+                        let accepted=await review(prepared.report,{ cancel.isCancelled })
+                        try await jobs.checkRunning(id)
+                        guard prepared.ready else { throw SigningFileHandlerError.standardSigningRequired }
+                        guard accepted else { throw CancellationError() }
+                    },sign:{ prepared in
+                        guard let binding=prepared.binding else { throw JobIssue(reason:.signingReviewChanged) }
+                        try await jobs.checkRunning(id)
+                        let currentPassword=try await livePassword()
+                        // Expiry can cross the review/queue boundary. The native bridge also compares
+                        // the actual loaded certificate + entire CMS bytes immediately before signing.
+                        func checkCurrent(_ password:String) throws {
+                            let current=PublicSigningInputs.inspect(profile,key:key,password:password)
+                            guard ReviewedSigningMaterial(current) == binding, current.summary().permitsConfirmation
+                            else { throw JobIssue(reason:.signingReviewChanged) }
+                        }
+                        try checkCurrent(currentPassword)
+                        await jobs.progress(id,stage:"Signing")
+                        try await handler.signReviewed(profile:profile,key:key,password:currentPassword,binding:binding,
+                                                       cancelled:{ cancel.isCancelled }) { finished,read,total in
+                            if finished { await jobs.progress(id,stage:TaskPhase.finishingSignature.rawValue) }
+                            else { await jobs.progress(id,stage:TaskPhase.readingMainResources.rawValue,current:read,total:total,unit:.bytes) }
+                        }
+                        try await jobs.checkRunning(id)
+                        try await jobs.measuringBytes(id,stage:.optimizing) { samples in
+                            try await handler.publishSnapshot(isCancelled:{ cancel.isCancelled },progress:{ samples.offer($0,$1) })
+                        }
+                        try await jobs.checkRunning(id)
+                        try checkCurrent(try await livePassword())
+                        await jobs.progress(id,stage:"Saving")
+                        await jobs.setCancellation(id,handler:nil)
+                        try await handler.addToDatabase {
+                            try jobs.checkRunning(id)
+                            guard !cancel.isCancelled else { throw CancellationError() }
+                            try validateRecord()
+                        }
+                    })
                 } catch { failure = error }
-                try? await handler.clean(); if ownsSlot { await jobs.release(id) }
+                try? await handler.clean()
                 await MainActor.run {
                     if let failure {
                         completion(.failure(jobs.stopWithError(id, failure)))

@@ -59,21 +59,47 @@ check_images() {
         git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$images"
 }
-# Upgrade only a fully verified v1 postimage (same working tree AND untouched index).
-if check_images previous; then
-    sign_tmp=$(mktemp -d)
-    # Preserve any earlier, independent dependency cleanup trap.
-    (
-        trap 'rm -rf "$sign_tmp"' EXIT
-        git -C "$sub" archive "$expected" src swift | tar -x -C "$sign_tmp"
-        (cd "$sign_tmp" && git apply --no-index "$patch")
-        test "$(git -C "$sub" hash-object "$sign_tmp/src/bundle.cpp")" = "4ca04cdfefd34a6f498434e19ce9bde50bbba3e0"
-        cp "$sign_tmp/src/bundle.cpp" "$sub/src/bundle.cpp"
-    )
-fi
-if ! check_images after; then
-    check_images before || { echo "Unexpected Zsign source; refusing mixed/local edits." >&2; exit 1; }
-    git -C "$sub" apply --check "$patch"
-    git -C "$sub" apply "$patch"
-    check_images after || { echo "Unexpected Zsign resource adapter." >&2; exit 1; }
+# The second adapter binds the public selection against the already loaded asset.
+reviewpatch="$root/Patches/Zsign-reviewed-identity.patch"
+reviewed='27cb6308e1c541e4e5d93b59596636afd0acc6cf src/openssl.cpp
+8b71ba8453bfb1a25c87d7bcd60bf758e7a5dc15 src/openssl.h
+833256c4255be71085cbdf0cda233531a2cb8c50 swift/zsign.hpp
+6ae1375b5beac918bca9e171fedf30e3923c2338 swift/zsign.mm'
+complete_review() {
+    local hash path expected_hash
+    while read -r hash path; do
+        expected_hash="$hash"
+        case "$path" in swift/zsign.hpp|swift/zsign.mm) continue ;; esac
+        [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
+    done <<< "$images"
+    while read -r hash path; do
+        [ "$(git -C "$sub" hash-object "$path")" = "$hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
+    done <<< "$reviewed"
+}
+if ! complete_review; then
+    # Do not touch unstaged or staged changes to the two previously unpatched files.
+    git -C "$sub" diff --quiet "$expected" -- src/openssl.cpp src/openssl.h &&
+    git -C "$sub" diff --cached --quiet "$expected" -- src/openssl.cpp src/openssl.h || { echo "Unexpected signing-asset edits" >&2; exit 1; }
+    # Upgrade only a fully verified v1 postimage (same working tree AND untouched index).
+    if check_images previous; then
+        sign_tmp=$(mktemp -d)
+        # Preserve any earlier, independent dependency cleanup trap.
+        (
+            trap 'rm -rf "$sign_tmp"' EXIT
+            git -C "$sub" archive "$expected" src swift | tar -x -C "$sign_tmp"
+            (cd "$sign_tmp" && git apply --no-index "$patch")
+            test "$(git -C "$sub" hash-object "$sign_tmp/src/bundle.cpp")" = "4ca04cdfefd34a6f498434e19ce9bde50bbba3e0"
+            cp "$sign_tmp/src/bundle.cpp" "$sub/src/bundle.cpp"
+        )
+    fi
+    if ! check_images after; then
+        check_images before || { echo "Unexpected Zsign source; refusing mixed/local edits." >&2; exit 1; }
+        git -C "$sub" apply --check "$patch"
+        git -C "$sub" apply "$patch"
+        check_images after || { echo "Unexpected Zsign resource adapter." >&2; exit 1; }
+    fi
+
+    git -C "$sub" apply --check "$reviewpatch"
+    git -C "$sub" apply "$reviewpatch"
+    complete_review || { echo "Unexpected identity review adapter." >&2; exit 1; }
 fi

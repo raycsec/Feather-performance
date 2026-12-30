@@ -36,6 +36,7 @@ struct ReviewInputs {
     let profile: [String:Any]?
     let identity: PublicLeaf?
     let allowed: [String]?
+    var envelopeSHA256: Data? = nil
     var grants: [String:Any]? { profile?["Entitlements"] as? [String:Any] }
 
     func summary(now: Date = Date()) -> SignatureReview {

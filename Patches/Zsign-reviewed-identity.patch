@@ -1,0 +1,103 @@
+diff --git a/src/openssl.cpp b/src/openssl.cpp
+index 8325149bc5eecc985a24ba3998c2791348912593..27cb6308e1c541e4e5d93b59596636afd0acc6cf 100644
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -696,6 +696,16 @@ bool ZSignAsset::Init(
+ 	return true;
+ }
+ 
++bool ZSignAsset::MatchesReview(const uint8_t* leaf, size_t leafLen, const uint8_t* profile, size_t profileLen) const
++{
++	if (!leaf || !profile || leafLen != 32 || profileLen != 32 || !m_x509Cert || m_strProvData.empty()) return false;
++	unsigned char certDigest[EVP_MAX_MD_SIZE], profileDigest[EVP_MAX_MD_SIZE];
++	unsigned int n = 0, m = 0;
++	return X509_digest(static_cast<X509*>(m_x509Cert), EVP_sha256(), certDigest, &n) == 1 && n == leafLen &&
++	       EVP_Digest(m_strProvData.data(), m_strProvData.size(), profileDigest, &m, EVP_sha256(), NULL) == 1 && m == profileLen &&
++	       memcmp(leaf, certDigest, n) == 0 && memcmp(profile, profileDigest, m) == 0;
++}
++
+ bool ZSignAsset::GenerateCMS(const string& strCDHashData, const string& strCDHashesPlist, const string& strCodeDirectorySlotSHA1, const string& strAltnateCodeDirectorySlot256, string& strCMSOutput)
+ {
+ 	return GenerateCMS((X509*)m_x509Cert, (EVP_PKEY*)m_evpPKey, strCDHashData, strCDHashesPlist, strCodeDirectorySlotSHA1, strAltnateCodeDirectorySlot256, strCMSOutput);
+diff --git a/src/openssl.h b/src/openssl.h
+index b78366827c1d8103a9f4491d95cd9d330333c495..8b71ba8453bfb1a25c87d7bcd60bf758e7a5dc15 100644
+--- a/src/openssl.h
++++ b/src/openssl.h
+@@ -16,6 +16,9 @@ public:
+ 				bool bSHA256Only,
+ 				bool bSingleBinary);
+ 
++	// Public metadata only. Compare what Init actually loaded, not paths reopened by the UI.
++	bool MatchesReview(const uint8_t* leaf, size_t leafLen, const uint8_t* profile, size_t profileLen) const;
++
+ 	bool GenerateCMS(const string& strCDHashData, 
+ 						const string& strCDHashesPlist, 
+ 						const string& strCodeDirectorySlotSHA1, 
+diff --git a/swift/zsign.hpp b/swift/zsign.hpp
+index 8ce9772aa1f02d648750a9302483b20ddb044fcd..833256c4255be71085cbdf0cda233531a2cb8c50 100644
+--- a/swift/zsign.hpp
++++ b/swift/zsign.hpp
+@@ -44,6 +44,13 @@ int zsign_standard_resources(
+ 	void(^completionHandler)(BOOL success)
+ );
+ 
++// Requires both 32-byte public values. -2 means loaded material unavailable/changed.
++int zsign_reviewed_resources(
++    NSString *app, NSString *prov, NSString *key, NSString *pass, NSData *leafSHA256, NSData *profileSHA256,
++    bool(^cancelled)(void), void(^progress)(bool finished, int64_t read, int64_t total),
++    void(^completionHandler)(BOOL success)
++);
++
+ int checkCert(
+ 	NSString *prov,
+ 	NSString *key,
+diff --git a/swift/zsign.mm b/swift/zsign.mm
+index 8d830693f91d593b380037a4fc55e39d3891056d..6ae1375b5beac918bca9e171fedf30e3923c2338 100644
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -178,6 +178,7 @@ static int signBundle(
+ 	NSString *bundleversion,
+ 	bool adhoc,
+ 	bool excludeprovion,
++	NSData *reviewedLeaf, NSData *reviewedProfile,
+ 	bool(^cancelled)(void),
+ 	void(^progress)(bool, int64_t, int64_t),
+ 	void(^completionHandler)(BOOL success)
+@@ -218,8 +219,11 @@ static int signBundle(
+ 	
+ 	ZSignAsset zsa;
+ 	if (!zsa.Init(strCertFile, strPKeyFile, strProvFile, strEntitleFile, strPassword, bAdhoc, bSHA256Only, false)) {
+-		return -1;
++		return reviewedLeaf ? -2 : -1;
+ 	}
++	if (reviewedLeaf && !zsa.MatchesReview(static_cast<const uint8_t*>(reviewedLeaf.bytes), reviewedLeaf.length,
++	                                      static_cast<const uint8_t*>(reviewedProfile.bytes), reviewedProfile.length)) return -2;
++	if (cancelled && cancelled()) return -1;
+ 	
+ 	bool bEnableCache = true;
+ 	string strFolder = strPath;
+@@ -245,14 +249,22 @@ int zsign(NSString *app, NSString *prov, NSString *key, NSString *pass, NSString
+           NSString *bundleid, NSString *displayname, NSString *bundleversion, bool adhoc,
+           bool excludeprovion, void(^completionHandler)(BOOL success)) {
+ 	return signBundle(app, prov, key, pass, entitlement, bundleid, displayname, bundleversion,
+-	                  adhoc, excludeprovion, nil, nil, completionHandler);
++	                  adhoc, excludeprovion, nil, nil, nil, nil, completionHandler);
+ }
+ 
+ int zsign_standard_resources(NSString *app, NSString *prov, NSString *key, NSString *pass,
+                              bool(^cancelled)(void), void(^progress)(bool, int64_t, int64_t),
+                              void(^completionHandler)(BOOL success)) {
+ 	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
+-	                  cancelled, progress, completionHandler);
++	                  nil, nil, cancelled, progress, completionHandler);
++}
++
++int zsign_reviewed_resources(NSString *app, NSString *prov, NSString *key, NSString *pass,
++                             NSData *leafSHA256, NSData *profileSHA256, bool(^cancelled)(void),
++                             void(^progress)(bool, int64_t, int64_t), void(^completionHandler)(BOOL success)) {
++	if (leafSHA256.length != 32 || profileSHA256.length != 32) return -2;
++	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
++	                  leafSHA256, profileSHA256, cancelled, progress, completionHandler);
+ }
+ 
+ int checkCert(

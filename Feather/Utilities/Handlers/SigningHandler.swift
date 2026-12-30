@@ -50,10 +50,7 @@ final class SigningHandler: NSObject {
     }
     // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
     // Do not publish a result until the signer reports successful completion.
-    func signAuthorized(profile: URL, key: URL, password: String, inputs: ReviewInputs,
-                        cancelled: @escaping @Sendable () -> Bool,
-                        review: @escaping @Sendable (SignatureReview) async -> Bool,
-                        progress: @escaping @Sendable (Bool, Int64, Int64) async -> Void) async throws {
+    func prepareReview(inputs: ReviewInputs, cancelled: @escaping @Sendable () -> Bool) async throws -> SignatureReview {
         guard let app = _movedAppPath,
               let dict = NSDictionary(contentsOf: app.appendingPathComponent("Info.plist"))?.mutableCopy() as? NSMutableDictionary
         else { throw SigningFileHandlerError.infoPlistNotFound }
@@ -64,13 +61,14 @@ final class SigningHandler: NSObject {
         if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
         if _options.changeLanguageFilesForCustomDisplayName, let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
         guard !cancelled() else { throw CancellationError() }
-        let report = try ReviewTargets.review(app:app, inputs:inputs, cancelled:cancelled)
-        let confirmed = await review(report)
+        return try ReviewTargets.review(app:app, inputs:inputs, cancelled:cancelled)
+    }
+
+    func signReviewed(profile:URL,key:URL,password:String,binding:ReviewedSigningMaterial,
+                      cancelled:@escaping @Sendable () -> Bool,
+                      progress:@escaping @Sendable (Bool,Int64,Int64) async -> Void) async throws {
+        guard let app=_movedAppPath else { throw SigningFileHandlerError.appNotFound }
         guard !cancelled() else { throw CancellationError() }
-        guard report.permitsConfirmation else { throw SigningFileHandlerError.standardSigningRequired }
-        guard confirmed else { throw CancellationError() }
-        // The user's confirmation can take time. Recheck certificate/profile dates before signing.
-        guard !inputs.summary().blocked else { throw SigningFileHandlerError.standardSigningRequired }
         // One FIFO consumer, bounded backlog. No delayed read callback may move
         // the job back into signing after snapshotting/publication starts.
         typealias Sample = (finished: Bool, read: Int64, total: Int64)
@@ -78,13 +76,14 @@ final class SigningHandler: NSObject {
         let reporter = Task {
             for await sample in samples { await progress(sample.finished, sample.read, sample.total) }
         }
-        let result = zsign_standard_resources(app.path, profile.path, key.path, password,
+        let result = zsign_reviewed_resources(app.path, profile.path, key.path, password, binding.leaf, binding.profile,
                                                { cancelled() },
                                                { finished, read, total in _ = sink.yield((finished, read, total)) },
                                                { _ in })
         sink.finish()
         await reporter.value
         guard !cancelled() else { throw CancellationError() }
+        if result == -2 { throw JobIssue(reason:.signingReviewChanged) }
         guard result == 0, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
     }
 
@@ -93,9 +92,10 @@ final class SigningHandler: NSObject {
         _ = try await LibraryPayload.capture(u,id:id,signatureHint:true,cancelled:isCancelled,progress:progress)
         captured = true
     }
-    func addToDatabase() async throws {
+    func addToDatabase(validateIdentity: @escaping @MainActor () throws -> Void) async throws {
         guard let url=_movedAppPath, let id=UUID(uuidString:_uuid),captured else { throw SigningFileHandlerError.appNotFound }
         try await MainActor.run {
+            try validateIdentity()
             guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
             let storage = Storage.shared
             let row = Signed(context: storage.context)

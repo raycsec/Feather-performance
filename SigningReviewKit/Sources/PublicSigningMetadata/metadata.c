@@ -112,3 +112,8 @@ int pm_public_container_kind(const uint8_t *p, size_t n) {
     }
     OPENSSL_free(name); OPENSSL_free(header); OPENSSL_free(body); BIO_free(in); return kind;
 }
+
+int pm_profile_digest(const uint8_t *p, size_t n, uint8_t out[32]) {
+    unsigned int k=0;
+    return p && out && n && n<=MAX_FILE && EVP_Digest(p,n,out,&k,EVP_sha256(),NULL)==1 && k==32;
+}

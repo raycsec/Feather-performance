@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 sub="$PWD/Zsign"
 pin=c4ba9da4283031c07efa03bce42c4b8602d22e73
 test "$(git -C "$sub" rev-parse HEAD)" = "$pin"
-git -C "$sub" apply --reverse --check "$PWD/Patches/Zsign-resource-stream.patch"
+bash Scripts/prepare-performance.sh
 mkdir "$tmp/baseline"
 git -C "$sub" archive "$pin" src | tar -x -C "$tmp/baseline"
 link=(-Wl,--gc-sections)

@@ -18,9 +18,15 @@ done
 openssl x509 -in "$tmp/Selected.pem" -pubkey -noout > "$tmp/pub.pem"
 openssl pkey -pubin -in "$tmp/pub.pem" -outform DER -out "$tmp/pub.der"
 openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/Selected.pem" -passout pass: -out "$tmp/local.p12"
+openssl pkcs12 -export -inkey "$tmp/Other.key" -in "$tmp/Other.pem" -passout pass: -out "$tmp/other.p12"
 python3 Tests/SigningReview/fixtures.py "$tmp"
 for f in live expired mismatch; do
     openssl cms -sign -binary -nodetach -in "$tmp/$f.plist" -signer "$tmp/Other.pem" -inkey "$tmp/Other.key" -outform DER -out "$tmp/$f.mobileprovision"
 done
-swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/SigningReview/*.swift Tests/SigningReview/main.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
+native=Zsign/src
+dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead_strip); fi
+"${CXX:-c++}" -std=c++17 -O1 -ffunction-sections -fdata-sections -I"$native" -I"$native/common" "${flags[@]}" \
+    Tests/SigningReview/loaded_asset.cpp "$native/openssl.cpp" "$native"/common/{json,base64,fs,log,util}.cpp "${dead[@]}" "${link[@]}" -o "$tmp/asset"
+"$tmp/asset" "$tmp"
+swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
 "$tmp/test" "$tmp"
