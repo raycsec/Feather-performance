@@ -40,3 +40,5 @@
 - 直接导入中，只有已经整成员 CRC 完成、且与**原件全内容 SHA、尺寸、布局、位置及规范元数据**一致的一个 8–512 MiB 成员可以封存。真实 SIGKILL 后用同一原件重新发起导入：9,437,184 B 的完整成员由 CAS 逐块独立复核后复用，剩余 1,520,057 B 正常解压；不同原件、半个成员、CRC/对象损坏、取消均有负例。不是任意字节续传，也不会在重启后擅自签名或安装。见[逐字节对照](Tests/ArchiveDirect/checkpoint-evidence.json)。
 - 网络 503 与 Retry-After 在真实本机 HTTP + URLSession 回归中跨进程重开后收取 200 ZIP；超时/抖动、最多三次、原作业ID与代次、Code 401/403/412/TLS、取消、失效源分别处理。未对支持范围外的服务器拼接片段；用户主动退出和设备锁定依旧受 iOS 管理。
 - 最终流程为：同一冻结 Git SHA 的 Ubuntu 便携测试 → 标准 Intel macOS 上用 Xcode 26.3 / iPhoneOS 26.2 SDK 交叉编译 arm64，核验并输出真正没有签名的 `Feather-unsigned.ipa`、sha256及报告 → 单独 Apple Silicon 模拟器取得同次制品，先校验 SHA 和 source_commit，然后作为**数据**导入，不安装/执行那个设备包。只有对应步骤真的运行通过，才报告 Apple 构建和 UI 通过。完整环节证据与真机边界见 [PIPELINE_ACCEPTANCE](Docs/PIPELINE_ACCEPTANCE.md)。
+
+- [冻结提交 c7eba5e 的实际 CI](https://github.com/raycsec/Feather-performance/actions/runs/52815694327)：同 SHA 独立 Linux 干净树及 GitHub Ubuntu 验收通过。标准 Intel Mac 真实领取作业、确认 Xcode/SDK 并通过调度压力、进度通道、私有标记、签名路线、旧库迁移、原生 UI 静态检查。随后独立下载收件箱测试组无详细诊断退出 1；当时尚未进入应用编译，**没有发布 IPA**。下一次为该临时 HTTP 夹具增补可靠就绪与阶段诊断；先编译设备目标、再汇总所有独立 Mac 测试，任一必要检查失败仍不可上传产物。
