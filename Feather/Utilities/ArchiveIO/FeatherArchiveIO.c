@@ -152,7 +152,7 @@ static int unchanged(struct stat a, struct stat b);
 struct FARPool {
     int root;
     uint64_t total, done, reserve, checkAt, ticks, bytes[2];
-    unsigned width;
+    unsigned width, block;
     FARResult error;
     pthread_mutex_t lock;
     FARProgress progress;
@@ -235,7 +235,7 @@ static FARResult extract_one(struct FARLane *lane, unz_file_info64 m, char *name
     uint64_t wrote = 0;
     char target[FAR_PATH];
     while (result == FAR_OK) {
-        int n = unzReadCurrentFile(zip, buf, FAR_BLOCK);
+        int n = unzReadCurrentFile(zip, buf, lane->pool->block);
         if (n == 0) break;
         if (n < 0 || (uint64_t)n > m.uncompressed_size - wrote) {
             result = FAR_INTEGRITY; break;
@@ -278,7 +278,7 @@ static void *inflate_members(void *arg) {
     uint64_t ordinal = 0, load[2] = {0};
     unz_file_info64 m;
     char name[FAR_PATH];
-    unsigned char *buf = malloc(FAR_BLOCK);
+    unsigned char *buf = malloc(p->block);
     FARResult result = buf ? FAR_OK : FAR_IO;
     int rc = unzGoToFirstFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
     for (; rc == UNZ_OK && result == FAR_OK; rc=unzGoToNextFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
@@ -301,6 +301,12 @@ static void *inflate_members(void *arg) {
 FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
                                    uint64_t reserveBytes, unsigned maxWorkers, FARExtractionStats *stats,
                                    FARProgress progress, void *context) {
+    return FARExtractIPAWithBudget(source,workspace,maxBytes,reserveBytes,maxWorkers,FAR_BLOCK,stats,progress,context);
+}
+FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
+                                  uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
+                                  FARExtractionStats *stats, FARProgress progress, void *context) {
+    if (chunkBytes != (64u << 10) && chunkBytes != FAR_BLOCK) return FAR_LIMIT;
     if (stats) memset(stats,0,sizeof(*stats));
     if (!source || !workspace) return FAR_IO;
     struct stat st;
@@ -310,7 +316,7 @@ FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, ui
     if (!empty_dir(root)) { close(root); return FAR_IO; }
     unzFile zip=open_source(source);
     if (!zip) { close(root); return FAR_INVALID_ARCHIVE; }
-    struct FARPool pool={.root=root,.progress=progress,.context=context,.reserve=reserveBytes};
+    struct FARPool pool={.block=chunkBytes,.root=root,.progress=progress,.context=context,.reserve=reserveBytes};
     if (pthread_mutex_init(&pool.lock,NULL)) { close(root);unzClose(zip);return FAR_IO; }
     FARResult result=FAR_INVALID_ARCHIVE;
     unz_global_info64 global;
@@ -393,6 +399,7 @@ struct Writer {
     char scratch[FAR_PATH + 2];
     int32_t compression;
     unsigned char *buffer;
+    unsigned block;
     FARProgress progress;
     void *context;
     zipFile zip; /* NULL during the preflight. */
@@ -475,7 +482,7 @@ static FARResult visit(struct Writer *w, int parent, const char *leaf, const cha
         } else if (!isDir) {
             uint64_t readBytes = 0;
             for (;;) {
-                ssize_t n = read(fd, w->buffer, FAR_BLOCK);
+                ssize_t n = read(fd, w->buffer, w->block);
                 if (n < 0 && errno == EINTR) continue;
                 if (n < 0) { r = sys_error(); break; }
                 if (n == 0) break;
@@ -561,6 +568,11 @@ static int outside_bundle(int directory, int appfd, const struct stat *app) {
 
 FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
                       uint64_t reserveBytes, FARProgress progress, void *context) {
+    return FARWriteIPAWithBudget(app,dest,compression,reserveBytes,FAR_BLOCK,progress,context);
+}
+FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compression,
+                                uint64_t reserveBytes, unsigned chunkBytes, FARProgress progress, void *context) {
+    if (chunkBytes != (64u << 10) && chunkBytes != FAR_BLOCK) return FAR_LIMIT;
     if (!app || !dest || compression < -1 || compression > 9 ||
         strlen(app) >= FAR_PATH || strlen(dest) >= FAR_PATH) return FAR_IO;
     char normalApp[FAR_PATH];
@@ -583,7 +595,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     size_t dl = (size_t)(base - dest);
     if (dl == 0) dl = 1;
     memcpy(destDir, dest, dl); destDir[dl] = 0;
-    struct Writer w = {0};
+    struct Writer w = {.block=chunkBytes};
     w.progress = progress; w.context = context; w.reserve = reserveBytes; w.compression = compression;
     w.outputDir = open(destDir, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     if (w.outputDir < 0) { close(root); return FAR_IO; }
@@ -605,7 +617,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     struct FARPool gate = {.progress=progress,.context=context,.total=w.total};
     leased = acquire_workers(1,&gate);
     if (!leased) { r = FAR_CANCELLED; goto cleanup_write; }
-    w.buffer = malloc(FAR_BLOCK);
+    w.buffer = malloc(w.block);
     if (!w.buffer) { r = FAR_IO; goto cleanup_write; }
     int k = snprintf(part, sizeof(part), "%s/.feather-ipa-XXXXXX", destDir);
     if (k <= 0 || (size_t)k >= sizeof(part)) { r = FAR_INVALID_PATH; goto cleanup_write; }

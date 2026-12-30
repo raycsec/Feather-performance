@@ -25,7 +25,6 @@ final class JobCenter: ObservableObject {
 	private var observers: [NSObjectProtocol] = []
 	private var admission = JobAdmission()
 	private var waiters: [UUID: CheckedContinuation<Void, Error>] = [:]
-	private var memoryPressureUntil: TimeInterval = 0
 
 	private init() {
 		let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -62,7 +61,7 @@ final class JobCenter: ObservableObject {
 		}
 		observers.append(nc.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
 			MainActor.assumeIsolated {
-				self?.memoryPressureUntil = ProcessInfo.processInfo.systemUptime + 120
+				FeatherMemoryBudget.noteMemoryWarning()
 				DispatchQueue.main.asyncAfter(deadline: .now() + 120) { [weak self] in self?.admitWaitingJobs() }
 			}
 		})
@@ -153,9 +152,7 @@ final class JobCenter: ObservableObject {
 	}
 
 	private func admitWaitingJobs() {
-		let process = ProcessInfo.processInfo
-		let isHot = process.thermalState == .serious || process.thermalState == .critical
-		let constrained = isHot || process.isLowPowerModeEnabled || process.systemUptime < memoryPressureUntil
+		let constrained = FeatherMemoryBudget.current().constrained
 		for id in admission.admit(constrained: constrained) {
 			waiters.removeValue(forKey: id)?.resume()
 		}

@@ -2,6 +2,7 @@
 #define FEATHER_ARCHIVE_IO_H
 
 #include <stdint.h>
+#include "FeatherMemoryBudget.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,6 +38,14 @@ typedef struct { unsigned workerCount; uint64_t workerBytes[2]; } FARExtractionS
 FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
                                    uint64_t reserveBytes, unsigned maxWorkers, FARExtractionStats *stats,
                                    FARProgress progress, void *context);
+
+/* Per-operation bounds: accepts 64 KiB or 256 KiB; unknown values fail.
+   Legacy callers retain their existing, bounded default. */
+FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
+                                  uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
+                                  FARExtractionStats *stats, FARProgress progress, void *context);
+FARResult FARWriteIPAWithBudget(const char *app, const char *destination, int32_t compression,
+                                uint64_t reserveBytes, unsigned chunkBytes, FARProgress progress, void *context);
 
 /* Write Payload/<app basename> from the source tree without staging a copy.
    Publishes only a complete ZIP by no-clobber hardlink on the destination

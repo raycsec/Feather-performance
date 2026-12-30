@@ -66,22 +66,6 @@ enum FeatherArchiveIO {
 					  userInfo: [NSLocalizedDescriptionKey: message])
 	}
 
-	// Use independent native zlib streams for separate members. Do not
-	// attempt to split a single DEFLATE stream or wake a GPU for serial I/O.
-	private static var readerWidth: UInt32 {
-		let info = ProcessInfo.processInfo
-		guard info.activeProcessorCount >= 2 else { return 1 }
-		#if canImport(Darwin)
-		guard !info.isLowPowerModeEnabled else { return 1 }
-		switch info.thermalState {
-		case .nominal, .fair: return 2
-		default: return 1
-		}
-		#else
-		return 2
-		#endif
-	}
-
 	private final class ReadAccess: @unchecked Sendable {
 		#if canImport(Darwin)
 		private let coordinator = NSFileCoordinator(filePresenter: nil)
@@ -136,10 +120,11 @@ enum FeatherArchiveIO {
 		isCancelled: @escaping CancellationCheck = { false }
 	) async throws {
 		try await run(source, progress: progress, isCancelled: isCancelled) { readable, transfer in
-			readable.withUnsafeFileSystemRepresentation { input in
+			let budget = FeatherMemoryBudget.current()
+			return readable.withUnsafeFileSystemRepresentation { input in
 				staging.withUnsafeFileSystemRepresentation { output in
-					FARExtractIPAWithOptions(input, output, 0, 64 * 1024 * 1024,
-											readerWidth, nil, callback, Unmanaged.passUnretained(transfer).toOpaque())
+					FARExtractIPAWithBudget(input, output, 0, 64 * 1024 * 1024,
+											budget.workers, budget.chunkBytes, nil, callback, Unmanaged.passUnretained(transfer).toOpaque())
 				}
 			}
 		}
@@ -152,9 +137,10 @@ enum FeatherArchiveIO {
 	) async throws {
 		guard (-1...9).contains(compression) else { try check(FAR_UNSUPPORTED); return }
 		try await run(app, progress: progress, isCancelled: isCancelled) { readable, transfer in
-			readable.withUnsafeFileSystemRepresentation { input in
+			let budget = FeatherMemoryBudget.current()
+			return readable.withUnsafeFileSystemRepresentation { input in
 				destination.withUnsafeFileSystemRepresentation { output in
-					FARWriteIPA(input, output, Int32(compression), 64 * 1024 * 1024,
+					FARWriteIPAWithBudget(input, output, Int32(compression), 64 * 1024 * 1024, budget.chunkBytes,
 								callback, Unmanaged.passUnretained(transfer).toOpaque())
 				}
 			}

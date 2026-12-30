@@ -27,7 +27,7 @@ if command -v swiftc >/dev/null 2>&1; then
   swift_target=""
   if [ "$(uname -s)" = Darwin ]; then swift_target="-target $(uname -m)-apple-macosx13.0"; fi
   swiftc $swift_target -module-cache-path "$work/module-cache" -swift-version 5 -parse-as-library -O -import-objc-header "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.h" \
-    "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.swift" "$root/Tests/ArchiveIO/SwiftSmoke.swift" \
+    "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.swift" "$root/Feather/Utilities/ArchiveIO/FeatherMemoryBudget.swift" "$root/Tests/ArchiveIO/SwiftSmoke.swift" \
     "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -lz -o "$work/swift-smoke"
   "$work/swift-smoke" "$work/swift-fixture"
 fi
