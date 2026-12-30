@@ -35,6 +35,29 @@ static inline int fsc_promising_window(const uint8_t *s) {
     }
     return 0;
 }
+// Speed policy: unlike the wide screen, ordinary text skew alone is not
+// enough. Require an extremely small alphabet or a majority of exact repeated
+// aligned four-byte words within the window. No deflate trial on ambiguous data.
+static inline int fsc_obvious_window(const uint8_t *s) {
+    uint32_t alphabet[8]={0}; uint16_t last[256]={0};
+    unsigned symbols=0,repeated=0;
+    for(size_t i=0;i<FSC_WIN;i+=4) {
+        uint32_t v=fsc_u32(s+i);
+        unsigned at=(v*UINT32_C(2654435761))>>24;
+        unsigned old=last[at]; last[at]=(uint16_t)(i+1);
+        if(old && !memcmp(s+old-1,s+i,4) && ++repeated>=FSC_WIN/8) return 1;
+        if(symbols<=8) for(unsigned j=0;j<4;++j) {
+            unsigned c=s[i+j],group=c>>5; uint32_t bit=UINT32_C(1)<<(c&31);
+            if(!(alphabet[group]&bit)){alphabet[group]|=bit;symbols++;}
+        }
+    }
+    return symbols<=8;
+}
+static inline int fsc_obvious_repeat(const uint8_t *p,size_t n) {
+    if(n<FSC_MIN || n>FSC_MAX) return 0;
+    int first=fsc_obvious_window(p),middle=fsc_obvious_window(p+(n-FSC_WIN)/2);
+    return first==middle ? first : fsc_obvious_window(p+n-FSC_WIN);
+}
 static inline int fsc_candidate(const uint8_t *p, size_t n) {
     if (n < FSC_MIN || n > FSC_MAX) return 0;
     unsigned votes = (unsigned)fsc_promising_window(p);
