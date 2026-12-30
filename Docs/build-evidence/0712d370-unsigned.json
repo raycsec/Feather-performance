@@ -1,0 +1,41 @@
+{
+  "apple_signature_display": "not signed at all",
+  "build": "2.10.0",
+  "device_install": "not tested; re-signing required",
+  "embedded_openssl_arm64": true,
+  "host": "thewonderofyou.Feather",
+  "host_min_os": "16.0",
+  "images": {
+    "Payload/Feather.app/Feather": [
+      16777228
+    ],
+    "Payload/Feather.app/Frameworks/OpenSSL.framework/OpenSSL": [
+      16777228
+    ],
+    "Payload/Feather.app/PlugIns/FeatherActivity.appex/FeatherActivity": [
+      16777228
+    ]
+  },
+  "ipa_bytes": 15105940,
+  "live_activities": true,
+  "load_command_signatures": 0,
+  "openssl_clients": [
+    "Feather"
+  ],
+  "profiles": 0,
+  "removed_load_command_signatures": [
+    "Frameworks/OpenSSL.framework/OpenSSL"
+  ],
+  "sdk": "26.2",
+  "sha256": "570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01",
+  "signature_envelopes": 0,
+  "signed_entitlements_present": false,
+  "signing": "unsigned",
+  "source_commit": "0712d370f740d69ec30161568021c45919ff496d",
+  "verified_resource_and_section_inventory": true,
+  "version": "2.10.0",
+  "widget": "thewonderofyou.Feather.activity",
+  "widget_min_os": "16.1",
+  "widgetkit": true,
+  "xcode": "Xcode 26.3\nBuild version 17C529"
+}
