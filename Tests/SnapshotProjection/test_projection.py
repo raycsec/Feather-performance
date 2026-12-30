@@ -183,6 +183,21 @@ class Projection(unittest.TestCase):
             self.assertEqual((self.target/'.candidate').exists(),hint)
             if self.target.exists():shutil.rmtree(self.target)
 
+    def test_only_consumable_icons_are_fetched_with_one_total_budget(self):
+        self.app.mkdir();(self.app/'Large').write_bytes(thin(0,0))
+        (self.app/'Info.plist').write_bytes(metadata())
+        (self.app/'Icon.png').write_bytes(icon(1200000,width=1025))  # over decoded dimension bound
+        (self.app/'Icon@2x.png').write_bytes(icon(985000))  # small enough alone, but over remaining budget
+        (self.app/'Icon@3x.png').symlink_to('Icon@2x.png')
+        good=icon()
+        (self.app/'Icon@2x~ipad.png').write_bytes(good)
+        (self.app/'Icon~ipad.png').write_bytes(good)
+        self.capture();self.assertEqual(self.runproject(),'published')
+        display=self.target/APP
+        self.assertEqual({p.name for p in display.iterdir()},{'Info.plist','Icon@2x~ipad.png'})
+        self.assertEqual((display/'Icon@2x~ipad.png').read_bytes(),good)
+        self.assertFalse((self.target/'.candidate').exists())
+
     def test_reject_oversized_metadata(self):
         self.app.mkdir();(self.app/'Large').write_bytes(thin(0,0))
         (self.app/'Info.plist').write_bytes(b'x'*(4*BLOCK+1))

@@ -96,15 +96,14 @@ enum SnapshotProjection {
 			if let icons = plist[key] as? [String: Any], let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
 			   let list = primary["CFBundleIconFiles"] as? [String], let value = list.last { stem = value; break }
 		}
-		for key in ["CFBundleIconFiles","CFBundleIconFiles~iphone","CFBundleIconFiles~ipad"] where stem == nil {
-			stem = (plist[key] as? [String])?.last
-		}
-		guard let name = stem ?? plist["CFBundleIconFile"] as? String, component(name) else { return [] }
+		if stem == nil { stem = (plist["CFBundleIconFiles"] as? [String])?.last }
+		// Match LibraryAppMetadata/PublicPreviewCache. No asset catalogs,
+		// unconsumed aliases or alternate icon sets are part of the projection.
+		guard let name = stem ?? plist["CFBundleIconFile"] as? String, component(name), name.utf8.count <= 180
+		else { return [] }
 		let base = name.lowercased().hasSuffix(".png") ? String(name.dropLast(4)) : name
 		guard !base.isEmpty else { return [] }
-		let variants = [name, base+".png", base+"@2x.png", base+"@3x.png", base+"@2x~ipad.png", base+"~ipad.png"]
-		var seen = Set<String>()
-		return variants.filter { component($0) && $0.lowercased().hasSuffix(".png") && seen.insert($0.lowercased()).inserted }
+		return [".png","@2x.png","@3x.png","@2x~ipad.png","~ipad.png"].map { base+$0 }
 	}
 	private static func plausibleIcon(_ data: Data) -> Bool {
 		// A PNG copied only for the UI must also have bounded decoded dimensions.
@@ -159,6 +158,7 @@ enum SnapshotProjection {
 				remaining -= png.count // bound bytes fetched, even for unusable artwork
 				guard plausibleIcon(png) else { continue }
 				try png.write(to: display.appendingPathComponent(icon), options: .withoutOverwriting)
+				break // preview UI consumes only its first usable artwork
 			}
 			if hint { try Data([1]).write(to: draft.appendingPathComponent(markerName), options: .withoutOverwriting) }
 			guard let final = try lookup.stat("Info.plist"), final.kind == 70, final.size == info.size else {
