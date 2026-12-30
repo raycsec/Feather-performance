@@ -17,7 +17,7 @@ Apple account is needed to run the portable checks locally.
 | Release `xcodebuild` + `mac_ipa.py … product` | Generic arm64 iPhoneOS app/embedded widget compile. Production IPA writer and reader; real Build Settings + packaged, extracted entitlements, identifiers, OS floors, nested code signature and versions verified. | It is **not** an App Store, distribution, or development-signed build; a green result does not prove installation, successful on-device signing or Dynamic Island presentation. |
 
 Use the exact local commands in [the workflow](../../.github/workflows/feather-performance.yml)
-on a Mac with Xcode 26.3; initialize pinned submodules and substitute a temporary directory
+on a Mac with Xcode 26.3 (17C529, iPhoneOS SDK 26.2); initialize pinned submodules and substitute a temporary directory
 for `RUNNER_TEMP`. Run `bash Scripts/prepare-performance.sh` after checkout to apply the pinned device-transfer patch.
 Build with the **project** lockfile, not the workspace's different pins.
 Dependencies include SwiftPM source checkouts and checksummed binary XCFrameworks. Do not use

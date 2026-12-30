@@ -31,6 +31,8 @@ jobs:
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
+          bash Tests/PrivateMaterials/run.sh
+          python3 -B Tests/Snapshots/test_snapshots.py
       - name: Default memory and packaging policies (no Apple identity)
         run: |
           bash Tests/Memory/run.sh
@@ -42,6 +44,15 @@ jobs:
           python3 Tests/SignaturePresence/test_presence.py
           python3 Tests/Activity/verify.py
           python3 Tests/Storage/test_extent_store.py
+      - name: Prepare pinned public MiniZip source (no signing material)
+        run: |
+          git clone --quiet --depth 1 --branch 2.1.2 https://github.com/marmelroy/Zip.git "$RUNNER_TEMP/portable-zip"
+          test "$(git -C "$RUNNER_TEMP/portable-zip" rev-parse HEAD)" = 67fa55813b9e7b3b9acee9c0ae501def28746d76
+          echo "MINIZIP_DIR=$RUNNER_TEMP/portable-zip/Zip/minizip" >> "$GITHUB_ENV"
+      - name: Snapshot-to-IPA and archive identity with real C/Swift adapters
+        run: |
+          bash Tests/SnapshotIPA/run.sh
+          bash Tests/ArchiveIdentity/run.sh
       - name: Production archive reader including sparse multi-GiB ZIP64
         timeout-minutes: 8
         env:
@@ -65,8 +76,12 @@ jobs:
           python3 Tests/Integration/check_stream_patch.py
       - name: Identify compiler and SDK
         run: |
+          test -d "$DEVELOPER_DIR"
           xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "Generic iPhoneOS SDK: $sdk"
+          case "$sdk" in 26.2|26.2.*) ;; *) exit 1 ;; esac
           xcrun swift --version
           git submodule status --recursive
       - name: Job state transitions and APFS storage cases
@@ -75,6 +90,8 @@ jobs:
           bash Tests/Activity/run.sh
           bash Tests/OTATransport/run.sh
           bash Tests/PreviewCache/run.sh
+          bash Tests/PrivateMaterials/run.sh
+          python3 -B Tests/Snapshots/test_snapshots.py
           python3 Tests/Storage/test_extent_store.py
       - name: Resolve project lockfile
         run: |
@@ -88,6 +105,8 @@ jobs:
           export MINIZIP_DIR="${dirs[0]}"
           export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
           bash Tests/ArchiveIO/run.sh
+          bash Tests/ArchiveIdentity/run.sh
+          bash Tests/SnapshotIPA/run.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
       - name: Compile Release for generic iPhoneOS (not simulator)
         shell: bash
