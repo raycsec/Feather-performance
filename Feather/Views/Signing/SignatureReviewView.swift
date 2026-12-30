@@ -6,21 +6,36 @@ enum ReviewWords {
 
 @MainActor final class SignatureReviewGate: ObservableObject {
     @Published var presented: SignatureReview?
-    private var answer: Bool?, available = true
+    private var available = true
+    private var pending: CheckedContinuation<Bool,Never>?
+    private var watchdog: Task<Void,Never>?
     func appeared() { available = true }
     func left() { available = false; decide(false) }
-    func decide(_ accept: Bool) { answer = accept; presented = nil }
+    func decide(_ accept: Bool) {
+        let canProceed = presented?.permitsConfirmation == true
+        let completion = pending; pending=nil; watchdog?.cancel(); watchdog=nil; presented=nil
+        completion?.resume(returning:accept && canProceed)
+    }
     func ask(_ report: SignatureReview, cancelled: @escaping @Sendable () -> Bool) async -> Bool {
-        guard available, !cancelled() else { return false }
-        answer = nil; presented = report
-        defer { presented = nil }
-        let deadline = ProcessInfo.processInfo.systemUptime + 300
-        while available && !cancelled() && !Task.isCancelled && ProcessInfo.processInfo.systemUptime < deadline {
-            if let answer { return answer && report.permitsConfirmation }
-            if presented == nil { return false }
-            try? await Task.sleep(nanoseconds: 150_000_000)
+        guard available, pending == nil, !cancelled(), !Task.isCancelled else { return false }
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { completion in
+                pending=completion; presented=report
+                let deadline=ProcessInfo.processInfo.systemUptime+300
+                // The job's native/background cancellation signal isn't async.
+                // Buttons resolve immediately; only expiration/cancel needs an infrequent poll.
+                watchdog=Task { [weak self] in
+                    while !Task.isCancelled {
+                        do { try await Task.sleep(nanoseconds:1_000_000_000) } catch { return }
+                        if cancelled() || ProcessInfo.processInfo.systemUptime >= deadline {
+                            self?.decide(false); return
+                        }
+                    }
+                }
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.decide(false) }
         }
-        return false
     }
 }
 

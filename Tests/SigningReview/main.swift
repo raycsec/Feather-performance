@@ -9,6 +9,7 @@ for (file,kind) in [("Selected.pem",1),("Selected.der",1),("pub.pem",2),("pub.de
     precondition(PublicSigningInputs.publicContainerKind(data+Data([23,42]))==0)
 }
 let a=input("live"); let summary=a.summary()
+precondition(!a.preliminary(savedFlag:true,storedExpired:false).permitsConfirmation && !a.preliminary(savedFlag:false,storedExpired:true).permitsConfirmation)
 precondition(!summary.blocked && summary.kind=="Development (declared)" && summary.devices==1)
 precondition(summary.leaf?.subject.contains("Fixture Selected")==true && summary.leaf?.issuer.contains("Fixture Selected")==true)
 precondition(summary.leaf?.sha256.count==64 && summary.leaf?.serial.isEmpty==false)

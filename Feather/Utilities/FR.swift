@@ -127,7 +127,7 @@ enum FR {
             let cancel = TransferCancellation()
             let id = jobs.start(.sign, title: "Sign", stage: "Preparing", id: jobID) { cancel.cancel() }
             jobs.noteInput(id, bundleID: app.identifier)
-            guard let identity = certificate, identity.revoked != true, identity.expiration.map({ $0 > Date() }) ?? true,
+            guard let identity = certificate,
                   let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
                   let profile = Storage.shared.getFile(.provision, from: identity),
                   let key = Storage.shared.getFile(.certificate, from: identity), options.signingOption == .default,
@@ -138,6 +138,7 @@ enum FR {
                   options.removeFiles.isEmpty else {
                 completion(.failure(jobs.stopWithError(id, SigningFileHandlerError.standardSigningRequired))); return
             }
+            let storedFlag = identity.revoked, storedExpired = identity.expiration.map { $0 <= Date() } ?? false
             let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
             let handler = SigningHandler(app: app, options: options, publicationID: publicationID)
             handler.appIcon = icon; handler.appCertificate = identity
@@ -149,13 +150,22 @@ enum FR {
                 do {
                     try await jobs.acquire(id, resource: .sign); ownsSlot = true
                     try await jobs.checkRunning(id)
+                    let inputs = PublicSigningInputs.inspect(profile, key:key, password:password)
+                    let preliminary = inputs.preliminary(savedFlag:storedFlag, storedExpired:storedExpired)
+                    if !preliminary.permitsConfirmation {
+                        // A known identity/profile blocker needs no multi-GB working copy.
+                        await jobs.progress(id, stage: "Waiting for confirmation")
+                        _ = await review(preliminary,{ cancel.isCancelled })
+                        try await jobs.checkRunning(id)
+                        throw SigningFileHandlerError.standardSigningRequired
+                    }
                     try await jobs.measuringBytes(id, stage: .copying) { samples in
                         try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },
                                                            progress:{ samples.offer($0, $1) })
                     }
                     try await jobs.checkRunning(id)
                     await jobs.progress(id, stage: "Checking signature")
-                    try await handler.signAuthorized(profile: profile, key: key, password: password,
+                    try await handler.signAuthorized(profile: profile, key: key, password: password, inputs: inputs,
                                                      cancelled: { cancel.isCancelled }, review: { report in
                         await jobs.progress(id, stage: "Waiting for confirmation")
                         let confirmed = await review(report,{ cancel.isCancelled })

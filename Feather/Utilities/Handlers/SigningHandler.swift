@@ -50,7 +50,7 @@ final class SigningHandler: NSObject {
     }
     // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
     // Do not publish a result until the signer reports successful completion.
-    func signAuthorized(profile: URL, key: URL, password: String,
+    func signAuthorized(profile: URL, key: URL, password: String, inputs: ReviewInputs,
                         cancelled: @escaping @Sendable () -> Bool,
                         review: @escaping @Sendable (SignatureReview) async -> Bool,
                         progress: @escaping @Sendable (Bool, Int64, Int64) async -> Void) async throws {
@@ -64,7 +64,6 @@ final class SigningHandler: NSObject {
         if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
         if _options.changeLanguageFilesForCustomDisplayName, let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
         guard !cancelled() else { throw CancellationError() }
-        let inputs = PublicSigningInputs.inspect(profile, key:key, password:password)
         let report = try ReviewTargets.review(app:app, inputs:inputs, cancelled:cancelled)
         let confirmed = await review(report)
         guard !cancelled() else { throw CancellationError() }

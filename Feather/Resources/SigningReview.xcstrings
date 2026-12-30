@@ -851,6 +851,40 @@
         }
       }
     },
+    "Saved identity policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved identity policy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的身份限制"
+          }
+        }
+      }
+    },
+    "Saved identity policy: dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved identity policy: dates"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的身份限制：日期"
+          }
+        }
+      }
+    },
     "Select a profile that lists this certificate.": {
       "extractionState": "manual",
       "localizations": {
@@ -1102,6 +1136,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "签名团队由新选定的身份决定。"
+          }
+        }
+      }
+    },
+    "The stored identity record is expired. Reimport a current identity and profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stored identity record is expired. Reimport a current identity and profile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的身份记录已过期。请重新导入有效的身份与描述文件。"
+          }
+        }
+      }
+    },
+    "This identity was previously flagged. Verify it in your developer account and select a current identity.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This identity was previously flagged. Verify it in your developer account and select a current identity."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这项身份先前已被标记。请在开发者账户中核验，并选择当前可用的身份。"
           }
         }
       }

@@ -112,7 +112,7 @@ struct SigningView: View {
 			.disabled(_isSigning)
 			.animation(.smooth, value: _isSigning)
 		}
-        .sheet(item:$reviewGate.presented) { report in
+        .sheet(item:$reviewGate.presented, onDismiss:{ reviewGate.decide(false) }) { report in
             SignatureReviewSheet(report:report) { reviewGate.decide($0) }
         }
         .onDisappear { reviewGate.left() }

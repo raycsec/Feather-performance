@@ -25,7 +25,8 @@ struct SignatureReview: Sendable, Identifiable {
     let leaf: PublicLeaf?
     let profileName: String?, teamName: String?
     let kind: String, team: String?, grantID: String?, expiration: Date?, devices: Int?, allDevices: Bool
-    let checks, profileGrants: [ReviewCheck]
+    var checks: [ReviewCheck]
+    let profileGrants: [ReviewCheck]
     let hasReviewableIdentityAndProfile: Bool
     var targets: [ReviewTarget] = []
     var permitsConfirmation: Bool { hasReviewableIdentityAndProfile && !blocked }
@@ -70,6 +71,14 @@ struct ReviewInputs {
         return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
                                grantID:grants?["application-identifier"] as? String,expiration:end,devices:devices,allDevices:all,
                                checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && identity != nil && grants != nil)
+    }
+    func preliminary(savedFlag: Bool, storedExpired: Bool, now: Date = Date()) -> SignatureReview {
+        var r = summary(now:now)
+        // Preserve the existing app's deny policy without relabeling an old
+        // positive record as a fresh authenticated online revocation result.
+        if savedFlag { r.checks.append(.init("Saved identity policy",.blocked,"This identity was previously flagged. Verify it in your developer account and select a current identity.")) }
+        if storedExpired { r.checks.append(.init("Saved identity policy: dates",.blocked,"The stored identity record is expired. Reimport a current identity and profile.")) }
+        return r
     }
     func target(_ n: Int, id: String?, requested: [String:Any]?) -> ReviewTarget {
         var checks = [ReviewCheck]()
@@ -116,7 +125,7 @@ enum ReviewClaims {
         guard !expected.isEmpty, !candidate.isEmpty, !candidate.contains("*"), !candidate.contains("$("), !expected.contains("$(") else { return .unknown }
         if expected == candidate { return .matches }
         if !expected.contains("*") { return .blocked }
-        guard allowStar, expected.last == "*", expected.filter({ $0 == "*" }).count == 1 else { return .unknown }
+        guard allowStar, expected == "*" || expected.hasSuffix(".*"), expected.filter({ $0 == "*" }).count == 1 else { return .unknown }
         return candidate.hasPrefix(expected.dropLast()) ? .matches : .blocked
     }
     static func bundleID(_ id: String?, grant: String?, prefixes: [String]?) -> ReviewVerdict {
