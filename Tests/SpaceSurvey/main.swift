@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 #if canImport(Darwin)
 import Darwin
 #else
@@ -22,12 +25,23 @@ private func allocation(_ path: URL) throws -> UInt64 {
 @main enum Main {
 	static func main() async throws {
 		let base = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-		let docs = base.appendingPathComponent("Documents"), support = base.appendingPathComponent("Support"), tmp = base.appendingPathComponent("tmp")
+		try check(NetworkImageBudget.clamped(-1)==500 && NetworkImageBudget.clamped(128)==128,"bounded persistent image budget")
+        let selected=URLCache(memoryCapacity:1<<20,diskCapacity:0,diskPath:nil),unselected=URLCache(memoryCapacity:1<<20,diskCapacity:0,diskPath:nil)
+        let request=URLRequest(url:URL(string:"https://fixture.invalid/test")!)
+        let cached=CachedURLResponse(response:URLResponse(url:request.url!,mimeType:"text/plain",expectedContentLength:3,textEncodingName:nil),data:Data([1,2,3]))
+        for provider in [selected,unselected]{provider.storeCachedResponse(cached,for:request)}
+        ResponseCacheCleanup.clear(selected)
+        try check(selected.cachedResponse(for:request)==nil && unselected.cachedResponse(for:request)?.data==cached.data,"only the selected HTTP cache is cleared")
+        let docs = base.appendingPathComponent("Documents"), support = base.appendingPathComponent("Support"), tmp = base.appendingPathComponent("tmp")
 		for root in [docs,support,tmp] { try fm.createDirectory(at: root, withIntermediateDirectories: true) }
 		let cas = support.appendingPathComponent("FeatherBundleSnapshots-v1")
 		let id = UUID(), v = cas.appendingPathComponent(id.uuidString.lowercased())
-		let obj = cas.appendingPathComponent("objects/00/abc")
-		try write(obj,count: 200_000)
+		let obj = cas.appendingPathComponent("objects/00/"+String(repeating:"0",count:64))
+		try write(obj,count: 200_000);try fm.setAttributes([.posixPermissions:0o400],ofItemAtPath:obj.path)
+        try write(cas.appendingPathComponent("objects/00/unknown"),count:47)
+        try write(cas.appendingPathComponent("objects/01/"+String(repeating:"1",count:64)),count:123) // writable => unverified
+        try write(v.appendingPathComponent("catalog-v1/rows"),count:80)
+        try write(v.appendingPathComponent("catalog-v1/not-index"),count:11)
 		let refs = v.appendingPathComponent("refs")
 		try fm.createDirectory(at: refs, withIntermediateDirectories: true)
 		try fm.linkItem(at: obj,to: refs.appendingPathComponent("abc"))
@@ -44,8 +58,10 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		try write(exported,count: 32)
 		let sparseSize: UInt64 = (UInt64(30) << 30) + 17
 		let fh = try FileHandle(forWritingTo: exported); try fh.truncate(atOffset: sparseSize); try fh.close()
-		try write(support.appendingPathComponent("FeatherPrivate/restricted-key"),count: 123)
-		let inbox = support.appendingPathComponent("FeatherDownloadInbox-v1")
+		try write(support.appendingPathComponent("FeatherPrivate/Certificates/restricted-key"),count: 123)
+		try write(support.appendingPathComponent("FeatherPrivate/pairingFile.plist"),count:65)
+        try write(support.appendingPathComponent("FeatherPrivate/LegacyUntrusted/unknown"),count:27)
+        let inbox = support.appendingPathComponent("FeatherDownloadInbox-v1")
 		let slot = inbox.appendingPathComponent(UUID().uuidString), draft = inbox.appendingPathComponent(".incoming-" + UUID().uuidString)
 		let spool = slot.appendingPathComponent("archive.ipa"), receipt = slot.appendingPathComponent("receipt.json")
 		let marker = draft.appendingPathComponent("cancelled")
@@ -68,16 +84,19 @@ private func allocation(_ path: URL) throws -> UInt64 {
 		try check(report.inboxSlots==1 && report.inboxDrafts==1 && report[.downloadInbox].paths==4, "no path identities returned; symlink slot excluded")
 		try check(report[.downloadInbox].logical == 210050 && report[.downloadInbox].allocated == inboxAllocation, "stat-only inbox: unreadable receipts included, canonical hardlinks not double counted")
 		try check(fm.fileExists(atPath:marker.path) && fm.fileExists(atPath:spool.path), "inventory never expires, claims or revokes transfer-owned files")
+		try check(report[.unknownLibrary].logical==181,"unrecognized catalog/object and writable representations classified separately")
 		let objectAllocation = try allocation(obj)
 		try check(report[.objects].allocated == objectAllocation && report[.objects].logical == 200_000, "CAS object allocated once")
-		try check(report[.metadata].logical == 172 && report[.metadata].paths == 2, "hardlink refs and unexpected nested data excluded")
+		try check(report[.metadata].logical == 252 && report[.metadata].paths == 3, "hardlink refs and unexpected nested data excluded")
 		try check(report[.oldImports].logical == 200_000 && report[.oldImports].allocated == 0,
 		          "hardlinks preserve logical view, do not rebill blocks; no symlink traversal")
 		try check(report[.exports].logical == sparseSize && report[.exports].allocated == (try allocation(exported)),
 		          "30 GiB sparse export measured by stat, never read or mistaken for allocation")
 		try check(report[.activeWork].logical == 16*1024 && report.leasedWorkspaces == 1 &&
 		          report[.staleWork].logical == 8*1024 && report.observedStale == 1, "owned vs old staging; external / unknown not scanned")
-		try check(report[.credentials].logical == 123 && !report.partial, "private data measured, no contents returned")
+		try check(report[.deviceMaterial].logical==65 && report[.privateOther].logical==27, "device and protected unidentified records separate from credentials")
+        try check(report.workByPurpose[.signing]?.logical==16*1024 && report.workByPurpose[.archive]?.logical==8*1024, "alternate workspace purpose labels not additive to total")
+        try check(report[.credentials].logical == 123 && !report.partial, "private data measured, no contents returned")
 		lease2.release(); try check(WorkspaceUseLease.active.isEmpty, "lease eventually released")
 		let prior = UUID(), missing = UUID()
 		let versions = [prior:VersionSpaceMeasurement(logical:65536, insertedAtCommit:100),

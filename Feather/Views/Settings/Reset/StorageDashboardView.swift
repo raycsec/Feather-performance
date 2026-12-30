@@ -41,7 +41,10 @@ private struct SpaceSlice: Identifiable {
 			.init(title: "Artwork and preserved Files items", bytes: (cache?.0.allocated ?? 0) + (cache?.1.allocated ?? 0), color: .green, id: 5),
 			.init(title: "Diagnostics", bytes: logBytes ?? 0, color: .purple, id: 6),
 			.init(title: "Protected credential files", bytes: scan[.credentials].allocated, color: .gray, id: 7),
-			.init(title: "Private download inbox", bytes: scan[.downloadInbox].allocated, color: .mint, id: 8)
+			.init(title: "Private download inbox", bytes: scan[.downloadInbox].allocated, color: .mint, id: 8),
+            .init(title:"Device pairing data",bytes:scan[.deviceMaterial].allocated,color:.brown,id:9),
+            .init(title:"Protected recovery and unidentified files",bytes:scan[.privateOther].allocated,color:.secondary,id:10),
+            .init(title:"Unrecognized library storage",bytes:scan[.unknownLibrary].allocated,color:.pink,id:11)
 		]
 	}
 	var body: some View {
@@ -50,7 +53,7 @@ private struct SpaceSlice: Identifiable {
 				if scanning { ProgressView("Measuring file allocations…") }
 				if scan != nil {
 					let sum = slices.reduce(UInt64(0)) { $0 + $1.bytes }
-					LabeledContent("Measured file allocation", value: size(sum))
+					LabeledContent("Measured file allocation", value: size(sum)).accessibilityIdentifier("storage.measuredAllocation")
 					GeometryReader { geometry in
 						HStack(spacing: 0) { ForEach(slices) { slice in
 							slice.color.frame(width: CGFloat(Double(slice.bytes) / Double(max(1,sum))) * geometry.size.width)
@@ -87,7 +90,11 @@ private struct SpaceSlice: Identifiable {
 				LabeledContent("Observed leased directories", value: scan.map { String($0.leasedWorkspaces) } ?? "—")
 				LabeledContent("Other current workspaces", value: show(scan?[.recentWork].allocated))
 				LabeledContent("Past stale-work horizon", value: show(scan?[.staleWork].allocated))
-				LabeledContent("Running jobs", value: String(jobs.jobs.filter { $0.status == .running }.count))
+				workRow("Temporary unpacked imports",.unpack)
+                workRow("Signing materializations",.signing)
+                workRow("Temporary install and export IPAs",.archive)
+                workRow("Private transfer workspaces",.transfer)
+                LabeledContent("Running jobs", value: String(jobs.jobs.filter { $0.status == .running }.count))
 				Text("Temporary signing materializations and served install archives are owned by their jobs. An older directory is only a cleanup candidate; live leases are protected. This screen cannot remove them.")
 					.font(.footnote).foregroundStyle(.secondary)
 			}
@@ -105,13 +112,20 @@ private struct SpaceSlice: Identifiable {
 				detail("Saved IPA archives", .exports)
 				detail("Private metadata and library projections", .metadata)
 				detail("Protected credential files", .credentials)
+                detail("Device pairing data",.deviceMaterial)
+                detail("Protected recovery and unidentified files",.privateOther)
+                detail("Unrecognized library storage",.unknownLibrary)
+                NavigationLink("Manage diagnostic retention and logs",destination:DiagnosticsView())
 				if let logFiles { LabeledContent("Committed log segments", value: String(logFiles)) }
 				LabeledContent("Private log allocation", value: show(logBytes))
 				if let networkReported { LabeledContent("Private network cache (reported size)", value: size(UInt64(max(0, networkReported)))) }
 				Text("Private categories expose totals only. Keychain contents, external sources and the system’s own caches are not scanned. Durable library versions, exports, credentials and private indexes have no cleanup action here.")
 					.font(.footnote).foregroundStyle(.secondary)
 			}
-			Section("Rebuildable previews") {
+			Section("Safe storage actions") {
+                NavigationLink("Review cache and orphan cleanup",destination:StorageMaintenanceView())
+            }
+            Section("Rebuildable previews") {
 				LabeledContent("Managed preview allocation", value: show(cache?.0.allocated))
 				LabeledContent("Other Files allocation", value: show(cache?.1.allocated))
 				NavigationLink(destination: CacheManagementView()) {
@@ -123,7 +137,10 @@ private struct SpaceSlice: Identifiable {
 		.task { await refresh() }.refreshable { await refresh() }
 	}
 
-	private func detail(_ title: LocalizedStringKey, _ region: StorageRegion) -> some View {
+	private func workRow(_ label:LocalizedStringKey,_ type:WorkspacePurpose)->some View {
+        LabeledContent(label,value:show(scan.map{$0.workByPurpose[type]?.allocated ?? 0}))
+    }
+    private func detail(_ title: LocalizedStringKey, _ region: StorageRegion) -> some View {
 		VStack(alignment: .leading, spacing: 3) {
 			Text(title)
 			HStack {
@@ -150,7 +167,7 @@ private struct SpaceSlice: Identifiable {
 		volumeCapacity = (filesystem?[.systemSize] as? NSNumber)?.uint64Value
 		let measure = StorageFootprintScan(documents: fm.urls(for: .documentDirectory, in: .userDomainMask)[0],
 			support: fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0],
-			temporary: fm.temporaryDirectory, leases: WorkspaceUseLease.active, staleBefore: jobs.staleWorkspaceCutoff)
+			temporary: fm.temporaryDirectory, leases: WorkspaceUseLease.active, staleBefore: jobs.staleWorkspaceCutoff, sharedBefore:jobs.abandonedSharedWorkspaceCutoff)
 		guard let footprint = try? await measure.measure(), !Task.isCancelled else { return }
 		scan = footprint
 		if let u = try? await PublicPreviewCache.shared.usage() { cache = (u.1,u.2) } else { cache = nil }

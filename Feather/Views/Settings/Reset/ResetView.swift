@@ -150,8 +150,8 @@ extension ResetView {
     }
 
 	static func clearNetworkCache() {
-		URLCache.shared.removeAllCachedResponses()
-		HTTPCookieStorage.shared.removeCookies(since: Date.distantPast)
+		ResponseCacheCleanup.clear(.shared)
+		// A response-cache reset is never authorization to erase cookies or credentials.
 		
 		if let dataCache = ImagePipeline.shared.configuration.dataCache as? DataCache {
 			dataCache.removeAll()

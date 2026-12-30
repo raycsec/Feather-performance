@@ -8,7 +8,7 @@ import Glibc
 #endif
 
 enum StorageRegion: String, CaseIterable, Sendable {
-	case objects, metadata, oldImports, oldSigned, exports, activeWork, recentWork, staleWork, credentials, downloadInbox
+	case objects, metadata, oldImports, oldSigned, exports, activeWork, recentWork, staleWork, credentials, deviceMaterial, privateOther, unknownLibrary, downloadInbox
 }
 struct StorageBytes: Sendable {
 	var logical: UInt64 = 0
@@ -16,7 +16,18 @@ struct StorageBytes: Sendable {
 	var paths: UInt64 = 0
 	var partial = false
 }
+enum WorkspacePurpose: String, CaseIterable, Sendable {
+    case unpack, signing, archive, transfer, other
+    static func classify(_ name:String)->Self {
+        if name.hasPrefix("FeatherImport_") {return .unpack}
+        if name.hasPrefix("FeatherSigning_") {return .signing}
+        if name.hasPrefix("FeatherInstall_") || name.hasPrefix("FeatherSharedIPA_") {return .archive}
+        if name.hasPrefix("FeatherDownload_") {return .transfer}
+        return .other
+    }
+}
 struct StorageFootprint: Sendable {
+    var workByPurpose:[WorkspacePurpose:StorageBytes]=[:]
 	var regions: [StorageRegion: StorageBytes] = [:]
 	var leasedWorkspaces = 0
 	var observedStale = 0
@@ -31,13 +42,13 @@ struct StorageFootprint: Sendable {
 private struct Inode: Hashable { let dev: UInt64, ino: UInt64 }
 struct StorageFootprintScan {
 	let documents: URL, support: URL, temporary: URL
-	let leases: Set<String>, staleBefore: Date
+	let leases: Set<String>, staleBefore: Date, sharedBefore:Date
 	private var out = StorageFootprint(), hardlinks = Set<Inode>(), visited = 0
 	private static let flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC
 
-	init(documents: URL, support: URL, temporary: URL, leases: Set<String>, staleBefore: Date) {
+	init(documents: URL, support: URL, temporary: URL, leases: Set<String>, staleBefore: Date, sharedBefore:Date?=nil) {
 		self.documents = documents; self.support = support; self.temporary = temporary
-		self.leases = leases; self.staleBefore = staleBefore
+		self.leases = leases; self.staleBefore = staleBefore;self.sharedBefore=sharedBefore ?? staleBefore
 	}
 
 	func measure() async throws -> StorageFootprint {
@@ -108,21 +119,66 @@ struct StorageFootprintScan {
 		if !ok { incomplete(region) }
 	}
 
+    // Recognize CAS representations by private placement + canonical shard/key shape
+    // + immutable regular-file mode. A size scan does not claim to verify the digest.
+    // Misplaced/unknown entries never become object payload or eligible cleanup.
+    private mutating func objects(_ store:Int32)throws {
+        let pool=openat(store,"objects",Self.flags)
+        guard pool>=0 else{if errno != ENOENT{incomplete(.objects)};return}
+        defer{_=close(pool)}
+        func validShard(_ n:String)->Bool{
+            let b=Array(n.utf8)
+            return b.count==2 && b[0]==48 && ((48...57).contains(b[1]) || (97...102).contains(b[1]))
+        }
+        for canonical in [true,false] {
+            let ok=try Self.children(pool){part in
+                try check()
+                guard validShard(part) else {
+                    if !canonical{try descend(pool,part,region:.unknownLibrary)};return
+                }
+                let d=openat(pool,part,Self.flags)
+                guard d>=0 else {
+                    if !canonical{try descend(pool,part,region:.unknownLibrary)}
+                    if errno != ENOENT{incomplete(.objects)};return
+                }
+                defer{_=close(d)}
+                let done=try Self.children(d){n in
+                    try check()
+                    var s=stat()
+                    guard fstatat(d,n,&s,AT_SYMLINK_NOFOLLOW)==0 else{if errno != ENOENT{incomplete(.objects)};return}
+                    let b=n.utf8
+                    let good=b.count==64 && b.first==part.utf8.last &&
+                        b.allSatisfy{(48...57).contains($0)||(97...102).contains($0)} &&
+                        s.st_mode & mode_t(S_IFMT)==mode_t(S_IFREG) && s.st_mode & 0o222==0 && s.st_size>0 && s.st_size<=1<<20
+                    if canonical && good {account(s,.objects)}
+                    if !canonical && !good {try descend(d,n,region:.unknownLibrary)}
+                }
+                if !done{incomplete(.objects)}
+            }
+            if !ok{incomplete(.objects)}
+        }
+    }
 	private mutating func cas(_ supportFD: Int32) throws {
 		let c = openat(supportFD, "FeatherBundleSnapshots-v1", Self.flags)
 		guard c >= 0 else { if errno != ENOENT { incomplete(.objects); incomplete(.metadata) }; return }
 		defer { _ = close(c) }
 		// Canonical physical pool only, one path per digest. Never traverse
 		// refs, rollback hardlinks, trash or partially published transactions.
-		try descend(c, "objects", region: .objects)
+		try objects(c)
 		try descend(c, "hints", region: .metadata)
 		let ok = try Self.children(c) { version in
 			try check()
-			guard UUID(uuidString: version) != nil else { return }
+			guard let versionID=UUID(uuidString:version), versionID.uuidString.lowercased()==version else { return }
 			let v = openat(c, version, Self.flags)
 			guard v >= 0 else { if errno != ENOENT { incomplete(.metadata) }; return }
 			defer { _ = close(v) }
-			try descend(v,"catalog-v1",region:.metadata)
+			let catalog=openat(v,"catalog-v1",Self.flags)
+            if catalog>=0 {
+                defer{_=close(catalog)}
+                let accepted:Set<String>=["head","rows","offsets","buckets","bucket-checks"]
+                let done=try Self.children(catalog){n in try descend(catalog,n,region:accepted.contains(n) ? .metadata : .unknownLibrary)}
+                if !done{incomplete(.metadata)}
+            } else if errno != ENOENT {incomplete(.metadata)}
 			for name in ["manifest", "seal", "summary"] {
 				var s = stat()
 				if fstatat(v, name, &s, AT_SYMLINK_NOFOLLOW) == 0, s.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG) {
@@ -154,22 +210,27 @@ struct StorageFootprintScan {
 	}
 
 	private mutating func work(_ tempFD: Int32) throws {
-		let cutoff = staleBefore.timeIntervalSince1970
-		let ok = try Self.children(tempFD) { name in
+				let ok = try Self.children(tempFD) { name in
 			try check()
 			guard JobWorkspaceCleaner.owns(name) else { return }
 			var s = stat()
 			guard fstatat(tempFD, name, &s, AT_SYMLINK_NOFOLLOW) == 0, s.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else { return }
 			#if canImport(Darwin)
+			let cutoff=(name.hasPrefix("FeatherSharedIPA_") ? sharedBefore : staleBefore).timeIntervalSince1970
 			let old = Double(s.st_mtimespec.tv_sec) < cutoff && Double(s.st_birthtimespec.tv_sec) < cutoff
 			#else
+			let cutoff=(name.hasPrefix("FeatherSharedIPA_") ? sharedBefore : staleBefore).timeIntervalSince1970
 			let old = Double(s.st_mtim.tv_sec) < cutoff && Double(s.st_ctim.tv_sec) < cutoff
 			#endif
 			let r: StorageRegion
 			if leases.contains(name) { r = .activeWork; out.leasedWorkspaces += 1 }
 			else if old { r = .staleWork; out.observedStale += 1 }
 			else { r = .recentWork }
-			try descend(tempFD, name, region: r)
+			let before=out[r]
+            try descend(tempFD,name,region:r)
+            let k=WorkspacePurpose.classify(name),after=out[r]
+            out.workByPurpose[k,default:StorageBytes()].logical+=after.logical-before.logical
+            out.workByPurpose[k,default:StorageBytes()].allocated+=after.allocated-before.allocated
 		}
 		if !ok { incomplete(.recentWork) }
 	}
@@ -184,7 +245,20 @@ struct StorageFootprintScan {
 			              "Feather.sqlite","Feather.sqlite-shm","Feather.sqlite-wal"] {
 				try descend(a, group, region: .metadata)
 			}
-			try descend(a, "FeatherPrivate", region: .credentials)
+			let privateFD=openat(a,"FeatherPrivate",Self.flags)
+            if privateFD>=0 {
+                defer{_=close(privateFD)}
+                let ok=try Self.children(privateFD){n in
+                    let region:StorageRegion
+                    switch n {
+                    case "Certificates","OTAIdentity":region = .credentials
+                    case "pairingFile.plist":region = .deviceMaterial
+                    default:region = .privateOther
+                    }
+                    try descend(privateFD,n,region:region)
+                }
+                if !ok{incomplete(.privateOther)}
+            } else if errno != ENOENT {incomplete(.credentials);incomplete(.deviceMaterial);incomplete(.privateOther)}
 			try inbox(a)
 		} else { incomplete(.metadata); incomplete(.objects); incomplete(.credentials); incomplete(.downloadInbox) }
 		if d >= 0 {
