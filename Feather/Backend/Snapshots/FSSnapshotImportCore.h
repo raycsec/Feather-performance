@@ -144,3 +144,16 @@ int fs_snapshot_import_commit(FSSnapshotImport **owner,FSSnapshotStats *s){
     if(j->err){e=j->err;(void)fs_snapshot_import_abort(owner);return e;}
     *s=t->stats;*owner=NULL;job_close(j);free(t);return 0;
 }
+
+int fs_snapshot_capture_at(const char *store,const char *uuid,int parent_fd,const char *name,int policy,
+                           int (*cancel)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
+    if(!store||!uuid_ok(uuid)||parent_fd<0||!name||strnlen(name,256)>=256||!app_name(name)||policy<0||policy>2||!s)return EINVAL;
+    if(cancel&&cancel(ctx))return ECANCELED;
+    memset(s,0,sizeof(*s));char leaf[256];strcpy(leaf,name);
+    int parent=fcntl(parent_fd,F_DUPFD_CLOEXEC,0);if(parent<0)return errno;
+    struct stat st;if(fstat(parent,&st)){int e=errno;close(parent);return e;}if(!S_ISDIR(st.st_mode)){close(parent);return ENOTDIR;}
+    int root=store_open(store,1);if(root<0){int e=errno;close(parent);return e;}
+    Job *j=job_open(root,FS_CAPTURE,policy,NULL,cancel,progress,ctx,s);if(!j){int e=errno;close(parent);return e;}
+    if(!j->err&&!capture_child(j,parent,leaf,uuid))(void)reap_stage(j);
+    close(parent);return job_close(j);
+}

@@ -4,6 +4,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* Capture the real immediate child of a caller-pinned, private directory.
+ * Never resolves parent_fd through a pathname. Caller retains fd ownership. */
+int fs_snapshot_capture_at(const char *store,const char *uuid,int parent_fd,const char *app_name,int policy,
+                           int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
+                           void *context,FSSnapshotStats *stats);
 typedef struct FSSnapshotImport FSSnapshotImport;
 /* Trusted pinned-archive producer: plan ALL members before begin. Submit its
  * directory/file entries in component-wise ASCII-folded sibling order, DFS.

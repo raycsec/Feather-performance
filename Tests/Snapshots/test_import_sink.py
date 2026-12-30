@@ -108,6 +108,19 @@ class ImportSink(unittest.TestCase):
         _,status=os.waitpid(pid,0);self.assertEqual(os.waitstatus_to_exitcode(status),33)
         self.assertTrue((self.db/'.stage').exists());self.assertFalse((self.db/v).exists())
         call(self.lib,GC,self.db);self.assertFalse(list((self.db/'objects').glob('*/*')))
+    def test_directory_descriptor_selects_the_original_child(self):
+        parent=self.root/'library';parent.mkdir();app=parent/'A.app';app.mkdir();(app/'Info.plist').write_bytes(b'pinned')
+        d=os.open(parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:
+            parent.rename(self.root/'moved');parent.mkdir();(parent/'A.app').mkdir()
+            (parent/'A.app/Info.plist').write_bytes(b'replacement at old pathname')
+            capture=self.lib.fs_snapshot_capture_at;capture.argtypes=[C.c_char_p,C.c_char_p,C.c_int,C.c_char_p,C.c_int,P,P,P,C.POINTER(Stats)]
+            s=Stats();v=new();self.assertEqual(capture(bytes(self.db),v.encode(),d,b'A.app',1,None,None,None,C.byref(s)),0)
+            self.assertEqual(s.logical_bytes,6);self.assertEqual(capture(bytes(self.db),new().encode(),d,b'../A.app',1,None,None,None,C.byref(s)),errno.EINVAL)
+            out=self.root/'restored';out.mkdir();call(self.lib,RESTORE,self.db,v,out)
+            self.assertEqual((out/'A.app/Info.plist').read_bytes(),b'pinned')
+            os.fstat(d)  # caller retains ownership
+        finally:os.close(d)
     def test_writer_lock_cancellation_does_not_clean_another_stage(self):
         v=new();t=Writer(self.lib,self.db,v,1,2);self.addCleanup(t.abort);self.assertEqual(t.dir('X.app'),0)
         flag=[False];cancel=CANCEL(lambda _:flag[0])

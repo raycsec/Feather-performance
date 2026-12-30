@@ -99,11 +99,8 @@ static int stage_commit(Job *j,const char *uuid,const char *last){
     if(ok)(void)erase(j->stage,"added",0); // safe to leave after durable commit
     return ok;
 }
-static int capture(Job *j,const char *path,const char *uuid){
-    if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);
-    char p[PATH_MAX];strcpy(p,path);char *last=strrchr(p,'/');if(!last||last==p||!app_name(last+1))return fail(j,EINVAL);
-    *last++=0;int parent=open(p,DF);if(parent<0)return fail(j,errno);
-    int app=openat(parent,last,DF);if(app<0){close(parent);return fail(j,errno);}
+static int capture_child(Job *j,int parent,char *last,const char *uuid){
+    int app=openat(parent,last,DF);if(app<0)return fail(j,errno);
     int ok=estimate(j,app,&j->total,0);close(app);
     if(ok)ok=stage_begin(j,uuid);
     if(ok){int a=openat(j->stage,"source-audit",O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);
@@ -113,8 +110,13 @@ static int capture(Job *j,const char *path,const char *uuid){
     if(ok&&(fflush(j->audit)||fseeko(j->audit,0,SEEK_SET)))ok=fail(j,errno);
     if(ok)ok=audit_check(j,parent,fgetc(j->audit),0);
     if(j->audit){fclose(j->audit);j->audit=NULL;}
-    close(parent);
     return ok&&stage_commit(j,uuid,last);
+}
+static int capture(Job *j,const char *path,const char *uuid){
+    if(!path||strlen(path)>=PATH_MAX)return fail(j,EINVAL);
+    char p[PATH_MAX];strcpy(p,path);char *last=strrchr(p,'/');if(!last||last==p||!app_name(last+1))return fail(j,EINVAL);
+    *last++=0;int parent=open(p,DF);if(parent<0)return fail(j,errno);
+    int ok=capture_child(j,parent,last,uuid);close(parent);return ok;
 }
 static int one_version(Job *j,const char *uuid,const char *path){
     int v=openat(j->root,uuid,DF);if(v<0)return fail(j,errno);
