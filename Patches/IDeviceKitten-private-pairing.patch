@@ -1,8 +1,8 @@
 diff --git a/Sources/IDeviceSwift/Heartbeat/Heartbeat.swift b/Sources/IDeviceSwift/Heartbeat/Heartbeat.swift
-index 5b03485..63ffe9d 100644
+index 5b03485..61527f2 100644
 --- a/Sources/IDeviceSwift/Heartbeat/Heartbeat.swift
 +++ b/Sources/IDeviceSwift/Heartbeat/Heartbeat.swift
-@@ -70,9 +70,19 @@ public class HeartbeatManager {
+@@ -70,9 +70,33 @@ public class HeartbeatManager {
  		}
  	}
  	
@@ -15,6 +15,20 @@ index 5b03485..63ffe9d 100644
 +	public static func setPairingFileResolver(_ resolver: @escaping () -> String?) {
 +		pathLock.lock(); defer { pathLock.unlock() }
 +		pathResolver = resolver
++	}
++
++	/// Parse only; does not connect, pair, persist trust or change the active identity.
++	/// Use the same pinned reader as the current OS's normal heartbeat path.
++	public static func validatesPairingFile(at path: String) -> Bool {
++		var handle: OpaquePointer?
++		if #available(iOS 17.4, *) {
++			if let error = rp_pairing_file_read(path, &handle) { idevice_error_free(error); return false }
++			guard let handle else { return false }; rp_pairing_file_free(handle)
++		} else {
++			if let error = idevice_pairing_file_read(path, &handle) { idevice_error_free(error); return false }
++			guard let handle else { return false }; idevice_pairing_file_free(handle)
++		}
++		return true
 +	}
 +
  	static public func pairingFile() -> String {

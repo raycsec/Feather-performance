@@ -26,6 +26,9 @@ DispatchQueue.concurrentPerform(iterations:8) { _ in try! store.prepare() }
 try check(!store.issues && !exists(old),"atomic concurrent first launch")
 try check(try eq(path(store.privateDirectory(id),"fixture.p12"),"synthetic-p12"),"same DB UUID")
 try check(try eq(URL(fileURLWithPath:store.pairingPath()),"synthetic-pair"),"pairing path")
+do { try store.replacePairing(Data("invalid-fixture".utf8), validate:{ _ in false }); throw Failure.unexpected }
+catch Failure.unexpected { throw Failure.unexpected } catch {}
+try check(try eq(URL(fileURLWithPath:store.pairingPath()),"synthetic-pair"),"a rejected new selection cannot remove the working private pair")
 try check(try eq(path(store.root,"LegacyUntrusted/server.pem"),"untrusted"),"no legacy trust")
 try check(try eq(path(store.root,"OTAIdentity/chain.pem"),"synthetic-chain"),"manual pair")
 try check(try eq(path(docs,"other.p12"),"preserve"),"never sweep picker inputs")

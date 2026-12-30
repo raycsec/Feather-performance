@@ -1,6 +1,9 @@
 // Do not trust a legacy path. Every sandbox-relative directory and file is opened without following links.
 // The journal is the namespace: completed group at its UUID, unpublished stage, protected original in recovery.
 import Foundation
+#if os(iOS)
+import IDeviceSwift
+#endif
 #if canImport(Darwin)
 import Darwin
 #else
@@ -237,7 +240,7 @@ final class PrivateMaterialMigration {
 		try Material.group(["identity.p12":key,"profile.mobileprovision":profile]).write(dest,stage)
 		try dest.move(stage,to:dest,as:id); try dest.sync(); return dest.url.appendingPathComponent(id)
 	}
-	func replacePairing(_ bytes:Data) throws {
+	func replacePairing(_ bytes:Data, validate:(URL) -> Bool) throws {
 		try prepare(); lock.lock(); defer { lock.unlock() }
 		let dest = try MaterialDir(root), name = "pairingFile.plist", stage = ".stage-" + UUID().uuidString
 		if let st = try dest.info(name) {
@@ -245,7 +248,7 @@ final class PrivateMaterialMigration {
 		}
 		defer { try? FileManager.default.removeItem(at:dest.url.appendingPathComponent(stage)) }
 		try dest.write(bytes,name:stage)
-		guard try dest.read(stage) == bytes, renameat(dest.fd,stage,dest.fd,name) == 0 else { throw MaterialError.io }
+		guard try dest.read(stage) == bytes, validate(dest.url.appendingPathComponent(stage)), renameat(dest.fd,stage,dest.fd,name) == 0 else { throw MaterialError.io }
 		try dest.sync()
 	}
 	func pairingPath() throws -> String {
@@ -292,8 +295,7 @@ enum PrivateMaterialStore {
 	}
 	static func importPairing(_ source:URL) throws {
 		let bytes = try selectedData(source)
-		guard let plist = try PropertyListSerialization.propertyList(from:bytes,options:[],format:nil) as? [String:Any], !plist.isEmpty else { throw MaterialError.unsafe }
-		try migration.replacePairing(bytes)
+		try migration.replacePairing(bytes) { HeartbeatManager.validatesPairingFile(at: $0.path) }
 	}
 	#endif
 }
