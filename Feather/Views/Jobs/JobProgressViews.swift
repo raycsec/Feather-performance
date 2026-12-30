@@ -86,6 +86,7 @@ struct JobHistoryView: View {
 
 	var body: some View {
 		List {
+			SigningRouteHistorySection()
 			let active = center.jobs.filter { $0.status == .running }
 			let recent = center.jobs.filter { $0.status != .running }
 			if !active.isEmpty {

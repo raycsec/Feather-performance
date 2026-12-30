@@ -23,7 +23,7 @@ final class SigningRoutes: ObservableObject {
     /// Reopen after unlock without overwriting an unreadable file, or inferring a deletion from a closed store.
     func refresh() {
         do {
-            guard !Storage.shared.container.persistentStoreCoordinator.persistentStores.isEmpty else { throw RouteProblem.unreadable }
+            guard UIApplication.shared.isProtectedDataAvailable, !Storage.shared.container.persistentStoreCoordinator.persistentStores.isEmpty else { throw RouteProblem.unreadable }
             var b=try journal.read()
             let previous=b.routes
             try b.reconcile(live:live,has:hasExact)

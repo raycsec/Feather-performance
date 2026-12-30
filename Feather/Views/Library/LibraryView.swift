@@ -323,26 +323,11 @@ extension LibraryView {
 	private func _openFollowUp() {
 		guard let next = _followUp else { return }
 		_followUp = nil
-		func exact<T: NSManagedObject>(_ request: NSFetchRequest<T>, _ uuid: String) throws -> T {
-			request.predicate = NSPredicate(format: "uuid == %@", uuid)
-			request.fetchLimit = 2
-			let rows = try Storage.shared.context.fetch(request)
-			guard rows.count == 1, let row = rows.first, !row.isDeleted else { throw CocoaError(.fileNoSuchFile) }
-			return row
-		}
 		do {
-			switch next {
-			case .installSigned(let uuid):
-				let app: Signed = try exact(Signed.fetchRequest(), uuid)
-				_selectedInstallAppPresenting = AnyApp(base: app)
-			case .installImported(let uuid):
-				let app: Imported = try exact(Imported.fetchRequest(), uuid)
-				_selectedInstallAppPresenting = AnyApp(base: app)
-			case .signImported(let uuid,let route):
-				let app: Imported = try exact(Imported.fetchRequest(), uuid)
-				_signingRoute=route
-				_selectedSigningAppPresenting = AnyApp(base: app)
-			}
+			let target=try next.target()
+			if let route=target.signRoute {
+				_signingRoute=route; _selectedSigningAppPresenting=target.app
+			} else { _selectedInstallAppPresenting=target.app }
 		} catch {
 			_routeError = true
 		}
