@@ -1,3 +1,7 @@
+// Original Feather server by samara (2024), copyright © 2024 Lakr Aream.
+// Originally licensed under GPL-3.0, modified for Feather.
+// Modified here for scoped, local HTTPS transport (see repository LICENSE).
+//
 // Only immutable metadata crosses out of the caller's Core Data context.
 import Foundation
 import CoreGraphics

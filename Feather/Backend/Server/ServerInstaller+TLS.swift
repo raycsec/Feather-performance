@@ -1,3 +1,7 @@
+// Original Feather server by samara (2024), copyright © 2024 Lakr Aream.
+// Originally licensed under GPL-3.0, modified for Feather.
+// Modified here for scoped, local HTTPS transport (see repository LICENSE).
+//
 // Local OTA never fetches an identity, changes trust settings, consults
 // legacy downloaded credentials, or falls back to a cleartext listener.
 import Foundation
@@ -24,10 +28,8 @@ enum OTAIdentity {
 
 	static func configuration(in folder: URL) throws -> TLSConfiguration {
 		do {
-			func read(_ name: String) throws -> [UInt8] {
-				let fd = folder.appendingPathComponent(name).withUnsafeFileSystemRepresentation { path in
-					path.map { Darwin.open($0, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK) } ?? -1
-				}
+			func read(_ name: String, in directory: Int32) throws -> [UInt8] {
+				let fd = openat(directory, name, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK)
 				guard fd >= 0 else { throw OTATransportError.identity }
 				let h = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
 				var info = stat()
@@ -40,11 +42,12 @@ enum OTAIdentity {
 			}
 
 			let (chainBytes, keyBytes) = try synchronized {
-				var info = stat()
-				guard lstat(folder.path, &info) == 0, (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR) else {
-					throw OTATransportError.identity
-				}
-				return try (read("chain.pem"), read("private-key.pem"))
+				// Open the directory only once; even an external rename cannot
+				// redirect the second open to a different identity.
+				let directory = Darwin.open(folder.path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)
+				guard directory >= 0 else { throw OTATransportError.identity }
+				defer { _ = Darwin.close(directory) }
+				return try (read("chain.pem", in: directory), read("private-key.pem", in: directory))
 			}
 			let certs = try NIOSSLCertificate.fromPEMBytes(chainBytes)
 			guard (1...16).contains(certs.count) else { throw OTATransportError.identity }

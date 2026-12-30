@@ -1,3 +1,7 @@
+// Original Feather server by samara (2024), copyright © 2024 Lakr Aream.
+// Originally licensed under GPL-3.0, modified for Feather.
+// Modified here for scoped, local HTTPS transport (see repository LICENSE).
+//
 // A scoped, loopback-only OTA handoff. No result from this server is proof
 // of device receipt, app verification, user approval, or installation.
 import Foundation
