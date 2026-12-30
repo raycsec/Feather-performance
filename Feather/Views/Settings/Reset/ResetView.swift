@@ -64,6 +64,9 @@ extension ResetView {
 	@ViewBuilder
 	private func _cache() -> some View {
 		Section {
+			NavigationLink(destination: CacheManagementView()) {
+				Label("Preview cache", systemImage: "folder.badge.gearshape")
+			}
 			Button(.localized("Reset Work Cache"), systemImage: "xmark.rectangle.portrait") {
 				Self.resetAlert(title: .localized("Reset Work Cache")) {
 					Self.clearWorkCache()
@@ -178,8 +181,12 @@ extension ResetView {
 	
 	static func resetCertificates(resetAll: Bool = false) {
 		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
-		Storage.shared.clearContext(request: CertificatePair.fetchRequest())
-		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.certificates)
+		do {
+			let ids = Storage.shared.getAllCertificates().compactMap(\.uuid)
+			try PrivateMaterialStore.deleteCertificates()
+			for id in ids { try CertificateSecret.remove(id) }
+			Storage.shared.clearContext(request: CertificatePair.fetchRequest())
+		} catch { Storage.showCredentialAccessError() }
 	}
 	
 	static func resetUserDefaults() {

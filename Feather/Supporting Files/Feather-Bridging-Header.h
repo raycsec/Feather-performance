@@ -8,3 +8,5 @@
 
 #include "FPSignaturePresence.h"
 #include "BundleExtents.h"
+
+#include "FeatherPreviewFiles.h"
