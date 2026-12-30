@@ -431,7 +431,9 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "compiler-default";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Feather/Supporting Files/Feather.entitlements";
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Feather/Supporting Files/Feather.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "$(FEATHER_DEVICE_HOST_ENTITLEMENTS)";
+				FEATHER_DEVICE_HOST_ENTITLEMENTS = "Feather/Supporting Files/Feather.entitlements";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(FEATHER_DEVICE_HOST_PROFILE)";
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Feather/Supporting Files/Feather-Catalyst.entitlements";
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
@@ -500,7 +502,9 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "compiler-default";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Feather/Supporting Files/Feather.entitlements";
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Feather/Supporting Files/Feather.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "$(FEATHER_DEVICE_HOST_ENTITLEMENTS)";
+				FEATHER_DEVICE_HOST_ENTITLEMENTS = "Feather/Supporting Files/Feather.entitlements";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(FEATHER_DEVICE_HOST_PROFILE)";
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Feather/Supporting Files/Feather-Catalyst.entitlements";
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Manual;
@@ -567,6 +571,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FeatherActivity/Info.plist;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(FEATHER_DEVICE_WIDGET_PROFILE)";
 				INFOPLIST_KEY_CFBundleDisplayName = "Feather Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
@@ -592,6 +597,7 @@
 				CURRENT_PROJECT_VERSION = "$(FEATHER_PROJECT_VERSION)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FeatherActivity/Info.plist;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(FEATHER_DEVICE_WIDGET_PROFILE)";
 				INFOPLIST_KEY_CFBundleDisplayName = "Feather Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
