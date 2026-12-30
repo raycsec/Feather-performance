@@ -34,3 +34,33 @@ if ! git -C "$sub" apply --reverse --check "$patch" 2>/dev/null; then
     git -C "$sub" apply "$patch"
 fi
 test "$(git -C "$sub" hash-object "$path")" = 61527f2688a9195f4f96c3cbfdbe1c4ee89c3841 || { echo "Unexpected pairing resolver" >&2; exit 1; }
+
+# Fixed normal-signing resource I/O adapter (not a submodule branch update).
+sub="$root/Zsign"
+patch="$root/Patches/Zsign-resource-stream.patch"
+expected=c4ba9da4283031c07efa03bce42c4b8602d22e73
+[ "$(git -C "$sub" rev-parse HEAD)" = "$expected" ] || { echo "Initialize the pinned Zsign submodule first." >&2; exit 1; }
+images='ba3af9f3a21ddb5b456b49bc81fdc8f62e522ea5 src/bundle.cpp
+9185972489c6ba158b73b3f22cd229a50bfe9302 src/bundle.h
+1191270bf8e00bcf112f6babc821759df16ba229 src/common/fs.cpp
+d1dab14a67b810aa682ae3a23838cb90e2a9a0c4 src/common/fs.h
+bb9b9459fa27adada9e61d3760e8615493d7bcbe src/common/sha.cpp
+3b60a0fbf99e7e879b6538dd57da05f5c220cf84 src/common/sha.h
+8ce9772aa1f02d648750a9302483b20ddb044fcd swift/zsign.hpp
+8d830693f91d593b380037a4fc55e39d3891056d swift/zsign.mm'
+check_images() {
+    local mode="$1" post path want actual
+    while read -r post path; do
+        want="$post"
+        if [ "$mode" = before ]; then want="$(git -C "$sub" rev-parse "$expected:$path")" || return 1; fi
+        actual="$(git -C "$sub" hash-object "$path")" || return 1
+        [ "$actual" = "$want" ] || return 1
+        git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
+    done <<< "$images"
+}
+if ! check_images after; then
+    check_images before || { echo "Unexpected Zsign source; refusing mixed/local edits." >&2; exit 1; }
+    git -C "$sub" apply --check "$patch"
+    git -C "$sub" apply "$patch"
+    check_images after || { echo "Unexpected Zsign resource adapter." >&2; exit 1; }
+fi

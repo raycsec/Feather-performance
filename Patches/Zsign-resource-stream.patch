@@ -1,0 +1,427 @@
+diff --git a/src/bundle.cpp b/src/bundle.cpp
+index e41613ba5992f7d58af12b53d6de269e1632ae76..ba3af9f3a21ddb5b456b49bc81fdc8f62e522ea5 100644
+--- a/src/bundle.cpp
++++ b/src/bundle.cpp
+@@ -4,6 +4,7 @@
+ #include "macho.h"
+ #include "sys/stat.h"
+ #include "sys/types.h"
++#include <chrono>
+ 
+ ZBundle::ZBundle()
+ {
+@@ -155,14 +156,16 @@ bool ZBundle::GetObjectsToSign(const string& strFolder, jvalue& jvInfo)
+ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+ {
+ 	set<string> setFiles;
+-	ZFile::EnumFolder(strFolder.c_str(), true, NULL, [&](bool bFolder, const string& strPath) {
++	bool stopped = false;
++	if (!ZFile::EnumFolder(strFolder.c_str(), true, NULL, [&](bool bFolder, const string& strPath) {
++		if (stopped || (resourceCancelled && resourceCancelled())) { stopped = true; return true; }
+ 		if (!bFolder) {
+ 			string strNode = strPath.substr(strFolder.size() + 1);
+ 			ZUtil::StringReplace(strNode, "\\", "/");
+ 			setFiles.insert(strNode);
+ 		}
+ 		return false;
+-	});
++	}, true) || stopped) return false;
+ 
+ 	jvalue jvInfo;
+ 	jvInfo.read_plist_from_file("%s/Info.plist", strFolder.c_str());
+@@ -180,6 +183,44 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+ 	jvCodeRes["files"] = jvalue(jvalue::E_OBJECT);
+ 	jvCodeRes["files2"] = jvalue(jvalue::E_OBJECT);
+ 
++	// Nested bundles are signed first and their output sizes can change. The
++	// denominator applies ONLY to this final pass over the main bundle, not
++	// nested signing, Mach-O processing, or the entire job.
++	const bool report = mainResourceProgress && strFolder == m_strAppFolder;
++	int64_t read = 0, total = 0;
++	if (report) {
++		for (const auto& key : setFiles) {
++			if (resourceCancelled && resourceCancelled()) return false;
++			if (m_bRemoveProvision && key == "embedded.mobileprovision") continue;
++			const string path = strFolder + "/" + key;
++#ifdef _WIN32
++			struct _stat64 st;
++			if (_stat64(path.c_str(), &st) != 0 || (st.st_mode & _S_IFMT) != _S_IFREG) return false;
++#else
++			struct stat st;
++			if (stat(path.c_str(), &st) != 0 || !S_ISREG(st.st_mode)) return false;
++#endif
++			if (st.st_size < 0 || st.st_size > INT64_MAX - total) return false;
++			total += st.st_size;
++		}
++		mainResourceProgress(false, 0, total);
++	}
++	auto lastReport = chrono::steady_clock::now();
++	function<bool(size_t)> step;
++	if (report || resourceCancelled) step = [&](size_t n) {
++		if (resourceCancelled && resourceCancelled()) return false;
++		if (report && n) {
++			if (n > static_cast<uint64_t>(total - read)) return false;
++			read += static_cast<int64_t>(n);
++			auto now = chrono::steady_clock::now();
++			if (now - lastReport >= chrono::milliseconds(200)) {
++				lastReport = now;
++				mainResourceProgress(false, read, total);
++			}
++		}
++		return true;
++	};
++
+ 	for (string strKey : setFiles) {
+ 		if (m_bRemoveProvision && strKey == "embedded.mobileprovision") {
+ 			string strProvFile = strFolder + "/embedded.mobileprovision";
+@@ -191,7 +232,7 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+ 		string strFile = strFolder + "/" + strKey;
+ 		string strSHA1Base64;
+ 		string strSHA256Base64;
+-		ZSHA::SHABase64File(strFile.c_str(), strSHA1Base64, strSHA256Base64);
++		if (!ZSHA::SHABase64File(strFile.c_str(), strSHA1Base64, strSHA256Base64, step)) return false;
+ 
+ #ifdef _WIN32
+ 		strKey = ic.A2U8(strKey);
+@@ -227,6 +268,13 @@ bool ZBundle::GenerateCodeResources(const string& strFolder, jvalue& jvCodeRes)
+ 		}
+ 	}
+ 
++	if (resourceCancelled && resourceCancelled()) return false;
++	if (report) {
++		if (read != total) return false;
++		mainResourceProgress(false, read, total);
++		mainResourceProgress(true, read, total);
++	}
++
+ 	jvCodeRes["rules"]["^.*"] = true;
+ 	jvCodeRes["rules"]["^.*\\.lproj/"]["optional"] = true;
+ 	jvCodeRes["rules"]["^.*\\.lproj/"]["weight"] = 1000.0;
+diff --git a/src/bundle.h b/src/bundle.h
+index 0aea72b1c13949cb0e6354a318c8fd840cb77dfc..9185972489c6ba158b73b3f22cd229a50bfe9302 100644
+--- a/src/bundle.h
++++ b/src/bundle.h
+@@ -9,6 +9,9 @@
+ class ZBundle
+ {
+ public:
++	// Per-sign operation, synchronous; no cross-job state or resource names.
++	function<bool()> resourceCancelled;
++	function<void(bool finished, int64_t read, int64_t total)> mainResourceProgress;
+ 	ZBundle();
+ 
+ public:
+diff --git a/src/common/fs.cpp b/src/common/fs.cpp
+index 68f5e44f192472cd1fcfb3fb8c8639b20a154bb6..1191270bf8e00bcf112f6babc821759df16ba229 100644
+--- a/src/common/fs.cpp
++++ b/src/common/fs.cpp
+@@ -472,13 +472,14 @@ const char* ZFile::GetTempFolder()
+ 	return s_strTempFolder.c_str();
+ }
+ 
+-bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callback filter, enum_folder_callback callback)
++bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callback filter, enum_folder_callback callback, bool requireComplete)
+ {
+ 	string strFolder = szFolder;
+ 	if (strFolder.empty() || NULL == callback) {
+ 		return false;
+ 	}
+ 
++	bool ok = true;
+ #ifdef _WIN32
+ 	string strFromFolder = strFolder + "\\*";
+ 	WIN32_FIND_DATAA fd = { 0 };
+@@ -487,29 +488,22 @@ bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callba
+ 		return false;
+ 	}
+ 
+-	while (::FindNextFileA(hFind, &fd)) {
+-		if (0 == strcmp(fd.cFileName, ".") || 0 == strcmp(fd.cFileName, "..")) {
+-			continue;
+-		}
+-
+-		string strName = fd.cFileName;
+-		string strPath = strFolder + "\\" + strName;
+-		bool bFolder = (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? true : false;
+-
+-		if (NULL != filter) {
+-			if (filter(bFolder, strPath)) {
+-				continue;
++	// Preserve the legacy traversal for existing users of the helper.
++	bool hasEntry = requireComplete || ::FindNextFileA(hFind, &fd);
++	while (hasEntry) {
++		if (strcmp(fd.cFileName, ".") && strcmp(fd.cFileName, "..")) {
++			string strPath = strFolder + "\\" + fd.cFileName;
++			bool bFolder = fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY;
++			if (!filter || !filter(bFolder, strPath)) {
++				if (callback(bFolder, strPath)) break;
++				if (bFolder && bRecursive && !EnumFolder(strPath.c_str(), true, filter, callback, requireComplete) && requireComplete) {
++					ok = false; break;
++				}
+ 			}
+ 		}
+-
+-		if (callback(bFolder, strPath)) {
+-			break;
+-		}
+-
+-		if (bFolder && bRecursive) {
+-			EnumFolder(strPath.c_str(), bRecursive, filter, callback);
+-		}
++		hasEntry = ::FindNextFileA(hFind, &fd);
+ 	}
++	if (!hasEntry && requireComplete && ::GetLastError() != ERROR_NO_MORE_FILES) ok = false;
+ 	::FindClose(hFind);
+ 
+ #else
+@@ -519,10 +513,11 @@ bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callba
+ 		return false;
+ 	}
+ 	
+-	dirent* ptr = readdir(dir);
+-	while (NULL != ptr) {
++	for (;;) {
++		errno = 0;
++		dirent* ptr = readdir(dir);
++		if (!ptr) { ok = !requireComplete || errno == 0; break; }
+ 		if (0 == strcmp(ptr->d_name, ".") || 0 == strcmp(ptr->d_name, "..")) {
+-			ptr = readdir(dir);
+ 			continue;
+ 		}
+ 
+@@ -533,14 +528,12 @@ bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callba
+ 			bFolder = true;
+ 		} else if (DT_UNKNOWN == ptr->d_type) {
+ 			struct stat st = { 0 };
+-			if (0 == stat(strPath.c_str(), &st) && S_ISDIR(st.st_mode)) {
+-				bFolder = true;
+-			}
++			if ((requireComplete ? lstat(strPath.c_str(), &st) : stat(strPath.c_str(), &st)) != 0 && requireComplete) { ok = false; break; }
++			bFolder = S_ISDIR(st.st_mode);
+ 		}
+ 
+ 		if (NULL != filter) {
+ 			if (filter(bFolder, strPath)) {
+-				ptr = readdir(dir);
+ 				continue;
+ 			}
+ 		}
+@@ -549,17 +542,13 @@ bool ZFile::EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callba
+ 			break;
+ 		}
+ 
+-		if (bFolder && bRecursive) {
+-			EnumFolder(strPath.c_str(), bRecursive, filter, callback);
+-		}
+-
+-		ptr = readdir(dir);
++		if (bFolder && bRecursive && !EnumFolder(strPath.c_str(), true, filter, callback, requireComplete) && requireComplete) { ok = false; break; }
+ 	}
+ 	closedir(dir);
+ 
+ #endif
+ 
+-	return true;
++	return ok;
+ }
+ 
+ bool ZFile::PathRemoveFileSpec(string& path)
+diff --git a/src/common/fs.h b/src/common/fs.h
+index 27c900ba578f8641323d14bf5496485d97df49eb..d1dab14a67b810aa682ae3a23838cb90e2a9a0c4 100644
+--- a/src/common/fs.h
++++ b/src/common/fs.h
+@@ -38,7 +38,7 @@ public:
+ 	static bool		UnmapFile(void* base, size_t size);
+ 	static bool		IsPathSuffix(const string& strPath, const char* suffix);
+ 	static const char* GetTempFolder();
+-	static bool		EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callback filter, enum_folder_callback callback);
++	static bool		EnumFolder(const char* szFolder, bool bRecursive, enum_folder_callback filter, enum_folder_callback callback, bool requireComplete = false);
+ 
+ 	static bool		PathRemoveFileSpec(string& path);
+ 
+diff --git a/src/common/sha.cpp b/src/common/sha.cpp
+index 37e9feda331903691a3f29de82d04cbaf76c2c04..bb9b9459fa27adada9e61d3760e8615493d7bcbe 100644
+--- a/src/common/sha.cpp
++++ b/src/common/sha.cpp
+@@ -1,6 +1,7 @@
+ #include "sha.h"
+ #include "base64.h"
+ #include <openssl/sha.h>
++#include <openssl/evp.h>
+ 
+ bool ZSHA::SHA1(uint8_t* data, size_t size, string& strOutput)
+ {
+@@ -53,19 +54,56 @@ bool ZSHA::SHA1Text(const string& strData, string& strOutput)
+ 	return (!strOutput.empty());
+ }
+ 
+-bool ZSHA::SHAFile(const char* szFile, string& strSHA1, string& strSHA256)
++bool ZSHA::SHAFile(const char* szFile, string& strSHA1, string& strSHA256, const function<bool(size_t)>& step)
+ {
+ 	strSHA1.clear();
+ 	strSHA256.clear();
+-	size_t sSize = 0;
+-	uint8_t* pBase = (uint8_t*)ZFile::MapFile(szFile, 0, 0, &sSize, true);
+-	// pBase may be NULL, but it's ok, because the file may be empty
+-	ZSHA::SHA1(pBase, sSize, strSHA1);
+-	ZSHA::SHA256(pBase, sSize, strSHA256);
+-	if (NULL != pBase && sSize > 0) {
+-		ZFile::UnmapFile(pBase, sSize);
++	if (!szFile || (step && !step(0))) return false;
++	FILE* raw = nullptr;
++#ifdef _WIN32
++	_fopen64(raw, szFile, "rb");
++#else
++	// Nonblocking open also avoids hanging on a FIFO instead of a regular resource.
++	int fd = open(szFile, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
++	if (fd >= 0 && !(raw = fdopen(fd, "rb"))) close(fd);
++#endif
++	unique_ptr<FILE, decltype(&fclose)> file(raw, fclose);
++	if (!file) return false;
++#ifdef _WIN32
++	struct _stat64 st;
++	if (_fstat64(_fileno(raw), &st) != 0 || (st.st_mode & _S_IFMT) != _S_IFREG) return false;
++#else
++	struct stat st;
++	if (fstat(fileno(raw), &st) != 0 || !S_ISREG(st.st_mode)) return false;
++#endif
++	if (st.st_size < 0) return false;
++	int64_t remaining = st.st_size;
++
++	using Context = unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)>;
++	Context sha1(EVP_MD_CTX_new(), EVP_MD_CTX_free), sha256(EVP_MD_CTX_new(), EVP_MD_CTX_free);
++	if (!sha1 || !sha256 || EVP_DigestInit_ex(sha1.get(), EVP_sha1(), nullptr) != 1 ||
++	    EVP_DigestInit_ex(sha256.get(), EVP_sha256(), nullptr) != 1) return false;
++
++	unsigned char chunk[64 * 1024];
++	for (;;) {
++		size_t n = fread(chunk, 1, sizeof(chunk), raw);
++		if (ferror(raw) || n > static_cast<uint64_t>(remaining)) return false;
++		if (n) {
++			if (EVP_DigestUpdate(sha1.get(), chunk, n) != 1 ||
++			    EVP_DigestUpdate(sha256.get(), chunk, n) != 1 || (step && !step(n))) return false;
++			remaining -= static_cast<int64_t>(n);
++		}
++		if (feof(raw)) break;
++		if (!n) return false;
+ 	}
+-	return (!strSHA1.empty() && !strSHA256.empty());
++	if (remaining || (step && !step(0))) return false;
++	unsigned char a[SHA_DIGEST_LENGTH], b[SHA256_DIGEST_LENGTH];
++	unsigned int na = 0, nb = 0;
++	if (EVP_DigestFinal_ex(sha1.get(), a, &na) != 1 || na != sizeof(a) ||
++	    EVP_DigestFinal_ex(sha256.get(), b, &nb) != 1 || nb != sizeof(b)) return false;
++	strSHA1.assign(reinterpret_cast<const char*>(a), na);
++	strSHA256.assign(reinterpret_cast<const char*>(b), nb);
++	return true;
+ }
+ 
+ bool ZSHA::SHABase64(const string& strData, string& strSHA1Base64, string& strSHA256Base64)
+@@ -79,12 +117,14 @@ bool ZSHA::SHABase64(const string& strData, string& strSHA1Base64, string& strSH
+ 	return (!strSHA1Base64.empty() && !strSHA256Base64.empty());
+ }
+ 
+-bool ZSHA::SHABase64File(const char* szFile, string& strSHA1Base64, string& strSHA256Base64)
++bool ZSHA::SHABase64File(const char* szFile, string& strSHA1Base64, string& strSHA256Base64, const function<bool(size_t)>& step)
+ {
+ 	jbase64 b64;
+ 	string strSHA1;
+ 	string strSHA256;
+-	SHAFile(szFile, strSHA1, strSHA256);
++	strSHA1Base64.clear();
++	strSHA256Base64.clear();
++	if (!SHAFile(szFile, strSHA1, strSHA256, step)) return false;
+ 	strSHA1Base64 = b64.encode(strSHA1);
+ 	strSHA256Base64 = b64.encode(strSHA256);
+ 	return (!strSHA1Base64.empty() && !strSHA256Base64.empty());
+diff --git a/src/common/sha.h b/src/common/sha.h
+index b23e4983146b95689df4b43b660269362606a06f..3b60a0fbf99e7e879b6538dd57da05f5c220cf84 100644
+--- a/src/common/sha.h
++++ b/src/common/sha.h
+@@ -12,9 +12,10 @@ public:
+ 	static bool SHA256(const string& strData, string& strOutput);
+ 	static bool SHA(const string& strData, string& strSHA1, string& strSHA256);
+ 	static bool SHA1Text(const string& strData, string& strOutput);
+-	static bool SHAFile(const char* szFile, string& strSHA1, string& strSHA256);
++	// Return false from step to cancel. Bytes are reported only after both updates.
++	static bool SHAFile(const char* szFile, string& strSHA1, string& strSHA256, const function<bool(size_t)>& step = {});
+ 	static bool SHABase64(const string& strData, string& strSHA1Base64, string& strSHA256Base64);
+-	static bool SHABase64File(const char* szFile, string& strSHA1Base64, string& strSHA256Base64);
++	static bool SHABase64File(const char* szFile, string& strSHA1Base64, string& strSHA256Base64, const function<bool(size_t)>& step = {});
+ 	static void Print(const char* prefix, const uint8_t* hash, uint32_t size, const char* suffix = "\n");
+ 	static void Print(const char* prefix, const string& strSHASum, const char* suffix = "\n");
+ 	static void PrintData1(const char* prefix, const string& strData, const char* suffix = "\n");
+diff --git a/swift/zsign.hpp b/swift/zsign.hpp
+index 3b617ea0d38882fa2908c571ee6da33156c5fda5..8ce9772aa1f02d648750a9302483b20ddb044fcd 100644
+--- a/swift/zsign.hpp
++++ b/swift/zsign.hpp
+@@ -35,6 +35,15 @@ int zsign(
+ 	void(^completionHandler)(BOOL success)
+ );
+ 
++// Signature parameters are fixed to the normal provisioned flow. Observers
++// run synchronously and receive only aggregate resource byte counts.
++int zsign_standard_resources(
++	NSString *app, NSString *prov, NSString *key, NSString *pass,
++	bool(^cancelled)(void),
++	void(^progress)(bool finished, int64_t read, int64_t total),
++	void(^completionHandler)(BOOL success)
++);
++
+ int checkCert(
+ 	NSString *prov,
+ 	NSString *key,
+diff --git a/swift/zsign.mm b/swift/zsign.mm
+index 513ef2ad9f990a63b2e9a51e6a78b3c207c3dcef..8d830693f91d593b380037a4fc55e39d3891056d 100644
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -167,7 +167,7 @@ bool ChangeDylibPath(NSString *filePath, NSString *oldPath, NSString *newPath) {
+ 	}
+ }
+ 
+-int zsign(
++static int signBundle(
+ 	NSString *app,
+ 	NSString *prov,
+ 	NSString *key,
+@@ -178,6 +178,8 @@ int zsign(
+ 	NSString *bundleversion,
+ 	bool adhoc,
+ 	bool excludeprovion,
++	bool(^cancelled)(void),
++	void(^progress)(bool, int64_t, int64_t),
+ 	void(^completionHandler)(BOOL success)
+ ) {
+ 	ZTimer atimer;
+@@ -224,6 +226,10 @@ int zsign(
+ 	
+ 	atimer.Reset();
+ 	ZBundle bundle;
++	if (cancelled) bundle.resourceCancelled = [cancelled] { return cancelled(); };
++	if (progress) bundle.mainResourceProgress = [progress](bool finished, int64_t n, int64_t total) {
++		progress(finished, n, total);
++	};
+ 	bool bRet = bundle.SignFolder(&zsa, strFolder, strBundleId, strBundleVersion, strDisplayName, arrDylibFiles, arrDisDylibFiles, bForce, bWeakInject, bEnableCache, excludeprovion);
+ 	ZLog::PrintV(">>> Signing:\t%s %s\n", strPath.c_str(), (bAdhoc ? " (Ad-hoc)" : ""));
+ 	atimer.PrintResult(bRet, ">>> Signed %s!", bRet ? "OK" : "Failed");
+@@ -235,6 +241,20 @@ int zsign(
+ }
+ 
+ 
++int zsign(NSString *app, NSString *prov, NSString *key, NSString *pass, NSString *entitlement,
++          NSString *bundleid, NSString *displayname, NSString *bundleversion, bool adhoc,
++          bool excludeprovion, void(^completionHandler)(BOOL success)) {
++	return signBundle(app, prov, key, pass, entitlement, bundleid, displayname, bundleversion,
++	                  adhoc, excludeprovion, nil, nil, completionHandler);
++}
++
++int zsign_standard_resources(NSString *app, NSString *prov, NSString *key, NSString *pass,
++                             bool(^cancelled)(void), void(^progress)(bool, int64_t, int64_t),
++                             void(^completionHandler)(BOOL success)) {
++	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
++	                  cancelled, progress, completionHandler);
++}
++
+ int checkCert(
+ 	NSString *prov,
+ 	NSString *key,
