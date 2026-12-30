@@ -15,6 +15,7 @@
 #include <sys/stat.h>
 #ifdef __APPLE__
 #include <sys/mount.h>
+#include <sys/param.h>
 #else
 #include <sys/statvfs.h>
 #endif
@@ -529,7 +530,19 @@ finish:
 }
 
 /* Reject putting the output inside the input bundle even via path aliases. */
-static int outside_bundle(int directory, const struct stat *app) {
+static int outside_bundle(int directory, int appfd, const struct stat *app) {
+#ifdef __APPLE__
+    /* On iOS the app need not have read access to its container's parent.
+       F_GETPATH resolves the already-open vnode without enumerating any
+       ancestor or requesting broader file-provider access. */
+    char bundlePath[MAXPATHLEN], directoryPath[MAXPATHLEN];
+    if (fcntl(appfd, F_GETPATH, bundlePath) == 0 && fcntl(directory, F_GETPATH, directoryPath) == 0) {
+        size_t n = strlen(bundlePath);
+        return strncmp(bundlePath, directoryPath, n) != 0 || (directoryPath[n] != 0 && directoryPath[n] != '/');
+    }
+#else
+    (void)appfd;
+#endif
     int d = dup(directory);
     if (d < 0) return 0;
     int outside = 0;
@@ -578,7 +591,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     int created = 0;
     unsigned leased = 0;
     if (fstatat(w.outputDir, base+1, &info, AT_SYMLINK_NOFOLLOW) == 0 || errno != ENOENT) goto cleanup_write;
-    if (!outside_bundle(w.outputDir, &st)) { r = FAR_INVALID_PATH; goto cleanup_write; }
+    if (!outside_bundle(w.outputDir, root, &st)) { r = FAR_INVALID_PATH; goto cleanup_write; }
     /* Use "." under the pinned app descriptor, never reopen an absolute app
        pathname mid-transfer. Archives generated without the literal directory
        entry "Payload/" remain standards-compliant. */

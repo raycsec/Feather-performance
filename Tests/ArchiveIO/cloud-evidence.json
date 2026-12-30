@@ -1,0 +1,143 @@
+{
+  "tested_at_utc": "2026-12-30T17:52Z",
+  "native_baseline_commit": "3a4010b",
+  "host": {
+    "architecture": "x86_64",
+    "os": "Linux 6.18.64",
+    "host_cpu_model": "AMD EPYC 9V74",
+    "available_vcpus": 9,
+    "compiler": "system cc -O2",
+    "swift": "6.1.2",
+    "filesystem": "Dot cloud writable workspace, not a physical iPhone or external USB device"
+  },
+  "protocol": "Synthetic fixtures only; 4 GiB data full SHA-256. 32 GiB sparse offset reads two actual members. 30 GiB stored-member low-space preflight is not a 30 GiB full import or speed measurement. 385-member Linux A/B with warm OS page cache on shared host; native read phase (including process launch), per-member SHA-256 verified afterwards. No promise of device throughput. Linux image_peak_kib is executable VmHWM; rss_kib/peak_rss_kib from getrusage can include Python pre-exec peak.",
+  "checks": [
+    "PASS: actual Swift async archive facade roundtrip and cancellation",
+    "Sparse source ZIP logical bytes: 34359751323; allocated bytes: 4096",
+    "PASS: native read/write, permissions, in-bundle link, byte preservation, no-clobber, read-only source, cancellation, real ZIP64 source offset and safety checks",
+    "PASS: 65,537 real central-directory records, only Payload materialized"
+  ],
+  "measurements": [
+    {
+      "actual_available_bytes": 18746626048,
+      "archive_physical_bytes": 8192,
+      "central_directory_offset": 32212255176,
+      "disk_gate": "preflight_rejected_no_partial_outputs",
+      "fixture": "sparse_30GiB_stored_member",
+      "logical_archive_bytes": 32212255445,
+      "logical_member_bytes": 32212254723,
+      "reserve_bytes": 67108864
+    },
+    {
+      "fixture": "large_sparse_zip64_roundtrip",
+      "logical_file_bytes": 4295032833,
+      "physically_allocated_output_bytes": 593920,
+      "read_image_peak_kib": 1252,
+      "read_rss_kib": 42388,
+      "read_seconds": 2.262,
+      "uncompressed_sha256": "36ebe2413c20de64c8d98b442cb6a86c9d98bd0b73c83ec8ffc0333a76d50638",
+      "write_image_peak_kib": 1432,
+      "write_rss_kib": 42388,
+      "write_seconds": 10.05,
+      "zip_bytes": 18749006
+    },
+    {
+      "fixture": "mixed-synthetic-members",
+      "logical_bytes": 402650554,
+      "median_wall_ratio_serial_over_parallel": 1.9,
+      "member_count": 385,
+      "parallel": [
+        {
+          "cpu_seconds": 0.510046,
+          "image_peak_kib": 1408,
+          "lane_bytes": [
+            201325434,
+            201325120
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.31569
+        },
+        {
+          "cpu_seconds": 0.740217,
+          "image_peak_kib": 1536,
+          "lane_bytes": [
+            201325434,
+            201325120
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.378467
+        },
+        {
+          "cpu_seconds": 0.599201,
+          "image_peak_kib": 1408,
+          "lane_bytes": [
+            201325434,
+            201325120
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.316887
+        },
+        {
+          "cpu_seconds": 0.961733,
+          "image_peak_kib": 1408,
+          "lane_bytes": [
+            201325434,
+            201325120
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.507468
+        }
+      ],
+      "platform": "Linux x86_64",
+      "serial": [
+        {
+          "cpu_seconds": 0.934475,
+          "image_peak_kib": 1024,
+          "lane_bytes": [
+            402650554,
+            0
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.961207
+        },
+        {
+          "cpu_seconds": 0.789011,
+          "image_peak_kib": 1024,
+          "lane_bytes": [
+            402650554,
+            0
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.793748
+        },
+        {
+          "cpu_seconds": 0.525917,
+          "image_peak_kib": 1024,
+          "lane_bytes": [
+            402650554,
+            0
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.527467
+        },
+        {
+          "cpu_seconds": 0.325251,
+          "image_peak_kib": 1024,
+          "lane_bytes": [
+            402650554,
+            0
+          ],
+          "rss_kib": 42388,
+          "wall_seconds": 0.326495
+        }
+      ],
+      "zip_bytes": 137648836,
+      "serial_median_seconds": 0.660608,
+      "serial_median_MiB_per_second": 581.3,
+      "serial_median_CPU_seconds": 0.657464,
+      "parallel_median_seconds": 0.347677,
+      "parallel_median_MiB_per_second": 1104.5,
+      "parallel_median_CPU_seconds": 0.669709
+    }
+  ]
+}
