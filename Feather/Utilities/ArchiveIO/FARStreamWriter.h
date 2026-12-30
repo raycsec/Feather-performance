@@ -22,7 +22,7 @@ int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const ch
 /* Source MUST be the private Package.ipa workspace. Only Documents/Archives
    is an export target. No Files URL is ever accepted as a source or cleaned. */
 int FARExportPrivateIPA(const char *workspace,const char *documents,const char *name,int exclusive,
-                        int (*cancelled)(void *),void *context);
+                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context);
 #ifdef __cplusplus
 }
 #endif

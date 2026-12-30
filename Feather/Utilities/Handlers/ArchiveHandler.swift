@@ -63,7 +63,8 @@ final class ArchiveHandler: @unchecked Sendable {
         try state { if closed { throw CancellationError() }; package=result }
         return result
     }
-    func export(_ file:URL,name:String,isCancelled:@escaping FeatherArchiveIO.CancellationCheck = { false }) throws -> URL {
+    func export(_ file:URL,name:String,isCancelled:@escaping FeatherArchiveIO.CancellationCheck = { false },
+                progress:@escaping FeatherArchiveIO.ProgressUpdate = { _,_ in }) throws -> URL {
         let t=try state { () -> SharedSnapshotIPA.Ticket? in
             guard !closed, package == file else { throw NSError(domain:NSPOSIXErrorDomain,code:Int(EINVAL)) }
             return ticket
@@ -76,9 +77,9 @@ final class ArchiveHandler: @unchecked Sendable {
         let final=(safe.isEmpty ? "Feather" : safe)+"-"+UUID().uuidString+".ipa"
         let docs=FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0]
         if let t {
-            return try t.export { try SharedSnapshotIPA.export(folder:$0,documents:docs,name:final,exclusive:$1,cancelled:isCancelled) }
+            return try t.export { try SharedSnapshotIPA.export(folder:$0,documents:docs,name:final,exclusive:$1,cancelled:isCancelled,progress:progress) }
         }
-        return try SharedSnapshotIPA.export(folder:workspace,documents:docs,name:final,exclusive:true,cancelled:isCancelled)
+        return try SharedSnapshotIPA.export(folder:workspace,documents:docs,name:final,exclusive:true,cancelled:isCancelled,progress:progress)
     }
     func clean() {
         let (t,owned)=state { () -> (SharedSnapshotIPA.Ticket?,Bool) in

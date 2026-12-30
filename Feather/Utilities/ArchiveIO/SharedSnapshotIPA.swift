@@ -55,8 +55,7 @@ final class SharedSnapshotIPA: @unchecked Sendable {
 		deinit { release() }
 		func release() { pool.drop(group,id) }
 		func package(progress:@escaping Progress,cancelled:@escaping Stop) async throws -> URL {
-			try Task.checkCancellation()
-			guard !cancelled() else { release(); throw CancellationError() }
+			if Task.isCancelled || cancelled() { release(); throw CancellationError() }
 			// External JobCenter cancellation is not necessarily Swift task cancellation.
 			// One cheap sleeping watchdog per waiting request; none after handoff.
 			let watch = Task.detached(priority:.utility) { [pool,group,id] in
@@ -170,15 +169,23 @@ extension SharedSnapshotIPA {
 	// App integration supplies only the private workspace and the fixed
 	// Documents anchor. The final Files item is NEVER used as a pooled source.
 	private final class Cancellation {
-		let check: Stop
-		init(_ check: @escaping Stop) { self.check=check }
+		let check: Stop, report: Progress
+		var last = -Double.infinity // synchronous export worker callbacks only
+		init(_ check: @escaping Stop,_ report:@escaping Progress) { self.check=check;self.report=report }
+		func update(_ n:Int64,_ t:Int64) {
+			let now=ProcessInfo.processInfo.systemUptime
+			if n == t || now-last>=0.25 { last=now;report(n,t) }
+		}
 	}
-	static func export(folder:URL,documents:URL,name:String,exclusive:Bool,cancelled:@escaping Stop) throws -> URL {
-		let probe=Cancellation(cancelled)
+	static func export(folder:URL,documents:URL,name:String,exclusive:Bool,cancelled:@escaping Stop,
+		progress:@escaping Progress = { _,_ in }) throws -> URL {
+		let probe=Cancellation(cancelled,progress)
 		let rc=withExtendedLifetime(probe) {
 			FARExportPrivateIPA(folder.path,documents.path,name,exclusive ? 1 : 0,{ ptr in
 				guard let ptr else { return 1 }
 				return Unmanaged<Cancellation>.fromOpaque(ptr).takeUnretainedValue().check() ? 1 : 0
+			}, { ptr,n,t in
+				guard let ptr else { return }; Unmanaged<Cancellation>.fromOpaque(ptr).takeUnretainedValue().update(n,t)
 			},Unmanaged.passUnretained(probe).toOpaque())
 		}
 		if rc==ECANCELED { throw CancellationError() }

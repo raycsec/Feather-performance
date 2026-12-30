@@ -9,3 +9,32 @@ The default test deletes the source tree before export. It validates the two ver
 Compression values `0/1/-1/9` retain store/fast/default/best semantics. Adaptive `-2` looks only at a short prefix from the first already-verified chunk. Recognized compressed formats are stored, others use fast deflate. A real PNG disguised as JSON and actual text disguised as PNG must produce the expected ZIP methods and identical decoded bytes. No extension-based inference, whole-file pre-read, or blanket speed claim.
 
 Set `FEATHER_LARGE_SNAPSHOT_TEST=1` to capture a sparse synthetic file of **4,295,032,833 bytes** and export it after removing the source. The independent ZIP reader must report a ZIP64 member and consume all decoded bytes, checking both CRC and full SHA against the known stream. Repeated zero blocks keep disk use small but do not model throughput or savings on real apps. This suite does not establish Apple codesigning or installation success.
+
+## Transient shared delivery
+
+A producer key includes the published version UUID, expected manifest generation,
+actual ZIP level, signing-row category and writer revision. A 32-byte seal lookup
+only identifies a flight; the *full* canonical snapshot replay must reproduce
+that generation before the ZIP is published. No shared state is created for
+Files sources or mutable legacy .app trees. Sessions reserve before I/O admission
+so a constrained queue can keep its specific awaited result; the pool does not
+retain idle results. Dropping the last waiting lease signals cancellation; the
+writer cleans up after it returns from its current bounded I/O/FS call (not a
+promise of an OS cancellation deadline). Success goes away at last release.
+
+An exclusive Files export moves its owned inode. Overlapping readers require a
+distinct user inode: APFS clone if available, otherwise 64 KiB streaming copy,
+checking ~64 MiB free reserve every MiB. The fallback temporarily costs one
+additional IPA length; a clone may consume blocks later as the **user's** copy
+changes. The only persistent target is the app's own Documents/Archives, with
+exclusive atomic publication: never an arbitrary Files/provider cleanup path.
+No archive-compression or endpoint timing is predicted from a file extension.
+
+The shared smoke stage of `run.sh` uses 12 reservations, cancellation of
+two independently, real CAS→MiniZip I/O, a queued reader, separate UUID,
+generation, compression and signing-category controls, export/cancellation/
+collision and a final-lease move. The exported inode is edited while the
+original must remain byte-identical; Python independently reads/checksums the
+sole export. Case-specific timing includes a deliberate 100 ms synchronization
+barrier and is not a device benchmark. Darwin clone, memory pressure and iOS
+transport behavior require Apple hardware.

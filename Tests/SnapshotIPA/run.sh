@@ -34,4 +34,17 @@ if command -v "${SWIFTC:-swiftc}" >/dev/null 2>&1; then
     -import-objc-header "$work/api.h" "$c/BundleSnapshots.swift" "$w/SnapshotIPA.swift" "$root/Tests/SnapshotIPA/SwiftSmoke.swift" \
     "$work/store.o" "$work/writer.o" "$work/ioapi.o" "$work/zip.o" -lz $crypto -o "$work/swift-smoke"
   "$work/swift-smoke" "$work/swift-fixture"
+  cc -std=gnu11 -O2 -Wall -Wextra -Werror -c "$w/FARPrivateExport.c" -o "$work/export.o"
+  "${SWIFTC:-swiftc}" $target -module-cache-path "$work/cache" -swift-version 5 -parse-as-library \
+    -import-objc-header "$work/api.h" "$c/BundleSnapshots.swift" "$w/SnapshotIPA.swift" "$w/SharedSnapshotIPA.swift" \
+    "$root/Feather/Backend/Storage/SpaceSurvey/WorkspaceUseLease.swift" "$root/Feather/Backend/Operations/JobWorkspaceCleaner.swift" \
+    "$root/Tests/SnapshotIPA/SharedSmoke.swift" "$work/store.o" "$work/writer.o" "$work/export.o" \
+    "$work/ioapi.o" "$work/zip.o" -lz $crypto -o "$work/shared-smoke"
+  "$work/shared-smoke" "$work/shared-fixture"
+  python3 -B - "$work/shared-fixture/Documents/Archives/sole.ipa" <<'PYTHON'
+import sys,zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    assert z.testzip() is None
+    assert z.getinfo('Payload/Authorized.app/resource').file_size == 16 * 1024 * 1024
+PYTHON
 fi

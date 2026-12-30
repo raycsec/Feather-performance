@@ -38,7 +38,7 @@ static int owns(int fd,int dir,const char *name){
     struct stat f,p;return !fstat(fd,&f)&&!fstatat(dir,name,&p,AT_SYMLINK_NOFOLLOW)&&p.st_ino==f.st_ino&&p.st_dev==f.st_dev;
 }
 int FARExportPrivateIPA(const char *workspace,const char *documents,const char *name,int exclusive,
-                        int (*stop)(void *),void *ctx){
+                        int (*stop)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx){
     if(!workspace||!documents||!valid_name(name))return EINVAL;
     if(stop&&stop(ctx))return ECANCELED;
     int flags=O_RDONLY|O_CLOEXEC|O_DIRECTORY|O_NOFOLLOW;
@@ -51,7 +51,9 @@ int FARExportPrivateIPA(const char *workspace,const char *documents,const char *
     if(fstat(src,&f)||fstat(a,&dir)){e=errno;goto done;}
     if(!S_ISREG(f.st_mode)||f.st_nlink!=1||f.st_size<=0){e=EINVAL;goto done;}
     if(f.st_dev!=dir.st_dev){e=EXDEV;goto done;} /* Never use an external provider as a scratch volume. */
+    if(progress)progress(ctx,0,f.st_size);
     if(exclusive){
+        if(stop&&stop(ctx)){e=ECANCELED;goto done;}
         if(!owns(a,d,"Archives")||!owns(src,s,"Package.ipa")){e=ESTALE;goto done;}
         if(fchmod(src,0600)||move_new(s,"Package.ipa",a,name))e=errno;
         goto done;
@@ -64,10 +66,12 @@ int FARExportPrivateIPA(const char *workspace,const char *documents,const char *
     if(!part){
         out=openat(s,temp,O_WRONLY|O_CLOEXEC|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
         if(out<0){e=errno;goto done;}part=1;
-        unsigned char buf[64*1024];off_t copied=0;
+        unsigned char buf[64*1024];off_t copied=0;uint64_t next=0;
         while(copied<f.st_size){
             if(stop&&stop(ctx)){e=ECANCELED;goto done;}
-            if(!(copied%(1<<20))){
+            if((uint64_t)copied>=next){
+                next=(uint64_t)copied+(1u<<20);
+                if(copied&&progress)progress(ctx,copied,f.st_size);
                 struct statvfs space;if(fstatvfs(out,&space)){e=errno;goto done;}
                 uint64_t unit=space.f_frsize?space.f_frsize:space.f_bsize;
                 if(!unit||(uint64_t)space.f_bavail<( (65u<<20)+unit-1)/unit){e=ENOSPC;goto done;}
@@ -91,6 +95,7 @@ int FARExportPrivateIPA(const char *workspace,const char *documents,const char *
     if(!owns(a,d,"Archives")||!owns(out,s,temp)){e=ESTALE;goto done;}
     if(move_new(s,temp,a,name)){e=errno;goto done;}part=0;
 done:
+    if(!e&&progress)progress(ctx,f.st_size,f.st_size);
     if(part)unlinkat(s,temp,0);
     if(out>=0)close(out);
     if(src>=0)close(src);
