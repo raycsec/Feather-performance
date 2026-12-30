@@ -9,10 +9,16 @@ dashboard uses a read-only summary and does not delete diagnostic records.
 Starts, actual phase changes, finite five-second measurement samples, terminal
 status and fixed reason, transfer reattachment, interrupted work and workspace
 cleanup are associated with their attempt. “Elapsed” is wall time, not CPU time.
-A rate is optional, and only a measured same-stage rate is recorded. File names,
-input titles, URL paths/queries, credentials, pairing data and error descriptions
-are not part of the disk or export format. Older readable task journals are
-migrated to ID/enum/counter-only checkpoints; a checkpoint is not a full log.
+A rate is optional, and only a measured same-stage rate is recorded. The default
+error summary and next step are localized (English source/Simplified Chinese;
+existing translations elsewhere are unchanged). Expand Details for the stage,
+stable reason and task UUID. Device-only context can include a selected IPA
+filename with its parent directory (not a full provider URL), the bundle ID
+and a known NSError domain plus numeric code. Metadata is bounded, validated and
+revalidated when reading: no raw NSError/userInfo, content, source URLs, headers,
+query strings, cookies, pairing/key material or arbitrary log message API. The
+original selected file is never modified. The separate operation journal stores
+the stable reason, not the technical context or free-form title/detail.
 
 The store holds complete UTF-8 JSON lines in 64 KiB segments under private
 Application Support. Writes serialize off the main thread. Atomic same-directory
@@ -25,7 +31,9 @@ termination can lose not-yet-committed samples. An inaccessible/full volume is
 reported rather than blocking signing or collecting unbounded events in RAM.
 
 Export is strictly opt-in: select a destination folder in Files. Each segment is
-decoded and re-encoded through the typed whitelist. The system share sheet is
+decoded and re-encoded through the typed whitelist. The “Include local details
+in export” switch starts OFF; unless explicitly enabled, filename, relative
+path, bundle ID and system codes are removed before sharing. The system share sheet is
 only presented after a complete export; dismissing it sends nothing. The
 user-selected exported copy remains in that folder and is not part of automatic
 retention. A provider/retention conflict fails without publishing a partial

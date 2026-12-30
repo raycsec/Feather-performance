@@ -990,6 +990,28 @@
           }
         }
       }
+    },
+    "Access was denied.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访问被拒绝。"
+          }
+        }
+      }
+    },
+    "Unlock the device, select the input again in Files and check that the destination is writable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁设备，在“文件”中重新选择输入，并确认目标位置可写。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

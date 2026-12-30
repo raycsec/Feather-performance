@@ -108,6 +108,27 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 		let safeFile = try await JobDiagnostics(root: unknownRoot, limit: nil, defaults: nil).export(all, to: outdir)
 		try check(!String(decoding: try Data(contentsOf: safeFile), as: UTF8.self).contains(explicitSecret), "export whitelist strips unknown fields")
 
+		// Retain legitimate local troubleshooting information (not raw URL/error text).
+		let named = root.appendingPathComponent("Builds/My Demo.ipa")
+		let detail = DiagnosticLocal(archive: named, bundleID: "org.example.MyDemo", error: privateError)
+		try check(detail.archive == "My Demo.ipa" && detail.relativePath == "Builds/My Demo.ipa" &&
+			detail.bundleID == "org.example.MyDemo" && detail.domain == .cocoa && detail.code == CocoaError.fileWriteOutOfSpace.rawValue,
+			"normal local details retained")
+		for url in [URL(string: "https://example.invalid/app.ipa?token=raw")!, URL(string: "file:///tmp/app.ipa?token=raw")!,
+			URL(fileURLWithPath: "/tmp/Bearer SECRET.ipa"), URL(fileURLWithPath: "/tmp/identity.p12")] {
+			try check(DiagnosticLocal(archive: url).isEmpty, "reject URLs, credentials and non-package files")
+		}
+		let rich = JobDiagnostics(root: root.appendingPathComponent("rich"), limit: 1_000_000, defaults: nil)
+		rich.record(DiagnosticEvent(.ended, record: good, reason: .diskFull, local: detail))
+		let localRows = try await rich.page(all)
+		try check(localRows.first?.event.local == detail, "private log round trip")
+		for full in [false, true] {
+			let url = try await rich.export(all, to: outdir, includeLocal: full)
+			let data = try Data(contentsOf: url)
+			let exported = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+			try check((exported["local"] != nil) == full && !String(decoding:data,as:UTF8.self).contains(explicitSecret), "private-by-default sharing")
+		}
+
 		let journal = JobJournal(file: root.appendingPathComponent("jobs.json"))
 		struct Legacy: Encodable { let version = 1; let jobs: [JobRecord] }
 		try JSONEncoder().encode(Legacy(jobs: [bad])).write(to: journal.file)
@@ -115,6 +136,10 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 		let redacted = String(decoding: try Data(contentsOf: journal.file), as: UTF8.self)
 		try check(!redacted.contains(explicitSecret) && recovered.first?.id == b &&
 			recovered.first?.total == 1000 && recovered.first?.awaitingSystemTransfer == true, "legacy privacy migration preserves transfer identity")
+		var failedJob = bad; failedJob.terminalReason = .multipleApps
+		try journal.write([failedJob])
+		try check(try journal.read().first?.terminalReason == .multipleApps, "fixed failure code survives restart")
+		print("PASS: private filename/locator/bundle/system code; redacted and explicit detailed exports; typed recovery")
 		print("PASS: disk quota/resize/allocation, atomic recovery, parallel events, filtering/pagination/export/clear, private-field exclusion and unavailable storage")
 	}
 }

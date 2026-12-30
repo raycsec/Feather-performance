@@ -123,6 +123,7 @@ struct SignFromFilesView: View {
             if let j=jobs.jobs.first(where:{$0.id==a.jobID}) {
                 let state=j.publicState(activeCount:1)
                 Text(verbatim:state.heading)
+                if let issue = j.visibleIssue { JobIssueView(issue: issue) }
                 if j.status == .running {
                     JobBar(state:state)
                     if let text=state.percent {Text(verbatim:text).monospacedDigit()}

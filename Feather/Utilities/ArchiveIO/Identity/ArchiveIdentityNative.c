@@ -33,14 +33,18 @@ int32_t FAIUnchanged(const FAIFile *p) {
            same(&p->original,&fd) && same(&p->original,&name);
 }
 FAIFile *FAIOpen(const char *path) {
-    if(!path) return NULL;
+    if(!path) { errno=EINVAL; return NULL; }
     int fd=open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
     if(fd<0) return NULL;
     FAIFile *p=calloc(1,sizeof(*p));
-    if(!p){close(fd);return NULL;}
+    if(!p){close(fd);errno=ENOMEM;return NULL;}
     p->fd=fd;
-    if(fstat(fd,&p->original)||!S_ISREG(p->original.st_mode)||p->original.st_size<0||
-       !(p->name=strdup(path))||!FAIUnchanged(p)){FAIClose(p);return NULL;}
+    int failure=0;
+    if(fstat(fd,&p->original)) failure=errno;
+    else if(!S_ISREG(p->original.st_mode)||p->original.st_size<0) failure=EINVAL;
+    else if(!(p->name=strdup(path))) failure=ENOMEM;
+    else if(!FAIUnchanged(p)) failure=ESTALE;
+    if(failure){FAIClose(p);errno=failure;return NULL;}
     return p;
 }
 void FAIClose(FAIFile *p){if(p){close(p->fd);free(p->name);free(p);}}

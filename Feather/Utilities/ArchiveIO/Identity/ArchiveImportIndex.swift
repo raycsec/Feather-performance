@@ -101,8 +101,13 @@ final class ArchivePinnedSource: @unchecked Sendable {
 	private let lock = NSLock()
 	private var file: OpaquePointer?
 	fileprivate init(_ url: URL) throws {
-		guard let p = url.withUnsafeFileSystemRepresentation({ FAIOpen($0) }) else { throw ArchiveIdentityError.unavailable }
-		file = p
+		file = try url.withUnsafeFileSystemRepresentation { path in
+			guard let p = FAIOpen(path) else {
+				let code = errno // capture immediately before releasing the provider URL representation
+				throw NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+			}
+			return p
+		}
 	}
 	private func borrow<T>(_ body: (OpaquePointer) throws -> T) throws -> T {
 		lock.lock(); defer { lock.unlock() }

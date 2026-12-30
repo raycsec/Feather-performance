@@ -8,6 +8,7 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 	let domain: Domain?
 	let code: Int?
 	let archive: String?
+	let relativePath: String?
 	let bundleID: String?
 
 	var isEmpty: Bool { domain == nil && archive == nil && bundleID == nil }
@@ -19,7 +20,11 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		if let url, url.isFileURL, url.query == nil, url.fragment == nil, url.user == nil,
 		   url.password == nil, url.host?.isEmpty != false || url.host == "localhost" {
 			archive = Self.package(url.lastPathComponent)
-		} else { archive = nil }
+			let folder = url.deletingLastPathComponent().lastPathComponent
+			if let archive, Self.allowed(folder), !folder.hasPrefix("."), UUID(uuidString: folder) == nil {
+				relativePath = folder + "/" + archive
+			} else { relativePath = nil }
+		} else { archive = nil; relativePath = nil }
 		self.bundleID = Self.identifier(bundleID)
 	}
 
@@ -45,12 +50,17 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		return s
 	}
 
-	private enum CodingKeys: String, CodingKey { case domain, code, archive, bundleID }
+	private enum CodingKeys: String, CodingKey { case domain, code, archive, bundleID, relativePath }
 	init(from decoder: Decoder) throws {
 		let c = try decoder.container(keyedBy: CodingKeys.self)
 		domain = try c.decodeIfPresent(Domain.self, forKey: .domain)
 		code = domain == nil ? nil : try c.decodeIfPresent(Int.self, forKey: .code)
 		archive = Self.package(try c.decodeIfPresent(String.self, forKey: .archive))
 		bundleID = Self.identifier(try c.decodeIfPresent(String.self, forKey: .bundleID))
+		let parts = try c.decodeIfPresent(String.self, forKey: .relativePath)?.components(separatedBy: "/")
+		if let parts, parts.count == 2, Self.allowed(parts[0]), UUID(uuidString: parts[0]) == nil,
+		   let archive, parts[1] == archive {
+			relativePath = parts.joined(separator: "/")
+		} else { relativePath = nil }
 	}
 }
