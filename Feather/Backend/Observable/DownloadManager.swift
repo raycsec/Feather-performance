@@ -252,8 +252,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
         guard let key=Self.decode(task) else { return }
         do {
             guard let http=task.response as? HTTPURLResponse else { throw InboxError.partialTransfer }
-            let response=TransferResponse(status:http.statusCode,expected:http.expectedContentLength >= 0 ? http.expectedContentLength : nil,
-                range:http.value(forHTTPHeaderField:"Content-Range"),encoding:http.value(forHTTPHeaderField:"Content-Encoding"))
+            let response=TransferResponse(http:http)
             let receipt=try DownloadInbox.shared.receive(systemFile:location,identity:key,response:response) { expired in
                 DispatchQueue.main.async {
                     for id in expired { self.markUnavailable(id,message:"The temporary downloaded archive expired. Download it again.") }

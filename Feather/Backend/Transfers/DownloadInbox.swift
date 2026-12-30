@@ -1,6 +1,9 @@
 // A small, private spool for *completed OS-owned* transfers. Never feed picker/Files URLs to receive().
 // Payloads are renamed, not copied. The only durable fields are IDs, counts, dates and whitelisted hints.
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 #if canImport(Darwin)
 import Darwin
 #else
@@ -67,6 +70,13 @@ struct TransferResponse {
 				throw InboxError.partialTransfer
 			}
 		}
+	}
+}
+
+extension TransferResponse {
+	init(http:HTTPURLResponse) {
+		self.init(status:http.statusCode, expected:http.expectedContentLength >= 0 ? http.expectedContentLength : nil,
+			range:http.value(forHTTPHeaderField:"Content-Range"),encoding:http.value(forHTTPHeaderField:"Content-Encoding"))
 	}
 }
 

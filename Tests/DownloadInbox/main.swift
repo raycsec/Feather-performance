@@ -1,5 +1,8 @@
 // Native disk fixtures only. Never touch Documents, a real OS session, a credential or a real library.
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 #if canImport(Darwin)
 import Darwin
 #else
@@ -56,6 +59,33 @@ try fm.createDirectory(at:dir,withIntermediateDirectories:true)
 defer { try? fm.removeItem(at:dir) }
 func subdir()throws->URL {
     let u=dir.appendingPathComponent(UUID().uuidString,isDirectory:true); try fm.createDirectory(at:u,withIntermediateDirectories:false); return u
+}
+// The same synchronous receive API is called before URLSession releases its own temporary URL.
+// An ephemeral OS session drives the portable test; true background launch is a separate iOS check.
+final class LocalDelegate:NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    let store:DownloadInbox,key:InboxIdentity,done=DispatchSemaphore(value:0)
+    init(_ store:DownloadInbox,_ key:InboxIdentity) { self.store=store; self.key=key }
+    func urlSession(_ session:URLSession,downloadTask:URLSessionDownloadTask,didFinishDownloadingTo location:URL) {
+        let response=downloadTask.response as! HTTPURLResponse
+        precondition(response.statusCode==200 && response.expectedContentLength < 0)
+        do { _=try store.receive(systemFile:location,identity:key,response:TransferResponse(http:response)) }
+        catch { fatalError("URLSession temporary file handoff failed: \(error)") }
+    }
+    func urlSession(_ session:URLSession,task:URLSessionTask,didCompleteWithError error:Error?) {
+        precondition(error==nil,"loopback fixture failed"); done.signal()
+    }
+}
+if CommandLine.arguments.count==2 {
+    let http=URL(fileURLWithPath:CommandLine.arguments[1]),port=try String(contentsOf:http.appendingPathComponent("port"),encoding:.utf8)
+    let local=inbox(try subdir()),id=UUID(),delegate=LocalDelegate(local,identity(id))
+    let session=URLSession(configuration:.ephemeral,delegate:delegate,delegateQueue:nil)
+    session.downloadTask(with:URL(string:"http://127.0.0.1:\(port)/synthetic")!).resume()
+    precondition(delegate.done.wait(timeout:.now()+20) == .success,"loopback did not complete")
+    session.finishTasksAndInvalidate()
+    let c=try local.claim(id,previous:nil)
+    try expect(try Data(contentsOf:c.file)==Data(contentsOf:http.appendingPathComponent("expected.zip")),"delegate temp did not survive callback")
+    try local.release(c,retain:false)
+    print("PASS: real loopback HTTP unknown-length ZIP -> URLSessionDownloadDelegate -> production durable inbox")
 }
 for point in ["delivery","in-flight","cancel"] {
     let d=try subdir(),p=Process(),id=UUID()

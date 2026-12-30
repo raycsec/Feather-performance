@@ -1,0 +1,32 @@
+"""One loopback URLSession download. No external host, real package or credentials."""
+import http.server
+import io
+import pathlib
+import sys
+import zipfile
+
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, 'w', zipfile.ZIP_STORED) as z:
+    z.writestr("Payload/Synthetic.app/synthetic.txt", b"fixture only")
+body = buf.getvalue()
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        assert self.path == "/synthetic"
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        # No Content-Length: a complete unknown-size HTTP/1.0 representation.
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server:
+    work = pathlib.Path(sys.argv[1])
+    (work / "expected.zip").write_bytes(body)
+    port = work / "port.tmp"
+    port.write_text(str(server.server_port))
+    port.rename(work / "port")
+    server.timeout = 30
+    server.handle_request()
