@@ -1,0 +1,15 @@
+{
+  "checkpoint": "actual SIGKILL, fresh process & UUID; immutable CAS restored/verified",
+  "archive_bytes_rehashed": 9444236,
+  "inflated_on_retry": 1520057,
+  "resumed_member_bytes_verified_from_CAS": 9437184,
+  "total_payload_bytes": 10957241,
+  "cancel_during_resume_verified_bytes": 3145728,
+  "explicit_cancel_removes_checkpoint": true,
+  "damaged_local_block_rejected": true,
+  "partial_member_reinflated": true,
+  "same_size_alternate_envelope_reinflated": true,
+  "no_whole_source_fingerprint_no_skip": true,
+  "member_sha256": "3b946aeba889cb4caee1319b9241dfbe22bc3007b656bbc87435ee38ab57554f",
+  "environment": "Linux x86_64 cloud; native production archive reader + immutable CAS; fresh POSIX process & UUID after SIGKILL, synthetic IPA."
+}

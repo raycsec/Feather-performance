@@ -19,6 +19,7 @@ private final class Box: @unchecked Sendable {
 		})
 		guard case .extracted(let lease)=first,let captured=box.get() else{fatalError("missing capture ownership")}
 		precondition(captured.appName=="Test.app" && captured.manifestSHA256.count==64)
+		precondition(captured.inflatedBytes>0 && captured.resumedBytes==0 && captured.resumedMembers==0)
 		try lease.publish(versionID:id,manifestSHA256:captured.manifestSHA256)
 		let second=try await hub.resolve(source:source,hashProgress:{_,_ in},isCancelled:{false},validate:{ record in
 			var stats=FSSnapshotStats()

@@ -8,6 +8,7 @@ extern "C" {
 typedef struct {
     FSSnapshotStats snapshot;
     uint64_t index_bytes;
+    FARReplayStats replay; /* actual work on this attempt, not a speed estimate */
     int32_t sink_errno, abort_errno, commit_attempted;
 } FARDirectCaptureResult;
 /* Success: exactly one new immutable version was committed. FALLBACK is

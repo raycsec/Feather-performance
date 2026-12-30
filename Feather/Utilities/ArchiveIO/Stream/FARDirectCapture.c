@@ -15,7 +15,7 @@
 #include <unistd.h>
 struct watch {
     FARProgress fn;void *user;uint64_t done,total,nextCheck,reserve;
-    int fs,io;
+    int fs,io,stop;
 };
 static int check_room(int fd,uint64_t reserve){
 #ifdef __APPLE__
@@ -33,10 +33,26 @@ static int progress_adapter(void *ctx,uint64_t done,uint64_t total){
         w->io=check_room(w->fs,w->reserve);
         w->nextCheck=done+(4u<<20);
     }
-    return w->io || (w->fn&&w->fn(w->user,done,total));
+    if(!w->stop && w->fn && w->fn(w->user,done,total))w->stop=1;
+    return w->io || w->stop;
 }
-static int cancelled(void *ctx){struct watch *w=ctx;return w->io || (w->fn && w->fn(w->user,w->done,w->total));}
-static FARResult map_fs(int e){return e==ECANCELED?FAR_CANCELLED:(e==ENOSPC||e==EDQUOT)?FAR_DISK_SPACE:FAR_IO;}
+static int cancelled(void *ctx){
+    struct watch *w=ctx;
+    if(!w->stop && w->fn && w->fn(w->user,w->done,w->total))w->stop=1;
+    return w->io || w->stop;
+}
+/* Most source bytes are counted by the reader. On a restart hit the CAS
+ * actually rereads/validates each referenced block, so forward its own
+ * measured bytes rather than jumping to 100% before verification. */
+static void verified_progress(void *ctx,int64_t done,int64_t total){
+    struct watch *w=ctx;
+    if(done>=0 && total>=0 && (uint64_t)total==w->total && (uint64_t)done>w->done)
+        (void)progress_adapter(w,(uint64_t)done,(uint64_t)total);
+}
+static int try_member(void *ctx,uint64_t ordinal,uint32_t crc,int *restored){
+    return fs_snapshot_import_resume_member(ctx,ordinal,crc,restored);
+}
+static FARResult map_fs(int e){return e==ECANCELED?FAR_CANCELLED:(e==ENOSPC||e==EDQUOT)?FAR_DISK_SPACE:e==EBADMSG?FAR_INTEGRITY:FAR_IO;}
 FARResult FARCaptureOriginal(FAIFile *pin,const char *store,const char *uuid,int policy,
                              uint64_t budget,unsigned chunk,uint64_t reserve,FARProgress cb,void *user,FARDirectCaptureResult *out){
     if(!out||!store||!uuid||!pin||policy<0||policy>2||(chunk!=(64u<<10)&&chunk!=(256u<<10)))return FAR_IO;
@@ -57,9 +73,16 @@ FARResult FARCaptureOriginal(FAIFile *pin,const char *store,const char *uuid,int
     int disk=check_room(w.fs,reserve);
     if(disk){out->sink_errno=disk;r=disk==ENOSPC?FAR_PREFLIGHT_SPACE:FAR_IO;goto end;}
     w.total=info.regular_bytes;out->index_bytes=info.index_bytes;
-    int e=fs_snapshot_import_begin(store,uuid,info.regular_bytes,info.entry_count,policy,cancelled,NULL,&w,&tx);
+    int e=fs_snapshot_import_begin(store,uuid,info.regular_bytes,info.entry_count,policy,cancelled,verified_progress,&w,&tx);
     if(e){out->sink_errno=e;r=map_fs(e);goto end;}
-    int sinkErr=0;r=FARReplayStream(plan,chunk,fs_snapshot_import_sink(),tx,progress_adapter,&w,&sinkErr);
+    uint8_t sha[32];uint64_t sourceBytes=0;
+    int recorded=FAIRecordedOriginal(pin,sha,&sourceBytes);
+    if(recorded){
+        e=fs_snapshot_import_checkpoint_enable(tx,sha,sourceBytes,1);
+        if(e){out->sink_errno=e;r=map_fs(e);goto end;}
+    }
+    int sinkErr=0;r=FARReplayStreamWithResume(plan,chunk,fs_snapshot_import_sink(),tx,progress_adapter,&w,&sinkErr,
+                                             recorded?try_member:NULL,&out->replay);
     if(w.io){out->sink_errno=w.io;r=map_fs(w.io);}
     else if(sinkErr){out->sink_errno=sinkErr;r=map_fs(sinkErr);}
     if(r==FAR_OK && cancelled(&w))r=FAR_CANCELLED;

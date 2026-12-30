@@ -3,6 +3,9 @@ import Foundation
 struct DirectArchiveCapture: Sendable {
 	let appName: String
 	let manifestSHA256: String
+	let inflatedBytes: UInt64
+	let resumedBytes: UInt64
+	let resumedMembers: UInt64
 }
 private final class DirectProgress: @unchecked Sendable {
 	private let lock = NSLock()
@@ -63,7 +66,9 @@ extension ArchivePinnedSource {
 					try FeatherArchiveIO.check(status)
 					let name=withUnsafeBytes(of:&out.snapshot.app_name){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
 					let digest=withUnsafeBytes(of:&out.snapshot.manifest_sha256){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
-					return DirectArchiveCapture(appName:name,manifestSHA256:digest)
+					return DirectArchiveCapture(appName:name,manifestSHA256:digest,
+						inflatedBytes:out.replay.inflated_bytes,resumedBytes:out.replay.resumed_bytes,
+						resumedMembers:out.replay.resumed_members)
 				}
 			}.value
 		} onCancel:{control.cancel()}
