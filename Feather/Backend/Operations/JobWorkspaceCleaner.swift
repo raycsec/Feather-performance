@@ -15,10 +15,12 @@ enum JobWorkspaceCleaner {
 
 	/// The horizon is anchored to the **launch**, not to the current time; a long-lived process must
 	/// never age its own in-flight/exported/served directories into eligibility for cleanup.
-	static func sweep(root: URL, before cutoff: Date, protectedNames: Set<String> = [], fileManager fm: FileManager = .default) {
+	@discardableResult
+	static func sweep(root: URL, before cutoff: Date, protectedNames: Set<String> = [], fileManager fm: FileManager = .default) -> Int {
+		var removed = 0
 		let keys: Set<URLResourceKey> = [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey]
 		guard let entries = try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: Array(keys),
-			options: [.skipsHiddenFiles]) else { return }
+			options: [.skipsHiddenFiles]) else { return 0 }
 		for entry in entries {
 			let name = entry.lastPathComponent
 			guard owns(name), !protectedNames.contains(name),
@@ -30,7 +32,8 @@ enum JobWorkspaceCleaner {
 			if let created = try? entry.resourceValues(forKeys: [.creationDateKey]).creationDate, created >= cutoff {
 				continue
 			}
-			try? fm.removeItem(at: entry)
+			do { try fm.removeItem(at: entry); removed += 1 } catch { continue }
 		}
+		return removed
 	}
 }

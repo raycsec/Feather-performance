@@ -17,6 +17,7 @@ final class JobCenter: ObservableObject {
 	private var mayWrite = true
 	private var pendingPublish = false
 	private var lastPublish = -Double.infinity
+	private var lastDiagnosticSample: [UUID: TimeInterval] = [:]
 	private var lastCheckpoint = -Double.infinity
 	private let launchTime = Date()
 	private let writeQueue = DispatchQueue(label: "Feather.jobs.journal", qos: .utility)
@@ -41,17 +42,22 @@ final class JobCenter: ObservableObject {
 				"Feather stopped before completion. Check the result, then retry from the original action if needed.",
 				comment: "Operation interrupted by app termination"))
 			jobs = ledger.records
+			let previous = Set(restored.filter { $0.status == .running }.map(\.id))
+			for job in ledger.records where previous.contains(job.id) {
+				JobDiagnostics.shared.record(DiagnosticEvent(.recovery, record: job, reason: .relaunch))
+			}
 			if restored.contains(where: { $0.status == .running }) { checkpoint(immediate: true) }
 		} catch {
 			// Do not overwrite an unreadable, protected or newer journal with an empty list.
 			mayWrite = false
+			JobDiagnostics.shared.record(DiagnosticEvent(.recovery, reason: .journalUnavailable))
 			persistenceUnavailable = true
 			Logger(subsystem: "Feather", category: "Jobs").error("Operation journal unreadable; preserving the original.")
 		}
 		let nc = NotificationCenter.default
 		observers.append(nc.addObserver(forName: UIApplication.didEnterBackgroundNotification,
 			object: nil, queue: .main) { [weak self] _ in
-				MainActor.assumeIsolated { self?.checkpoint(immediate: true) }
+				MainActor.assumeIsolated { self?.checkpoint(immediate: true); JobDiagnostics.shared.flushSoon() }
 			})
 		_ = ProcessInfo.processInfo.thermalState // Required before subscribing to thermal changes.
 		for name in [ProcessInfo.thermalStateDidChangeNotification, Notification.Name.NSProcessInfoPowerStateDidChange] {
@@ -74,6 +80,7 @@ final class JobCenter: ObservableObject {
 		bootstrap()
 		guard ledger.start(kind, title: title, stage: stage, id: id, systemTransfer: systemTransfer) else { return id }
 		onCancel[id] = handler
+		log(.started, id)
 		checkpoint(immediate: true)
 		if !(kind == .download && systemTransfer) { beginProcessingTime(id, kind: kind) }
 		publish()
@@ -89,6 +96,7 @@ final class JobCenter: ObservableObject {
 		guard ledger.restoreTransfer(id) else { return false }
 		onCancel[id] = handler
 		if wasInterrupted {
+			log(.restored, id, reason: .resumedTransfer)
 			checkpoint(immediate: true)
 			publish()
 		}
@@ -177,6 +185,10 @@ final class JobCenter: ObservableObject {
 		guard ledger.progress(id, stage: stage, current: current, total: total, unit: unit) else { return }
 		let changedStage = priorStage != stage
 		let now = ProcessInfo.processInfo.systemUptime
+		if changedStage || now - (lastDiagnosticSample[id] ?? -.infinity) >= 5 {
+			lastDiagnosticSample[id] = now
+			log(changedStage ? .phase : .sample, id)
+		}
 		if changedStage || now - lastCheckpoint >= 2 { checkpoint(immediate: false) }
 		if changedStage || now - lastPublish >= 0.25 { publish() }
 		else if !pendingPublish {
@@ -197,6 +209,17 @@ final class JobCenter: ObservableObject {
 
 	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?) {
 		guard ledger.end(id, status: status, detail: detail) else { return }
+		let reason: DiagnosticReason
+		switch status {
+		case .succeeded: reason = .finished
+		case .handedOff: reason = .deliveredToSystem
+		case .cancelled: reason = .userCancelled
+		case .interrupted: reason = .interrupted
+		case .failed: reason = .workerFailed
+		case .running: return
+		}
+		log(.ended, id, reason: reason)
+		lastDiagnosticSample.removeValue(forKey: id)
 		withdraw(id) // Active slots remain held until their workers really return.
 		let stopWorker = onCancel.removeValue(forKey: id)
 		// Flush before releasing the system assertion. Ignore late delegates after this point.
@@ -209,6 +232,12 @@ final class JobCenter: ObservableObject {
 		systemActivityJobIDs.remove(id)
 		publish()
 		if status == .cancelled || status == .interrupted { stopWorker?() }
+	}
+
+	private func log(_ action: DiagnosticAction, _ id: UUID, reason: DiagnosticReason? = nil) {
+		guard let job = ledger.records.first(where: { $0.id == id }) else { return }
+		let rate = action == .sample ? JobPaceStore.shared.timing(for: job).1?.unitsPerSecond : nil
+		JobDiagnostics.shared.record(DiagnosticEvent(action, record: job, reason: reason, rate: rate))
 	}
 
 	private func publish() {
@@ -245,7 +274,10 @@ final class JobCenter: ObservableObject {
 		// No prior-process operation is resumed with its old staging folder; new attempts use fresh UUIDs.
 		let cutoff = staleWorkspaceCutoff
 		let root = FileManager.default.temporaryDirectory
-		cleanupQueue.async { JobWorkspaceCleaner.sweep(root: root, before: cutoff, protectedNames: WorkspaceUseLease.active) }
+		cleanupQueue.async {
+			let count = JobWorkspaceCleaner.sweep(root: root, before: cutoff, protectedNames: WorkspaceUseLease.active)
+			JobDiagnostics.shared.record(DiagnosticEvent(.housekeeping, reason: .cleanupSweep, itemCount: Int64(count)))
+		}
 	}
 }
 

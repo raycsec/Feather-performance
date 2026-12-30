@@ -151,17 +151,26 @@ struct JobJournal {
 			let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
 			guard (attributes[.size] as? NSNumber)?.intValue ?? 0 < 2_000_000 else { throw JournalError.tooLarge }
 			let saved = try JSONDecoder().decode(Snapshot.self, from: Data(contentsOf: file))
-			guard saved.version == 1 else { throw JournalError.unsupportedVersion }
-			return saved.jobs
+			guard saved.version == 1 || saved.version == 2 else { throw JournalError.unsupportedVersion }
+			let clean = saved.jobs.map(Self.redacted)
+			if saved.version == 1 { try write(clean) } // remove legacy raw titles/details even when idle
+			return clean
 		} catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
 			return []
 		}
 	}
 
+	static func redacted(_ source: JobRecord) -> JobRecord {
+		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
+			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
+			status: source.status, current: source.current, total: source.total, unit: source.unit,
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer)
+	}
+
 	func write(_ jobs: [JobRecord]) throws {
 		let directory = file.deletingLastPathComponent()
 		try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-		let data = try JSONEncoder().encode(Snapshot(version: 1, jobs: jobs))
+		let data = try JSONEncoder().encode(Snapshot(version: 2, jobs: jobs.map(Self.redacted)))
 		#if os(iOS)
 		try data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
 		#else
