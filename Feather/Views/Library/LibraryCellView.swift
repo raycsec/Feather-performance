@@ -231,8 +231,8 @@ extension LibraryCellView {
 						_signedUpdateConfirmation = update
 						_isSignedUpdateConfirmationPresented = true
 					} label: {
-						FRExpirationPillView(
-							title: .localized("Install"),
+						LibraryActionLabel(
+							title: .localized("Update"),
 							revoked: certRevoked,
 							expiration: certInfo
 						)
@@ -241,7 +241,7 @@ extension LibraryCellView {
 					Button {
 						_startUpdateDownload(update)
 					} label: {
-						FRExpirationPillView(
+						LibraryActionLabel(
 							title: .localized("Update"),
 							revoked: false,
 							expiration: nil
@@ -252,7 +252,7 @@ extension LibraryCellView {
 				Button {
 					selectedInstallAppPresenting = AnyApp(base: app)
 				} label: {
-					FRExpirationPillView(
+					LibraryActionLabel(
 						title: .localized("Install"),
 						revoked: certRevoked,
 						expiration: certInfo
@@ -262,7 +262,7 @@ extension LibraryCellView {
 				Button {
 					selectedSigningAppPresenting = AnyApp(base: app)
 				} label: {
-					FRExpirationPillView(
+					LibraryActionLabel(
 						title: .localized("Sign"),
 						revoked: false,
 						expiration: nil
@@ -270,7 +270,8 @@ extension LibraryCellView {
 				}
 			}
 		}
-		.buttonStyle(.borderless)
+		.buttonStyle(.bordered)
+		.controlSize(.small)
 	}
 	
 	private func _startUpdateDownload(_ update: AppUpdate) {
