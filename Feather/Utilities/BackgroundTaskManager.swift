@@ -35,8 +35,11 @@ final class BackgroundTaskManager {
 						self.nativeIDs[id] == key, self.expiration[id] != nil
 					else {
 						// A short operation can finish before the scheduler delivers its grant.
-						let success = JobCenter.shared.jobs.contains { $0.id == id && $0.status == .succeeded }
-						task.setTaskCompleted(success: success)
+						let status = JobCenter.shared.jobs.first(where: { $0.id == id })?.status
+						if status == .handedOff, let native = task as? BGContinuedProcessingTask {
+							native.updateTitle(TaskWords.text("Sending package"), subtitle: TaskWords.text("Handed to system"))
+						}
+						task.setTaskCompleted(success: status == .succeeded || status == .handedOff)
 						return
 					}
 					self.nativeTasks[id] = native
@@ -71,10 +74,10 @@ final class BackgroundTaskManager {
 
 	func report(_ job: JobRecord) {
 		guard #available(iOS 26.0, *), let task = nativeTasks[job.id] as? BGContinuedProcessingTask else { return }
-		let state = job.publicState(activeCount: 1)
+		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: 1)
 		guard lastReported[job.id] != state else { return }
 		lastReported[job.id] = state
-		let subtitle = [state.heading, state.measurement ?? state.percent].compactMap { $0 }.joined(separator: " · ")
+		let subtitle = [state.heading, state.percent, state.measurement, state.sampleSpeed, state.sampleETA].compactMap { $0 }.joined(separator: " · ")
 		task.updateTitle(state.operation.title, subtitle: subtitle)
 		if let total = job.total, let current = job.current, job.fraction != nil {
 			task.progress.totalUnitCount = total
@@ -87,11 +90,14 @@ final class BackgroundTaskManager {
 		}
 	}
 
-	func stop(_ id: UUID, success: Bool) {
+	func stop(_ id: UUID, success: Bool, handedOff: Bool = false) {
 		expiration.removeValue(forKey: id)
 		lastReported.removeValue(forKey: id)
 		if let task = nativeTasks.removeValue(forKey: id) {
 			task.expirationHandler = nil
+			if #available(iOS 26.0, *), handedOff, let native = task as? BGContinuedProcessingTask {
+				native.updateTitle(TaskWords.text("Sending package"), subtitle: TaskWords.text("Handed to system"))
+			}
 			task.setTaskCompleted(success: success)
 			nativeIDs.removeValue(forKey: id)
 		} else if let key = nativeIDs.removeValue(forKey: id) {

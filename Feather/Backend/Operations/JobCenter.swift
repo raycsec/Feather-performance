@@ -192,6 +192,8 @@ final class JobCenter: ObservableObject {
 	}
 
 	func finish(_ id: UUID, detail: String? = nil) { end(id, .succeeded, detail) }
+	/// The transport finished, but iOS has not given Feather a verified installation result.
+	func handoff(_ id: UUID, detail: String) { end(id, .handedOff, detail) }
 	func fail(_ id: UUID, message: String) { end(id, .failed, message) }
 	func cancel(_ id: UUID) { end(id, .cancelled, nil) }
 	func interrupt(_ id: UUID, message: String) { end(id, .interrupted, message) }
@@ -203,7 +205,9 @@ final class JobCenter: ObservableObject {
 		// Flush before releasing the system assertion. Ignore late delegates after this point.
 		checkpoint(immediate: true)
 		#if !targetEnvironment(macCatalyst)
-		BackgroundTaskManager.shared.stop(id, success: status == .succeeded)
+		// The BG grant protects the app's work only. On an OTA handoff close the *transfer* grant
+		// after explicitly labelling that handoff; the ledger never claims installation succeeded.
+		BackgroundTaskManager.shared.stop(id, success: status == .succeeded || status == .handedOff, handedOff: status == .handedOff)
 		#endif
 		systemActivityJobIDs.remove(id)
 		publish()

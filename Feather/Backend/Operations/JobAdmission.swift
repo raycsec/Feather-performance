@@ -1,6 +1,6 @@
 import Foundation
 
-enum JobResource: Equatable { case io, sign }
+enum JobResource: Equatable { case io, sign, deviceInstall }
 
 /// These limits are process-wide; the signing engine is non-reentrant. Thermal/low-power/memory
 /// pressure reduces admission, never preempts an existing writer. A blocked sign must not stall
@@ -21,10 +21,16 @@ struct JobAdmission {
 	mutating func admit(constrained: Bool) -> [UUID] {
 		var result: [UUID] = []
 		let limit = constrained ? 1 : 2
-		while active.count < limit {
-			guard let index = pending.firstIndex(where: {
-				$0.resource == .io || !active.values.contains(.sign)
-			}) else { break }
+		// The final device-control phase has its own single-flight lane; it must not hold an
+		// archive/copy slot or start a second installer on the same connected device.
+		while let index = pending.firstIndex(where: { item in
+			let ioInUse = active.values.filter { $0 != .deviceInstall }.count
+			switch item.resource {
+			case .deviceInstall: return !active.values.contains(.deviceInstall)
+			case .sign: return ioInUse < limit && !active.values.contains(.sign)
+			case .io: return ioInUse < limit
+			}
+		}) {
 			let next = pending.remove(at: index)
 			active[next.id] = next.resource
 			result.append(next.id)

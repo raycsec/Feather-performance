@@ -2,7 +2,7 @@
 import Foundation
 
 enum JobKind: String, Codable, Sendable { case download, importApp, sign, install, export }
-enum JobStatus: String, Codable, Sendable { case running, succeeded, failed, cancelled, interrupted }
+enum JobStatus: String, Codable, Sendable { case running, succeeded, handedOff, failed, cancelled, interrupted }
 enum JobUnit: String, Codable, Sendable { case bytes, items, percent }
 
 struct JobRecord: Identifiable, Codable, Equatable, Sendable {
