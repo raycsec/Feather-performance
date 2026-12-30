@@ -11,3 +11,5 @@
 - [第二轮 CI 的 Mac](https://github.com/raycsec/Feather-performance/actions/runs/52809474250/job/163468002234) 没有获取 hosted runner，零 Apple 步骤执行。不要因此声明 Apple 构建失败在某一行，也不要把 Linux 通过声明为 IPA 已成品。最终工件名称是 `Feather-unsigned.ipa`；只接受同次 SHA/sha256/未签验证报告。
 
 - 已核验的设备产物/归档源是 `0712d370f740d69ec30161568021c45919ff496d`，入口、IPA 自身 SHA-256 和验证报告见 CURRENT_PROGRESS.md 顶部。工程进度文档可能有后续提交，按报告中的 `source_commit` 核对制品，不能只看分支页的最新文档 SHA。iOS Simulator 和实体设备的验证情况分别检查。
+
+- 最终设备产品真实存在、哈希与原生测试证据已确认。UI 细分状态见 [结构化记录](Docs/build-evidence/0712d370-ui-outcomes.json)：两次 ARM 未领取；初次 Intel 打开合成文件出现拒绝，诊断 Intel 因测试夹具主机验证/握手及 68 分钟限制未完成，没有绿色截图。不能将测试容器重分配推论为生产缺陷或 UI 成功。若再开发验收，先用测试发送者自己的稳定只读资源/用户原生 Files 选择并保留分类回执。

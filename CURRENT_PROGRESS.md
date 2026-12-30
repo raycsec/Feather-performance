@@ -1,6 +1,6 @@
 # Feather Performance · 当前进度
 
-**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均因托管容量未获机器；首轮 Intel 模拟器补验未通过：合成 ZIP 在文档识别入口被拒绝。正在区分输入交付和应用行为，真机未测。**
+**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均未获机器；Intel 已实际启动应用并验证部分设置，但文件打开及完整端到端 UI **未验收通过**，真机未测。**
 
 [构建与完整日志](https://github.com/raycsec/Feather-performance/actions/runs/52827007544) · [GitHub Actions 制品](https://github.com/raycsec/Feather-performance/actions/runs/52827007544/artifacts/18274206600)（有保留期限、可能需要登录） · [本次验证报告](Docs/build-evidence/0712d370-unsigned.json)。源 `0712d370f740d69ec30161568021c45919ff496d`，Xcode 26.3 / iPhoneOS 26.2，包内版本/构建号为上游源码中的 2.10.0。IPA 自身 15,105,940 B、SHA-256 `570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01`。提取同次制品后独立检查 128 个成员 CRC、主程序/Widget 扩展/OpenSSL arm64、0 个签名 load command、0 个签名信封和 0 个 profile。该包不能直接安装到普通 iPhone；需要适合目标设备和扩展的合法签名。
 
@@ -58,3 +58,9 @@
 - 另发起[标准 Intel 模拟器补充作业](https://github.com/raycsec/Feather-performance/actions/runs/52837457268)。验证配置来自 `4136e1f`，应用、项目、两个 XCTest、原始设备 IPA 与源 SHA 仍严格固定 `0712d37`，仅读取该已核验的公开 artifact ID 18274206600。该作业只构建模拟器应用，不重新产出或签名设备包；若成功，只上传四张约定的合成截图和验证报告。是否通过以该独立作业实际结论为准。
 
 - 首次 Intel 补验已实际构建并启动模拟器应用，经过设置选择、重启和 Library 页面；打开合成只读 ZIP 后，应用发出“Cannot import this file”提示，系统测试默认点击 OK 后未出现库条目。45m31s 的作业失败、没有发布四张验证截图；第二个使用真实 IPA 的中文场景未执行。冻结源的生产识别器与导入/兼容回退在相同 66,699 B fixture 上通过本地逐字节复核；该结果不等于失败的 iOS 入口已通过。正对测试发送方可读文件/实际容器与真实提示分类作一次有界诊断，不改变已验证的设备 IPA。
+
+### 最终设备包与 UI 结论（无继续运行的重试）
+
+[唯一诊断复验](https://github.com/raycsec/Feather-performance/actions/runs/52846578113)确实编译了原应用的 Intel 模拟器版本和独立测试，未修改设备产物。两次主机夹具均在测试方法开始前报告 `FEATHER_FIXTURE host verification failed`。合成用例启动应用后等待初始握手 84.394 秒超时，没有发出经确认的文档打开；事后实测旧容器位置已无原件、实际活动容器有与预期尺寸和 SHA 完全相同的文件，但没有导入收条/事件。第二个中文真实 IPA 用例启动了应用，外层 68 分钟限制结束前没有运行结论。没有上传“通过”截图。[结构化两轮证据](Docs/build-evidence/0712d370-ui-outcomes.json)。
+
+**不要把测试发送路径错误解释为已证实的生产导入缺陷，也不要声称端到端功能已通过。** 此次可交付的是顶部经过真实 Apple 构建/完整包体验证的未签 IPA，不能直接安装到普通 iPhone。后续可将固定样本打入独立 XCTest runner 的测试资源、从该发送方真实拥有的只读 URL 打开（不改产品），或走设备 Files 文档选择器，以小型合成包和原 0712d37 包核实“选中 → 识别 → 入库收条/目录”。真正设备的合法签名、系统安装确认、后台时间、外接介质与灵动岛仍需另行验收；不需要上传任何个人签名密钥。

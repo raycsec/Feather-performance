@@ -1,0 +1,45 @@
+{
+  "device_source": "0712d370f740d69ec30161568021c45919ff496d",
+  "device_ipa_sha256": "570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01",
+  "unsigned_device_product": "verified",
+  "device_build_run": 52827007544,
+  "apple_silicon_ui": {
+    "job_ids": [163543878490, 163553240662],
+    "executed_steps": [0, 0],
+    "outcome": "not run; hosted arm64 capacity"
+  },
+  "intel_initial_ui": {
+    "run": 52837457268,
+    "job": 163562287653,
+    "test_control": "4136e1f0f64e4c4685d52ac64154c5a244e70369",
+    "observed": ["application launch", "archive and library preference changes", "preference persistence after relaunch", "Library tab", "document URL open", "Cannot import this file alert"],
+    "failed_assertion": "Synthetic document was not imported",
+    "alert_reason": "not recorded by first harness",
+    "second_case": "not executed"
+  },
+  "intel_diagnostic_ui": {
+    "run": 52846578113,
+    "job": 163593327285,
+    "test_control": "594b460d372be076aff47127b9c332a653c5e35f",
+    "test_only_patch_sha256": "f19c0b716bed26ee977f5e1dd1febf2f1e1128cf6a22db29f4820d0a2de26648",
+    "test_build": "succeeded",
+    "synthetic_fixture": {
+      "host_verification": "failed before test method start",
+      "outcome": "test timed out waiting for its initial fixture handshake",
+      "test_seconds": 84.394,
+      "same_container": false,
+      "pre_install_location": "missing",
+      "active_location": "file present, expected size and SHA-256",
+      "committed_receipt": false,
+      "recent_import_events": [],
+      "document_open_after_verified_handshake": false
+    },
+    "frozen_fixture": {
+      "host_verification": "failed before test method start",
+      "outcome": "test method and application launch began; 68-minute Actions step timeout, no completed result"
+    },
+    "screenshots_published": 0
+  },
+  "qualification": "A verified unsigned device build is available. End-to-end Files/Open, export and remaining simulator UI checks are not all verified. The diagnostic showed container relocation and a failed test handoff; it did not establish an application defect or prove the original rejection was solely a fixture issue.",
+  "physical_device": "not tested"
+}
