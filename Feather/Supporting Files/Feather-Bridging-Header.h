@@ -11,3 +11,5 @@
 #include "BundleExtents.h"
 
 #include "FeatherPreviewFiles.h"
+
+#include "FeatherSnapshot.h"

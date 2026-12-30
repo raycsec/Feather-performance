@@ -1,0 +1,87 @@
+import Foundation
+
+struct BundleSnapshotStats: Sendable {
+    let logicalBytes: UInt64
+    /// New uncompressed object payload, excluding filesystem rounding and metadata.
+    let newPayloadBytes: UInt64
+    let entries: UInt64
+    let manifestBytes: UInt64
+    let manifestSHA256: String
+    let appName: String
+}
+
+/// Authoritative private data, never a purgeable cache. Success after commit
+/// wins over late cancellation. The caller owns its input and staging cleanup.
+struct BundleSnapshots: Sendable {
+    static let shared = BundleSnapshots()
+    var root: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("FeatherBundleSnapshots-v1", isDirectory: true)
+    }
+    typealias Cancel = @Sendable () -> Bool
+    typealias Progress = @Sendable (Int64, Int64) -> Void
+    /// Fast routing lookup only. Does not verify data or acquire a read lease.
+    func hasVersion(_ id: UUID) -> Bool {
+        var s = FSSnapshotStats()
+        return fs_snapshot(Int32(FS_EXISTS), root.path, id.uuidString.lowercased(), nil, nil, nil, nil, &s) == 0
+    }
+    @discardableResult
+    func capture(app: URL, version: UUID, cancelled: @escaping Cancel = { false },
+                 progress: @escaping Progress = { _, _ in }) async throws -> BundleSnapshotStats {
+        try await run(Int32(FS_CAPTURE), version, app, cancelled, progress)
+    }
+    func materialize(version: UUID, into directory: URL, cancelled: @escaping Cancel = { false },
+                     progress: @escaping Progress = { _, _ in }) async throws -> URL {
+        let result = try await run(Int32(FS_RESTORE), version, directory, cancelled, progress)
+        return directory.appendingPathComponent(result.appName, isDirectory: true)
+    }
+    func validate(version: UUID, cancelled: @escaping Cancel = { false }) async throws -> String {
+        try await run(Int32(FS_VALIDATE), version, nil, cancelled, { _, _ in }).manifestSHA256
+    }
+    func removeVersion(_ id: UUID) async throws {
+        _ = try await run(Int32(FS_DELETE), id, nil, { false }, { _, _ in })
+    }
+    func collectGarbage() async throws {
+        do { _ = try await run(Int32(FS_GC), nil, nil, { false }, { _, _ in }) }
+        catch let error as NSError where error.domain == NSPOSIXErrorDomain && error.code == Int(ENOENT) {
+            if FileManager.default.fileExists(atPath: root.path) { throw error }
+        }
+    }
+    private final class Probe: @unchecked Sendable {
+        let cancel: Cancel
+        let progress: Progress
+        private let lock = NSLock()
+        private var flag = false
+        init(_ check: @escaping Cancel, _ callback: @escaping Progress) { cancel = check; progress = callback }
+        func stop() { lock.lock(); flag = true; lock.unlock() }
+        var stopped: Bool { lock.lock(); let local = flag; lock.unlock(); return local || cancel() }
+    }
+    private func run(_ op: Int32, _ version: UUID?, _ path: URL?, _ cancel: @escaping Cancel,
+                     _ progress: @escaping Progress) async throws -> BundleSnapshotStats {
+        try Task.checkCancellation()
+        let probe = Probe(cancel, progress)
+        let store = root
+        let task = Task.detached(priority: .utility) {
+            if op == FS_CAPTURE {
+                try FileManager.default.createDirectory(at: store.deletingLastPathComponent(), withIntermediateDirectories: true)
+            }
+            var value = FSSnapshotStats()
+            let rc = withExtendedLifetime(probe) {
+                fs_snapshot(op, store.path, version?.uuidString.lowercased(), path?.path, { pointer in
+                    guard let pointer else { return 1 }
+                    return Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().stopped ? 1 : 0
+                }, { pointer, done, total in
+                    guard let pointer else { return }
+                    Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().progress(done, total)
+                }, Unmanaged.passUnretained(probe).toOpaque(), &value)
+            }
+            if rc == ECANCELED { throw CancellationError() }
+            guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
+            let sha = withUnsafeBytes(of: &value.manifest_sha256) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }
+            let name = withUnsafeBytes(of: &value.app_name) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }
+            return BundleSnapshotStats(logicalBytes: value.logical_bytes, newPayloadBytes: value.new_payload_bytes,
+                                       entries: value.entries, manifestBytes: value.manifest_bytes, manifestSHA256: sha, appName: name)
+        }
+        return try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { probe.stop() })
+    }
+}
