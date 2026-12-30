@@ -81,6 +81,17 @@ private final class Gate: @unchecked Sendable {
 		try check(PublicPreviewCache.libraryPNG(app: app, iconName: "Leak", documents: docs) == nil, "linked source ignored")
 		try check(PublicPreviewCache.libraryPNG(app: app, iconName: "../Icon", documents: docs) == nil, "invalid basename ignored")
 
+		let projection = support.appendingPathComponent("FeatherLibraryViews-v1/views/" + UUID().uuidString + "/Visible.app")
+		try fm.createDirectory(at: projection, withIntermediateDirectories: true)
+		try png.write(to: projection.appendingPathComponent("Shown.png"))
+		try check(PublicPreviewCache.libraryPNG(app: projection, iconName: "Shown", documents: docs, support: support) == png, "authorized private UI projection")
+		let forbidden = support.appendingPathComponent("FeatherLibraryViews-v1/private/" + UUID().uuidString + "/NotAView.app")
+		try fm.createDirectory(at: forbidden, withIntermediateDirectories: true)
+		try png.write(to: forbidden.appendingPathComponent("Shown.png"))
+		try check(PublicPreviewCache.libraryPNG(app: forbidden, iconName: "Shown", documents: docs, support: support) == nil, "no arbitrary private source")
+		try fm.createSymbolicLink(at: projection.appendingPathComponent("Other.png"), withDestinationURL: forbidden.appendingPathComponent("Shown.png"))
+		try check(PublicPreviewCache.libraryPNG(app: projection, iconName: "Other", documents: docs, support: support) == nil, "no private projection escapes")
+
 		let bytes = Data("test cleanup transaction".utf8)
 		let testName = UUID().uuidString + ".png"
 		let index = support.appendingPathComponent("FeatherPreviewCatalog-v1")

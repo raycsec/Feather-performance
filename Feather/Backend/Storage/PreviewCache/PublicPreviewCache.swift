@@ -70,21 +70,29 @@ actor PublicPreviewCache {
 	// The untrusted bundle plist / Core Data icon name is just a basename hint.
 	// Pin directory descriptors below the Documents anchor, then read one bounded
 	// ordinary, single-link file. No symlink, external source or path traversal.
-	nonisolated static func libraryPNG(app: URL, iconName: String?, documents: URL) -> Data? {
+	nonisolated static func libraryPNG(app: URL, iconName: String?, documents: URL,
+		support: URL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]) -> Data? {
 		guard let name = iconName, !name.isEmpty, name != ".", name != "..",
 		      !name.contains("/"), !name.utf8.contains(0), name.utf8.count <= 180 else { return nil }
 		let path = app.standardizedFileURL.pathComponents
 		let root = documents.standardizedFileURL.pathComponents
-		guard path.starts(with: root), path.count == root.count + 3 else { return nil }
-		let relative = Array(path.dropFirst(root.count))
-		guard ["Signed", "Unsigned"].contains(relative[0]), UUID(uuidString: relative[1]) != nil,
-		      relative[2].lowercased().hasSuffix(".app") else { return nil }
-		let fd = fpc_directory(documents.path, relative.joined(separator: "/"), 0)
+		let privateRoot = support.standardizedFileURL.pathComponents
+		let anchor: URL, relative: [String], cap: Int
+		if path.starts(with: root), path.count == root.count + 3 {
+			relative = Array(path.dropFirst(root.count)); anchor = documents; cap = 4 * 1024 * 1024
+			guard ["Signed", "Unsigned"].contains(relative[0]), UUID(uuidString: relative[1]) != nil else { return nil }
+		} else if path.starts(with: privateRoot), path.count == privateRoot.count + 4 {
+			relative = Array(path.dropFirst(privateRoot.count)); anchor = support; cap = 2 * 1024 * 1024
+			guard relative[0] == "FeatherLibraryViews-v1", relative[1] == "views",
+			      UUID(uuidString: relative[2]) != nil else { return nil }
+		} else { return nil }
+		guard relative.last?.lowercased().hasSuffix(".app") == true else { return nil }
+		let fd = fpc_directory(anchor.path, relative.joined(separator: "/"), 0)
 		guard fd >= 0 else { return nil }
 		defer { _ = close(fd) }
 		let stem = name.lowercased().hasSuffix(".png") ? String(name.dropLast(4)) : name
 		for suffix in [".png", "@2x.png", "@3x.png", "@2x~ipad.png", "~ipad.png"] {
-			if let source = data(fd: fd, name: stem + suffix, limit: 4 * 1024 * 1024),
+			if let source = data(fd: fd, name: stem + suffix, limit: cap),
 			   source.starts(with: [137,80,78,71,13,10,26,10]) { return source }
 		}
 		return nil
