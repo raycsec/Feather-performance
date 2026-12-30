@@ -83,6 +83,9 @@ struct SettingsView: View {
 					NavigationLink(destination: DiagnosticsView()) {
 						Label(TaskWords.text("Task diagnostics"), systemImage: "list.bullet.rectangle")
 					}
+					NavigationLink(destination: StorageDashboardView()) {
+						Label("Storage management", systemImage: "internaldrive")
+					}
 					NavigationLink(destination: JobHistoryView()) {
 						Label(TaskWords.text("Tasks"), systemImage: "list.bullet")
 					}

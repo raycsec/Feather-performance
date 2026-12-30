@@ -14,3 +14,6 @@ int fpc_move_exclusive(int from, const char *source, int to, const char *dest);
 // managed slot before verification, never recursively delete. Retry is safe.
 int fpc_reclaim(int pool, int quarantine, int recovered, const char *name,
                 const char *expected_hex, const char *recovery_name);
+// Returns positive allocation only after actually unlinking a verified inode.
+int fpc_reclaim_measured(int pool, int quarantine, int recovered, const char *name,
+                         const char *expected_hex, const char *recovery_name, uint64_t *removed);

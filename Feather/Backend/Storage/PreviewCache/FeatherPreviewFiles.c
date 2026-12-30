@@ -111,8 +111,9 @@ int fpc_move_exclusive(int from,const char *src,int to,const char *dst) {
     return errno;
 }
 
-int fpc_reclaim(int pool,int quarantine,int recovered,const char *name,
-                const char *expected,const char *restore_name) {
+int fpc_reclaim_measured(int pool,int quarantine,int recovered,const char *name,
+                const char *expected,const char *restore_name,uint64_t *removed) {
+    *removed=0;
     if (pool<0 || quarantine<0 || recovered<0 || !leaf(name) || !leaf(restore_name) ||
         !expected || strlen(expected)!=64) return EINVAL;
     struct stat st;
@@ -128,10 +129,22 @@ int fpc_reclaim(int pool,int quarantine,int recovered,const char *name,
     uint8_t *bytes=fpc_read(quarantine,name,1024*1024,&n);
     bool exact=false;
     if (bytes) { char hex[65]; fpc_digest(bytes,n,hex); exact=!strcmp(hex,expected); free(bytes); }
-    if (exact) return unlinkat(quarantine,name,0)==0 ? 0 : errno;
+    if (exact) {
+        uint64_t size,blocks;
+        if (fpc_usage(quarantine,name,&size,&blocks)) return EIO;
+        if (unlinkat(quarantine,name,0)) return errno;
+        *removed=blocks;
+        return 0;
+    }
     // Unexpected contents, directory, hardlink, symbolic link or unreadable
     // file belong to the user. Restore without clobbering any newer occupant.
     int rc=fpc_move_exclusive(quarantine,name,pool,name);
     if (rc==EEXIST) rc=fpc_move_exclusive(quarantine,name,recovered,restore_name);
     return rc;
+}
+
+int fpc_reclaim(int pool,int quarantine,int recovered,const char *name,
+                const char *expected,const char *restore_name) {
+    uint64_t ignored;
+    return fpc_reclaim_measured(pool,quarantine,recovered,name,expected,restore_name,&ignored);
 }

@@ -17,6 +17,11 @@ struct PreviewUsage: Sendable {
 	var logical: UInt64 = 0, allocated: UInt64 = 0
 }
 
+struct PreviewClearResult: Sendable {
+	let measuredUnlinkedAllocation: UInt64
+	// Whole-volume free space can change independently of Feather.
+	let volumeChange: Int64?
+}
 actor PublicPreviewCache {
 	static let shared = PublicPreviewCache(documents: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0],
 		support: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0])
@@ -217,7 +222,27 @@ actor PublicPreviewCache {
 		return bytes
 	}
 
-	func clear(_ category: PreviewCategory) throws {
+	func remainingLeaseCount(_ category: PreviewCategory) -> Int { inUse[category, default: 0] }
+	func estimatedReclaim(_ category: PreviewCategory) throws -> UInt64 {
+		try prepare()
+		guard inUse[category, default: 0] == 0 else { throw Failure.busy }
+		let fd = fpc_directory(documents.path, folder + "/Previews", 1)
+		guard fd >= 0 else { throw Failure.unavailable }
+		defer { _ = close(fd) }
+		let others = Set(catalog.refs.values.filter { $0.category != category }.map(\.blob))
+		var counted = Set<String>(), result: UInt64 = 0
+		for ref in catalog.refs.values where ref.category == category && !others.contains(ref.blob) {
+			guard counted.insert(ref.blob).inserted, indexed(ref, pool: fd) != nil else { continue }
+			var l: UInt64 = 0, a: UInt64 = 0
+			if fpc_usage(fd, ref.blob, &l, &a) == 0 { result += a }
+		}
+		return result
+	}
+	private func freeSpace() -> Int64? {
+		let attrs = try? FileManager.default.attributesOfFileSystem(forPath: documents.path)
+		return (attrs?[.systemFreeSize] as? NSNumber)?.int64Value
+	}
+	@discardableResult func clear(_ category: PreviewCategory) throws -> PreviewClearResult {
 		try prepare()
 		guard inUse[category, default: 0] == 0 else { throw Failure.busy }
 		var next = catalog
@@ -225,15 +250,19 @@ actor PublicPreviewCache {
 		next.refs = next.refs.filter { $0.value.category != category }
 		let keep = Set(next.refs.values.map(\.blob))
 		for old in retired where !keep.contains(old.blob) { next.pending[old.blob] = old.digest }
+		let before = freeSpace()
 		try save(next)
-		try drain()
+		let bytes = try drain(measuring: Set(retired.map(\.blob)).subtracting(keep))
+		let after = freeSpace()
+		return PreviewClearResult(measuredUnlinkedAllocation: bytes, volumeChange: before.flatMap { a in after.map { $0 - a } })
 	}
 
 	// Replayed on cold load and explicit reclaim. The atomically captured
 	// object is private during validation. A changed Files object is restored
 	// under its old name, or preserved visibly in Recovered Items if occupied.
-	private func drain() throws {
-		guard !catalog.pending.isEmpty else { return }
+	@discardableResult private func drain(measuring: Set<String> = []) throws -> UInt64 {
+		guard !catalog.pending.isEmpty else { return 0 }
+		var removed: UInt64 = 0
 		let pool = fpc_directory(documents.path, folder + "/Previews", 1)
 		let q = fpc_directory(home.path, "Quarantine", 1)
 		let r = fpc_directory(documents.path, folder + "/Recovered Items", 1)
@@ -242,12 +271,15 @@ actor PublicPreviewCache {
 		var next = catalog
 		let keep = Set(next.refs.values.map(\.blob))
 		for (name, digest) in catalog.pending {
-			if keep.contains(name) || fpc_reclaim(pool, q, r, name, digest, UUID().uuidString + ".preserved") == 0 {
+			var actual: UInt64 = 0
+			if keep.contains(name) || fpc_reclaim_measured(pool, q, r, name, digest, UUID().uuidString + ".preserved", &actual) == 0 {
+				if measuring.contains(name) { removed += actual }
 				next.pending[name] = nil
 			}
 		}
 		try save(next)
 		if !next.pending.isEmpty { throw Failure.unavailable }
+		return removed
 	}
 
 	func reclaim() throws { try prepare(); try drain() }
