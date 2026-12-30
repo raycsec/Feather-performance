@@ -1,0 +1,16 @@
+{
+  "verified_utc": "2026-12-30T18:06Z",
+  "baseline": "b01fddf",
+  "platform": "Linux x86_64, Swift 6.1.2, native C production SHA/ZIP/lock and snapshot store",
+  "input_fixture": "self-authored data only",
+  "entry_point": "FEATHER_ID_LARGE=1 Tests/ArchiveIdentity/run.sh",
+  "results": [
+    "Optional complete-input SHA fixture: 4311753570 logical bytes, 16781312 physically allocated bytes",
+    "PASS: SHA-256 verified 16777946 bytes, 64 KiB cancellation, pinned two-lane decode, crash-released flock",
+    "PASS: SHA-256 verified 4311753570 bytes, 64 KiB cancellation, pinned two-lane decode, crash-released flock",
+    "PASS: four simultaneous same-byte callers on two paths extract once; sequential exact reuse; same size/mtime different bytes extract separately",
+    "PASS: real CAS root rollback under same UUID, deleted catalog row, truncated receipt and cross-key receipt cannot be reused",
+    "PASS: replaced source rejected, failed owner releases, cancelled follower releases, expired scope and closed receipt rejected, index reopened across instances"
+  ],
+  "limits": "Core Data row availability is a test catalog. Apple-specific NSFileCoordinator/File Provider and physical installation were not exercised in this Linux test."
+}
