@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from verify_ipa import verify, require
-from unsigned import strip_copy, unsigned
+from unsigned import strip_copy, unsigned, verify_device_architecture
 
 ENTITLEMENTS = Path("Feather/Supporting Files/Feather.entitlements")
 WIDGET = Path("PlugIns/FeatherActivity.appex")
@@ -49,6 +49,9 @@ def check_fixture(tool, temp):
     sdk = run("xcrun", "--sdk", "iphoneos", "--show-sdk-path", capture_output=True, text=True).stdout.strip()
     run("xcrun", "--sdk", "iphoneos", "clang", "-target", "arm64-apple-ios16.0", "-isysroot", sdk,
         "-Wl,-no_adhoc_codesign", source, "-o", toy / "Smoke")
+    verify_device_architecture(toy / "Smoke")
+    absent = subprocess.run(["xcrun", "lipo", str(toy / "Smoke"), "-verify_arch", "x86_64"], capture_output=True)
+    require(absent.returncode != 0, "architecture check accepted a missing x86_64 slice")
     (toy / "Info.plist").write_bytes(plistlib.dumps(dict(
         CFBundleIdentifier="org.example.featherci.smoke", CFBundleExecutable="Smoke", CFBundleName="Smoke",
         CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="1.0",
@@ -120,7 +123,7 @@ def check_product(tool, source, settings, ipa, temp):
         require(not forbidden.intersection(actual), "default product gained optional memory entitlement: " + str(bundle))
         require(actual == wanted, "unexpected entitlements after round-trip: " + str(bundle))
         exe = bundle / plistlib.loads((bundle / "Info.plist").read_bytes())["CFBundleExecutable"]
-        run("xcrun", "lipo", "-verify_arch", "arm64", exe)
+        verify_device_architecture(exe)
     print("Ad-hoc integrity and entitlements verified after production extraction; NO profile or device test.")
 
 

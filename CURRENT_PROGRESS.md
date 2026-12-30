@@ -46,3 +46,5 @@
 - **03:00+08:00 实际运行中**：[同 SHA 设备构建与验收](https://github.com/raycsec/Feather-performance/actions/runs/52817192832)，冻结源 `ef1f7024d4b7e3bd7d50dd4a32962a80921cc1d9`。GitHub Ubuntu 通过；标准 Intel Mac 已通过 SDK 身份、解析项目锁定依赖，并开始为真实 generic iPhoneOS/arm64 编译 Release。**开始编译不等于编译通过**；此时还没有经核验的 IPA、模拟器通过或真机安装记录。此文档的后续提交不会更改该运行的冻结代码。
 
 - [ef1f702 的 Apple 实际结果](https://github.com/raycsec/Feather-performance/actions/runs/52817192832/job/163495271792)：项目依赖解析成功，真正的 iPhoneOS 编译报告三个 SwiftUI 源位置的问题（两页的多变量 `@State`、诊断 ViewBuilder 内的 Void 表达式），未生成可验收产品。独立 Mac 测试中，真实收件箱 HTTP/跨进程回归现已通过；剩余一个失败的宿主测试来自严格 POSIX 头命名空间遮住 Darwin 原生 `O_NOFOLLOW`。修复方向是显式请求 Darwin 命名空间并强制真正的安全标志非零，不能去掉 no-follow。下一次冻结运行仍需核验整套，不沿用旧包。
+
+- [d56beca 的 Mac 运行](https://github.com/raycsec/Feather-performance/actions/runs/52820847672/job/163508159189)：真正 arm64 iPhoneOS Release 已编译成功；所有独立 Darwin/签名结构/ZIP 往返测试完成。单独临时 ad-hoc 试验副本进入最后架构核验时，Apple `lipo -verify_arch` 将放在参数尾部的可执行文件路径误当架构名而退出，并非架构已被判不合格。将文件放在操作参数前并用实际自建 arm64 正例、x86_64 缺失负例保护；真正 unsigned 输出也用同一正确检查。上次未上传未经完整验证的产品。

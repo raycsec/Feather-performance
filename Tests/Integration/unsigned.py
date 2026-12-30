@@ -10,6 +10,12 @@ from macho import inspect
 from verify_ipa import verify,require,HOST,WIDGET
 
 
+def verify_device_architecture(path):
+    # Apple cctools treats EVERY argument after -verify_arch as an architecture
+    # name. Put the input first; never drop the check or infer a slice from a filename.
+    subprocess.run(['xcrun', 'lipo', str(path), '-verify_arch', 'arm64'], check=True)
+
+
 def sha_file(path):
     h=hashlib.sha256()
     with path.open('rb') as f:
@@ -143,13 +149,13 @@ def unsigned(tool,source,settings,output,temp):
     for bundle in (restored,recovered/WIDGET):
         plist=plistlib.loads((bundle/'Info.plist').read_bytes())
         exe=bundle/plist['CFBundleExecutable']
-        run('xcrun','lipo','-verify_arch','arm64',exe)
+        verify_device_architecture(exe)
         apple_reports_unsigned(bundle)
     # The selected, pinned OpenSSL device XCFramework is dynamic. A structurally valid ZIP
     # with a missing @rpath target cannot launch even though unsigned/architecture checks pass.
     relative_framework='Frameworks/OpenSSL.framework/OpenSSL'
     require(relative_framework in clean, 'missing embedded arm64 OpenSSL framework')
-    run('xcrun','lipo','-verify_arch','arm64',restored/relative_framework)
+    verify_device_architecture(restored/relative_framework)
     install_name='@rpath/OpenSSL.framework/OpenSSL'
     consumers=[]
     for image_path in clean:

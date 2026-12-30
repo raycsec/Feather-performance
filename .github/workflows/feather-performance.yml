@@ -155,16 +155,23 @@ jobs:
           bash Tests/ArchiveDirect/run.sh
           bash Tests/SnapshotIPA/run.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
-      - name: Check ad-hoc nested integrity on a disposable copy (never distributed)
+      - name: Verify independent ad-hoc test copy AND genuine unsigned device archive
+        shell: bash
         run: |
-          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" adhoc-check \
-            "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app" "$RUNNER_TEMP/build-settings.json"
-      - name: Package a separate truly unsigned app and widget; verify all Mach-O slices
-        run: |
-          python3 Tests/Integration/mac_ipa.py "$RUNNER_TEMP/feather-archive-io" unsigned-product \
-            "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app" "$RUNNER_TEMP/build-settings.json" \
-            "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa"
-          (cd "$RUNNER_TEMP/unsigned-output" && shasum -a 256 -c Feather-unsigned.ipa.sha256)
+          failed=0
+          product="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Feather.app"
+          settings="$RUNNER_TEMP/build-settings.json"
+          reader="$RUNNER_TEMP/feather-archive-io"
+          if ! python3 Tests/Integration/mac_ipa.py "$reader" adhoc-check "$product" "$settings"; then
+            echo "::error::Disposable ad-hoc integrity gate failed"; failed=1
+          fi
+          if ! python3 Tests/Integration/mac_ipa.py "$reader" unsigned-product "$product" "$settings" \
+            "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa"; then
+            echo "::error::Unsigned product verification failed"; failed=1
+          elif ! (cd "$RUNNER_TEMP/unsigned-output" && shasum -a 256 -c Feather-unsigned.ipa.sha256); then
+            echo "::error::Unsigned IPA digest verification failed"; failed=1
+          fi
+          exit "$failed"
       - name: Save verified unsigned IPA, SHA-256 and verification report only
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
