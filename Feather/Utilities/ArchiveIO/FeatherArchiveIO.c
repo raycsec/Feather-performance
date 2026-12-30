@@ -90,7 +90,7 @@ static int open_parent(int root, char *path, char **leaf) {
     char *part = path, *slash;
     while ((slash = strchr(part, '/')) != NULL) {
         *slash = '\0';
-        if (mkdirat(dir, part, 0700) != 0 && errno != EEXIST) {
+        if (mkdirat(dir, part, 0755) != 0 && errno != EEXIST) {
             int error = errno; close(dir); errno = error; return -1;
         }
         int next = openat(dir, part, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
@@ -145,131 +145,242 @@ static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len
     return FAR_OK;
 }
 
-FARResult FARExtractIPA(const char *source, const char *workspace, uint64_t maxBytes,
-                        uint64_t reserveBytes, FARProgress progress, void *context) {
+#include <pthread.h>
+#include <time.h>
+static int unchanged(struct stat a, struct stat b);
+struct FARPool {
+    int root;
+    uint64_t total, done, reserve, checkAt, ticks, bytes[2];
+    unsigned width;
+    FARResult error;
+    pthread_mutex_t lock;
+    FARProgress progress;
+    void *context;
+};
+struct FARLane { struct FARPool *pool; unzFile zip; unsigned id; uint64_t count; };
+static pthread_mutex_t workersLock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t workersAvailable = PTHREAD_COND_INITIALIZER;
+static unsigned occupied;
+
+static unsigned acquire_workers(unsigned wanted, struct FARPool *p) {
+    pthread_mutex_lock(&workersLock);
+    while (occupied >= 2) {
+        pthread_mutex_unlock(&workersLock);
+        if (p->progress && p->progress(p->context, 0, p->total)) return 0;
+        struct timespec t;
+        if (clock_gettime(CLOCK_REALTIME, &t)) return 0;
+        t.tv_nsec += 200000000;
+        if (t.tv_nsec >= 1000000000) { ++t.tv_sec; t.tv_nsec -= 1000000000; }
+        pthread_mutex_lock(&workersLock);
+        if (occupied >= 2) pthread_cond_timedwait(&workersAvailable, &workersLock, &t);
+    }
+    unsigned n = wanted < 2-occupied ? wanted : 2-occupied;
+    occupied += n; pthread_mutex_unlock(&workersLock); return n;
+}
+static void release_workers(unsigned n) {
+    pthread_mutex_lock(&workersLock); occupied -= n;
+    pthread_cond_broadcast(&workersAvailable); pthread_mutex_unlock(&workersLock);
+}
+static unzFile open_source(const char *source) {
+    zlib_filefunc64_def funcs; fill_fopen64_filefunc(&funcs);
+    funcs.zopendisk64_file = no_other_disk;
+    return unzOpen2_64(source,&funcs);
+}
+/* C progress callbacks from multiple readers are serialized. Never race
+   Swift observers and never report a regression or an invented percentage. */
+static FARResult advance(struct FARLane *l, uint64_t n) {
+    struct FARPool *p = l->pool;
+    pthread_mutex_lock(&p->lock);
+    if (p->error == FAR_OK) {
+        if (n > p->total - p->done) p->error = FAR_INTEGRITY;
+        else {
+            p->done += n; p->bytes[l->id] += n;
+            if (p->progress && p->progress(p->context,p->done,p->total)) p->error = FAR_CANCELLED;
+            if (p->error == FAR_OK && (p->done >= p->checkAt || (++p->ticks % 512u) == 0)) {
+                uint64_t freeBytes;
+                if (!remaining_space(p->root,&freeBytes)) p->error = FAR_IO;
+                else if (freeBytes < p->reserve) p->error = FAR_DISK_SPACE;
+                p->checkAt = p->done + (16u << 20);
+            }
+        }
+    }
+    FARResult r = p->error; pthread_mutex_unlock(&p->lock); return r;
+}
+static FARResult extract_one(struct FARLane *lane, unz_file_info64 m, char *name, size_t len, int kind, unsigned char *buf) {
+    FARResult result = FAR_OK;
+    unzFile zip = lane->zip;
+    int root = lane->pool->root;
+    if (name[len - 1] == '/') name[--len] = '\0';
+    char *leaf;
+    int parent = open_parent(root, name, &leaf);
+    if (parent < 0) return sys_error();
+    if (kind == S_IFDIR) {
+        if (mkdirat(parent, leaf, 0755) != 0 && errno != EEXIST) result = sys_error();
+        else {
+            int directory = openat(parent, leaf, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            if (directory < 0) result = FAR_INVALID_PATH;
+            else close(directory);
+        }
+        close(parent);
+        return result;
+    }
+    int out = -1;
+    if (kind == S_IFREG) {
+        out = openat(parent, leaf, O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC | O_WRONLY, 0600);
+        if (out < 0) { result = sys_error(); close(parent); return result; }
+    }
+    int opened = unzOpenCurrentFile(zip) == UNZ_OK;
+    if (!opened) result = FAR_INVALID_ARCHIVE;
+    uint64_t wrote = 0;
+    char target[FAR_PATH];
+    while (result == FAR_OK) {
+        int n = unzReadCurrentFile(zip, buf, FAR_BLOCK);
+        if (n == 0) break;
+        if (n < 0 || (uint64_t)n > m.uncompressed_size - wrote) {
+            result = FAR_INTEGRITY; break;
+        }
+        if (kind == S_IFLNK) memcpy(target + wrote, buf, (size_t)n);
+        else if (!write_all(out, buf, (size_t)n)) { result = sys_error(); break; }
+        wrote += (uint64_t)n;
+        result = advance(lane,(uint64_t)n);
+    }
+    if (opened && unzCloseCurrentFile(zip) != UNZ_OK && result == FAR_OK) result = FAR_INTEGRITY;
+    if (wrote != m.uncompressed_size && result == FAR_OK) result = FAR_INTEGRITY;
+    if (result == FAR_OK && kind == S_IFLNK) {
+        /* Relative downward-only targets; no "..", absolute, hidden NUL or device nodes. */
+        if (!safe_name(target, (size_t)wrote, 0)) result = FAR_INVALID_PATH;
+        else {
+            target[wrote] = '\0';
+            if (symlinkat(target, parent, leaf)) result = sys_error();
+        }
+    } else if (result == FAR_OK && kind == S_IFREG) {
+        /* Preserve executable semantics; do not restore set-id/sticky bits. */
+        mode_t mode = (mode_t)((m.external_fa >> 16) & 0777);
+        if (ftruncate(out, (off_t)wrote) || fchmod(out, mode >= 0400 ? mode : 0644))
+            result = sys_error();
+    }
+    if (out >= 0 && close(out) && result == FAR_OK) result = sys_error();
+    close(parent);
+    return result;
+}
+/* Readers walk the central directory independently. This avoids a per-entry
+   pointer table; decoding and writes only happen once, on the chosen lane.
+   Greedy byte balancing is deterministic even when lane speeds differ. */
+static unsigned assign(uint64_t bytes, uint64_t nth, uint64_t load[2]) {
+    unsigned lane = bytes ? (load[0] <= load[1] ? 0u : 1u) : (unsigned)(nth % 2);
+    load[lane] += bytes;
+    return lane;
+}
+static void *inflate_members(void *arg) {
+    struct FARLane *l = arg;
+    struct FARPool *p = l->pool;
+    uint64_t ordinal = 0, load[2] = {0};
+    unz_file_info64 m;
+    char name[FAR_PATH];
+    unsigned char *buf = malloc(FAR_BLOCK);
+    FARResult result = buf ? FAR_OK : FAR_IO;
+    int rc = unzGoToFirstFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
+    for (; rc == UNZ_OK && result == FAR_OK; rc=unzGoToNextFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
+        if (++ordinal > l->count) { result = FAR_INVALID_ARCHIVE; break; }
+        result = advance(l,0);
+        if (result != FAR_OK) break;
+        int kind; size_t len;
+        result = (FARResult)classify(&m,name,&kind,&len);
+        if (result != FAR_OK || strncmp(name,"Payload/",8) || len == 8) continue;
+        if (p->width == 2 && assign(m.uncompressed_size,ordinal,load) != l->id) continue;
+        result = extract_one(l,m,name,len,kind,buf);
+    }
+    if (result == FAR_OK && (rc != UNZ_END_OF_LIST_OF_FILE || ordinal != l->count)) result=FAR_INVALID_ARCHIVE;
+    pthread_mutex_lock(&p->lock);
+    if (p->error == FAR_OK) p->error = result;
+    pthread_mutex_unlock(&p->lock);
+    free(buf);
+    return NULL;
+}
+FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
+                                   uint64_t reserveBytes, unsigned maxWorkers, FARExtractionStats *stats,
+                                   FARProgress progress, void *context) {
+    if (stats) memset(stats,0,sizeof(*stats));
     if (!source || !workspace) return FAR_IO;
     struct stat st;
-    if (stat(source, &st) || !S_ISREG(st.st_mode)) return FAR_IO;
-    int root = open(workspace, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-    if (root < 0) return sys_error();
+    if (stat(source,&st) || !S_ISREG(st.st_mode)) return FAR_IO;
+    int root=open(workspace,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+    if (root<0) return sys_error();
     if (!empty_dir(root)) { close(root); return FAR_IO; }
-    zlib_filefunc64_def funcs;
-    fill_fopen64_filefunc(&funcs);
-    funcs.zopendisk64_file = no_other_disk;
-    unzFile zip = unzOpen2_64(source, &funcs);
+    unzFile zip=open_source(source);
     if (!zip) { close(root); return FAR_INVALID_ARCHIVE; }
-    FARResult result = FAR_INVALID_ARCHIVE;
-    unsigned char *buf = NULL;
+    struct FARPool pool={.root=root,.progress=progress,.context=context,.reserve=reserveBytes};
+    if (pthread_mutex_init(&pool.lock,NULL)) { close(root);unzClose(zip);return FAR_IO; }
+    FARResult result=FAR_INVALID_ARCHIVE;
     unz_global_info64 global;
-    if (unzGetGlobalInfo64(zip, &global) != UNZ_OK || !global.number_entry ||
-        global.number_disk_with_CD || global.number_entry > FAR_ENTRIES) goto cleanup;
-    uint64_t total = 0, done = 0, entries = 0;
-    char name[FAR_PATH], rootApp[NAME_MAX + 1] = {0};
-    int haveInfo = 0;
-    for (int pass = 0; pass != 2; ++pass) {
-        if (pass) {
-            if (!haveInfo || !total) { result = FAR_NO_APP; goto cleanup; }
-            uint64_t freeBytes = 0;
-            if (!remaining_space(root, &freeBytes)) { result = FAR_IO; goto cleanup; }
-            if (freeBytes < reserveBytes || total > freeBytes - reserveBytes) {
-                result = FAR_DISK_SPACE; goto cleanup;
-            }
-            buf = malloc(FAR_BLOCK);
-            if (!buf) { result = FAR_IO; goto cleanup; }
-            if (progress && progress(context, 0, total)) { result = FAR_CANCELLED; goto cleanup; }
-        }
-        unz_file_info64 m;
-        int rc = unzGoToFirstFile2(zip, &m, name, sizeof(name), NULL, 0, NULL, 0);
-        entries = 0;
-        for (; rc == UNZ_OK; rc = unzGoToNextFile2(zip, &m, name, sizeof(name), NULL, 0, NULL, 0)) {
-            if (++entries > global.number_entry) { result = FAR_INVALID_ARCHIVE; goto cleanup; }
-            if (progress && progress(context, pass ? done : 0, pass ? total : 0)) {
-                result = FAR_CANCELLED; goto cleanup;
-            }
-            int kind;
-            size_t len;
-            result = (FARResult)classify(&m, name, &kind, &len);
-            if (result != FAR_OK) goto cleanup;
-            if (strncmp(name, "Payload/", 8) != 0) continue; /* Ignore metadata outside the install tree. */
-            if (len == 8) { if (kind != S_IFDIR) { result = FAR_INVALID_ARCHIVE; goto cleanup; } continue; }
-            char *app = name + 8;
-            char *slash = strchr(app, '/');
-            size_t appLen = slash ? (size_t)(slash - app) : strlen(app);
-            /* The library represents one application per import. Reject ambiguous roots. */
-            if (appLen < 5 || memcmp(app + appLen - 4, ".app", 4) ||
-                (!slash && kind != S_IFDIR)) { result = FAR_NO_APP; goto cleanup; }
-            if (!rootApp[0]) { memcpy(rootApp, app, appLen); rootApp[appLen] = '\0'; }
-            if (strlen(rootApp) != appLen || memcmp(rootApp, app, appLen)) { result = FAR_NO_APP; goto cleanup; }
-            if (slash && !strcmp(slash + 1, "Info.plist") && kind == S_IFREG) haveInfo = 1;
-            if (!pass) {
-                if (m.uncompressed_size > (uint64_t)INT64_MAX - total) { result = FAR_LIMIT; goto cleanup; }
-                total += m.uncompressed_size;
-                if (maxBytes && total > maxBytes) { result = FAR_LIMIT; goto cleanup; }
-                continue;
-            }
-            if (name[len - 1] == '/') name[--len] = '\0';
-            char *leaf;
-            int parent = open_parent(root, name, &leaf);
-            if (parent < 0) { result = sys_error(); goto cleanup; }
-            if (kind == S_IFDIR) {
-                if (mkdirat(parent, leaf, 0700) != 0 && errno != EEXIST) result = sys_error();
-                else {
-                    int directory = openat(parent, leaf, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-                    if (directory < 0) result = FAR_INVALID_PATH;
-                    else close(directory);
-                }
-                close(parent);
-                if (result != FAR_OK) goto cleanup;
-                continue;
-            }
-            int out = -1;
-            if (kind == S_IFREG) {
-                out = openat(parent, leaf, O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC | O_WRONLY, 0600);
-                if (out < 0) { result = sys_error(); close(parent); goto cleanup; }
-            }
-            int opened = unzOpenCurrentFile(zip) == UNZ_OK;
-            if (!opened) result = FAR_INVALID_ARCHIVE;
-            uint64_t wrote = 0;
-            char target[FAR_PATH];
-            while (result == FAR_OK) {
-                int n = unzReadCurrentFile(zip, buf, FAR_BLOCK);
-                if (n == 0) break;
-                if (n < 0 || (uint64_t)n > m.uncompressed_size - wrote || (uint64_t)n > total - done) {
-                    result = FAR_INTEGRITY; break;
-                }
-                if (kind == S_IFLNK) memcpy(target + wrote, buf, (size_t)n);
-                else if (!write_all(out, buf, (size_t)n)) { result = sys_error(); break; }
-                done += (uint64_t)n;
-                wrote += (uint64_t)n;
-                if (progress && progress(context, done, total)) { result = FAR_CANCELLED; break; }
-            }
-            if (opened && unzCloseCurrentFile(zip) != UNZ_OK && result == FAR_OK) result = FAR_INTEGRITY;
-            if (wrote != m.uncompressed_size && result == FAR_OK) result = FAR_INTEGRITY;
-            if (result == FAR_OK && kind == S_IFLNK) {
-                /* Relative downward-only targets; no "..", absolute, hidden NUL or device nodes. */
-                if (!safe_name(target, (size_t)wrote, 0)) result = FAR_INVALID_PATH;
-                else {
-                    target[wrote] = '\0';
-                    if (symlinkat(target, parent, leaf)) result = sys_error();
-                }
-            } else if (result == FAR_OK && kind == S_IFREG) {
-                /* Preserve executable semantics; do not restore set-id/sticky bits. */
-                mode_t mode = (mode_t)((m.external_fa >> 16) & 0777);
-                if (ftruncate(out, (off_t)wrote) || fchmod(out, mode >= 0400 ? mode : 0644))
-                    result = sys_error();
-            }
-            if (out >= 0 && close(out) && result == FAR_OK) result = sys_error();
-            close(parent);
-            if (result != FAR_OK) goto cleanup;
-        }
-        if (rc != UNZ_END_OF_LIST_OF_FILE || entries != global.number_entry) { result = FAR_INVALID_ARCHIVE; goto cleanup; }
+    if (unzGetGlobalInfo64(zip,&global) != UNZ_OK || !global.number_entry || global.number_disk_with_CD) goto cleanup;
+    if (global.number_entry > FAR_ENTRIES) {result=FAR_LIMIT;goto cleanup;}
+    uint64_t total=0, entries=0, diskEstimate=0, load[2]={0};
+    char name[FAR_PATH], rootApp[NAME_MAX+1]={0};
+    int haveInfo=0;
+    unz_file_info64 m;
+    int rc=unzGoToFirstFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0);
+    for (; rc == UNZ_OK; rc=unzGoToNextFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
+        if (++entries > global.number_entry) { result=FAR_INVALID_ARCHIVE; goto cleanup; }
+        if (progress && progress(context,0,0)) { result=FAR_CANCELLED; goto cleanup; }
+        int kind;size_t len;
+        result=(FARResult)classify(&m,name,&kind,&len);
+        if (result!=FAR_OK) goto cleanup;
+        if (strncmp(name,"Payload/",8)) continue;
+        if (len==8) { if(kind!=S_IFDIR){result=FAR_INVALID_ARCHIVE;goto cleanup;} continue; }
+        char *app=name+8, *slash=strchr(app,'/');
+        size_t appLen=slash?(size_t)(slash-app):strlen(app);
+        if (appLen<5 || memcmp(app+appLen-4,".app",4) || (!slash&&kind!=S_IFDIR)) {result=FAR_NO_APP;goto cleanup;}
+        if (!rootApp[0]) { memcpy(rootApp,app,appLen);rootApp[appLen]=0; }
+        if (strlen(rootApp)!=appLen || memcmp(rootApp,app,appLen)) {result=FAR_NO_APP;goto cleanup;}
+        if (slash && !strcmp(slash+1,"Info.plist") && kind==S_IFREG) haveInfo=1;
+        if (m.uncompressed_size>(uint64_t)INT64_MAX-total) {result=FAR_LIMIT;goto cleanup;}
+        total+=m.uncompressed_size;
+        /* Tiny entries can consume a block plus directory metadata even when
+           their declared logical size is zero. Physical reservations are
+           conservative; the filesystem still has the final say. */
+        uint64_t blocks = (m.uncompressed_size + 4095u) / 4096u;
+        uint64_t memberEstimate = blocks * 4096u + 512u;
+        if (diskEstimate > UINT64_MAX - memberEstimate) { result=FAR_LIMIT; goto cleanup; }
+        diskEstimate += memberEstimate;
+        if (maxBytes && total>maxBytes) {result=FAR_LIMIT;goto cleanup;}
+        assign(m.uncompressed_size,entries,load);
     }
-    result = (done == total) ? FAR_OK : FAR_INTEGRITY;
+    if (rc!=UNZ_END_OF_LIST_OF_FILE || entries!=global.number_entry) {result=FAR_INVALID_ARCHIVE;goto cleanup;}
+    if (!haveInfo || !total) {result=FAR_NO_APP;goto cleanup;}
+    uint64_t freeBytes;
+    if (!remaining_space(root,&freeBytes)) {result=FAR_IO;goto cleanup;}
+    if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) {result=FAR_DISK_SPACE;goto cleanup;}
+    pool.total=total;
+    if (progress && progress(context,0,total)) {result=FAR_CANCELLED;goto cleanup;}
+    /* Single large DEFLATE streams are necessarily serial. Small imports and
+       archives with one dominant member avoid paying for a second reader. */
+    unsigned desired=(maxWorkers!=1 && total>=(16u<<20) && load[0]>=(4u<<20) && load[1]>=(4u<<20))?2u:1u;
+    unsigned granted=acquire_workers(desired,&pool);
+    if (!granted) {result=FAR_CANCELLED;goto cleanup;}
+    struct FARLane lanes[2]={{&pool,zip,0,entries},{&pool,NULL,1,entries}};
+    pthread_t thread;
+    int started=0;
+    pool.width=granted;
+    if(granted==2){
+        lanes[1].zip=open_source(source);
+        if(lanes[1].zip) started=pthread_create(&thread,NULL,inflate_members,&lanes[1])==0;
+        if(!started) pool.width=1;
+    }
+    inflate_members(&lanes[0]);
+    if(started) pthread_join(thread,NULL);
+    if(lanes[1].zip) unzClose(lanes[1].zip);
+    release_workers(granted);
+    result=pool.error;
+    struct stat end;
+    if(result==FAR_OK && (pool.done!=total || stat(source,&end) || !unchanged(st,end))) result=FAR_INTEGRITY;
+    if(stats){stats->workerCount=pool.width;stats->workerBytes[0]=pool.bytes[0];stats->workerBytes[1]=pool.bytes[1];}
 cleanup:
-    free(buf);
-    unzClose(zip);
-    close(root);
-    return result;
+    pthread_mutex_destroy(&pool.lock);unzClose(zip);close(root);return result;
+}
+FARResult FARExtractIPA(const char *source,const char *workspace,uint64_t maxBytes,uint64_t reserveBytes,
+                        FARProgress progress,void *context){
+    return FARExtractIPAWithOptions(source,workspace,maxBytes,reserveBytes,2,NULL,progress,context);
 }
 
 #include "../../../ThirdPartyNotices/ArchiveIOMiniZip/zip.h"
@@ -322,7 +433,7 @@ static FARResult visit(struct Writer *w, int parent, const char *leaf, const cha
 
     FARResult r = FAR_OK;
     int fd = -1;
-    if (!isLink) {
+    if (isDir || (!isLink && w->zip)) {
         fd = openat(parent, leaf, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | (isDir ? O_DIRECTORY : 0));
         if (fd < 0) return sys_error();
         struct stat opened;
@@ -408,6 +519,8 @@ static FARResult visit(struct Writer *w, int parent, const char *leaf, const cha
             free(child);
             if (r != FAR_OK) break;
         }
+        struct stat endDir;
+        if (r == FAR_OK && (fstat(dirfd(dir), &endDir) || !unchanged(*st, endDir))) r = FAR_INTEGRITY;
         closedir(dir);
     }
 finish:
@@ -463,6 +576,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     if (w.outputDir < 0) { close(root); return FAR_IO; }
     FARResult r = FAR_IO;
     int created = 0;
+    unsigned leased = 0;
     if (fstatat(w.outputDir, base+1, &info, AT_SYMLINK_NOFOLLOW) == 0 || errno != ENOENT) goto cleanup_write;
     if (!outside_bundle(w.outputDir, &st)) { r = FAR_INVALID_PATH; goto cleanup_write; }
     /* Use "." under the pinned app descriptor, never reopen an absolute app
@@ -475,6 +589,9 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     r = room(&w, compression == 0 ? w.total + w.meta : 0);
     if (r != FAR_OK) goto cleanup_write;
     if (progress && progress(context, 0, w.total)) { r = FAR_CANCELLED; goto cleanup_write; }
+    struct FARPool gate = {.progress=progress,.context=context,.total=w.total};
+    leased = acquire_workers(1,&gate);
+    if (!leased) { r = FAR_CANCELLED; goto cleanup_write; }
     w.buffer = malloc(FAR_BLOCK);
     if (!w.buffer) { r = FAR_IO; goto cleanup_write; }
     int k = snprintf(part, sizeof(part), "%s/.feather-ipa-XXXXXX", destDir);
@@ -490,6 +607,7 @@ FARResult FARWriteIPA(const char *app, const char *dest, int32_t compression,
     if (r == FAR_OK && (w.total != w.done || w.scannedCount != w.entries)) r = FAR_INTEGRITY;
     if (r == FAR_OK && link(part,dest)) r = sys_error(); /* no-clobber publication */
 cleanup_write:
+    if (leased) release_workers(leased);
     if (created) unlink(part);
     free(w.buffer);
     close(w.outputDir);

@@ -31,6 +31,13 @@ typedef enum {
 FARResult FARExtractIPA(const char *source, const char *workspace, uint64_t maxBytes,
                         uint64_t reserveBytes, FARProgress progress, void *context);
 
+typedef struct { unsigned workerCount; uint64_t workerBytes[2]; } FARExtractionStats;
+/* maxWorkers=1 forces serial operation; otherwise cap at two concurrent
+   readers process-wide. No individual DEFLATE stream is split. */
+FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
+                                   uint64_t reserveBytes, unsigned maxWorkers, FARExtractionStats *stats,
+                                   FARProgress progress, void *context);
+
 /* Write Payload/<app basename> from the source tree without staging a copy.
    Publishes only a complete ZIP by no-clobber hardlink on the destination
    volume; use private, writable staging on the device. Compression: -1,0..9. */

@@ -79,15 +79,27 @@ run('extract',fixture('missing',[(root+'data',b'abc')]),within('no-plist'),expec
 # only a few KiB are physically allocated in the sparse file.
 offset=work/'sparse-offset.ipa'
 with offset.open('wb') as h:
-    h.seek((1<<32)+12345)
+    h.seek(((32<<30) if os.getenv('FEATHER_LARGE_TEST')=='1' else (1<<32))+12345)
     with zipfile.ZipFile(h,'w',allowZip64=True) as z:
         add(z,root+'Info.plist',info);add(z,root+'marker',b'zip64-offset-ok')
     size=h.tell()
 assert size>2**32
+print(f'Sparse source ZIP logical bytes: {size}; allocated bytes: {offset.stat().st_blocks*512}')
 w3=within('offset-output');run('extract',offset,w3)
 assert (w3/root/'marker').read_bytes()==b'zip64-offset-ok'
 print('PASS: native read/write, permissions, in-bundle link, byte preservation, no-clobber, read-only source, cancellation, real ZIP64 source offset and safety checks')
 if os.getenv('FEATHER_LARGE_TEST')=='1':
+    from large_boundary import check as check_30_gib
+    check_30_gib(work,run,info)
+    # More than UINT16_MAX central-directory records (only Payload is written).
+    countZip=work/'many-records.ipa'
+    with zipfile.ZipFile(countZip,'w',allowZip64=True) as z:
+        add(z,root+'Info.plist',info)
+        for i in range(65536):
+            add(z,f'metadata/{i:06d}',b'',algo=zipfile.ZIP_STORED)
+    counted=within('many-records'); run('extract',countZip,counted)
+    assert (counted/root/'Info.plist').read_bytes()==info and not (counted/'metadata').exists()
+    print('PASS: 65,537 real central-directory records, only Payload materialized')
     large=app/'large.dat'; logical=(1<<32)+65537
     with large.open('wb') as h:
         h.write(b'first!');h.seek(2**32-2);h.write(b'ABI64!');h.seek(logical-1);h.write(b'Z')
@@ -98,4 +110,49 @@ if os.getenv('FEATHER_LARGE_TEST')=='1':
     t=time.monotonic();rd=run('extract',zipped,out);readSeconds=time.monotonic()-t
     same=out/root/'large.dat'; assert same.stat().st_size==logical and digest(same)==largeHash
     assert wr['total']>2**32 and rd['total']==wr['total'] and wr['peak_rss_kib']<131072 and rd['peak_rss_kib']<131072
-    print(json.dumps({'fixture':'large_sparse_zip64_roundtrip','logical_file_bytes':logical,'zip_bytes':zipped.stat().st_size,'write_seconds':round(writeSeconds,3),'read_seconds':round(readSeconds,3),'write_rss_kib':wr['peak_rss_kib'],'read_rss_kib':rd['peak_rss_kib'],'physically_allocated_output_bytes':same.stat().st_blocks*512,'uncompressed_sha256':largeHash},sort_keys=True))
+    print(json.dumps({'fixture':'large_sparse_zip64_roundtrip','logical_file_bytes':logical,'zip_bytes':zipped.stat().st_size,'write_seconds':round(writeSeconds,3),'read_seconds':round(readSeconds,3),'write_image_peak_kib':wr['image_peak_kib'],'read_image_peak_kib':rd['image_peak_kib'],'write_rss_kib':wr['peak_rss_kib'],'read_rss_kib':rd['peak_rss_kib'],'physically_allocated_output_bytes':same.stat().st_blocks*512,'uncompressed_sha256':largeHash},sort_keys=True))
+# Two genuine independently inflated member streams with one publisher for
+# logical progress. Each file hash is verified, not just total byte counts.
+import random, statistics, platform
+mixed = work/'mixed.ipa'
+exp={}
+rng = random.Random(1856)
+n = max(18,min(512,int(os.getenv('FEATHER_BENCH_MEMBERS','72')))) if os.getenv('FEATHER_BENCHMARK')=='1' else 18
+with zipfile.ZipFile(mixed,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=4) as z:
+    z.writestr(root+'Info.plist',info)
+    for i in range(n):
+        # Incompressible entropy, tiled textures and strongly compressible
+        # synthetic structured patterns. No real third-party game material.
+        if i%3==0: data=rng.randbytes(1<<20)
+        elif i%3==1: data=rng.randbytes(1<<14)*64
+        else: data=(b'Feather portable benchmark '+i.to_bytes(2,'little'))*((1<<20)//29)
+        key=root+f'group{i%4}/asset-{i:03d}.bin'
+        z.writestr(key,data);exp[key]=hashlib.sha256(data).hexdigest()
+samples={1:[],2:[]}
+widths=(1,2,2,1,1,2,2,1) if os.getenv('FEATHER_BENCHMARK')=='1' else (1,2)
+for k,width in enumerate(widths):
+    dest=within(f'mix-run-{k}')
+    start=time.monotonic()
+    record=run('extract',mixed,dest,env={'FEATHER_TEST_WORKERS':str(width)})
+    elapsed=time.monotonic()-start
+    assert record['workers']==width and record['lane0_bytes']>0
+    assert (record['lane1_bytes']>0)==(width==2) and record['lane0_bytes']+record['lane1_bytes']==record['done']
+    for name,h in exp.items(): assert digest(dest/name)==h
+    samples[width].append({'wall_seconds':round(elapsed,6),'cpu_seconds':record['cpu_seconds'],
+                           'rss_kib':record['peak_rss_kib'],'image_peak_kib':record['image_peak_kib'],'lane_bytes':[record['lane0_bytes'],record['lane1_bytes']]})
+    shutil.rmtree(dest)
+assert run('extract',mixed,within('cancel-parallel'),env={'FEATHER_CANCEL_AFTER_BYTES':'2000000'},expected=8)['workers']==2
+print(json.dumps({'fixture':'mixed-synthetic-members','member_count':n+1,'zip_bytes':mixed.stat().st_size,'logical_bytes':record['done'],
+                  'platform':platform.system()+' '+platform.machine(),'serial':samples[1],'parallel':samples[2],
+                  'median_wall_ratio_serial_over_parallel':round(statistics.median(s['wall_seconds'] for s in samples[1])/statistics.median(s['wall_seconds'] for s in samples[2]),3)},sort_keys=True))
+
+# Four concurrent API callers in one process share the two-slot native gate.
+# Three finish with verified data; one cancels without poisoning the others.
+if os.getenv('FEATHER_BENCHMARK')!='1':
+    outputs=[within('multi-'+str(i)) for i in range(4)]
+    p=subprocess.run([runner,'concurrent',mixed,*outputs],capture_output=True,text=True,timeout=90,check=True)
+    assert json.loads(p.stdout)=={'complete':3,'cancelled':1}
+    for i,d in enumerate(outputs):
+        if i!=2:
+            for name,h in exp.items(): assert digest(d/name)==h
+    print('PASS: four same-process import callers, three complete and one cancelled')

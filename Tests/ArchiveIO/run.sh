@@ -18,8 +18,18 @@ for name in ['unzip.h','ioapi.h','zip.h']:
     if (dep/'include'/name).read_bytes()!=(root/'ThirdPartyNotices/ArchiveIOMiniZip'/name).read_bytes(): raise SystemExit('Mismatched declarations: '+name)
 PY
 cc -std=gnu11 -Wall -Wextra -Werror -O2 -c "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.c" -o "$work/feather.o"
-cc -std=gnu11 -O2 -I"$MINIZIP_DIR/include" -I"$root/Feather/Utilities/ArchiveIO" \
-  "$root/Tests/ArchiveIO/runner.c" "$work/feather.o" \
-  "$MINIZIP_DIR/ioapi.c" "$MINIZIP_DIR/unzip.c" "$MINIZIP_DIR/zip.c" -lz -o "$work/runner"
-python3 "$root/Tests/ArchiveIO/fixtures.py" "$work/runner" "$work"
+for unit in ioapi unzip zip; do
+  cc -std=gnu11 -O2 -I"$MINIZIP_DIR/include" -c "$MINIZIP_DIR/$unit.c" -o "$work/$unit.o"
+done
+cc -std=gnu11 -O2 -I"$root/Feather/Utilities/ArchiveIO" \
+  "$root/Tests/ArchiveIO/runner.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/runner"
+if command -v swiftc >/dev/null 2>&1; then
+  swift_target=""
+  if [ "$(uname -s)" = Darwin ]; then swift_target="-target $(uname -m)-apple-macosx13.0"; fi
+  swiftc $swift_target -module-cache-path "$work/module-cache" -swift-version 5 -parse-as-library -O -import-objc-header "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.h" \
+    "$root/Feather/Utilities/ArchiveIO/FeatherArchiveIO.swift" "$root/Tests/ArchiveIO/SwiftSmoke.swift" \
+    "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -lz -o "$work/swift-smoke"
+  "$work/swift-smoke" "$work/swift-fixture"
+fi
+python3 -B "$root/Tests/ArchiveIO/fixtures.py" "$work/runner" "$work"
 if [ -n "${FEATHER_EXTRACTOR_OUT:-}" ]; then cp "$work/runner" "$FEATHER_EXTRACTOR_OUT"; fi

@@ -25,7 +25,7 @@ enum FeatherArchiveIO {
 			lock.unlock()
 		}
 
-		// The C transfer calls this on one worker thread. Cancellation can come
+		// The transfer serializes callbacks, even with two reader threads. Cancellation can come
 		// from a different one. Do not enqueue a main-queue update for every chunk.
 		func tick(_ done: UInt64, _ total: UInt64) -> Int32 {
 			lock.lock()
@@ -66,35 +66,82 @@ enum FeatherArchiveIO {
 					  userInfo: [NSLocalizedDescriptionKey: message])
 	}
 
+	// Use independent native zlib streams for separate members. Do not
+	// attempt to split a single DEFLATE stream or wake a GPU for serial I/O.
+	private static var readerWidth: UInt32 {
+		let info = ProcessInfo.processInfo
+		guard info.activeProcessorCount >= 2 else { return 1 }
+		#if canImport(Darwin)
+		guard !info.isLowPowerModeEnabled else { return 1 }
+		switch info.thermalState {
+		case .nominal, .fair: return 2
+		default: return 1
+		}
+		#else
+		return 2
+		#endif
+	}
+
+	private final class ReadAccess: @unchecked Sendable {
+		#if canImport(Darwin)
+		private let coordinator = NSFileCoordinator(filePresenter: nil)
+		func cancel() { coordinator.cancel() }
+
+		func read(_ source: URL, _ body: @escaping @Sendable (URL) -> FARResult) throws -> FARResult {
+			let accessed = source.startAccessingSecurityScopedResource()
+			defer { if accessed { source.stopAccessingSecurityScopedResource() } }
+			var coordinationError: NSError?
+			var result = FAR_IO
+			// File providers may redirect or materialize the selected URL: keep
+			// both its access scope and the coordinated accessor live for all I/O.
+			coordinator.coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { readable in
+				result = body(readable)
+			}
+			if let coordinationError { throw coordinationError }
+			return result
+		}
+		#else
+		// Portable tests use ordinary local files; NSFileCoordinator and
+		// security-scoped URLs are exercised only in the Apple build.
+		func cancel() {}
+		func read(_ source: URL, _ body: @escaping @Sendable (URL) -> FARResult) throws -> FARResult {
+			body(source)
+		}
+		#endif
+	}
+
+	private static func run(
+		_ source: URL, progress: @escaping ProgressUpdate,
+		isCancelled: @escaping CancellationCheck,
+		operation: @escaping @Sendable (URL, Transfer) -> FARResult
+	) async throws {
+		let transfer = Transfer(progress, isCancelled)
+		let access = ReadAccess()
+		try await withTaskCancellationHandler {
+			try await Task.detached(priority: .userInitiated) {
+				let result = try access.read(source) { readable in
+					withExtendedLifetime(transfer) { operation(readable, transfer) }
+				}
+				try check(result)
+			}.value
+		} onCancel: {
+			transfer.cancel()
+			access.cancel()
+		}
+	}
+
 	static func extractIPA(
 		at source: URL, to staging: URL,
 		progress: @escaping ProgressUpdate = { _, _ in },
 		isCancelled: @escaping CancellationCheck = { false }
 	) async throws {
-		let transfer = Transfer(progress, isCancelled)
-		let coordinator = NSFileCoordinator(filePresenter: nil)
-		try await withTaskCancellationHandler {
-			try await Task.detached(priority: .userInitiated) {
-				let accessed = source.startAccessingSecurityScopedResource()
-				defer { if accessed { source.stopAccessingSecurityScopedResource() } }
-				var coordinationError: NSError?
-				var result = FAR_IO
-				// File providers can materialize or redirect the selected URL.
-				// Only read the URL supplied by this accessor while it is valid.
-				coordinator.coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { readable in
-					result = readable.withUnsafeFileSystemRepresentation { input in
-						staging.withUnsafeFileSystemRepresentation { output in
-							FARExtractIPA(input, output, 0, 64 * 1024 * 1024,
-										  callback, Unmanaged.passUnretained(transfer).toOpaque())
-						}
-					}
+		try await run(source, progress: progress, isCancelled: isCancelled) { readable, transfer in
+			readable.withUnsafeFileSystemRepresentation { input in
+				staging.withUnsafeFileSystemRepresentation { output in
+					FARExtractIPAWithOptions(input, output, 0, 64 * 1024 * 1024,
+											readerWidth, nil, callback, Unmanaged.passUnretained(transfer).toOpaque())
 				}
-				if let coordinationError { throw coordinationError }
-				try check(result)
-			}.value
-		} onCancel: {
-			transfer.cancel()
-			coordinator.cancel()
+			}
 		}
 	}
 
@@ -104,28 +151,13 @@ enum FeatherArchiveIO {
 		isCancelled: @escaping CancellationCheck = { false }
 	) async throws {
 		guard (-1...9).contains(compression) else { try check(FAR_UNSUPPORTED); return }
-		let transfer = Transfer(progress, isCancelled)
-		let coordinator = NSFileCoordinator(filePresenter: nil)
-		try await withTaskCancellationHandler {
-			try await Task.detached(priority: .userInitiated) {
-				let accessed = app.startAccessingSecurityScopedResource()
-				defer { if accessed { app.stopAccessingSecurityScopedResource() } }
-				var coordinationError: NSError?
-				var result = FAR_IO
-				coordinator.coordinate(readingItemAt: app, options: .withoutChanges, error: &coordinationError) { readable in
-					result = readable.withUnsafeFileSystemRepresentation { input in
-						destination.withUnsafeFileSystemRepresentation { output in
-							FARWriteIPA(input, output, Int32(compression), 64 * 1024 * 1024,
-										callback, Unmanaged.passUnretained(transfer).toOpaque())
-						}
-					}
+		try await run(app, progress: progress, isCancelled: isCancelled) { readable, transfer in
+			readable.withUnsafeFileSystemRepresentation { input in
+				destination.withUnsafeFileSystemRepresentation { output in
+					FARWriteIPA(input, output, Int32(compression), 64 * 1024 * 1024,
+								callback, Unmanaged.passUnretained(transfer).toOpaque())
 				}
-				if let coordinationError { throw coordinationError }
-				try check(result)
-			}.value
-		} onCancel: {
-			transfer.cancel()
-			coordinator.cancel()
+			}
 		}
 	}
 }
