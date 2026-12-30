@@ -164,4 +164,3 @@ class Snapshots(unittest.TestCase):
         self.assertEqual(os.getxattr(p,'user.snap.fixture'),b'test')
         self.assertFalse((self.db/self.v).exists())
 if __name__=='__main__': unittest.main(verbosity=2)
-
