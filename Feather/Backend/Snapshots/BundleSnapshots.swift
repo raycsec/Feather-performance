@@ -1,15 +1,28 @@
 import Foundation
 
+enum BundleSnapshotEncodingPolicy: Int, CaseIterable, Sendable {
+    case speed = 0, balanced = 1, compact = 2
+    static let defaultsKey = "FeatherSnapshotEncodingPolicy-v1"
+    static var current: Self {
+        guard let value = UserDefaults.standard.object(forKey: defaultsKey) as? NSNumber,
+              let policy = Self(rawValue: value.intValue) else { return .balanced }
+        return policy
+    }
+}
+
 struct BundleStorageSummary: Sendable {
     let logicalBytes: UInt64
     /// Historical payload newly inserted when this version committed (not physical exclusive size).
     let newPayloadBytes: UInt64?
+    let newStoredBytes: UInt64?
 }
 
 struct BundleSnapshotStats: Sendable {
     let logicalBytes: UInt64
     /// New uncompressed object payload, excluding filesystem rounding and metadata.
     let newPayloadBytes: UInt64
+    /// Actual representation lengths added in this commit, not allocated blocks.
+    let newStoredBytes: UInt64
     let entries: UInt64
     let manifestBytes: UInt64
     let manifestSHA256: String
@@ -63,10 +76,10 @@ struct BundleSnapshots: Sendable {
         let job = Task.detached(priority: .utility) {
             let rows = SummaryCollector()
             let rc = withExtendedLifetime(rows) {
-                fs_snapshot_versions(store.path, { ctx, id, logical, added, known in
+                fs_snapshot_versions(store.path, { ctx, id, logical, added, known, stored in
                     guard let ctx, let id, let key = UUID(uuidString: String(cString: id)) else { return EINVAL }
                     Unmanaged<SummaryCollector>.fromOpaque(ctx).takeUnretainedValue().rows[key] =
-                        BundleStorageSummary(logicalBytes: logical, newPayloadBytes: known != 0 ? added : nil)
+                        BundleStorageSummary(logicalBytes: logical, newPayloadBytes: known != 0 ? added : nil, newStoredBytes: known != 0 ? stored : nil)
                     return 0
                 }, { _ in Task.isCancelled ? 1 : 0 }, Unmanaged.passUnretained(rows).toOpaque())
             }
@@ -95,20 +108,33 @@ struct BundleSnapshots: Sendable {
                 try FileManager.default.createDirectory(at: store.deletingLastPathComponent(), withIntermediateDirectories: true)
             }
             var value = FSSnapshotStats()
+            let check: @convention(c) (UnsafeMutableRawPointer?) -> Int32 = { pointer in
+                guard let pointer else { return 1 }
+                return Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().stopped ? 1 : 0
+            }
+            let notify: @convention(c) (UnsafeMutableRawPointer?, Int64, Int64) -> Void = { pointer, done, total in
+                guard let pointer else { return }
+                Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().progress(done, total)
+            }
             let rc = withExtendedLifetime(probe) {
-                fs_snapshot(op, store.path, version?.uuidString.lowercased(), path?.path, { pointer in
-                    guard let pointer else { return 1 }
-                    return Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().stopped ? 1 : 0
-                }, { pointer, done, total in
-                    guard let pointer else { return }
-                    Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().progress(done, total)
-                }, Unmanaged.passUnretained(probe).toOpaque(), &value)
+                let ctx = Unmanaged.passUnretained(probe).toOpaque()
+                if op == FS_CAPTURE {
+                    var encode = Int32(BundleSnapshotEncodingPolicy.current.rawValue)
+                    #if os(iOS) || os(macOS)
+                    let process = ProcessInfo.processInfo
+                    if process.isLowPowerModeEnabled || process.thermalState == .serious || process.thermalState == .critical { encode = 0 }
+                    #endif
+                    return fs_snapshot_capture_policy(store.path, version?.uuidString.lowercased(), path?.path,
+                                                      encode, check, notify, ctx, &value)
+                }
+                return fs_snapshot(op, store.path, version?.uuidString.lowercased(), path?.path,
+                                   check, notify, ctx, &value)
             }
             if rc == ECANCELED { throw CancellationError() }
             guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
             let sha = withUnsafeBytes(of: &value.manifest_sha256) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }
             let name = withUnsafeBytes(of: &value.app_name) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }
-            return BundleSnapshotStats(logicalBytes: value.logical_bytes, newPayloadBytes: value.new_payload_bytes,
+            return BundleSnapshotStats(logicalBytes: value.logical_bytes, newPayloadBytes: value.new_payload_bytes, newStoredBytes: value.new_stored_bytes,
                                        entries: value.entries, manifestBytes: value.manifest_bytes, manifestSHA256: sha, appName: name)
         }
         return try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { probe.stop() })

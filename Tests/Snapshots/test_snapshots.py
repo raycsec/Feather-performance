@@ -23,7 +23,7 @@ PROGRESS = C.CFUNCTYPE(None, P, C.c_int64, C.c_int64)
 CANCEL = C.CFUNCTYPE(C.c_int, P)
 class Stats(C.Structure):
     _fields_ = [(k, U) for k in ('logical_bytes','new_payload_bytes','entries','manifest_bytes')] + [
-        ('seal',C.c_char * 65),('app_name',C.c_char * 256)]
+        ('seal',C.c_char * 65),('app_name',C.c_char * 256),('new_stored_bytes',U)]
 def lib_at(path):
     lib = C.CDLL(str(path))
     lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,P,P,P,C.POINTER(Stats)]
@@ -91,6 +91,52 @@ class Snapshots(unittest.TestCase):
         self.runop(DELETE,v2)
         self.assertFalse(list((self.db/'objects').glob('*/*')))
         self.assertFalse(list((self.db/'hints').iterdir()))
+    def test_mixed_codec_and_legacy_raw_need_no_rewrites(self):
+        base=(b'captured original resource bytes.'*BLOCK)[:BLOCK]
+        p=self.app/'Text';p.write_bytes(base)
+        # Historical raw data has no reserved prefixes.
+        old=(b'FSOBCODE'+os.urandom(BLOCK-8));(self.app/'legacy').write_bytes(old)
+        raw_api=self.lib.fs_snapshot_capture_policy
+        raw_api.argtypes=[C.c_char_p,C.c_char_p,C.c_char_p,C.c_int,P,P,P,C.POINTER(Stats)]
+        rawdb=self.root/'old';rawv=new();oldstats=Stats()
+        self.assertEqual(raw_api(os.fsencode(rawdb),rawv.encode(),os.fsencode(self.app),0,None,None,None,C.byref(oldstats)),0)
+        self.assertEqual(oldstats.new_stored_bytes,2*BLOCK)
+        initial=self.capture()
+        self.assertEqual(initial.new_payload_bytes,2*BLOCK)
+        self.assertTrue(BLOCK<initial.new_stored_bytes<BLOCK+16000)
+        sha=hashlib.sha256(base).hexdigest();obj=self.db/'objects'/f'{int(sha[0],16):02x}'/sha
+        self.assertEqual(obj.read_bytes()[:8],b'FSOBCODE');ino=obj.stat().st_ino
+        nxt=new();again=self.capture(v=nxt);self.assertEqual((again.new_payload_bytes,again.new_stored_bytes),(0,0))
+        self.assertEqual(obj.stat().st_ino,ino)
+        v2=new();changed=b'!' + base[1:-1]+b'?';p.write_bytes(changed)
+        delta=self.capture(v=v2);self.assertEqual(delta.new_stored_bytes,2)
+        self.runop(DELETE,self.v);self.runop(DELETE,nxt);self.runop(RESTORE,v2,self.out)
+        self.assertEqual((self.out/self.app.name/'Text').read_bytes(),changed)
+        self.assertEqual((self.out/self.app.name/'legacy').read_bytes(),old)
+        # Old *uncompressed* representation stays independently readable.
+        self.assertEqual(call(self.lib,VALIDATE,rawdb,rawv).seal,oldstats.seal)
+        obj.chmod(0o600)
+        with obj.open('ab') as f:f.write(b'garbage beyond codec stream')
+        obj.chmod(0o400)
+        with self.assertRaises(OSError):self.runop(VALIDATE,v2)
+    @unittest.skipUnless(APPLE,'Apple codesign and Mach-O host only')
+    def test_real_generated_macho_signature_survives_independent_restore(self):
+        import plistlib
+        contents=self.app/'Contents';mac=contents/'MacOS';mac.mkdir(parents=True)
+        (contents/'Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier':'org.example.fixture',
+            'CFBundleExecutable':'demo','CFBundleName':'demo','CFBundleVersion':'1','CFBundlePackageType':'APPL'}))
+        src=self.root/'main.c';src.write_text('int main(void){return 0;}')
+        subprocess.run(['clang',str(src),'-o',str(mac/'demo')],check=True)
+        def verify(app):
+            subprocess.run(['codesign','--verify','--strict',str(app)],check=True)
+        proof={}
+        for ident,v in [('first',self.v),('second',new())]:
+            subprocess.run(['codesign','--force','--sign','-','--identifier','org.example.'+ident,str(self.app)],check=True)
+            verify(self.app);self.capture(v=v);proof[v]=files(self.app)
+        shutil.rmtree(self.app)
+        for v,expected in proof.items():
+            dest=self.out/v;dest.mkdir();self.runop(RESTORE,v,dest)
+            verify(dest/self.app.name);self.assertEqual(files(dest/self.app.name),expected)
     def test_dense_signature_literal_ranges(self):
         a=os.urandom(BLOCK);p=self.app/'App';p.write_bytes(a);self.capture()
         b=os.urandom(33)+a[33:-130000]+os.urandom(130000)
@@ -193,18 +239,24 @@ class Snapshots(unittest.TestCase):
         with self.assertRaises(OSError):self.runop(CAPTURE,self.v,self.app,progress=PROGRESS(progress))
         self.assertFalse((self.db/self.v).exists())
     def test_bounded_summary_seal_and_older_format(self):
-        visitor=C.CFUNCTYPE(C.c_int,P,C.c_char_p,U,U,C.c_int);rows={}
-        def visit(_,id,logical,added,known):
-            rows[id.decode()]=(logical,added,known);return 0
+        visitor=C.CFUNCTYPE(C.c_int,P,C.c_char_p,U,U,C.c_int,U);rows={}
+        def visit(_,id,logical,added,known,stored):
+            rows[id.decode()]=(logical,added,known,stored);return 0
         cb=visitor(visit);api=self.lib.fs_snapshot_versions
         api.argtypes=[C.c_char_p,visitor,P,P]
         (self.app/'x').write_bytes(b'123');self.capture()
         self.assertEqual(api(os.fsencode(self.db),cb,None,None),0)
-        self.assertEqual(rows[self.v],(3,3,1))
-        p=self.db/self.v/'summary';p.chmod(0o600);p.write_bytes(b'broken')
+        self.assertEqual(rows[self.v],(3,3,1,3))
+        p=self.db/self.v/'summary';p.chmod(0o600)
+        # v1 had no representation field; it was raw-only.
+        v1=b'FSSUM01'+bytes([0])+p.read_bytes()[8:40]
+        p.write_bytes(v1+hashlib.sha256(self.v.encode()+(self.db/self.v/'seal').read_bytes()+v1).digest())
+        self.assertEqual(api(os.fsencode(self.db),cb,None,None),0)
+        self.assertEqual(rows[self.v],(3,3,1,3))
+        p.write_bytes(b'broken')
         self.assertNotEqual(api(os.fsencode(self.db),cb,None,None),0)
         p.unlink();self.assertEqual(api(os.fsencode(self.db),cb,None,None),0)
-        self.assertEqual(rows[self.v],(3,0,0))
+        self.assertEqual(rows[self.v],(3,0,0,0))
     def test_reader_lease_blocks_delete(self):
         (self.app/'a').write_bytes(os.urandom(BLOCK+200));self.capture()
         first=threading.Event();release=threading.Event()

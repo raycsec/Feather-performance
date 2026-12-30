@@ -1,0 +1,19 @@
+{
+  "logical_bytes_per_version": 12884901888,
+  "first_payload_added": 1048576,
+  "second_payload_added": 26,
+  "manifest_bytes": [
+    688394,
+    688538
+  ],
+  "allocated_store_bytes_including_metadata": 2457600,
+  "source_allocated_bytes": 8192,
+  "peak_sampled_work_tree_allocated_bytes": 2465792,
+  "sample_period_ms": 25,
+  "capture_seconds": [
+    29.161,
+    26.839
+  ],
+  "validate_seconds": 15.047,
+  "process_maxrss_native_units": 21132
+}

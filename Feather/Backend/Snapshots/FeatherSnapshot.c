@@ -3,6 +3,8 @@
 #define _GNU_SOURCE
 #endif
 #include "FeatherSnapshot.h"
+#include "FSSnapshotCodec.h"
+#include "../../Utilities/ArchiveIO/FeatherMemoryBudget.h"
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -44,7 +46,7 @@ static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;
 static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
 typedef unsigned char Byte;
 typedef struct {
-    int root,objects,hints,stage,refs,added,err,op,shards[16]; Byte dirty[16]; struct stat cached;
+    int root,objects,hints,stage,refs,added,err,op,encode,shards[16]; Byte dirty[16]; struct stat cached;
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
@@ -127,7 +129,7 @@ static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
     struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
     if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
-    if(ok){Byte real[32];sha(p,*n,real);ok=!memcmp(real,key,32);}
+    if(ok){int code=fsc_unpack(p,*n,key,n,sha);if(code)ok=fail(j,code);}
     struct stat after;
     if(ok)ok=!fstat(fd,&after)&&same_marker(s,after);
     if(ok&&p==j->base){j->cached=after;memcpy(j->loaded,key,32);j->loaded_n=*n;}
@@ -144,11 +146,21 @@ static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
     struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW)){
         size_t len=0;return load_obj(j,key,j->base,&len)&&((len==n&&!memcmp(p,j->base,n))||fail(j,EBADMSG))&&reference(j,key,1);
     }
-    if(errno!=ENOENT||!room(j,dir,n+4096))return fail(j,errno);
-    int fd=openat(j->stage,"pending",WF,0600);if(fd<0)return fail(j,errno);
-    int ok=writen(fd,p,n)&&!fchmod(fd,0400)&&durable(fd);if(close(fd))ok=0;
+    if(errno!=ENOENT)return fail(j,errno);
+    Byte *encoded=NULL;size_t stored=n;int allow=j->encode;
+#if defined(__APPLE__) && TARGET_OS_IOS && !TARGET_OS_SIMULATOR
+    // Optional bounded encoder scratch (~one block plus zlib state) never
+    // takes priority over completion under memory pressure.
+    if(allow&&n>=FSC_MIN&&FMBAvailableBytes()<UINT64_C(64)*1024*1024)allow=0;
+#endif
+    if(allow==1&&!fsc_obvious_repeat(p,n))allow=0;
+    int packed=fsc_pack(p,n,key,allow!=0,&encoded,&stored);
+    if(packed&&allow==1&&stored*100>n*35){free(encoded);encoded=NULL;stored=n;packed=0;}
+    if(!room(j,dir,stored+4096)){free(encoded);return 0;}
+    int fd=openat(j->stage,"pending",WF,0600);if(fd<0){int e=errno;free(encoded);return fail(j,e);}
+    int ok=writen(fd,packed?encoded:p,stored)&&!fchmod(fd,0400)&&durable(fd);free(encoded);if(close(fd))ok=0;
     if(!ok||linkat(j->stage,"pending",j->added,name,0)||rename_excl(j->stage,"pending",dir,name))return fail(j,errno);
-    j->dirty[key[0]>>4]=1;j->s->new_payload_bytes+=n;return reference(j,key,1);
+    j->dirty[key[0]>>4]=1;j->s->new_payload_bytes+=n;j->s->new_stored_bytes+=stored;return reference(j,key,1);
 }
 // A manifest is an endian-stable length-bounded stream, not a serialized struct.
 static int raw(Job *j,void *p,size_t n){if(j->err)return 0;

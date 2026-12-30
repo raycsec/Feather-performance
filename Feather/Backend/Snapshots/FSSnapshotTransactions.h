@@ -37,12 +37,12 @@ static int reap_stage(Job *j){
 }
 static uint64_t lo64(const Byte *b){uint64_t v=0;for(int i=7;i>=0;i--)v=(v<<8)|b[i];return v;}
 static void pack64(Byte *p,uint64_t n){for(int i=0;i<8;i++)p[i]=(Byte)(n>>(8*i));}
-static void summary_digest(const char *uuid,const Byte seal[32],Byte b[72],Byte out[32]){
-    Hash h;hinit(&h);hadd(&h,uuid,36);hadd(&h,seal,32);hadd(&h,b,40);hend(&h,out);
+static void summary_digest(const char *uuid,const Byte seal[32],const Byte *b,size_t len,Byte out[32]){
+    Hash h;hinit(&h);hadd(&h,uuid,36);hadd(&h,seal,32);hadd(&h,b,len);hend(&h,out);
 }
 static int write_summary(Job *j,const char *uuid,const Byte seal[32]){
-    Byte b[72]={0};memcpy(b,"FSSUM01",8);pack64(b+8,j->s->logical_bytes);pack64(b+16,j->s->new_payload_bytes);
-    pack64(b+24,j->s->entries);pack64(b+32,j->s->manifest_bytes);summary_digest(uuid,seal,b,b+40);
+    Byte b[80]={0};memcpy(b,"FSSUM02",8);pack64(b+8,j->s->logical_bytes);pack64(b+16,j->s->new_payload_bytes);
+    pack64(b+24,j->s->entries);pack64(b+32,j->s->manifest_bytes);pack64(b+40,j->s->new_stored_bytes);summary_digest(uuid,seal,b,48,b+48);
     int fd=openat(j->stage,"summary",WF,0400);if(fd<0)return fail(j,errno);
     int ok=writen(fd,b,sizeof(b))&&durable(fd);if(close(fd))ok=0;return ok||fail(j,errno);
 }
@@ -53,6 +53,14 @@ static int capture(Job *j,const char *path,const char *uuid){
     struct stat s;if(!fstatat(j->root,uuid,&s,AT_SYMLINK_NOFOLLOW)||errno!=ENOENT){close(parent);return fail(j,EEXIST);}
     int app=openat(parent,last,DF);if(app<0){close(parent);return fail(j,errno);}
     int ok=estimate(j,app,&j->total,0)&&room(j,j->root,4096);close(app);
+    if(ok&&j->encode==1){
+        struct statvfs fs;if(fstatvfs(j->root,&fs))ok=fail(j,errno);
+        else{uint64_t u=fs.f_frsize?fs.f_frsize:fs.f_bsize;
+            // Low actual volume headroom, or insufficient blocks for a fully
+            // unique source plus reserve; speed mode (0) never gets promoted.
+            if(u&&(fs.f_bavail<fs.f_blocks/10||(j->total+RESERVE+u-1)/u>fs.f_bavail))j->encode=2;
+        }
+    }
     if(ok&&(mkdirat(j->root,".stage",0700)||(j->stage=openat(j->root,".stage",DF))<0||
         (j->refs=mk(j->stage,"refs"))<0||(j->added=mk(j->stage,"added"))<0))ok=fail(j,errno);
     if(ok){int m=openat(j->stage,"manifest",WF,0600);ok=m<0?fail(j,errno):begin_stream(j,m,uuid);}
@@ -118,7 +126,7 @@ static int sweep(Job *j){
         }if(d)closedir(d);}
     j->op=op;return ok&&!j->err;
 }
-static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,
+static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,int allow_encode,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(!s||!store||op<FS_CAPTURE||op>FS_STREAM||(op!=FS_GC&&!uuid_ok(uuid)))return EINVAL;
     memset(s,0,sizeof(*s));
@@ -133,7 +141,7 @@ static int operate(int op,const char *store,const char *uuid,const char *path,co
     int root=open(store,DF);if(root<0)return errno;
     if(op==FS_EXISTS){struct stat st;int rc=fstatat(root,uuid,&st,AT_SYMLINK_NOFOLLOW)?errno:S_ISDIR(st.st_mode)?0:EBADMSG;close(root);return rc;}
     Job *j=calloc(1,sizeof(*j));if(!j){close(root);return ENOMEM;}memset(j->shards,-1,sizeof(j->shards));
-    j->s=s;j->root=root;j->stage=j->added=j->refs=j->objects=j->hints=-1;j->op=op;j->sink=sink;j->cancel=cancelled;j->progress=progress;j->ctx=ctx;
+    j->s=s;j->root=root;j->stage=j->added=j->refs=j->objects=j->hints=-1;j->op=op;j->sink=sink;j->encode=allow_encode;j->cancel=cancelled;j->progress=progress;j->ctx=ctx;
     int writer=op==FS_CAPTURE||op==FS_DELETE||op==FS_GC,lock=writer?LOCK_EX:LOCK_SH;
     while(running(j)&&flock(root,lock|LOCK_NB)){
         if(errno!=EWOULDBLOCK&&errno!=EAGAIN&&errno!=EINTR){fail(j,errno);break;}
@@ -156,27 +164,34 @@ static int operate(int op,const char *store,const char *uuid,const char *path,co
 int fs_snapshot(int op,const char *store,const char *uuid,const char *path,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(op==FS_STREAM)return EINVAL;
-    return operate(op,store,uuid,path,NULL,cancelled,progress,ctx,s);
+    return operate(op,store,uuid,path,NULL,1,cancelled,progress,ctx,s);
+}
+int fs_snapshot_capture_policy(const char *store,const char *uuid,const char *path,int allow_encode,
+        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
+    if(allow_encode<0||allow_encode>2)return EINVAL;
+    return operate(FS_CAPTURE,store,uuid,path,NULL,allow_encode,cancelled,progress,ctx,s);
 }
 int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *sink,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(!sink||!sink->entry||!sink->bytes||!sink->end_file)return EINVAL;
-    return operate(FS_STREAM,store,uuid,NULL,sink,cancelled,progress,ctx,s);
+    return operate(FS_STREAM,store,uuid,NULL,sink,0,cancelled,progress,ctx,s);
 }
 
 static int read_summary(int v,const char *uuid,FSSummaryVisit visit,void *ctx){
-    Byte header[52],seal[32],summary[72],hash[32];struct stat st;
+    Byte header[52],seal[32],summary[80],hash[32];struct stat st;
     int m=openat(v,"manifest",RF);if(m<0)return errno;
     int ok=!fstat(m,&st)&&S_ISREG(st.st_mode)&&readn(m,header,sizeof(header))&&!memcmp(header,"FSOBJ01",8)&&!memcmp(header+8,uuid,36);
     close(m);if(!ok)return EBADMSG;
     uint64_t logical=lo64(header+44),manifest=(uint64_t)st.st_size;if(logical>INT64_MAX)return EBADMSG;
     int s=openat(v,"seal",RF);if(s<0)return errno;
     ok=!fstat(s,&st)&&S_ISREG(st.st_mode)&&st.st_size==32&&readn(s,seal,32);close(s);if(!ok)return EBADMSG;
-    int fd=openat(v,"summary",RF);if(fd<0)return errno==ENOENT?visit(ctx,uuid,logical,0,0):errno;
-    ok=!fstat(fd,&st)&&S_ISREG(st.st_mode)&&st.st_size==72&&readn(fd,summary,72);close(fd);if(!ok)return EBADMSG;
-    summary_digest(uuid,seal,summary,hash);
-    if(memcmp(summary,"FSSUM01",8)||memcmp(hash,summary+40,32)||lo64(summary+8)!=logical||lo64(summary+32)!=manifest)return EBADMSG;
-    return visit(ctx,uuid,logical,lo64(summary+16),1);
+    int fd=openat(v,"summary",RF);if(fd<0)return errno==ENOENT?visit(ctx,uuid,logical,0,0,0):errno;
+    ok=!fstat(fd,&st)&&S_ISREG(st.st_mode)&&(st.st_size==72||st.st_size==80)&&readn(fd,summary,(size_t)st.st_size);
+    close(fd);if(!ok)return EBADMSG;
+    size_t payload=(size_t)st.st_size-32;summary_digest(uuid,seal,summary,payload,hash);
+    if(memcmp(summary,payload==40?"FSSUM01":"FSSUM02",8)||memcmp(hash,summary+payload,32)||lo64(summary+8)!=logical||lo64(summary+32)!=manifest)return EBADMSG;
+    uint64_t added=lo64(summary+16),stored=payload==40?added:lo64(summary+40);
+    return stored<=added?visit(ctx,uuid,logical,added,1,stored):EBADMSG;
 }
 int fs_snapshot_versions(const char *store,FSSummaryVisit visit,int (*cancelled)(void *),void *ctx){
     if(!store||!visit)return EINVAL;

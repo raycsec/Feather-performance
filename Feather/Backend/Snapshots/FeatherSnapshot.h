@@ -8,6 +8,7 @@ extern "C" {
 typedef struct {
     uint64_t logical_bytes, new_payload_bytes, entries, manifest_bytes;
     char manifest_sha256[65], app_name[256];
+    uint64_t new_stored_bytes; /* actual representation bytes, excluding allocation rounding */
 } FSSnapshotStats;
 enum { FS_CAPTURE=1, FS_RESTORE, FS_VALIDATE, FS_DELETE, FS_GC, FS_EXISTS, FS_STREAM };
 /* Positive errno on failure. Capture needs a private, quiescent .app.
@@ -15,6 +16,11 @@ enum { FS_CAPTURE=1, FS_RESTORE, FS_VALIDATE, FS_DELETE, FS_GC, FS_EXISTS, FS_ST
 int fs_snapshot(int operation,const char *store,const char *uuid,const char *path,
                 int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
                 void *context,FSSnapshotStats *stats);
+/* 0=speed/raw, 1=balanced (default), 2=compact. Disable new encoding
+ * under thermal/power pressure; existing encodings
+ * are always readable. This never rewrites an existing object. */
+int fs_snapshot_capture_policy(const char *store,const char *uuid,const char *source,int allow_encoding,
+                int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context,FSSnapshotStats *stats);
 /* Synchronous callbacks under a filesystem read lease. Path starts at the
  * .app name, type is 'D', 'L' or 'F'. Links include target and its length.
  * Only regular files receive bytes/end_file (including empty files).
@@ -31,7 +37,7 @@ int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *
 /* Bounded metadata read under one shared lease. No payload scans.
  * added_known=0 for pre-summary format; added is historical insertion,
  * not exclusive or necessarily reclaimable physical storage. */
-typedef int (*FSSummaryVisit)(void *,const char *uuid,uint64_t logical,uint64_t added,int added_known);
+typedef int (*FSSummaryVisit)(void *,const char *uuid,uint64_t logical,uint64_t added,int added_known,uint64_t stored);
 int fs_snapshot_versions(const char *store,FSSummaryVisit visit,int (*cancelled)(void *),void *context);
 /* Bounded catalog reads. Paths are relative to .app (root excluded). Resume
  * tokens are a manifest SHA and next ordinal; mismatched generation => ESTALE.

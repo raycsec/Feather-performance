@@ -1,0 +1,67 @@
+{
+  "fixture": "24 unique 1 MiB objects; half high entropy, half 16-symbol synthetic text; same bytes all trials",
+  "measurements": {
+    "raw": [
+      {
+        "capture_s": 0.2513,
+        "validate_s": 0.0794,
+        "logical_added": 25165824,
+        "stored_added": 25165824,
+        "store_allocated_with_two_versions": 25198592
+      },
+      {
+        "capture_s": 0.1933,
+        "validate_s": 0.1346,
+        "logical_added": 25165824,
+        "stored_added": 25165824,
+        "store_allocated_with_two_versions": 25198592
+      },
+      {
+        "capture_s": 0.1515,
+        "validate_s": 0.0823,
+        "logical_added": 25165824,
+        "stored_added": 25165824,
+        "store_allocated_with_two_versions": 25198592
+      }
+    ],
+    "compact": [
+      {
+        "capture_s": 0.4532,
+        "validate_s": 0.1347,
+        "logical_added": 25165824,
+        "stored_added": 19938215,
+        "store_allocated_with_two_versions": 19988480
+      },
+      {
+        "capture_s": 0.6767,
+        "validate_s": 0.1791,
+        "logical_added": 25165824,
+        "stored_added": 19938215,
+        "store_allocated_with_two_versions": 19988480
+      },
+      {
+        "capture_s": 0.3666,
+        "validate_s": 0.1138,
+        "logical_added": 25165824,
+        "stored_added": 19938215,
+        "store_allocated_with_two_versions": 19988480
+      }
+    ]
+  },
+  "medians": {
+    "raw": {
+      "capture_s": 0.1933,
+      "validate_s": 0.0823,
+      "logical_added": 25165824,
+      "stored_added": 25165824,
+      "store_allocated_with_two_versions": 25198592
+    },
+    "compact": {
+      "capture_s": 0.4532,
+      "validate_s": 0.1347,
+      "logical_added": 25165824,
+      "stored_added": 19938215,
+      "store_allocated_with_two_versions": 19988480
+    }
+  }
+}
