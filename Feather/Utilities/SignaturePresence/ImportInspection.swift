@@ -1,0 +1,49 @@
+// Library hints only; a marker is never an installation/authorization decision.
+import Foundation
+
+enum ImportInspection {
+    static let markerName = "Feather-signature-candidate-v1"
+    enum Failure: LocalizedError {
+        case invalidPayload
+        var errorDescription: String? { NSLocalizedString("The package must contain exactly one readable application in Payload.", comment: "") }
+    }
+
+    static func application(in payload: URL) throws -> URL {
+        let fm = FileManager.default
+        let urls = try fm.contentsOfDirectory(at: payload, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        let apps = urls.filter { $0.pathExtension.lowercased() == "app" }
+        guard apps.count == 1, let app = apps.first,
+              let v = try? app.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]),
+              v.isDirectory == true, v.isSymbolicLink != true, let bundle = Bundle(url: app),
+              let id = bundle.bundleIdentifier, !id.isEmpty,
+              let exe = bundle.infoDictionary?["CFBundleExecutable"] as? String,
+              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\"),
+              regularFile(app.appendingPathComponent(exe)) else { throw Failure.invalidPayload }
+        return app
+    }
+
+    // Recognize common developer-provisioned packages. Deliberately conservative:
+    // unsigned/ad-hoc or unprovisioned/ambiguous bundles retain the signing action.
+    // Never advertise CMS metadata as a successful trust, entitlement or device check.
+    static func candidate(_ app: URL) -> Bool {
+        guard regularFile(app.appendingPathComponent("embedded.mobileprovision")),
+              regularFile(app.appendingPathComponent("_CodeSignature/CodeResources")),
+              let exe = Bundle(url: app)?.infoDictionary?["CFBundleExecutable"] as? String,
+              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\")
+        else { return false }
+        return app.appendingPathComponent(exe).withUnsafeFileSystemRepresentation {
+            guard let path = $0 else { return false }
+            return fp_embedded_signature_present(path) == 1
+        }
+    }
+
+    static func regularFile(_ url: URL) -> Bool {
+        guard let v = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]) else { return false }
+        return v.isRegularFile == true && v.isSymbolicLink != true && (v.fileSize ?? 0) > 0
+    }
+
+    static func hasHint(_ uuid: String?) -> Bool {
+        guard let uuid, UUID(uuidString: uuid) != nil else { return false }
+        return FileManager.default.fileExists(atPath: FileManager.default.unsigned(uuid).appendingPathComponent(markerName).path)
+    }
+}

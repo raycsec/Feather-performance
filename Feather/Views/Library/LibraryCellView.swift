@@ -14,6 +14,7 @@ struct LibraryCellView: View {
 	@Environment(\.horizontalSizeClass) private var horizontalSizeClass
 	@Environment(\.editMode) private var editMode
 	@ObservedObject private var updateManager = UpdateManager.shared
+	@State private var detectedSignature = false
 	@State private var _signedUpdateConfirmation: AppUpdate?
 	@State private var _isSignedUpdateConfirmationPresented = false
 
@@ -83,7 +84,11 @@ struct LibraryCellView: View {
 				: nil
 		)
 		.contentShape(Rectangle())
-		.onTapGesture {
+		.task(id: app.uuid) {
+            let uuid = app.uuid
+            detectedSignature = await Task.detached(priority: .utility) { ImportInspection.hasHint(uuid) }.value
+        }
+        .onTapGesture {
 			if isEditing {
 				_toggleSelection()
 			}
@@ -125,7 +130,7 @@ struct LibraryCellView: View {
 	
 	private var _desc: String {
 		if let version = app.version, let id = app.identifier {
-			return "\(version) • \(id)"
+			return detectedSignature ? "\(version) • \(id) • " + .localized("Signature detected; verified by iOS at install") : "\(version) • \(id)"
 		} else {
 			return .localized("Unknown")
 		}
@@ -232,7 +237,7 @@ extension LibraryCellView {
 						)
 					}
 				}
-			} else if app.isSigned {
+			} else if app.isSigned || detectedSignature {
 				Button {
 					selectedInstallAppPresenting = AnyApp(base: app)
 				} label: {

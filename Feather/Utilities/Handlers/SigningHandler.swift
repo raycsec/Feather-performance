@@ -7,6 +7,7 @@
 
 import Foundation
 import ZsignC
+import Zsign
 import UIKit
 import OSLog
 
@@ -37,10 +38,7 @@ final class SigningHandler: NSObject {
 		super.init()
 	}
 	
-	func copy() async throws {
-		guard let appUrl = Storage.shared.getAppDirectory(for: _app) else {
-			throw SigningFileHandlerError.appNotFound
-		}
+	func copy(from appUrl: URL) async throws {
 
 		try _fileManager.createDirectoryIfNeeded(at: _uniqueWorkDir)
 		
@@ -51,86 +49,31 @@ final class SigningHandler: NSObject {
 		Logger.misc.info("[\(self._uuid)] Moved Payload to: \(movedAppURL.path)")
 	}
 	
-	func modify() async throws {
-		guard let movedAppPath = _movedAppPath else {
-			throw SigningFileHandlerError.appNotFound
-		}
-		
-		guard
-			let infoDictionary = NSDictionary(
-				contentsOf: movedAppPath.appendingPathComponent("Info.plist")
-			)!.mutableCopy() as? NSMutableDictionary
-		else {
-			throw SigningFileHandlerError.infoPlistNotFound
-		}
-		
-		if
-			let identifier = _options.appIdentifier,
-			let oldIdentifier = infoDictionary["CFBundleIdentifier"] as? String
-		{
-			try await _modifyPluginIdentifiers(old: oldIdentifier, new: identifier, for: movedAppPath)
-		}
-		
-		try await _modifyDict(using: infoDictionary, with: _options, to: movedAppPath)
-		
-		if let icon = appIcon {
-			try await _modifyDict(using: infoDictionary, for: icon, to: movedAppPath)
-		}
-		
-		if let name = _options.appName {
-			try await _modifyLocalesForName(name, for: movedAppPath)
-		}
-		
-		if !_options.removeFiles.isEmpty {
-			try await _removeFiles(for: movedAppPath, from: _options.removeFiles)
-		}
-		
-		try await _removePresetFiles(for: movedAppPath)
-		try await _removeWatchIfNeeded(for: movedAppPath)
-		
-		if _options.experiment_supportLiquidGlass {
-			try await _locateMachosAndChangeToSDK26(for: movedAppPath)
-		}
-		
-		if _options.experiment_replaceSubstrateWithEllekit {
-			try await _inject(for: movedAppPath, with: _options)
-		} else {
-			if !_options.injectionFiles.isEmpty {
-				try await _inject(for: movedAppPath, with: _options)
-			}
-		}
-		
-		// iOS "26" (19) needs special treatment
-		try await _locateMachosAndFixupArm64eSlice(for: movedAppPath)
-		
-		if _options.mergeEntitlements && _options.appEntitlementsFile == nil {
-			try await _mergeEntitlements(for: movedAppPath, with: _options)
-		}
-		
-		let handler = ZsignHandler(appUrl: movedAppPath, options: _options, cert: appCertificate)
-		try await handler.disinject()
-		
-		if
-			_options.signingOption == .default,
-			appCertificate != nil
-		{
-			try await handler.sign()
-//		} else if _options.signingOption == .adhoc {
-//			try await handler.adhocSign()
-		} else if _options.signingOption == .onlyModify {
-			//
-		} else {
-			throw SigningFileHandlerError.missingCertifcate
-		}
-		
-		try await self.move()
-		try await self.addToDatabase()
-		
-		if let error = handler.hadError {
-			throw error
-		}
-	}
-	
+    private var ownsPublishedTree = false
+    private var saved = false
+
+    // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
+    // Do not publish a result until the signer reports successful completion.
+    func signAuthorized(profile: URL, key: URL, password: String) async throws {
+        guard let app = _movedAppPath,
+              let dict = NSDictionary(contentsOf: app.appendingPathComponent("Info.plist"))?.mutableCopy() as? NSMutableDictionary
+        else { throw SigningFileHandlerError.infoPlistNotFound }
+        if let id = _options.appIdentifier, let oldID = dict["CFBundleIdentifier"] as? String {
+            try await _modifyPluginIdentifiers(old: oldID, new: id, for: app)
+        }
+        try await _modifyDict(using: dict, with: _options, to: app)
+        if let icon = appIcon { try await _modifyDict(using: dict, for: icon, to: app) }
+        if let name = _options.appName { try await _modifyLocalesForName(name, for: app) }
+        let result = Zsign.sign(appPath: app.path, provisionPath: profile.path, p12Path: key.path,
+                                p12Password: password, adhoc: false, removeProvision: false, completion: { _ in })
+        guard result, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
+    }
+
+    func optimize(matching: URL, isCancelled: @escaping @Sendable () -> Bool, progress: @escaping @Sendable (Int64,Int64) -> Void) async throws {
+        guard let stage = _movedAppPath else { throw SigningFileHandlerError.appNotFound }
+        try await BundleExtentStore.compact(stagedTree: stage, matching: matching, isCancelled: isCancelled, progress: progress)
+    }
+
 	func move() async throws {
 		guard let movedAppPath = _movedAppPath else {
 			throw SigningFileHandlerError.appNotFound
@@ -138,7 +81,8 @@ final class SigningHandler: NSObject {
 		
 		var destinationURL = try await _directory()
 		
-		try _fileManager.createDirectoryIfNeeded(at: destinationURL)
+		try _fileManager.createDirectory(at: destinationURL, withIntermediateDirectories: false)
+		ownsPublishedTree = true
 		
 		destinationURL = destinationURL.appendingPathComponent(movedAppPath.lastPathComponent)
 		
@@ -148,43 +92,28 @@ final class SigningHandler: NSObject {
 		try? _fileManager.removeItem(at: _uniqueWorkDir)
 	}
 	
-	func addToDatabase() async throws {
-		let app = try await _directory()
-		
-		guard let appUrl = _fileManager.getPath(in: app, for: "app") else {
-			return
-		}
-		
-		await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-			let bundle = Bundle(url: appUrl)
-			
-			Storage.shared.addSigned(
-				uuid: _uuid,
-				source: _app.source,
-				certificate: _options.signingOption != .default ? nil : appCertificate,
-				appName: bundle?.name,
-				appIdentifier: bundle?.bundleIdentifier,
-				appVersion: bundle?.version,
-				appIcon: bundle?.iconFileName
-			) { _ in
-				Logger.signing.info("[\(self._uuid)] Added to database")
-				continuation.resume()
-			}
-		}
-		
-		Storage.shared.copySourceMetadata(
-			from: _app.uuid,
-			to: _uuid,
-			kind: .signed
-		)
-	}
-	
+    func addToDatabase() async throws {
+        let root = try await _directory()
+        let url = try ImportInspection.application(in: root)
+        try await MainActor.run {
+            guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
+            let storage = Storage.shared
+            let row = Signed(context: storage.context)
+            row.uuid = _uuid; row.source = _app.source; row.date = Date(); row.identifier = bid
+            row.name = b.name; row.icon = b.iconFileName; row.version = b.version; row.certificate = appCertificate
+            do { try storage.context.save() } catch { storage.context.delete(row); throw error }
+            storage.copySourceMetadata(from: _app.uuid, to: _uuid, kind: .signed)
+        }
+        saved = true
+    }
+
 	private func _directory() async throws -> URL {
 		// Documents/Feather/Signed/\(UUID)
 		_fileManager.signed(_uuid)
 	}
 	
 	func clean() async throws {
+		if ownsPublishedTree && !saved { try _fileManager.removeFileIfNeeded(at: try await _directory()) }
 		try _fileManager.removeFileIfNeeded(at: _uniqueWorkDir)
 	}
 }
@@ -566,6 +495,7 @@ enum SigningFileHandlerError: Error, LocalizedError {
 	case missingCertifcate
 	case disinjectFailed
 	case signFailed
+	case standardSigningRequired
 	
 	var errorDescription: String? {
 		switch self {
@@ -574,6 +504,7 @@ enum SigningFileHandlerError: Error, LocalizedError {
 		case .missingCertifcate: "No certificate was specified."
 		case .disinjectFailed: "Removing mach-O load paths failed."
 		case .signFailed: "Signing failed."
+		case .standardSigningRequired: "Choose a current signing identity and use standard provisioning without injection, profile removal or entitlement overrides."
 		}
 	}
 }
