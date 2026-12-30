@@ -54,6 +54,26 @@ if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="worker" {
     try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:UUID(uuidString:CommandLine.arguments[3])!,point:CommandLine.arguments[4])
     fatalError("worker did not stop")
 }
+// Process 1: receive an actual HTTP 503 Retry-After, reserve a generation in the production
+// journal, then terminate before acknowledgement. No URL or opaque resume data is saved here.
+if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="retry-worker" {
+    let root=URL(fileURLWithPath:CommandLine.arguments[2]),id=UUID(uuidString:CommandLine.arguments[3])!
+    let url=URL(string:"http://127.0.0.1:\(CommandLine.arguments[4])/retry")!, store=journal(root)
+    var b=JobLedger();_=b.start(.download,title:"sensitive source must not be persisted",stage:"Downloading",id:id,systemTransfer:true)
+    try store.write(b.records)
+    let started=b
+    URLSession.shared.dataTask(with:url) { _,response,error in
+        var b=started
+        let r=response as! HTTPURLResponse,now=Date()
+        let p=DownloadRetry.plan(previous:0,deadline:nil,transient:DownloadRetry.transient(status:r.statusCode,error:error as NSError?),
+                                 retryAfter:r.value(forHTTPHeaderField:"Retry-After"),now:now,jitter:0)
+        guard case .scheduled(let due,let deadline)=p,due.timeIntervalSince(now)>=11,
+              b.reserveDownloadRetry(id,previous:0,at:due,deadline:deadline,now:now) else{fatalError("server backoff ignored")}
+        try! store.writeDurably(b.records)
+        _exit(34)
+    }.resume()
+    dispatchMain()
+}
 let dir=fm.temporaryDirectory.appendingPathComponent("download-inbox-test-"+UUID().uuidString,isDirectory:true)
 try fm.createDirectory(at:dir,withIntermediateDirectories:true)
 defer { try? fm.removeItem(at:dir) }
@@ -63,12 +83,12 @@ func subdir()throws->URL {
 // The same synchronous receive API is called before URLSession releases its own temporary URL.
 // An ephemeral OS session drives the portable test; true background launch is a separate iOS check.
 final class LocalDelegate:NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-    let store:DownloadInbox,key:InboxIdentity,done=DispatchSemaphore(value:0)
-    init(_ store:DownloadInbox,_ key:InboxIdentity) { self.store=store; self.key=key }
+    let store:DownloadInbox,key:InboxIdentity,generation:Int,done=DispatchSemaphore(value:0)
+    init(_ store:DownloadInbox,_ key:InboxIdentity,generation:Int=0) { self.store=store; self.key=key;self.generation=generation }
     func urlSession(_ session:URLSession,downloadTask:URLSessionDownloadTask,didFinishDownloadingTo location:URL) {
         let response=downloadTask.response as! HTTPURLResponse
         precondition(response.statusCode==200 && response.expectedContentLength < 0)
-        do { _=try store.receive(systemFile:location,identity:key,response:TransferResponse(http:response)) }
+        do { _=try store.receive(systemFile:location,identity:key,response:TransferResponse(http:response),generation:generation) }
         catch { fatalError("URLSession temporary file handoff failed: \(error)") }
     }
     func urlSession(_ session:URLSession,task:URLSessionTask,didCompleteWithError error:Error?) {
@@ -85,6 +105,24 @@ if CommandLine.arguments.count==2 {
     let c=try local.claim(id,previous:nil)
     try expect(try Data(contentsOf:c.file)==Data(contentsOf:http.appendingPathComponent("expected.zip")),"delegate temp did not survive callback")
     try local.release(c,retain:false)
+    // A separately reconnected daemon task is represented by a new real URLSession transfer here.
+    // Linux cannot model iOS daemon launch/earliestBeginDate; the exact durable due time is asserted.
+    let work=try subdir(),retryID=UUID(),child=Process()
+    child.executableURL=URL(fileURLWithPath:CommandLine.arguments[0]);child.arguments=["retry-worker",work.path,retryID.uuidString,port]
+    try child.run();child.waitUntilExit();try expect(child.terminationStatus==34,"retry worker did not exit after real 503")
+    var ledger=JobLedger();ledger.recover(try journal(work).read(),message:"relaunch")
+    try expect(ledger.records[0].downloadRetryCount==1 && ledger.records[0].downloadRetryAt != nil,"lost retry budget/deadline")
+    try expect(ledger.restoreTransfer(retryID),"known transfer reattachment")
+    let retryStore=inbox(work),adapter=LocalDelegate(retryStore,identity(retryID),generation:1)
+    let second=URLSession(configuration:.ephemeral,delegate:adapter,delegateQueue:nil)
+    second.downloadTask(with:URL(string:"http://127.0.0.1:\(port)/retry")!).resume()
+    precondition(adapter.done.wait(timeout:.now()+20) == .success,"retry transfer timeout");second.finishTasksAndInvalidate()
+    let resumed=try retryStore.scan().ready
+    try expect(resumed.count==1 && resumed[0].generation==1 && resumed[0].identity.jobID==retryID,"new retry made another import identity")
+    try expect(ledger.restoreInbox(retryID,foreground:true) && ledger.acceptTransferHandoff(retryID),"recovered delivery not redeemable")
+    _=ledger.end(retryID,status:.succeeded,detail:nil)
+    try expect(!ledger.reserveDownloadRetry(retryID,previous:1,at:Date(),deadline:Date().addingTimeInterval(10)),"success retried")
+    print("PASS: real 503 Retry-After -> flushed retry journal -> process exit -> 200 ZIP, one receipt and original job")
     print("PASS: real loopback HTTP unknown-length ZIP -> URLSessionDownloadDelegate -> production durable inbox")
 }
 for point in ["delivery","in-flight","cancel"] {
@@ -174,3 +212,28 @@ try fm.createDirectory(at:emptyDraft,withIntermediateDirectories:false)
 let report=try damaged.scan(now:Date().addingTimeInterval(3*86400))
 try expect(report.expired==[emptyID] && fm.fileExists(atPath:slot.appendingPathComponent("archive.ipa").path),"TTL deleted inaccessible/newer committed record or leaked an empty draft")
 print("PASS: durable download receipt and job journal across 3 actual process exits; protected ownership, HTTP/range/size gates, foreground authorization, leases/TTL/capacity, cancellation and independent system completion")
+
+let now=Date(timeIntervalSince1970:1735689600)
+for status in [404,401,403,412,400] {try expect(!DownloadRetry.transient(status:status,error:nil),"permanent status retried")}
+for code in [NSURLErrorCancelled,NSURLErrorServerCertificateUntrusted] {try expect(!DownloadRetry.transient(status:nil,error:NSError(domain:NSURLErrorDomain,code:code)),"unsafe retry")}
+for code in [NSURLErrorNotConnectedToInternet,NSURLErrorNetworkConnectionLost] {try expect(DownloadRetry.transient(status:nil,error:NSError(domain:NSURLErrorDomain,code:code)),"transient not retried")}
+try expect(DownloadRetry.after("Wed, 01 Jan 2025 00:00:30 GMT",now:now)==30,"HTTP-date retry-after")
+try expect(DownloadRetry.plan(previous:3,deadline:nil,transient:true,retryAfter:nil,now:now,jitter:0) == .exhausted,"retry cap")
+try expect(DownloadRetry.plan(previous:0,deadline:nil,transient:true,retryAfter:"3999",now:now,jitter:1) == .exhausted,"server retry window exceeded")
+try expect(DownloadRetry.plan(previous:1,deadline:now,transient:true,retryAfter:nil,now:now,jitter:1) == .exhausted,"expired retry window")
+let source=URL(string:"https://synthetic.invalid/archive")!,tag="\"v1\""
+func probe(_ address:URL,_ status:Int,_ e:String?,_ n:Int)->DownloadRetry.Probe {
+    let r=HTTPURLResponse(url:address,statusCode:status,httpVersion:"HTTP/1.1",headerFields:["ETag":e ?? "","Content-Length":String(n)])
+    return DownloadRetry.probe(r,url:source,tag:tag,length:80)
+}
+try expect(probe(source,200,tag,80) == .same && probe(source,200,"\"v2\"",80) == .changed && probe(source,200,tag,76) == .changed,"ETag/length mismatch accepted")
+try expect(probe(source,412,tag,80) == .changed && probe(source,200,"W/"+tag,80) == .unknown,"weak/rejected native resume")
+try expect(probe(URL(string:"https://other.invalid/archive")!,200,tag,80) == .unknown,"different resource accepted")
+var canceled=JobLedger();let canceledID=UUID()
+_=canceled.start(.download,title:"",stage:"Downloading",id:canceledID,systemTransfer:true)
+let t=now.addingTimeInterval(9),end=now.addingTimeInterval(90)
+try expect(canceled.reserveDownloadRetry(canceledID,previous:0,at:t,deadline:end,now:now),"reserve generation")
+try expect(!canceled.reserveDownloadRetry(canceledID,previous:0,at:t,deadline:end,now:now),"late callback scheduled duplicate generation")
+_=canceled.end(canceledID,status:.cancelled,detail:nil)
+try expect(!canceled.reserveDownloadRetry(canceledID,previous:1,at:t,deadline:end,now:now),"cancelled transfer resurrected")
+print("PASS: retry classification, generation fences, Retry-After dates, budget expiry and native-resume representation guards")

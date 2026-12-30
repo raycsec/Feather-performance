@@ -148,7 +148,7 @@ final class JobCenter: ObservableObject {
 		var updated=ledger
 		guard updated.reserveDownloadRetry(id,previous:previous,at:due,deadline:deadline) else{return false}
 		let snapshot=updated.records,store=journal
-		do {try writeQueue.sync {try store.write(snapshot)}} catch {persistenceUnavailable=true;return false}
+		do {try writeQueue.sync {try store.writeDurably(snapshot)}} catch {persistenceUnavailable=true;return false}
 		ledger=updated;log(.phase,id);publish();return true
 	}
 
@@ -302,8 +302,8 @@ final class JobCenter: ObservableObject {
 		lastDiagnosticSample.removeValue(forKey: id)
 		withdraw(id) // Active slots remain held until their workers really return.
 		let stopWorker = onCancel.removeValue(forKey: id)
-		// Flush before releasing the system assertion. Ignore late delegates after this point.
-		checkpoint(immediate: true)
+		// Flush before releasing the system assertion. A cancelled daemon retry may outlive this process.
+		checkpoint(immediate: true,durable:status == .cancelled && ledger.records.first(where:{$0.id==id})?.kind == .download)
 		#if !targetEnvironment(macCatalyst)
 		// The BG grant protects the app's work only. On an OTA handoff close the *transfer* grant
 		// after explicitly labelling that handoff; the ledger never claims installation succeeded.
@@ -344,13 +344,13 @@ final class JobCenter: ObservableObject {
 		#endif
 	}
 
-	private func checkpoint(immediate: Bool) {
+	private func checkpoint(immediate: Bool,durable:Bool=false) {
 		guard mayWrite else { return }
 		lastCheckpoint = ProcessInfo.processInfo.systemUptime
 		let snapshot = ledger.records
 		let store = journal
 		let write: @Sendable () -> Void = { [weak self] in
-			do { try store.write(snapshot) }
+			do { if durable {try store.writeDurably(snapshot)} else {try store.write(snapshot)} }
 			catch {
 				Logger(subsystem: "Feather", category: "Jobs").error("Failed to checkpoint operation state.")
 				Task { @MainActor in self?.persistenceUnavailable = true }

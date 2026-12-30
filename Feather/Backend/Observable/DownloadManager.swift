@@ -279,7 +279,7 @@ final class DownloadManager: NSObject, ObservableObject {
     private func retry(_ task:URLSessionDownloadTask,http:HTTPURLResponse?,error:NSError?)->Bool {
         guard let token=Self.token(task),let dl=reconnect(task), let current=JobCenter.shared.jobs.first(where:{$0.id==dl.jobID}),
               let original=task.originalRequest,let url=original.url, ["http","https"].contains(url.scheme?.lowercased() ?? ""),
-              (original.httpMethod ?? "GET")=="GET" else{return false}
+              (original.httpMethod ?? "GET")=="GET",original.httpBody==nil,original.httpBodyStream==nil else{return false}
         let transient=DownloadRetry.transient(status:error==nil ? http?.statusCode:nil,error:error)
         guard transient else{return false}
         let decision=DownloadRetry.plan(previous:token.generation,deadline:current.downloadRetryDeadline,transient:transient,

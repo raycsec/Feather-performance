@@ -1,5 +1,10 @@
 // Pure Foundation state machine shared by the app and the native lifecycle regression tests.
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
 
 enum JobKind: String, Codable, Sendable { case download, importApp, sign, install, export }
 enum JobStatus: String, Codable, Sendable { case running, succeeded, handedOff, failed, cancelled, interrupted }
@@ -227,6 +232,17 @@ struct JobJournal {
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
 			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline)
+	}
+
+	/// A generation authorizes a second OS request. Make both the replacement file and its
+	/// directory durable before the daemon sees resume(); ordinary progress checkpoints stay cheap.
+	func writeDurably(_ jobs:[JobRecord])throws {
+		try write(jobs)
+		for (url,flags) in [(file,O_RDONLY),(file.deletingLastPathComponent(),O_RDONLY|O_DIRECTORY)] {
+			let fd=open(url.path,flags|O_NOFOLLOW|O_CLOEXEC)
+			guard fd>=0 else{throw CocoaError(.fileWriteUnknown)}
+			let ok=fsync(fd)==0;_ = close(fd);guard ok else{throw CocoaError(.fileWriteUnknown)}
+		}
 	}
 
 	func write(_ jobs: [JobRecord]) throws {

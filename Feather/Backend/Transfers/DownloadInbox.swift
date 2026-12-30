@@ -163,7 +163,7 @@ final class DownloadInbox: @unchecked Sendable {
 		guard fstat(fd,&st) == 0,st.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),st.st_nlink == 1,st.st_size>0,st.st_size<=4096,
 			let data = try h.read(upToCount:4097),data.count==Int(st.st_size) else { throw InboxError.invalid }
 		let r = try JSONDecoder().decode(InboxReceipt.self,from:data)
-		guard r.version==1,r.identity.valid,r.identity.jobID==id,r.bytes>=22,r.bytes<=limits.maxFileBytes else { throw InboxError.invalid }
+		guard r.version==1,(0...3).contains(r.generation ?? 0),r.identity.valid,r.identity.jobID==id,r.bytes>=22,r.bytes<=limits.maxFileBytes else { throw InboxError.invalid }
 		return r
 	}
 	private func write(_ r:InboxReceipt,to d:URL) throws {
@@ -227,11 +227,13 @@ final class DownloadInbox: @unchecked Sendable {
 			let dest=slot(identity.jobID), draft=stage(identity.jobID)
 			if try info(dest) != nil {
 				let existing=try receipt(dest,id:identity.jobID)
-				guard (existing.generation ?? 0)==generation,existing.identity==identity,try info(dest.appendingPathComponent("cancelled"))==nil,
+				guard existing.identity==identity,try info(dest.appendingPathComponent("cancelled"))==nil,
 					try checkedFile(payload(dest))==existing.bytes else { throw InboxError.conflict }
-				// A second delegate delivery can never invalidate or overwrite previously accepted
-				// bytes, even if its HTTP response is now a small error page. The OS keeps its temp.
-				return existing
+				if (existing.generation ?? 0)==generation {return existing}
+				// A locked journal may have allowed an older delivery into the spool. Only a newer
+				// authorized generation with a complete replacement can displace that unleased copy.
+				guard (existing.generation ?? 0)<generation,leases[identity.jobID]==nil else {throw InboxError.conflict}
+				try response.validate(fileSize:checkedFile(src));try remove(dest)
 			}
 			let size=try checkedFile(src)
 			try response.validate(fileSize:size)
