@@ -34,6 +34,39 @@ struct DiagnosticEvent: Codable, Identifiable {
 
 	var isError: Bool { status == .failed || status == .interrupted || reason == .journalUnavailable }
 }
+
+// Presentation only: computed from the stored counters, never encoded in exports.
+extension DiagnosticEvent {
+	var displayMeasurement: String? {
+		guard let current, current >= 0 else { return nil }
+		let denominator = total.flatMap { $0 > 0 && current <= $0 ? $0 : nil }
+		let counts = denominator.map { "\(current.formatted()) / \($0.formatted())" } ?? current.formatted()
+		let measured: String
+		switch unit {
+		case .bytes: measured = TaskWords.format("%@ bytes", counts)
+		case .items: measured = TaskWords.format("%@ items", counts)
+		default: measured = counts
+		}
+		guard let denominator else { return unit == .percent ? nil : measured }
+		let percent = TaskWords.percent(Double(current) / Double(denominator))
+		return unit == .percent ? percent : measured + " · " + percent
+	}
+
+	var displayRate: String? {
+		guard let speed = unitsPerSecond, speed.isFinite, speed > 0, let unit else { return nil }
+		switch unit {
+		case .percent:
+			guard let total, total > 0 else { return nil }
+			return TaskWords.format("%@/s", TaskWords.percent(speed / Double(total)))
+		case .items:
+			return TaskWords.format("%@ items/s", speed.formatted(.number.precision(.fractionLength(1))))
+		case .bytes:
+			let n = speed.formatted(.number.precision(.fractionLength(1)))
+			return TaskWords.format("%@/s", TaskWords.format("%@ bytes", n))
+		}
+	}
+}
+
 struct DiagnosticFilter: Equatable {
 	var job: UUID?
 	var errorsOnly = false

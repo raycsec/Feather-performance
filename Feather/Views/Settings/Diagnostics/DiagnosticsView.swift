@@ -123,19 +123,8 @@ struct DiagnosticsView: View {
 				.buttonStyle(.borderless)
 				.accessibilityHint(TaskWords.text("Shows only this task"))
 			}
-			if let value = event.current {
-				let counts = event.total.map { "\(value.formatted()) / \($0.formatted())" } ?? value.formatted()
-				let measured: String
-				switch event.unit {
-				case .bytes: measured = TaskWords.format("%@ bytes", counts)
-				case .items: measured = TaskWords.format("%@ items", counts)
-				default: measured = counts
-				}
-				if let total = event.total, total > 0, value >= 0, value <= total {
-					let percent = TaskWords.percent(Double(value) / Double(total))
-					Text(verbatim: event.unit == .percent ? percent : measured + " · " + percent)
-						.font(.caption)
-				} else { Text(verbatim: measured).font(.caption) }
+			if let measurement = event.displayMeasurement {
+				Text(verbatim: measurement).font(.caption)
 			}
 			if let reason = event.reason {
 				if event.isError {
@@ -159,13 +148,8 @@ struct DiagnosticsView: View {
 				Text(verbatim: TaskWords.format("Elapsed %@", TaskWords.duration(elapsed))).font(.caption)
 			}
 			if let facts=event.archiveReuse { ArchiveReuseDetails(facts:facts) }
-			if let speed = event.unitsPerSecond, let unit = event.unit {
-				if unit == .percent, let total = event.total, total > 0 {
-					Text(verbatim: TaskWords.percent(speed / Double(total)) + "/s").font(.caption)
-				} else {
-					let n = speed.formatted(.number.precision(.fractionLength(1)))
-					Text(verbatim: unit == .items ? TaskWords.format("%@ items/s", n) : TaskWords.format("%@/s", TaskWords.format("%@ bytes", n))).font(.caption)
-				}
+			if let rate = event.displayRate {
+				Text(verbatim: rate).font(.caption)
 			}
 		}
 		.padding(.vertical, 3)

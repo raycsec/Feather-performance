@@ -30,6 +30,20 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 				detail: "/private/identity.p12?credential=" + explicitSecret, awaitingSystemTransfer: true)
 		}
 		let good = job(a, phase: "Downloading", status: .running)
+		let sample = DiagnosticEvent(.sample, record: good, rate: 5)
+		let bytes = TaskWords.format("%@ bytes", "\(Int64(125).formatted()) / \(Int64(1000).formatted())")
+		try check(sample.displayMeasurement == bytes + " · " + TaskWords.percent(0.125), "exact measured counts and one-decimal percent")
+		let rate = 5.0.formatted(.number.precision(.fractionLength(1)))
+		try check(sample.displayRate == TaskWords.format("%@/s", TaskWords.format("%@ bytes", rate)), "byte rate retains unit")
+		var unknown = good
+		unknown.total = nil
+		try check(DiagnosticEvent(.sample, record: unknown).displayMeasurement == TaskWords.format("%@ bytes", Int64(125).formatted()),
+		          "unknown denominator shows measured bytes only")
+		unknown.unit = .percent
+		let noScale = DiagnosticEvent(.sample, record: unknown, rate: 5)
+		try check(noScale.displayMeasurement == nil && noScale.displayRate == nil, "no invented percent or mislabeled byte rate")
+		unknown.current = nil
+		try check(DiagnosticEvent(.sample, record: unknown).displayMeasurement == nil, "no amount for missing numerator")
 		let bad = job(b, phase: explicitSecret, status: .failed)
 		var counted=good
 		counted.archiveReuse=ArchiveReuseFacts(inflated:271,resumed:95,members:3)
