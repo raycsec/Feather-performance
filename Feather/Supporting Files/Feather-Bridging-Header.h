@@ -7,3 +7,4 @@
 #include "FeatherArchiveIO.h"
 
 #include "FPSignaturePresence.h"
+#include "BundleExtents.h"
