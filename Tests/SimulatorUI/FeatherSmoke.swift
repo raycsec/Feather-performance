@@ -9,7 +9,7 @@ final class FeatherSmoke: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
     private func shot(_ name: String) {
-        let evidence = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let evidence = XCTAttachment(data: XCUIScreen.main.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
         evidence.name = name
         evidence.lifetime = .keepAlways
         add(evidence)
