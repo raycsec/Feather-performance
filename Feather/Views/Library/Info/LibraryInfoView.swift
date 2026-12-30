@@ -15,7 +15,11 @@ struct LibraryInfoView: View {
 	
 	// MARK: Body
 	var body: some View {
-		NBNavigationView(app.name ?? "", displayMode: .inline) {
+		let id = app.uuid.flatMap(UUID.init(uuidString:))
+		// An in-flight legacy migration may have a drafted projection but no
+		// published switch. Until both are true, keep the actual legacy view.
+		let published = id.flatMap { LibraryPayload.publishedSnapshot($0) && LibraryPayload.hasProjection($0) ? $0 : nil }
+		return NBNavigationView(app.name ?? "", displayMode: .inline) {
 			List {
 				Section {} header: {
 					FRAppIconView(app: app)
@@ -25,11 +29,11 @@ struct LibraryInfoView: View {
 				_infoSection(for: app)
 				Section { LibraryEvidenceView(uuid: app.uuid) }
 				_certSection(for: app)
-                if let raw=app.uuid,let id=UUID(uuidString:raw),!LibraryPayload.hasProjection(id) {
+                if id != nil && published == nil {
                     _bundleSection(for:app); _executableSection(for:app)
                 }
 				
-                if let raw=app.uuid,let id=UUID(uuidString:raw),LibraryPayload.hasProjection(id) {
+                if let id = published {
                     Section {
                         NavigationLink { SnapshotContentsView(version:id) } label: { Label("Package Contents",systemImage:"folder") }
                             .accessibilityIdentifier("snapshot.contents")
