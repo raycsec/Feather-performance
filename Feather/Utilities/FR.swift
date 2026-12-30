@@ -47,7 +47,7 @@ enum FR {
             var reservation: ArchiveImportReservation?
             var readingGate: ByteSampleGate?
             do {
-                try await jobs.acquire(id, resource: .io); ownsSlot = true
+                try await jobs.acquire(id, resource: .io, inputBytes: JobInputSize.file(ipa)); ownsSlot = true
                 try await jobs.checkRunning(id)
                 await jobs.progress(id, stage: "Reading")
                 let reading = await jobs.byteGate(id, stage: .reading)

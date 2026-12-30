@@ -21,8 +21,9 @@ final class InstallCoordinator {
     static let shared = InstallCoordinator()
     private var sessions = [String: InstallSession]()
     func session(for app: AppInfoPresentable, export: Bool) -> InstallSession {
-        // Multiple views of the same bundle must not race two commits. Different bundles can prepare/send independently.
-        let key = (export ? "export:" : "install:") + (export ? (app.uuid ?? "") : (app.identifier ?? app.uuid ?? ""))
+        // Different signed versions can share a bundle identifier. Never return the
+        // other version's session; only the final system installation lane is serialized.
+        let key = (export ? "export:" : "install:") + (app.isSigned ? "signed:" : "imported:") + (app.uuid ?? UUID().uuidString)
         if let session = sessions[key] { return session }
         let session = InstallSession(app: app, export: export)
         sessions[key] = session
@@ -77,8 +78,8 @@ final class InstallSession: ObservableObject {
         jobs.noteInput(operationID, bundleID: app.identifier)
         Task { await execute() }
     }
-    private func take(_ resource: JobResource) async throws {
-        try await JobCenter.shared.acquire(operationID, resource: resource)
+    private func take(_ resource: JobResource, inputBytes: Int64? = nil) async throws {
+        try await JobCenter.shared.acquire(operationID, resource: resource, inputBytes: inputBytes)
         slot = true
     }
     private func give() {
@@ -89,23 +90,41 @@ final class InstallSession: ObservableObject {
         do {
             guard let raw=app.uuid, let idVersion=UUID(uuidString:raw), let appURL = Storage.shared.getAppDirectory(for: app), let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
             guard exporting || bid != Bundle.main.bundleIdentifier else { throw InstallSessionFailure.unsafeSelfInstall }
-            let staging = ArchiveHandler(id:idVersion,legacy:LibraryPayload.legacyRoot(id:idVersion,signed:app.isSigned))
+            if !exporting {
+                if let identity = Storage.shared.getCertificate(from: app) {
+                    if identity.revoked == true { throw NSError(domain: "Feather.InstallEligibility", code: 3) }
+                    if let end = identity.expiration, end <= Date() { throw NSError(domain: "Feather.InstallEligibility", code: 2) }
+                }
+                if LibraryPayload.publishedSnapshot(idVersion) && !ImportInspection.hasHint(raw) {
+                    throw NSError(domain: "Feather.InstallEligibility", code: 1)
+                }
+            }
+            let staging = ArchiveHandler(id:idVersion,legacy:LibraryPayload.legacyRoot(id:idVersion,signed:app.isSigned),signed:app.isSigned)
             archive = staging
+            try await staging.reserveSnapshot(isCancelled: { signal.isCancelled })
             try await take(.io)
             try jobs.checkRunning(id)
             let package = try await jobs.measuringBytes(id, stage: .packaging) { samples in
-                try await staging.archive(progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled })
+                try await staging.archive(progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled },
+                                          requireInstallCandidate: !exporting)
             }
             try jobs.checkRunning(id)
             if exporting {
-                jobs.progress(id, stage: "Exporting")
                 let name = app.name ?? "Application"
-                exportedFile = try await Task.detached(priority: .utility) { try staging.export(package, name: name) }.value
-                jobs.finish(id, detail: "Export saved to Files."); ended = true; closeServerAndRelease(); return
+                exportedFile = try await jobs.measuringBytes(id, stage: .exporting) { samples in
+                    try await Task.detached(priority: .utility) {
+                        try staging.export(package, name: name, isCancelled: { signal.isCancelled }, progress: { samples.offer($0, $1) })
+                    }.value
+                }
+                jobs.finish(id, detail: issueText("The package was exported to Files.")); ended = true; closeServerAndRelease(); return
             }
             if systemPaired {
-                // Paired device upload and signing/archives share a bounded I/O budget. Only
-                // the final device install call is serialized; bytes from independent jobs can overlap.
+                // Hand off a completed file from the local I/O lane to the network
+                // lane. The native final device call remains serial and is never replayed.
+                give()
+                let length = await Task.detached(priority: .utility) { JobInputSize.file(package) }.value
+                try await take(.network, inputBytes: length)
+                try jobs.checkRunning(id)
                 jobs.progress(id, stage: "Sending package")
                 model.$installProgress.dropFirst().sink { [weak self] f in
                     Task { @MainActor in
@@ -124,7 +143,7 @@ final class InstallSession: ObservableObject {
                 }
                 try jobs.checkRunning(id)
                 // The device installation proxy returned without error; no polling/private status API.
-                confirmedInstall = true; jobs.finish(id, detail: "The paired device reported installation success.")
+                confirmedInstall = true; jobs.finish(id, detail: issueText("The paired device reported success for this installation attempt."))
                 ended = true; closeServerAndRelease()
             } else {
                 give(); try await take(.deviceInstall)
@@ -170,7 +189,7 @@ final class InstallSession: ObservableObject {
     }
     private func delivered() {
         guard !ended else { return }; ended = true
-        JobCenter.shared.handoff(operationID, detail: "All IPA bytes were delivered. iOS controls confirmation and signature verification; the final installation result is not observable here.")
+        JobCenter.shared.handoff(operationID, detail: issueText("The package was delivered to iOS. The final installation result is not confirmed."))
         give()
         // The system may retry HTTP ranges even after full delivery. Keep its leased
         // source until transport expiry instead of deleting it when the UI disappears.
