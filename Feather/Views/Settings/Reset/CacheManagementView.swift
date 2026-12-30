@@ -3,6 +3,7 @@ import SwiftUI
 struct CacheManagementView: View {
 	@State private var items: [PreviewCategory: PreviewUsage] = [:]
 	@State private var total = PreviewUsage()
+	@State private var unmanaged = PreviewUsage()
 	@State private var clearing: PreviewCategory?
 	@State private var message: String?
 	@State private var working = false
@@ -27,9 +28,9 @@ struct CacheManagementView: View {
 						} catch { message = error.localizedDescription }
 					}
 				} label: { Label("Open Feather Cache in Files", systemImage: "folder") }
-				LabeledContent("Unique logical bytes", value: text(total.logical))
-				LabeledContent("Allocated on disk", value: text(total.allocated))
-				LabeledContent("Unique files", value: "\(total.files)")
+				LabeledContent("Managed logical size", value: text(total.logical))
+				LabeledContent("Managed allocation", value: text(total.allocated))
+				LabeledContent("Unique managed files", value: "\(total.files)")
 			} footer: {
 				Text("Only rebuildable previews are shared in Files. Network images may be private and stay in the separate network cache. Credentials, installed packages and operation history are never cleared here.")
 			}
@@ -42,6 +43,13 @@ struct CacheManagementView: View {
 					Button("Clear this category", role: .destructive) { clearing = c }
 						.disabled(working || u.files + u.missing == 0)
 				} header: { Text(name(c)) }
+			}
+			if unmanaged.files > 0 {
+				Section {
+					LabeledContent("Other regular files", value: "\(unmanaged.files)")
+					LabeledContent("Logical size", value: text(unmanaged.logical))
+					LabeledContent("Allocated size", value: text(unmanaged.allocated))
+				} footer: { Text("Other files in Previews and Recovered Items are yours to review in Files. Cleanup never recursively erases unfamiliar folders.") }
 			}
 			Section {
 				Button("Retry pending reclamation") { perform { try await store.reclaim() } }
@@ -61,7 +69,7 @@ struct CacheManagementView: View {
 		}
 	}
 	@MainActor private func refresh() async {
-		do { let result = try await store.usage(); items = result.0; total = result.1 }
+		do { let result = try await store.usage(); items = result.0; total = result.1; unmanaged = result.2 }
 		catch { message = error.localizedDescription }
 	}
 	@MainActor private func perform(_ action: @escaping () async throws -> Void) {

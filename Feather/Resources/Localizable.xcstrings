@@ -1,6 +1,226 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Preview cache" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览缓存"
+          }
+        }
+      }
+    },
+    "Library icon previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资料库图标预览"
+          }
+        }
+      }
+    },
+    "Feather artwork previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather 内置图像预览"
+          }
+        }
+      }
+    },
+    "Open Feather Cache in Files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“文件”中打开 Feather 缓存"
+          }
+        }
+      }
+    },
+    "Managed logical size" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已管理文件的逻辑大小"
+          }
+        }
+      }
+    },
+    "Managed allocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已管理文件的磁盘占用"
+          }
+        }
+      }
+    },
+    "Unique managed files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不重复的已管理文件数"
+          }
+        }
+      }
+    },
+    "Only rebuildable previews are shared in Files. Network images may be private and stay in the separate network cache. Credentials, installed packages and operation history are never cleared here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“文件”中仅显示可重新生成的预览。网络图片可能涉及隐私，仍单独保存在网络缓存中。此处不会清理凭据、安装包或操作记录。"
+          }
+        }
+      }
+    },
+    "Logical size" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逻辑大小"
+          }
+        }
+      }
+    },
+    "Allocated size" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘占用"
+          }
+        }
+      }
+    },
+    "Missing or unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缺失或不可用"
+          }
+        }
+      }
+    },
+    "Clear this category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理此分类"
+          }
+        }
+      }
+    },
+    "Other regular files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他普通文件"
+          }
+        }
+      }
+    },
+    "Other files in Previews and Recovered Items are yours to review in Files. Cleanup never recursively erases unfamiliar folders." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可在“文件”中查看 Previews 和 Recovered Items 内的其他文件。清理操作不会递归删除不认识的文件夹。"
+          }
+        }
+      }
+    },
+    "Retry pending reclamation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试未完成的回收"
+          }
+        }
+      }
+    },
+    "Identical previews share one file across categories. Clearing a category keeps files still used elsewhere. Modified files are preserved; missing previews regenerate when needed. Allocated bytes are filesystem measurements, not a promise of free space." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跨分类的相同预览只存一份。清理某个分类不会删除其他分类仍在使用的文件。外部修改的文件会保留；缺失的预览可按需重建。磁盘占用为文件系统实测值，不等于清理后一定能释放的空间。"
+          }
+        }
+      }
+    },
+    "Clear selected previews?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清理所选分类的预览？"
+          }
+        }
+      }
+    },
+    "This category is in use. Try again after the preview finishes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此分类正在使用，请在预览生成后重试。"
+          }
+        }
+      }
+    },
+    "The cache folder is unavailable. Other files were left untouched." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缓存文件夹不可用，未改动其他文件。"
+          }
+        }
+      }
+    },
+    "The private cache catalog is unreadable. Existing files were preserved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取私有缓存索引，现有文件已保留。"
+          }
+        }
+      }
+    },
     "Choose IPA or TIPA" : {
       "extractionState" : "manual",
       "localizations" : {

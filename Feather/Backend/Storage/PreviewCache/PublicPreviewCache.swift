@@ -186,8 +186,8 @@ actor PublicPreviewCache {
 			var retired = [Ref]()
 			if let old = next.refs.removeValue(forKey: input) { retired.append(old) }
 			if next.refs.count >= maxRefs {
-				// Never reap a category another render is using.
-				guard let first = next.refs.filter({ inUse[$0.value.category, default: 0] == 0 })
+				// Never evict an active source key; other refs keep their shared blob.
+				guard let first = next.refs.filter({ flights[$0.key] == nil })
 					.min(by: { $0.value.created < $1.value.created }) else { return bytes }
 				retired.append(first.value); next.refs[first.key] = nil
 			}
@@ -200,9 +200,13 @@ actor PublicPreviewCache {
 			try save(next)
 			if reusable == nil {
 				let work = "write-" + UUID().uuidString
-				let file = home.appendingPathComponent(work)
+				var file = home.appendingPathComponent(work)
 				defer { try? FileManager.default.removeItem(at: file) }
 				try bytes.write(to: file, options: .withoutOverwriting)
+				// Set on our private object, never through a user-replaceable
+				// Files pathname. Backup exclusion survives the same-volume move.
+				var resources = URLResourceValues(); resources.isExcludedFromBackup = true
+				try? file.setResourceValues(resources)
 				let privateFD = fpc_directory(home.path, "", 0)
 				guard privateFD >= 0 else { return bytes }
 				defer { _ = close(privateFD) }
@@ -254,7 +258,7 @@ actor PublicPreviewCache {
 		_ = close(fd)
 		return documents.appendingPathComponent(folder, isDirectory: true)
 	}
-	func usage() throws -> ([PreviewCategory: PreviewUsage], PreviewUsage) {
+	func usage() throws -> ([PreviewCategory: PreviewUsage], PreviewUsage, PreviewUsage) {
 		try prepare()
 		let fd = fpc_directory(documents.path, folder + "/Previews", 1)
 		guard fd >= 0 else { throw Failure.unavailable }
@@ -271,6 +275,21 @@ actor PublicPreviewCache {
 		let byKind = Dictionary(uniqueKeysWithValues: PreviewCategory.allCases.map { cat in
 			(cat, totals(Set(catalog.refs.values.filter { $0.category == cat }.map(\.blob))))
 		})
-		return (byKind, totals(Set(catalog.refs.values.map(\.blob))))
+		let indexed = totals(Set(catalog.refs.values.map(\.blob)))
+		// Unowned/edited/recovered files remain user-managed in Files. Only
+		// measure direct regular files, without traversing foreign directories.
+		let recovered = fpc_directory(documents.path, folder + "/Recovered Items", 0)
+		defer { if recovered >= 0 { _ = close(recovered) } }
+		var all = PreviewUsage()
+		for d in [fd, recovered] where d >= 0 {
+			var n: UInt64 = 0, l: UInt64 = 0, a: UInt64 = 0
+			guard fpc_totals(d, &n, &l, &a) == 0 else { throw Failure.unavailable }
+			all.files += Int(clamping: n); all.logical += l; all.allocated += a
+		}
+		// Files may change between the two stat passes.
+		all.files = max(0, all.files - indexed.files)
+		all.logical -= min(all.logical, indexed.logical)
+		all.allocated -= min(all.allocated, indexed.allocated)
+		return (byKind, indexed, all)
 	}
 }

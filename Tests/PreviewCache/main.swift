@@ -24,7 +24,8 @@ private final class Gate: @unchecked Sendable {
 		let b = await store.image(category: .bundled, key: "built in artwork") { png }
 		let hit = await store.image(category: .library, key: "first secret path") { fatalError("unnecessary rerender") }
 		try check(a == png && b == png && hit == png, "round trip")
-		let (categories, total) = try await store.usage()
+		let (categories, total, other) = try await store.usage()
+		try check(other.files == 0, "separate unmanaged accounting")
 		try check(total.files == 1 && total.logical == png.count && total.allocated > 0, "real allocation and physical single slot")
 		try check(categories[.library]?.files == 1 && categories[.bundled]?.files == 1, "cross-category sharing")
 		try await store.clear(.library)
@@ -43,6 +44,8 @@ private final class Gate: @unchecked Sendable {
 		try foreign.write(to: unknown)
 		try await store.clear(.bundled)
 		try await store.clear(.bundled)
+		let empty = try await store.usage()
+		try check(empty.1.files == 0 && empty.2.files == 2, "actual foreign files remain separately measured")
 		try check((try? Data(contentsOf: unknown)) == foreign && (try? Data(contentsOf: old)) == foreign, "unknown + edited preserved")
 
 		let gate = Gate()

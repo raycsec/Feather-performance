@@ -5,6 +5,8 @@
 int fpc_directory(const char *absolute_root, const char *relative, int create);
 uint8_t *fpc_read(int directory, const char *leaf, size_t maximum, size_t *length);
 int fpc_usage(int directory, const char *leaf, uint64_t *logical, uint64_t *allocated);
+// Direct regular single-link slots only; never recurse into user directories.
+int fpc_totals(int directory, uint64_t *files, uint64_t *logical, uint64_t *allocated);
 void fpc_digest(const uint8_t *data, size_t size, char hex[65]);
 // Move from trusted private staging to Files iff destination does not exist.
 int fpc_move_exclusive(int from, const char *source, int to, const char *dest);

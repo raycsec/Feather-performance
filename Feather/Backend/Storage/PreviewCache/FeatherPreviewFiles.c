@@ -3,6 +3,7 @@
 #endif
 #include "FeatherPreviewFiles.h"
 #include <errno.h>
+#include <dirent.h>
 #include <fcntl.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -68,6 +69,22 @@ int fpc_usage(int d, const char *name, uint64_t *logical, uint64_t *allocated) {
     if (!leaf(name) || fstatat(d,name,&st,AT_SYMLINK_NOFOLLOW) || !S_ISREG(st.st_mode) ||
         st.st_nlink != 1 || st.st_size < 0) return -1;
     *logical=(uint64_t)st.st_size; *allocated=(uint64_t)st.st_blocks*512;
+    return 0;
+}
+
+int fpc_totals(int directory,uint64_t *files,uint64_t *logical,uint64_t *allocated) {
+    int copy=openat(directory,".",dirs);
+    if (copy<0) return errno;
+    DIR *d=fdopendir(copy);
+    if (!d) { int e=errno; close(copy); return e; }
+    struct dirent *entry;
+    uint64_t n=0,l=0,a=0;
+    while ((entry=readdir(d))) {
+        uint64_t size,blocks;
+        if (!fpc_usage(directory,entry->d_name,&size,&blocks)) { n++; l+=size; a+=blocks; }
+    }
+    closedir(d);
+    *files=n; *logical=l; *allocated=a;
     return 0;
 }
 
