@@ -32,7 +32,7 @@ enum SnapshotIPA {
 
 	static func write(version: UUID, to output: URL, compression: Int,
 		progress: @escaping Progress = { _, _ in }, isCancelled: @escaping Check = { false }) async throws {
-		let store = await BundleSnapshots.shared.root
+		let store = BundleSnapshots.shared.root
 		try await write(store: store, version: version, to: output, compression: compression,
 			progress: progress, isCancelled: isCancelled)
 	}
