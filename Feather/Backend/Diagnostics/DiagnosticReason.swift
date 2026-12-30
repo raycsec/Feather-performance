@@ -39,6 +39,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case providerUnavailable
 	case providerAuthentication
 	case signingIdentity
+	case signingReviewChanged
 	case signingFailure
 	case credentialUnavailable
 	case systemRejected
@@ -93,6 +94,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .packageLayout: return issueText("The package layout is not supported.")
 		case .providerUnavailable: return issueText("The source device or Files provider is unavailable.")
 		case .providerAuthentication: return issueText("The Files provider requires authorization.")
+		case .signingReviewChanged: return issueText("The reviewed signing identity or profile changed or is unavailable.")
 		case .signingIdentity: return issueText("A valid signing identity is required.")
 		case .signingFailure: return issueText("The signer could not finish.")
 		case .credentialUnavailable: return issueText("The signing credential is unavailable.")
@@ -147,6 +149,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .packageLayout: return issueText("Export an IPA, not a ZIP of a wrapper folder. Put the main .app directly in Payload.")
 		case .providerUnavailable: return issueText("Reconnect the drive or open the provider in Files, download the file, then select it again.")
 		case .providerAuthentication: return issueText("Sign in through the provider in Files, then select the source again.")
+		case .signingReviewChanged: return issueText("Reopen the signing review with the current identity and provisioning profile. No new signed version was saved.")
 		case .signingIdentity: return issueText("Select your valid certificate and matching provisioning profile for this app and device.")
 		case .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
 		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")

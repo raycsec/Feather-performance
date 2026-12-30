@@ -1630,6 +1630,28 @@
           }
         }
       }
+    },
+    "The reviewed signing identity or profile changed or is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已审核的签名身份或描述文件已变更，或目前不可用。"
+          }
+        }
+      }
+    },
+    "Reopen the signing review with the current identity and provisioning profile. No new signed version was saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请使用当前身份和描述文件重新打开签名审核。本次未保存新的已签名版本。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
