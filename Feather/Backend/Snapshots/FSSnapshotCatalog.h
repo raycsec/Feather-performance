@@ -213,7 +213,7 @@ static int catalog_request(const char *store,const char *uuid,Query *q,int (*can
         if(!e&&attempt)e=cat_build(j,v,uuid,&src);
         Catalog c;cat_init(&c);
         if(!e){e=cat_open(v,&c,&src);if(e)retry=e==ENOENT||e==EBADMSG;}
-        if(!e&&q->path){j->objects=openat(root,"objects",DF);if(j->objects<0)e=errno;}
+        if(!e&&q->path&&!q->stat_kind){j->objects=openat(root,"objects",DF);if(j->objects<0)e=errno;}
         if(!e)e=query_cat(j,v,&c,q,&retry);
         close_stream(j);cat_close(&c);close(v);
         if(j->objects>=0){close(j->objects);j->objects=-1;}
