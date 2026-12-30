@@ -6,3 +6,7 @@ xcuserdata/
 deps
 cert.json
 _build
+
+# Python caches from the repository test harness (never a deliverable)
+__pycache__/
+*.py[cod]
