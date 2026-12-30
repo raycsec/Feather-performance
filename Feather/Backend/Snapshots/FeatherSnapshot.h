@@ -50,6 +50,16 @@ int fs_snapshot_page(const char *store,const char *uuid,const char *generation,u
                      char generation_out[65],uint64_t *next_ordinal,int *has_more);
 int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_t max_bytes,
                      int (*bytes)(void *,const void *,size_t),int (*cancelled)(void *),void *context);
+/* Generation-scoped projection APIs; direct lookups, never follow links.
+ * Small-file callback output is provisional until success. Range (1..65536
+ * bytes) copies nothing on failure; verifies the complete sealed recipe and
+ * all touched objects, not the bytes of untouched objects. Not a trust API. */
+int fs_snapshot_member_stat(const char *store,const char *uuid,const char *generation,const char *path,
+                            int *kind,uint64_t *size,int (*cancelled)(void *),void *context);
+int fs_snapshot_read_generation(const char *store,const char *uuid,const char *generation,const char *path,uint64_t max_bytes,
+                            int (*bytes)(void *,const void *,size_t),int (*cancelled)(void *),void *context);
+int fs_snapshot_read_range(const char *store,const char *uuid,const char *generation,const char *path,
+                            uint64_t offset,void *buffer,size_t count,int (*cancelled)(void *),void *context);
 #ifdef __cplusplus
 }
 #endif

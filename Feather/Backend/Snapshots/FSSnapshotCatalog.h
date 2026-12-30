@@ -122,18 +122,54 @@ typedef struct {
     const char *path,*generation;uint64_t ord,max;unsigned limit;
     FSPageVisit visit;int (*bytes)(void *,const void *,size_t);
     char *generation_out;uint64_t *next;int *more;
+    int *stat_kind;uint64_t *stat_size;
+    void *range_out;size_t range_count;uint64_t range_off;
 } Query;
 static int noop_entry(void *ctx,const char *p,int t,uint32_t m,int64_t time,uint64_t n,const char *link){
     (void)ctx;(void)p;(void)t;(void)m;(void)time;(void)n;(void)link;return 0;}
 static int noop_end(void *ctx){(void)ctx;return 0;}
+/* j->mf is positioned at the sealed file recipe. Hash its entire encoding
+ * (including recorded file digest); load/verify reference and canonical object
+ * bytes only for intersecting blocks. A range read is NOT whole-file validation.
+ * Hold the preview locally until the generation/recipe checks have succeeded. */
+static int cat_range(Job *j,const CatRow *r,Query *q) {
+    if(q->range_off>r->size||q->range_count>r->size-q->range_off)return ERANGE;
+    Byte *tmp=malloc(q->range_count);
+    if(!tmp)return ENOMEM;
+    uint64_t size=0,upper=q->range_off+q->range_count;size_t copied=0;
+    hinit(&j->mh);
+    int ok=u64(j,&size)&&size==r->size;
+    for(uint64_t off=0;ok&&off<size;){
+        size_t n=size-off>BLOCK?BLOCK:(size_t)(size-off);
+        int touch=off<upper&&off+n>q->range_off;
+        /* Same metadata-only decoding mode as a cold catalog build. Clearing
+           catalog_add for a touched block enables the normal reference checks. */
+        j->op=touch?FS_STREAM:FS_GC;j->catalog_add=touch?NULL:cat_add;
+        ok=running(j)&&restore_block(j,n);j->catalog_add=NULL;
+        if(ok&&touch){
+            uint64_t first=off>q->range_off?off:q->range_off,last=off+n<upper?off+n:upper;
+            size_t take=(size_t)(last-first);
+            memcpy(tmp+copied,j->original+(size_t)(first-off),take);copied+=take;
+        }
+        off+=n;
+    }
+    Byte recorded[32],digest[32];
+    if(ok)ok=raw(j,recorded,sizeof(recorded))&&copied==q->range_count;
+    hend(&j->mh,digest);
+    if(ok)ok=!memcmp(digest,r->body_hash,32)&&running(j);
+    if(ok)memcpy(q->range_out,tmp,copied);
+    free(tmp);return ok?0:(j->err?j->err:EBADMSG);
+}
 static int inspect_row(Job *j,int version,Catalog *c,Query *q,RowData *r){
+    if(q->stat_kind){*q->stat_kind=(int)r->h.type;*q->stat_size=r->h.size;return 0;}
     if(r->h.type!='F')return EINVAL;
-    if(r->h.size>q->max)return EFBIG;
+    if(!q->range_out&&r->h.size>q->max)return EFBIG;
     if(r->h.body>=c->h.size)return EBADMSG;
     int m=cat_file(version,"manifest",RF);if(m<0)return errno;
     if((j->refs=openat(version,"refs",DF))<0){close(m);return errno;}
     j->mf=fdopen(m,"rb");if(!j->mf){close(m);return errno;}
     if(fseeko(j->mf,(off_t)r->h.body,SEEK_SET))return errno;
+    if(q->range_out)return cat_range(j,&r->h,q);
     FSSnapshotSink sink={noop_entry,q->bytes,noop_end};j->sink=&sink;j->op=FS_STREAM;j->total=r->h.size;
     j->s->logical_bytes=0;hinit(&j->mh);Meta meta={0};int e=replay_file(j,-1,&meta)?0:j->err;
     j->sink=NULL;Byte hash[32];hend(&j->mh,hash);
@@ -142,6 +178,7 @@ static int inspect_row(Job *j,int version,Catalog *c,Query *q,RowData *r){
 }
 static int query_cat(Job *j,int v,Catalog *c,Query *q,int *retry){
     RowData r;char seal[65];hex(c->h.seal,seal);int e=0;
+    if(q->generation&&strcmp(q->generation,seal))return ESTALE;
     if(q->path){uint64_t head=0,i=cat_bucket(c,q->path)*8;if(bucket_page(c,i/4096*4096,0,i,&head)){*retry=1;return EBADMSG;}
         while(head){if(!running(j))return j->err;
             if((e=cat_row(c,head-1,&r))!=0){*retry=1;return e;}
@@ -149,7 +186,6 @@ static int query_cat(Job *j,int v,Catalog *c,Query *q,int *retry){
             head=r.h.prev;}
         return ENOENT;
     }
-    if(q->generation&&strcmp(q->generation,seal))return ESTALE;
     if(q->ord>c->h.count)return EINVAL;
     uint64_t end=q->ord+q->limit;if(end>c->h.count)end=c->h.count;
     // Validate all rows before emitting any callbacks, so cache repair cannot
@@ -193,12 +229,31 @@ int fs_snapshot_page(const char *store,const char *uuid,const char *gen,uint64_t
     Query q={.generation=gen,.ord=ord,.limit=limit,.visit=visit,.generation_out=out,.next=next,.more=more};
     return catalog_request(store,uuid,&q,cancel,ctx);
 }
-int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_t max,int (*bytes)(void *,const void *,size_t),
-                     int (*cancel)(void *),void *ctx){
-    if(!path||!*path||*path=='/'||max>CAT_READ_MAX||!bytes||strlen(path)>=CAT_PATH)return EINVAL;
+static int cat_valid_path(const char *path){
+    if(!path||!*path||*path=='/'||strnlen(path,CAT_PATH)>=CAT_PATH)return 0;
     for(const char *p=path;*p;){const char *q=strchr(p,'/');size_t n=q?(size_t)(q-p):strlen(p);
-        if(!n||n>255||(n==1&&*p=='.')||(n==2&&!memcmp(p,"..",2))||(q&&!q[1]))return EINVAL;
+        if(!n||n>255||(n==1&&*p=='.')||(n==2&&!memcmp(p,"..",2))||(q&&!q[1]))return 0;
         if(!q)break;
         p=q+1;}
-    Query q={.path=path,.max=max,.bytes=bytes};return catalog_request(store,uuid,&q,cancel,ctx);
+    return 1;
+}
+int fs_snapshot_read_generation(const char *store,const char *uuid,const char *gen,const char *path,uint64_t max,
+                     int (*bytes)(void *,const void *,size_t),int (*cancel)(void *),void *ctx){
+    if(!cat_valid_path(path)||max>CAT_READ_MAX||!bytes)return EINVAL;
+    Query q={.path=path,.generation=gen,.max=max,.bytes=bytes};return catalog_request(store,uuid,&q,cancel,ctx);
+}
+int fs_snapshot_read(const char *store,const char *uuid,const char *path,uint64_t max,int (*bytes)(void *,const void *,size_t),
+                     int (*cancel)(void *),void *ctx){
+    return fs_snapshot_read_generation(store,uuid,NULL,path,max,bytes,cancel,ctx);
+}
+int fs_snapshot_member_stat(const char *store,const char *uuid,const char *gen,const char *path,
+                            int *kind,uint64_t *size,int (*cancel)(void *),void *ctx){
+    if(!gen||!kind||!size||!cat_valid_path(path))return EINVAL;
+    Query q={.path=path,.generation=gen,.stat_kind=kind,.stat_size=size};return catalog_request(store,uuid,&q,cancel,ctx);
+}
+int fs_snapshot_read_range(const char *store,const char *uuid,const char *gen,const char *path,
+                           uint64_t offset,void *buffer,size_t count,int (*cancel)(void *),void *ctx){
+    if(!gen||!buffer||!count||count>65536||!cat_valid_path(path))return EINVAL;
+    Query q={.path=path,.generation=gen,.range_out=buffer,.range_off=offset,.range_count=count};
+    return catalog_request(store,uuid,&q,cancel,ctx);
 }
