@@ -196,6 +196,23 @@ jobs:
         run: |
           xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
             -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+      - name: Authenticate and reopen the original modern and BER PKCS12 files with the exact bundled framework family
+        id: p9_modern_p12
+        timeout-minutes: 9
+        shell: bash
+        run: |
+          fw=("$RUNNER_TEMP"/spm/checkouts/*/Frameworks/OpenSSL.xcframework)
+          [[ "${#fw[@]}" == 1 && -f "${fw[0]}/Info.plist" ]]
+          export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          P9_EXPECT_BUNDLED_VERSION=3.6.5 bash Tests/PKCS12Interop/run.sh modern "$RUNNER_TEMP/P9-P12-mac.json" "${fw[0]}"
+      - name: Retain exact framework-family PKCS12 authentication evidence, no credentials or fixture identities
+        if: ${{ !cancelled() && steps.p9_modern_p12.outcome == 'success' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P9-P12-mac
+          path: ${{ runner.temp }}/P9-P12-mac.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Compile Release for generic iPhoneOS (not simulator)
         shell: bash
         run: |
