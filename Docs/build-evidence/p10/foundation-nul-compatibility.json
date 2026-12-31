@@ -1,0 +1,27 @@
+{
+  "firstOfficialRun": 53031751395,
+  "job": 164209605517,
+  "source": "6ff5eee64af37c97c827155b720a7ce760ce92a3",
+  "conclusion": "failure",
+  "firstOfficialIPA": null,
+  "originalPublicJobLogSHA256": "381f879c97ab13c885dd56ac0ae60be2f3932efed2e2ff60426cad780d7de92a",
+  "unmodifiedProbe": "line 18, negative-route loop; seven native ZIP controls passed before this assertion",
+  "replay": {
+    "source": "same original route and probe Git blobs; no network or external material at execution",
+    "oldRouteSHA256": "9b986403f71450fd0a564d059cf9f1c8daf73bea7249385639d61e8089b76759",
+    "oldTestsSHA256": "505088ecc99012f1f2d0e2ebd8a32d2fe8845272296a8ac01958a3dc0ed4f80b",
+    "Swift6.0.3": "passed",
+    "Swift6.4.3": "original assertion failed with SIGILL after precondition; exactly existing fixed negative case 12 (encoded NUL) was admitted",
+    "Swift6.4.3PublicDistribution": "https://download.swift.org/swift-6.4.3-release/ubuntu2404/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubuntu24.04.tar.gz",
+    "Swift6.4.3ArchiveSHA256": "9456e95bcbf73849dde44c90e94c6e4f747f72b35f70891eb7ea8562a2aea202",
+    "Swift6.4.3VerifiedOfficialSignatureFingerprint": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F"
+  },
+  "corrected": {
+    "policySHA256": "305709d9fe7dcb46dc144fd2a8187b24c841bc7565514efa2756aff40fb79879",
+    "testsSHA256": "c099ae8c7be4e0c5ad75b409f87f112f8ca821b8332556ffe39a01153b92a305",
+    "covered": "existing complete admission and landing cases plus legal literal %00 spelling, non-ASCII encoded name and forbidden NUL inside a directory component",
+    "Swift6.0.3": "passed",
+    "Swift6.4.3": "passed"
+  },
+  "scope": "pure Foundation policy; no claim about real sharing, native app admission or signing; failed run did not build an IPA"
+}

@@ -12,6 +12,10 @@ enum SystemDocumentIntent: Equatable {
               parts.host?.isEmpty != false || parts.host?.lowercased() == "localhost",
               parts.user == nil, parts.password == nil, parts.port == nil,
               parts.query == nil, parts.fragment == nil, parts.percentEncodedPath.hasPrefix("/"),
+              // Modern Foundation intentionally preserves percent-encoded NUL in
+              // its decoded path view. Reject the actual encoded byte before
+              // passing a URL to filesystem APIs; do not decode twice.
+              !parts.percentEncodedPath.contains("%00"),
               !parts.path.hasPrefix("//"), !parts.percentEncodedPath.lowercased().contains("%2f"),
               !parts.path.contains("\\"), !parts.path.contains("\0"),
               !parts.path.split(separator: "/").contains("..") else { return nil }

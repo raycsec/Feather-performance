@@ -2,6 +2,8 @@
 
 P10 源码版本：**2.12.0**（主程序与实时活动扩展版本一致）。[本版变更与限制](Docs/releases/2.12.0.md)。更改源码版本号不是出包，也不证明能安装；下载只认已发布的预发布条目、对应提交和校验值。
 
+[P10 首次正式 CI](https://github.com/raycsec/Feather-performance/actions/runs/53031751395) 在构建 IPA 前终止。[Foundation 兼容性实测](Docs/build-evidence/p10/foundation-nul-compatibility.json) 记录了具体失败输入类别，以及修复后在两套 Swift 工具链上的结果。
+
 ![Feather](.github/landing.png)
 
 [English](README.md) · [下载测试构建](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [各版本验收记录](Docs/build-evidence/)

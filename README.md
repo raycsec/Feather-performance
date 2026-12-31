@@ -2,6 +2,8 @@
 
 P10 source version: **2.12.0**, for both the app and its Live Activity widget. [Changes and limits](Docs/releases/2.12.0.md). A source version is not a download or proof of installation: only a published prerelease with its own commit and checksum is a verified IPA.
 
+The [first P10 CI attempt](https://github.com/raycsec/Feather-performance/actions/runs/53031751395) stopped before building an IPA. The [Swift Foundation compatibility check](Docs/build-evidence/p10/foundation-nul-compatibility.json) records the exact failed input category and its local fix on both toolchains.
+
 ![Feather](.github/landing.png)
 
 [简体中文](README.zh-CN.md) · [Test builds](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [Verification records](Docs/build-evidence/)
