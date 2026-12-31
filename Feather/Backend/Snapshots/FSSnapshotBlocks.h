@@ -66,7 +66,14 @@ static int restore_dense(Job *j,size_t n){
     return (pos==n&&(j->op==FS_GC||lit==dn))||fail(j,EBADMSG);
 }
 static int save_block(Job *j,size_t n){
-    Byte key[32];char name[65];sha(j->original,n,key);memcpy(j->written_block_sha,key,32);hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
+    Byte key[32];char name[65];
+    // The private decoded buffer was already proven against this digest.
+    // Repetitive spans (empty pages, assets) do not need the same block hash
+    // again after exact full-byte comparison. put() still checks the current
+    // canonical inode/generation and its complete bytes before reuse.
+    if(j->base_cache.n==n&&!memcmp(j->original,j->base,n))memcpy(key,j->base_cache.key,sizeof(key));
+    else sha(j->original,n,key);
+    memcpy(j->written_block_sha,key,32);hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
     struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW))return put(j,j->original,n,key)&&single(j,key,n);
     if(errno!=ENOENT)return fail(j,errno);
     for(int w=0;w<2&&!j->err;w++){
