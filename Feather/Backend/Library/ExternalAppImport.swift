@@ -28,7 +28,7 @@ enum ExternalAppImport {
             // Review every admitted regular member for undeclared encrypted
             // Mach-O, not merely CFBundleExecutable paths. No decryption.
             let admission=fe_run_check_unencrypted(source.tree,stop,ctx)
-            if admission != 0 { return admission }
+            if admission != 0 { return admission == EBADMSG ? ENOTSUP : admission }
             return fs_snapshot_capture_external(root.path,version.uuidString.lowercased(),source.tree,
                 Int32(BundleSnapshotEncodingPolicy.effectiveValue),stop, { ctx,done,total in
                     guard let ctx else { return }
