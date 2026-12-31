@@ -232,7 +232,7 @@ static int bytes(void *ctx,const void *data,size_t count) {
     if(count&&s->awaitingPrefix){
         if(stopped(s))return ECANCELED;
         int level=far_adaptive_level(p,count<64?count:64);
-        if(level==1 && s->workers>1 && s->remaining>=2u*FDP_BLOCK){
+        if(level==1 && s->workers>1 && s->remaining>=(512u<<10)){
             if(!s->pool)s->pool=calloc(1,sizeof(*s->pool));
             if(s->pool)s->raw=fdp_open(s->pool,s->workers);
         }
