@@ -22,6 +22,14 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 		let privateError = NSError(domain: NSCocoaErrorDomain, code: CocoaError.fileWriteOutOfSpace.rawValue,
 			userInfo: [NSLocalizedDescriptionKey: explicitSecret])
 		try check(DiagnosticReason.failure(privateError) == .diskFull, "typed cause without copying error text")
+		let withheld = JobIssue(reason:.cloneCopyPermission)
+		try check(DiagnosticReason.failure(withheld) == .cloneCopyPermission, "copy authorization survives typed worker failure")
+		try check(DiagnosticReason.failure(NSError(domain:NSPOSIXErrorDomain,code:Int(ENOSPC))) == .diskFull,
+		          "actual runtime ENOSPC remains disk full")
+		try check(DiagnosticReason.failure(JobIssue(reason:.preflightSpace)) == .preflightSpace,
+		          "actual preflight capacity remains a separate reason")
+		try check(withheld.reason.nextStep != nil && withheld.reason.summary != DiagnosticReason.diskFull.summary,
+		          "copy authorization has distinct actionable localized text")
 		let a = UUID(), b = UUID()
 		func job(_ id: UUID, phase: String, status: JobStatus) -> JobRecord {
 			JobRecord(id: id, kind: .download, title: "https://fixture.invalid/path?key=" + explicitSecret,

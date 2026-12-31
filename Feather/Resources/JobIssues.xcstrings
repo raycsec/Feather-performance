@@ -15694,6 +15694,208 @@
           }
         }
       }
+    },
+    "Cloning is unavailable and a temporary copy was not allowed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستنساخ غير متاح ولم يُسمح بإنشاء نسخة مؤقتة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonování není dostupné a dočasná kopie nebyla povolena."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonen ist nicht verfügbar und eine temporäre Kopie wurde nicht erlaubt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloning is unavailable and a temporary copy was not allowed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede clonar y no se autorizó una copia temporal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le clonage est indisponible et la copie temporaire n’a pas été autorisée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kloning tidak tersedia dan salinan sementara tidak diizinkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La clonazione non è disponibile e la copia temporanea non è stata autorizzata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クローンを作成できず、一時コピーも許可されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복제를 사용할 수 없으며 임시 복사가 허용되지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonavimas negalimas, o laikinoji kopija nebuvo leista."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonowanie jest niedostępne, a kopia tymczasowa nie została dozwolona."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клонирование недоступно, а создание временной копии не разрешено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonlama kullanılamıyor ve geçici kopyaya izin verilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể nhân bản và chưa được phép tạo bản sao tạm thời."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法克隆，且尚未允许创建临时副本。"
+          }
+        }
+      }
+    },
+    "Retry from the same volume as temporary storage if cloning is supported, or allow a temporary full copy if there is enough space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعد المحاولة من وحدة التخزين نفسها المستخدمة للتخزين المؤقت إذا كانت تدعم الاستنساخ، أو اسمح بإنشاء نسخة مؤقتة كاملة إذا توفرت مساحة كافية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkuste použít stejný svazek jako dočasné úložiště, pokud podporuje klonování, nebo povolte úplnou dočasnou kopii, pokud máte dostatek místa."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuche es erneut auf demselben Volume wie der temporäre Speicher, sofern Klonen unterstützt wird, oder erlaube bei genügend Speicherplatz eine vollständige temporäre Kopie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry from the same volume as temporary storage if cloning is supported, or allow a temporary full copy if there is enough space."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a intentarlo desde el mismo volumen que el almacenamiento temporal si admite la clonación, o permite una copia temporal completa si hay suficiente espacio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayez depuis le même volume que le stockage temporaire s’il prend en charge le clonage, ou autorisez une copie temporaire complète si l’espace est suffisant."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba lagi dari volume yang sama dengan penyimpanan sementara jika kloning didukung, atau izinkan salinan sementara penuh jika ruang mencukupi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova dallo stesso volume dello spazio di archiviazione temporaneo, se supporta la clonazione, oppure consenti una copia temporanea completa se lo spazio è sufficiente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クローン作成に対応している場合は一時保存先と同じボリュームから再試行するか、十分な空き容量があれば一時的な完全コピーを許可してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임시 저장소와 같은 볼륨이 복제를 지원하면 해당 볼륨에서 다시 시도하거나 충분한 공간이 있을 때 전체 임시 복사를 허용하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandykite dar kartą iš to paties tomo kaip laikinoji saugykla, jei jis palaiko klonavimą, arba leiskite sukurti visą laikinąją kopiją, jei pakanka vietos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie z tego samego woluminu co pamięć tymczasowa, jeśli obsługuje klonowanie, lub zezwól na pełną kopię tymczasową, jeśli jest wystarczająco dużo miejsca."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторите попытку с того же тома, где находится временное хранилище, если он поддерживает клонирование, или разрешите полную временную копию при наличии достаточного места."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonlama destekleniyorsa geçici depolamayla aynı birimden yeniden deneyin veya yeterli alan varsa geçici tam kopyaya izin verin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử lại từ cùng phân vùng với bộ nhớ tạm nếu có hỗ trợ nhân bản, hoặc cho phép tạo bản sao tạm thời đầy đủ nếu có đủ dung lượng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若支持克隆，请从临时存储所在的同一卷重试；若有足够空间，也可明确允许创建完整临时副本。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

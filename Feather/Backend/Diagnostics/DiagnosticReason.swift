@@ -18,6 +18,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case deviceInstallFailure
 	case diskFull
 	case preflightSpace
+	case cloneCopyPermission
 	case accessDenied
 	case notReadable
 	case notWritable
@@ -74,6 +75,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .workerFailed: return issueText("The task could not finish.")
 		case .diskFull: return issueText("Storage filled up during the task.")
 		case .preflightSpace: return issueText("Not enough space to start this stage.")
+		case .cloneCopyPermission: return issueText("Cloning is unavailable and a temporary copy was not allowed.")
 		case .accessDenied: return issueText("Access was denied.")
 		case .notReadable: return issueText("Read access was denied.")
 		case .notWritable: return issueText("The destination is not writable.")
@@ -136,6 +138,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .workerFailed: return issueText("Check the stage below and retry from the original screen.")
 		case .diskFull: return issueText("Free space on the destination volume, then retry.")
 		case .preflightSpace: return issueText("Free space on the staging volume; compressed size is not the space needed to extract.")
+		case .cloneCopyPermission: return issueText("Retry from the same volume as temporary storage if cloning is supported, or allow a temporary full copy if there is enough space.")
 		case .accessDenied: return issueText("Unlock the device, select the input again in Files and check that the destination is writable.")
 		case .notReadable: return issueText("Unlock the device and select the source again in Files. The source only needs read access.")
 		case .notWritable: return issueText("Choose a writable destination. Do not change permissions on a read-only source.")

@@ -5,11 +5,11 @@ The app and Live Activity share task progress labels. Four additional runtime ta
 | Feature catalog | English source keys | Explicit non-English values |
 |---|---:|---:|
 | TaskProgress | 78 | 1,170 |
-| JobIssues | 165 | 2,475 |
+| JobIssues | 167 | 2,505 |
 | SigningReview | 85 | 1,275 |
 | SigningRoutes | 30 | 450 |
 | ExternalDocuments | 15 | 225 |
-| Total | 373 | 5,595 |
+| Total | 375 | 5,625 |
 
 Compared with the phase-two baseline at 24744d8, the 14 non-English/non-Simplified-Chinese languages add 5,172 values to the five tables (5,222 cells including 50 that already existed). All existing source keys and translations are retained. Some short words (for example, *Installation* in French) legitimately match English. The explicit allowlist is narrow; copying untranslated English prose does not pass.
 

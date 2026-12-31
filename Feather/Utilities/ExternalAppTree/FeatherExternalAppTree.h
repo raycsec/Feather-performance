@@ -48,4 +48,18 @@ int fe_app_tree_validate_portable_metadata(const FEAppTree *, fe_app_cancel_cb, 
 int fe_app_tree_stage(const FEAppTree *, const char *privateEmptyParent,
                       const char *appName, uint64_t copyBudget,
                       fe_app_cancel_cb, fe_app_progress_cb, void *, FEAppTreeStageStats *);
+// Extended status is specific to the copy preflight, not an inference from
+// ENOSPC. COPY_BUDGET means cloning is unavailable and the required copy
+// exceeds the caller's budget, after checking actual available space. SPACE
+// means a real capacity preflight failed; runtime ENOSPC keeps reason NONE.
+// Legacy entry point retains errno semantics and skips this extra distinction.
+typedef enum {
+    FE_APP_STAGE_NONE = 0,
+    FE_APP_STAGE_COPY_BUDGET,
+    FE_APP_STAGE_SPACE
+} FEAppTreeStageReason;
+int fe_app_tree_stage_ex(const FEAppTree *, const char *privateEmptyParent,
+                         const char *appName, uint64_t copyBudget,
+                         fe_app_cancel_cb, fe_app_progress_cb, void *, FEAppTreeStageStats *,
+                         FEAppTreeStageReason *);
 #endif

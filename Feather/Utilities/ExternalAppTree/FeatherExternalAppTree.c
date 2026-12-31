@@ -299,6 +299,20 @@ static int free_space(int fd,uint64_t needed){
     if(v.f_frsize&&needed/v.f_frsize+(needed%v.f_frsize!=0)>(uint64_t)v.f_bavail)return ENOSPC;
     return v.f_frsize?0:EIO;
 }
+static int copy_preflight(int fd,uint64_t needed,uint64_t budget,FEAppTreeStageReason *reason){
+    // Preserve the legacy errno ordering for callers without extended status.
+    if(!reason&&needed>budget)return ENOSPC;
+    int e=free_space(fd,needed);
+    if(e){
+        if(reason&&e==ENOSPC)*reason=FE_APP_STAGE_SPACE;
+        return e;
+    }
+    if(needed>budget){
+        if(reason)*reason=FE_APP_STAGE_COPY_BUDGET;
+        return ENOSPC;
+    }
+    return 0;
+}
 static int clone_unsupported(int e){return e==EXDEV||e==ENOTSUP||e==EOPNOTSUPP||e==ENOSYS||e==EINVAL||e==ENOTTY||e==EPERM||e==EACCES;}
 static int supported_metadata(int fd){
 #ifdef __APPLE__
@@ -353,8 +367,10 @@ static void remove_tree(int fd){
         else (void)unlinkat(fd,de->d_name,0);
     }closedir(d);
 }
-int fe_app_tree_stage(const FEAppTree *t,const char *parent,const char *name,uint64_t budget,
-                      fe_app_cancel_cb cb,fe_app_progress_cb progress,void *ctx,FEAppTreeStageStats *stats){
+int fe_app_tree_stage_ex(const FEAppTree *t,const char *parent,const char *name,uint64_t budget,
+                         fe_app_cancel_cb cb,fe_app_progress_cb progress,void *ctx,FEAppTreeStageStats *stats,
+                         FEAppTreeStageReason *reason){
+    if(reason)*reason=FE_APP_STAGE_NONE;
     if(!t||!parent||!name||!stats||!component(name))return EINVAL;
     *stats=(FEAppTreeStageStats){.logical_bytes=t->bytes};
     int p=open(parent,DF);if(p<0)return errno;
@@ -366,7 +382,7 @@ int fe_app_tree_stage(const FEAppTree *t,const char *parent,const char *name,uin
     if(!e)e=fe_app_tree_validate_portable_metadata(t,cb,ctx);
     if(e){close(p);return e;}
     stats->same_volume=ps.st_dev==t->entries[0].st.st_dev;
-    if(!stats->same_volume&&(t->bytes>budget||(e=free_space(p,t->bytes)))){close(p);return e?e:ENOSPC;}
+    if(!stats->same_volume&&(e=copy_preflight(p,t->bytes,budget,reason))){close(p);return e;}
     if(mkdirat(p,name,0700)){e=errno;close(p);return e;}
     int root=openat(p,name,DF);if(root<0){e=errno;(void)unlinkat(p,name,AT_REMOVEDIR);close(p);return e;}
     if(progress)progress(ctx,0,(int64_t)t->bytes);
@@ -390,8 +406,7 @@ int fe_app_tree_stage(const FEAppTree *t,const char *parent,const char *name,uin
 #endif
         }
         if(!e&&!cloned){
-            if(size>budget-stats->copied_bytes)e=ENOSPC;
-            else if(!(e=free_space(d,size))){
+            if(!(e=copy_preflight(d,size,budget-stats->copied_bytes,reason))){
                 if(dst<0)dst=openat(d,a->name,O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
                 if(dst<0)e=errno;
                 else e=copy_bytes(src,dst,size,t,stats,cb,progress,ctx);
@@ -426,4 +441,9 @@ int fe_app_tree_stage(const FEAppTree *t,const char *parent,const char *name,uin
     if(!e&&cancelled(cb,ctx))e=ECANCELED;
     if(e){remove_tree(root);(void)unlinkat(p,name,AT_REMOVEDIR);}
     close(root);close(p);return e;
+}
+
+int fe_app_tree_stage(const FEAppTree *t,const char *parent,const char *name,uint64_t budget,
+                      fe_app_cancel_cb cb,fe_app_progress_cb progress,void *ctx,FEAppTreeStageStats *stats){
+    return fe_app_tree_stage_ex(t,parent,name,budget,cb,progress,ctx,stats,NULL);
 }

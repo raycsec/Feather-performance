@@ -131,7 +131,17 @@ enum ExternalRun {
             let free=try available(at:package.workspace)
             guard free>=scratch else { throw JobIssue(reason:.preflightSpace) }
             let budget:UInt64=allowCopyFallback ? min(UInt64(source.logicalBytes),free-scratch) : 0
-            try check(fe_app_tree_stage(source.tree,package.workspace.path,source.name,budget,stop,progress,context,&stats))
+            var reason = FE_APP_STAGE_NONE
+            let rc=fe_app_tree_stage_ex(source.tree,package.workspace.path,source.name,budget,stop,progress,context,&stats,&reason)
+            if rc==ENOSPC {
+                if reason==FE_APP_STAGE_COPY_BUDGET {
+                    // Explicitly withheld copy permission is not a full disk.
+                    // A permitted copy can instead exceed the free-minus-reserve budget.
+                    throw JobIssue(reason:allowCopyFallback ? .preflightSpace : .cloneCopyPermission)
+                }
+                if reason==FE_APP_STAGE_SPACE { throw JobIssue(reason:.preflightSpace) }
+            }
+            try check(rc)
             try signal.check()
             // Re-check after successful per-file clones and any explicitly allowed copies.
             guard try available(at:package.workspace)>=scratch else { throw JobIssue(reason:.preflightSpace) }

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <unistd.h>
 
 static char base[1024],grant[2048],app[2048],stage[2048],file[2048],nested[2048],other[2048],out[2048];
@@ -42,10 +43,20 @@ int main(int argc,char **argv){
     int fd=-1;assert(!fe_app_tree_open_entry(t,0,&fd));assert(!fe_app_tree_check_entry(t,0,fd));close(fd);
     assert(!fe_app_tree_open_file(t,find(t,"original"),&fd));assert(!fe_app_tree_check_file(t,find(t,"original"),fd));close(fd);
     FEAppTreeStageStats stats={0};Progress pr={0};
+    FEAppTreeStageReason reason=FE_APP_STAGE_SPACE;
     int rc=fe_app_tree_stage(t,stage,"Fixture.app",0,NULL,progress,&pr,&stats);
-    if(rc){assert(rc==ENOSPC);assert(stats.copied_bytes==0);}
+    if(rc){
+        assert(rc==ENOSPC);assert(stats.copied_bytes==0);
+        // No same-volume clone on this host; ample actual free space and no consent.
+        assert(fe_app_tree_stage_ex(t,stage,"Fixture.app",0,NULL,NULL,NULL,&stats,&reason)==ENOSPC);
+        assert(stats.same_volume&&stats.copied_bytes==0&&reason==FE_APP_STAGE_COPY_BUDGET);
+        char absent[2048];path(absent,sizeof(absent),stage,"Fixture.app");assert(access(absent,F_OK)!=0);
+        puts("same-volume: unavailable clone + zero budget => COPY_BUDGET");
+    }
     else {assert(stats.clone_bytes==23&&stats.copied_bytes==0&&pr.previous==23);char p[2048],f[2048],d[2048],n[2048];path(p,sizeof(p),stage,"Fixture.app");path(f,sizeof(f),p,"original");assert(!unlink(f));path(d,sizeof(d),p,"PlugIns");path(n,sizeof(n),d,"example.appex");path(f,sizeof(f),n,"Info.plist");assert(!unlink(f)&&!rmdir(n)&&!rmdir(d)&&!rmdir(p));}
-    pr=(Progress){0};assert(!fe_app_tree_stage(t,stage,"Fixture.app",23,NULL,progress,&pr,&stats));
+    pr=(Progress){0};reason=FE_APP_STAGE_SPACE;
+    assert(!fe_app_tree_stage_ex(t,stage,"Fixture.app",23,NULL,progress,&pr,&stats,&reason));
+    assert(reason==FE_APP_STAGE_NONE);
     assert(stats.clone_bytes+stats.copied_bytes==23&&pr.previous==23);
     printf("small staging: cloned=%llu copied=%llu same-volume=%d\n",(unsigned long long)stats.clone_bytes,(unsigned long long)stats.copied_bytes,stats.same_volume);
     char p[2048],f[2048],d[2048],n[2048];path(p,sizeof(p),stage,"Fixture.app");path(f,sizeof(f),p,"original");
@@ -57,16 +68,21 @@ int main(int argc,char **argv){
             path(p,sizeof(p),argv[1],"Cross.app");
             assert(fe_app_tree_stage(t,argv[1],"Cross.app",22,NULL,NULL,NULL,&stats)==ENOSPC);
             assert(!stats.same_volume&&stats.copied_bytes==0&&access(p,F_OK)!=0);
-            pr=(Progress){0};assert(!fe_app_tree_stage(t,argv[1],"Cross.app",23,NULL,progress,&pr,&stats));
-            assert(!stats.same_volume&&stats.clone_bytes==0&&stats.copied_bytes==23&&pr.previous==23);
+            assert(fe_app_tree_stage_ex(t,argv[1],"Cross.app",0,NULL,NULL,NULL,&stats,&reason)==ENOSPC);
+            assert(reason==FE_APP_STAGE_COPY_BUDGET&&!stats.same_volume&&stats.copied_bytes==0&&access(p,F_OK)!=0);
+            assert(fe_app_tree_stage_ex(t,argv[1],"Cross.app",22,NULL,NULL,NULL,&stats,&reason)==ENOSPC);
+            assert(reason==FE_APP_STAGE_COPY_BUDGET&&!stats.same_volume&&stats.copied_bytes==0&&access(p,F_OK)!=0);
+            pr=(Progress){0};assert(!fe_app_tree_stage_ex(t,argv[1],"Cross.app",23,NULL,progress,&pr,&stats,&reason));
+            assert(reason==FE_APP_STAGE_NONE&&!stats.same_volume&&stats.clone_bytes==0&&stats.copied_bytes==23&&pr.previous==23);
             path(f,sizeof(f),p,"original");assert_data(f,"fixture");assert(!unlink(f));
             path(d,sizeof(d),p,"PlugIns");path(n,sizeof(n),d,"example.appex");path(f,sizeof(f),n,"Info.plist");assert(!unlink(f)&&!rmdir(n)&&!rmdir(d)&&!rmdir(p));
             puts("cross-volume: verified preflight denial and exact 23 B fallback");
         }else puts("cross-volume: SKIP (test roots on same filesystem)");
     }
     path(p,sizeof(p),stage,"Fixture.app");
-    pr=(Progress){0};assert(fe_app_tree_stage(t,stage,"Fixture.app",23,cancel_when_started,progress,&pr,&stats)==ECANCELED);
-    assert(access(p,F_OK)!=0);
+    pr=(Progress){0};reason=FE_APP_STAGE_COPY_BUDGET;
+    assert(fe_app_tree_stage_ex(t,stage,"Fixture.app",23,cancel_when_started,progress,&pr,&stats,&reason)==ECANCELED);
+    assert(reason==FE_APP_STAGE_NONE&&access(p,F_OK)!=0);
     // Explicitly reject private parent nested in source, including empty dirs.
     path(p,sizeof(p),app,"Empty");dir(p);assert(fe_app_tree_validate(t,NULL,NULL)!=0);fe_app_tree_close(t);t=select_tree();
     assert(fe_app_tree_stage(t,p,"Output.app",100,NULL,NULL,NULL,&stats)==EPERM);assert(!rmdir(p));fe_app_tree_close(t);
@@ -103,6 +119,27 @@ int main(int argc,char **argv){
             path(member,sizeof(member),f,"original");assert(!unlink(member));path(d,sizeof(d),f,"PlugIns");path(n,sizeof(n),d,"example.appex");path(member,sizeof(member),n,"Info.plist");assert(!unlink(member)&&!rmdir(n)&&!rmdir(d)&&!rmdir(f));
         }
         fe_app_tree_close(t);assert(!fstat(fd,&before)&&before.st_blocks<1024*1024);
+    }
+    if(argc==2){
+        struct stat sourceStat,destStat;struct statvfs v;
+        assert(!stat(app,&sourceStat)&&!stat(argv[1],&destStat)&&!statvfs(argv[1],&v));
+        if(sourceStat.st_dev!=destStat.st_dev&&v.f_frsize&&v.f_bavail<=(UINT64_C(1)<<40)/v.f_frsize){
+            uint64_t available=(uint64_t)v.f_bavail*v.f_frsize;
+            uint64_t unavailable=available+(UINT64_C(1)<<30);
+            // A sparse logical member exceeds measured actual destination capacity.
+            // Do not allocate it and do not write any payload on the destination.
+            assert(!ftruncate(fd,(off_t)unavailable));t=select_tree();
+            path(f,sizeof(f),argv[1],"NoSpace.app");
+            assert(fe_app_tree_stage_ex(t,argv[1],"NoSpace.app",UINT64_MAX,NULL,NULL,NULL,&stats,&reason)==ENOSPC);
+            assert(reason==FE_APP_STAGE_SPACE&&!stats.same_volume&&stats.copied_bytes==0&&stats.clone_bytes==0&&access(f,F_OK)!=0);
+            assert(fe_app_tree_stage_ex(t,argv[1],"NoSpace.app",0,NULL,NULL,NULL,&stats,&reason)==ENOSPC);
+            assert(reason==FE_APP_STAGE_SPACE&&stats.copied_bytes==0&&access(f,F_OK)!=0);
+            assert(fe_app_tree_stage(t,argv[1],"NoSpace.app",0,NULL,NULL,NULL,&stats)==ENOSPC);
+            printf("real capacity: destination available=%llu required=%llu => SPACE before copy, regardless of budget\n",
+                   (unsigned long long)available,(unsigned long long)fe_app_tree_bytes(t));
+            fe_app_tree_close(t);
+            struct stat allocated;assert(!fstat(fd,&allocated)&&allocated.st_blocks<1024*1024);
+        }else puts("actual capacity preflight: SKIP (no safe distinct test root or >1 TiB destination)");
     }
     close(fd);assert(!unlink(p));assert(!unlink(file));assert(!unlink(out)&&!rmdir(other)&&!rmdir(nested)&&!rmdir(app)&&!rmdir(grant)&&!rmdir(stage)&&!rmdir(base));
     puts("external app tree tests passed");return 0;
