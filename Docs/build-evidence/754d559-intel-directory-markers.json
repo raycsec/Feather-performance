@@ -1,0 +1,24 @@
+{
+  "source": "754d5597b3b857b34f29a8c492818fb9f0c27cb2",
+  "run": 52972906280,
+  "job": 164030378435,
+  "conclusion": "failure",
+  "completed": "2026-12-31T15:58:03Z",
+  "caseConclusion": "failure",
+  "caseStart": "2026-12-31T15:18:54Z",
+  "caseEnd": "2026-12-31T15:23:56Z",
+  "markers": [
+    [
+      "2026-12-31T15:20:52.8490080Z",
+      "P3_ROUTE preflight"
+    ],
+    [
+      "2026-12-31T15:22:03.9030960Z",
+      "P3_UI_FAILURE localFilesUnavailable"
+    ],
+    [
+      "2026-12-31T15:23:56.5995500Z",
+      "##[error]Process completed with exit code 65."
+    ]
+  ]
+}
