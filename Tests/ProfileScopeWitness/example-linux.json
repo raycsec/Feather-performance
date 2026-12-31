@@ -1,0 +1,170 @@
+{
+  "appleTrustVerified": false,
+  "differentSyntheticEnvelopes": true,
+  "fixture": "Ephemeral privately generated synthetic non-Apple CMS and identities. No installed app or authenticated Apple permission.",
+  "host": "Linux x86_64",
+  "installedOrLaunched": false,
+  "originalInertBinarySHA256": "aa185f0f082537f6f475da799b59ccc73c7fc43cfe60284f4f79edd4e96abf5a",
+  "ownerCredentialsRead": false,
+  "profiles": [
+    {
+      "advancedGrants": [
+        {
+          "declaredInProfile": true,
+          "displayNote": "Selects the development or production push-notification environment.",
+          "displayValue": "development",
+          "key": "aps-environment",
+          "zhHansExplanationFromProductCatalog": "选择开发或生产推送通知环境。"
+        },
+        {
+          "declaredInProfile": true,
+          "displayNote": "Requests additional virtual address space on supported devices.",
+          "displayValue": "true",
+          "key": "com.apple.developer.kernel.extended-virtual-addressing",
+          "zhHansExplanationFromProductCatalog": "在支持的设备上申请更多虚拟地址空间。"
+        },
+        {
+          "declaredInProfile": true,
+          "displayNote": "Requests a larger memory limit on supported devices.",
+          "displayValue": "true",
+          "key": "com.apple.developer.kernel.increased-memory-limit",
+          "zhHansExplanationFromProductCatalog": "在支持的设备上申请更高的内存上限。"
+        },
+        {
+          "declaredInProfile": true,
+          "displayNote": "Shares an app-group container with approved targets.",
+          "displayValue": "group.org.example.fixture",
+          "key": "com.apple.security.application-groups",
+          "zhHansExplanationFromProductCatalog": "让已获批准的目标共享应用组容器。"
+        }
+      ],
+      "declaredDeviceCount": 3,
+      "envelopeIssuerSelectedInstead": "Incompatible",
+      "explicitHypotheticalRequestComparisons": [
+        {
+          "key": "aps-environment",
+          "reviewVerdict": "Matches inspected values"
+        },
+        {
+          "key": "com.apple.developer.kernel.extended-virtual-addressing",
+          "reviewVerdict": "Matches inspected values"
+        },
+        {
+          "key": "com.apple.developer.kernel.increased-memory-limit",
+          "reviewVerdict": "Matches inspected values"
+        },
+        {
+          "key": "com.apple.security.application-groups",
+          "reviewVerdict": "Matches inspected values"
+        }
+      ],
+      "keysVisibleInProfileDisclosure": [
+        "application-identifier",
+        "aps-environment",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.developer.team-identifier",
+        "com.apple.security.application-groups",
+        "get-task-allow",
+        "keychain-access-groups"
+      ],
+      "missingLeafMembership": "Needs verification",
+      "permitsConfirmationOfPreparation": false,
+      "profile": "A",
+      "scope": "TSTSEED001.org.example.other.only",
+      "selectedLeafMatchesDeveloperList": true,
+      "targets": [
+        {
+          "id": "org.example.testspace.host",
+          "originalEvidence": "Unsigned input",
+          "role": "host",
+          "targetScopeVerdict": "Incompatible"
+        },
+        {
+          "id": "org.example.testspace.host.widget",
+          "originalEvidence": "Unsigned input",
+          "role": "widget",
+          "targetScopeVerdict": "Incompatible"
+        }
+      ],
+      "team": "TSTTEAM001",
+      "trustAndRevocation": "Needs verification",
+      "type": "Ad Hoc distribution (declared)"
+    },
+    {
+      "advancedGrants": [
+        {
+          "declaredInProfile": false,
+          "key": "aps-environment"
+        },
+        {
+          "declaredInProfile": false,
+          "key": "com.apple.developer.kernel.extended-virtual-addressing"
+        },
+        {
+          "declaredInProfile": false,
+          "key": "com.apple.developer.kernel.increased-memory-limit"
+        },
+        {
+          "declaredInProfile": false,
+          "key": "com.apple.security.application-groups"
+        }
+      ],
+      "declaredDeviceCount": 3,
+      "envelopeIssuerSelectedInstead": "Incompatible",
+      "explicitHypotheticalRequestComparisons": [
+        {
+          "key": "aps-environment",
+          "reviewVerdict": "Incompatible"
+        },
+        {
+          "key": "com.apple.developer.kernel.extended-virtual-addressing",
+          "reviewVerdict": "Incompatible"
+        },
+        {
+          "key": "com.apple.developer.kernel.increased-memory-limit",
+          "reviewVerdict": "Incompatible"
+        },
+        {
+          "key": "com.apple.security.application-groups",
+          "reviewVerdict": "Incompatible"
+        }
+      ],
+      "keysVisibleInProfileDisclosure": [
+        "application-identifier",
+        "com.apple.developer.team-identifier",
+        "get-task-allow",
+        "keychain-access-groups"
+      ],
+      "missingLeafMembership": "Needs verification",
+      "permitsConfirmationOfPreparation": true,
+      "profile": "B",
+      "scope": "TSTSEED001.org.example.testspace.*",
+      "selectedLeafMatchesDeveloperList": true,
+      "targets": [
+        {
+          "id": "org.example.testspace.host",
+          "originalEvidence": "Unsigned input",
+          "role": "host",
+          "targetScopeVerdict": "Matches inspected values"
+        },
+        {
+          "id": "org.example.testspace.host.widget",
+          "originalEvidence": "Unsigned input",
+          "role": "widget",
+          "targetScopeVerdict": "Matches inspected values"
+        }
+      ],
+      "team": "TSTTEAM001",
+      "trustAndRevocation": "Needs verification",
+      "type": "Ad Hoc distribution (declared)"
+    }
+  ],
+  "sameFakeDeviceListBoth": true,
+  "sameGeneratedSelectedLeafBoth": true,
+  "sameProfileDisplayNameBoth": true,
+  "signedApplication": false,
+  "source": "60328764aaa18bff0a2486bc75c4c9706c1af29c",
+  "testedRealP8ReviewModel": true,
+  "visualDeviceUIObserved": false
+}
