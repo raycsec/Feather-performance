@@ -468,7 +468,7 @@ jobs:
         run: |
           OPENSSL_PREFIX="$(brew --prefix openssl@3)"
           export PATH="$OPENSSL_PREFIX/bin:$PATH"
-          python3 -B Tests/ApplePKCS12Observation/run.py --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
+          python3 -B Tests/ApplePKCS12Observation/run.py --public-history-source Tests/ApplePKCS12Observation/public-vectors --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
       - name: Retain the independent platform API observation, even on failure
         if: ${{ !cancelled() && (steps.p10_apple_pkcs12.outcome == 'success' || steps.p10_apple_pkcs12.outcome == 'failure') }}
         timeout-minutes: 2

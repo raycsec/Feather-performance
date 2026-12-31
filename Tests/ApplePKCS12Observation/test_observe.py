@@ -35,6 +35,17 @@ class Observations(unittest.TestCase):
         for source in ('v3-certs-RC2','v3-certs-TDES'):
             self.assertIn('observe(@"'+source+'", @"v3-certs", nil)',src)
 
+    def test_vendored_upstream_certificates_are_the_two_immutable_known_files_only(self):
+        public=run.HERE/'public-vectors'
+        self.assertEqual({x.name for x in (public/'test/certs').iterdir()},set(run.PUBLIC_HISTORY))
+        with tempfile.TemporaryDirectory() as t:
+            app=Path(t)
+            run.copy_public_history(public,app)
+            for name,digest in run.PUBLIC_HISTORY.items():
+                self.assertEqual(run.hashlib.sha256((app/name).read_bytes()).hexdigest(),digest)
+        ci=(run.HERE.parents[1]/'.github/workflows/feather-performance.yml').read_text()
+        self.assertIn('--public-history-source Tests/ApplePKCS12Observation/public-vectors',ci)
+
     def test_modern_synthetic_input_and_bad_mac_in_host_library(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);app=root/'test.app';app.mkdir()
