@@ -68,3 +68,5 @@ cancel/reject, Files provider withdrawal, low space, memory pressure, background
 and workspace/lease cleanup. Include a ZIP64-sized authorized example if
 available, comparing installed bytes/capability outcomes with the materialized
 baseline. Do not publish a user's certificate, app, secret URL or identity.
+
+[Fully allocated 5 GiB + 123 B test](../Tests/VirtualOTA/linux-dense5-full.json): native pre-seal 5.88 s, streaming full ZIP HTTP body 9.06 s, independent full ZIP member range readback 16.64 s. No whole IPA on disk. This is a Linux loopback test, not a device or native TLS acceptance result.

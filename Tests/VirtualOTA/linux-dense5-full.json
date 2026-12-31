@@ -1,0 +1,27 @@
+{
+  "commit": "a1a39c91d3c1cdab62b77b057fde8631ee8e72d1",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "workload": "original, deterministic, high-entropy, fully allocated data, not a signed installable app",
+  "size": 5368709243,
+  "source_allocated": 5368717312,
+  "sample_deflate_ratio": [
+    1.000396728515625,
+    1.000396728515625,
+    1.000396728515625
+  ],
+  "source_sha256": "1297e8cceaa7a7bbf468f6f31746859f519494faff38154cbe31f1d38a0dffc6",
+  "source_crc32": "2981027a",
+  "virtual_zip_bytes": 5368709880,
+  "virtual_zip_sha256": "8abbc874d58c2e66bd0088e1efaa4fc31df8ab99b8bedeb6ba5e4d9ed3e5fefc",
+  "archive_files_written": 0,
+  "index_and_verifier_bytes": 917936,
+  "generate_seconds": 29.200311435999993,
+  "seal_seconds": 5.88023032000001,
+  "full_http_get_seconds": 9.058830037999996,
+  "full_stdlib_zip_read_across_ranges_seconds": 16.63872850200005,
+  "range_reader_chunks": 1281,
+  "process_peak_rss_kib": 36272,
+  "reserve_bytes": 8589934592,
+  "source_still_readonly": true,
+  "scope": "Production C read/ZIP path, Python test HTTP adapter + real loopback client; no Vapor, TLS, device, signing, lock-screen or OS installation."
+}

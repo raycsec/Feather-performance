@@ -1,8 +1,12 @@
 # Feather Performance · 当前进度
 
+## 第三阶段：已解包 app 文件夹
+
+请看 [Files 导入、一次性签名与安装模式](Docs/P3-DIRECTORY.zh-CN.md)、[R31–34 验收矩阵](Docs/REQUIREMENTS-P3.zh-CN.md)及[独立复核](Docs/P3-INDEPENDENT-0313bf3.zh-CN.md)。真实 5 GiB 密集源已做两次完整 HTTP/ZIP 回读，20/30 GiB 稀疏源已全长读取。三者均使用原创素材；不能替代 20/30 GiB 稠密真机、真实 Apple 安装及后台验收。本阶段不更改 P2 的性能对照与包体结论。
+
 ## 第二阶段：数据通路、后台与需求核查（设备产物另验）
 
-- [原 30 项审计](Docs/REQUIREMENTS-BASELINE.zh-CN.md)按身份迁移源码冻结；[P2 逐项增量](Docs/REQUIREMENTS-P2.zh-CN.md)与[独立增量复核](Docs/P2-INDEPENDENT-05773b6.zh-CN.md)列实现、测试、限制和仍缺项。未全部验收。
+- [原 30 项审计](Docs/REQUIREMENTS-BASELINE.zh-CN.md)按身份迁移源码冻结；[P2 逐项增量](Docs/REQUIREMENTS-P2.zh-CN.md)与[独立增量复核](Docs/P2-INDEPENDENT-05733b6.zh-CN.md)列实现、测试、限制和仍缺项。未全部验收。
 - 固定两份 clean 源码、真实 90,088,211 B 密集 ZIP、70 文件/137,367,259 B 逻辑数据、8 对交错 Linux/ext4：[数据与复验](Tests/Performance2/README.zh-CN.md)。限定的“原件指纹→冷入库→验证元数据→导出→独立 ZIP/CRC/SHA 校验”最终实时让位入口中位 **5.775 → 3.501 秒**（吞吐 **+65.0%**、耗时 **−39.4%**，没有耗时减半）。[真机密集包验收工具与步骤](Tests/DeviceAcceptance/README.zh-CN.md)仅作待验工具。P95 6.412→6.104 秒；冷入库 1.581→1.836 秒，导出 RSS 6,470→10,684 KiB。端到端手机签名安装未测。
 - 资源宽裕时大成员导出采用有界分片/有序组装，和复杂包 staged 解包共享 1–6 路 FIFO；普通直接 ZIP→CAS、系统下载和安装服务不是同一套工作线程。活跃内存、温度、吞吐与存储权衡见 [平台内存策略](Docs/Memory.md)。
 - [后台矩阵](Docs/BACKGROUND_EXECUTION.md)：系统下载完成先保存受保护收据；前台或获准的后台处理只消费可验证的已授权项，停止后保留可明确恢复的来源。签名精确 generation/已提交产物可找回，系统模糊结果不会触发二次签名或重装。

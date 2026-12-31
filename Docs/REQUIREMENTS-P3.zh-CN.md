@@ -9,3 +9,7 @@
 | R34 | 本地 OTA 一次性使用，不在 Feather 落地整份 IPA | 实验性、须明确打开。对实际原件或已签私有 COW 树创建有界 STORE/ZIP64 视图，系统普通 HTTP/HEAD/range/416，先封印、逐块验证读，再发送；源变/取消拒绝，不隐式转用磁盘。Linux 20 GiB + 123 B 稀疏全读耗时27.9 s，索引+单块2,883,936 B、额外归档文件0 B；真实 HTTP 标准客户端小包及分段/CRC/SHA通过。 | 非完整 20 GiB 的 HTTP 传输或设备安装；paired 仍需实体文件，跨卷重签可要求私有完整副本且必须授权，iOS 仍占安装所需空间。Vapor/TLS、签名授权、真机挂起/范围恢复另验。 |
 
 详细结果、可复现命令与已知限制见 [P3 目录专项](P3-DIRECTORY.zh-CN.md)。
+
+新增[5 GiB + 123 B 高熵实分配样本](../Tests/VirtualOTA/linux-dense5-full.json)：源实际占 5,368,717,312 B；封印全读 5.88 s，随后通过真实 loopback 两次完整读回：整份虚拟 ZIP 9.06 s，独立标准 ZIP 阅读器分 1,281 个范围分块读完并核 CRC/SHA 用 16.64 s。额外完整 IPA/ZIP 写盘为 0；索引及验证块 917,936 B，整个 Python/C 测试进程峰值 36,272 KiB。单次 Linux 测量，不是真机、Vapor/TLS、完整签安或 A/B；20/30 GiB 的实分配高熵资料仍待更大存储。
+
+[独立审计（含 0555 只读根目录恢复复验）](P3-INDEPENDENT-0313bf3.zh-CN.md)。

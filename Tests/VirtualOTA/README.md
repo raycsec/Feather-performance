@@ -59,3 +59,9 @@ path. It flips a returned byte from pread/pread64 only after creating a
 valid index, and confirms that the wrapper ran, the original inode and times
 are unchanged, no corrupted bytes are delivered, and subsequent reads remain
 failed. The wrapper is compiled solely in this test command, not in Feather.
+
+## Dense, full-body and full-range ZIP64 readback
+
+[Machine-readable result](linux-dense5-full.json), source `a1a39c9`. Unlike the sparse cases, this original high-entropy 5 GiB + 123 B member physically allocated 5,368,717,312 B and was read end-to-end twice through loopback. A complete 5,368,709,880 B virtual ZIP was received by a streaming HTTP client (9.06 s); Python's independent standard ZIP reader then reread the complete member over 1,281 range-reader chunks (16.64 s), verifying source SHA-256 and CRC. Preparing/sealing the production native index took 5.88 s; the index plus its verification buffer used 917,936 B, not the entire process RSS (36,272 KiB). No local complete ZIP/IPA was written. These single observations are not an A/B performance comparison or a claim about physical iOS signing or installation.
+
+Reproduce on a disposable, sufficiently large volume: `python3 -B Tests/VirtualOTA/dense_stream.py --work-parent /path/to/disposable/work --gib 5 --allow-dense --out /path/to/report.json`. Explicit dense 20/30 GiB variants need additional space; the script enforces an 8 GiB reserve. Neither was run on this 20 GiB computer.

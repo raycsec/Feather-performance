@@ -1,5 +1,7 @@
 # 续接
 
+**P3 接手入口：** [目录/一次性工作流](Docs/P3-DIRECTORY.zh-CN.md)、[R31–34 矩阵](Docs/REQUIREMENTS-P3.zh-CN.md)、[5 GiB 密集完整 HTTP 读回证据](Tests/VirtualOTA/linux-dense5-full.json)。默认源只读、非配对实验虚拟 OTA 须主动启用，scope/系统安装结果不可假定；请按当前精确 SHA 的设备 IPA 与独立 Files UI 作业取证。
+
 **P2 接手入口：** 先核当前分支和精确源码、产物。读 [P2 逐项矩阵](Docs/REQUIREMENTS-P2.zh-CN.md)、[冻结对照协议及原始八对](Tests/Performance2/README.zh-CN.md)及[后台所有权](Docs/BACKGROUND_EXECUTION.md)。仅对受控 4-worker Linux 密集样本的本地数据流水作性能结论；不要把身份版本 cfa3fc1 的 IPA、模拟器或便携测试当作 P2 真实设备验收。签名意外中断后只消费受核验既有产物，平台写入保持租约和有限并发。
 
 身份迁移阶段 `cfa3fc1` 已经有独立核验的 [未签设备包与哈希证据](Docs/build-evidence/cfa3fc1-unsigned.json)，实际 [设备 job](https://github.com/raycsec/Feather-performance/actions/runs/52927212122/job/163862049242) 成功、三份 arm64 无签名；**不是**上方 P2 的 CI 编译结果。`42e3fb3` [新候选另行构建](https://github.com/raycsec/Feather-performance/actions/runs/52931882628)，只按它自己的包体/回归证据签发。

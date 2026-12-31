@@ -49,3 +49,5 @@ Apple 的 [Files 目录授权/书签说明](https://developer.apple.com/document
 
 
 如果提供商把真实 .app 列为可用“打开方式”，Feather 仅注册系统 application-bundle 类型的**备选查看器**并声明支持就地打开。收到文件 URL 后显示与内置选择器相同的只读审查；不自动保存、签名、安装，也不声明拥有所有普通文件夹。不是所有提供商都能就地提供 .app 或显示该菜单；这时请从应用内选择 .app 或其唯一父目录。提供商/系统可能自行同步或暂存，物理空间不能由 Feather 保证。
+
+新增[5 GiB + 123 B 高熵实分配样本](../Tests/VirtualOTA/linux-dense5-full.json)：源实际占 5,368,717,312 B；封印全读 5.88 s，随后通过真实 loopback 两次完整读回：整份虚拟 ZIP 9.06 s，独立标准 ZIP 阅读器分 1,281 个范围分块读完并核 CRC/SHA 用 16.64 s。额外完整 IPA/ZIP 写盘为 0；索引及验证块 917,936 B，整个 Python/C 测试进程峰值 36,272 KiB。单次 Linux 测量，不是真机、Vapor/TLS、完整签安或 A/B；20/30 GiB 的实分配高熵资料仍待更大存储。
