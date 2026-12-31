@@ -69,6 +69,30 @@
             "state": "translated",
             "value": "Cần có danh tính ký hợp lệ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم استخدام هوية توقيع سارية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je vyžadována platná podpisová identita."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reikia galiojančios pasirašymo tapatybės."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymagana jest ważna tożsamość do podpisywania."
+          }
         }
       }
     },
@@ -139,6 +163,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thời gian thực thi trong nền đã hết."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت المهلة المخصّصة للتنفيذ في الخلفية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas pro práci na pozadí vypršel."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baigėsi darbui fone skirtas laikas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas wykonywania w tle dobiegł końca."
           }
         }
       }
@@ -211,6 +259,30 @@
             "state": "translated",
             "value": "Mã định danh gói"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف الحزمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifikátor balíčku"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketo identifikatorius"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identyfikator pakietu"
+          }
         }
       }
     },
@@ -281,6 +353,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra yêu cầu xác nhận trên thiết bị, trạng thái tin cậy và điều kiện áp dụng hồ sơ. Hãy dùng bản dựng hợp lệ đã ký cho thiết bị này."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من التأكيد على الجهاز ومن الثقة وملاءمة ملف التعريف. استخدم إصدارًا صالحًا موقّعًا لهذا الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte potvrzení na zařízení, důvěryhodnost a vhodnost profilu. Použijte platné sestavení podepsané pro toto zařízení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite patvirtinimą įrenginyje, patikimumą ir profilio tinkamumą. Naudokite galiojančią šiam įrenginiui pasirašytą komponavimo versiją."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź potwierdzenie na urządzeniu, ustawienia zaufania i zgodność profilu. Użyj prawidłowej kompilacji podpisanej dla tego urządzenia."
           }
         }
       }
@@ -353,6 +449,30 @@
             "state": "translated",
             "value": "Kiểm tra xem tệp còn tồn tại và đã được tải xuống chưa, rồi chọn lại."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكّد من أن الملف لا يزال موجودًا وأنه مُنزَّل، ثم حدّده مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte, zda soubor stále existuje a je stažený, a vyberte ho znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įsitikinkite, kad failas tebeegzistuoja ir yra atsisiųstas, tada pasirinkite jį iš naujo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź, czy plik nadal istnieje i został pobrany, a następnie wybierz go ponownie."
+          }
         }
       }
     },
@@ -423,6 +543,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra kết nối và xem nguồn còn khả dụng hay không, rồi thử lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من الاتصال وتوفّر المصدر، ثم أعد المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte připojení a dostupnost zdroje a zkuste to znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite ryšį ir įsitikinkite, kad šaltinis pasiekiamas, tada bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź połączenie oraz dostępność źródła i spróbuj ponownie."
           }
         }
       }
@@ -495,6 +639,30 @@
             "state": "translated",
             "value": "Hãy kiểm tra thiết bị trước khi thử lại; chưa xác nhận được việc cài đặt."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من الجهاز قبل إعادة المحاولة؛ لم يتم تأكيد التثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Před opakováním zkontrolujte zařízení. Instalace nebyla potvrzena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš bandydami dar kartą patikrinkite įrenginį. Diegimas nepatvirtintas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed ponowną próbą sprawdź urządzenie. Instalacja nie została potwierdzona."
+          }
         }
       }
     },
@@ -565,6 +733,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra số mục và kích thước sau khi giải nén; nếu có thể, hãy xuất một gói nhỏ hơn."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من عدد العناصر والحجم بعد فك الضغط. صدّر حزمة أصغر إن أمكن."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte počet položek a velikost po rozbalení. Pokud je to možné, exportujte menší balíček."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite įrašų skaičių ir dydį išskleidus. Jei įmanoma, eksportuokite mažesnį paketą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź liczbę wpisów i rozmiar po rozpakowaniu. Jeśli to możliwe, wyeksportuj mniejszy pakiet."
           }
         }
       }
@@ -637,6 +829,30 @@
             "state": "translated",
             "value": "Kiểm tra kết quả trước khi thử lại từ màn hình ban đầu."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من النتيجة قبل إعادة المحاولة من الشاشة الأصلية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Než akci zopakujete na původní obrazovce, zkontrolujte výsledek."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš kartodami veiksmą pradiniame ekrane patikrinkite rezultatą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź wynik, zanim ponowisz próbę na ekranie, z którego rozpoczęto operację."
+          }
         }
       }
     },
@@ -707,6 +923,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra hồ sơ đã chọn, hiệu lực của chứng chỉ và gói ứng dụng gốc, rồi thử lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من ملف التعريف المحدد وصلاحية الشهادة والحزمة الأصلية، ثم أعد المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte vybraný profil, platnost certifikátu a původní balíček a zkuste to znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite pasirinktą profilį, sertifikato galiojimą ir pradinį paketą, tada bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź wybrany profil, ważność certyfikatu oraz oryginalny pakiet i spróbuj ponownie."
           }
         }
       }
@@ -779,6 +1019,30 @@
             "state": "translated",
             "value": "Kiểm tra kết nối tới nguồn và dung lượng còn trống trên thiết bị, rồi chọn lại gói."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من اتصال المصدر ومساحة التخزين المتاحة على الجهاز، ثم حدّد الحزمة مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte připojení ke zdroji a volné místo v zařízení a poté balíček znovu vyberte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite ryšį su šaltiniu ir laisvą vietą įrenginyje, tada pasirinkite paketą iš naujo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź połączenie ze źródłem i wolne miejsce na urządzeniu, a następnie wybierz pakiet ponownie."
+          }
         }
       }
     },
@@ -849,6 +1113,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra giai đoạn bên dưới, rồi thử lại từ màn hình ban đầu."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من المرحلة الموضحة أدناه وأعد المحاولة من الشاشة الأصلية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte níže uvedenou fázi a opakujte akci na původní obrazovce."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite toliau nurodytą etapą ir bandykite dar kartą pradiniame ekrane."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź etap podany poniżej i ponów próbę na ekranie, z którego rozpoczęto operację."
           }
         }
       }
@@ -921,6 +1209,30 @@
             "state": "translated",
             "value": "Đã kiểm tra các vùng làm việc hết hạn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التحقق من مساحات العمل المنتهية الصلاحية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proběhla kontrola pracovních prostorů po skončení platnosti."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrintos darbo sritys, kurių galiojimas baigėsi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzono nieaktualne obszary robocze."
+          }
         }
       }
     },
@@ -991,6 +1303,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chọn đích có quyền ghi. Không thay đổi quyền của nguồn chỉ đọc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر وجهة قابلة للكتابة. لا تغيّر أذونات مصدر مخصّص للقراءة فقط."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte cíl, do kterého lze zapisovat. Neměňte oprávnění zdroje určeného jen ke čtení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite paskirties vietą, į kurią galima rašyti. Nekeiskite tik skaitomo šaltinio teisių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz miejsce docelowe z prawem zapisu. Nie zmieniaj uprawnień źródła tylko do odczytu."
           }
         }
       }
@@ -1063,6 +1399,30 @@
             "state": "translated",
             "value": "Dọn dẹp"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنظيف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úklid"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valymas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czyszczenie"
+          }
         }
       }
     },
@@ -1133,6 +1493,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể đọc gói hoặc ghi dữ liệu trung gian."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة الحزمة أو كتابة البيانات المؤقتة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodařilo se přečíst balíček nebo zapsat pracovní data."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko perskaityti paketo arba įrašyti tarpinių duomenų."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać pakietu lub zapisać danych roboczych."
           }
         }
       }
@@ -1205,6 +1589,30 @@
             "state": "translated",
             "value": "Dữ liệu không vượt qua kiểm tra kích thước hoặc tính toàn vẹn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تجتز البيانات فحص الحجم أو السلامة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data neprošla kontrolou velikosti nebo integrity."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duomenys neatitiko dydžio arba vientisumo patikros reikalavimų."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozmiar lub integralność danych nie przeszły weryfikacji."
+          }
         }
       }
     },
@@ -1275,6 +1683,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chi tiết"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاصيل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podrobnosti"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išsami informacija"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szczegóły"
           }
         }
       }
@@ -1347,6 +1779,30 @@
             "state": "translated",
             "value": "Tải lại gói gốc hoặc xuất IPA mới từ bản dựng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نزّل الحزمة الأصلية مرة أخرى أو صدّر ملف IPA جديدًا من ناتج البناء."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stáhněte znovu původní balíček nebo ze sestavení exportujte nový soubor IPA."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo atsisiųskite pradinį paketą arba eksportuokite naują IPA iš sukomponuotos programos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz ponownie oryginalny pakiet lub wyeksportuj nowy plik IPA z kompilacji."
+          }
         }
       }
     },
@@ -1417,6 +1873,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xuất một IPA sạch, không có đường dẫn trùng lặp, liên kết hoặc tham chiếu đến thư mục cha."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر ملف IPA نظيفًا من دون مسارات مكررة أو روابط أو إحالات إلى مجلد أعلى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportujte čistý soubor IPA bez duplicitních cest, odkazů a odkazů na nadřazené adresáře."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuokite tvarkingą IPA be pasikartojančių kelių, saitų ar nuorodų į aukštesnio lygio katalogus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj czysty plik IPA bez powtarzających się ścieżek, dowiązań ani odwołań do katalogu nadrzędnego."
           }
         }
       }
@@ -1489,6 +1969,30 @@
             "state": "translated",
             "value": "Xuất một IPA có đúng một .app chính nằm ngay bên trong Payload."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر ملف IPA يحتوي على تطبيق رئيسي واحد بامتداد .app مباشرة داخل مجلد Payload."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportujte soubor IPA s jedním hlavním balíčkem .app přímo v adresáři Payload."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuokite IPA su vienu pagrindiniu .app paketu tiesiogiai kataloge Payload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj plik IPA z jedną główną aplikacją .app bezpośrednio w katalogu Payload."
+          }
         }
       }
     },
@@ -1559,6 +2063,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy xuất IPA, không nén cả thư mục bao ngoài thành ZIP. Đặt .app chính ngay trong Payload."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر ملف IPA، وليس ملف ZIP لمجلد خارجي يحتوي الحزمة. ضع التطبيق الرئيسي بامتداد .app مباشرة في Payload."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportujte soubor IPA, nikoli ZIP nadřazené složky. Hlavní balíček .app vložte přímo do adresáře Payload."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuokite IPA, o ne išorinį aplanką suarchyvuotą kaip ZIP. Pagrindinį .app paketą dėkite tiesiogiai į Payload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj plik IPA, a nie ZIP z katalogiem opakowującym. Umieść główną aplikację .app bezpośrednio w Payload."
           }
         }
       }
@@ -1631,6 +2159,30 @@
             "state": "translated",
             "value": "Xuất từng ứng dụng thành IPA riêng, với đúng một .app chính trong Payload."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر كل تطبيق في ملف IPA مستقل يحتوي على تطبيق رئيسي واحد بامتداد .app في Payload."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každou aplikaci exportujte jako samostatný soubor IPA s jedním hlavním balíčkem .app v adresáři Payload."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiekvieną programą eksportuokite kaip atskirą IPA su vienu pagrindiniu .app paketu kataloge Payload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdą aplikację wyeksportuj jako osobny plik IPA z jedną główną aplikacją .app w Payload."
+          }
         }
       }
     },
@@ -1701,6 +2253,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xuất một IPA duy nhất, không mã hóa, không chia nhỏ, bằng phương thức Store hoặc Deflate."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر ملف IPA واحدًا غير مشفّر وغير مجزّأ باستخدام Store أو Deflate."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportujte jediný nešifrovaný, nedělený soubor IPA metodou Store nebo Deflate."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuokite vieną nešifruotą, į dalis neskaidytą IPA naudodami Store arba Deflate."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj jeden niezaszyfrowany, niepodzielony plik IPA z metodą Store lub Deflate."
           }
         }
       }
@@ -1773,6 +2349,30 @@
             "state": "translated",
             "value": "Xuất gói và dùng một công cụ cài đặt riêng được cấp quyền."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدّر الحزمة واستخدم أداة تثبيت منفصلة ومصرّحًا بها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportujte balíček a použijte samostatný autorizovaný nástroj pro instalaci."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuokite paketą ir naudokite atskirą įgaliotą diegimo priemonę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportuj pakiet i użyj osobnego, autoryzowanego narzędzia do instalacji."
+          }
         }
       }
     },
@@ -1843,6 +2443,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feather không thể tự thay thế trong phiên này."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستطيع Feather استبدال نفسه في هذه الجلسة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather v této relaci nemůže nahradit sama sebe."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šio seanso metu „Feather“ negali pakeisti pati savęs."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather nie może zastąpić samej siebie w tej sesji."
           }
         }
       }
@@ -1915,6 +2539,30 @@
             "state": "translated",
             "value": "Giải phóng dung lượng trên ổ đích, rồi thử lại."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حرّر مساحة على وحدة التخزين الوجهة، ثم أعد المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uvolněte místo na cílovém svazku a zkuste to znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlaisvinkite vietos paskirties tome ir bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwolnij miejsce na woluminie docelowym i spróbuj ponownie."
+          }
         }
       }
     },
@@ -1985,6 +2633,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giải phóng dung lượng trên ổ dùng cho dữ liệu trung gian; kích thước gói nén không phải dung lượng cần để giải nén."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حرّر مساحة على وحدة التخزين المؤقتة؛ فالحجم المضغوط لا يساوي المساحة اللازمة لفك الضغط."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uvolněte místo na pracovním svazku. Komprimovaná velikost neodpovídá prostoru potřebnému k rozbalení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlaisvinkite vietos tarpinių duomenų tome. Suspausto failo dydis skiriasi nuo išskleidimui reikalingos vietos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwolnij miejsce na woluminie roboczym. Wymagana przestrzeń do rozpakowania różni się od rozmiaru po kompresji."
           }
         }
       }
@@ -2057,6 +2729,30 @@
             "state": "translated",
             "value": "Trong phần cài đặt cho quá trình cài ứng dụng, chọn danh tính TLS cho localhost còn hiệu lực và được hệ thống tin cậy."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في إعدادات التثبيت، حدّد هوية TLS سارية لـ localhost يثق بها النظام."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V nastavení instalace vyberte platnou identitu TLS pro localhost, které systém důvěřuje."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diegimo nuostatose pasirinkite galiojančią „localhost“ TLS tapatybę, kuria pasitiki sistema."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W ustawieniach instalacji wybierz ważną tożsamość TLS dla localhost, której ufa system."
+          }
         }
       }
     },
@@ -2127,6 +2823,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kèm thông tin chi tiết cục bộ khi xuất"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين التفاصيل المحلية عند التصدير"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahrnout do exportu místní podrobnosti"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įtraukti vietinius duomenis į eksportą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz szczegóły lokalne do eksportu"
           }
         }
       }
@@ -2199,6 +2919,30 @@
             "state": "translated",
             "value": "Chi tiết cục bộ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاصيل المحلية"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Místní podrobnosti"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vietiniai duomenys"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szczegóły lokalne"
+          }
         }
       }
     },
@@ -2269,6 +3013,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã tìm thấy nhiều hơn một ứng dụng chính."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عُثر على أكثر من تطبيق رئيسي واحد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bylo nalezeno více hlavních aplikací."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasta daugiau nei viena pagrindinė programa."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znaleziono więcej niż jedną główną aplikację."
           }
         }
       }
@@ -2341,6 +3109,30 @@
             "state": "translated",
             "value": "Tên, mã định danh gói và mã hệ thống chỉ nằm trên thiết bị này, trừ khi bạn đưa chúng vào bản xuất."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى الأسماء ومعرّفات الحزم ورموز النظام على هذا الجهاز ما لم تُضمّنها عند التصدير."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Názvy, identifikátory balíčků a systémové kódy zůstanou v tomto zařízení, pokud je nezahrnete do exportu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pavadinimai, paketų identifikatoriai ir sistemos kodai lieka šiame įrenginyje, nebent įtraukiate juos į eksportą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwy, identyfikatory pakietów i kody systemowe pozostają na tym urządzeniu, chyba że dołączysz je do eksportu."
+          }
         }
       }
     },
@@ -2411,6 +3203,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bước tiếp theo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوة التالية"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další krok"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitas veiksmas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny krok"
           }
         }
       }
@@ -2483,6 +3299,30 @@
             "state": "translated",
             "value": "Không tìm thấy ứng dụng chính."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على تطبيق رئيسي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebyla nalezena žádná hlavní aplikace."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagrindinė programa nerasta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono głównej aplikacji."
+          }
         }
       }
     },
@@ -2553,6 +3393,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không đủ dung lượng để bắt đầu giai đoạn này."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساحة غير كافية لبدء هذه المرحلة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro zahájení této fáze není dost místa."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepakanka vietos šiam etapui pradėti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za mało miejsca, aby rozpocząć ten etap."
           }
         }
       }
@@ -2625,6 +3489,30 @@
             "state": "translated",
             "value": "Gói"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet"
+          }
         }
       }
     },
@@ -2695,6 +3583,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã chuyển gói cho hệ thống."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُلِّمت الحزمة إلى النظام."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček byl předán systému."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas perduotas sistemai."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekazano pakiet systemowi."
           }
         }
       }
@@ -2767,6 +3679,30 @@
             "state": "translated",
             "value": "Mẫu đo tiến độ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيّنة من تقدّم المهمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzorek průběhu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigos matavimas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbka postępu"
+          }
         }
       }
     },
@@ -2837,6 +3773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quyền đọc bị từ chối."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رُفض الوصول للقراءة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přístup pro čtení byl odepřen."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neleista skaityti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmówiono dostępu do odczytu."
           }
         }
       }
@@ -2909,6 +3869,30 @@
             "state": "translated",
             "value": "Mã lý do"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز السبب"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kód příčiny"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priežasties kodas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod przyczyny"
+          }
         }
       }
     },
@@ -2979,6 +3963,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã kết nối lại"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُعيد الاتصال"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu připojeno"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vėl prisijungta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponownie połączono"
           }
         }
       }
@@ -3051,6 +4059,30 @@
             "state": "translated",
             "value": "Dựng lại ứng dụng và đặt Info.plist ở thư mục gốc của .app chính."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد بناء التطبيق وضع ملف Info.plist في جذر حزمة .app الرئيسية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sestavte aplikaci znovu a vložte Info.plist do kořene hlavního balíčku .app."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo sukomponuokite programą ir įdėkite jos Info.plist į pagrindinio .app paketo šakninį katalogą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbuduj aplikację ponownie i umieść jej Info.plist w katalogu głównym pakietu .app."
+          }
         }
       }
     },
@@ -3121,6 +4153,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dựng lại với Info.plist hợp lệ là tệp thông thường, chứa mã định danh gói và tên tệp thực thi."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد البناء باستخدام ملف Info.plist عادي وصالح يتضمن معرّف الحزمة واسم الملف التنفيذي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sestavte aplikaci znovu s platným běžným souborem Info.plist, který obsahuje identifikátor balíčku a název spustitelného souboru."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo sukomponuokite programą naudodami tinkamą paprastą failą Info.plist su paketo identifikatoriumi ir vykdomojo failo pavadinimu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbuduj aplikację ponownie z prawidłowym plikiem zwykłym Info.plist zawierającym identyfikator pakietu i nazwę pliku wykonywalnego."
           }
         }
       }
@@ -3193,6 +4249,30 @@
             "state": "translated",
             "value": "Kết nối lại ổ đĩa hoặc mở nhà cung cấp trong ứng dụng Tệp, tải tệp về rồi chọn lại."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد توصيل وحدة التخزين أو افتح المزوّد في تطبيق «الملفات»، ونزّل الملف، ثم حدّده مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojte disk znovu nebo otevřete poskytovatele v aplikaci Soubory, stáhněte soubor a znovu ho vyberte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo prijunkite diską arba atverkite teikėją programoje „Failai“, atsisiųskite failą ir vėl jį pasirinkite."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podłącz dysk ponownie lub otwórz usługę dostawcy w aplikacji Pliki, pobierz plik i wybierz go ponownie."
+          }
         }
       }
     },
@@ -3263,6 +4343,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã kết nối lại với một lượt truyền đang chờ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُعيد الاتصال بعملية نقل معلّقة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojení k čekajícímu přenosu bylo obnoveno."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vėl prisijungta prie laukiančio siuntimo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponownie połączono z oczekującym transferem."
           }
         }
       }
@@ -3335,6 +4439,30 @@
             "state": "translated",
             "value": "Khôi phục"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسترداد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovení"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atkūrimas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odzyskiwanie"
+          }
         }
       }
     },
@@ -3405,6 +4533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nhập lại tệp gốc. Không dùng bản sao xem trước để cài đặt."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد استيراد الملف الأصلي. لا تستخدم نسخة المعاينة للتثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu importujte původní soubor. K instalaci nepoužívejte kopii určenou k náhledu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo importuokite pradinį failą. Nenaudokite peržiūros kopijos diegimui."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaimportuj ponownie oryginalny plik. Nie instaluj kopii przeznaczonej do podglądu."
           }
         }
       }
@@ -3477,6 +4629,30 @@
             "state": "translated",
             "value": "Đường dẫn tương đối"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسار النسبي"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relativní cesta"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santykinis kelias"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ścieżka względna"
+          }
         }
       }
     },
@@ -3547,6 +4723,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chọn chứng chỉ hợp lệ và hồ sơ cấp phép tương ứng với ứng dụng và thiết bị này."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدّد شهادتك السارية وملف تعريف التزويد المطابق لهذا التطبيق والجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte platný certifikát a odpovídající zřizovací profil pro tuto aplikaci a zařízení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite galiojantį sertifikatą ir šią programą bei įrenginį atitinkantį parengimo profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz ważny certyfikat i pasujący profil aprowizacji dla tej aplikacji i urządzenia."
           }
         }
       }
@@ -3619,6 +4819,30 @@
             "state": "translated",
             "value": "Đăng nhập vào nhà cung cấp qua ứng dụng Tệp, rồi chọn lại nguồn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول لدى المزوّد في تطبيق «الملفات»، ثم حدّد المصدر مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlaste se u poskytovatele v aplikaci Soubory a potom zdroj znovu vyberte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisijunkite prie teikėjo programoje „Failai“ ir iš naujo pasirinkite šaltinį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się do usługi dostawcy w aplikacji Pliki, a następnie ponownie wybierz źródło."
+          }
         }
       }
     },
@@ -3689,6 +4913,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giai đoạn"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرحلة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fáze"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etap"
           }
         }
       }
@@ -3761,6 +5009,30 @@
             "state": "translated",
             "value": "Đã chuyển giai đoạn"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّرت المرحلة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fáze se změnila"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapas pasikeitė"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmieniono etap"
+          }
         }
       }
     },
@@ -3831,6 +5103,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không có thông tin giai đoạn"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرحلة غير متاحة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fáze není dostupná"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapas neprieinamas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etap niedostępny"
           }
         }
       }
@@ -3903,6 +5199,30 @@
             "state": "translated",
             "value": "Bộ nhớ đã đầy trong lúc thực hiện tác vụ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امتلأت مساحة التخزين أثناء المهمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Během úlohy došlo místo v úložišti."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atliekant užduotį pritrūko vietos saugykloje."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podczas zadania zabrakło miejsca."
+          }
         }
       }
     },
@@ -3973,6 +5293,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lỗi hệ thống"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطأ في النظام"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systémová chyba"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistemos klaida"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd systemowy"
           }
         }
       }
@@ -4045,6 +5389,30 @@
             "state": "translated",
             "value": "ID tác vụ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف المهمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID úlohy"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduoties ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID zadania"
+          }
         }
       }
     },
@@ -4115,6 +5483,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã hủy tác vụ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُلغيت المهمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úloha byla zrušena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduotis atšaukta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano zadanie."
           }
         }
       }
@@ -4187,6 +5579,30 @@
             "state": "translated",
             "value": "Đã hoàn tất tác vụ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت المهمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úloha byla dokončena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduotis baigta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończono zadanie."
+          }
         }
       }
     },
@@ -4257,6 +5673,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngữ cảnh tác vụ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياق المهمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontext úlohy"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduoties kontekstas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontekst zadania"
           }
         }
       }
@@ -4329,6 +5769,30 @@
             "state": "translated",
             "value": "Tác vụ đã kết thúc"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت المهمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úloha skončila"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduoties pabaiga"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadanie zakończone"
+          }
         }
       }
     },
@@ -4399,6 +5863,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể truy cập lịch sử tác vụ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل المهام غير متاح."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historie úloh není dostupná."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduočių istorija neprieinama."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia zadań jest niedostępna."
           }
         }
       }
@@ -4471,6 +5959,30 @@
             "state": "translated",
             "value": "Tác vụ bị gián đoạn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقطعت المهمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úloha byla přerušena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduotis pertraukta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwano zadanie."
+          }
         }
       }
     },
@@ -4541,6 +6053,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã bắt đầu tác vụ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدأت المهمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úloha byla spuštěna"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduotis pradėta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uruchomiono zadanie"
           }
         }
       }
@@ -4613,6 +6149,30 @@
             "state": "translated",
             "value": "Nhà cung cấp trong ứng dụng Tệp yêu cầu cấp quyền."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب المزوّد في تطبيق «الملفات» تفويضًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poskytovatel v aplikaci Soubory vyžaduje autorizaci."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teikėjas programoje „Failai“ reikalauja įgaliojimo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostawca w aplikacji Pliki wymaga autoryzacji."
+          }
         }
       }
     },
@@ -4683,6 +6243,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thư mục ZIP không hợp lệ hoặc chưa đầy đủ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دليل أرشيف ZIP غير صالح أو غير مكتمل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresář archivu ZIP je neplatný nebo neúplný."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP archyvo katalogas netinkamas arba neišsamus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalog archiwum ZIP jest nieprawidłowy lub niekompletny."
           }
         }
       }
@@ -4755,6 +6339,30 @@
             "state": "translated",
             "value": "Ứng dụng đã dừng trước khi hoàn tất."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف التطبيق قبل اكتمال العملية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace se zastavila před dokončením."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programa sustojo nebaigusi darbo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja zakończyła działanie przed ukończeniem zadania."
+          }
         }
       }
     },
@@ -4825,6 +6433,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gói lưu trữ chứa đường dẫn không an toàn hoặc xung đột."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتضمن الأرشيف مسارًا غير آمن أو متعارضًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv obsahuje nebezpečnou nebo kolidující cestu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archyve yra nesaugus arba nesuderinamas kelias."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiwum zawiera niebezpieczną lub kolidującą ścieżkę."
           }
         }
       }
@@ -4897,6 +6529,30 @@
             "state": "translated",
             "value": "Gói lưu trữ vượt quá giới hạn hỗ trợ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجاوز الأرشيف أحد الحدود المدعومة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv překračuje podporovaný limit."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archyvas viršija palaikomą ribą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiwum przekracza obsługiwany limit."
+          }
         }
       }
     },
@@ -4967,6 +6623,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể ghi vào đích."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوجهة غير قابلة للكتابة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do cíle nelze zapisovat."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Į paskirties vietą rašyti negalima."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce docelowe nie pozwala na zapis."
           }
         }
       }
@@ -5039,6 +6719,30 @@
             "state": "translated",
             "value": "Danh tính dùng để truyền cục bộ không khả dụng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هوية النقل المحلي غير متاحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identita pro místní přenos není dostupná."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vietinio perdavimo tapatybė neprieinama."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tożsamość używana do transferu lokalnego jest niedostępna."
+          }
         }
       }
     },
@@ -5109,6 +6813,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ứng dụng chính thiếu Info.plist."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي التطبيق الرئيسي على Info.plist."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hlavní aplikace neobsahuje Info.plist."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagrindinėje programoje nėra Info.plist."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W głównej aplikacji brakuje pliku Info.plist."
           }
         }
       }
@@ -5181,6 +6909,30 @@
             "state": "translated",
             "value": "Không đọc được siêu dữ liệu của ứng dụng chính hoặc siêu dữ liệu không hợp lệ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتعذّر قراءة البيانات الوصفية للتطبيق الرئيسي أو أنها غير صالحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata hlavní aplikace nelze přečíst nebo jsou neplatná."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagrindinės programos metaduomenys neįskaitomi arba netinkami."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadane głównej aplikacji są nieczytelne lub nieprawidłowe."
+          }
         }
       }
     },
@@ -5251,6 +7003,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cấu trúc gói không được hỗ trợ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنية الحزمة غير مدعومة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozložení balíčku není podporováno."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketo struktūra nepalaikoma."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Układ tego pakietu nie jest obsługiwany."
           }
         }
       }
@@ -5323,6 +7099,30 @@
             "state": "translated",
             "value": "Tệp đã chọn không khả dụng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف المحدد غير متاح."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný soubor není dostupný."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinktas failas neprieinamas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany plik jest niedostępny."
+          }
         }
       }
     },
@@ -5393,6 +7193,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Công cụ ký không thể hoàn tất."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على أداة التوقيع إكمال العملية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nástroj k podepisování nedokončil práci."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo priemonei nepavyko baigti darbo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie mogło zakończyć pracy."
           }
         }
       }
@@ -5465,6 +7289,30 @@
             "state": "translated",
             "value": "Thông tin xác thực dùng để ký không khả dụng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات اعتماد التوقيع غير متاحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisové přihlašovací údaje nejsou dostupné."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo kredencialai neprieinami."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dane uwierzytelniające do podpisywania są niedostępne."
+          }
         }
       }
     },
@@ -5535,6 +7383,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nguồn đã thay đổi trong lúc đọc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّر المصدر أثناء قراءته."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdroj se během čtení změnil."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skaitomas šaltinis pasikeitė."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Źródło zmieniło się w trakcie odczytu."
           }
         }
       }
@@ -5607,6 +7479,30 @@
             "state": "translated",
             "value": "Thiết bị nguồn hoặc nhà cung cấp trong ứng dụng Tệp không khả dụng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز المصدر أو المزوّد في تطبيق «الملفات» غير متاح."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdrojové zařízení nebo poskytovatel v aplikaci Soubory není k dispozici."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šaltinio įrenginys arba teikėjas programoje „Failai“ nepasiekiamas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urządzenie źródłowe lub dostawca w aplikacji Pliki są niedostępni."
+          }
         }
       }
     },
@@ -5677,6 +7573,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản lưu trong thư viện không khả dụng."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخة المحفوظة في المكتبة غير متاحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verze uložená v knihovně není dostupná."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotekoje išsaugota versija neprieinama."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisana w bibliotece wersja jest niedostępna."
           }
         }
       }
@@ -5749,6 +7669,30 @@
             "state": "translated",
             "value": "Hệ thống không chấp nhận yêu cầu cài đặt."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يقبل النظام طلب التثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systém nepřijal požadavek na instalaci."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema nepriėmė diegimo užklausos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System nie przyjął żądania instalacji."
+          }
         }
       }
     },
@@ -5819,6 +7763,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể hoàn tất tác vụ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إكمال المهمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Úlohu se nepodařilo dokončit."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko užbaigti užduoties."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się ukończyć zadania."
           }
         }
       }
@@ -5891,6 +7859,30 @@
             "state": "translated",
             "value": "Quá trình truyền chưa hoàn tất."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تكتمل عملية النقل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přenos nebyl dokončen."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdavimas nebaigtas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ukończono transferu."
+          }
         }
       }
     },
@@ -5961,6 +7953,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quá trình truyền đã kết thúc trước khi xác nhận được việc giao gói."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهى النقل قبل تأكيد التسليم."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přenos skončil před potvrzením doručení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdavimas baigėsi dar nepatvirtinus pristatymo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer zakończył się, zanim potwierdzono dostarczenie."
           }
         }
       }
@@ -6033,6 +8049,30 @@
             "state": "translated",
             "value": "Định dạng lưu trữ này không được hỗ trợ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنسيق الأرشيف هذا غير مدعوم."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento formát archivu není podporován."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šis archyvo formatas nepalaikomas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten format archiwum nie jest obsługiwany."
+          }
         }
       }
     },
@@ -6103,6 +8143,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở khóa thiết bị và kiểm tra dung lượng còn trống."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز وتحقّق من مساحة التخزين المتاحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení a zkontrolujte v něm volné místo."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį ir patikrinkite, kiek jame laisvos vietos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie i sprawdź ilość wolnego miejsca."
           }
         }
       }
@@ -6175,6 +8239,30 @@
             "state": "translated",
             "value": "Mở khóa thiết bị và kiểm tra danh tính ký đã nhập trong Cài đặt."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز وتحقّق من هوية التوقيع المستوردة في الإعدادات."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení a v Nastavení zkontrolujte importovanou podpisovou identitu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį ir nuostatose patikrinkite importuotą pasirašymo tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie i sprawdź zaimportowaną tożsamość do podpisywania w ustawieniach."
+          }
         }
       }
     },
@@ -6245,6 +8333,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở khóa thiết bị và chọn lại nguồn trong ứng dụng Tệp. Nguồn chỉ cần quyền đọc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز وحدّد المصدر مجددًا في تطبيق «الملفات». يكفي إذن القراءة للمصدر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení a v aplikaci Soubory znovu vyberte zdroj. U zdroje stačí přístup pro čtení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį ir programoje „Failai“ dar kartą pasirinkite šaltinį. Šaltiniui pakanka skaitymo teisių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie i ponownie wybierz źródło w aplikacji Pliki. Wystarczy dostęp do odczytu źródła."
           }
         }
       }
@@ -6317,6 +8429,30 @@
             "state": "translated",
             "value": "Dùng bản sao mới và đầy đủ của bản gốc. Không cài đặt kết quả này."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم نسخة جديدة وكاملة من الأصل. لا تثبّت هذا الناتج."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použijte novou úplnou kopii originálu. Tento výstup neinstalujte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naudokite naują visą originalo kopiją. Nediekite gauto rezultato."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj nowej, kompletnej kopii oryginału. Nie instaluj uzyskanego pliku."
+          }
         }
       }
     },
@@ -6387,6 +8523,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chờ sao chép hoặc đồng bộ xong, rồi chọn lại tệp khi tệp không còn thay đổi."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتظر انتهاء النسخ أو المزامنة، ثم أعد تحديد الملف بعد استقراره."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počkejte na dokončení kopírování nebo synchronizace a poté znovu vyberte soubor, který už se nemění."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palaukite, kol bus baigtas kopijavimas ar sinchronizavimas, tada vėl pasirinkite nebekintantį failą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poczekaj na zakończenie kopiowania lub synchronizacji, a następnie wybierz ponownie niezmieniający się już plik."
           }
         }
       }
@@ -6459,6 +8619,30 @@
             "state": "translated",
             "value": "Quyền truy cập bị từ chối."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رُفض الوصول."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přístup byl odepřen."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieiga nesuteikta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmówiono dostępu."
+          }
         }
       }
     },
@@ -6529,6 +8713,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở khóa thiết bị, chọn lại tệp đầu vào trong ứng dụng Tệp và kiểm tra quyền ghi ở đích."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز، وحدّد الملف المُدخل مجددًا في تطبيق «الملفات»، وتأكّد من أن الوجهة قابلة للكتابة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení, v aplikaci Soubory znovu vyberte vstup a zkontrolujte, že lze zapisovat do cíle."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį, dar kartą pasirinkite įvestį programoje „Failai“ ir įsitikinkite, kad į paskirties vietą galima rašyti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie, ponownie wybierz plik wejściowy w aplikacji Pliki i sprawdź, czy miejsce docelowe pozwala na zapis."
           }
         }
       }
@@ -6601,6 +8809,30 @@
             "state": "translated",
             "value": "Tệp thực thi chính bị thiếu hoặc không đọc được."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف التنفيذي الرئيسي مفقود أو تتعذّر قراءته."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hlavní spustitelný soubor chybí nebo jej nelze přečíst."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagrindinio vykdomojo failo nėra arba jo negalima perskaityti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak głównego pliku wykonywalnego lub nie można go odczytać."
+          }
         }
       }
     },
@@ -6671,6 +8903,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dựng lại ứng dụng và đảm bảo gói chính có tệp thực thi mang tên được ghi trong Info.plist."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد بناء التطبيق وتأكّد من وجود الملف التنفيذي المحدد في Info.plist داخل الحزمة الرئيسية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sestavte aplikaci znovu a zkontrolujte, zda hlavní balíček obsahuje spustitelný soubor uvedený v Info.plist."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo sukomponuokite programą ir patikrinkite, ar pagrindiniame pakete yra faile Info.plist nurodytas vykdomasis failas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbuduj aplikację ponownie i upewnij się, że plik wykonywalny wskazany w Info.plist znajduje się w głównym pakiecie."
           }
         }
       }
@@ -6743,6 +8999,30 @@
             "state": "translated",
             "value": "Hộp nhận tệp tải xuống đã đạt giới hạn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلغ صندوق التنزيلات حدّه الأقصى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schránka pro stažené soubory dosáhla svého limitu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsisiuntimų dėžutė pasiekė savo ribą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnięto limit skrzynki pobranych plików."
+          }
         }
       }
     },
@@ -6813,6 +9093,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hoàn tất các lượt nhập đang chờ hoặc dùng gói nhỏ hơn trước khi tải lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل عمليات الاستيراد المعلّقة أو استخدم حزمة أصغر قبل التنزيل مجددًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Před dalším stahováním dokončete čekající importy nebo použijte menší balíček."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš vėl atsisiųsdami pabaikite laukiančius importus arba naudokite mažesnį paketą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed kolejnym pobraniem dokończ oczekujące importy lub użyj mniejszego pakietu."
           }
         }
       }
@@ -6885,6 +9189,30 @@
             "state": "translated",
             "value": "Gói tải xuống tạm thời đã hết hạn."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت صلاحية الحزمة المؤقتة التي تم تنزيلها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platnost dočasného staženého balíčku vypršela."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laikino atsisiųsto paketo galiojimas baigėsi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tymczasowy pobrany pakiet wygasł."
+          }
         }
       }
     },
@@ -6955,6 +9283,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tải lại gói gốc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نزّل الحزمة الأصلية مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stáhněte původní balíček znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar kartą atsisiųskite pradinį paketą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz ponownie oryginalny pakiet."
           }
         }
       }
@@ -7027,6 +9379,30 @@
             "state": "translated",
             "value": "Gói đã tải xuống không khả dụng để nhập."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزمة المُنزَّلة غير متاحة للاستيراد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stažený balíček není dostupný pro import."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsisiųsto paketo negalima importuoti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobrany pakiet nie jest dostępny do importu."
+          }
         }
       }
     },
@@ -7097,6 +9473,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở khóa thiết bị và quay lại Feather. Kiểm tra xem có lượt nhập nào đang chờ trước khi tải lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز وعُد إلى Feather. تحقّق من وجود عملية استيراد معلّقة قبل إعادة التنزيل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení a vraťte se do aplikace Feather. Před opětovným stažením zkontrolujte, zda již nečeká import."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį ir grįžkite į „Feather“. Prieš vėl atsisiųsdami patikrinkite, ar jau nėra laukiančio importo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie i wróć do Feather. Przed ponownym pobraniem sprawdź, czy import już oczekuje."
           }
         }
       }
@@ -7169,6 +9569,30 @@
             "state": "translated",
             "value": "Máy chủ chưa gửi gói đầy đủ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يرسل الخادم حزمة كاملة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nedodal úplný balíček."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveris neatsiuntė viso paketo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer nie dostarczył kompletnego pakietu."
+          }
         }
       }
     },
@@ -7239,6 +9663,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra kết nối và nguồn, rồi tải lại toàn bộ gói."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من الاتصال والمصدر، ثم أعد تنزيل الحزمة كاملة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte připojení a zdroj a poté stáhněte celý balíček znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite ryšį ir šaltinį, tada vėl atsisiųskite visą paketą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź połączenie i źródło, a następnie pobierz ponownie cały pakiet."
           }
         }
       }
@@ -7311,6 +9759,30 @@
             "state": "translated",
             "value": "Phiên cài đặt trên thiết bị chưa hoàn tất."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تكتمل جلسة التثبيت على الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalační relace na zařízení nebyla dokončena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diegimo į įrenginį seansas nebuvo užbaigtas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesja instalacji na urządzeniu nie została ukończona."
+          }
         }
       }
     },
@@ -7381,6 +9853,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm tra kết nối, trạng thái ghép đôi và mọi thông báo trên thiết bị trước khi thử lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من الاتصال والاقتران وأي رسالة على الجهاز قبل إعادة المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Před dalším pokusem zkontrolujte připojení, spárování a případná hlášení v zařízení."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš bandydami dar kartą patikrinkite ryšį, susiejimą ir pranešimus įrenginyje."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed ponowną próbą sprawdź połączenie, sparowanie i komunikaty na urządzeniu."
           }
         }
       }
@@ -7453,6 +9949,30 @@
             "state": "translated",
             "value": "Không phát hiện được chữ ký nhà phát triển và hồ sơ dùng để cài đặt."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُرصد توقيع مطوّر وملف تعريف لازمان للتثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro instalaci nebyl zjištěn potřebný vývojářský podpis a profil."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diegimui reikalingas kūrėjo parašas ir profilis neaptikti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wykryto podpisu deweloperskiego i profilu potrzebnych do instalacji."
+          }
         }
       }
     },
@@ -7523,6 +10043,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quyền ký của gói đã hết hạn."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت صلاحية تفويض توقيع الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platnost oprávnění k podpisu tohoto balíčku vypršela."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketo pasirašymo įgaliojimas nebegalioja."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upoważnienie do podpisania pakietu wygasło."
           }
         }
       }
@@ -7595,6 +10139,30 @@
             "state": "translated",
             "value": "Đã xác định quyền ký của gói bị thu hồi."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكّد إبطال تفويض توقيع الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oprávnění k podpisu tohoto balíčku bylo prokazatelně odvoláno."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žinoma, kad paketo pasirašymo įgaliojimas atšauktas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdzono unieważnienie upoważnienia do podpisania tego pakietu."
+          }
         }
       }
     },
@@ -7665,6 +10233,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa gửi gì tới hệ thống. Hãy ký bằng danh tính hợp lệ của bạn cùng hồ sơ tương ứng hoặc xuất gói mà không cài đặt."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُرسل شيء إلى النظام. وقّع بهويتك السارية وملف التعريف المطابق، أو صدّر الحزمة من دون تثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systému nebylo nic předáno. Podepište balíček vlastní platnou identitou s odpovídajícím profilem nebo ho exportujte bez instalace."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistemai niekas neperduota. Pasirašykite naudodami savo galiojančią tapatybę ir atitinkantį profilį arba eksportuokite paketą jo nediegdami."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niczego nie przekazano systemowi. Podpisz pakiet własną ważną tożsamością i zgodnym profilem lub wyeksportuj go bez instalowania."
           }
         }
       }
@@ -7737,6 +10329,30 @@
             "state": "translated",
             "value": "Dấu hiệu có chữ ký · iOS chưa xác minh"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقيع محتمل · لم يتحقق منه iOS"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Možný podpis · neověřeno systémem iOS"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galimo parašo požymiai · „iOS“ nepatvirtino"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możliwy podpis · niezweryfikowany przez iOS"
+          }
         }
       }
     },
@@ -7807,6 +10423,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không có hồ sơ cấp phép nhúng"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد ملف تعريف تزويد مضمّن"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chybí vložený zřizovací profil"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nėra įdėto parengimo profilio"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak osadzonego profilu aprowizacji"
           }
         }
       }
@@ -7879,6 +10519,30 @@
             "state": "translated",
             "value": "Không phát hiện dấu hiệu chữ ký nhà phát triển"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُرصد مؤشرات على توقيع مطوّر"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezjištěny známky vývojářského podpisu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galimo kūrėjo parašo požymių neaptikta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wykryto oznak podpisu deweloperskiego"
+          }
         }
       }
     },
@@ -7949,6 +10613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siêu dữ liệu ký chưa đầy đủ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات التوقيع الوصفية غير مكتملة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neúplná metadata podpisu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neišsamūs pasirašymo metaduomenys"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepełne metadane podpisu"
           }
         }
       }
@@ -8021,6 +10709,30 @@
             "state": "translated",
             "value": "Chưa rõ trạng thái chữ ký"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالة التوقيع غير معروفة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stav podpisu není znám"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parašo būsena nežinoma"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieznany stan podpisu"
+          }
         }
       }
     },
@@ -8091,6 +10803,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gói chứa cấu trúc chữ ký, hồ sơ và tài nguyên ký. Chỉ iOS mới có thể quyết định có cho phép cài đặt hay không."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحتوي الحزمة على بُنى توقيع وملف تعريف وموارد توقيع. وحده iOS يقرّر ما إذا كان هذا التثبيت مسموحًا به."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček obsahuje struktury podpisu, profil a podpisové prostředky. Zda je instalace povolena, může rozhodnout pouze iOS."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakete yra parašo struktūros, profilis ir pasirašymo ištekliai. Tik „iOS“ gali nuspręsti, ar šis diegimas leidžiamas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet zawiera struktury podpisu, profil i zasoby podpisu. Tylko iOS może rozstrzygnąć, czy instalacja jest dozwolona."
           }
         }
       }
@@ -8163,6 +10899,30 @@
             "state": "translated",
             "value": "Không tìm thấy hồ sơ cấp phép nhúng trong phiên bản này. Chỉ riêng điều đó không chứng minh rằng tệp thực thi chưa được ký. Hãy ký bằng hồ sơ phù hợp của bạn hoặc xuất gói."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على ملف تعريف تزويد مضمّن في هذه النسخة. لا يثبت ذلك وحده أن الملف التنفيذي غير موقّع. وقّع باستخدام ملف التعريف المطابق الخاص بك أو صدّر الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V této verzi nebyl nalezen vložený zřizovací profil. To samo o sobě nedokazuje, že soubor není podepsaný. Podepište ho vlastním odpovídajícím profilem nebo balíček exportujte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šioje versijoje nerasta įdėto parengimo profilio. Vien tai neįrodo, kad vykdomasis failas nepasirašytas. Pasirašykite naudodami savo atitinkantį profilį arba eksportuokite."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tej wersji nie znaleziono osadzonego profilu aprowizacji. Samo to nie oznacza, że plik wykonywalny nie jest podpisany. Podpisz przy użyciu własnego zgodnego profilu lub wyeksportuj pakiet."
+          }
         }
       }
     },
@@ -8233,6 +10993,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quá trình kiểm tra không nhận diện được chữ ký nhà phát triển. Kết quả này không phân biệt được tệp thực thi chưa ký với tệp có chữ ký ad hoc. Hãy ký bằng danh tính của bạn hoặc xuất gói."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتعرّف الفحص على توقيع مطوّر. لا تميّز هذه النتيجة بين ملف تنفيذي غير موقّع وتوقيع مخصّص (ad hoc). وقّع بهويتك أو صدّر الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrola nerozpoznala vývojářský podpis. Výsledek nerozliší nepodepsaný soubor od souboru s podpisem ad hoc. Použijte vlastní podpisovou identitu nebo balíček exportujte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikrinant nepavyko nustatyti kūrėjo parašo. Šis rezultatas neleidžia atskirti nepasirašyto vykdomojo failo nuo failo su „ad hoc“ parašu. Pasirašykite naudodami savo tapatybę arba eksportuokite."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podczas kontroli nie rozpoznano podpisu deweloperskiego. Wynik nie rozróżnia pliku bez podpisu od podpisanego ad hoc. Podpisz własną tożsamością lub wyeksportuj pakiet."
           }
         }
       }
@@ -8305,6 +11089,30 @@
             "state": "translated",
             "value": "Tài nguyên ký hoặc hồ sơ nhúng chưa đầy đủ. Hãy nhập lại gói hoàn chỉnh, ký bằng danh tính của bạn hoặc xuất gói."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موارد التوقيع أو ملف التعريف المضمّن غير مكتملة. أعِد استيراد حزمة كاملة، أو وقّعها بهويتك، أو صدّرها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisové prostředky nebo vložený profil jsou neúplné. Importujte znovu úplný balíček, podepište ho vlastní identitou nebo ho exportujte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo ištekliai arba įdėtasis profilis neišsamūs. Iš naujo importuokite visą paketą, pasirašykite naudodami savo tapatybę arba eksportuokite."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zasoby podpisu lub osadzony profil są niekompletne. Zaimportuj ponownie pełny pakiet, podpisz go własną tożsamością lub wyeksportuj."
+          }
         }
       }
     },
@@ -8375,6 +11183,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản này chưa có kết quả kiểm tra xác thực. Hãy nhập lại bản gốc để kiểm tra, ký bằng danh tính của bạn hoặc xuất gói."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد سجل فحص حاسم لهذه النسخة. أعِد استيراد الأصل لفحصه، أو وقّع بهويتك، أو صدّر الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro tuto verzi neexistuje průkazný záznam o kontrole. Importujte znovu originál ke kontrole, podepište vlastní identitou nebo balíček exportujte."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nėra vienareikšmio šios versijos patikros įrašo. Iš naujo importuokite originalą patikrai, pasirašykite naudodami savo tapatybę arba eksportuokite."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak rozstrzygającego wyniku kontroli dla tej wersji. Zaimportuj ponownie oryginał do sprawdzenia, podpisz własną tożsamością lub wyeksportuj."
           }
         }
       }
@@ -8447,6 +11279,30 @@
             "state": "translated",
             "value": "Không phát hiện đủ dấu hiệu của một chữ ký nhà phát triển hoàn chỉnh."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُرصد جميع مؤشرات توقيع المطوّر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebyly nalezeny všechny náležitosti možného vývojářského podpisu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neaptikti visi požymiai, leidžiantys manyti, kad yra kūrėjo parašas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wykryto pełnego zestawu cech podpisu deweloperskiego."
+          }
         }
       }
     },
@@ -8516,6 +11372,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hàng đợi tác vụ đã đầy."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة انتظار المهام ممتلئة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fronta úloh je plná."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užduočių eilė pilna."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolejka zadań jest pełna."
           }
         }
       }
@@ -8587,6 +11467,30 @@
             "state": "translated",
             "value": "Chờ công việc trong hàng đợi hoàn tất hoặc hủy tác vụ không cần thiết trước khi thử lại."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتظر اكتمال المهام الموجودة في قائمة الانتظار أو ألغِ مهمة لا تحتاج إليها قبل إعادة المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počkejte na dokončení úloh ve frontě nebo před opakováním zrušte nepotřebnou úlohu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš bandydami dar kartą palaukite, kol eilėje esančios užduotys bus baigtos, arba atšaukite nereikalingą užduotį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed ponowną próbą poczekaj na zakończenie zadań z kolejki lub anuluj niepotrzebne zadanie."
+          }
         }
       }
     },
@@ -8656,6 +11560,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Năng lực xử lý"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سعة المعالجة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapacita zpracování"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apdorojimo pajėgumas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostępne zasoby przetwarzania"
           }
         }
       }
@@ -8727,6 +11655,30 @@
             "state": "translated",
             "value": "Xử lý cục bộ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعالجة المحلية"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Místní zpracování"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vietinis apdorojimas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przetwarzanie lokalne"
+          }
         }
       }
     },
@@ -8796,6 +11748,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ký (đã tính ở trên)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التوقيع (محتسب أعلاه)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisování (zahrnuto výše)"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymas (įskaičiuotas pirmiau)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisywanie (uwzględnione powyżej)"
           }
         }
       }
@@ -8867,6 +11843,30 @@
             "state": "translated",
             "value": "Mạng do ứng dụng quản lý"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات الشبكة التي يديرها التطبيق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Síťové operace spravované aplikací"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programos valdomi tinklo veiksmai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operacje sieciowe zarządzane przez aplikację"
+          }
         }
       }
     },
@@ -8936,6 +11936,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thao tác cuối trên thiết bị"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العملية النهائية على الجهاز"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Závěrečná operace v zařízení"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baigiamasis veiksmas įrenginyje"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Końcowa operacja na urządzeniu"
           }
         }
       }
@@ -9007,6 +12031,30 @@
             "state": "translated",
             "value": "Đang chờ tài nguyên xử lý"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار موارد متاحة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čekání na volnou kapacitu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laukiama laisvų išteklių"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekiwanie na wolne zasoby"
+          }
         }
       }
     },
@@ -9076,6 +12124,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã cấp tài nguyên"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تخصيص المورد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prostředky přiděleny"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išteklius suteiktas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przydzielono zasoby"
           }
         }
       }
@@ -9153,6 +12225,30 @@
             "state": "translated",
             "value": "Áp dụng giới hạn thông thường khi chạy ở tiền cảnh."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدود التنفيذ المعتادة في المقدّمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Běžná omezení pro práci v popředí."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įprasti veikimo priekiniame plane apribojimai."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwykłe limity dla aplikacji na pierwszym planie."
+          }
         }
       }
     },
@@ -9228,6 +12324,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chạy nền: số tác vụ mới được tiếp nhận giảm."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الخلفية: يُقبل عدد أقل من المهام الجديدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na pozadí se přijímá méně nových úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fone priimama mažiau naujų užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praca w tle: przyjmowanych jest mniej nowych zadań."
           }
         }
       }
@@ -9305,6 +12425,30 @@
             "state": "translated",
             "value": "Chế độ nguồn điện thấp: giảm số tác vụ đồng thời."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمط الطاقة المنخفضة: تقليل عدد المهام المتزامنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Režim nízké spotřeby: omezený počet souběžných úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mažos galios režimas: vienu metu vykdoma mažiau užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryb niskiego zużycia energii: ograniczona równoległość."
+          }
         }
       }
     },
@@ -9380,6 +12524,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Áp lực nhiệt: giảm số tác vụ đồng thời."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضغط حراري: تقليل عدد المهام المتزامنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teplotní zátěž: omezený počet souběžných úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dėl šiluminės apkrovos vienu metu vykdoma mažiau užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysoka temperatura: ograniczona równoległość."
           }
         }
       }
@@ -9457,6 +12625,30 @@
             "state": "translated",
             "value": "Áp lực bộ nhớ: giảm số tác vụ đồng thời."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضغط على الذاكرة: تقليل عدد المهام المتزامنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedostatek paměti: omezený počet souběžných úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trūkstant atminties vienu metu vykdoma mažiau užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mało dostępnej pamięci: ograniczona równoległość."
+          }
         }
       }
     },
@@ -9532,6 +12724,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ít chỗ trống cho dữ liệu trung gian: giảm số tác vụ đồng thời."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة العمل المؤقتة منخفضة: تقليل عدد المهام المتزامنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Málo pracovního místa: omezený počet souběžných úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trūkstant vietos tarpiniams duomenims vienu metu vykdoma mažiau užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mało miejsca roboczego: ograniczona równoległość."
           }
         }
       }
@@ -9609,6 +12825,30 @@
             "state": "translated",
             "value": "Không có số liệu đo tài nguyên: áp dụng giới hạn thận trọng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قياس الموارد غير متاح: تُطبّق حدود احترازية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Měření prostředků není dostupné: používají se opatrnější limity."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išteklių matavimas neprieinamas: taikomi atsargesni apribojimai."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak pomiaru zasobów: ostrożne limity."
+          }
         }
       }
     },
@@ -9685,6 +12925,30 @@
             "state": "translated",
             "value": "Ít lõi xử lý hoạt động: giảm số tác vụ đồng thời."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد أنوية المعالج النشطة أقل: تقليل عدد المهام المتزامنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Méně aktivních jader procesoru: omezený počet souběžných úloh."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kai aktyvių procesoriaus branduolių mažiau, vienu metu vykdoma mažiau užduočių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mniej aktywnych rdzeni procesora: ograniczona równoległość."
+          }
         }
       }
     },
@@ -9755,6 +13019,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã xuất gói sang ứng dụng Tệp."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صُدّرت الحزمة إلى تطبيق «الملفات»."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček byl exportován do aplikace Soubory."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas eksportuotas į programą „Failai“."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportowano pakiet do aplikacji Pliki."
           }
         }
       }
@@ -9827,6 +13115,30 @@
             "state": "translated",
             "value": "Thiết bị đã ghép đôi báo lần cài đặt này thành công."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبلغ الجهاز المقترن عن نجاح محاولة التثبيت هذه."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spárované zařízení oznámilo úspěch tohoto pokusu o instalaci."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Susietas įrenginys pranešė, kad šis bandymas įdiegti pavyko."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparowane urządzenie zgłosiło powodzenie tej próby instalacji."
+          }
         }
       }
     },
@@ -9898,6 +13210,30 @@
             "state": "translated",
             "value": "Đã chuyển gói cho iOS. Chưa xác nhận được kết quả cài đặt cuối cùng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُلِّمت الحزمة إلى iOS. لم يتم تأكيد نتيجة التثبيت النهائية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček byl předán systému iOS. Konečný výsledek instalace není potvrzen."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas perduotas „iOS“. Galutinis diegimo rezultatas nepatvirtintas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostarczono pakiet do iOS. Końcowy wynik instalacji nie został potwierdzony."
+          }
         }
       }
     },
@@ -9967,6 +13303,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã kết thúc các lần tự động thử tải lại."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت محاولات إعادة التنزيل التلقائية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatické opakování stahování bylo ukončeno."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatiniai atsisiuntimo kartojimai baigėsi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatyczne ponawianie pobierania dobiegło końca."
           }
         }
       }
@@ -10038,6 +13398,30 @@
             "state": "translated",
             "value": "Chưa có lượt truyền nào của hệ thống khớp và kết nối lại."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُستأنف الاتصال بأي عملية نقل نظامية مطابقة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebyl znovu připojen žádný odpovídající systémový přenos."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko atkurti ryšio su jokiu atitinkamu sistemos perdavimu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie nawiązano ponownie połączenia z odpowiadającym transferem systemowym."
+          }
         }
       }
     },
@@ -10107,6 +13491,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Máy chủ tải xuống đã từ chối yêu cầu."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض خادم التنزيل الطلب."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server pro stahování odmítl požadavek."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsisiuntimo serveris atmetė užklausą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer pobierania odrzucił żądanie."
           }
         }
       }
@@ -10178,6 +13586,30 @@
             "state": "translated",
             "value": "Kiểm tra quyền truy cập mạng và chọn lại nguồn ban đầu. Địa chỉ nguồn không được lưu trong lịch sử tác vụ."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من الوصول إلى الشبكة وأعد تحديد المصدر الأصلي. لم يُحفظ عنوان المصدر في سجل المهام."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ověřte přístup k síti a znovu vyberte původní zdroj. Adresa zdroje nebyla uložena do historie úlohy."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinkite tinklo prieigą ir vėl pasirinkite pradinį šaltinį. Šaltinio adresas neišsaugotas užduoties istorijoje."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź dostęp do sieci i wybierz ponownie oryginalne źródło. Adresu źródła nie zapisano w historii zadania."
+          }
         }
       }
     },
@@ -10247,6 +13679,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số lần đã thử tải lại"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد محاولات إعادة التنزيل المستخدمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počet využitých opakování stahování"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panaudota atsisiuntimo kartojimų"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykorzystane ponowienia pobierania"
           }
         }
       }
@@ -10318,6 +13774,30 @@
             "state": "translated",
             "value": "Thời điểm truyền tiếp theo sớm nhất"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبكر موعد للنقل التالي"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřívější další přenos"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anksčiausias kitas perdavimas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najwcześniejszy kolejny transfer"
+          }
         }
       }
     },
@@ -10387,6 +13867,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hệ thống có thể chờ kết nối lâu hơn."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد ينتظر النظام مدة أطول حتى يتوفر الاتصال."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systém může na dostupné připojení čekat déle."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema gali ilgiau laukti, kol atsiras ryšys."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System może dłużej czekać na dostępność połączenia."
           }
         }
       }
@@ -10459,6 +13963,30 @@
             "state": "translated",
             "value": "Danh tính ký hoặc hồ sơ đã kiểm tra đã thay đổi hoặc không còn khả dụng."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّرت هوية التوقيع أو ملف التعريف بعد المراجعة، أو لم يعد أحدهما متاحًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolovaná podpisová identita nebo profil se změnily nebo nejsou dostupné."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peržiūrėta pasirašymo tapatybė arba profilis pasikeitė arba tapo neprieinami."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzona tożsamość do podpisywania lub profil uległy zmianie albo są niedostępne."
+          }
         }
       }
     },
@@ -10529,6 +14057,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở lại màn hình kiểm tra ký với danh tính và hồ sơ cấp phép hiện tại. Không có phiên bản mới đã ký nào được lưu."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد فتح مراجعة التوقيع بالهوية الحالية وملف تعريف التزويد الحالي. لم تُحفظ نسخة موقّعة جديدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu otevřete kontrolu podpisu s aktuální identitou a zřizovacím profilem. Nová podepsaná verze nebyla uložena."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš naujo atverkite pasirašymo peržiūrą su dabartine tapatybe ir parengimo profiliu. Nauja pasirašyta versija neišsaugota."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ponownie przegląd podpisu z aktualną tożsamością i profilem aprowizacji. Nie zapisano nowej podpisanej wersji."
           }
         }
       }
@@ -10601,6 +14153,30 @@
             "state": "translated",
             "value": "Hệ điều hành"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نظام التشغيل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operační systém"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operacinė sistema"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System operacyjny"
+          }
         }
       }
     },
@@ -10670,6 +14246,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số lần tự động thử lại còn lại"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاولات التلقائية المتبقية"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývající automatická opakování"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Likę automatiniai kartojimai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostałe automatyczne ponowienia"
           }
         }
       }
@@ -10741,6 +14341,30 @@
             "state": "translated",
             "value": "Thông tin ghi nhận khi công bố gói lưu trữ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفاصيل إتاحة الأرشيف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podrobnosti o zpřístupnění archivu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išsami informacija apie archyvo pateikimą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szczegóły udostępnienia archiwum"
+          }
         }
       }
     },
@@ -10810,6 +14434,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số byte mới giải nén"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البايتات التي فُك ضغطها حديثًا"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nově rozbalené bajty"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naujai išskleisti baitai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowo rozpakowane bajty"
           }
         }
       }
@@ -10881,6 +14529,30 @@
             "state": "translated",
             "value": "Số byte tái sử dụng đã xác minh đầy đủ"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البايتات المُعاد استخدامها بعد التحقق منها بالكامل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu použité bajty po úplném ověření"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakartotinai panaudoti visiškai patikrinti baitai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponownie użyte bajty po pełnej weryfikacji"
+          }
         }
       }
     },
@@ -10950,6 +14622,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số mục hoàn chỉnh đã khôi phục"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عناصر الأرشيف الكاملة المستعادة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovené úplné položky archivu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visiškai atkurti archyvo įrašai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywrócone kompletne wpisy archiwum"
           }
         }
       }
@@ -11022,6 +14718,30 @@
             "state": "translated",
             "value": "Tiếp tục nhập tệp đã nhận"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استئناف استيراد الملف المستلَم"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat v importu přijatého souboru"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tęsti gauto failo importą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wznów import odebranego pliku"
+          }
         }
       }
     },
@@ -11092,6 +14812,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã nhận. Đang chờ hệ thống cấp thời gian xử lý hoặc chờ Feather được mở."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاستلام. في انتظار أن يخصّص النظام وقتًا للمعالجة أو أن يُفتح Feather."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor přijat. Čeká se na přidělení času systémem nebo na otevření aplikace Feather."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failas gautas. Laukiama, kol sistema skirs apdorojimo laiko arba bus atverta „Feather“."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrano. Oczekiwanie na czas pracy przydzielony przez system lub otwarcie Feather."
           }
         }
       }
@@ -11164,6 +14908,30 @@
             "state": "translated",
             "value": "Hệ thống quản lý việc truyền qua mạng, không quản lý việc nhập."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يدير النظام النقل عبر الشبكة، وليس الاستيراد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systém řídí síťový přenos, nikoli import."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema valdo duomenų perdavimą tinklu, bet ne importą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System zarządza transferem sieciowym, ale nie importem."
+          }
         }
       }
     },
@@ -11234,6 +15002,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã yêu cầu tiếp tục xử lý; chưa được cấp quyền."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طُلب استمرار المعالجة؛ لم يوافق النظام بعد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bylo požádáno o pokračování zpracování; systém je zatím nepovolil."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paprašyta tęsti apdorojimą; leidimas dar negautas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poproszono o dalsze przetwarzanie; system jeszcze nie przydzielił czasu."
           }
         }
       }
@@ -11306,6 +15098,30 @@
             "state": "translated",
             "value": "Đã được phép tiếp tục xử lý. Hệ thống có thể dừng tác vụ này."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سمح النظام باستمرار المعالجة. ويمكنه إيقاف هذا العمل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systém povolil pokračování zpracování. Může tuto práci zastavit."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema leido tęsti apdorojimą. Ji gali sustabdyti šį darbą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System zezwolił na dalsze przetwarzanie. Może je przerwać."
+          }
         }
       }
     },
@@ -11376,6 +15192,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang dùng thời gian hệ thống đã lên lịch để nhập tệp nhận được."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ استيراد الملف المستلَم خلال الوقت الذي حدّده النظام."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přijatý soubor se importuje v čase naplánovaném systémem."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gautas failas importuojamas sistemos skirtu laiku."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import odebranego pliku w czasie przydzielonym przez system."
           }
         }
       }
@@ -11448,6 +15288,30 @@
             "state": "translated",
             "value": "Chỉ có một khoảng thời gian giới hạn để chạy nền."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يتوفر سوى وقت محدود في الخلفية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na práci na pozadí je k dispozici pouze omezený čas."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darbui fone skirtas tik ribotas laikas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostępny jest tylko ograniczony czas pracy w tle."
+          }
         }
       }
     },
@@ -11518,6 +15382,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ứng dụng đang xử lý. Chưa xác nhận có thời gian chạy nền."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعالجة جارية داخل التطبيق. لم يُؤكَّد تخصيص وقت للعمل في الخلفية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zpracování v aplikaci. Čas pro práci na pozadí nebyl potvrzen."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apdoroja programa. Laikas darbui fone nepatvirtintas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przetwarzanie przez aplikację. Nie potwierdzono przydziału czasu pracy w tle."
           }
         }
       }
