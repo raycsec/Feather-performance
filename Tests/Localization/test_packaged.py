@@ -12,3 +12,10 @@ class Packaged(unittest.TestCase):
     with zipfile.ZipFile(bio,'w') as z:z.writestr(HOST+'/Resources/table',b'x'*(256*1024-9)+'sponsors.claration.dev'.encode('utf-16-be'))
     with zipfile.ZipFile(bio) as z:
         with self.assertRaises(ValueError):scan_compiled(z,HOST)
+ def test_retired_optional_payload_not_shipped(self):
+    for item in ('unused.deb','SWCompression_SWCompression.bundle/Info.plist'):
+        with self.subTest(item=item):
+            bio=io.BytesIO()
+            with zipfile.ZipFile(bio,'w') as z:z.writestr(HOST+'/'+item,b'ordinary inert fixture')
+            with zipfile.ZipFile(bio) as z:
+                with self.assertRaises(ValueError):scan_compiled(z,HOST)

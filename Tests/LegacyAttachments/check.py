@@ -14,6 +14,9 @@ for p,s in prod:
         assert ref not in s,(p,ref)
 s=(r/'Feather/Backend/Operations/JobWorkspaceCleaner.swift').read_text()
 assert '"FeatherTweak_"' in s # conservative, owned-legacy-residue fallback still present
+project=(r/'Feather.xcodeproj/project.pbxproj').read_text()
+assert 'ellekit.deb' not in project and not (r/'Feather/Resources/ellekit.deb').exists()
+assert 'SWCompression in Frameworks' not in project and 'productName = SWCompression;' not in project
 keys=json.loads((r/'Feather/Resources/JobIssues.xcstrings').read_text())['strings']
 key=next(k for k in keys if k.startswith('DEB attachments'))
 assert len(keys[key]['localizations'])==16

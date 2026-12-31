@@ -19,6 +19,9 @@ def scan_compiled(z,scope):
     overlap=max(map(len,needles))-1
     # Inspect every executable/resource in the built product using bounded chunks.
     for info in z.infolist():
+        if info.filename.startswith(scope+'/') and (info.filename.lower().endswith('.deb')
+                or '/SWCompression_SWCompression.bundle/' in info.filename):
+            raise ValueError('retired optional signing-attachment resource in '+info.filename)
         if info.is_dir() or not info.filename.startswith(scope+'/'):continue
         with z.open(info) as f:
             tail=b''
