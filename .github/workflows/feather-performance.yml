@@ -111,6 +111,12 @@ jobs:
           (cd Tests/P3DirectoryReview && python3 -B -m unittest -v)
           (cd Tests/Snapshots && python3 -B -m unittest -v test_external_app_capture)
           bash Tests/ExternalDocuments/run.sh
+      - name: Verify generated identity fixtures and restart-consent controller contracts (no real Keychain on Linux)
+        timeout-minutes: 4
+        run: |
+          bash Tests/IdentityKeychainApple/portable.sh
+          python3 -B -m unittest discover -s Tests/IdentityKeychainApple -p 'test_*.py'
+          python3 -B -m unittest discover -s Tests/ReviewRecoveryUI -p 'test_*.py'
       - name: Production archive reader including sparse multi-GiB ZIP64
         timeout-minutes: 8
         env:
