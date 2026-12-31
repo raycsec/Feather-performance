@@ -3,6 +3,90 @@
   "strings": {
     "Choose the archive again": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار الأرشيف من جديد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu vybrat archiv"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv erneut auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a elegir el archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner à nouveau l’archive"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih ulang arsip"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli di nuovo l’archivio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アーカイブを選び直す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아카이브 다시 선택"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkti archyvą iš naujo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz archiwum ponownie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать архив повторно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşivi yeniden seç"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn lại tệp lưu trữ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +97,90 @@
     },
     "1 · Importing the archive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · جارٍ استيراد الأرشيف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Import archivu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Archiv wird importiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Importando el archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Importation de l’archive"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Mengimpor arsip"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Importazione dell’archivio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · アーカイブを読み込み中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · 아카이브 가져오는 중"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Importuojamas archyvas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Importowanie archiwum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Импорт архива"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Arşiv içe aktarılıyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Đang nhập tệp lưu trữ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +191,90 @@
     },
     "2 · Choose an identity and confirm": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · اختر هوية التوقيع وأكّد اختيارك"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Vyberte podpisovou identitu a potvrďte ji"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Signieridentität auswählen und bestätigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Elegir una identidad de firma y confirmar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Choisir une identité de signature et confirmer"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Pilih identitas penandatanganan dan konfirmasikan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Scegli un’identità di firma e conferma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · 署名用の識別情報を選んで確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · 서명 ID 선택 및 확인"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Pasirinkite pasirašymo tapatybę ir patvirtinkite"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Wybierz tożsamość do podpisu i potwierdź"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Выберите идентификатор подписи и подтвердите выбор"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · İmzalama kimliğini seçip onaylayın"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Chọn danh tính ký và xác nhận"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +285,90 @@
     },
     "3 · Signing the library copy": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · جارٍ توقيع نسخة المكتبة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Podepisování kopie v knihovně"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Bibliothekskopie wird signiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Firmando la copia de la biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Signature de la copie de la bibliothèque"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Menandatangani salinan di perpustakaan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Firma della copia nella libreria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · ライブラリ内のコピーに署名中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · 라이브러리 사본에 서명하는 중"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Pasirašoma bibliotekoje esanti kopija"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Podpisywanie kopii w bibliotece"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Подписание копии в библиотеке"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Kitaplıktaki kopya imzalanıyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Đang ký bản sao trong thư viện"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +379,90 @@
     },
     "Review and confirm again": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المراجعة والتأكيد مجددًا"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znovu zkontrolovat a potvrdit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen und bestätigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar y confirmar de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier et confirmer à nouveau"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinjau dan konfirmasikan kembali"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rivedi e conferma di nuovo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度確認して承認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 검토하고 확인"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peržiūrėti ir patvirtinti iš naujo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź i potwierdź ponownie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить и подтвердить повторно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden gözden geçir ve onayla"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem lại và xác nhận lần nữa"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +473,90 @@
     },
     "Existing signature kept": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاحتفاظ بالتوقيع الحالي"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stávající podpis byl zachován"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorhandene Signatur beibehalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conservó la firma existente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature existante conservée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanda tangan yang ada dipertahankan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma esistente mantenuta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既存の署名を保持しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기존 서명 유지됨"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esamas parašas išsaugotas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zachowano istniejący podpis"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Существующая подпись сохранена"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut imza korundu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã giữ nguyên chữ ký hiện có"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -63,6 +567,90 @@
     },
     "Files access ended before a library result was confirmed. Select the intended archive again. No bookmark was saved.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهى الوصول عبر تطبيق «الملفات» قبل تأكيد النتيجة في المكتبة. اختر الأرشيف المقصود من جديد. لم تُحفظ أي إشارة مرجعية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přístup ze Souborů skončil před potvrzením výsledku v knihovně. Znovu vyberte požadovaný archiv. Žádná záložka nebyla uložena."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Dateizugriff endete, bevor ein Ergebnis in der Bibliothek bestätigt wurde. Wähle das gewünschte Archiv erneut aus. Es wurde kein Lesezeichen gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso desde Archivos finalizó antes de que se confirmara el resultado en la biblioteca. Vuelve a seleccionar el archivo deseado. No se guardó ningún marcador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès à Fichiers a pris fin avant la confirmation du résultat dans la bibliothèque. Sélectionnez à nouveau l’archive voulue. Aucun signet n’a été enregistré."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses melalui Berkas berakhir sebelum hasil di perpustakaan terkonfirmasi. Pilih kembali arsip yang dimaksud. Tidak ada penanda yang disimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso da File è terminato prima della conferma del risultato nella libreria. Seleziona di nuovo l’archivio desiderato. Non è stato salvato alcun segnalibro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリへの登録を確認する前に「ファイル」からのアクセスが終了しました。目的のアーカイブを選び直してください。ブックマークは保存されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이브러리에 등록된 결과를 확인하기 전에 파일 접근이 종료되었습니다. 원하는 아카이브를 다시 선택하세요. 책갈피는 저장되지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieiga per programą „Failai“ baigėsi prieš patvirtinant rezultatą bibliotekoje. Iš naujo pasirinkite norimą archyvą. Žymelė nebuvo išsaugota."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostęp do pliku z aplikacji Pliki zakończył się przed potwierdzeniem wyniku w bibliotece. Wybierz ponownie właściwe archiwum. Nie zapisano zakładki."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ через приложение «Файлы» завершился до подтверждения результата в библиотеке. Снова выберите нужный архив. Закладка не сохранена."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitaplığa kaydedilen sonuç doğrulanmadan Dosyalar erişimi sona erdi. İstediğiniz dosyayı yeniden seçin. Yer imi kaydedilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền truy cập qua ứng dụng Tệp đã kết thúc trước khi xác nhận được kết quả trong thư viện. Hãy chọn lại đúng tệp lưu trữ. Không có dấu trang nào được lưu."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -73,6 +661,90 @@
     },
     "Import did not finish. Check the file and available storage, then choose a file to retry.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكتمل الاستيراد. تحقّق من الملف ومساحة التخزين المتاحة، ثم اختر ملفًا لإعادة المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import se nedokončil. Zkontrolujte soubor a volné místo a pak vyberte soubor pro další pokus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Import wurde nicht abgeschlossen. Prüfe die Datei und den freien Speicherplatz und wähle dann für einen neuen Versuch eine Datei aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La importación no terminó. Comprueba el archivo y el espacio disponible; luego elige un archivo para volver a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’importation ne s’est pas terminée. Vérifiez le fichier et l’espace disponible, puis choisissez un fichier pour réessayer."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor belum selesai. Periksa file dan ruang penyimpanan yang tersedia, lalu pilih file untuk mencoba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’importazione non è stata completata. Controlla il file e lo spazio disponibile, poi scegli un file per riprovare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込みが完了しませんでした。ファイルと空き容量を確認し、再試行するファイルを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기가 완료되지 않았습니다. 파일과 남은 저장 공간을 확인한 다음 다시 시도할 파일을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importavimas nebaigtas. Patikrinkite failą ir laisvą vietą, tada pasirinkite failą ir bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import nie został ukończony. Sprawdź plik i ilość wolnego miejsca, a następnie wybierz plik, aby spróbować ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импорт не завершён. Проверьте файл и свободное место, затем выберите файл для повторной попытки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarma tamamlanmadı. Dosyayı ve kullanılabilir alanı kontrol edin, ardından yeniden denemek için bir dosya seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình nhập chưa hoàn tất. Hãy kiểm tra tệp và dung lượng trống, rồi chọn tệp để thử lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -83,6 +755,90 @@
     },
     "The exact imported item is no longer in the Library. No other item was substituted.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد العنصر الذي استوردته موجودًا في المكتبة. لم يُستبدل بعنصر آخر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Původně importovaná položka již není v knihovně. Nebyla nahrazena jinou."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ursprünglich importierte Objekt ist nicht mehr in der Bibliothek. Es wurde nicht durch ein anderes ersetzt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El elemento que se importó ya no está en la biblioteca. No se ha sustituido por otro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’élément importé à l’origine n’est plus dans la bibliothèque. Aucun autre élément ne lui a été substitué."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item yang semula diimpor sudah tidak ada di perpustakaan. Tidak ada item lain yang digunakan sebagai pengganti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’elemento importato in origine non è più nella libreria. Non è stato sostituito con un altro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ項目はライブラリに残っていません。別の項目への置き換えは行っていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져왔던 항목이 더 이상 라이브러리에 없습니다. 다른 항목으로 대체하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotekoje nebėra būtent to elemento, kuris buvo importuotas. Jis nepakeistas kitu elementu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaimportowanego elementu nie ma już w bibliotece. Nie zastąpiono go innym."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходного импортированного объекта больше нет в библиотеке. Он не был заменён другим."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarılan asıl öğe artık kitaplıkta değil. Yerine başka bir öğe konmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mục đã nhập ban đầu không còn trong thư viện. Không có mục nào khác được dùng thay thế."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -93,6 +849,90 @@
     },
     "Signing stopped before a signed library entry was confirmed. Nothing will be re-signed until you review the identity and confirm again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقفت عملية التوقيع قبل تأكيد وجود عنصر موقّع في المكتبة. لن يُعاد توقيع أي شيء حتى تراجع هوية التوقيع وتؤكّد اختيارك من جديد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisování se zastavilo před potvrzením podepsané položky v knihovně. Nic nebude znovu podepsáno, dokud nezkontrolujete podpisovou identitu a znovu akci nepotvrdíte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signieren wurde beendet, bevor ein signierter Bibliothekseintrag bestätigt wurde. Erst wenn du die Signieridentität erneut geprüft und bestätigt hast, wird wieder signiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma se detuvo antes de que se confirmara una entrada firmada en la biblioteca. No se volverá a firmar nada hasta que revises la identidad y confirmes de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La signature s’est arrêtée avant la confirmation d’une entrée signée dans la bibliothèque. Rien ne sera signé à nouveau tant que vous n’aurez pas vérifié l’identité et confirmé votre choix."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penandatanganan berhenti sebelum entri bertanda tangan di perpustakaan terkonfirmasi. Tidak ada yang akan ditandatangani ulang sebelum Anda meninjau identitas dan mengonfirmasikannya kembali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma si è interrotta prima che fosse confermata una voce firmata nella libreria. Nulla verrà firmato di nuovo finché non avrai verificato l’identità e confermato di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名済みの項目がライブラリに登録されたことを確認する前に署名が停止しました。署名用の識別情報を見直して再度承認するまでは、再署名しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명된 항목이 라이브러리에 등록되었는지 확인하기 전에 서명이 중단되었습니다. 서명 ID를 검토하고 다시 확인하기 전에는 재서명하지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymas sustabdytas prieš patvirtinant pasirašytą įrašą bibliotekoje. Kol neperžiūrėsite pasirašymo tapatybės ir dar kartą nepatvirtinsite, niekas nebus pasirašyta iš naujo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisywanie przerwano przed potwierdzeniem podpisanego wpisu w bibliotece. Nic nie zostanie ponownie podpisane, dopóki nie sprawdzisz tożsamości do podpisu i nie potwierdzisz operacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписание остановлено до подтверждения подписанной записи в библиотеке. Повторное подписание не начнётся, пока вы не проверите идентификатор подписи и не подтвердите его снова."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalanmış bir kitaplık kaydı doğrulanmadan imzalama durdu. Kimliği gözden geçirip yeniden onaylayana kadar hiçbir şey yeniden imzalanmayacak."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình ký đã dừng trước khi xác nhận được mục đã ký trong thư viện. Sẽ không có nội dung nào được ký lại cho đến khi bạn xem lại danh tính ký và xác nhận lần nữa."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +943,90 @@
     },
     "No signed result was confirmed. Check the identity, then review and confirm a new attempt.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تتأكد أي نتيجة موقّعة. تحقّق من هوية التوقيع، ثم راجع محاولة جديدة وأكّدها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádný podepsaný výsledek nebyl potvrzen. Zkontrolujte podpisovou identitu a pak zkontrolujte a potvrďte nový pokus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein signiertes Ergebnis bestätigt. Prüfe die Signieridentität und bestätige nach der Prüfung einen neuen Versuch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se confirmó ningún resultado firmado. Comprueba la identidad de firma y después revisa y confirma un nuevo intento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat signé n’a été confirmé. Vérifiez l’identité de signature, puis examinez et confirmez une nouvelle tentative."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada hasil bertanda tangan yang terkonfirmasi. Periksa identitas penandatanganan, lalu tinjau dan konfirmasikan percobaan baru."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato firmato è stato confermato. Controlla l’identità di firma, poi esamina e conferma un nuovo tentativo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名済みの結果を確認できませんでした。署名用の識別情報を確認し、新しい試行の内容を見直して承認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 결과를 확인하지 못했습니다. 서명 ID를 확인한 다음 새 시도를 검토하고 승인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašytas rezultatas nepatvirtintas. Patikrinkite pasirašymo tapatybę, tada peržiūrėkite ir patvirtinkite naują bandymą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie potwierdzono podpisanego wyniku. Sprawdź tożsamość do podpisu, a następnie przejrzyj i potwierdź nową próbę."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Результат подписания не подтверждён. Проверьте идентификатор подписи, затем проверьте и подтвердите новую попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalanmış bir sonuç doğrulanmadı. İmzalama kimliğini kontrol edin, ardından yeni denemeyi gözden geçirip onaylayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa xác nhận được kết quả đã ký. Hãy kiểm tra danh tính ký, sau đó xem lại và xác nhận lần thử mới."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +1037,90 @@
     },
     "Route history is unavailable. Unlock the device and check storage before continuing.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل العمليات غير متاح. افتح قفل الجهاز وتحقّق من مساحة التخزين قبل المتابعة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historie postupů není dostupná. Než budete pokračovat, odemkněte zařízení a zkontrolujte úložiště."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Verlauf der Signiervorgänge ist nicht verfügbar. Entsperre das Gerät und prüfe den Speicher, bevor du fortfährst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El historial de operaciones no está disponible. Desbloquea el dispositivo y comprueba el almacenamiento antes de continuar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique des opérations est indisponible. Déverrouillez l’appareil et vérifiez le stockage avant de continuer."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat alur tidak tersedia. Buka kunci perangkat dan periksa penyimpanan sebelum melanjutkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cronologia delle operazioni non è disponibile. Sblocca il dispositivo e controlla lo spazio di archiviazione prima di continuare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理履歴を利用できません。デバイスのロックを解除し、ストレージを確認してから続けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 기록을 사용할 수 없습니다. 기기의 잠금을 해제하고 저장 공간을 확인한 후 계속하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veiksmų sekų istorija nepasiekiama. Prieš tęsdami atrakinkite įrenginį ir patikrinkite saugyklą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia operacji jest niedostępna. Odblokuj urządzenie i sprawdź pamięć, zanim przejdziesz dalej."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История операций недоступна. Разблокируйте устройство и проверьте хранилище, прежде чем продолжить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlem geçmişine erişilemiyor. Devam etmeden önce aygıtın kilidini açın ve depolama alanını kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể truy cập lịch sử quy trình. Hãy mở khóa thiết bị và kiểm tra dung lượng lưu trữ trước khi tiếp tục."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -123,6 +1131,90 @@
     },
     "Reload": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التحميل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Načíst znovu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu laden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a cargar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muat ulang"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricarica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再読み込み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 불러오기"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įkelti iš naujo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytaj ponownie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden yükle"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải lại"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -133,6 +1225,90 @@
     },
     "Review signing options": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة خيارات التوقيع"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolovat možnosti podepisování"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signieroptionen prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar las opciones de firma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les options de signature"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinjau pilihan penandatanganan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rivedi le opzioni di firma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名オプションを確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 옵션 검토"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peržiūrėti pasirašymo parinktis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź opcje podpisywania"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить параметры подписи"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama seçeneklerini gözden geçir"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem lại tùy chọn ký"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -143,6 +1319,90 @@
     },
     "You can close this screen. Continue the route from Library; signing requires a valid identity and your confirmation.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك إغلاق هذه الشاشة ومتابعة العملية من المكتبة. يتطلب التوقيع هوية توقيع صالحة وتأكيدك."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuto obrazovku můžete zavřít a pokračovat z knihovny. K podpisu je nutná platná podpisová identita a vaše potvrzení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst diese Ansicht schließen und den Ablauf in der Bibliothek fortsetzen. Zum Signieren sind eine gültige Signieridentität und deine Bestätigung erforderlich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cerrar esta pantalla y continuar la operación desde la biblioteca. Para firmar se necesitan una identidad válida y tu confirmación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez fermer cet écran et poursuivre l’opération depuis la bibliothèque. La signature nécessite une identité valide et votre confirmation."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda dapat menutup layar ini dan melanjutkan alur dari perpustakaan. Penandatanganan memerlukan identitas yang valid dan konfirmasi Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi chiudere questa schermata e continuare l’operazione dalla libreria. Per firmare servono un’identità valida e la tua conferma."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この画面を閉じても、ライブラリから処理を続けられます。署名には有効な署名用の識別情報と承認が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 화면을 닫아도 라이브러리에서 작업을 이어갈 수 있습니다. 서명하려면 유효한 서명 ID와 사용자의 확인이 필요합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galite užverti šį ekraną ir tęsti veiksmų seką bibliotekoje. Norint pasirašyti reikia galiojančios pasirašymo tapatybės ir jūsų patvirtinimo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz zamknąć ten ekran i kontynuować z biblioteki. Podpisanie wymaga ważnej tożsamości do podpisu i Twojego potwierdzenia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот экран можно закрыть и продолжить операцию из библиотеки. Для подписания нужны действительный идентификатор подписи и ваше подтверждение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekranı kapatıp işleme kitaplıktan devam edebilirsiniz. İmzalama için geçerli bir imzalama kimliği ve onayınız gerekir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể đóng màn hình này và tiếp tục quy trình từ thư viện. Để ký, cần có danh tính ký hợp lệ và xác nhận của bạn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -153,6 +1413,90 @@
     },
     "Import attempt": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محاولة الاستيراد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokus o import"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importversuch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intento de importación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentative d’importation"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percobaan impor"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentativo di importazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込みの試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기 시도"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importavimo bandymas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próba importu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попытка импорта"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarma denemesi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần thử nhập"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -163,6 +1507,90 @@
     },
     "Signing attempt": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محاولة التوقيع"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokus o podpis"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signierversuch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intento de firma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentative de signature"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percobaan penandatanganan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentativo di firma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名の試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 시도"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo bandymas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próba podpisania"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попытка подписания"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama denemesi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần thử ký"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -173,6 +1601,90 @@
     },
     "Remove route from history": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة العملية من السجل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat postup z historie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablauf aus dem Verlauf entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar la operación del historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer l’opération de l’historique"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus alur dari riwayat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi l’operazione dalla cronologia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴からこの処理を削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록에서 작업 제거"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pašalinti veiksmų seką iš istorijos"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń operację z historii"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить операцию из истории"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlemi geçmişten kaldır"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa quy trình khỏi lịch sử"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -183,6 +1695,90 @@
     },
     "Route not found. No other item was selected.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على العملية. لم يُحدّد أي عنصر آخر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postup nenalezen. Nebyla vybrána žádná jiná položka."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablauf nicht gefunden. Es wurde kein anderes Objekt ausgewählt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró la operación. No se seleccionó ningún otro elemento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opération introuvable. Aucun autre élément n’a été sélectionné."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alur tidak ditemukan. Tidak ada item lain yang dipilih."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazione non trovata. Non è stato selezionato nessun altro elemento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理が見つかりません。別の項目は選択していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업을 찾을 수 없습니다. 다른 항목은 선택하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veiksmų seka nerasta. Kitas elementas nepasirinktas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono operacji. Nie wybrano innego elementu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Операция не найдена. Другой объект не выбран."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlem bulunamadı. Başka bir öğe seçilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy quy trình. Không có mục nào khác được chọn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -193,6 +1789,90 @@
     },
     "The route could not be updated. Check storage and remaining routes, then try again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحديث العملية. تحقّق من مساحة التخزين والعمليات المتبقية، ثم أعد المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postup nelze aktualizovat. Zkontrolujte úložiště a zbývající postupy a zkuste to znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ablauf konnte nicht aktualisiert werden. Prüfe den Speicher und die verbleibenden Abläufe und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la operación. Comprueba el almacenamiento y las operaciones restantes y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de mettre à jour l’opération. Vérifiez le stockage et les opérations restantes, puis réessayez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alur tidak dapat diperbarui. Periksa penyimpanan dan alur yang tersisa, lalu coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aggiornare l’operazione. Controlla lo spazio di archiviazione e le operazioni rimanenti, poi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理を更新できませんでした。ストレージと残りの処理を確認して、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업을 업데이트할 수 없습니다. 저장 공간과 남은 작업을 확인하고 다시 시도하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko atnaujinti veiksmų sekos. Patikrinkite saugyklą ir likusias veiksmų sekas, tada bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zaktualizować operacji. Sprawdź pamięć i pozostałe operacje, a następnie spróbuj ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось обновить операцию. Проверьте хранилище и оставшиеся операции и повторите попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlem güncellenemedi. Depolama alanını ve kalan işlemleri kontrol edip yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể cập nhật quy trình. Hãy kiểm tra dung lượng lưu trữ và các quy trình còn lại, rồi thử lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -203,6 +1883,90 @@
     },
     "No live child measurement is available.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تتوفر قياسات مباشرة للمهمة الفرعية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro dílčí úlohu nejsou k dispozici průběžná měření."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für den Teilschritt sind keine aktuellen Messwerte verfügbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay mediciones en tiempo real de la subtarea."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune mesure en temps réel n’est disponible pour la sous-tâche."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengukuran langsung untuk subtugas tidak tersedia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna misurazione in tempo reale disponibile per la sottoattività."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サブタスクのリアルタイムの測定値はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하위 작업의 실시간 측정값이 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nėra einamųjų antrinės užduoties matavimų."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak bieżących pomiarów dla podzadania."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текущие показатели подзадачи недоступны."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt görev için anlık ölçüm yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có số liệu đo trực tiếp cho tác vụ con."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -213,6 +1977,90 @@
     },
     "Cannot confirm this route. Reopen its exact library item and check storage.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتعذّر تأكيد هذه العملية. أعد فتح عنصر المكتبة المرتبط بها تحديدًا وتحقّق من مساحة التخزين."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento postup nelze potvrdit. Znovu otevřete příslušnou položku knihovny a zkontrolujte úložiště."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Ablauf lässt sich nicht bestätigen. Öffne den zugehörigen Bibliothekseintrag erneut und prüfe den Speicher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede confirmar esta operación. Vuelve a abrir el elemento exacto de la biblioteca y comprueba el almacenamiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de confirmer cette opération. Rouvrez l’élément précis auquel elle correspond dans la bibliothèque et vérifiez le stockage."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alur ini tidak dapat dikonfirmasi. Buka kembali item perpustakaan yang terkait dengan alur ini dan periksa penyimpanan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile confermare questa operazione. Riapri l’esatto elemento della libreria a cui si riferisce e controlla lo spazio di archiviazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この処理は承認できません。対応するライブラリ項目を開き直し、ストレージを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 작업을 확인할 수 없습니다. 라이브러리에서 해당 항목을 다시 열고 저장 공간을 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šios veiksmų sekos patvirtinti nepavyko. Iš naujo atverkite su ja susietą bibliotekos elementą ir patikrinkite saugyklą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można potwierdzić tej operacji. Otwórz ponownie powiązany z nią element biblioteki i sprawdź pamięć."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Невозможно подтвердить операцию. Снова откройте соответствующий объект библиотеки и проверьте хранилище."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem onaylanamıyor. Kitaplıkta bu işleme ait öğeyi yeniden açın ve depolama alanını kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xác nhận quy trình này. Hãy mở lại đúng mục tương ứng trong thư viện và kiểm tra dung lượng lưu trữ."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +2071,90 @@
     },
     "Files signing routes": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات التوقيع من تطبيق «الملفات»"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postupy podepisování ze Souborů"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signierabläufe aus „Dateien“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operaciones de firma desde Archivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opérations de signature depuis Fichiers"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alur penandatanganan dari Berkas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazioni di firma da File"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ファイル」からの署名処理"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 앱에서 시작한 서명 작업"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo sekos iš programos „Failai“"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operacje podpisywania z aplikacji Pliki"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Операции подписания из приложения «Файлы»"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar’dan başlatılan imzalama işlemleri"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quy trình ký từ ứng dụng Tệp"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -233,6 +2165,90 @@
     },
     "Signed copy was saved": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُفظت النسخة الموقّعة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepsaná kopie byla uložena"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signierte Kopie gespeichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó la copia firmada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie signée enregistrée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan bertanda tangan telah disimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia firmata salvata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名済みのコピーを保存しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명된 사본이 저장됨"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašyta kopija išsaugota"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano podpisaną kopię"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписанная копия сохранена"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalı kopya kaydedildi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu bản sao có chữ ký"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -243,6 +2259,90 @@
     },
     "The previously signed library item is no longer available.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد عنصر المكتبة الموقّع سابقًا متاحًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dříve podepsaná položka již není v knihovně dostupná."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der zuvor signierte Bibliothekseintrag ist nicht mehr verfügbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El elemento firmado anteriormente ya no está disponible en la biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’élément précédemment signé n’est plus disponible dans la bibliothèque."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item perpustakaan yang sebelumnya ditandatangani tidak lagi tersedia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’elemento della libreria firmato in precedenza non è più disponibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以前署名したライブラリ項目は利用できなくなりました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전에 서명한 라이브러리 항목을 더 이상 사용할 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anksčiau pasirašytas bibliotekos elementas nebepasiekiamas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wcześniej podpisany element biblioteki nie jest już dostępny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ранее подписанный объект библиотеки больше недоступен."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha önce imzalanan kitaplık öğesine artık erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mục thư viện đã ký trước đó không còn khả dụng."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -253,6 +2353,90 @@
     },
     "Previous attempts": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاولات السابقة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předchozí pokusy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühere Versuche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intentos anteriores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentatives précédentes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percobaan sebelumnya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentativi precedenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これまでの試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 시도"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ankstesni bandymai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprzednie próby"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предыдущие попытки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki denemeler"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các lần thử trước"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -264,6 +2448,90 @@
     "A local snapshot was prepared, but no signed Library entry was confirmed. The draft is not installable from this history. Check the Library before reviewing a new attempt.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُعدّت لقطة محلية، لكن لم يتأكد وجود عنصر موقّع في المكتبة. لا يمكن تثبيت المسودة من هذا السجل. تحقّق من المكتبة قبل مراجعة محاولة جديدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byl připraven místní snímek, ale podepsaná položka v knihovně nebyla potvrzena. Koncept z této historie nelze nainstalovat. Před kontrolou nového pokusu zkontrolujte knihovnu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine lokale Momentaufnahme wurde erstellt, aber kein signierter Bibliothekseintrag bestätigt. Der Entwurf lässt sich aus diesem Verlauf nicht installieren. Prüfe vor einem neuen Versuch die Bibliothek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se preparó una instantánea local, pero no se confirmó ninguna entrada firmada en la biblioteca. No se puede instalar el borrador desde este historial. Comprueba la biblioteca antes de revisar un nuevo intento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un instantané local a été préparé, mais aucune entrée signée n’a été confirmée dans la bibliothèque. Le brouillon ne peut pas être installé depuis cet historique. Vérifiez la bibliothèque avant d’envisager une nouvelle tentative."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot lokal telah disiapkan, tetapi entri bertanda tangan di perpustakaan belum terkonfirmasi. Draf tidak dapat diinstal dari riwayat ini. Periksa perpustakaan sebelum meninjau percobaan baru."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È stata preparata un’istantanea locale, ma non è stata confermata alcuna voce firmata nella libreria. La bozza non può essere installata da questa cronologia. Controlla la libreria prima di esaminare un nuovo tentativo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルスナップショットを作成しましたが、署名済みの項目がライブラリに登録されたことは確認できていません。この履歴から下書きをインストールすることはできません。新しい試行を検討する前にライブラリを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 스냅샷을 준비했지만 라이브러리에서 서명된 항목을 확인하지 못했습니다. 이 기록에서는 초안을 설치할 수 없습니다. 새 시도를 검토하기 전에 라이브러리을 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parengta vietinė momentinė kopija, tačiau pasirašytas įrašas bibliotekoje nepatvirtintas. Iš šios istorijos juodraščio įdiegti negalima. Prieš peržiūrėdami naują bandymą, patikrinkite biblioteką."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przygotowano lokalną migawkę, ale nie potwierdzono podpisanego wpisu w bibliotece. Nie można zainstalować wersji roboczej z tej historii. Sprawdź bibliotekę przed rozpatrzeniem nowej próby."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовлен локальный снимок, но подписанная запись в библиотеке не подтверждена. Черновик нельзя установить из этой истории. Проверьте библиотеку перед новой попыткой."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel bir anlık görüntü hazırlandı ancak kitaplıkta imzalı bir kayıt doğrulanmadı. Taslak bu geçmişten yüklenemez. Yeni bir denemeyi gözden geçirmeden önce kitaplığı kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuẩn bị một bản chụp cục bộ, nhưng chưa xác nhận được mục đã ký trong thư viện. Không thể cài đặt bản nháp từ lịch sử này. Hãy kiểm tra thư viện trước khi xem xét lần thử mới."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -275,6 +2543,90 @@
     "Inspect saved signed copy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فحص النسخة الموقّعة المحفوظة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolovat uloženou podepsanou kopii"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte signierte Kopie prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examinar la copia firmada guardada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner la copie signée enregistrée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa salinan bertanda tangan yang tersimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esamina la copia firmata salvata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの署名付きコピーを確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 서명 사본 검사"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikrinti išsaugotą pasirašytą kopiją"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź zapisaną podpisaną kopię"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить сохранённую подписанную копию"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş imzalı kopyayı incele"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra bản sao đã ký được lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -286,6 +2638,90 @@
     "This is the exact saved Library version, not confirmation of installation. No signing or device action was restarted.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه هي النسخة المحفوظة نفسها في المكتبة، وليست تأكيدًا للتثبيت. لم يُعَد تشغيل التوقيع أو أي إجراء على الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je přesná verze uložená v knihovně, nikoli potvrzení instalace. Podepisování ani žádná akce na zařízení nebyly znovu spuštěny."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist genau die gespeicherte Bibliotheksversion, keine Installationsbestätigung. Weder das Signieren noch eine Aktion auf dem Gerät wurde erneut gestartet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta es la versión exacta guardada en la biblioteca, no una confirmación de instalación. No se ha reiniciado la firma ni ninguna acción en el dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit de la version exacte enregistrée dans la bibliothèque, et non d’une confirmation d’installation. Aucune signature ni opération sur l’appareil n’a été relancée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah versi yang sama persis dengan yang disimpan di perpustakaan, bukan konfirmasi penginstalan. Tidak ada penandatanganan atau tindakan perangkat yang dimulai ulang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa è la versione esatta salvata nella libreria, non una conferma di installazione. Non è stata riavviata né la firma né alcuna operazione sul dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これはライブラリに保存された該当バージョンであり、インストールの確認ではありません。署名もデバイス上の操作も再開していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이브러리에 저장된 바로 그 버전이며, 설치가 확인된 것은 아닙니다. 서명이나 기기 작업을 다시 시작하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai būtent bibliotekoje išsaugota versija, o ne įdiegimo patvirtinimas. Nei pasirašymas, nei veiksmas įrenginyje nepaleistas iš naujo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To dokładnie ta wersja, którą zapisano w bibliotece, a nie potwierdzenie instalacji. Nie wznowiono podpisywania ani żadnej operacji na urządzeniu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это именно та версия, что сохранена в библиотеке, а не подтверждение установки. Ни подписание, ни действия на устройстве не запускались повторно."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, kitaplığa kaydedilen sürümün kendisidir; yüklemenin onayı değildir. İmzalama veya aygıttaki herhangi bir işlem yeniden başlatılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây chính là phiên bản đã lưu trong thư viện, không phải xác nhận đã cài đặt. Quá trình ký và các thao tác trên thiết bị đều không được khởi động lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -297,6 +2733,90 @@
     "Saved input generation": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إصدار بيانات الإدخال المحفوظ"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložená verze vstupních dat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherter Versionsstand der Eingabe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión guardada de los datos de entrada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version enregistrée de l’entrée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi data masukan yang tersimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione salvata dei dati di ingresso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの入力データの世代"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 입력 데이터 버전"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išsaugota įvesties duomenų versija"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisana wersja danych wejściowych"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённая версия входных данных"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen girdi sürümü"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản dữ liệu đầu vào đã lưu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",

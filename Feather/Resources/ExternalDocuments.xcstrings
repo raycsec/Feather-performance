@@ -3,10 +3,94 @@
   "strings": {
     "document.title": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتعذّر استيراد هذا الملف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento soubor nelze importovat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei kann nicht importiert werden"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cannot import this file"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede importar este archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’importer ce fichier"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File ini tidak dapat diimpor"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile importare questo file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルは読み込めません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 파일을 가져올 수 없음"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šio failo importuoti nepavyko"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można zaimportować tego pliku"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удаётся импортировать файл"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya içe aktarılamıyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể nhập tệp này"
           }
         },
         "zh-Hans": {
@@ -19,10 +103,94 @@
     },
     "document.appArchive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عُثر على بنية أرشيف تطبيق. لم يُتحقّق من التوقيع أو التوافق مع الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byla nalezena struktura archivu aplikace. Podpis ani kompatibilita se zařízením nebyly ověřeny."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Archivstruktur gefunden. Signatur und Gerätekompatibilität wurden nicht geprüft."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App archive layout found. Signature and device compatibility are not verified."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha detectado la estructura de un paquete de app. No se han verificado la firma ni la compatibilidad con el dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La structure d’une archive d’app a été détectée. La signature et la compatibilité avec l’appareil n’ont pas été vérifiées."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Struktur arsip app ditemukan. Tanda tangan dan kompatibilitas perangkat belum diverifikasi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È stata rilevata la struttura di un archivio di app. La firma e la compatibilità con il dispositivo non sono state verificate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリアーカイブの構造を検出しました。署名とデバイスとの互換性は未確認です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 아카이브 구조가 발견되었습니다. 서명 및 기기 호환성은 확인되지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aptikta programos archyvo struktūra. Parašas ir suderinamumas su įrenginiu nepatikrinti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykryto strukturę archiwum aplikacji. Nie zweryfikowano podpisu ani zgodności z urządzeniem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обнаружена структура архива приложения. Подпись и совместимость с устройством не проверены."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama arşivi yapısı bulundu. İmza ve aygıt uyumluluğu doğrulanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã phát hiện cấu trúc gói ứng dụng. Chưa xác minh chữ ký hay khả năng tương thích với thiết bị."
           }
         },
         "zh-Hans": {
@@ -35,10 +203,94 @@
     },
     "document.zip": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا أرشيف ZIP وليس أرشيف تطبيق. اختر ملف IPA يحتوي على تطبيق وملف Info.plist الخاص به."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je archiv ZIP, nikoli archiv aplikace. Vyberte soubor IPA, který obsahuje aplikaci a její soubor Info.plist."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein ZIP-Archiv, kein App-Archiv. Wähle eine IPA-Datei mit einer App und ihrer Info.plist."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a ZIP archive, not an app archive. Choose an IPA containing an app and its Info.plist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es un archivo ZIP, no un paquete de app. Elige un IPA que contenga una app y su Info.plist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’une archive ZIP, pas d’une archive d’app. Choisissez un fichier IPA contenant une app et son fichier Info.plist."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah arsip ZIP, bukan arsip app. Pilih IPA yang berisi app dan file Info.plist miliknya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un archivio ZIP, non un archivio di app. Scegli un IPA contenente un’app e il relativo Info.plist."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは ZIP アーカイブで、アプリアーカイブではありません。アプリとその Info.plist を含む IPA を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 아카이브가 아닌 ZIP 아카이브입니다. 앱과 해당 Info.plist가 들어 있는 IPA를 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai ZIP archyvas, o ne programos archyvas. Pasirinkite IPA failą, kuriame yra programa ir jos Info.plist."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To archiwum ZIP, a nie archiwum aplikacji. Wybierz plik IPA zawierający aplikację i jej plik Info.plist."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это ZIP-архив, а не архив приложения. Выберите IPA, содержащий приложение и его файл Info.plist."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir ZIP arşividir, uygulama arşivi değildir. Uygulamayı ve ona ait Info.plist dosyasını içeren bir IPA seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là tệp ZIP, không phải gói ứng dụng. Hãy chọn một tệp IPA chứa ứng dụng và tệp Info.plist của ứng dụng đó."
           }
         },
         "zh-Hans": {
@@ -51,10 +303,94 @@
     },
     "document.plist": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه قائمة خصائص وليست تطبيقًا. استخدم صفحة الإعدادات المخصّصة لها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je seznam vlastností, nikoli aplikace. Použijte příslušnou stránku nastavení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist eine Eigenschaftsliste, keine App. Verwende die dafür vorgesehene Einstellungsseite."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a property list, not an app. Use its intended settings page."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es una lista de propiedades, no una app. Usa la página de ajustes correspondiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’une liste de propriétés, pas d’une app. Utilisez la page de réglages prévue à cet effet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah daftar properti, bukan app. Gunakan halaman pengaturan yang sesuai."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un elenco di proprietà, non un’app. Usa la pagina delle impostazioni prevista per questo file."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これはプロパティリストで、アプリではありません。対応する設定画面を使用してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱이 아닌 속성 목록입니다. 해당 설정 화면에서 사용하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai savybių sąrašas, o ne programa. Naudokite jam skirtą nustatymų puslapį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To lista właściwości, a nie aplikacja. Użyj odpowiedniej strony ustawień."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это список свойств, а не приложение. Используйте соответствующую страницу настроек."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir özellik listesidir, uygulama değildir. İlgili ayarlar sayfasını kullanın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là danh sách thuộc tính, không phải ứng dụng. Hãy sử dụng trang cài đặt tương ứng."
           }
         },
         "zh-Hans": {
@@ -67,10 +403,94 @@
     },
     "document.certificate": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه شهادة عامة وليست أرشيف تطبيق. راجع مواد التوقيع في الإعدادات ← الشهادات."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je veřejný certifikát, nikoli archiv aplikace. Podklady pro podepisování zkontrolujte v Nastavení → Certifikáty."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein öffentliches Zertifikat, kein App-Archiv. Prüfe die Signierunterlagen unter Einstellungen → Zertifikate."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a public certificate, not an app archive. Review signing materials in Settings → Certificates."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es un certificado público, no un paquete de app. Revisa el material de firma en Ajustes → Certificados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’un certificat public, pas d’une archive d’app. Consultez les éléments de signature dans Paramètres → Certificats."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah sertifikat publik, bukan arsip app. Tinjau materi penandatanganan di Pengaturan → Sertifikat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un certificato pubblico, non un archivio di app. Consulta il materiale di firma in Impostazioni → Certificati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは公開証明書で、アプリアーカイブではありません。「設定」→「証明書」で署名に使う情報を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 아카이브가 아닌 공개 인증서입니다. 설정 → 인증서에서 서명 관련 자료를 검토하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai viešasis sertifikatas, o ne programos archyvas. Pasirašymo duomenis peržiūrėkite skiltyje „Nustatymai“ → „Sertifikatai“."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To certyfikat publiczny, a nie archiwum aplikacji. Sprawdź materiały do podpisywania w sekcji Ustawienia → Certyfikaty."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это открытый сертификат, а не архив приложения. Проверьте материалы для подписи в разделе «Настройки» → «Сертификаты»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir genel sertifikadır, uygulama arşivi değildir. İmzalama belgelerini Ayarlar → Sertifikalar bölümünde inceleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là chứng chỉ công khai, không phải gói ứng dụng. Hãy xem thông tin dùng để ký trong Cài đặt → Chứng chỉ."
           }
         },
         "zh-Hans": {
@@ -83,10 +503,94 @@
     },
     "document.publicKey": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا مفتاح عام وليس ملف IPA أو هوية توقيع. لم يُستورد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je veřejný klíč, nikoli soubor IPA ani podpisová identita. Nebyl importován."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein öffentlicher Schlüssel, keine IPA-Datei und keine Signieridentität. Er wurde nicht importiert."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a public key, not an IPA or a signing identity. It was not imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es una clave pública, no un IPA ni una identidad de firma. No se ha importado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’une clé publique, pas d’un fichier IPA ni d’une identité de signature. Elle n’a pas été importée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah kunci publik, bukan IPA atau identitas penandatanganan. Kunci tidak diimpor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È una chiave pubblica, non un IPA né un’identità di firma. Non è stata importata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは公開鍵で、IPA でも署名用の識別情報でもありません。読み込んでいません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPA나 서명 ID가 아닌 공개 키입니다. 가져오지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai viešasis raktas, o ne IPA failas ar pasirašymo tapatybė. Jis nebuvo importuotas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To klucz publiczny, a nie plik IPA ani tożsamość do podpisu. Nie został zaimportowany."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это открытый ключ, а не IPA и не идентификатор подписи. Ключ не импортирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir açık anahtardır; IPA veya imzalama kimliği değildir. İçe aktarılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là khóa công khai, không phải tệp IPA hay danh tính ký. Khóa này chưa được nhập."
           }
         },
         "zh-Hans": {
@@ -99,10 +603,94 @@
     },
     "document.pkcs12": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه حاوية PKCS#12. استخدم الإعدادات ← الشهادات. لم تُجرّب أي كلمة سر ولم يُستورد أي شيء."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je kontejner PKCS#12. Použijte Nastavení → Certifikáty. Žádné heslo nebylo vyzkoušeno a nic nebylo importováno."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein PKCS#12-Container. Verwende Einstellungen → Zertifikate. Es wurde kein Passwort ausprobiert und nichts importiert."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a PKCS#12 container. Use Settings → Certificates; no password was attempted and nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es un contenedor PKCS#12. Usa Ajustes → Certificados. No se ha probado ninguna contraseña ni se ha importado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’un conteneur PKCS#12. Utilisez Paramètres → Certificats. Aucun mot de passe n’a été essayé et rien n’a été importé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah kontainer PKCS#12. Gunakan Pengaturan → Sertifikat. Tidak ada kata sandi yang dicoba dan tidak ada yang diimpor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un contenitore PKCS#12. Usa Impostazioni → Certificati. Non è stata provata alcuna password e non è stato importato nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは PKCS#12 コンテナです。「設定」→「証明書」を使用してください。パスワードの試行や読み込みは行っていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 컨테이너입니다. 설정 → 인증서를 이용하세요. 암호 입력을 시도하거나 항목을 가져오지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai PKCS#12 konteineris. Naudokite „Nustatymai“ → „Sertifikatai“. Nebandyta įvesti jokio slaptažodžio ir niekas neimportuota."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To kontener PKCS#12. Użyj sekcji Ustawienia → Certyfikaty. Nie sprawdzano żadnego hasła ani niczego nie zaimportowano."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это контейнер PKCS#12. Откройте «Настройки» → «Сертификаты». Попыток ввести пароль не было, ничего не импортировано."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir PKCS#12 kapsayıcısıdır. Ayarlar → Sertifikalar bölümünü kullanın. Hiçbir parola denenmedi ve hiçbir şey içe aktarılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là vùng chứa PKCS#12. Hãy dùng Cài đặt → Chứng chỉ. Chưa thử mật khẩu nào và chưa nhập nội dung nào."
           }
         },
         "zh-Hans": {
@@ -115,10 +703,94 @@
     },
     "document.profile": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أن هذا ملف تعريف توفير وليس تطبيقًا. استخدم الإعدادات ← الشهادات. لم يُتحقّق من سلسلة الثقة لدى Apple."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zřejmě jde o zřizovací profil, nikoli o aplikaci. Použijte Nastavení → Certifikáty. Důvěryhodnost vůči certifikační autoritě Apple nebyla ověřena."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies scheint ein Bereitstellungsprofil zu sein, keine App. Verwende Einstellungen → Zertifikate. Die Vertrauenskette zu Apple wurde nicht geprüft."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This looks like a provisioning profile, not an app. Use Settings → Certificates. Apple trust was not checked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece un perfil de aprovisionamiento, no una app. Usa Ajustes → Certificados. No se ha comprobado la cadena de confianza de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il semble s’agir d’un profil de provisionnement, pas d’une app. Utilisez Paramètres → Certificats. La chaîne de confiance Apple n’a pas été vérifiée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini tampaknya profil penyediaan, bukan app. Gunakan Pengaturan → Sertifikat. Rantai kepercayaan Apple tidak diperiksa."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembra un profilo di provisioning, non un’app. Usa Impostazioni → Certificati. La catena di attendibilità Apple non è stata verificata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロビジョニングプロファイルと思われます。アプリではありません。「設定」→「証明書」を使用してください。Apple の信頼チェーンは検証していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱이 아닌 프로비저닝 프로파일로 보입니다. 설정 → 인증서를 이용하세요. Apple 신뢰 체인은 확인하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai panašu į programos diegimo profilį, o ne į programą. Naudokite „Nustatymai“ → „Sertifikatai“. „Apple“ pasitikėjimo grandinė nepatikrinta."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wygląda to na profil aprowizacji, a nie aplikację. Użyj sekcji Ustawienia → Certyfikaty. Nie sprawdzono łańcucha zaufania Apple."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вероятно, это профиль подготовки, а не приложение. Откройте «Настройки» → «Сертификаты». Цепочка доверия Apple не проверялась."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bir temel hazırlık profiline benziyor, uygulama değil. Ayarlar → Sertifikalar bölümünü kullanın. Apple güven zinciri kontrol edilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp này có vẻ là hồ sơ cấp phép, không phải ứng dụng. Hãy dùng Cài đặt → Chứng chỉ. Chưa kiểm tra chuỗi tin cậy của Apple."
           }
         },
         "zh-Hans": {
@@ -131,10 +803,94 @@
     },
     "document.privateMaterial": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدو أن الملف يحتوي على بيانات مفتاح خاص. حافظ على سريتها؛ فلا يمكن إدخالها إلى مكتبة التطبيقات."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor zřejmě obsahuje data soukromého klíče. Uchovejte je v tajnosti; nelze je přidat do knihovny aplikací."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies scheint privates Schlüsselmaterial zu sein. Halte es geheim; es kann nicht in die App-Bibliothek aufgenommen werden."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This appears to be private key material. Keep it private; it cannot enter the app library."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece contener material de clave privada. Mantenlo en secreto: no se puede añadir a la biblioteca de apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier semble contenir des données de clé privée. Gardez-les confidentielles : elles ne peuvent pas être ajoutées à la bibliothèque d’apps."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File ini tampaknya berisi data kunci privat. Jaga kerahasiaannya; data ini tidak dapat ditambahkan ke perpustakaan app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembra materiale di una chiave privata. Mantienilo riservato: non può essere aggiunto alla libreria di app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "秘密鍵の情報が含まれているようです。公開しないでください。アプリのライブラリには取り込めません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인 키 정보로 보입니다. 외부에 공개하지 마세요. 앱 라이브러리에 추가할 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panašu, kad faile yra privačiojo rakto duomenų. Saugokite juos paslaptyje; į programų biblioteką jų įtraukti negalima."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik prawdopodobnie zawiera dane klucza prywatnego. Zachowaj ich poufność; nie można ich dodać do biblioteki aplikacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вероятно, файл содержит данные закрытого ключа. Храните их в тайне: их нельзя добавлять в библиотеку приложений."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya özel anahtar verileri içeriyor gibi görünüyor. Gizli tutun; uygulama kitaplığına eklenemez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp này có vẻ chứa dữ liệu khóa riêng. Hãy giữ bí mật; không thể thêm dữ liệu này vào thư viện ứng dụng."
           }
         },
         "zh-Hans": {
@@ -147,10 +903,94 @@
     },
     "document.unknown": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تتطابق المحتويات مع أي أرشيف تطبيق مدعوم. تغيير اسم الملف لا يغيّر نوعه."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsah neodpovídá žádnému podporovanému archivu aplikace. Přejmenováním se typ souboru nezmění."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Inhalt lässt sich keinem unterstützten App-Archiv zuordnen. Umbenennen ändert den Dateityp nicht."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The contents do not identify a supported app archive. Renaming it does not change its type."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenido no corresponde a un paquete de app compatible. Cambiar el nombre del archivo no modifica su tipo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le contenu ne correspond à aucune archive d’app prise en charge. Renommer le fichier ne change pas son type."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konten tidak dapat dikenali sebagai arsip app yang didukung. Mengubah nama file tidak mengubah tipenya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contenuto non corrisponde a un archivio di app supportato. Rinominare il file non ne cambia il tipo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内容からは対応するアプリアーカイブと判定できません。名前を変更してもファイルの種類は変わりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되는 앱 아카이브로 식별할 수 없는 내용입니다. 이름을 바꿔도 파일 형식은 바뀌지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turinys neatitinka palaikomo programos archyvo. Pakeitus failo pavadinimą, jo tipas nepasikeis."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zawartość nie odpowiada obsługiwanemu archiwum aplikacji. Zmiana nazwy nie zmienia typu pliku."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Содержимое не соответствует поддерживаемому архиву приложения. Переименование не меняет тип файла."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik, desteklenen bir uygulama arşivi olarak tanınmadı. Dosyayı yeniden adlandırmak türünü değiştirmez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nội dung không khớp với gói ứng dụng được hỗ trợ. Đổi tên không làm thay đổi loại tệp."
           }
         },
         "zh-Hans": {
@@ -163,10 +1003,94 @@
     },
     "document.damaged": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحاوية أو البيانات الوصفية للتطبيق تالفة أو غير مكتملة. صدّر نسخة كاملة من المصدر مجددًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontejner nebo metadata aplikace jsou poškozené či neúplné. Exportujte ze zdroje znovu úplnou kopii."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Container oder die App-Metadaten sind beschädigt oder unvollständig. Exportiere an der Quelle erneut eine vollständige Kopie."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The container or app metadata is damaged or incomplete. Re-export a complete copy from its source."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenedor o los metadatos de la app están dañados o incompletos. Vuelve a exportar una copia completa desde su origen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le conteneur ou les métadonnées de l’app sont endommagés ou incomplets. Exportez à nouveau une copie complète depuis la source."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontainer atau metadata app rusak atau tidak lengkap. Ekspor ulang salinan lengkap dari sumbernya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contenitore o i metadati dell’app sono danneggiati o incompleti. Esporta di nuovo una copia completa dall’origine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンテナまたはアプリのメタデータが破損しているか不完全です。元の場所から完全なコピーを書き出し直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컨테이너 또는 앱 메타데이터가 손상되었거나 불완전합니다. 원본에서 완전한 사본을 다시 내보내세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konteineris arba programos metaduomenys yra pažeisti arba nepilni. Iš pradinio šaltinio iš naujo eksportuokite visą kopiją."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontener lub metadane aplikacji są uszkodzone albo niekompletne. Wyeksportuj ponownie pełną kopię ze źródła."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контейнер или метаданные приложения повреждены либо неполны. Заново экспортируйте полную копию из источника."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapsayıcı veya uygulamanın üst verileri bozuk ya da eksik. Kaynaktan eksiksiz bir kopyayı yeniden dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vùng chứa hoặc siêu dữ liệu của ứng dụng bị hỏng hay chưa đầy đủ. Hãy xuất lại một bản sao hoàn chỉnh từ nguồn."
           }
         },
         "zh-Hans": {
@@ -179,10 +1103,94 @@
     },
     "document.ambiguous": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي الملف على بنى متعارضة للحاوية أو للتطبيق. اختر أرشيفًا يحتوي على تطبيق واحد فقط."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor obsahuje vzájemně neslučitelné struktury kontejneru nebo aplikace. Vyberte archiv obsahující právě jednu aplikaci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei enthält widersprüchliche Container- oder App-Strukturen. Wähle ein Archiv mit genau einer App."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The file contains conflicting container or app layouts. Choose an archive containing exactly one app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo contiene estructuras de contenedor o de app contradictorias. Elige un archivo que contenga exactamente una app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier contient des structures de conteneur ou d’app incompatibles entre elles. Choisissez une archive contenant exactement une app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File berisi struktur kontainer atau app yang saling bertentangan. Pilih arsip yang berisi tepat satu app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file contiene strutture di contenitore o di app in conflitto. Scegli un archivio che contenga esattamente un’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンテナまたはアプリの構造に矛盾があります。アプリを 1 つだけ含むアーカイブを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일에 서로 충돌하는 컨테이너 또는 앱 구조가 있습니다. 앱이 정확히 하나만 들어 있는 아카이브를 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faile yra viena kitai prieštaraujančių konteinerio ar programos struktūrų. Pasirinkite archyvą, kuriame yra tik viena programa."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik zawiera sprzeczne struktury kontenera lub aplikacji. Wybierz archiwum zawierające dokładnie jedną aplikację."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл содержит конфликтующие структуры контейнера или приложения. Выберите архив, содержащий ровно одно приложение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya birbiriyle çelişen kapsayıcı veya uygulama yapıları içeriyor. Tam olarak bir uygulama içeren bir arşiv seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp chứa các cấu trúc vùng chứa hoặc ứng dụng mâu thuẫn với nhau. Hãy chọn một gói chỉ chứa đúng một ứng dụng."
           }
         },
         "zh-Hans": {
@@ -195,10 +1203,94 @@
     },
     "document.limited": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصل الفحص إلى أحد الحدود المدعومة أو عثر على أرشيف غير مدعوم. اختر عددًا أقل من العناصر أو أعد التصدير بتنسيق ZIP/IPA قياسي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrola dosáhla podporovaného limitu nebo našla nepodporovaný archiv. Vyberte méně položek nebo soubor znovu exportujte jako standardní ZIP/IPA."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Prüfung hat einen Grenzwert erreicht oder ein nicht unterstütztes Archiv gefunden. Wähle weniger Objekte oder exportiere ein standardkonformes ZIP-/IPA-Archiv erneut."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Inspection reached a supported limit or found an unsupported archive. Choose fewer items or re-export a standard ZIP/IPA."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La inspección alcanzó un límite o detectó un archivo no compatible. Selecciona menos elementos o vuelve a exportar en formato ZIP/IPA estándar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’inspection a atteint une limite ou a détecté une archive non prise en charge. Sélectionnez moins d’éléments ou exportez à nouveau au format ZIP/IPA standard."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan mencapai batas yang didukung atau menemukan arsip yang tidak didukung. Pilih lebih sedikit item atau ekspor ulang sebagai ZIP/IPA standar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ispezione ha raggiunto un limite o ha rilevato un archivio non supportato. Scegli meno elementi o esporta di nuovo in formato ZIP/IPA standard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検査が対応上限に達したか、非対応のアーカイブが見つかりました。選択する項目を減らすか、標準の ZIP/IPA として書き出し直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검사 중 지원 한도에 도달했거나 지원되지 않는 아카이브가 발견되었습니다. 항목 수를 줄이거나 표준 ZIP/IPA로 다시 내보내세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasiekta tikrinimo riba arba rastas nepalaikomas archyvas. Pasirinkite mažiau elementų arba iš naujo eksportuokite standartinį ZIP/IPA archyvą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnięto limit inspekcji lub wykryto nieobsługiwane archiwum. Wybierz mniej elementów lub ponownie wyeksportuj standardowe archiwum ZIP/IPA."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достигнут предел проверки или обнаружен неподдерживаемый архив. Выберите меньше объектов или повторите экспорт в стандартном формате ZIP/IPA."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnceleme desteklenen bir sınıra ulaştı veya desteklenmeyen bir arşiv bulundu. Daha az öğe seçin ya da standart ZIP/IPA olarak yeniden dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình kiểm tra đã đạt giới hạn hỗ trợ hoặc phát hiện gói không được hỗ trợ. Hãy chọn ít mục hơn hoặc xuất lại dưới dạng ZIP/IPA tiêu chuẩn."
           }
         },
         "zh-Hans": {
@@ -211,10 +1303,94 @@
     },
     "document.unavailable": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّر الملف المحدد أو انقطع الاتصال به أو تعذّرت قراءته. أعد اختيار الملف المحلي الحالي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný soubor byl změněn, byl odpojen nebo jej nelze přečíst. Znovu vyberte aktuální místní soubor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Datei hat sich geändert, ist nicht mehr verbunden oder nicht lesbar. Wähle die aktuelle lokale Datei erneut aus."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The selected file changed, was disconnected, or is not readable. Select the current local file again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo seleccionado cambió, se desconectó o no se puede leer. Vuelve a seleccionar el archivo local actual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier sélectionné a changé, n’est plus connecté ou est illisible. Sélectionnez à nouveau le fichier local actuel."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File yang dipilih telah berubah, terputus, atau tidak dapat dibaca. Pilih ulang file lokal yang terkini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file selezionato è cambiato, è stato scollegato o non è leggibile. Seleziona di nuovo il file locale attuale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したファイルが変更されたか、接続が解除されたか、読み取れない状態です。現在のローカルファイルを選び直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 파일이 변경되었거나 연결이 끊겼거나 읽을 수 없습니다. 현재 로컬 파일을 다시 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinktas failas pasikeitė, buvo atjungtas arba jo negalima perskaityti. Iš naujo pasirinkite dabartinį vietinį failą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany plik został zmieniony lub odłączony albo nie można go odczytać. Wybierz ponownie aktualny plik lokalny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный файл изменён, отключён или недоступен для чтения. Заново выберите текущий локальный файл."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen dosya değişti, bağlantısı kesildi veya okunamıyor. Güncel yerel dosyayı yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã chọn đã thay đổi, bị ngắt kết nối hoặc không thể đọc. Hãy chọn lại tệp cục bộ hiện tại."
           }
         },
         "zh-Hans": {
@@ -227,10 +1403,94 @@
     },
     "document.cancelled": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُلغي الفحص. لم يُستورد أي ملف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrola byla zrušena. Žádný soubor nebyl importován."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung abgebrochen. Es wurde keine Datei importiert."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Inspection was cancelled. No file was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se canceló la inspección. No se importó ningún archivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspection annulée. Aucun fichier n’a été importé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan dibatalkan. Tidak ada file yang diimpor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ispezione annullata. Nessun file è stato importato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検査をキャンセルしました。ファイルは読み込んでいません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검사가 취소되었습니다. 파일을 가져오지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikrinimas atšauktas. Nė vienas failas neimportuotas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano inspekcję. Nie zaimportowano żadnego pliku."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка отменена. Ни один файл не импортирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnceleme iptal edildi. Hiçbir dosya içe aktarılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hủy kiểm tra. Không có tệp nào được nhập."
           }
         },
         "zh-Hans": {
