@@ -8585,6 +8585,410 @@
           }
         }
       }
+    },
+    "Unsigned input": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حزمة غير موقّعة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodepsaný balíček"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsigniertes Paket"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsigned input"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete sin firmar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet non signé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket belum ditandatangani"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetto non firmato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未署名のパッケージ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명되지 않은 패키지"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepasirašytas paketas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepodpisany pakiet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неподписанный пакет"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzasız paket"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói chưa ký"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未签名的安装包"
+          }
+        }
+      }
+    },
+    "No original signature was found. Signing still requires a valid matching profile and certificate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على توقيع أصلي. لا يزال التوقيع يتطلب ملف تعريف تزويد وشهادة صالحين ومتوافقين مع الهدف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Původní podpis nebyl nalezen. K podepsání je stále potřeba platný profil a certifikát odpovídající cíli."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde keine ursprüngliche Signatur gefunden. Zum Signieren sind weiterhin ein gültiges, passendes Bereitstellungsprofil und ein gültiges, passendes Zertifikat nötig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No original signature was found. Signing still requires a valid matching profile and certificate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró una firma original. Para firmar, siguen siendo necesarios un perfil de aprovisionamiento y un certificado válidos y compatibles con el destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune signature d’origine n’a été trouvée. La signature nécessite toujours un profil d’approvisionnement et un certificat valides et adaptés à la cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanda tangan asli tidak ditemukan. Penandatanganan tetap memerlukan profil penyediaan dan sertifikat yang valid dan sesuai dengan target."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stata trovata alcuna firma originale. Per firmare servono comunque un profilo di provisioning e un certificato validi e adatti al target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元の署名は見つかりませんでした。署名には、このターゲットに適合する有効なプロビジョニングプロファイルと証明書が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 서명을 찾지 못했습니다. 서명하려면 대상과 일치하는 유효한 프로비저닝 프로파일과 인증서가 필요합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pirminio parašo nerasta. Norint pasirašyti vis tiek reikia galiojančio, šiam paketui tinkamo profilio ir sertifikato."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono oryginalnego podpisu. Podpisanie nadal wymaga ważnego profilu aprowizacji i certyfikatu pasujących do celu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходная подпись не найдена. Для подписания по-прежнему нужны действующие профиль и сертификат, подходящие для этой цели."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özgün imza bulunamadı. İmzalamak için yine de hedefle eşleşen geçerli bir hazırlama profili ve sertifika gerekir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy chữ ký gốc. Để ký, vẫn cần hồ sơ cấp phép và chứng chỉ hợp lệ, phù hợp với đích."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发现原始签名。签名仍需有效且与目标匹配的描述文件和证书。"
+          }
+        }
+      }
+    },
+    "The required bundle identifier, Info.plist or executable is missing or invalid. Restore the original files.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف الحزمة أو ملف Info.plist أو الملف التنفيذي مفقود أو غير صالح. استعد الملفات الأصلية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povinný identifikátor balíčku, soubor Info.plist nebo spustitelný soubor chybí nebo není platný. Obnovte původní soubory."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die erforderliche Bundle-ID, die Datei Info.plist oder die ausführbare Datei fehlt oder ist ungültig. Stelle die Originaldateien wieder her."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The required bundle identifier, Info.plist or executable is missing or invalid. Restore the original files."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El identificador del paquete, el archivo Info.plist o el ejecutable falta o no es válido. Restaura los archivos originales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identifiant du bundle, le fichier Info.plist ou l’exécutable est absent ou incorrect. Restaurez les fichiers d’origine."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengenal bundel, berkas Info.plist, atau berkas eksekusi yang diperlukan tidak ada atau tidak valid. Pulihkan berkas aslinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identificatore del bundle, il file Info.plist o l’eseguibile richiesto è mancante o non valido. Ripristina i file originali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要なバンドル ID、Info.plist、実行ファイルのいずれかが見つからないか、無効です。元のファイルを復元してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필수 번들 식별자, Info.plist 또는 실행 파일이 없거나 유효하지 않습니다. 원본 파일을 복원하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trūksta būtino paketo identifikatoriaus, failo Info.plist ar vykdomojo failo arba vienas iš jų netinkamas. Atkurkite pradinius failus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brakuje wymaganego identyfikatora pakietu, pliku Info.plist lub pliku wykonywalnego albo jeden z tych elementów jest nieprawidłowy. Przywróć oryginalne pliki."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обязательный идентификатор пакета, файл Info.plist или исполняемый файл отсутствует либо некорректен. Восстановите исходные файлы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerekli paket tanımlayıcısı, Info.plist veya yürütülebilir dosya eksik ya da geçersiz. Özgün dosyaları geri yükleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã định danh gói, tệp Info.plist hoặc tệp thực thi bị thiếu hay không hợp lệ. Hãy khôi phục các tệp gốc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少必需的包标识符、Info.plist 或可执行文件，或其中有一项无效。请恢复原始文件。"
+          }
+        }
+      }
+    },
+    "The profile's App ID or prefix cannot be verified. Choose a complete compatible profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر التحقق من معرّف التطبيق (App ID) في ملف تعريف التزويد أو من بادئته. اختر ملف تعريف كاملًا ومتوافقًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ID v profilu nebo jeho předponu nelze ověřit. Vyberte úplný kompatibilní profil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App-ID oder das Präfix im Bereitstellungsprofil lässt sich nicht prüfen. Wähle ein vollständiges, kompatibles Profil."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The profile's App ID or prefix cannot be verified. Choose a complete compatible profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede verificar el App ID del perfil ni confirmar su prefijo. Elige un perfil completo y compatible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier l’App ID du profil ou son préfixe. Choisissez un profil complet et compatible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ID pada profil atau prefiksnya tidak dapat diverifikasi. Pilih profil yang lengkap dan kompatibel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è possibile verificare l’App ID del profilo o il suo prefisso. Scegli un profilo completo e compatibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの App ID またはそのプレフィックスを確認できません。必要な情報が揃った互換性のあるプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일에 지정된 App ID 또는 그 접두어를 확인할 수 없습니다. 필요한 정보가 모두 있고 대상과 호환되는 프로파일을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko patikrinti profilyje nurodyto „App ID“ arba jo priešdėlio. Pasirinkite suderinamą profilį, kuriame yra visi reikalingi duomenys."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można zweryfikować identyfikatora App ID z profilu lub jego prefiksu. Wybierz kompletny, zgodny profil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось проверить App ID в профиле или его префикс. Выберите совместимый профиль со всеми необходимыми данными."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profildeki App ID veya bunun ön eki doğrulanamıyor. Eksiksiz ve uyumlu bir profil seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xác minh App ID trong hồ sơ hoặc tiền tố của mã này. Hãy chọn hồ sơ đầy đủ và tương thích."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法核对描述文件中的 App ID 或其前缀。请选择信息完整且与目标兼容的描述文件。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
