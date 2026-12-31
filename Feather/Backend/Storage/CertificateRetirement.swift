@@ -64,9 +64,10 @@ enum CertificateRetirement {
     // A background certificate edit can commit before its UI context has merged.
     // The signing checkpoints must read this row, not the old view object.
     static func checkSigningRow(_ objectID: NSManagedObjectID, id: String,
-                                in container: NSPersistentContainer, now: Date = Date()) throws {
+                                in container: NSPersistentContainer, now: Date = Date(), requireNoLegacyPassword: Bool = false) throws {
         try fresh(container) { context in
             let current = try live(objectID, id: id, in: context)
+            if requireNoLegacyPassword && current.value(forKey: "password") != nil { throw Failure.staleSelection }
             guard (current.value(forKey: "revoked") as? NSNumber)?.boolValue != true,
                   let expires = current.value(forKey: "expiration") as? Date, expires > now
             else { throw Failure.staleSelection }

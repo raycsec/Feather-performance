@@ -36,6 +36,7 @@ struct SignatureReview: Sendable, Identifiable {
     var checks: [ReviewCheck]
     let profileGrants: [ReviewCheck]
     let hasReviewableIdentityAndProfile: Bool
+    var canOfferMissingCredentialRecovery = false
     var targets: [ReviewTarget] = []
     var permitsConfirmation: Bool { hasReviewableIdentityAndProfile && !blocked }
     var blocked: Bool { checks.contains { $0.preventsSigning } || targets.contains { $0.checks.contains { $0.preventsSigning } } }
@@ -46,6 +47,7 @@ struct ReviewInputs {
     let allowed: [String]?
     var envelopeSHA256: Data? = nil
     var identityProblem: SigningIdentityProblem? = nil
+    var hasRecoverablePrivateFile=false
     var grants: [String:Any]? { profile?["Entitlements"] as? [String:Any] }
 
     func summary(now: Date = Date()) -> SignatureReview {
@@ -79,12 +81,19 @@ struct ReviewInputs {
         } else { checks.append(.init("Authorized certificate",.unknown,allowed==nil ? "The profile’s certificate list is missing or unreadable. Select an intact profile." : "The selected identity must be read before its certificate can be compared with this profile.",requiredEvidence:true)) }
         checks.append(.init("Trust and revocation",.unknown,"Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation."))
         let list = (grants ?? [:]).keys.sorted().map { key in ReviewCheck(key,.unknown,ReviewClaims.explanation(key),ReviewClaims.display(grants?[key], key:key)) }
-        return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
+        var report=SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
                                grantID:grants?["application-identifier"] as? String,expiration:end,devices:devices,allDevices:all,
                                checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && grants != nil && start != nil && end != nil && identity.map { allowed?.contains($0.sha256) == true } == true)
+        if identityProblem == .secretMissing,hasRecoverablePrivateFile,let start,let end,
+           now>=start,now<end,allowed != nil,grants?["application-identifier"] is String,
+           (profile?["Platform"] as? [String])?.contains("iOS")==true {
+            report.canOfferMissingCredentialRecovery=true
+        }
+        return report
     }
     func preliminary(savedFlag: Bool, storedExpired: Bool, now: Date = Date()) -> SignatureReview {
         var r = summary(now:now)
+        if savedFlag || storedExpired { r.canOfferMissingCredentialRecovery=false }
         // Preserve the existing app's deny policy without relabeling an old
         // positive record as a fresh authenticated online revocation result.
         if savedFlag { r.checks.append(.init("Saved identity policy",.blocked,"This identity was previously flagged. Verify it in your developer account and select a current identity.")) }

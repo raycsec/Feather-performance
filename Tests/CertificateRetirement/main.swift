@@ -86,6 +86,11 @@ try Flow.update(.nickname("fixture name"),objectID:original,id:id,in:c)
 // Keep a stale UI object while another context commits. Fresh authorisation checks
 // must refuse the now-revoked row, without relying on a view refresh.
 try Flow.checkSigningRow(original,id:id,in:c,now:Date(timeIntervalSince1970:1))
+// The migrated original still owns a legacy password. A different fresh row
+// has no legacy value. Neither is changed by the add-only repair preflight.
+try expectError { try Flow.checkSigningRow(original,id:id,in:c,now:Date(timeIntervalSince1970:1),requireNoLegacyPassword:true) }
+let noLegacyID=rowsBefore.first { ($0.value(forKey:"uuid") as? String) == other }!.objectID
+try Flow.checkSigningRow(noLegacyID,id:other,in:c,now:Date(timeIntervalSince1970:1),requireNoLegacyPassword:true)
 try expectError { try Flow.checkSigningRow(original,id:id,in:c,now:Date.distantFuture) }
 _ = try c.viewContext.existingObject(with: original).value(forKey:"revoked")
 try Flow.update(.revoked,objectID:original,id:id,in:c)

@@ -84,19 +84,59 @@ extension Storage {
 		}
 	}
 
+    private static func reviewFailure(_ error:Error) -> SigningIdentityProblem {
+        if let typed=error as? SigningIdentityProblem { return typed }
+        switch error {
+        case CredentialError.missing: return .secretMissing
+        case CredentialError.conflict: return .legacyConflict
+        case CredentialError.alreadyExists: return .alreadyPresent
+        case let CredentialError.keychain(code):
+            if code==errSecInteractionNotAllowed || code==errSecUserCanceled { return .keychainInteraction(code) }
+            if code==errSecAuthFailed || code==errSecMissingEntitlement { return .keychainDenied(code) }
+            return .keychainUnavailable(code)
+        default:return .savedCredentialUnreadable
+        }
+    }
     /// Do not infer a locked phone from a failed PKCS#12 parser or any generic Keychain error.
     @MainActor func reviewCredential(_ cert:CertificatePair) -> ReviewCredential {
         guard UIApplication.shared.isProtectedDataAvailable else { return .unavailable(.protectedDataUnavailable) }
         do { return .available(try certificatePassword(cert)) }
-        catch CredentialError.missing { return .unavailable(.secretMissing) }
-        catch CredentialError.conflict { return .unavailable(.legacyConflict) }
-        catch let CredentialError.keychain(code) {
-            if code == errSecInteractionNotAllowed || code == errSecUserCanceled { return .unavailable(.keychainInteraction(code)) }
-            if code == errSecAuthFailed || code == errSecMissingEntitlement {
-                return .unavailable(.keychainDenied(code))
+        catch { return .unavailable(Self.reviewFailure(error)) }
+    }
+    /// Only called after explicit local user input. Never signs, installs, rotates
+    /// a password, mutates a library record or overwrites a conflicting material.
+    @MainActor func restoreMissingReviewCredential(_ cert:CertificatePair,password:String,confirmEmpty:Bool=false,
+                                                     whileSelected:@escaping @MainActor ()->Bool) async throws {
+        let oid=cert.objectID
+        guard let id=cert.uuid,PrivateMaterialMigration.validID(id),!oid.isTemporaryID else {throw SigningIdentityProblem.selectionChanged}
+        @MainActor func requireLiveMissing() throws {
+            guard whileSelected() else { throw CancellationError() }
+            guard UIApplication.shared.isProtectedDataAvailable else {throw SigningIdentityProblem.protectedDataUnavailable}
+            guard LibraryAccess.shared.ready, UIApplication.shared.applicationState == .active,
+                  cert.objectID==oid,cert.uuid==id,cert.managedObjectContext === context,!cert.isDeleted,
+                  cert.password==nil,!cert.revoked else {throw SigningIdentityProblem.selectionChanged}
+            do {try CertificateRetirement.checkSigningRow(oid,id:id,in:container,requireNoLegacyPassword:true)}
+            catch {throw SigningIdentityProblem.selectionChanged}
+            do {guard try CertificateSecret.isAbsent(id) else { throw SigningIdentityProblem.alreadyPresent }}
+            catch {throw Self.reviewFailure(error)}
+        }
+        try Task.checkCancellation()
+        try requireLiveMissing()
+        guard let p=getFile(.provision,from:cert),let k=getFile(.certificate,from:cert) else {throw SigningIdentityProblem.fileUnavailable}
+        let evidence=try await Task.detached(priority:.utility) {
+            try CredentialRecovery.prepare(profile:p,key:k,password:password,confirmEmpty:confirmEmpty)
+        }.value
+        // Resolve the private location outside the short transaction (migration
+        // or provider coordination can be costly). Re-stat the two known files
+        // and read the actual persisted row inside the transaction.
+        guard let currentProfile=getFile(.provision,from:cert),let currentKey=getFile(.certificate,from:cert)
+            else {throw SigningIdentityProblem.fileUnavailable}
+        try CertificateRetirement.whileIdle {
+            try evidence.commit(profile:currentProfile,key:currentKey,requireLiveMissing:requireLiveMissing) { verifiedBytes in
+                do {try CertificateSecret.insertOnlyIfAbsent(verifiedBytes,for:id)}
+                catch {throw Self.reviewFailure(error)}
             }
-            return .unavailable(.keychainUnavailable(code))
-        } catch { return .unavailable(.savedCredentialUnreadable) }
+        }
     }
 
     @MainActor func checkSigningCertificate(_ cert: CertificatePair, id: String) throws {

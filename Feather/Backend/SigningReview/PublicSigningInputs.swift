@@ -137,6 +137,7 @@ enum PublicSigningInputs {
             }
             digests = hashes.count == allowed.count ? hashes : nil
         } else { digests = nil }
-        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest,identityProblem:problem)
+        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest,identityProblem:problem,
+                            hasRecoverablePrivateFile:problem == .secretMissing && CredentialRecovery.canReadIdentityFile(key))
     }
 }

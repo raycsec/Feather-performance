@@ -19,3 +19,7 @@
 `bash Tests/PrivateMaterials/run.sh` 证明旧口令迁移不覆盖既有资料、显式空有效、缺失不授权。真实 iOS Keychain 与 UI 刷新另有独立验收；区分模拟器、实际锁屏、真正 Apple 身份等条件。没有查看任何用户私材；之前截图不能确定是口令、文件、旧格式还是访问权限。
 
 参考：[Apple Keychain 返回状态](https://developer.apple.com/documentation/security/errsecinteractionnotallowed)、[Apple 的 PKCS#12 导入错误含义](https://developer.apple.com/documentation/security/secpkcs12import(_:_:_:))、[OpenSSL PKCS12_parse 3.3](https://docs.openssl.org/3.3/man3/PKCS12_parse/)。
+
+## 仅对缺失口令项的显式恢复
+
+当 UUID 对应私有 P12 和 iOS 描述文件能读取、Keychain 确实查无该项、没有旧口令冲突时，用户可以在 App 内尝试一次自己已知的准确口令。空输入不是尝试，必须显式确认“此身份使用空口令”。P12 与配对叶、完整 CMS、授权证书成员和双方日期在后台计算，不在主线程或资料事务锁下解密。写入前复查仍在前台、选中同一次审核、没有取消、相同文件代次、唯一库仍为原库、同一持久行 UUID 且未删除/吊销/过期/含旧口令，钥匙串仍缺项。写入使用只新增的 SecItemAdd；竞争插入时即便值一致也不会覆盖。关掉表单、材料替换或不符均不能授权修复。系统成功添加后若立即锁定而无法读回，会提示重新核对状态，不删除任何可能属于后续事务的项。恢复口令不签名、不安装，也不证明任何特定目标已获授权，必须重新进入正式审核。

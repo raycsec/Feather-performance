@@ -8,11 +8,17 @@ enum ReviewCredential: Sendable {
 
 enum SigningIdentityProblem: Error, Equatable, Sendable {
     case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
+    case alreadyPresent, selectionChanged, certificateNotListed, certificateDate, profileDate
     case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
     case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, incompleteIdentity, unreadableLeaf
 
     var explanation: String {
         switch self {
+        case .alreadyPresent: return "A saved credential already exists. It was not overwritten. Check the entry again."
+        case .selectionChanged: return "The selected identity or profile changed. Check the entry again."
+        case .certificateNotListed: return "Select a profile that lists this certificate."
+        case .certificateDate: return "Choose a currently valid signing certificate."
+        case .profileDate: return "Download a current profile from your developer account."
         case .protectedDataUnavailable: return "Protected data is unavailable. Unlock this device, then check again."
         case .secretMissing: return "The saved password was not found. Add the original identity as a new entry without deleting the old one."
         case .keychainInteraction: return "Keychain interaction is unavailable. Return to the foreground and check again."
