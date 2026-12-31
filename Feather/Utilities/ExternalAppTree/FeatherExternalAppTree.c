@@ -221,7 +221,7 @@ uint32_t fe_app_tree_mode(const FEAppTree *t,uint64_t i){return t&&i<t->n?(uint3
 static int open_entry(const FEAppTree *t,size_t i,int *result){
     size_t stack[MAX_DEPTH+1],n=0,k=i;
     while(k){if(n>=MAX_DEPTH)return ELOOP;stack[n++]=k;k=t->entries[k].parent;}
-    int fd=dup(t->root);if(fd<0)return errno;
+    int fd=fcntl(t->root,F_DUPFD_CLOEXEC,0);if(fd<0)return errno;
     int e=statcheck(fd,&t->entries[0].st);
     while(!e&&n){const Entry *a=&t->entries[stack[--n]];
         int next=openat(fd,a->name,S_ISDIR(a->st.st_mode)?DF:RF);
@@ -277,7 +277,7 @@ static int empty_dir(int fd){
 static int dest_parent(const FEAppTree *t,int root,size_t index,int *out){
     size_t stack[MAX_DEPTH+1],n=0,k=t->entries[index].parent;
     while(k){if(n>=MAX_DEPTH)return ELOOP;stack[n++]=k;k=t->entries[k].parent;}
-    int fd=dup(root);if(fd<0)return errno;
+    int fd=fcntl(root,F_DUPFD_CLOEXEC,0);if(fd<0)return errno;
     while(n){int sub=openat(fd,t->entries[stack[--n]].name,DF);
         if(sub<0){int e=errno;close(fd);return e;}close(fd);fd=sub;}
     *out=fd;return 0;

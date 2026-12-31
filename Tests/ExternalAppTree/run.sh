@@ -2,7 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+cross=$(mktemp -d "$PWD/.feather-external-cross.XXXXXX")
+trap 'rm -rf "$tmp" "$cross"' EXIT
 cc -std=c11 -Wall -Wextra -Werror -O2 -IFeather/Utilities/ExternalAppTree \
    Feather/Utilities/ExternalAppTree/FeatherExternalAppTree.c Tests/ExternalAppTree/main.c -o "$tmp/tree"
-"$tmp/tree"
+"$tmp/tree" "$cross"
