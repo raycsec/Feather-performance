@@ -37,7 +37,7 @@ struct SettingsView: View {
 	}
 
     
-	private let _githubUrl = "https://github.com/claration/Feather"
+	private let _feedbackURL = "https://github.com/claration/Feather/issues/new/choose"
     
 	// MARK: Body
 	var body: some View {
@@ -122,13 +122,8 @@ extension SettingsView {
 			}
             
 			Button(.localized("Submit Feedback"), systemImage: "safari") {
-				UIApplication.open(URL(string: "\(_githubUrl)/issues/new/choose")!)
+				UIApplication.open(_feedbackURL)
 			}
-			Button(.localized("GitHub Repository"), systemImage: "safari") {
-				UIApplication.open(_githubUrl)
-			}
-		} footer: {
-			Text(.localized("If any issues occur within the app please report it via the GitHub repository. When submitting an issue, make sure to submit detailed information."))
 		}
 	}
     

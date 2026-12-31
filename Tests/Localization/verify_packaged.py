@@ -6,7 +6,8 @@ import json,plistlib,shutil,subprocess,sys,zipfile
 from pathlib import Path
 from check_feature_catalogs import ROOT,LANGS,CATALOGS
 HOST="Payload/Feather.app";WIDGET=HOST+"/PlugIns/FeatherActivity.appex"
-PROMO=('sponsors.claration.dev','github.com/sponsors/claration','SettingsDonationCellView','Visit Patreon','Remove annoying alerts like these after getting beta access')
+RETIRED_KEYS=set(json.loads((ROOT/'Tests/NoPromotions/retired-source-labels.json').read_text()))
+PROMO=('Feather.shouldStar','Go to our GitHub and give us a star!','sponsors.claration.dev','github.com/sponsors/claration','SettingsDonationCellView','Visit Patreon','Remove annoying alerts like these after getting beta access')
 def decode_table(data):
     try: o=plistlib.loads(data)
     except plistlib.InvalidFileException:
@@ -14,6 +15,18 @@ def decode_table(data):
         o=plistlib.loads(subprocess.check_output(['plutil','-convert','xml1','-o','-','--','-'],input=data))
     if not isinstance(o,dict):raise ValueError('not a localized strings table')
     return o
+def read_product_table(z,info):
+    if info.file_size > 32*1024**2:
+        raise ValueError('out-of-range table: '+info.filename)
+    decoded=decode_table(z.read(info))
+    if is_host_labels(info.filename) and RETIRED_KEYS.intersection(decoded):
+        raise ValueError('retired first-party label in '+info.filename)
+    return decoded
+
+def is_host_labels(path):
+    parts=path.split('/')
+    return len(parts)==4 and '/'.join(parts[:2])==HOST and parts[2].endswith('.lproj') and parts[3]=='Localizable.strings'
+
 def scan_compiled(z,scope):
     needles=[v.encode(enc) for v in PROMO for enc in ('utf-8','utf-16-le','utf-16-be')]
     overlap=max(map(len,needles))-1
@@ -37,17 +50,22 @@ def verify(product,r=ROOT):
     count=0
     with zipfile.ZipFile(product) as z:
         scan_compiled(z,HOST)
+        checked_host_labels=set()
         for bundle,names in [(HOST,tables.keys()),(WIDGET,['TaskProgress'])]:
             for table in names:
                 rows=tables[table]
                 for lang in LANGS:
                     path=bundle+'/'+lang+'.lproj/'+table+'.strings'
                     info=z.getinfo(path)
-                    if info.file_size>32*1024**2:raise ValueError('out-of-range table: '+path)
-                    compiled=decode_table(z.read(info))
+                    compiled=read_product_table(z,info)
+                    if is_host_labels(path):checked_host_labels.add(path)
                     for key,x in rows.items():
                         expected=x['localizations'][lang]['stringUnit']['value']
                         if compiled.get(key)!=expected:raise ValueError(f'packaged translation mismatch: {path}: {key}')
                         count+=1
+        # Also catch the source language and any additional installed locale.
+        for info in z.infolist():
+            if info.filename not in checked_host_labels and is_host_labels(info.filename):
+                read_product_table(z,info)
     print(f'PASS: compiled app + Activity tables contain {count} tested translation values; known first-party promotion fingerprints absent. Not a screenshot, network trace or device installation.')
 if __name__=='__main__':verify(Path(sys.argv[1]))

@@ -74,7 +74,7 @@ test)
     xcodebuild test-without-building -xctestrun "${specs[0]}" -destination "platform=iOS Simulator,id=$device" \
         -only-testing:FeatherSmoke/FeatherSmoke/testP2ReleaseStorageCreditsAndPicker -parallel-testing-enabled NO \
         -test-timeouts-enabled YES -maximum-test-execution-time-allowance 540 -resultBundlePath "$work/P2.xcresult" 2>&1 |
-        awk 'match($0, /P2_ROUTE (storage|credits|picker|reopenedActionsObserved|reopened)/) || match($0, /P2_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH); fflush()}'
+        awk 'match($0, /P2_ROUTE (storage|credits|picker|sourcesFirstFour|sourcesAfterRestart|reopenedActionsObserved|reopened)/) || match($0, /P2_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH); fflush()}'
     ;;
 inspect)
     read_device

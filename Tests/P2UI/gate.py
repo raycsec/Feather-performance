@@ -116,7 +116,7 @@ def verify(device, path, xcresult, archfile, dest):
     evidence = dict(schema=1, source=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                     host='macos-26-intel', simulator='iPhone 17 / iOS 26.2 / x86_64', configuration='Release', method=METHOD,
                     file=fact, deviceArtifact=ci_input(), dependencySlices=json.loads(archfile.read_text()),
-                    observations=['settingsMeasuredAllocation', 'aboutCreditsWithoutListedPromotions', 'nativeFilesSelection',
+                    observations=['eightSourcesTabVisitsAcrossRelaunchWithoutBlockingPrompt', 'settingsMeasuredAllocation', 'aboutCreditsWithoutListedPromotions', 'nativeFilesSelection',
                                   'restartedSingleRowWithSignAndInfoNoInstall'],
                     scope='Simulator only; device IPA provenance checked, not run/imported. No physical-device, signing, installation, network or broader-suite claim.')
     with dest.open('x') as f:

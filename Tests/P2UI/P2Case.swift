@@ -7,8 +7,28 @@ extension FeatherSmoke {
 
     private func noPromotion() throws {
         // Limit the assertion to the UI being visited; this is not a network/SDK audit.
-        let p = NSPredicate(format: "label MATCHES[c] %@", ".*(sponsor|donat|patreon|ko-fi|buy me a coffee|tip jar).*")
+        let p = NSPredicate(format: "label MATCHES[c] %@", ".*(sponsor|donat|patreon|ko-fi|buy me a coffee|tip jar|give us a star|enjoying feather|rate this app).*")
         guard !app.descendants(matching: .any).matching(p).firstMatch.exists else { throw Stop("promotionVisible") }
+    }
+
+    // Exercise the release-only trigger through real tab navigation. Each round
+    // starts and ends in Library, never relying on the startup tab or sleeping
+    // until a prompt disappears. Do not tap any alert action or external link.
+    private func visitSourcesFourTimes() throws {
+        for _ in 0..<4 {
+            let tab = app.tabBars.buttons["Sources"].firstMatch
+            guard visible(tab, 6) else { throw Stop("sourcesTabUnavailable") }
+            tab.tap()
+            guard app.navigationBars["Sources"].waitForExistence(timeout: 6) else { throw Stop("sourcesRootUnavailable") }
+            // Old P8 presents a real UIKit alert at the sixth visit. Fail on
+            // any blocking alert here, even when its translation is different.
+            if app.alerts.firstMatch.waitForExistence(timeout: 0.6) { throw Stop("sourcesUnexpectedAlert") }
+            try noPromotion()
+            let lib = app.tabBars.buttons["Library"].firstMatch
+            guard visible(lib) else { throw Stop("sourcesDidNotRemainInteractive") }
+            lib.tap()
+            guard app.navigationBars["Library"].waitForExistence(timeout: 6) else { throw Stop("libraryRootUnavailable") }
+        }
     }
 
     private func reach(_ control: XCUIElement, upward: Bool) throws {
@@ -63,6 +83,12 @@ extension FeatherSmoke {
         executionTimeAllowance = 480
         do {
             try launch()
+            try visitSourcesFourTimes()
+            print("P2_ROUTE sourcesFirstFour")
+            app.terminate()
+            try launch()
+            try visitSourcesFourTimes()
+            print("P2_ROUTE sourcesAfterRestart")
             print("P2_ROUTE storage")
             try settingsStorage()
             print("P2_ROUTE credits")
