@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include "FARBlockPolicy.h"
+#include "../Compression/FARBlockPolicy.h"
 #include "FARCRCBackend.h"
 
 enum { FDP_BLOCK=256*1024, FDP_DICT=32768, FDP_MAX=6,
@@ -47,20 +47,33 @@ static void *fdp_worker(void *arg) {
         pthread_mutex_unlock(&s->lock);
         z_stream z={0};
         int mode=fbp_classify(s->data,s->len,s->dictionary,s->dict,s->seen);
-        int level=mode==FBP_STORED?0:1;
-        int strategy=mode==FBP_HUFFMAN?Z_HUFFMAN_ONLY:Z_DEFAULT_STRATEGY;
-        int rc=deflateInit2(&z,level,Z_DEFLATED,-MAX_WBITS,8,strategy);
         int error=0;
-        if(rc!=Z_OK) error=rc==Z_MEM_ERROR?ENOMEM:EIO;
-        else {
-            if (level && strategy==Z_DEFAULT_STRATEGY && s->dict && deflateSetDictionary(&z,s->dictionary,(uInt)s->dict)!=Z_OK) error=EIO;
-            z.next_in=s->data;z.avail_in=(uInt)s->len;
-            z.next_out=s->out;z.avail_out=FDP_OUT;
-            if (!error && (deflate(&z,Z_SYNC_FLUSH)!=Z_OK||z.avail_in||!z.avail_out)) error=EIO;
-            s->written=FDP_OUT-z.avail_out;
-            /* An unfinished raw stream deliberately ends here (Z_DATA_ERROR
-               from deflateEnd on that state is normal); release all zlib state. */
-            deflateEnd(&z);
+        if(mode==FBP_STORED) {
+            /* These blocks already start on a byte boundary. RFC1951 stored
+               blocks have an explicit LE16 length/complement pair and are
+               byte aligned at the end; no zlib state is needed to emit them. */
+            size_t at=0,used=0;
+            while(at<s->len){
+                size_t left=s->len-at;uint16_t n=(uint16_t)(left>65535?65535:left);
+                unsigned char *h=s->out+used;uint16_t inv=(uint16_t)~n;
+                h[0]=0;h[1]=(unsigned char)n;h[2]=(unsigned char)(n>>8);
+                h[3]=(unsigned char)inv;h[4]=(unsigned char)(inv>>8);
+                memcpy(h+5,s->data+at,n);at+=n;used+=5+n;
+            }
+            s->written=used;
+        } else {
+            int strategy=mode==FBP_HUFFMAN?Z_HUFFMAN_ONLY:Z_DEFAULT_STRATEGY;
+            int rc=deflateInit2(&z,1,Z_DEFLATED,-MAX_WBITS,8,strategy);
+            if(rc!=Z_OK)error=rc==Z_MEM_ERROR?ENOMEM:EIO;
+            else {
+                if(strategy==Z_DEFAULT_STRATEGY&&s->dict&&deflateSetDictionary(&z,s->dictionary,(uInt)s->dict)!=Z_OK)error=EIO;
+                z.next_in=s->data;z.avail_in=(uInt)s->len;
+                z.next_out=s->out;z.avail_out=FDP_OUT;
+                if(!error&&(deflate(&z,Z_SYNC_FLUSH)!=Z_OK||z.avail_in||!z.avail_out))error=EIO;
+                s->written=FDP_OUT-z.avail_out;
+                /* Z_DATA_ERROR is normal when ending a fragment without FINISH. */
+                deflateEnd(&z);
+            }
         }
         s->crc=far_crc32_block(s->data,(unsigned)s->len);
         pthread_mutex_lock(&s->lock);
@@ -90,12 +103,13 @@ static int fdp_open(FDPool *p,unsigned n) {
         for(unsigned i=0;i<n;i++){
             FDPSlot *s=&p->slots[i];
             s->data=malloc(FDP_BLOCK);s->out=malloc(FDP_OUT);s->seen=calloc(FBP_BUCKETS,sizeof(*s->seen));
-            int m=0,c=0;
-            if(s->data&&s->out&&!(m=pthread_mutex_init(&s->lock,NULL))&&
-               !(c=pthread_cond_init(&s->change,NULL))){
-                if(!pthread_create(&s->thread,NULL,fdp_worker,s)){p->count++;continue;}
-                pthread_cond_destroy(&s->change);pthread_mutex_destroy(&s->lock);
-            } else if(s->data&&s->out&&!m&&c)pthread_mutex_destroy(&s->lock);
+            if(s->data&&s->out&&pthread_mutex_init(&s->lock,NULL)==0){
+                if(pthread_cond_init(&s->change,NULL)==0){
+                    if(pthread_create(&s->thread,NULL,fdp_worker,s)==0){p->count++;continue;}
+                    pthread_cond_destroy(&s->change);
+                }
+                pthread_mutex_destroy(&s->lock);
+            }
             free(s->data);free(s->out);free(s->seen);fdp_destroy(p);p->disabled=1;return 0;
         }
     }

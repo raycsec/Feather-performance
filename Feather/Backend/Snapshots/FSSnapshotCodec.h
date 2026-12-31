@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
+#include "../../Utilities/Compression/FARBlockPolicy.h"
 
 enum { FSC_MAX = 1024 * 1024, FSC_MIN = 8192, FSC_HDR = 52, FSC_WIN = 1024 };
 static const uint8_t fsc_magic[8] = {'F','S','O','B','C','O','D','E'};
@@ -77,7 +78,33 @@ static inline int fsc_pack(const uint8_t *p, size_t n, const uint8_t key[32], in
     uint8_t *out = (uint8_t *)malloc(cap);
     if (!out) return 0;
     uLongf used = (uLongf)(cap-FSC_HDR);
-    if (compress2(out+FSC_HDR,&used,p,(uLong)n,Z_BEST_SPEED) != Z_OK) { free(out); return 0; }
+    /* Only try literal coding for a narrow alphabet which has few useful
+       LZ matches. On short/general/repetitive content or pressure/OOM,
+       retain the established compressor and the exact same FSOB + zlib ABI. */
+    int strategy=Z_DEFAULT_STRATEGY;
+    if(n>=128u*1024u){
+        unsigned char counts[256]={0};unsigned usedSymbols=0;
+        for(size_t i=0;i<1024;i++){unsigned b=p[i];if(!counts[b]){counts[b]=1;usedSymbols++;}}
+        if(usedSymbols>=9 && usedSymbols<=48){
+            uint64_t *seen=calloc(FBP_BUCKETS,sizeof(*seen));
+            if(seen){
+                if(fbp_classify(p,n,NULL,0,seen)==FBP_HUFFMAN)strategy=Z_HUFFMAN_ONLY;
+                free(seen);
+            }
+        }
+    }
+    if(strategy==Z_HUFFMAN_ONLY){
+        z_stream z={0};int ok=0;
+        if(deflateInit2(&z,Z_BEST_SPEED,Z_DEFLATED,MAX_WBITS,8,strategy)==Z_OK){
+            z.next_in=(Bytef *)p;z.avail_in=(uInt)n;
+            z.next_out=out+FSC_HDR;z.avail_out=(uInt)used;
+            if(deflate(&z,Z_FINISH)==Z_STREAM_END && !z.avail_in){used=z.total_out;ok=1;}
+            deflateEnd(&z);
+        }
+        if(!ok){free(out);return 0;}
+    } else if(compress2(out+FSC_HDR,&used,p,(uLong)n,Z_BEST_SPEED)!=Z_OK){
+        free(out);return 0;
+    }
     memcpy(out,fsc_magic,8); out[8]=1; out[9]=1; out[10]=0; out[11]=0;
     fsc_w32(out+12,(uint32_t)n); fsc_w32(out+16,(uint32_t)used); memcpy(out+20,key,32);
     *owned=out; *disk_n=FSC_HDR+(size_t)used;
