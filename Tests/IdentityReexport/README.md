@@ -25,3 +25,10 @@ python3 -B Tests/IdentityReexport/synthetic_only.py "$tmp/feather-synthetic-pfx-
 ```
 
 Implementation references: [OpenSSL PKCS#12 utility](https://docs.openssl.org/3.6/man1/openssl-pkcs12/), [cryptography PKCS#12 serialization](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#pkcs12).
+
+
+### Cancel and Save on the native certificate sheet
+
+The first 2.12.0 attempt stopped in the portable URL policy; the [next run's generic iPhoneOS build](https://github.com/raycsec/Feather-performance/actions/runs/53033131077/job/164215758828) caught a different problem: applying a SwiftUI View modifier to toolbar content. The checked-in [NimbleViews control](../../NimbleKit/Sources/NimbleViews/Views/NBToolbarButton.swift) has a custom-action initializer with `isDisabled:`; its role-only initializer cannot take that flag. The sheet now supplies the same localized Cancel label, SF Symbol and cancellation placement through the real custom initializer. Admission is enforced again in the action, not just by appearance. A save in progress rejects both another Save and Cancel; one legitimate Cancel closes that presentation. Replacing the selected identity still resets the password, and a save error stays on the same sheet.
+
+CI runs the real presentation state machine plus the wiring regression before the generic iPhoneOS compilation. These checks do not substitute for type-checking the app against SwiftUI/NimbleViews in Xcode, and neither proves what runs on a physical device. [Recorded checks](../../Docs/build-evidence/p10/certificate-toolbar-compatibility.json).

@@ -8,6 +8,16 @@ struct IdentityImportPresentation {
     private var operationPresentation: UUID?
 
     var saving: Bool { operation != nil }
+    var canCancel: Bool { visible && !saving }
+
+    // Close at most once. A stale/reentrant button action must not dismiss
+    // while a save owns this presentation or start another save after closing.
+    mutating func requestCancel() -> Bool {
+        guard canCancel else { return false }
+        visible = false
+        return true
+    }
+
 
     mutating func appear() {
         if !visible { presentation = UUID(); visible = true }

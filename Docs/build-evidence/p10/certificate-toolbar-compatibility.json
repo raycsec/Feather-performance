@@ -1,0 +1,34 @@
+{
+  "officialSource": "e865a2cd411dcbb86fa1d8a1023404cbd1586097",
+  "officialRun": 53033131077,
+  "portableJob": 164214209145,
+  "portableConclusion": "success",
+  "iosJob": 164215758828,
+  "compileStep": 12,
+  "officialCompilerDiagnostic": {
+    "path": "Feather/Views/Settings/Certificates/CertificatesAddView.swift",
+    "line": 75,
+    "column": 7,
+    "message": "value of type 'NBToolbarButton' has no member 'disabled'",
+    "xcodebuildExit": 65
+  },
+  "checkedInToolbarDeclaration": {
+    "path": "NimbleKit/Sources/NimbleViews/Views/NBToolbarButton.swift",
+    "gitBlob": "096d153c9170eb1d88ea2d8c38af2205fba41aee",
+    "conformance": "ToolbarContent",
+    "constructor": "init(_:systemImage:style:placement:isDisabled:action:)",
+    "appliesTo": "the Button inside the ToolbarItem"
+  },
+  "localCorrection": {
+    "syntaxParsed": true,
+    "platform": "Linux x86_64, Swift 6.4.3",
+    "realPresentationGuardExecuted": true,
+    "fixedWiringTests": 3,
+    "allKeychainRecipeAndWiringTests": 10,
+    "priorToolbarRejectedByNewRegression": true,
+    "sheetNativeBuiltLocally": false,
+    "physicalDevice": false,
+    "actualUserMaterial": false
+  },
+  "scope": "Original generic Apple compilation failed. The corrected Apple target must be compiled by a new independent official build; a host parser and state machine are not an iOS UI test."
+}

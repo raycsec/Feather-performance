@@ -71,8 +71,18 @@ struct CertificatesAddView: View {
 			.onAppear { _interaction.appear() }
 			.onDisappear { _interaction.disappear(); _p12Password = "" }
 			.toolbar {
-				NBToolbarButton(role: .cancel)
-					.disabled(_interaction.saving)
+				// NBToolbarButton is ToolbarContent, not a View. Use the same
+				// supported isDisabled: initializer as the Save item below.
+				NBToolbarButton(
+					.localized("Cancel"),
+					systemImage: "xmark",
+					style: .icon,
+					placement: .cancellationAction,
+					isDisabled: !_interaction.canCancel
+				) {
+					guard _interaction.requestCancel() else { return }
+					dismiss()
+				}
 				
 				NBToolbarButton(
 					.localized("Save"),

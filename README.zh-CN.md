@@ -4,6 +4,8 @@ P10 源码版本：**2.12.0**（主程序与实时活动扩展版本一致）。
 
 [P10 首次正式 CI](https://github.com/raycsec/Feather-performance/actions/runs/53031751395) 在构建 IPA 前终止。[Foundation 兼容性实测](Docs/build-evidence/p10/foundation-nul-compatibility.json) 记录了具体失败输入类别，以及修复后在两套 Swift 工具链上的结果。
 
+[第二次构建](https://github.com/raycsec/Feather-performance/actions/runs/53033131077) 已通过完整便携门；随后通用 iPhoneOS 编译发现[证书页工具栏类型错误](Docs/build-evidence/p10/certificate-toolbar-compatibility.json)。
+
 ![Feather](.github/landing.png)
 
 [English](README.md) · [下载测试构建](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [各版本验收记录](Docs/build-evidence/)

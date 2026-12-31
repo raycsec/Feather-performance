@@ -20,3 +20,9 @@ swiftc -swift-version 5 -module-cache-path "$t/cache" -I "$t/module" Feather/Bac
   Feather/Backend/SigningReview/*.swift Feather/Backend/Security/CertificateSecret.swift \
   Tests/IdentityKeychainApple/{FixtureReview,Portable}.swift "$t/pm.o" "${links[@]}" -o "$t/probe"
 "$t/probe" "$t/input"
+
+# The shipping Nimble toolbar is compiled by the independent iPhoneOS build.
+# Also execute the actual presentation guard: no fake toolbar or Keychain involved.
+swiftc -swift-version 5 -module-cache-path "$t/cache" -parse-as-library \
+  Feather/Backend/SigningReview/IdentityImportPresentation.swift Tests/IdentityReexport/presentation.swift -o "$t/presentation"
+"$t/presentation"

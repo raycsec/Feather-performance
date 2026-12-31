@@ -4,6 +4,8 @@ P10 source version: **2.12.0**, for both the app and its Live Activity widget. [
 
 The [first P10 CI attempt](https://github.com/raycsec/Feather-performance/actions/runs/53031751395) stopped before building an IPA. The [Swift Foundation compatibility check](Docs/build-evidence/p10/foundation-nul-compatibility.json) records the exact failed input category and its local fix on both toolchains.
 
+The [second attempt](https://github.com/raycsec/Feather-performance/actions/runs/53033131077) passed that portable gate but stopped in the generic iPhoneOS build on a [certificate-sheet toolbar type error](Docs/build-evidence/p10/certificate-toolbar-compatibility.json).
+
 ![Feather](.github/landing.png)
 
 [简体中文](README.zh-CN.md) · [Test builds](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [Verification records](Docs/build-evidence/)
