@@ -112,7 +112,7 @@ def main():
             def ordinary(container):
                 launch(device,'--feather-runtime-activity-probe')
                 data=wait_file(container/'Documents/Activity-runtime-result.json',85)
-                required=['observed-request-25-of-200','one-custom-activity-two-jobs','phase-without-fabricated-fraction','same-activity-switched-to-unknown-total','os-ended-with-interrupted-snapshot']
+                required=['active-or-stale-only-liveness-policy','observed-request-25-of-200','one-custom-activity-two-jobs','phase-without-fabricated-fraction','same-activity-switched-to-unknown-total','os-ended-with-interrupted-snapshot']
                 if data.get('result')=='not-available':raise SystemExit(77)
                 if data.get('result')!='passed' or data.get('checks')!=required:
                     raise SystemExit('Runtime ActivityKit did not satisfy the observed-state contract')

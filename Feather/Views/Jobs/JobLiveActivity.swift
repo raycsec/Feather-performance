@@ -82,7 +82,7 @@ final class JobLiveActivity {
         for stray in live where stray.id != tracked?.id { await end(stray,state:nil) }
         if let link {
             let row=center.jobs.first(where:{$0.id==link.job.id})
-            let present=tracked.map{$0.activityState == .active || $0.activityState == .stale} ?? false
+            let present=tracked.map { JobActivityLiveness.isPresented($0.activityState) } ?? false
             let now=ProcessInfo.processInfo.systemUptime
             let deadline=startupDeadline ?? now+4
             startupDeadline=deadline

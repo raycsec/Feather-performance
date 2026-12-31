@@ -4,6 +4,13 @@ cd "$(dirname "$0")/../.."
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 if [ "$(uname -s)" = Darwin ]; then
+	# The native host suite alone excludes iOS-only ActivityKit declarations.
+	# Use the real iPhoneOS SDK at both sides of the 16.2 availability boundary.
+	sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+	for version in 16.1 16.2; do
+		xcrun --sdk iphoneos swiftc -typecheck -sdk "$sdk" -target "arm64-apple-ios$version" \
+			-module-cache-path "$tmp/iphoneos-module-cache" Feather/Views/Jobs/JobActivityLiveness.swift
+	done
 	set -- -target "$(uname -m)-apple-macosx13.0"
 else
 	set --

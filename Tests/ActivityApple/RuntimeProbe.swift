@@ -21,6 +21,11 @@ import UIKit
             do {
                 try await until { UIApplication.shared.applicationState == .active }
                 guard ActivityAuthorizationInfo().areActivitiesEnabled else { throw ProbeError.unavailable }
+                stage="liveness-policy"
+                guard JobActivityLiveness.isPresented(.active), JobActivityLiveness.isPresented(.stale),
+                      !JobActivityLiveness.isPresented(.ended), !JobActivityLiveness.isPresented(.dismissed)
+                else { throw ProbeError.inconsistent }
+                checks.append("active-or-stale-only-liveness-policy")
                 stage="request"
                 guard Live.activities.isEmpty else { throw ProbeError.inconsistent } // new simulator only
                 let first=jobs.start(.download,title:"fixture only",stage:"Downloading",systemTransfer:true)
