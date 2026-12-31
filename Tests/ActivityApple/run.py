@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Opt-in real ActivityKit on a NEW simulator. Instrumented test-only build; never runs against a user's device."""
-import argparse, contextlib, http.server, json, os, pathlib, platform, re, shutil, subprocess, sys, tempfile, threading, time, uuid
+import argparse, contextlib, hashlib, http.server, json, os, pathlib, platform, re, shutil, subprocess, sys, tempfile, threading, time, uuid
 P=pathlib.Path
 root=P(__file__).resolve().parents[2]
 def run(cmd,*,cwd=None,read=False,timeout=90):
@@ -37,7 +37,15 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--result',type=P,required=True)
     ap.add_argument('--spm',type=P,required=True,help='Already resolved pinned Swift package checkout from an authorized CI build')
     ap.add_argument('--relaunch-result',type=P,help='Optional separate real background-daemon/ActivityKit reattachment test in this disposable simulator only.')
+    ap.add_argument('--reuse-finished-ci-derived',type=P,help='Only the completed, disposable Intel UI job DerivedData after all its evidence is collected.')
     args=ap.parse_args();out=args.result.resolve();spm=args.spm.resolve()
+    reused=args.reuse_finished_ci_derived.resolve() if args.reuse_finished_ci_derived else None
+    if reused:
+        runner=P(os.environ.get('RUNNER_TEMP','/unavailable')).resolve()
+        if os.getenv('GITHUB_REPOSITORY','').lower()!='raycsec/feather-performance' or reused.resolve()!=(runner/'feather-p2-ui/derived').resolve():
+            raise SystemExit('Wrong disposable CI derived directory')
+        if not (reused/'Build/Products/Release-iphonesimulator/Feather.app/Feather').is_file():raise SystemExit('No completed simulator product to reuse')
+
     relaunch=args.relaunch_result.resolve() if args.relaunch_result else None
     if relaunch and (relaunch==out or relaunch.exists() or relaunch.is_relative_to(root)):raise SystemExit('Fresh separate external relaunch result required.')
     if sys.platform!='darwin':raise SystemExit(77)
@@ -46,7 +54,9 @@ def main():
     if run(['git','status','--porcelain','--untracked-files=no','--ignore-submodules=dirty'],cwd=root,read=True).strip():raise SystemExit('A clean candidate is required.')
     device=None
     with tempfile.TemporaryDirectory(prefix='Feather-ActivityKit-') as tmp:
-        w=P(tmp)/'probe';build=P(tmp)/'derived'
+        w=P(tmp)/'probe';build=reused or (P(tmp)/'derived')
+        binary=build/'Build/Products/Release-iphonesimulator/Feather.app/Feather'
+        before=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest() if reused else None
         # All hardlinked objects are immutable Git data. Nothing from the
         # caller's uncommitted source, private simulator or user files is read.
         def local_checkout(source,target,oid):
@@ -77,6 +87,8 @@ def main():
             run(['xcodebuild','-quiet','-project','Feather.xcodeproj','-scheme','Feather','-configuration','Release','-destination','platform=iOS Simulator,id='+device,'-derivedDataPath',str(build),'-clonedSourcePackagesDirPath',str(spm),'-onlyUsePackageVersionsFromResolvedFile','ARCHS='+platform.machine(),'ONLY_ACTIVE_ARCH=YES','CODE_SIGN_STYLE=Manual','CODE_SIGN_IDENTITY=-','DEVELOPMENT_TEAM=','build'],cwd=w,timeout=2400)
             app=build/'Build/Products/Release-iphonesimulator/Feather.app'
             if not (app/'PlugIns/FeatherActivity.appex/FeatherActivity').is_file():raise SystemExit('Missing actual extension')
+            if before and hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()==before:
+                raise SystemExit('The test-only host was not rebuilt; a cached release cannot satisfy the probe')
             run(['xcrun','simctl','install',device,str(app)],timeout=150)
             run(['xcrun','simctl','launch',device,'com.raysec.feather','--feather-runtime-activity-probe'])
             container=P(run(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'],read=True).strip())

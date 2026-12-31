@@ -36,3 +36,5 @@ Apple 系统边界：[长任务](https://developer.apple.com/documentation/backg
 可在前面的真实 Apple 命令另加 `--relaunch-result /path/to/separate-reconnect-report.json`。测试仍只使用新模拟器，在 Mac 127.0.0.1 临时启动限量慢速 HTTP 响应，通过**原生产 DownloadManager 的 background URLSession**收取真实字节。第一次测试进程确认私有绑定与真实活动、记录仅在一次性沙盒中的对照后直接退出（不是用户强退）；第二个不同 PID 必须证实同一系统下载代次仍在、仍为同一 ActivityKit ID、真实字节继续前进，而后取消并观察 OS 末态。若 OS 不保留旧卡/传输或禁用活动，返回 77 或失败，不能用另一新卡/继续旧计数充当通过。报告不含实际 ID；不改 ATS/授权、不开保活，未执行此门不得声称真实守护续接成功。Apple 对[活动已移除](https://developer.apple.com/documentation/activitykit/activitystate/dismissed)的定义允许是人或系统；不能从缺失推断是用户强退。
 
 映射的换主记录还要同步单文件与目录项后才允许重用同一卡；自有卡公开的非隐私创建时刻/下载类别也须一致。它们只是排除错误关联的交叉条件，绝不能代替 UUID+代次的私有绑定或真实系统任务证据。
+
+后续正式 CI 仅复用同一标准 Intel runner 上**已完成**原 Files/XCResult/持久层证据之后的可丢弃模拟器 DerivedData，以减少重复编译依赖。不改原始设备 IPA；测试前后分别验证该 IPA 的同 SHA、字节数和 SHA-256，另要求插桩模拟器可执行文件确实重新构建。测试全部用新建模拟器和随机合成资料、无额外网络目标。若系统不让创建活动/不能保持 daemon 与原同代活动，返回 unavailable/红色未通过而不是新造一张活动；真正物理锁屏的视觉检查仍未验。
