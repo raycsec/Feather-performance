@@ -14,3 +14,5 @@
 App 顶部任务条、任务列表、安装面板、签名子阶段、下载按钮和锁屏/岛读取同一记录的最后观测时间。对已有计数的阶段超过15秒、其余活动阶段超过120秒未获新样本，展示“等待更新”（已知等待审核/重试/队列等仍显示其具体等待），不把旧百分比或速率重复当作新进度，也**不**据此宣称工作失败或自动重启。另一任务出现/结束所引发的重新绘制不会延期这份旧样本。App 只为当前可见视图安排一次显示到期更新，不唤醒后台 worker；iOS 16.2+ 的自有 Activity 原生 staleDate 同取这个截止时间，16.1 只能在 WidgetKit 实际重新渲染时纠正。系统原生活动的 UI/预算最终由 iOS 裁定，不能由 App 在自身已被挂起时强制改屏。多个系统/自有活动并存时 iOS 选择哪条出现在岛上；“同一 job 的计数一致”不等于能指定设备上所有表面的主任务。
 
 [Apple：后台传输和强制退出](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29)区分系统终止后可按既存 session 重连，与用户从切换器强退后系统取消传输且不会自动重启 App。[Apple：Continued Processing](https://developer.apple.com/documentation/BackgroundTasks/performing-long-running-tasks-on-ios-and-ipados)说明系统有自己的实时活动，用户停止时与系统到期都可能结束执行；不能从缺少回调推出具体终止原因。
+
+很短的任务可以在系统展示前已经完成；不人为拖慢任务、不让已过期的完成步骤冒充当前进度。未来未知的纯显示标签不会使整份历史解码失败或授权新任务。

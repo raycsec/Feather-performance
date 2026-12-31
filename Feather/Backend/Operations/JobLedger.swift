@@ -10,7 +10,12 @@ enum JobKind: String, Codable, Sendable { case download, importApp, sign, instal
 // Supplement to the persisted v2 kind. Old readers ignore this optional
 // marker; it never authorizes, schedules or retries a different operation.
 enum JobPresentationPurpose: String, Codable, Sendable {
-    case folderInspection, packagePreparation
+    case folderInspection, packagePreparation, unspecified
+    // Unknown future display-only hints must not invalidate the entire job
+    // journal or authorize a new kind of work. Drop them on the next save.
+    init(from decoder:Decoder) throws {
+        self = Self(rawValue:try decoder.singleValueContainer().decode(String.self)) ?? .unspecified
+    }
     func normalized(for kind:JobKind) -> Self? {
         switch (self,kind) {
         case (.folderInspection,.importApp),(.packagePreparation,.install): return self
@@ -23,7 +28,7 @@ extension JobKind {
         switch purpose?.normalized(for:self) {
         case .folderInspection?: return .inspectFolder
         case .packagePreparation?: return .packagePreparation
-        case nil:
+        case .unspecified?,nil:
             switch self {
             case .download: return .download
             case .importApp: return .importApp

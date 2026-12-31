@@ -158,3 +158,8 @@ precondition(explicitWait.displaySnapshot(at:epoch.addingTimeInterval(500)).phas
 precondition(observations.end(tracked,status:.interrupted,detail:nil))
 precondition(observations.records[0].publicState(activeCount:0).staleDeadline==nil)
 print("PASS: multi-job re-render does not renew stale data, stale projection is not an operation failure, real samples restore freshness, waiting and terminal stay truthful")
+
+var unfamiliar=originalObject
+unfamiliar["presentationPurpose"]="unknown-future-display-label"
+let futureJob=try JSONDecoder().decode(JobRecord.self,from:JSONSerialization.data(withJSONObject:unfamiliar))
+precondition(JobJournal.redacted(futureJob).presentationPurpose==nil && futureJob.publicState(activeCount:0).operation == .importApp)

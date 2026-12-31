@@ -134,7 +134,8 @@ final class ExternalAppSource: @unchecked Sendable {
                             if let expected { bookmark = expected.bookmark }
                             else { bookmark = try url.bookmarkData(options:.minimalBookmark, includingResourceValuesForKeys:nil, relativeTo:nil) }
                             guard bookmark.count <= 256<<10 else { throw ExternalAppError.changed }
-                            let rc = readable.withUnsafeFileSystemRepresentation { path in
+                            let rc = withExtendedLifetime(observer) {
+                                readable.withUnsafeFileSystemRepresentation { path in
                                 fe_app_tree_select_reporting(path,&tree,{ p in
                                     guard let p else { return 1 }
                                     return Unmanaged<ExternalScanObserver>.fromOpaque(p).takeUnretainedValue().stop.cancelled ? 1 : 0
@@ -142,6 +143,7 @@ final class ExternalAppSource: @unchecked Sendable {
                                     guard let p,total == -1 else {return}
                                     Unmanaged<ExternalScanObserver>.fromOpaque(p).takeUnretainedValue().samples.offer(admitted,total)
                                 },Unmanaged.passUnretained(observer).toOpaque())
+                                }
                             }
                             guard rc != ECANCELED else { throw CancellationError() }
                             guard rc == 0, let handle=tree else {
