@@ -51,6 +51,12 @@
             "state" : "translated",
             "value" : "Phiên bản trong thư viện không khả dụng hoặc có dữ liệu không nhất quán. Hãy nhập lại gói gốc."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione della libreria non disponibile o incoerente. Importa di nuovo il pacchetto originale."
+          }
         }
       }
     },
@@ -103,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thư mục Payload của gói phải chứa đúng một ứng dụng có thể đọc được."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payload deve contenere una sola applicazione leggibile."
           }
         }
       }
@@ -157,6 +169,12 @@
             "state" : "translated",
             "value" : "Nội dung gói"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenuto del pacchetto"
+          }
         }
       }
     },
@@ -209,6 +227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đối tượng dùng chung đã giải nén"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oggetti decompressi condivisi"
           }
         }
       }
@@ -263,6 +287,12 @@
             "state" : "translated",
             "value" : "Dùng chức năng Xuất để tạo tệp IPA. Thư viện không lưu thêm một bản đóng gói trùng lặp."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Esporta per creare un IPA. La libreria non conserva una seconda copia dell’archivio."
+          }
         }
       }
     },
@@ -315,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mở trong Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri nel Finder"
           }
         }
       }
@@ -369,6 +405,12 @@
             "state" : "translated",
             "value" : "Trước"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precedente"
+          }
         }
       }
     },
@@ -421,6 +463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina"
           }
         }
       }
@@ -475,6 +523,12 @@
             "state" : "translated",
             "value" : "Sau"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Successiva"
+          }
         }
       }
     },
@@ -527,6 +581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đọc tên và kích thước tệp theo từng trang. Chỉ mở nội dung tệp khi có yêu cầu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge una pagina di nomi e dimensioni dei file. I dati vengono aperti solo su richiesta."
           }
         }
       }
@@ -581,6 +641,12 @@
             "state" : "translated",
             "value" : "Số byte"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte"
+          }
         }
       }
     },
@@ -633,6 +699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chế độ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permessi"
           }
         }
       }
@@ -687,6 +759,12 @@
             "state" : "translated",
             "value" : "Ngày sửa đổi"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificato"
+          }
         }
       }
     },
@@ -739,6 +817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đích liên kết"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destinazione del collegamento"
           }
         }
       }
@@ -793,6 +877,12 @@
             "state" : "translated",
             "value" : "Xác minh và xem tệp nhỏ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica e ispeziona il file di piccole dimensioni"
+          }
         }
       }
     },
@@ -845,6 +935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ đọc và xác minh tệp này; không đi theo liên kết hoặc chạy mã trong gói ứng dụng."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge e verifica solo questo file, senza seguire collegamenti né eseguire il codice del pacchetto."
           }
         }
       }
@@ -899,6 +995,12 @@
             "state" : "translated",
             "value" : "Chi tiết mục"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettagli elemento"
+          }
         }
       }
     },
@@ -952,6 +1054,12 @@
             "state" : "translated",
             "value" : "Tiếp tục cài đặt"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua installazione"
+          }
         }
       }
     },
@@ -1004,6 +1112,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không nhập được. Hãy mở khóa thiết bị rồi kiểm tra chứng chỉ, hồ sơ và mật khẩu đã chọn."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile importare. Sblocca il dispositivo e controlla certificato, profilo e password selezionati."
           }
         }
       }
@@ -1153,6 +1267,12 @@
             "state" : "translated",
             "value" : "Không thể di chuyển một số thông tin xác thực cũ. Hãy mở khóa thiết bị và mở lại Feather. Nếu có xung đột, bản gốc được giữ nguyên, không bị ghi đè."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile spostare alcune credenziali precedenti. Sblocca il dispositivo e riapri Feather. Gli originali in conflitto vengono conservati, non sovrascritti."
+          }
         }
       }
     },
@@ -1205,6 +1325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bạn có thể mở tài liệu của thư viện trong ứng dụng Tệp. Thông tin xác thực đã nhập được lưu riêng tư trên thiết bị này."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I documenti della libreria sono disponibili in File. Le credenziali importate restano private su questo dispositivo."
           }
         }
       }
@@ -1259,6 +1385,12 @@
             "state" : "translated",
             "value" : "Đã xác minh %@ byte."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ byte verificati."
+          }
         }
       }
     },
@@ -1311,6 +1443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mức giảm đo được của dung lượng cấp phát cho kho đối tượng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riduzione rilevata dello spazio allocato agli oggetti"
           }
         }
       }
@@ -1365,6 +1503,12 @@
             "state" : "translated",
             "value" : "Điểm khôi phục của lượt nhập bị gián đoạn"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto di ripristino dell’importazione interrotta"
+          }
         }
       }
     },
@@ -1417,6 +1561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xem lại điểm khôi phục để thử lại"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina il punto di ripristino"
           }
         }
       }
@@ -1471,6 +1621,12 @@
             "state" : "translated",
             "value" : "Dung lượng logic mà điểm khôi phục bao quát"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copertura logica del punto di ripristino"
+          }
         }
       }
     },
@@ -1523,6 +1679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Một điểm khôi phục riêng tư có thể giữ dữ liệu đã xác minh của các mục để thử lại với cùng bản gốc. Các tham chiếu không phải là bản sao nội dung. Khi bảo trì, điểm khôi phục sẽ tự hết hạn nếu đã quá 24 giờ hoặc ổ đĩa sắp hết chỗ. Việc loại bỏ điểm này không xóa phiên bản nào khỏi thư viện và có thể không giải phóng được khối đĩa nào."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un punto di ripristino privato può conservare i dati verificati delle voci per riprovare con lo stesso originale. I riferimenti non costituiscono una copia dei dati. Durante la manutenzione, il punto scade se ha più di 24 ore o se lo spazio libero è ridotto. Scartarlo non elimina versioni della libreria e potrebbe non liberare alcun blocco."
           }
         }
       }
@@ -1577,6 +1739,12 @@
             "state" : "translated",
             "value" : "Chỉ loại bỏ điểm khôi phục vừa xem lại? Điểm này có thể giúp bạn thử lại nhanh hơn với cùng tệp gốc. Dung lượng logic mà nó bao quát không phải là dung lượng chắc chắn thu hồi được."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scartare solo il punto di ripristino esaminato? Può velocizzare un nuovo tentativo con lo stesso file originale. La sua copertura logica non garantisce spazio recuperabile."
+          }
         }
       }
     },
@@ -1629,6 +1797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không có điểm khôi phục để thử lại."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun punto di ripristino disponibile per riprovare."
           }
         }
       }
@@ -1683,6 +1857,12 @@
             "state" : "translated",
             "value" : "Mở phiên bản được giữ lại trong Tệp"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri la versione conservata in File"
+          }
         }
       }
     },
@@ -1735,6 +1915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không mở được thư mục này trong Tệp."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire questa cartella in File."
           }
         }
       }
@@ -1789,6 +1975,12 @@
             "state" : "translated",
             "value" : "Các bản xuất đã lưu là tài liệu của bạn trong Tệp → Feather → Archives. Chúng không bị tự động xóa."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le esportazioni salvate sono documenti tuoi in File → Feather → Archives. Non vengono eliminate automaticamente."
+          }
         }
       }
     },
@@ -1841,6 +2033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bộ nhớ đệm riêng tư cho hình ảnh và mạng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache private di immagini e rete"
           }
         }
       }
@@ -1895,6 +2093,12 @@
             "state" : "translated",
             "value" : "Bộ nhớ đệm ảnh riêng tư (theo nhà cung cấp)"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache privata delle immagini (dati del gestore)"
+          }
         }
       }
     },
@@ -1947,6 +2151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giới hạn dung lượng đĩa cho bộ nhớ đệm ảnh riêng tư"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite disco per immagini private"
           }
         }
       }
@@ -2001,6 +2211,12 @@
             "state" : "translated",
             "value" : "Xem lại việc dọn bộ nhớ đệm ảnh"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina pulizia cache immagini"
+          }
         }
       }
     },
@@ -2053,6 +2269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng đĩa HTTP dùng chung đang dùng (theo hệ thống)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso disco della cache HTTP condivisa (dati di sistema)"
           }
         }
       }
@@ -2107,6 +2329,12 @@
             "state" : "translated",
             "value" : "Dung lượng bộ nhớ đệm HTTP"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacità cache HTTP"
+          }
         }
       }
     },
@@ -2159,6 +2387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xem lại việc dọn bộ nhớ đệm phản hồi HTTP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina pulizia cache risposte HTTP"
           }
         }
       }
@@ -2213,6 +2447,12 @@
             "state" : "translated",
             "value" : "Các phản hồi do nhà cung cấp quản lý có thể chứa URL riêng tư. Không có mục nào được hiển thị hay sao chép sang Tệp. Dọn một trong hai bộ nhớ đệm sẽ không xóa cookie, thông tin xác thực hoặc tệp người dùng đã tải về."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queste risposte gestite dal fornitore possono contenere URL privati. Nessuna voce viene mostrata o copiata in File. Svuotare una delle cache non rimuove cookie, credenziali o download dell’utente."
+          }
         }
       }
     },
@@ -2265,6 +2505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không gian làm việc tạm thời"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aree di lavoro temporanee"
           }
         }
       }
@@ -2319,6 +2565,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát ước tính cho các mục đã quá hạn lưu"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione stimata oltre il periodo di conservazione"
+          }
         }
       }
     },
@@ -2371,6 +2623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xem lại việc dọn không gian làm việc cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina pulizia delle aree di lavoro scadute"
           }
         }
       }
@@ -2425,6 +2683,12 @@
             "state" : "translated",
             "value" : "Chỉ xét các không gian làm việc riêng tư đã cũ và được nhận diện. Không xét nơi còn quyền sử dụng tạm thời, công việc gần đây hoặc hộp thư tải về riêng tư. Các IPA tạm dùng để chia sẻ sẽ hết hạn sau khi quyền sử dụng cuối cùng kết thúc hoặc trong đợt dọn khi ứng dụng khởi động mới sau đó."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vengono considerate solo aree di lavoro private, note e vecchie. Sono esclusi gli usi attivi, le attività recenti e la casella privata dei download. Gli IPA temporanei condivisi scadono al termine dell’ultimo utilizzo o durante una pulizia al successivo avvio."
+          }
         }
       }
     },
@@ -2477,6 +2741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đối tượng thư viện không còn được tham chiếu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oggetti della libreria senza riferimenti"
           }
         }
       }
@@ -2531,6 +2801,12 @@
             "state" : "translated",
             "value" : "Xác minh các đối tượng có thể không còn tham chiếu"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica potenziali oggetti orfani"
+          }
         }
       }
     },
@@ -2583,6 +2859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thao tác này kiểm tra trực tiếp các bản kê riêng tư và quyền sở hữu đối tượng. Chỉ có thể xóa đối tượng sau khi xác minh rằng không có phiên bản nào tham chiếu đến nó. Việc dọn dẹp sẽ dừng nếu thư viện hỏng hoặc còn giao dịch chưa hoàn tất."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vengono controllati i manifest privati e la titolarità degli oggetti. Si possono eliminare solo gli oggetti verificati a cui non fa riferimento alcuna versione. Una libreria danneggiata o una transazione incompleta interrompe la pulizia."
           }
         }
       }
@@ -2637,6 +2919,12 @@
             "state" : "translated",
             "value" : "Số đo sau khi dọn dẹp"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rilevato dopo la pulizia"
+          }
         }
       }
     },
@@ -2689,6 +2977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mức giảm dung lượng sử dụng của danh mục"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riduzione dell’uso della categoria"
           }
         }
       }
@@ -2743,6 +3037,12 @@
             "state" : "translated",
             "value" : "Nhà cung cấp có thể loại bỏ dữ liệu khỏi bộ nhớ đệm theo cách không đồng bộ. Các số đo này có thể khác với ước tính và với dung lượng thực tế tiết kiệm được trên toàn thiết bị."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I gestori possono liberare spazio in modo asincrono. I campioni possono differire dalla stima e dal risparmio effettivo sul dispositivo."
+          }
         }
       }
     },
@@ -2795,6 +3095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thao tác quản lý dung lượng an toàn"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azioni di archiviazione sicure"
           }
         }
       }
@@ -2849,6 +3155,12 @@
             "state" : "translated",
             "value" : "Chỉ dọn danh mục này?"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svuotare solo questa categoria?"
+          }
         }
       }
     },
@@ -2901,6 +3213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xác nhận dọn dẹp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma pulizia"
           }
         }
       }
@@ -2955,6 +3273,12 @@
             "state" : "translated",
             "value" : "Dung lượng ước tính đủ điều kiện dọn dẹp:"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio stimato idoneo alla pulizia:"
+          }
         }
       }
     },
@@ -3007,6 +3331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tại thời điểm kiểm tra, danh mục này không có mục nào đủ điều kiện dọn dẹp."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al momento della verifica non c’era nulla da eliminare in questa categoria."
           }
         }
       }
@@ -3061,6 +3391,12 @@
             "state" : "translated",
             "value" : "Không được phép dọn dẹp. Bộ nhớ có thể đang bận, không khả dụng hoặc bị hỏng."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulizia non autorizzata. L’archivio potrebbe essere occupato, non disponibile o danneggiato."
+          }
         }
       }
     },
@@ -3113,6 +3449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đã dọn xong. Chỉ hiển thị những thay đổi đo được."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulizia completata. Sono mostrate solo le variazioni misurate."
           }
         }
       }
@@ -3167,6 +3509,12 @@
             "state" : "translated",
             "value" : "Chỉ có thể tiếp nhận các phiên bản đã được ghi vào cơ sở dữ liệu và nằm trong thư mục Signed hoặc Unsigned của ứng dụng này. Chữ ký hiện có và nội dung tệp không thay đổi."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si possono migrare solo le versioni registrate nel database e presenti nella cartella delle app firmate o non firmate di questa app. Le firme esistenti e il contenuto dei file non cambiano."
+          }
         }
       }
     },
@@ -3219,6 +3567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các phiên bản cũ không có bản ghi riêng tư chứng minh quyền sở hữu thư mục của chúng trong Tệp. Vì có thể chỉnh sửa những tệp này từ bên ngoài, Feather không thể chứng minh việc xóa chúng là an toàn. Các tệp vẫn ở trong Tệp sau khi di chuyển; dung lượng có thể tự động thu hồi bằng không."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le versioni precedenti non hanno una ricevuta privata che attesti la proprietà della loro cartella in File. Feather non può garantire che sia sicuro eliminare file modificabili dall’esterno. Dopo la migrazione restano in File; nessuno spazio viene recuperato automaticamente."
           }
         }
       }
@@ -3273,6 +3627,12 @@
             "state" : "translated",
             "value" : "Phiên bản cũ đã chọn"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione precedente selezionata"
+          }
         }
       }
     },
@@ -3325,6 +3685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kích thước logic của phiên bản cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione logica della versione precedente"
           }
         }
       }
@@ -3379,6 +3745,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho phiên bản cũ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio allocato alla versione precedente"
+          }
         }
       }
     },
@@ -3431,6 +3803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng có thể thu hồi an toàn tại đây"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio recuperabile in sicurezza qui"
           }
         }
       }
@@ -3485,6 +3863,12 @@
             "state" : "translated",
             "value" : "Phiên bản này đã có bản chụp riêng tư. Bản gốc vẫn ở trong Tệp."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa versione ha già un’istantanea privata. L’originale resta in File."
+          }
         }
       }
     },
@@ -3537,6 +3921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Di chuyển và giữ bản gốc"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migra e conserva l’originale"
           }
         }
       }
@@ -3591,6 +3981,12 @@
             "state" : "translated",
             "value" : "Đang kiểm tra phiên bản…"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica della versione…"
+          }
         }
       }
     },
@@ -3643,6 +4039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các phiên bản cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versioni precedenti"
           }
         }
       }
@@ -3697,6 +4099,12 @@
             "state" : "translated",
             "value" : "Không tìm thấy phiên bản cũ nào đủ điều kiện."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna versione precedente idonea."
+          }
         }
       }
     },
@@ -3749,6 +4157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Di chuyển thư viện cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrazione della libreria precedente"
           }
         }
       }
@@ -3803,6 +4217,12 @@
             "state" : "translated",
             "value" : "Bộ nhớ cũ hoặc cơ sở dữ liệu không khả dụng."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivio precedente o database non disponibile."
+          }
         }
       }
     },
@@ -3855,6 +4275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Di chuyển phiên bản này vào thư viện riêng tư?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrare questa versione nella libreria privata?"
           }
         }
       }
@@ -3909,6 +4335,12 @@
             "state" : "translated",
             "value" : "Chỉ phiên bản đã chọn được thêm vào bộ nhớ dùng chung. Thư mục gốc trong Tệp không bao giờ bị xóa."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo la versione selezionata viene aggiunta all’archivio condiviso. La cartella originale in File non viene mai eliminata."
+          }
         }
       }
     },
@@ -3961,6 +4393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không thể xác minh phiên bản này. Các tệp của phiên bản đã được giữ lại."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile verificare questa versione. I suoi file sono stati conservati."
           }
         }
       }
@@ -4015,6 +4453,12 @@
             "state" : "translated",
             "value" : "Bản chụp riêng tư đã được xác minh và sẵn sàng. Các tệp gốc được giữ lại."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istantanea privata verificata e pronta. File originali conservati."
+          }
         }
       }
     },
@@ -4067,6 +4511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Một tác vụ đang giữ phiên bản này hoặc có tác vụ đang chạy. Hãy thử lại sau khi các tác vụ kết thúc."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una delle attività utilizza questa versione o è in corso. Riprova al termine delle attività."
           }
         }
       }
@@ -4121,6 +4571,12 @@
             "state" : "translated",
             "value" : "Đã tạm dừng di chuyển. Bản gốc vẫn dùng được; hãy chọn phiên bản để tiếp tục."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrazione in pausa. L’originale è ancora disponibile; seleziona la versione per riprendere."
+          }
         }
       }
     },
@@ -4173,6 +4629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dữ liệu ghép đôi thiết bị"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati di abbinamento del dispositivo"
           }
         }
       }
@@ -4227,6 +4689,12 @@
             "state" : "translated",
             "value" : "Tệp khôi phục được bảo vệ và tệp chưa nhận diện"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati di ripristino protetti e file non identificati"
+          }
         }
       }
     },
@@ -4279,6 +4747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vùng lưu trữ thư viện chưa nhận diện"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivio della libreria non riconosciuto"
           }
         }
       }
@@ -4333,6 +4807,12 @@
             "state" : "translated",
             "value" : "Dữ liệu nhập được giải nén tạm thời"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importazioni decompresse temporanee"
+          }
         }
       }
     },
@@ -4385,6 +4865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bản làm việc được tạo để ký"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie di lavoro per la firma"
           }
         }
       }
@@ -4439,6 +4925,12 @@
             "state" : "translated",
             "value" : "IPA tạm dùng để cài đặt và xuất"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA temporanei di installazione ed esportazione"
+          }
         }
       }
     },
@@ -4491,6 +4983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không gian làm việc riêng tư để truyền tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aree di lavoro private per i trasferimenti"
           }
         }
       }
@@ -4545,6 +5043,12 @@
             "state" : "translated",
             "value" : "Xem lại việc di chuyển thư viện cũ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina la migrazione della libreria precedente"
+          }
         }
       }
     },
@@ -4597,6 +5101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quản lý nhật ký và thời gian lưu dữ liệu chẩn đoán"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci registri e conservazione della diagnostica"
           }
         }
       }
@@ -4651,6 +5161,12 @@
             "state" : "translated",
             "value" : "Xem lại việc dọn bộ nhớ đệm và đối tượng không còn tham chiếu"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina pulizia di cache e oggetti orfani"
+          }
         }
       }
     },
@@ -4703,6 +5219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hộp thư tải về riêng tư"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casella privata dei download"
           }
         }
       }
@@ -4757,6 +5279,12 @@
             "state" : "translated",
             "value" : "Bộ nhớ của các lượt truyền đã hoàn tất"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivio trasferimenti completati"
+          }
         }
       }
     },
@@ -4809,6 +5337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thư mục bàn giao"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartelle di consegna"
           }
         }
       }
@@ -4863,6 +5397,12 @@
             "state" : "translated",
             "value" : "Thư mục bản nháp đang tiếp nhận"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartelle delle bozze in arrivo"
+          }
         }
       }
     },
@@ -4915,6 +5455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dịch vụ tải về quản lý các tệp riêng tư này. Lượt nhập đang hoạt động vẫn giữ quyền sử dụng tạm thời; việc bàn giao bị gián đoạn có thể tiếp tục. Thành phần quản lý lượt truyền xử lý việc hoàn tất, hủy và hết hạn. Màn hình này chỉ đo dung lượng của các tệp."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questi file privati sono gestiti dal servizio download. Le importazioni attive ne riservano l’uso; le consegne interrotte potrebbero riprendere. Completamento, annullamento e scadenza sono gestiti dal responsabile del trasferimento. Questa schermata si limita a misurarli."
           }
         }
       }
@@ -4969,6 +5515,12 @@
             "state" : "translated",
             "value" : "Thích ứng (theo nội dung)"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adattiva (in base al contenuto)"
+          }
         }
       }
     },
@@ -5021,6 +5573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cài đặt này áp dụng cho các tệp IPA xuất ra, không áp dụng cho thư viện trên thiết bị này."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’impostazione controlla i file IPA esportati, non la libreria su questo dispositivo."
           }
         }
       }
@@ -5075,6 +5633,12 @@
             "state" : "translated",
             "value" : "Ghi nhanh nhất"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrittura più veloce"
+          }
         }
       }
     },
@@ -5127,6 +5691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cân bằng tốc độ và dung lượng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviazione bilanciata"
           }
         }
       }
@@ -5181,6 +5751,12 @@
             "state" : "translated",
             "value" : "Ưu tiên tiết kiệm dung lượng"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privilegia il risparmio di spazio"
+          }
         }
       }
     },
@@ -5233,6 +5809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dữ liệu mới trong thư viện"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovi dati della libreria"
           }
         }
       }
@@ -5287,6 +5869,12 @@
             "state" : "translated",
             "value" : "Mọi chế độ đều tái sử dụng dữ liệu giống hệt nhau. Chế độ ghi nhanh nhất lưu dữ liệu mới mà không nén. Chế độ cân bằng nén dữ liệu có phần lặp rõ rệt; chế độ tiết kiệm dung lượng còn thử nén các dữ liệu khác có triển vọng. Thay đổi cài đặt không ghi lại thư viện hiện có. Giới hạn về năng lượng và bộ nhớ được ưu tiên."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati identici vengono riutilizzati in tutte le modalità. La scrittura più veloce conserva i nuovi dati senza comprimerli. La modalità bilanciata comprime le ripetizioni evidenti; quella a spazio ridotto prova anche altri dati promettenti. Le modifiche non riscrivono la libreria. I limiti di energia e memoria hanno la precedenza."
+          }
         }
       }
     },
@@ -5339,6 +5927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quản lý dung lượng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestione spazio"
           }
         }
       }
@@ -5393,6 +5987,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho tệp theo số đo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione dei file misurata"
+          }
         }
       }
     },
@@ -5445,6 +6045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đối tượng dùng chung"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oggetti condivisi"
           }
         }
       }
@@ -5499,6 +6105,12 @@
             "state" : "translated",
             "value" : "Siêu dữ liệu thư viện"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadati della libreria"
+          }
         }
       }
     },
@@ -5551,6 +6163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gói ứng dụng kiểu cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacchetti precedenti"
           }
         }
       }
@@ -5605,6 +6223,12 @@
             "state" : "translated",
             "value" : "Kho lưu trữ IPA đã lưu"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivi IPA salvati"
+          }
         }
       }
     },
@@ -5658,6 +6282,12 @@
             "state" : "translated",
             "value" : "Không gian làm việc"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aree di lavoro"
+          }
         }
       }
     },
@@ -5710,6 +6340,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hình minh họa và các mục giữ lại trong Tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagini ed elementi conservati in File"
           }
         }
       }
@@ -5859,6 +6495,12 @@
             "state" : "translated",
             "value" : "Tệp thông tin xác thực được bảo vệ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File di credenziali protetti"
+          }
         }
       }
     },
@@ -5911,6 +6553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang đo dung lượng cấp phát cho tệp…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misurazione dell’allocazione dei file…"
           }
         }
       }
@@ -5965,6 +6613,12 @@
             "state" : "translated",
             "value" : "Chỉ quét được một phần: chưa tính các mục không khả dụng hoặc đang thay đổi."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansione parziale: le voci non disponibili o in fase di modifica non sono state contate."
+          }
         }
       }
     },
@@ -6017,6 +6671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lần quét gần nhất"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima scansione"
           }
         }
       }
@@ -6071,6 +6731,12 @@
             "state" : "translated",
             "value" : "Dung lượng hiện còn trống trên ổ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio ora disponibile sul volume"
+          }
         }
       }
     },
@@ -6123,6 +6789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng của ổ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacità del volume"
           }
         }
       }
@@ -6177,6 +6849,12 @@
             "state" : "translated",
             "value" : "Quét lại bộ nhớ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripeti scansione dello spazio"
+          }
         }
       }
     },
@@ -6229,6 +6907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các số liệu cho biết số khối đĩa cấp phát cho tệp trong những danh mục đã đo, không phải mức sử dụng của toàn thiết bị hay dung lượng trống được bảo đảm. Các tham chiếu đối tượng dùng chung và liên kết cứng không bị tính hai lần. Phần cấp phát cho các bản sao APFS có thể chồng lấn."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono i blocchi allocati ai file nelle categorie misurate, non l’uso complessivo del dispositivo né spazio libero garantito. I riferimenti a oggetti condivisi e i collegamenti fisici non vengono contati due volte. Le allocazioni dei cloni APFS possono sovrapporsi."
           }
         }
       }
@@ -6283,6 +6967,12 @@
             "state" : "translated",
             "value" : "Các phiên bản trong thư viện"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versioni della libreria"
+          }
         }
       }
     },
@@ -6335,6 +7025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phiên bản đã lưu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versioni archiviate"
           }
         }
       }
@@ -6389,6 +7085,12 @@
             "state" : "translated",
             "value" : "Kích thước logic của nội dung trong tất cả phiên bản"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenuto logico di tutte le versioni"
+          }
         }
       }
     },
@@ -6441,6 +7143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kích thước các đối tượng duy nhất ở dạng lưu trữ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappresentazione archiviata degli oggetti unici"
           }
         }
       }
@@ -6495,6 +7203,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho kho đối tượng"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione del deposito oggetti"
+          }
         }
       }
     },
@@ -6547,6 +7261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lần ký gần nhất: kích thước logic của nội dung mới"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima firma: nuovi dati logici"
           }
         }
       }
@@ -6601,6 +7321,12 @@
             "state" : "translated",
             "value" : "Lần ký gần nhất: kích thước dữ liệu mới ở dạng lưu trữ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima firma: nuova rappresentazione archiviata"
+          }
         }
       }
     },
@@ -6653,6 +7379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phần bổ sung khi ký đã có số đo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incrementi di firma misurati"
           }
         }
       }
@@ -6707,6 +7439,12 @@
             "state" : "translated",
             "value" : "Các phiên bản đã ký có số đo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versioni firmate misurate"
+          }
         }
       }
     },
@@ -6759,6 +7497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phần bổ sung khi ký được tính theo số byte chưa nén của các đối tượng mới tại thời điểm ghi nhận thay đổi, không phải số byte vật lý được giải phóng khi xóa một phiên bản đã ký. Các phiên bản cũ không có bản ghi vẫn chưa được đo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli incrementi di firma contano i nuovi byte non compressi degli oggetti al salvataggio, non lo spazio fisico liberato eliminando una versione firmata. Le versioni precedenti senza ricevuta non sono misurate."
           }
         }
       }
@@ -6813,6 +7557,12 @@
             "state" : "translated",
             "value" : "Không gian làm việc và quyền sử dụng tạm thời"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aree di lavoro e prenotazioni d’uso"
+          }
         }
       }
     },
@@ -6865,6 +7615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho không gian có quyền sử dụng tạm thời"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione delle aree prenotate"
           }
         }
       }
@@ -6919,6 +7675,12 @@
             "state" : "translated",
             "value" : "Thư mục có quyền sử dụng tạm thời đã ghi nhận"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartelle prenotate rilevate"
+          }
         }
       }
     },
@@ -6971,6 +7733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không gian làm việc hiện tại khác"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre aree di lavoro attuali"
           }
         }
       }
@@ -7025,6 +7793,12 @@
             "state" : "translated",
             "value" : "Quá thời hạn lưu công việc cũ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oltre il periodo di conservazione"
+          }
         }
       }
     },
@@ -7077,6 +7851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tác vụ đang chạy"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attività in esecuzione"
           }
         }
       }
@@ -7131,6 +7911,12 @@
             "state" : "translated",
             "value" : "Bản làm việc tạm để ký và các gói cài đặt được cung cấp đều do tác vụ tương ứng quản lý. Thư mục cũ chỉ là đối tượng được xét để dọn; quyền sử dụng tạm thời còn hiệu lực được bảo vệ. Bạn không thể xóa chúng tại màn hình này."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le copie di lavoro temporanee per la firma e gli archivi distribuiti per l’installazione appartengono alle loro attività. Una vecchia cartella è solo candidata alla pulizia; gli usi attivi sono protetti. Questa schermata non può rimuoverli."
+          }
         }
       }
     },
@@ -7183,6 +7969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chi tiết dung lượng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettagli spazio"
           }
         }
       }
@@ -7237,6 +8029,12 @@
             "state" : "translated",
             "value" : "Gói ứng dụng đã nhập theo kiểu cũ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacchetti importati precedenti"
+          }
         }
       }
     },
@@ -7289,6 +8087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gói ứng dụng đã ký theo kiểu cũ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacchetti firmati precedenti"
           }
         }
       }
@@ -7343,6 +8147,12 @@
             "state" : "translated",
             "value" : "Siêu dữ liệu riêng tư và các dạng biểu diễn thư viện"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadati privati e viste della libreria"
+          }
         }
       }
     },
@@ -7395,6 +8205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các đoạn nhật ký đã ghi nhận"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmenti di registro consolidati"
           }
         }
       }
@@ -7449,6 +8265,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho nhật ký riêng tư"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio allocato ai registri privati"
+          }
         }
       }
     },
@@ -7501,6 +8323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bộ nhớ đệm mạng riêng tư (kích thước được báo cáo)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache di rete privata (dimensione segnalata)"
           }
         }
       }
@@ -7555,6 +8383,12 @@
             "state" : "translated",
             "value" : "Các danh mục riêng tư chỉ hiển thị số liệu tổng. Nội dung Chuỗi khóa, các nguồn bên ngoài và bộ nhớ đệm của chính hệ thống không được quét. Màn hình này không có thao tác dọn các phiên bản thư viện lưu lâu dài, bản xuất, thông tin xác thực hay chỉ mục riêng tư."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le categorie private mostrano solo i totali. Il portachiavi, le fonti esterne e le cache del sistema non vengono analizzati. Non è disponibile qui la pulizia di versioni persistenti, esportazioni, credenziali e indici privati."
+          }
         }
       }
     },
@@ -7607,6 +8441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bản xem trước có thể tạo lại"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprime rigenerabili"
           }
         }
       }
@@ -7661,6 +8501,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho bản xem trước được quản lý"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione anteprime gestite"
+          }
         }
       }
     },
@@ -7713,6 +8559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát cho mục khác trong Tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro spazio allocato in File"
           }
         }
       }
@@ -7767,6 +8619,12 @@
             "state" : "translated",
             "value" : "Xem lại và xóa các bản xem trước đã chọn"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esamina e cancella le anteprime selezionate"
+          }
         }
       }
     },
@@ -7819,6 +8677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa đo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non misurato"
           }
         }
       }
@@ -7873,6 +8737,12 @@
             "state" : "translated",
             "value" : "Kích thước logic:"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logico:"
+          }
         }
       }
     },
@@ -7925,6 +8795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocato:"
           }
         }
       }
@@ -7979,6 +8855,12 @@
             "state" : "translated",
             "value" : "Đang sử dụng"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In uso"
+          }
         }
       }
     },
@@ -8031,6 +8913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lần dọn gần nhất"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima pulizia"
           }
         }
       }
@@ -8085,6 +8973,12 @@
             "state" : "translated",
             "value" : "Dung lượng cấp phát của tệp đã xác minh và gỡ liên kết"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione verificata dei file scollegati"
+          }
         }
       }
     },
@@ -8137,6 +9031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mức thay đổi dung lượng trống đo được trên ổ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variazione osservata dello spazio libero sul volume"
           }
         }
       }
@@ -8191,6 +9091,12 @@
             "state" : "translated",
             "value" : "Thay đổi dung lượng trống còn phản ánh các hoạt động khác trên thiết bị."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le variazioni di spazio libero riflettono anche altre attività del dispositivo."
+          }
         }
       }
     },
@@ -8243,6 +9149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát ước tính của các tệp có thể xóa: %@. Các tệp dùng chung và tệp đã sửa được giữ lại."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione rimovibile stimata: %@. I file condivisi e modificati vengono conservati."
           }
         }
       }
@@ -8297,6 +9209,12 @@
             "state" : "translated",
             "value" : "Bộ nhớ đệm bản xem trước"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache delle anteprime"
+          }
         }
       }
     },
@@ -8349,6 +9267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bản xem trước biểu tượng thư viện"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprime icone della libreria"
           }
         }
       }
@@ -8403,6 +9327,12 @@
             "state" : "translated",
             "value" : "Bản xem trước hình minh họa Feather"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprime grafiche di Feather"
+          }
         }
       }
     },
@@ -8455,6 +9385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mở bộ nhớ đệm Feather trong Tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri la cache di Feather in File"
           }
         }
       }
@@ -8509,6 +9445,12 @@
             "state" : "translated",
             "value" : "Kích thước logic được quản lý"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione logica gestita"
+          }
         }
       }
     },
@@ -8561,6 +9503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát được quản lý"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazione gestita"
           }
         }
       }
@@ -8615,6 +9563,12 @@
             "state" : "translated",
             "value" : "Số tệp được quản lý, không tính trùng"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File gestiti unici"
+          }
         }
       }
     },
@@ -8667,6 +9621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ các bản xem trước có thể tạo lại mới được chia sẻ trong Tệp. Ảnh từ mạng có thể mang tính riêng tư và vẫn ở trong bộ nhớ đệm mạng riêng biệt. Thông tin xác thực, các gói đã cài đặt và lịch sử thao tác không bao giờ bị xóa ở đây."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In File vengono condivise solo le anteprime rigenerabili. Le immagini di rete possono essere private e restano nella cache di rete separata. Credenziali, pacchetti installati e cronologia delle operazioni non vengono mai cancellati qui."
           }
         }
       }
@@ -8721,6 +9681,12 @@
             "state" : "translated",
             "value" : "Kích thước logic"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione logica"
+          }
         }
       }
     },
@@ -8773,6 +9739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dung lượng cấp phát"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione allocata"
           }
         }
       }
@@ -8827,6 +9799,12 @@
             "state" : "translated",
             "value" : "Bị thiếu hoặc không khả dụng"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mancante o non disponibile"
+          }
         }
       }
     },
@@ -8879,6 +9857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dọn danh mục này"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svuota questa categoria"
           }
         }
       }
@@ -8933,6 +9917,12 @@
             "state" : "translated",
             "value" : "Các tệp thông thường khác"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altri file ordinari"
+          }
         }
       }
     },
@@ -8985,6 +9975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Những tệp khác trong Previews và Recovered Items là của bạn và bạn có thể xem lại chúng trong Tệp. Thao tác dọn dẹp không bao giờ xóa cả cây thư mục khi không nhận diện được thư mục đó."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli altri file in Previews e Recovered Items sono a tua disposizione in File. La pulizia non elimina mai ricorsivamente cartelle sconosciute."
           }
         }
       }
@@ -9039,6 +10035,12 @@
             "state" : "translated",
             "value" : "Thử lại việc thu hồi dung lượng đang chờ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova il recupero di spazio in sospeso"
+          }
         }
       }
     },
@@ -9091,6 +10093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các bản xem trước giống hệt nhau dùng chung một tệp giữa nhiều danh mục. Khi dọn một danh mục, những tệp vẫn được dùng ở nơi khác sẽ được giữ lại. Tệp đã sửa được bảo toàn; bản xem trước bị thiếu sẽ được tạo lại khi cần. Số byte được cấp phát là số đo của hệ thống tệp, không bảo đảm sẽ có thêm từng ấy dung lượng trống."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprime identiche condividono un solo file tra categorie. Svuotare una categoria mantiene i file ancora utilizzati altrove. I file modificati vengono conservati e le anteprime mancanti rigenerate quando servono. I byte allocati sono misurazioni del file system, non una garanzia di spazio libero."
           }
         }
       }
@@ -9145,6 +10153,12 @@
             "state" : "translated",
             "value" : "Xóa các bản xem trước đã chọn?"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellare le anteprime selezionate?"
+          }
         }
       }
     },
@@ -9197,6 +10211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danh mục này đang được sử dụng. Hãy thử lại sau khi xem trước xong."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa categoria è in uso. Riprova al termine dell’anteprima."
           }
         }
       }
@@ -9251,6 +10271,12 @@
             "state" : "translated",
             "value" : "Thư mục bộ nhớ đệm không khả dụng. Các tệp khác không bị thay đổi."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cartella della cache non è disponibile. Gli altri file non sono stati toccati."
+          }
         }
       }
     },
@@ -9303,6 +10329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không đọc được danh mục bộ nhớ đệm riêng tư. Các tệp hiện có đã được giữ lại."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il catalogo privato della cache non è leggibile. I file esistenti sono stati conservati."
           }
         }
       }
@@ -9357,6 +10389,12 @@
             "state" : "translated",
             "value" : "Chọn một tệp lưu trữ từ ứng dụng Tệp hoặc ổ đĩa ngoài. Feather đọc bản gốc ngay tại vị trí hiện có; việc giải nén và ký sử dụng vùng tạm riêng tư trên thiết bị này. Bản gốc không bao giờ bị sửa đổi."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un archivio da File o da un’unità esterna. Feather legge l’originale sul posto; estrazione e firma usano un’area privata del dispositivo. La sorgente non viene mai modificata."
+          }
         }
       }
     },
@@ -9409,6 +10447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chọn hoặc nhập danh tính dùng để ký"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli o importa un’identità di firma"
           }
         }
       }
@@ -9463,6 +10507,12 @@
             "state" : "translated",
             "value" : "Tiếp tục trong Thư viện"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua nella libreria"
+          }
         }
       }
     },
@@ -9515,6 +10565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không nhập được. Hãy kiểm tra quyền truy cập tệp, đảm bảo mỗi tệp PEM không vượt quá 256 KiB và khóa khớp với một chứng chỉ localhost đáng tin cậy. Mọi danh tính có từ trước đều không thay đổi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile importare. Verifica l’accesso ai file, che ogni PEM non superi 256 KiB e che la chiave corrisponda a un certificato localhost attendibile. L’identità precedente non è cambiata."
           }
         }
       }
@@ -9569,6 +10625,12 @@
             "state" : "translated",
             "value" : "Nhập danh tính TLS cho localhost"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa identità TLS per localhost"
+          }
         }
       }
     },
@@ -9621,6 +10683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang nhập từ Tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importazione da File"
           }
         }
       }
@@ -9675,6 +10743,12 @@
             "state" : "translated",
             "value" : "Cài đặt bằng chữ ký hiện có"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa con la firma esistente"
+          }
         }
       }
     },
@@ -9727,6 +10801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mục trong thư viện không khả dụng"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elemento della libreria non disponibile"
           }
         }
       }
@@ -9781,6 +10861,12 @@
             "state" : "translated",
             "value" : "HTTPS cục bộ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS locale"
+          }
         }
       }
     },
@@ -9833,6 +10919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HTTPS cục bộ chuyển gói cho iOS qua giao diện vòng lặp của thiết bị. Cài đặt qua ghép đôi dùng bản ghi ghép đôi đã được cấp phép cho chính thiết bị của bạn. Trong cả hai trường hợp, iOS đều xác minh ứng dụng."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’HTTPS locale consegna il pacchetto a iOS tramite loopback. L’installazione abbinata usa un record di abbinamento autorizzato per il tuo dispositivo. In entrambi i casi iOS verifica l’applicazione."
           }
         }
       }
@@ -9887,6 +10979,12 @@
             "state" : "translated",
             "value" : "Danh tính HTTPS cục bộ"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identità HTTPS locale"
+          }
         }
       }
     },
@@ -9939,6 +11037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa có chữ ký nào được xác minh. Bạn có thể cài đặt mà không thay đổi ứng dụng, hoặc chủ động ký lại bằng danh tính của mình. iOS thực hiện bước xác minh cuối cùng."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna firma è stata ancora verificata. Installa senza modificare l’app oppure firmala nuovamente in modo esplicito con la tua identità. La verifica finale spetta a iOS."
           }
         }
       }
@@ -9993,6 +11097,12 @@
             "state" : "translated",
             "value" : "Thiết bị đã ghép đôi"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo abbinato"
+          }
         }
       }
     },
@@ -10045,6 +11155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lưu danh tính TLS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva identità TLS"
           }
         }
       }
@@ -10099,6 +11215,12 @@
             "state" : "translated",
             "value" : "Hãy chọn riêng chuỗi chứng chỉ (chứng chỉ lá đứng đầu) và khóa riêng PEM tương ứng. Chỉ chọn các tệp mà bạn kiểm soát. Các bản gốc chỉ được đọc, không bao giờ bị sửa đổi."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona separatamente la catena dei certificati (prima il certificato finale) e la chiave privata PEM corrispondente. Scegli solo file sotto il tuo controllo. Gli originali vengono letti, non modificati."
+          }
         }
       }
     },
@@ -10151,6 +11273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ký từ Tệp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firma da File"
           }
         }
       }
@@ -10205,6 +11333,12 @@
             "state" : "translated",
             "value" : "Đã phát hiện chữ ký"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firma rilevata"
+          }
         }
       }
     },
@@ -10257,6 +11391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đã lưu danh tính TLS vào vùng riêng tư."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identità TLS salvata in modo privato."
           }
         }
       }
@@ -10311,6 +11451,12 @@
             "state" : "translated",
             "value" : "Bạn có thể hoàn tất việc nhập mà không cần mở tùy chọn ký. Ứng dụng đã nhập nằm trong Thư viện."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’importazione può terminare senza aprire le opzioni di firma. Trovi l’app importata nella libreria."
+          }
         }
       }
     },
@@ -10363,6 +11509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không mở được tệp đã chọn."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire il file selezionato."
           }
         }
       }
@@ -10417,6 +11569,12 @@
             "state" : "translated",
             "value" : "Mục này không còn khả dụng. Không có ứng dụng nào khác được chọn."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo elemento non è più disponibile. Non è stata selezionata un’altra app."
+          }
         }
       }
     },
@@ -10469,6 +11627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hãy dùng danh tính TLS của chính bạn, hợp lệ cho localhost và đã được thiết bị này tin cậy. Bản sao riêng tư của danh tính không xuất hiện trong Tệp. Feather không bao giờ tải khóa về hoặc thay đổi cài đặt tin cậy của thiết bị. Nếu không có danh tính này, hãy dùng phương thức cài đặt qua ghép đôi đã được cấp phép."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una tua identità TLS valida per localhost, già considerata attendibile dal dispositivo. La copia privata non è visibile in File. Feather non scarica mai chiavi né modifica le impostazioni di fiducia. Senza questa identità, utilizza l’installazione abbinata autorizzata."
           }
         }
       }
@@ -33291,6 +34455,12 @@
             "state" : "translated",
             "value" : "Chọn IPA, TIPA hoặc ZIP"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un file IPA, TIPA o ZIP"
+          }
         }
       }
     },
@@ -33343,6 +34513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biểu tượng nguồn công khai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icone delle fonti pubbliche"
           }
         }
       }
@@ -33397,6 +34573,12 @@
             "state" : "translated",
             "value" : "Tổng giới hạn dung lượng đĩa cho ảnh"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite disco totale per le immagini"
+          }
         }
       }
     },
@@ -33449,6 +34631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ các bản xem trước có thể tạo lại mới được chia sẻ trong Tệp. Những biểu tượng nguồn công khai đủ điều kiện và có thể tải ẩn danh được lưu dưới dạng ảnh thu nhỏ đã làm sạch. Các ảnh mạng khác vẫn được giữ riêng tư. Thông tin xác thực, gói và lịch sử không bao giờ bị xóa ở đây."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In File vengono condivise solo le anteprime rigenerabili. Le icone idonee di fonti pubbliche ottenute in modo anonimo vengono conservate come miniature ripulite. Le altre immagini di rete restano private. Qui non vengono mai cancellati credenziali, pacchetti o cronologia."
           }
         }
       }
