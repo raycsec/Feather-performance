@@ -1,0 +1,15 @@
+{
+  "source_commit": "12b2f688fac9aef73fa46896a27ee66705bdb6a0",
+  "run": 52937898792,
+  "portable_job": 163896526992,
+  "portable": "success",
+  "ios_job": 163898491528,
+  "device_release_compile": "success",
+  "independent_native_suites": "success",
+  "archive_round_trip_step": "failed (exit 134) before packaging",
+  "failed_test": "Tests/ExternalAppTree/main.c: create() exclusive fixture assertion, after parent-grant and same-volume clone and cross-volume selector; next fixture asked to create ORIGINAL when original already exists on case-insensitive storage",
+  "observed_native_clone": "23 logical bytes cloned, zero copied, same host volume; not a real iPhone test",
+  "observed_scope": "Physical .app generation and transfer validation not exercised by this fixture failure. On a case-sensitive fixture volume the conflicting sibling continues to be independently constructed and refused; on a case-insensitive one assert same exact inode + exclusive creation denied without altering bytes.",
+  "saved_unsigned_ipa": false,
+  "simulator": "skipped after producer failure"
+}
