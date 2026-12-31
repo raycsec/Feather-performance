@@ -1,0 +1,12 @@
+{
+  "test": "self-generated only; no user material or input accepted",
+  "exactReader": "OpenSSL 3.6.5 29 Sep 2026",
+  "sourceAndOutputMACAndPairAccepted": true,
+  "certificateDERAndPublicKeyAndChainMatch": true,
+  "bothRejectDifferentCredential": true,
+  "tamperedOutputRejected": true,
+  "sourceBytesUnchanged": true,
+  "outputProfile": "PBES2 AES-256-CBC / PBKDF2-HMAC-SHA256, 200000 rounds, SHA-256 MAC",
+  "wrotePrivateKeyOrIdentityToDisk": false,
+  "profileOrDeviceAuthorizationTested": false
+}
