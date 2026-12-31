@@ -12322,6 +12322,309 @@
           }
         }
       }
+    },
+    "The selected file is not a complete CMS provisioning profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف المحدد ليس ملف تعريف تزويد كاملًا بتنسيق CMS."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný soubor není úplný zřizovací profil ve formátu CMS."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Datei ist kein vollständiges Bereitstellungsprofil im CMS-Format."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file is not a complete CMS provisioning profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo seleccionado no es un perfil de aprovisionamiento completo en formato CMS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier sélectionné n’est pas un profil d’approvisionnement complet au format CMS."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas yang dipilih bukan profil penyediaan lengkap dalam format CMS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file selezionato non è un profilo di provisioning completo in formato CMS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したファイルは完全な CMS 形式のプロビジョニングプロファイルではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 파일은 완전한 CMS 형식의 프로비저닝 프로파일이 아닙니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinktas failas nėra visas CMS formato parengimo profilis."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany plik nie jest kompletnym profilem aprowizacji w formacie CMS."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный файл не является полным профилем подготовки в формате CMS."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen dosya CMS biçiminde eksiksiz bir hazırlama profili değil."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã chọn không phải là hồ sơ cấp phép đầy đủ ở định dạng CMS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选文件不是完整的 CMS 格式描述文件。"
+          }
+        }
+      }
+    },
+    "The provisioning profile’s signed contents are not a readable property-list dictionary.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحتوى الموقّع لملف تعريف التزويد ليس قاموس قائمة خصائص يمكن قراءته."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepsaný obsah zřizovacího profilu nelze přečíst jako slovník seznamu vlastností."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der signierte Inhalt des Bereitstellungsprofils lässt sich nicht als Property-List-Dictionary lesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provisioning profile’s signed contents are not a readable property-list dictionary."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenido firmado del perfil de aprovisionamiento no se puede leer como un diccionario de lista de propiedades."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le contenu signé du profil d’approvisionnement ne peut pas être lu comme un dictionnaire de liste de propriétés."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konten bertanda tangan dalam profil penyediaan tidak dapat dibaca sebagai kamus daftar properti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contenuto firmato del profilo di provisioning non è leggibile come dizionario di una lista di proprietà."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロビジョニングプロファイルの署名対象の内容を、プロパティリストの辞書として読み取れません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로비저닝 프로파일의 서명된 내용을 속성 목록 딕셔너리로 읽을 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašyto parengimo profilio turinio nepavyko perskaityti kaip savybių sąrašo žodyno."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisanej zawartości profilu aprowizacji nie można odczytać jako słownika listy właściwości."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписанное содержимое профиля подготовки не удалось прочитать как словарь списка свойств."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlama profilinin imzalı içeriği bir özellik listesi sözlüğü olarak okunamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc nội dung đã ký của hồ sơ cấp phép dưới dạng từ điển trong danh sách thuộc tính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "描述文件中受签名保护的内容不是可读取的属性列表字典。"
+          }
+        }
+      }
+    },
+    "A required provisioning profile field is missing or has an unsupported value.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحد الحقول المطلوبة في ملف تعريف التزويد مفقود أو يحتوي على قيمة غير مدعومة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve zřizovacím profilu chybí povinné pole nebo obsahuje nepodporovanou hodnotu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Pflichtfeld des Bereitstellungsprofils fehlt oder enthält einen nicht unterstützten Wert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A required provisioning profile field is missing or has an unsupported value."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta un campo obligatorio del perfil de aprovisionamiento o su valor no es compatible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un champ obligatoire du profil d’approvisionnement est absent ou sa valeur n’est pas prise en charge."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salah satu kolom wajib dalam profil penyediaan tidak ada atau nilainya tidak didukung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel profilo di provisioning manca un campo obbligatorio oppure il suo valore non è supportato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロビジョニングプロファイルの必須項目がないか、その値がサポートされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로비저닝 프로파일에 필수 필드가 없거나 해당 값이 지원되지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parengimo profilyje trūksta privalomo lauko arba jo reikšmė nepalaikoma."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W profilu aprowizacji brakuje wymaganego pola lub jego wartość nie jest obsługiwana."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В профиле подготовки отсутствует обязательное поле или его значение не поддерживается."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlama profilinde zorunlu bir alan eksik veya bu alanın değeri desteklenmiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hồ sơ cấp phép thiếu trường bắt buộc hoặc trường này có giá trị không được hỗ trợ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "描述文件缺少必需字段，或该字段的值不受支持。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
