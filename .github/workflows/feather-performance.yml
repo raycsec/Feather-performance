@@ -131,21 +131,6 @@ jobs:
           case "$sdk" in 26.2|26.2.*) ;; *) exit 1 ;; esac
           xcrun swift --version
           git submodule status --recursive
-      - name: Compile the optional original iPhone validation fixture (not a device run)
-        shell: bash
-        run: |
-          python3 -B Tests/DeviceAcceptance/make_corpus.py "$RUNNER_TEMP/feather-device-smoke.ipa" --workload mixed
-          python3 -B - "$RUNNER_TEMP/feather-device-smoke.ipa" <<'PYCODE'
-          import hashlib,json,plistlib,sys,zipfile
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              root="Payload/FeatherBenchData.app/"
-              assert z.testzip() is None and plistlib.loads(z.read(root+"Info.plist"))["CFBundleIdentifier"]=="com.raysec.fixture.featherbench"
-              meta=json.loads(z.read(root+"FixtureManifest.json"))
-              assert not meta["hostOnly"] and meta["logicalResourceBytes"]==8<<20
-              for r in meta["resources"]:
-                  data=z.read(root+"FixtureAssets/"+r["name"])
-                  assert (len(data),hashlib.sha256(data).hexdigest())==(r["bytes"],r["sha256"])
-          PYCODE
       - name: Resolve project lockfile
         id: resolve
         run: |
@@ -211,6 +196,22 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
+
+      - name: Compile the optional original iPhone validation fixture (not a device run)
+        shell: bash
+        run: |
+          python3 -B Tests/DeviceAcceptance/make_corpus.py "$RUNNER_TEMP/feather-device-smoke.ipa" --workload mixed
+          python3 -B - "$RUNNER_TEMP/feather-device-smoke.ipa" <<'PYCODE'
+          import hashlib,json,plistlib,sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              root="Payload/FeatherBenchData.app/"
+              assert z.testzip() is None and plistlib.loads(z.read(root+"Info.plist"))["CFBundleIdentifier"]=="com.raysec.fixture.featherbench"
+              meta=json.loads(z.read(root+"FixtureManifest.json"))
+              assert not meta["hostOnly"] and meta["logicalResourceBytes"]==8<<20
+              for r in meta["resources"]:
+                  data=z.read(root+"FixtureAssets/"+r["name"])
+                  assert (len(data),hashlib.sha256(data).hexdigest())==(r["bytes"],r["sha256"])
+          PYCODE
 
   simulator:
     # Device artifacts do not depend on availability of an Apple Silicon simulator slot.

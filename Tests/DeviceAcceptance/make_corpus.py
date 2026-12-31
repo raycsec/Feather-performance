@@ -19,7 +19,7 @@ def generate(output,preset,workload,host_only,allow_large):
         else:
             sdk=subprocess.check_output(['xcrun','--sdk','iphoneos','--show-sdk-path'],text=True).strip()
             subprocess.run(['xcrun','--sdk','iphoneos','clang','-target','arm64-apple-ios16.0','-isysroot',sdk,'-fobjc-arc','-O2','-Wno-deprecated-declarations','-framework','UIKit','-framework','Foundation',str(P(__file__).with_name('probe.m')),'-o',binary],check=True)
-            subprocess.run(['xcrun','lipo','-verify_arch','arm64',str(binary)],check=True)
+            subprocess.run(['xcrun','lipo',str(binary),'-verify_arch','arm64'],check=True)
         info={'CFBundlePackageType':'APPL','CFBundleExecutable':'Probe','CFBundleIdentifier':'com.raysec.fixture.featherbench','CFBundleVersion':'1','CFBundleShortVersionString':'1.0','CFBundleName':'FeatherBenchData','CFBundleDisplayName':'Feather Bench Data','MinimumOSVersion':'16.0','LSRequiresIPhoneOS':True,'UIDeviceFamily':[1,2],'UILaunchScreen':{}}
         with zipfile.ZipFile(out,'x',allowZip64=True) as z:
             z.writestr(write_info('Info.plist'),plistlib.dumps(info));z.writestr(write_info('Probe',0o755),binary.read_bytes())

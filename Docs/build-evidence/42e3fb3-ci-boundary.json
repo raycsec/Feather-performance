@@ -1,0 +1,14 @@
+{
+  "source_commit": "42e3fb32a3a8e27e18336d3a34bd6faf06073b4d",
+  "run_url": "https://github.com/raycsec/Feather-performance/actions/runs/52931882628",
+  "portable_job": 163876485168,
+  "portable": "success",
+  "ios_job": 163878068352,
+  "ios": "failure",
+  "native_macos_suites": "success",
+  "fixture_compile": "clang completed; lipo then treated the binary pathname as an architecture flag after -verify_arch",
+  "feather_device_build": "skipped after earlier fixture gate; no device IPA",
+  "simulator": "skipped",
+  "p2_release_picker": "skipped",
+  "fix": "xcrun lipo <input file> -verify_arch arm64, retain the real mandatory fixture check after the independent verified product steps"
+}

@@ -7,7 +7,7 @@
 - 资源宽裕时大成员导出采用有界分片/有序组装，和复杂包 staged 解包共享 1–6 路 FIFO；普通直接 ZIP→CAS、系统下载和安装服务不是同一套工作线程。活跃内存、温度、吞吐与存储权衡见 [平台内存策略](Docs/Memory.md)。
 - [后台矩阵](Docs/BACKGROUND_EXECUTION.md)：系统下载完成先保存受保护收据；前台或获准的后台处理只消费可验证的已授权项，停止后保留可明确恢复的来源。签名精确 generation/已提交产物可找回，系统模糊结果不会触发二次签名或重装。
 - 删除 Release 捐助卡、远程赞助图和应用源 Patreon 推广按钮，以及“添加源”页会自动读取 15 个外部网址的内置推荐；保留合法署名、许可证及用户添加的源。进一步公开可安全清理的匿名来源缩略图，不公开鉴权 URL/恢复凭据。新功能 5 张表与主目录 204 个功能键共 577 项，已齐 15 个非英语种（含简中）的 8,655 格译文，原有英文为源语；不冒称所有历史上游文案都已翻译或完成母语/RTL 真机验收。
-- [P2 正式候选 42e3fb3 的 CI](https://github.com/raycsec/Feather-performance/actions/runs/52931882628) 与身份版构建独立；本地基准不代表新设备包已成功编译、也不替代 A19 Pro 真机验收；历史身份迁移与旧性能包证据见下。
+- [P2 正式候选 42e3fb3 的 CI](https://github.com/raycsec/Feather-performance/actions/runs/52931882628) 与身份版构建独立。首轮 Ubuntu 和独立 macOS native 门成功，测试小 app 的 lipo 参数次序错误使 Feather 正式编译被跳过，无 P2 IPA；[实际失败边界](Docs/build-evidence/42e3fb3-ci-boundary.json)。修正测试命令后仅以新候选结果为准。本地基准不代表新设备包已成功编译、也不替代 A19 Pro 真机验收；历史身份迁移与旧性能包证据见下。
 
 ## Raysec 包名迁移（已单独交付，非 P2 产物）
 
