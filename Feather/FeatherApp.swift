@@ -14,6 +14,9 @@ import OSLog
 @MainActor struct FeatherApp: App {
 	@State private var incomingFolder: ExternalFolderOpen?
 	@State private var launchFile: LaunchFileLease?
+	// Only an unaccepted link preview, in memory. No OS task or network request
+	// exists until its own alert is confirmed after an authoritative store opened.
+	@State private var packageLinkOffer: URL?
 	@State private var folderLease: LaunchFileLease?
 	@State private var reselectNotice = false
 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -63,6 +66,21 @@ import OSLog
 				} else if case .unavailable = phase, launchFile != nil {
 					launchFile = nil; reselectNotice = true
 				}
+				if case .unavailable = phase, packageLinkOffer != nil {
+					packageLinkOffer = nil; reselectNotice = true
+				}
+			}
+			.alert(.localized("Import from URL"), isPresented: Binding(get:{ library.ready && packageLinkOffer != nil },set:{ if !$0 { packageLinkOffer=nil } }),
+				   presenting:packageLinkOffer) { address in
+				Button(.localized("Cancel"), role:.cancel) { packageLinkOffer=nil }
+				Button(.localized("OK")) {
+					packageLinkOffer=nil
+					guard library.ready else { reselectNotice=true; return }
+					_ = DownloadManager.shared.startDownload(from:address,id:"FeatherManualDownload_\(UUID().uuidString)")
+				}
+			} message: { address in
+				// Reflected signed query strings and full URLs do not belong on screen.
+				Text(verbatim:address.host ?? "")
 			}
 			.alert(NSLocalizedString("Library unavailable",tableName:"StoreStartup",comment:""),
 				isPresented: Binding(get:{ library.ready && reselectNotice },set:{ if !$0 { reselectNotice = false } })) {
@@ -75,16 +93,19 @@ import OSLog
 
 	private func _receiveOpenURL(_ url: URL) {
 		if library.ready { _handleURL(url); return }
-		// Preserve a single explicit, normal cold-launch Files open in memory.
-		// Do not queue credentials, URL actions or work offered after a real failure.
+		// Preserve one cold-launch Files open OR user-facing download confirmation in memory.
+		// Do not replay actions: a link cannot start any work without fresh foreground consent.
 		// No file is copied and no action is taken while the store is unavailable.
 		switch library.gate.phase {
 		case .closed, .opening:
 			let ext = url.pathExtension.lowercased()
-			if launchFile == nil, url.isFileURL, (url.host?.isEmpty != false || url.host == "localhost"),
+			if launchFile == nil, packageLinkOffer == nil, url.isFileURL, (url.host?.isEmpty != false || url.host == "localhost"),
 				url.user == nil, url.password == nil, ["app","ipa","tipa","zip"].contains(ext),
 				url.query == nil, url.fragment == nil {
 				launchFile = LaunchFileLease(url); return
+			}
+			if launchFile == nil, packageLinkOffer == nil, let permitted = try? PackageDownloadAddress.external(url) {
+				packageLinkOffer = permitted; return
 			}
 		default: break
 		}
@@ -93,7 +114,7 @@ import OSLog
 
 	private func _handleURL(_ url: URL, lease: LaunchFileLease? = nil) {
 		guard library.ready else { return }
-		if url.scheme == "feather" {
+		if url.scheme?.lowercased() == "feather" {
 			if url.host == "import-certificate" {
 				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
 					message: issueText("For your privacy, select the certificate and profile in Settings → Certificates → New Certificate. Do not put keys or passwords in URLs."))
@@ -112,23 +133,19 @@ import OSLog
 				FR.exportCertificateAndOpenUrl(using: callbackTemplate)
 			}
 			/// feather://source/<url>
-			if let fullPath = url.validatedScheme(after: "/source/") {
+			if url.host?.lowercased() == "source", let fullPath = url.validatedScheme(after: "/source/") {
 				FR.handleSource(fullPath) { }
 			}
-			/// feather://install/<url.ipa>
-			if
-				let fullPath = url.validatedScheme(after: "/install/"),
-				let downloadURL = URL(string: fullPath)
-			{
-				UIAlertController.showAlertWithCancel(
-					title: .localized("Install"),
-					message: .localized("Do you want to download and install this file?") + "\n\n\(downloadURL)",
-					actions: [
-						UIAlertAction(title: .localized("Install"), style: .default) { _ in
-							_ = DownloadManager.shared.startDownload(from: downloadURL)
-						}
-					]
-				)
+			if url.host?.lowercased() == "install" {
+				do {
+					let offer=try PackageDownloadAddress.external(url)
+					if packageLinkOffer == nil { packageLinkOffer=offer }
+				} catch {
+					let message = (error as? PackageDownloadAddress.InputError) == .releasePage
+						? issueText("Paste a direct HTTP or HTTPS download link. A release page is not an app package.")
+						: issueText("Enter a valid HTTP or HTTPS download address.")
+					UIAlertController.showAlertWithOk(title:.localized("Import from URL"),message:message)
+				}
 			}
         } else if let request = ExternalFolderOpen(url) {
             // Don't replace an already-open review or start an import/sign/install.

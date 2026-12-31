@@ -249,14 +249,19 @@ struct LibraryView: View {
 			.alert(.localized("Import from URL"), isPresented: $_isDownloadingPresenting) {
 				TextField(.localized("URL"), text: $_alertDownloadString)
 					.textInputAutocapitalization(.never)
+					.autocorrectionDisabled()
+					.keyboardType(.URL)
 				Button(.localized("Cancel"), role: .cancel) {
 					_alertDownloadString = ""
 				}
 				Button(.localized("OK")) {
-					if let url = URL(string: _alertDownloadString) {
-						_ = downloadManager.startDownload(from: url, id: "FeatherManualDownload_\(UUID().uuidString)")
-					}
+					guard let url = try? PackageDownloadAddress.manual(_alertDownloadString) else { return }
+					_alertDownloadString = ""
+					_ = downloadManager.startDownload(from: url, id: "FeatherManualDownload_\(UUID().uuidString)")
 				}
+				.disabled((try? PackageDownloadAddress.manual(_alertDownloadString)) == nil)
+			} message: {
+				Text(verbatim:issueText("Paste a direct HTTP or HTTPS download link. A release page is not an app package."))
 			}
 			.alert(.localized("Library item unavailable"), isPresented: $_routeError) {
 				Button(.localized("OK"), role: .cancel) {}

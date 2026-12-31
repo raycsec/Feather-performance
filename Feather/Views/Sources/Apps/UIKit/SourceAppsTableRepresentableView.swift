@@ -310,7 +310,7 @@ extension SourceAppsTableRepresentableView { class Coordinator: NSObject, UITabl
 					if let url {
 						_ = DownloadManager.shared.startDownload(
 							from: url,
-							id: entry.app.currentUniqueId,
+							id: PackageDownloadAddress.sourceRowKey(current: entry.app.currentUniqueId, selectedID: version?.id, currentID: entry.app.currentAppVersion?.id, selectedURL: url, currentURL: entry.app.currentDownloadUrl),
 							sourceProvenance: SourceAppProvenance(
 								sourceURL: entry.sourceURL,
 								repository: entry.source,

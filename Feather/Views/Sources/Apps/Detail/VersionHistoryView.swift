@@ -33,7 +33,7 @@ struct VersionHistoryView: View {
 							Button {
 								_ = DownloadManager.shared.startDownload(
 									from: downloadURL,
-									id: app.currentUniqueId,
+									id: PackageDownloadAddress.sourceRowKey(current: app.currentUniqueId, selectedID: version.id, currentID: app.currentAppVersion?.id, selectedURL: downloadURL, currentURL: app.currentDownloadUrl),
 									sourceProvenance: SourceAppProvenance(
 										sourceURL: sourceURL,
 										repository: source,

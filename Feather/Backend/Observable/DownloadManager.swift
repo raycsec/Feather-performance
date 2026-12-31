@@ -160,7 +160,7 @@ final class DownloadManager: NSObject, ObservableObject {
     }
     func startDownload(from url: URL, id: String = UUID().uuidString, sourceProvenance: SourceAppProvenance? = nil) -> Download {
         let rowKey=Self.digest(id)
-        if let d=downloads.first(where:{$0.rowKey==rowKey || ($0.url==url && $0.sourceProvenance==sourceProvenance)}) { return d }
+        if let d=downloads.first(where:{$0.url==url && ($0.rowKey==rowKey || $0.sourceProvenance==sourceProvenance)}) { return d }
         let dl=Download(id:id,url:url,sourceProvenance:sourceProvenance)
         let task=systemSession.downloadTask(with:url)
         let key=InboxIdentity(jobID:dl.jobID,rowKey:rowKey,manual:id.hasPrefix("FeatherManualDownload_"),source:Self.sourceHint(sourceProvenance))
