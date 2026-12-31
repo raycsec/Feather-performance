@@ -69,6 +69,18 @@
             "state" : "translated",
             "value" : "Versi di perpustakaan tidak tersedia atau datanya tidak konsisten. Impor ulang paket asli."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja w bibliotece jest niedostępna lub niespójna. Zaimportuj ponownie oryginalny pakiet."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verze v knihovně není dostupná nebo její údaje nejsou konzistentní. Importujte znovu původní balíček."
+          }
         }
       }
     },
@@ -139,6 +151,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Folder Payload dalam paket harus berisi tepat satu aplikasi yang dapat dibaca."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W katalogu Payload musi być dokładnie jedna aplikacja możliwa do odczytania."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Složka Payload v balíčku musí obsahovat právě jednu čitelnou aplikaci."
           }
         }
       }
@@ -211,6 +235,18 @@
             "state" : "translated",
             "value" : "Isi Paket"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawartość pakietu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsah balíčku"
+          }
         }
       }
     },
@@ -281,6 +317,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objek bersama yang telah diekstrak"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Współdzielone rozpakowane obiekty"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílené rozbalené objekty"
           }
         }
       }
@@ -353,6 +401,18 @@
             "state" : "translated",
             "value" : "Gunakan Ekspor untuk membuat IPA. Perpustakaan tidak menyimpan salinan arsip paket."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj eksportu, aby utworzyć IPA. Biblioteka nie przechowuje drugiej kopii archiwum pakietu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soubor IPA vytvoříte pomocí exportu. Knihovna neuchovává další kopii archivu balíčku."
+          }
         }
       }
     },
@@ -423,6 +483,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka di Finder"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz w Finderze"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít ve Finderu"
           }
         }
       }
@@ -495,6 +567,18 @@
             "state" : "translated",
             "value" : "Sebelumnya"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstecz"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Předchozí"
+          }
         }
       }
     },
@@ -565,6 +649,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halaman"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strona"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stránka"
           }
         }
       }
@@ -637,6 +733,18 @@
             "state" : "translated",
             "value" : "Berikutnya"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalej"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další"
+          }
         }
       }
     },
@@ -707,6 +815,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nama dan ukuran file dibaca satu halaman setiap kali. Isi file hanya dibuka jika diminta."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytuje jedną stronę nazw i rozmiarów plików. Zawartość jest otwierana tylko na żądanie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítají se názvy a velikosti souborů, vždy po jedné stránce. Samotný obsah se otevírá jen na vyžádání."
           }
         }
       }
@@ -779,6 +899,18 @@
             "state" : "translated",
             "value" : "Byte"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajty"
+          }
         }
       }
     },
@@ -849,6 +981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mode"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uprawnienia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Režim"
           }
         }
       }
@@ -921,6 +1065,18 @@
             "state" : "translated",
             "value" : "Terakhir diubah"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmodyfikowano"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změněno"
+          }
         }
       }
     },
@@ -991,6 +1147,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tujuan tautan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel dowiązania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cíl odkazu"
           }
         }
       }
@@ -1063,6 +1231,18 @@
             "state" : "translated",
             "value" : "Verifikasi dan periksa file kecil"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź i obejrzyj mały plik"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřit a prohlédnout malý soubor"
+          }
         }
       }
     },
@@ -1133,6 +1313,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hanya file ini yang dibaca dan diverifikasi. Tautan tidak diikuti dan kode di dalam bundel tidak dijalankan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytuje i weryfikuje tylko ten plik. Nie podąża za dowiązaniami i nie wykonuje kodu pakietu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přečte a ověří pouze tento soubor. Nenásleduje odkazy ani nespouští kód z balíčku."
           }
         }
       }
@@ -1205,6 +1397,18 @@
             "state" : "translated",
             "value" : "Detail Item"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegóły elementu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podrobnosti o položce"
+          }
         }
       }
     },
@@ -1276,6 +1480,18 @@
             "state" : "translated",
             "value" : "Lanjutkan penginstalan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj instalację"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovat v instalaci"
+          }
         }
       }
     },
@@ -1346,6 +1562,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impor gagal. Buka kunci perangkat, lalu periksa sertifikat, profil, dan kata sandi yang dipilih."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import nie powiódł się. Odblokuj urządzenie i sprawdź wybrany certyfikat, profil oraz hasło."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import se nezdařil. Odemkněte zařízení a zkontrolujte vybraný certifikát, profil a heslo."
           }
         }
       }
@@ -1513,6 +1741,18 @@
             "state" : "translated",
             "value" : "Sebagian kredensial lama tidak dapat dipindahkan. Buka kunci perangkat, lalu buka kembali Feather. Jika ada konflik, data asli dipertahankan dan tidak ditimpa."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się przenieść części starszych danych uwierzytelniających. Odblokuj urządzenie i ponownie otwórz Feather. W razie konfliktu oryginały są zachowywane bez nadpisywania."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Některé starší přihlašovací údaje se nepodařilo přesunout. Odemkněte zařízení a znovu otevřete Feather. Při kolizi se původní údaje zachovají a nepřepíšou se."
+          }
         }
       }
     },
@@ -1583,6 +1823,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dokumen perpustakaan tersedia di app File. Kredensial yang diimpor disimpan secara privat di perangkat ini."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumenty biblioteki są dostępne w aplikacji Pliki. Zaimportowane dane uwierzytelniające są przechowywane prywatnie na tym urządzeniu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumenty knihovny jsou dostupné v aplikaci Soubory. Importované přihlašovací údaje se uchovávají soukromě v tomto zařízení."
           }
         }
       }
@@ -1655,6 +1907,18 @@
             "state" : "translated",
             "value" : "%@ byte telah diverifikasi."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowano bajtów: %@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřený počet bajtů: %@."
+          }
         }
       }
     },
@@ -1725,6 +1989,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penurunan alokasi ruang kumpulan objek yang terukur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaobserwowany spadek miejsca zajętego przez pulę obiektów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naměřený pokles prostoru přiděleného úložišti objektů"
           }
         }
       }
@@ -1797,6 +2073,18 @@
             "state" : "translated",
             "value" : "Titik pemulihan untuk impor yang terputus"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punkt kontrolny przerwanego importu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrolní bod přerušeného importu"
+          }
         }
       }
     },
@@ -1867,6 +2155,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinjau titik pemulihan untuk mencoba lagi"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj punkt kontrolny wznowienia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat kontrolní bod pro opakování"
           }
         }
       }
@@ -1939,6 +2239,18 @@
             "state" : "translated",
             "value" : "Ukuran logis yang dicakup titik pemulihan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logiczny zakres punktu kontrolnego"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logická velikost dat pokrytých kontrolním bodem"
+          }
         }
       }
     },
@@ -2009,6 +2321,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satu titik pemulihan privat dapat menyimpan data entri yang sudah diverifikasi untuk mengulangi impor dengan file asli yang sama. Referensi bukanlah salinan tambahan dari isi paket. Saat pemeliharaan, titik pemulihan otomatis kedaluwarsa jika usianya lebih dari 24 jam atau ruang disk hampir habis. Membuangnya tidak akan menghapus versi apa pun dari perpustakaan dan mungkin tidak membebaskan satu blok disk pun."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatny punkt kontrolny może zachować zweryfikowane dane elementów do ponowienia z tym samym oryginałem. Odwołania nie są kolejną kopią danych. Podczas konserwacji punkt wygasa automatycznie, jeśli ma ponad 24 godziny lub brakuje miejsca. Jego odrzucenie nie usuwa wersji z biblioteki i może nie zwolnić żadnych bloków dysku."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden soukromý kontrolní bod může uchovat ověřená data položek archivu pro další pokus se stejným původním souborem. Odkazy nepředstavují další kopii obsahu. Při údržbě kontrolní bod automaticky zanikne, pokud je starší než 24 hodin nebo pokud na disku dochází místo. Jeho zahozením se z knihovny neodstraní žádná verze a nemusí se uvolnit ani jeden diskový blok."
           }
         }
       }
@@ -2081,6 +2405,18 @@
             "state" : "translated",
             "value" : "Buang hanya titik pemulihan yang telah ditinjau? Titik ini dapat mempercepat percobaan berikutnya dengan file asli yang sama. Ukuran logis yang dicakupnya bukan jaminan besarnya ruang yang bisa diperoleh kembali."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odrzucić tylko sprawdzony punkt kontrolny? Może on przyspieszyć ponowienie z tym samym plikiem. Jego zakres logiczny nie gwarantuje odzyskania takiej ilości miejsca."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahodit pouze zkontrolovaný kontrolní bod? Může urychlit další pokus se stejným původním souborem. Nelze zaručit, že se uvolní místo odpovídající logické velikosti pokrytých dat."
+          }
         }
       }
     },
@@ -2151,6 +2487,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tidak ada titik pemulihan untuk mencoba lagi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak punktu kontrolnego do ponowienia."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro další pokus není k dispozici žádný kontrolní bod."
           }
         }
       }
@@ -2223,6 +2571,18 @@
             "state" : "translated",
             "value" : "Buka versi yang dipertahankan di File"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz zachowaną wersję w aplikacji Pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít zachovanou verzi v Souborech"
+          }
         }
       }
     },
@@ -2293,6 +2653,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Folder ini tidak dapat dibuka di app File."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się otworzyć tego folderu w aplikacji Pliki."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuto složku se v Souborech nepodařilo otevřít."
           }
         }
       }
@@ -2365,6 +2737,18 @@
             "state" : "translated",
             "value" : "Hasil ekspor yang disimpan adalah dokumen Anda di File → Feather → Archives. Dokumen tersebut tidak dihapus secara otomatis."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisane eksporty to Twoje dokumenty w Pliki → Feather → Archives. Nie są automatycznie usuwane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené exporty jsou vaše dokumenty v umístění Soubory → Feather → Archives. Automaticky se nemažou."
+          }
         }
       }
     },
@@ -2435,6 +2819,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache gambar dan jaringan privat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatne pamięci podręczne obrazów i sieci"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromé mezipaměti obrázků a sítě"
           }
         }
       }
@@ -2507,6 +2903,18 @@
             "state" : "translated",
             "value" : "Cache gambar privat (menurut penyedia)"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatna pamięć obrazów (według dostawcy)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromá mezipaměť obrázků (údaj poskytovatele)"
+          }
         }
       }
     },
@@ -2577,6 +2985,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Batas ruang disk untuk cache gambar privat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit miejsca na prywatne obrazy"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit místa na disku pro soukromou mezipaměť obrázků"
           }
         }
       }
@@ -2649,6 +3069,18 @@
             "state" : "translated",
             "value" : "Tinjau pembersihan cache gambar"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj czyszczenie pamięci obrazów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat čištění mezipaměti obrázků"
+          }
         }
       }
     },
@@ -2719,6 +3151,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penggunaan disk HTTP bersama (menurut sistem)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce wspólnej pamięci HTTP (według systemu)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo na disku využité sdílenou mezipamětí HTTP (údaj systému)"
           }
         }
       }
@@ -2791,6 +3235,18 @@
             "state" : "translated",
             "value" : "Kapasitas cache HTTP"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pojemność pamięci HTTP"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapacita mezipaměti HTTP"
+          }
         }
       }
     },
@@ -2861,6 +3317,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinjau pembersihan cache respons HTTP"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj czyszczenie pamięci odpowiedzi HTTP"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat čištění mezipaměti odpovědí HTTP"
           }
         }
       }
@@ -2933,6 +3401,18 @@
             "state" : "translated",
             "value" : "Respons yang dikelola penyedia ini mungkin berisi URL privat. Tidak ada entri yang ditampilkan atau disalin ke File. Mengosongkan salah satu cache tidak akan menghapus cookie, kredensial, atau unduhan pengguna."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedzi zarządzane przez dostawcę mogą zawierać prywatne adresy URL. Żadne wpisy nie są pokazywane ani kopiowane do aplikacji Pliki. Wyczyszczenie dowolnej z tych pamięci nie usuwa plików cookie, danych uwierzytelniających ani plików pobranych przez użytkownika."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto odpovědi spravuje poskytovatel a mohou obsahovat soukromé adresy URL. Žádné položky se nezobrazují ani nekopírují do Souborů. Vymazáním kterékoli mezipaměti se nikdy neodstraní soubory cookie, přihlašovací údaje ani soubory stažené uživatelem."
+          }
         }
       }
     },
@@ -3003,6 +3483,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruang kerja sementara"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tymczasowe obszary robocze"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dočasné pracovní prostory"
           }
         }
       }
@@ -3075,6 +3567,18 @@
             "state" : "translated",
             "value" : "Perkiraan alokasi yang melewati masa simpan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szacowane zajęte miejsce po okresie przechowywania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odhad přiděleného místa po uplynutí lhůty"
+          }
         }
       }
     },
@@ -3145,6 +3649,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinjau pembersihan ruang kerja lama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj czyszczenie nieaktualnych obszarów roboczych"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat čištění starých pracovních prostorů"
           }
         }
       }
@@ -3217,6 +3733,18 @@
             "state" : "translated",
             "value" : "Hanya ruang kerja privat lama yang dikenali yang dipertimbangkan. Ruang yang masih dipinjam, pekerjaan terbaru, dan kotak masuk unduhan privat dikecualikan. IPA sementara yang dibagikan akan kedaluwarsa setelah masa pinjam terakhir berakhir atau saat pembersihan pada peluncuran baru app berikutnya."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozpatrywane są tylko stare, rozpoznane prywatne obszary robocze. Aktywne rezerwacje, ostatnie zadania i prywatna skrzynka pobrań są wykluczone. Wspólne tymczasowe IPA wygasają po zwolnieniu ostatniej rezerwacji lub podczas późniejszego czyszczenia przy uruchamianiu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V úvahu připadají pouze staré rozpoznané soukromé pracovní prostory. Prostory s platnou zápůjčkou, nedávná práce a soukromá schránka pro stažené soubory jsou vyloučeny. Platnost dočasně sdílených souborů IPA vyprší po skončení poslední zápůjčky nebo při pozdější kontrole při novém spuštění aplikace."
+          }
         }
       }
     },
@@ -3287,6 +3815,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objek perpustakaan tanpa referensi"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obiekty biblioteki bez odwołań"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekty knihovny bez odkazů"
           }
         }
       }
@@ -3359,6 +3899,18 @@
             "state" : "translated",
             "value" : "Verifikasi kandidat objek tanpa referensi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikuj potencjalnie osierocone obiekty"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřit možné osiřelé objekty"
+          }
         }
       }
     },
@@ -3429,6 +3981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tindakan ini secara khusus memeriksa manifes privat dan kepemilikan objek. Hanya objek yang terverifikasi tidak dirujuk oleh versi mana pun yang dapat dihapus. Pembersihan berhenti jika perpustakaan rusak atau ada transaksi yang belum selesai."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzane są prywatne manifesty i przynależność obiektów. Można usunąć tylko zweryfikowane obiekty, do których nie odwołuje się żadna wersja. Uszkodzenie biblioteki lub niedokończona transakcja zatrzymuje czyszczenie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výslovně se zkontrolují soukromé manifesty a vlastnictví objektů. Odstranit lze jen objekty, u kterých se ověřilo, že na ně neodkazuje žádná verze. Poškozená knihovna nebo nedokončená transakce čištění zastaví."
           }
         }
       }
@@ -3501,6 +4065,18 @@
             "state" : "translated",
             "value" : "Hasil pengukuran setelah pembersihan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaobserwowano po czyszczeniu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naměřeno po vyčištění"
+          }
         }
       }
     },
@@ -3571,6 +4147,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penurunan penggunaan ruang kategori"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spadek użycia miejsca w kategorii"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokles využitého místa v kategorii"
           }
         }
       }
@@ -3643,6 +4231,18 @@
             "state" : "translated",
             "value" : "Penyedia dapat mengeluarkan data dari cache secara asinkron. Hasil pengukuran ini dapat berbeda dari perkiraan maupun ruang yang benar-benar dihemat di seluruh perangkat."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostawcy mogą zwalniać dane asynchronicznie. Pomiary mogą różnić się od szacunków i rzeczywistej oszczędności miejsca na całym urządzeniu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poskytovatelé mohou data z mezipaměti uvolňovat asynchronně. Naměřené hodnoty se mohou lišit od odhadu i od skutečné úspory místa v celém zařízení."
+          }
         }
       }
     },
@@ -3713,6 +4313,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tindakan penyimpanan yang aman"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpieczne operacje na pamięci"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpečné operace s úložištěm"
           }
         }
       }
@@ -3785,6 +4397,18 @@
             "state" : "translated",
             "value" : "Kosongkan kategori ini saja?"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyczyścić tylko tę kategorię?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyčistit jen tuto kategorii?"
+          }
         }
       }
     },
@@ -3855,6 +4479,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konfirmasi pembersihan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potwierdź czyszczenie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potvrdit čištění"
           }
         }
       }
@@ -3927,6 +4563,18 @@
             "state" : "translated",
             "value" : "Perkiraan penggunaan ruang yang memenuhi syarat untuk dibersihkan:"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szacowane użycie kwalifikujące się do czyszczenia:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odhad využitého místa připadajícího v úvahu pro čištění:"
+          }
         }
       }
     },
@@ -3997,6 +4645,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tidak ada item dalam kategori ini yang memenuhi syarat saat diperiksa."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W chwili sprawdzania w tej kategorii nie było nic do wyczyszczenia."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V době kontroly nebylo v této kategorii co vyčistit."
           }
         }
       }
@@ -4069,6 +4729,18 @@
             "state" : "translated",
             "value" : "Pembersihan tidak diizinkan. Penyimpanan mungkin sedang digunakan, tidak tersedia, atau rusak."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie zezwolono na czyszczenie. Pamięć może być zajęta, niedostępna lub uszkodzona."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čištění nebylo povoleno. Úložiště je možná zaneprázdněné, nedostupné nebo poškozené."
+          }
         }
       }
     },
@@ -4139,6 +4811,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pembersihan selesai. Hanya perubahan yang terukur yang ditampilkan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czyszczenie zakończone. Pokazano tylko zmierzone zmiany."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čištění bylo dokončeno. Zobrazeny jsou jen naměřené změny."
           }
         }
       }
@@ -4211,6 +4895,18 @@
             "state" : "translated",
             "value" : "Hanya versi yang tercatat di basis data dan berada dalam folder Signed atau Unsigned milik app ini yang dapat diadopsi. Tanda tangan yang sudah ada dan isi file tidak diubah."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieść można tylko wersje zarejestrowane w bazie danych, znajdujące się w folderze aplikacji podpisanych lub niepodpisanych. Dotychczasowe podpisy i zawartość plików nie ulegają zmianie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Převzít lze jen verze evidované v databázi, které jsou ve složce Signed nebo Unsigned této aplikace. Stávající podpisy ani obsah souborů se nemění."
+          }
         }
       }
     },
@@ -4281,6 +4977,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi lama tidak memiliki bukti kepemilikan privat untuk foldernya di File. Feather tidak dapat memastikan bahwa file yang dapat diedit dari luar ini aman untuk dihapus. File tersebut tetap ada di File setelah migrasi; ruang yang dapat diperoleh kembali secara otomatis adalah nol."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze wersje nie mają prywatnego potwierdzenia własności folderu w aplikacji Pliki. Feather nie może zagwarantować, że te pliki edytowalne z zewnątrz można bezpiecznie usunąć. Pozostają w Plikach po migracji; automatycznie nie zostanie odzyskane żadne miejsce."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U starých verzí chybí soukromý záznam o vlastnictví jejich složky v Souborech. Tyto soubory lze upravovat zvenčí, takže Feather nemůže prokázat, že je lze bezpečně odstranit. Po migraci zůstanou v Souborech; automaticky tak nelze uvolnit žádné místo."
           }
         }
       }
@@ -4353,6 +5061,18 @@
             "state" : "translated",
             "value" : "Versi lama yang dipilih"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrana starsza wersja"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybraná starší verze"
+          }
         }
       }
     },
@@ -4423,6 +5143,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukuran logis versi lama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmiar logiczny starszej wersji"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logická velikost starší verze"
           }
         }
       }
@@ -4495,6 +5227,18 @@
             "state" : "translated",
             "value" : "Ukuran teralokasi versi lama"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce przydzielone starszej wersji"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidělená velikost starší verze"
+          }
         }
       }
     },
@@ -4565,6 +5309,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruang yang aman untuk diperoleh kembali di sini"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce możliwe tu do bezpiecznego odzyskania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo, které zde lze bezpečně uvolnit"
           }
         }
       }
@@ -4637,6 +5393,18 @@
             "state" : "translated",
             "value" : "Versi ini sudah memiliki rekam jepret privat. File asli tetap ada di File."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wersja ma już prywatną migawkę. Oryginał pozostaje w Plikach."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro tuto verzi už existuje soukromý snímek. Originál zůstává v Souborech."
+          }
         }
       }
     },
@@ -4707,6 +5475,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrasikan dan pertahankan file asli"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieś i zachowaj oryginał"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrovat a ponechat originál"
           }
         }
       }
@@ -4779,6 +5559,18 @@
             "state" : "translated",
             "value" : "Memeriksa versi…"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie wersji…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrola verze…"
+          }
         }
       }
     },
@@ -4849,6 +5641,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi lama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze wersje"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší verze"
           }
         }
       }
@@ -4921,6 +5725,18 @@
             "state" : "translated",
             "value" : "Tidak ditemukan versi lama yang memenuhi syarat."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono odpowiednich starszych wersji."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebyly nalezeny žádné vhodné starší verze."
+          }
         }
       }
     },
@@ -4991,6 +5807,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrasi perpustakaan lama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migracja starej biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrace starší knihovny"
           }
         }
       }
@@ -5063,6 +5891,18 @@
             "state" : "translated",
             "value" : "Penyimpanan lama atau basis data tidak tersedia."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stary magazyn lub baza danych jest niedostępna."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší úložiště nebo databáze nejsou dostupné."
+          }
         }
       }
     },
@@ -5133,6 +5973,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrasikan versi ini ke perpustakaan privat?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieść tę wersję do prywatnej biblioteki?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrovat tuto verzi do soukromé knihovny?"
           }
         }
       }
@@ -5205,6 +6057,18 @@
             "state" : "translated",
             "value" : "Hanya versi yang dipilih yang ditambahkan ke penyimpanan bersama. Folder asli di File tidak pernah dihapus."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tylko wybrana wersja jest dodawana do wspólnego magazynu. Oryginalny folder w aplikacji Pliki nie jest usuwany."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do sdíleného úložiště se přidá jen vybraná verze. Původní složka v Souborech se nikdy neodstraní."
+          }
         }
       }
     },
@@ -5275,6 +6139,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi ini tidak dapat diverifikasi. File-filenya dipertahankan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można zweryfikować wersji. Jej pliki zostały zachowane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuto verzi nelze ověřit. Její soubory byly zachovány."
           }
         }
       }
@@ -5347,6 +6223,18 @@
             "state" : "translated",
             "value" : "Rekam jepret privat yang terverifikasi sudah siap. File asli dipertahankan."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowana prywatna migawka jest gotowa. Zachowano oryginalne pliki."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřený soukromý snímek je připraven. Původní soubory byly zachovány."
+          }
         }
       }
     },
@@ -5417,6 +6305,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ada tugas yang memegang versi ini atau sedang berjalan. Coba lagi setelah semua tugas selesai."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja jest zarezerwowana przez zadanie lub zadania nadal trwają. Spróbuj ponownie po ich zakończeniu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Některá úloha má tuto verzi vyhrazenou nebo právě probíhá. Zkuste to znovu po dokončení úloh."
           }
         }
       }
@@ -5489,6 +6389,18 @@
             "state" : "translated",
             "value" : "Migrasi dijeda. File asli tetap tersedia; pilih versinya untuk melanjutkan."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migracja wstrzymana. Oryginał jest dostępny; wybierz wersję, aby wznowić."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrace byla pozastavena. Originál zůstává dostupný. Chcete-li pokračovat, vyberte verzi."
+          }
         }
       }
     },
@@ -5559,6 +6471,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data pemasangan perangkat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane parowania urządzenia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párovací údaje zařízení"
           }
         }
       }
@@ -5631,6 +6555,18 @@
             "state" : "translated",
             "value" : "File pemulihan yang dilindungi dan file yang tidak teridentifikasi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chronione dane odzyskiwania i nierozpoznane pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chráněné soubory pro obnovu a nerozpoznané soubory"
+          }
         }
       }
     },
@@ -5701,6 +6637,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penyimpanan perpustakaan yang tidak dikenali"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nierozpoznany magazyn biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nerozpoznané úložiště knihovny"
           }
         }
       }
@@ -5773,6 +6721,18 @@
             "state" : "translated",
             "value" : "Hasil impor yang diekstrak sementara"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tymczasowe rozpakowane importy"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dočasně rozbalené importy"
+          }
         }
       }
     },
@@ -5843,6 +6803,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salinan kerja untuk penandatanganan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie robocze do podpisu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracovní kopie pro podepisování"
           }
         }
       }
@@ -5915,6 +6887,18 @@
             "state" : "translated",
             "value" : "IPA sementara untuk penginstalan dan ekspor"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tymczasowe IPA do instalacji i eksportu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dočasné soubory IPA pro instalaci a export"
+          }
         }
       }
     },
@@ -5985,6 +6969,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruang kerja transfer privat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatne obszary robocze transferów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromé pracovní prostory přenosů"
           }
         }
       }
@@ -6057,6 +7053,18 @@
             "state" : "translated",
             "value" : "Tinjau migrasi perpustakaan lama"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj migrację starej biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat migraci starší knihovny"
+          }
         }
       }
     },
@@ -6127,6 +7135,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kelola masa simpan diagnostik dan log"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzaj dziennikami diagnostycznymi i czasem ich przechowywania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spravovat uchovávání diagnostiky a protokoly"
           }
         }
       }
@@ -6199,6 +7219,18 @@
             "state" : "translated",
             "value" : "Tinjau pembersihan cache dan objek tanpa referensi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj czyszczenie pamięci i osieroconych obiektów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat čištění mezipaměti a osiřelých objektů"
+          }
         }
       }
     },
@@ -6269,6 +7301,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kotak masuk unduhan privat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatna skrzynka pobrań"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromá schránka pro stažené soubory"
           }
         }
       }
@@ -6341,6 +7385,18 @@
             "state" : "translated",
             "value" : "Penyimpanan untuk transfer yang selesai"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magazyn zakończonych transferów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úložiště dokončených přenosů"
+          }
         }
       }
     },
@@ -6411,6 +7467,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direktori serah terima"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katalogi przekazania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresáře pro předání"
           }
         }
       }
@@ -6483,6 +7551,18 @@
             "state" : "translated",
             "value" : "Direktori draf yang masuk"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katalogi przychodzących wersji roboczych"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresáře příchozích konceptů"
+          }
         }
       }
     },
@@ -6553,6 +7633,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Layanan unduhan mengelola file privat ini. Impor aktif mempertahankan hak pinjam; serah terima yang terputus mungkin masih bisa dilanjutkan. Komponen pengelola transfer menangani penyelesaian, pembatalan, dan kedaluwarsa. Layar ini hanya mengukur penggunaan ruangnya."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tymi prywatnymi plikami zarządza usługa pobierania. Aktywne importy zachowują rezerwację; przerwane przekazania można czasem wznowić. Za zakończenie, anulowanie i wygaśnięcie odpowiada właściciel transferu. Ten ekran jedynie mierzy zajęte miejsce."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto soukromé soubory spravuje služba stahování. Probíhající importy si ponechávají zápůjčku; přerušená předání mohou ještě pokračovat. Dokončení, zrušení a vypršení platnosti řeší správce přenosu. Na této obrazovce se soubory pouze měří."
           }
         }
       }
@@ -6625,6 +7717,18 @@
             "state" : "translated",
             "value" : "Adaptif (sesuai isi)"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptacyjnie (zależnie od zawartości)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptivní (podle obsahu)"
+          }
         }
       }
     },
@@ -6695,6 +7799,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pengaturan ini mengatur file IPA yang diekspor, bukan perpustakaan di perangkat ini."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To ustawienie dotyczy eksportowanych plików IPA, a nie biblioteki na tym urządzeniu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto nastavení se vztahuje na exportované soubory IPA, nikoli na knihovnu v tomto zařízení."
           }
         }
       }
@@ -6767,6 +7883,18 @@
             "state" : "translated",
             "value" : "Penulisan tercepat"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najszybszy zapis"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nejrychlejší zápis"
+          }
         }
       }
     },
@@ -6837,6 +7965,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penyimpanan seimbang"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrównoważone przechowywanie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyvážené ukládání"
           }
         }
       }
@@ -6909,6 +8049,18 @@
             "state" : "translated",
             "value" : "Utamakan penghematan ruang"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferuj mniejsze zużycie miejsca"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upřednostnit menší velikost"
+          }
         }
       }
     },
@@ -6979,6 +8131,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data perpustakaan baru"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe dane biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nová data knihovny"
           }
         }
       }
@@ -7051,6 +8215,18 @@
             "state" : "translated",
             "value" : "Data yang identik digunakan kembali di semua mode. Mode penulisan tercepat menyimpan data baru tanpa kompresi. Mode seimbang mengompresi data dengan pengulangan yang jelas; mode hemat ruang juga menguji data lain yang berpotensi diperkecil. Mengubah pengaturan tidak menulis ulang perpustakaan Anda. Batas daya dan memori tetap diutamakan."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identyczne dane są używane ponownie w każdym trybie. Najszybszy zapis nie kompresuje nowych danych. Tryb zrównoważony kompresuje oczywiste powtórzenia, a tryb oszczędny sprawdza również inne obiecujące dane. Zmiana ustawień nie przepisuje biblioteki. Limity energii i pamięci mają pierwszeństwo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve všech režimech se shodná data používají opakovaně. V režimu nejrychlejšího zápisu se nová data ukládají bez komprese. Vyvážený režim komprimuje zjevně se opakující data; režim menší velikosti zkouší komprimovat i další nadějná data. Změna nastavení nepřepisuje vaši knihovnu. Přednost mají omezení spotřeby a paměti."
+          }
         }
       }
     },
@@ -7121,6 +8297,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manajemen penyimpanan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzanie miejscem"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Správa úložiště"
           }
         }
       }
@@ -7193,6 +8381,18 @@
             "state" : "translated",
             "value" : "Alokasi ruang file yang terukur"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmierzona alokacja plików"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naměřené místo přidělené souborům"
+          }
         }
       }
     },
@@ -7263,6 +8463,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objek bersama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obiekty współdzielone"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílené objekty"
           }
         }
       }
@@ -7335,6 +8547,18 @@
             "state" : "translated",
             "value" : "Metadata perpustakaan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadane biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadata knihovny"
+          }
         }
       }
     },
@@ -7405,6 +8629,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bundel lama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze pakiety"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší balíčky aplikací"
           }
         }
       }
@@ -7477,6 +8713,18 @@
             "state" : "translated",
             "value" : "Arsip IPA tersimpan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisane archiwa IPA"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené archivy IPA"
+          }
         }
       }
     },
@@ -7548,6 +8796,18 @@
             "state" : "translated",
             "value" : "Ruang kerja"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obszary robocze"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracovní prostory"
+          }
         }
       }
     },
@@ -7618,6 +8878,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ilustrasi dan item yang dipertahankan di File"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafiki i elementy zachowane w aplikacji Pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafika a položky zachované v Souborech"
           }
         }
       }
@@ -7785,6 +9057,18 @@
             "state" : "translated",
             "value" : "File kredensial yang dilindungi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chronione pliki uwierzytelniające"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chráněné soubory přihlašovacích údajů"
+          }
         }
       }
     },
@@ -7855,6 +9139,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mengukur alokasi ruang file…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiar miejsca przydzielonego plikom…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Měření místa přiděleného souborům…"
           }
         }
       }
@@ -7927,6 +9223,18 @@
             "state" : "translated",
             "value" : "Pemindaian sebagian: entri yang tidak tersedia atau sedang berubah tidak dihitung."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanowanie częściowe: nie uwzględniono niedostępnych lub zmieniających się elementów."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Částečná kontrola: nedostupné nebo průběžně měněné položky se nezapočítaly."
+          }
         }
       }
     },
@@ -7997,6 +9305,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pemindaian terakhir"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie skanowanie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední kontrola"
           }
         }
       }
@@ -8069,6 +9389,18 @@
             "state" : "translated",
             "value" : "Ruang yang kini tersedia pada volume"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce dostępne teraz na woluminie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuálně volné místo na svazku"
+          }
         }
       }
     },
@@ -8139,6 +9471,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapasitas volume"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pojemność woluminu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapacita svazku"
           }
         }
       }
@@ -8211,6 +9555,18 @@
             "state" : "translated",
             "value" : "Pindai ulang penyimpanan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanuj pamięć ponownie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znovu zkontrolovat úložiště"
+          }
         }
       }
     },
@@ -8281,6 +9637,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Angka ini menunjukkan blok disk yang dialokasikan ke file dalam kategori yang diukur, bukan penggunaan seluruh perangkat atau jaminan ruang kosong. Referensi ke objek bersama dan tautan keras tidak dihitung dua kali. Alokasi untuk klon APFS dapat saling tumpang tindih."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To bloki plików przydzielone w zmierzonych kategoriach, a nie użycie całego urządzenia ani gwarancja wolnego miejsca. Odwołania do współdzielonych obiektów i dowiązania twarde nie są liczone podwójnie. Bloki klonów APFS mogą się pokrywać."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jde o diskové bloky přidělené souborům v měřených kategoriích, nikoli o využití celého zařízení nebo zaručené volné místo. Odkazy na sdílené objekty ani pevné odkazy se nepočítají dvakrát. V případě klonů APFS se přidělené místo může překrývat."
           }
         }
       }
@@ -8353,6 +9721,18 @@
             "state" : "translated",
             "value" : "Versi dalam perpustakaan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersje w bibliotece"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verze v knihovně"
+          }
         }
       }
     },
@@ -8423,6 +9803,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi tersimpan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisane wersje"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené verze"
           }
         }
       }
@@ -8495,6 +9887,18 @@
             "state" : "translated",
             "value" : "Ukuran logis isi semua versi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawartość logiczna wszystkich wersji"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechny verze: logická velikost obsahu"
+          }
         }
       }
     },
@@ -8565,6 +9969,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukuran objek unik dalam bentuk tersimpan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przechowywana postać unikalnych obiektów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedinečné objekty: velikost v uložené podobě"
           }
         }
       }
@@ -8637,6 +10053,18 @@
             "state" : "translated",
             "value" : "Alokasi ruang kumpulan objek"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce przydzielone puli obiektów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené úložišti objektů"
+          }
         }
       }
     },
@@ -8707,6 +10135,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Penandatanganan terakhir: ukuran logis konten baru"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatni podpis: nowe dane logiczne"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední podepsání: logická velikost nového obsahu"
           }
         }
       }
@@ -8779,6 +10219,18 @@
             "state" : "translated",
             "value" : "Penandatanganan terakhir: ukuran data baru dalam bentuk tersimpan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatni podpis: nowa przechowywana postać"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední podepsání: velikost nových dat v uložené podobě"
+          }
         }
       }
     },
@@ -8849,6 +10301,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tambahan dari penandatanganan yang terukur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmierzone przyrosty po podpisaniu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přírůstky při podepisování s naměřenými údaji"
           }
         }
       }
@@ -8921,6 +10385,18 @@
             "state" : "translated",
             "value" : "Versi bertanda tangan yang telah diukur"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmierzone wersje podpisane"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změřené podepsané verze"
+          }
         }
       }
     },
@@ -8991,6 +10467,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tambahan dari penandatanganan menghitung byte objek baru tanpa kompresi saat perubahan dicatat, bukan byte fisik yang dibebaskan dengan menghapus suatu versi bertanda tangan. Versi lama tanpa bukti pencatatan tetap tidak terukur."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przyrosty po podpisaniu liczą nowe nieskompresowane bajty obiektów podczas zatwierdzania, a nie fizyczne miejsce zwalniane po usunięciu podpisanej wersji. Starsze wersje bez potwierdzenia nie są zmierzone."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přírůstky při podepisování udávají počet nekomprimovaných bajtů nových objektů při potvrzení změn, nikoli počet fyzicky uvolněných bajtů po smazání podepsané verze. Starší verze bez příslušného záznamu zůstávají nezměřené."
           }
         }
       }
@@ -9063,6 +10551,18 @@
             "state" : "translated",
             "value" : "Ruang kerja dan hak pinjam"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obszary robocze i rezerwacje"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracovní prostory a zápůjčky"
+          }
         }
       }
     },
@@ -9133,6 +10633,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alokasi ruang kerja yang dipinjam"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce zarezerwowanych obszarów roboczych"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené zapůjčeným pracovním prostorům"
           }
         }
       }
@@ -9205,6 +10717,18 @@
             "state" : "translated",
             "value" : "Direktori teramati yang sedang dipinjam"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaobserwowane zarezerwowane katalogi"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zjištěné zapůjčené adresáře"
+          }
         }
       }
     },
@@ -9275,6 +10799,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruang kerja aktif lainnya"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne bieżące obszary robocze"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další aktuální pracovní prostory"
           }
         }
       }
@@ -9347,6 +10883,18 @@
             "state" : "translated",
             "value" : "Melewati masa simpan pekerjaan lama"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po upływie okresu przechowywania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po uplynutí lhůty pro staré pracovní soubory"
+          }
         }
       }
     },
@@ -9417,6 +10965,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tugas yang sedang berjalan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchomione zadania"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probíhající úlohy"
           }
         }
       }
@@ -9489,6 +11049,18 @@
             "state" : "translated",
             "value" : "Salinan kerja sementara untuk penandatanganan dan arsip yang disajikan untuk penginstalan dikelola oleh tugas masing-masing. Direktori lama hanya menjadi kandidat pembersihan; hak pinjam yang masih aktif dilindungi. Item tersebut tidak dapat dihapus dari layar ini."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tymczasowe kopie do podpisu i udostępniane archiwa instalacyjne należą do swoich zadań. Starszy katalog jest tylko kandydatem do czyszczenia. Aktywne rezerwacje są chronione; ten ekran nie pozwala ich usunąć."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dočasné pracovní kopie pro podepisování a archivy poskytované k instalaci spravují příslušné úlohy. Starší adresář je pouze kandidátem na vyčištění; platné zápůjčky jsou chráněny. Na této obrazovce je nelze odstranit."
+          }
         }
       }
     },
@@ -9559,6 +11131,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detail penyimpanan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegóły pamięci"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podrobnosti o úložišti"
           }
         }
       }
@@ -9631,6 +11215,18 @@
             "state" : "translated",
             "value" : "Bundel impor lama"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze zaimportowane pakiety"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší importované balíčky"
+          }
         }
       }
     },
@@ -9701,6 +11297,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bundel lama yang telah ditandatangani"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starsze podpisane pakiety"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starší podepsané balíčky"
           }
         }
       }
@@ -9773,6 +11381,18 @@
             "state" : "translated",
             "value" : "Metadata privat dan representasi perpustakaan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatne metadane i widoki biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromá metadata a odvozené pohledy knihovny"
+          }
         }
       }
     },
@@ -9843,6 +11463,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segmen log yang sudah dicatat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatwierdzone segmenty dziennika"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potvrzené úseky protokolu"
           }
         }
       }
@@ -9915,6 +11547,18 @@
             "state" : "translated",
             "value" : "Alokasi ruang log privat"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce przydzielone prywatnym dziennikom"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené soukromým protokolům"
+          }
         }
       }
     },
@@ -9985,6 +11629,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache jaringan privat (ukuran yang dilaporkan)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatna pamięć sieciowa (zgłoszony rozmiar)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromá síťová mezipaměť (hlášená velikost)"
           }
         }
       }
@@ -10057,6 +11713,18 @@
             "state" : "translated",
             "value" : "Kategori privat hanya menampilkan total. Isi Rantai Kunci, sumber eksternal, dan cache milik sistem tidak dipindai. Versi perpustakaan yang disimpan permanen, hasil ekspor, kredensial, dan indeks privat tidak dapat dibersihkan di sini."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie prywatne pokazują tylko sumy. Pęk kluczy, źródła zewnętrzne i własne pamięci podręczne systemu nie są skanowane. Nie można tu czyścić trwałych wersji biblioteki, eksportów, danych uwierzytelniających ani prywatnych indeksów."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U soukromých kategorií se zobrazují pouze součty. Obsah klíčenky, externí zdroje ani vlastní mezipaměti systému se nekontrolují. Trvale uložené verze knihovny, exporty, přihlašovací údaje ani soukromé indexy zde nelze čistit."
+          }
         }
       }
     },
@@ -10127,6 +11795,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pratinjau yang dapat dibuat ulang"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwarzalne podglądy"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhledy, které lze znovu vytvořit"
           }
         }
       }
@@ -10199,6 +11879,18 @@
             "state" : "translated",
             "value" : "Alokasi ruang pratinjau terkelola"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce zarządzanych podglądów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené spravovaným náhledům"
+          }
         }
       }
     },
@@ -10269,6 +11961,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alokasi ruang item lain di File"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne miejsce zajęte w Plikach"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené ostatním položkám v Souborech"
           }
         }
       }
@@ -10341,6 +12045,18 @@
             "state" : "translated",
             "value" : "Tinjau dan bersihkan pratinjau yang dipilih"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj i usuń wybrane podglądy"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat a vymazat vybrané náhledy"
+          }
         }
       }
     },
@@ -10411,6 +12127,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Belum diukur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak pomiaru"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nezměřeno"
           }
         }
       }
@@ -10483,6 +12211,18 @@
             "state" : "translated",
             "value" : "Ukuran logis:"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logicznie:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logická velikost:"
+          }
         }
       }
     },
@@ -10553,6 +12293,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukuran teralokasi:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przydzielono:"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidělená velikost:"
           }
         }
       }
@@ -10625,6 +12377,18 @@
             "state" : "translated",
             "value" : "Sedang digunakan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W użyciu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Používá se"
+          }
         }
       }
     },
@@ -10695,6 +12459,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pembersihan terakhir"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie czyszczenie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední čištění"
           }
         }
       }
@@ -10767,6 +12543,18 @@
             "state" : "translated",
             "value" : "Alokasi file terverifikasi yang tautannya dilepas"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweryfikowana alokacja po usunięciu dowiązań"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidělené místo ověřených souborů s odstraněným odkazem"
+          }
         }
       }
     },
@@ -10837,6 +12625,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perubahan terukur pada ruang kosong volume"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaobserwowana zmiana wolnego miejsca na woluminie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naměřená změna volného místa na svazku"
           }
         }
       }
@@ -10909,6 +12709,18 @@
             "state" : "translated",
             "value" : "Perubahan ruang kosong juga mencerminkan aktivitas lain di perangkat."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na zmiany wolnego miejsca wpływają też inne działania urządzenia."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změny volného místa odrážejí i další činnost v zařízení."
+          }
         }
       }
     },
@@ -10979,6 +12791,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perkiraan alokasi file yang dapat dihapus: %@. File yang digunakan bersama atau sudah diubah tetap disimpan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szacowane miejsce do usunięcia: %@. Pliki współdzielone i zmodyfikowane zostaną zachowane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odhad místa přiděleného odstranitelným souborům: %@. Sdílené a změněné soubory budou zachovány."
           }
         }
       }
@@ -11051,6 +12875,18 @@
             "state" : "translated",
             "value" : "Cache pratinjau"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pamięć podręczna podglądów"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mezipaměť náhledů"
+          }
         }
       }
     },
@@ -11121,6 +12957,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pratinjau ikon perpustakaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podglądy ikon biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhledy ikon knihovny"
           }
         }
       }
@@ -11193,6 +13041,18 @@
             "state" : "translated",
             "value" : "Pratinjau ilustrasi Feather"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podglądy grafik Feather"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhledy grafiky Featheru"
+          }
         }
       }
     },
@@ -11263,6 +13123,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka Cache Feather di File"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz pamięć Feather w aplikacji Pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít mezipaměť Featheru v Souborech"
           }
         }
       }
@@ -11335,6 +13207,18 @@
             "state" : "translated",
             "value" : "Ukuran logis yang dikelola"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzany rozmiar logiczny"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logická velikost spravovaných dat"
+          }
         }
       }
     },
@@ -11405,6 +13289,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alokasi ruang yang dikelola"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzane przydzielone miejsce"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místo přidělené spravovaným datům"
           }
         }
       }
@@ -11477,6 +13373,18 @@
             "state" : "translated",
             "value" : "File unik yang dikelola"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unikalne zarządzane pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedinečné spravované soubory"
+          }
         }
       }
     },
@@ -11547,6 +13455,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hanya pratinjau yang dapat dibuat ulang yang dibagikan di File. Gambar jaringan mungkin bersifat privat dan tetap berada dalam cache jaringan yang terpisah. Kredensial, paket yang terinstal, dan riwayat operasi tidak pernah dibersihkan di sini."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W aplikacji Pliki są udostępniane tylko odtwarzalne podglądy. Obrazy sieciowe mogą być prywatne i pozostają w oddzielnej pamięci sieciowej. Dane uwierzytelniające, zainstalowane pakiety i historia operacji nie są tu nigdy usuwane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Souborech se sdílejí pouze náhledy, které lze vytvořit znovu. Síťové obrázky mohou být soukromé a zůstávají v oddělené síťové mezipaměti. Přihlašovací údaje, nainstalované balíčky ani historie operací se zde nikdy nemažou."
           }
         }
       }
@@ -11619,6 +13539,18 @@
             "state" : "translated",
             "value" : "Ukuran logis"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmiar logiczny"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logická velikost"
+          }
         }
       }
     },
@@ -11689,6 +13621,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukuran teralokasi"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmiar przydzielony"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidělená velikost"
           }
         }
       }
@@ -11761,6 +13705,18 @@
             "state" : "translated",
             "value" : "Tidak ditemukan atau tidak tersedia"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak lub niedostępne"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chybí nebo není dostupné"
+          }
         }
       }
     },
@@ -11831,6 +13787,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kosongkan kategori ini"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyczyść tę kategorię"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyčistit tuto kategorii"
           }
         }
       }
@@ -11903,6 +13871,18 @@
             "state" : "translated",
             "value" : "File biasa lainnya"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne zwykłe pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatní běžné soubory"
+          }
         }
       }
     },
@@ -11973,6 +13953,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "File lain di Previews dan Recovered Items adalah milik Anda dan dapat ditinjau di File. Pembersihan tidak pernah menghapus folder yang tidak dikenali beserta seluruh isinya secara rekursif."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne pliki w folderach Previews i Recovered Items możesz sprawdzić w aplikacji Pliki. Czyszczenie nigdy nie usuwa rekursywnie nieznanych folderów."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatní soubory ve složkách Previews a Recovered Items patří vám a můžete si je prohlédnout v Souborech. Při čištění se nerozpoznané složky nikdy nemažou rekurzivně i s obsahem."
           }
         }
       }
@@ -12045,6 +14037,18 @@
             "state" : "translated",
             "value" : "Coba lagi pengembalian ruang yang tertunda"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponów oczekujące odzyskiwanie miejsca"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opakovat odložené uvolnění místa"
+          }
         }
       }
     },
@@ -12115,6 +14119,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pratinjau identik memakai satu file bersama lintas kategori. Jika satu kategori dikosongkan, file yang masih digunakan di tempat lain tetap ada. File yang telah diubah dipertahankan; pratinjau yang hilang dibuat ulang saat dibutuhkan. Jumlah byte teralokasi merupakan hasil pengukuran sistem file, bukan jaminan ruang kosong."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identyczne podglądy z różnych kategorii korzystają z jednego pliku. Wyczyszczenie kategorii zachowuje pliki używane w innych. Zmodyfikowane pliki pozostają; brakujące podglądy są tworzone na żądanie. Przydzielone bajty to pomiar systemu plików, a nie gwarantowane wolne miejsce."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shodné náhledy v různých kategoriích sdílejí jeden soubor. Při vyčištění kategorie se soubory používané jinde zachovají. Změněné soubory zůstanou a chybějící náhledy se podle potřeby znovu vytvoří. Počet přidělených bajtů je údaj souborového systému, nikoli záruka uvolněného místa."
           }
         }
       }
@@ -12187,6 +14203,18 @@
             "state" : "translated",
             "value" : "Bersihkan pratinjau yang dipilih?"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć wybrane podglądy?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazat vybrané náhledy?"
+          }
         }
       }
     },
@@ -12257,6 +14285,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kategori ini sedang digunakan. Coba lagi setelah pratinjau selesai."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta kategoria jest w użyciu. Spróbuj ponownie po zakończeniu tworzenia podglądu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato kategorie se používá. Zkuste to znovu po dokončení náhledu."
           }
         }
       }
@@ -12329,6 +14369,18 @@
             "state" : "translated",
             "value" : "Folder cache tidak tersedia. File lain tidak diubah."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder pamięci podręcznej jest niedostępny. Inne pliki pozostały nietknięte."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Složka mezipaměti není dostupná. Ostatní soubory zůstaly beze změny."
+          }
         }
       }
     },
@@ -12399,6 +14451,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Katalog cache privat tidak dapat dibaca. File yang sudah ada tetap dipertahankan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatny katalog pamięci podręcznej jest nieczytelny. Dotychczasowe pliki zostały zachowane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromý katalog mezipaměti nelze přečíst. Stávající soubory byly zachovány."
           }
         }
       }
@@ -12471,6 +14535,18 @@
             "state" : "translated",
             "value" : "Pilih arsip dari File atau drive eksternal. Feather membaca file asli di tempatnya; ekstraksi dan penandatanganan menggunakan ruang sementara privat di perangkat ini. File sumber tidak pernah diubah."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz archiwum w aplikacji Pliki lub na dysku zewnętrznym. Feather czyta oryginał na miejscu; rozpakowanie i podpisanie odbywa się w prywatnym obszarze na urządzeniu. Źródło nie jest modyfikowane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte archiv ze Souborů nebo z externího disku. Feather čte originál na místě a pro rozbalení a podepsání používá soukromý dočasný prostor v tomto zařízení. Zdroj se nikdy nemění."
+          }
         }
       }
     },
@@ -12541,6 +14617,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pilih atau impor identitas penandatanganan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz lub zaimportuj tożsamość do podpisu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat nebo importovat podpisovou identitu"
           }
         }
       }
@@ -12613,6 +14701,18 @@
             "state" : "translated",
             "value" : "Lanjutkan di Perpustakaan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj w bibliotece"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovat v knihovně"
+          }
         }
       }
     },
@@ -12683,6 +14783,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impor gagal. Periksa akses file, pastikan ukuran tiap PEM tidak lebih dari 256 KiB, dan pastikan kuncinya cocok dengan sertifikat localhost tepercaya. Identitas sebelumnya tidak berubah."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import nie powiódł się. Sprawdź dostęp do plików, czy każdy PEM ma najwyżej 256 KiB i czy klucz odpowiada zaufanemu certyfikatowi localhost. Dotychczasowa tożsamość nie uległa zmianie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import se nezdařil. Zkontrolujte přístup k souborům, ověřte, že každý soubor PEM má nejvýše 256 KiB a že klíč odpovídá důvěryhodnému certifikátu pro localhost. Žádná dřívější identita se nezměnila."
           }
         }
       }
@@ -12755,6 +14867,18 @@
             "state" : "translated",
             "value" : "Impor identitas TLS untuk localhost"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaimportuj tożsamość TLS dla localhost"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importovat identitu TLS pro localhost"
+          }
         }
       }
     },
@@ -12825,6 +14949,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mengimpor dari File"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importowanie z aplikacji Pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import ze Souborů"
           }
         }
       }
@@ -12897,6 +15033,18 @@
             "state" : "translated",
             "value" : "Instal dengan tanda tangan yang sudah ada"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zainstaluj z istniejącym podpisem"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nainstalovat se stávajícím podpisem"
+          }
         }
       }
     },
@@ -12967,6 +15115,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item perpustakaan tidak tersedia"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Element biblioteki niedostępny"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Položka knihovny není dostupná"
           }
         }
       }
@@ -13039,6 +15199,18 @@
             "state" : "translated",
             "value" : "HTTPS lokal"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalny HTTPS"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní HTTPS"
+          }
         }
       }
     },
@@ -13109,6 +15281,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HTTPS lokal meneruskan paket ke iOS melalui antarmuka loopback. Penginstalan melalui pemasangan perangkat menggunakan catatan pemasangan yang telah diotorisasi untuk perangkat Anda sendiri. Dalam kedua cara tersebut, iOS memverifikasi aplikasinya."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalny HTTPS przekazuje pakiet do iOS przez interfejs pętli zwrotnej. Instalacja sparowana korzysta z autoryzowanego rekordu parowania Twojego urządzenia. W obu przypadkach aplikację weryfikuje iOS."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Místní HTTPS předává balíček systému iOS přes rozhraní zpětné smyčky. Instalace přes párování používá autorizovaný záznam párování pro vaše vlastní zařízení. V obou případech aplikaci ověřuje iOS."
           }
         }
       }
@@ -13181,6 +15365,18 @@
             "state" : "translated",
             "value" : "Identitas HTTPS lokal"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalna tożsamość HTTPS"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identita pro místní HTTPS"
+          }
         }
       }
     },
@@ -13251,6 +15447,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Belum ada tanda tangan yang diverifikasi. Instal tanpa mengubah app, atau pilih untuk menandatanganinya ulang dengan identitas Anda sendiri. iOS melakukan verifikasi akhir."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Żaden podpis nie został jeszcze zweryfikowany. Zainstaluj aplikację bez zmian lub jawnie podpisz ją ponownie własną tożsamością. Końcową weryfikację wykonuje iOS."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatím nebyl ověřen žádný podpis. Nainstalujte aplikaci beze změn, nebo výslovně zvolte nové podepsání vlastní identitou. Konečné ověření provádí iOS."
           }
         }
       }
@@ -13323,6 +15531,18 @@
             "state" : "translated",
             "value" : "Perangkat yang dipasangkan"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparowane urządzenie"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárované zařízení"
+          }
         }
       }
     },
@@ -13393,6 +15613,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simpan identitas TLS"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisz tożsamość TLS"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložit identitu TLS"
           }
         }
       }
@@ -13465,6 +15697,18 @@
             "state" : "translated",
             "value" : "Pilih rantai sertifikat (sertifikat ujung terlebih dahulu) dan kunci privat PEM yang cocok secara terpisah. Pilih hanya file yang berada di bawah kendali Anda. File asli hanya dibaca dan tidak pernah diubah."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz osobno łańcuch certyfikatów (certyfikat końcowy jako pierwszy) i odpowiedni prywatny klucz PEM. Wybieraj tylko pliki, nad którymi masz kontrolę. Oryginały są odczytywane bez zmian."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte zvlášť řetězec certifikátů (koncový certifikát jako první) a odpovídající soukromý klíč PEM. Vyberte pouze soubory, které máte pod kontrolou. Originály se pouze čtou a nikdy se nemění."
+          }
         }
       }
     },
@@ -13535,6 +15779,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tandatangani dari File"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpisz z aplikacji Pliki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podepsat ze Souborů"
           }
         }
       }
@@ -13607,6 +15863,18 @@
             "state" : "translated",
             "value" : "Tanda tangan terdeteksi"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wykryto podpis"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byl zjištěn podpis"
+          }
         }
       }
     },
@@ -13677,6 +15945,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identitas TLS disimpan secara privat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tożsamość TLS zapisana w prywatnym magazynie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identita TLS byla uložena do soukromého úložiště."
           }
         }
       }
@@ -13749,6 +16029,18 @@
             "state" : "translated",
             "value" : "Impor dapat diselesaikan tanpa membuka pilihan penandatanganan. App yang diimpor dapat ditemukan di Perpustakaan Anda."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import może się zakończyć bez otwierania opcji podpisu. Zaimportowaną aplikację znajdziesz w bibliotece."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import lze dokončit bez otevření voleb podepisování. Importovanou aplikaci najdete v knihovně."
+          }
         }
       }
     },
@@ -13819,6 +16111,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "File yang dipilih tidak dapat dibuka."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można otworzyć wybranego pliku."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybraný soubor se nepodařilo otevřít."
           }
         }
       }
@@ -13891,6 +16195,18 @@
             "state" : "translated",
             "value" : "Item ini tidak lagi tersedia. Tidak ada app lain yang dipilih."
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten element nie jest już dostępny. Nie wybrano innej aplikacji."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato položka již není dostupná. Nebyla vybrána žádná jiná aplikace."
+          }
         }
       }
     },
@@ -13961,6 +16277,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gunakan identitas TLS Anda sendiri yang valid untuk localhost dan sudah dipercaya oleh perangkat ini. Salinan privatnya tidak terlihat di File. Feather tidak pernah mengunduh kunci atau mengubah pengaturan kepercayaan perangkat. Jika tidak memiliki identitas ini, gunakan penginstalan melalui pemasangan perangkat yang telah diotorisasi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj własnej tożsamości TLS ważnej dla localhost, której to urządzenie już ufa. Jej prywatna kopia nie jest widoczna w Plikach. Feather nigdy nie pobiera kluczy ani nie zmienia ustawień zaufania. Bez tej tożsamości użyj autoryzowanej instalacji sparowanej."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte vlastní identitu TLS platnou pro localhost, které toto zařízení již důvěřuje. Její soukromá kopie není v Souborech viditelná. Feather nikdy nestahuje klíče ani nemění nastavení důvěry zařízení. Bez této identity použijte autorizovanou instalaci přes párování."
           }
         }
       }
@@ -36801,6 +39129,18 @@
             "state" : "translated",
             "value" : "Pilih IPA, TIPA, atau ZIP"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz IPA, TIPA lub ZIP"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat IPA, TIPA nebo ZIP"
+          }
         }
       }
     },
@@ -36871,6 +39211,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ikon sumber publik"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikony publicznych źródeł"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikony veřejných zdrojů"
           }
         }
       }
@@ -36943,6 +39295,18 @@
             "state" : "translated",
             "value" : "Batas total ruang disk untuk gambar"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Łączny limit miejsca na obrazy"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celkový limit místa na disku pro obrázky"
+          }
         }
       }
     },
@@ -37013,6 +39377,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hanya pratinjau yang dapat dibuat ulang yang dibagikan di File. Ikon sumber publik yang memenuhi syarat dan dapat diambil secara anonim disimpan sebagai gambar mini yang telah dibersihkan. Gambar jaringan lainnya tetap privat. Kredensial, paket, dan riwayat tidak pernah dibersihkan di sini."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W aplikacji Pliki są udostępniane tylko odtwarzalne podglądy. Kwalifikujące się ikony publicznych źródeł pobierane anonimowo są zapisywane jako oczyszczone miniatury. Pozostałe obrazy sieciowe pozostają prywatne. Dane uwierzytelniające, pakiety i historia nie są tu nigdy usuwane."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Souborech se sdílejí pouze náhledy, které lze vytvořit znovu. Vhodné ikony veřejných zdrojů dostupné anonymně se ukládají jako vyčištěné miniatury. Ostatní síťové obrázky zůstávají soukromé. Přihlašovací údaje, balíčky ani historie se zde nikdy nemažou."
           }
         }
       }
