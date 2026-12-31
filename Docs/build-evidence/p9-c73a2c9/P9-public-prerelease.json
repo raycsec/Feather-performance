@@ -1,0 +1,27 @@
+{
+  "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "repo": "raycsec/Feather-performance",
+  "release_id": 505593116,
+  "tag": "feather-unsigned-c73a2c9ae05a",
+  "published_at": "2026-12-31T16:31:11Z",
+  "url": "https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-c73a2c9ae05a",
+  "prerelease": true,
+  "draft": false,
+  "assets": [
+    {
+      "id": 979065368,
+      "name": "Feather-c73a2c9ae05a-unsigned.ipa",
+      "size": 16203196,
+      "digest": "sha256:23e58f459ee86b1c8c3fd1a1bbc2f144ae260ae1417022c003da24a44488ed69",
+      "browser_download_url": "https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/Feather-c73a2c9ae05a-unsigned.ipa"
+    },
+    {
+      "id": 979065453,
+      "name": "SHA256SUMS",
+      "size": 100,
+      "digest": "sha256:01dd43cd3e27d85e40f62b5d5f6302600241c713eeb36e933092ae1d6a360f3a",
+      "browser_download_url": "https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/SHA256SUMS"
+    }
+  ],
+  "publicAssetsIndependentlyReadToEOF": true
+}

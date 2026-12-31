@@ -1,0 +1,36 @@
+{
+  "dependency": "0a6149bff4fb00921ce0ec1811f726b166638095",
+  "packaged": {
+    "allDirectImportsExported": true,
+    "deviceExecution": "not tested; this is compiled binary evidence",
+    "directOpenSSLSymbols": 100,
+    "frameworkCount": 1,
+    "frameworkSectionSHA256": "a29e9bb1bd6b47a522567eb8ab3f7e5a114c27037ced38466b760e6812d609b7"
+  },
+  "sdkSlices": {
+    "ios-arm64": {
+      "architectures": [
+        "arm64"
+      ],
+      "bytes": 5133328,
+      "sha256": "9a20680c83cb62bdb2634091820a9d6d693d665d1099b4ade54b4cdf4f4d22d0"
+    },
+    "ios-arm64_x86_64-simulator": {
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "bytes": 10407976,
+      "sha256": "7d6af709638c46d07dfea779b0e842f83cf8fa64bf75b73700939a89c6847faf"
+    },
+    "macos-arm64_x86_64": {
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "bytes": 10408040,
+      "sha256": "571d00747432c84735f0f4530b6b6056133a9824dc008c06e0cd43a381132d9f"
+    }
+  },
+  "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28"
+}

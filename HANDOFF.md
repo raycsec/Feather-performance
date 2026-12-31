@@ -1,5 +1,11 @@
 # 续接
 
+## P9：2.11.0 实际出件
+
+**2.11.0 测试预发布（P9）：**[下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/Feather-c73a2c9ae05a-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-c73a2c9ae05a)。16,203,196 字节，SHA-256：`23e58f459ee86b1c8c3fd1a1bbc2f144ae260ae1417022c003da24a44488ed69`。[构建和平台证据](Docs/build-evidence/p9-c73a2c9/P9-verified-build.json)。没有据此认定真机签安或系统分享菜单已通过。
+
+同一 Apple 构建另验两份公开 IMU 424 原件均还原 31 个文件；真实锁定的 macOS 框架 6 项合成身份成功且拒绝不完整认证；实际 IPA 内只有一个正确的 OpenSSL 3.6.5 框架。上述都不是手机上某一私人证书或所有链接的证明。系统模拟器各项另计。参见[后续检查与未验证范围](Docs/P9/POST-RELEASE-QUEUE.zh-CN.md)。
+
 ## P9 / 2.11.0：来源、下载与直接入库
 
 P8 仍是[已公开的未签名 prerelease](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c)。P9 候选包含 STORE 可选时间元数据窄兼容、用户链接输入/字节证据分离，以及单一上游归属+离线许可证，详情见[需求与实测边界](Docs/REQUIREMENTS-P9.zh-CN.md)和[两个官方包从真实公网上取得后完整解包、CAS与恢复的主机记录](Docs/P9/host-two-public-IMU-restore.json)。P9 只有自己的正式构建验证通过后才作为新 GitHub prerelease，不能用这条源码进度代替出包。

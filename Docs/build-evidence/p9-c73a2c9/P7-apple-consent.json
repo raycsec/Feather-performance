@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "unsignedUniversal",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "unsignedUniversal",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "signedUniversal",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": false
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "signedUniversal",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": false
+    }
+  ],
+  "fixtureProducer": "apple-tools",
+  "iOSInstallVerified": false,
+  "independentFixtureVerification": {
+    "appleVerifiedAllSignedSlices": true,
+    "phone": {
+      "allSlicesSigned": false,
+      "architectures": [
+        16777228
+      ],
+      "bytes": 32944,
+      "sha256": "8a7fbc469322c2762ef8c87e3fecc5acea1f934239c7a5d17104f2c6431f1c9c"
+    },
+    "platforms": [
+      "iPhoneOS",
+      "macOS"
+    ],
+    "signedUniversal": {
+      "allSlicesSigned": true,
+      "architectures": [
+        16777223,
+        16777228
+      ],
+      "bytes": 84032,
+      "sha256": "2b93ab9db3a7dcb01bcbf0cb18368a3f2013ad8f7e14e97a2946ad7fad550968"
+    },
+    "unsignedUniversal": {
+      "allSlicesSigned": false,
+      "architectures": [
+        16777223,
+        16777228
+      ],
+      "bytes": 32944,
+      "sha256": "6cdb4620d7d406dedad1ecd0fd4f74184a73f3feec3f58018bc24aa6ea64793c"
+    },
+    "xcode": "Xcode 26.3\nBuild version 17C529"
+  },
+  "realAppleDeveloperAuthorizationVerified": false,
+  "rewroteAnyFixtureSignatureDuringReview": false,
+  "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "usedOwnerIdentity": false
+}

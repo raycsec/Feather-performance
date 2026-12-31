@@ -1,0 +1,84 @@
+{
+  "kind": "synthetic PKCS12 functional interoperability only",
+  "expectedCapability": "modern",
+  "policy": {
+    "cipher": "AES-256-CBC/PBES2",
+    "KDF": "PBKDF2/HMAC-SHA256",
+    "iterations": 100000,
+    "usesUserIdentity": false,
+    "everSignedOrInstalledApp": false,
+    "rewroteInputBytes": false,
+    "legacyProvidersEnabled": false,
+    "deliberatelyRestrictivePolicyRemainedEffective": true,
+    "didNotRestoreDefaultAfterPriorUnavailableCallerProvider": true
+  },
+  "observations": [
+    {
+      "case": "modern",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "outer-ber",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "wide-ber",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1-default-omitted",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1-default-explicit",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    }
+  ],
+  "negativeControls": [
+    "wrong supplied credential",
+    "damaged MAC",
+    "no MAC",
+    "no private key",
+    "unpaired key and leaf",
+    "unrecognized synthetic scheme",
+    "wrong authorized leaf in profile",
+    "explicitly restricted provider selection"
+  ],
+  "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "host": "Darwin x86_64",
+  "library": "OpenSSL 3.6.5 29 Sep 2026",
+  "generator": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+  "bundleFramework": true,
+  "physicalIOS": false,
+  "macOSFrameworkMatchesResolvedCheckout": true,
+  "macOSFrameworkSHA256": "571d00747432c84735f0f4530b6b6056133a9824dc008c06e0cd43a381132d9f",
+  "scope": "Exact resolved package macOS sibling; not a physical iOS execution. iOS simulator observations are separate."
+}
