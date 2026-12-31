@@ -65,3 +65,36 @@ failed. The wrapper is compiled solely in this test command, not in Feather.
 [Machine-readable result](linux-dense5-full.json), source `a1a39c9`. Unlike the sparse cases, this original high-entropy 5 GiB + 123 B member physically allocated 5,368,717,312 B and was read end-to-end twice through loopback. A complete 5,368,709,880 B virtual ZIP was received by a streaming HTTP client (9.06 s); Python's independent standard ZIP reader then reread the complete member over 1,281 range-reader chunks (16.64 s), verifying source SHA-256 and CRC. Preparing/sealing the production native index took 5.88 s; the index plus its verification buffer used 917,936 B, not the entire process RSS (36,272 KiB). No local complete ZIP/IPA was written. These single observations are not an A/B performance comparison or a claim about physical iOS signing or installation.
 
 Reproduce on a disposable, sufficiently large volume: `python3 -B Tests/VirtualOTA/dense_stream.py --work-parent /path/to/disposable/work --gib 5 --allow-dense --out /path/to/report.json`. Explicit dense 20/30 GiB variants need additional space; the script enforces an 8 GiB reserve. Neither was run on this 20 GiB computer.
+
+### Deep-directory byte-range regression
+
+The immutable tree is still checked member-by-member before/finally during
+virtual OTA serving. A retained stack of at most 64 directory FDs now avoids
+reopening the full ancestor chain for every sibling during each validation.
+Every visited leaf is opened from an already verified directory with its
+original flags and checked against its exact captured stat; each retained
+directory is checked at entry, then checked against its pinned parent/name at
+exit. Grant selection/uniqueness and source checks remain in effect. All
+temporary FDs close on failure/cancel. If FD headroom is inadequate, the
+original constant-FD full traversal is retried, not a subset or unchecked
+success. The socket/OS policy and full block hashes are unchanged.
+
+Reproduce on Linux with Git history using
+`python3 -B Tests/VirtualOTA/verify_range_cost.py --base 6973c1e --out /tmp/range.json`
+(choose a new output path). The bounded no-history regression `--regress-only`
+also runs in `Tests/ExternalAppTree/run.sh`. It tests interrupted and successful
+generation validation under descriptor scarcity and moving a normal directory
+while referenced; no real app contents used.
+
+Eight interleaved pairs on the same warm synthetic bundle (512 files below a
+10-level parent chain plus a 4 MiB member, 4,815,762-byte STORE archive):
+eight 32-byte **HTTP ranges** went from 74.21 to 10.64 ms (108 to 752 requests/s);
+a **full HTTP GET** went from 25.07 to 16.63 ms (183.2 to 276.1 MiB/s).
+Median process CPU for the eight ranges was 64.81 to 11.77 ms, full GET CPU
+27.59 to 20.75 ms. Whole test worker RSS median 29,816 to 29,632 KiB (not a
+memory optimization claim); the FD/high-fan-out tradeoff is described above.
+Raw [paired results](deep-range-linux.json) use the production C archive and
+real loopback HTTP with a Python adapter. All pairs returned identical SHA and
+passed independent ZIP CRC. These numbers do not predict encrypted transport,
+on-device storage, shallow resources, real iOS signing or installation; tiny
+ranges in a deep, high-fanout tree are intentionally the targeted case.

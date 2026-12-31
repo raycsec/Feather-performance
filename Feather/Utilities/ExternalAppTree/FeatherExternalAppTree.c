@@ -311,7 +311,9 @@ int fe_app_tree_check_root(const FEAppTree *t){
     if(!t)return EINVAL;
     int e=fe_app_tree_check_selection(t);return e?e:statcheck(t->root,&t->entries[0].st);
 }
-int fe_app_tree_validate(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
+// Descriptor-scarce fallback: reopen the exact generation from the root for
+// each entry as before. Only used if we cannot retain the bounded DFS stack.
+static int validate_from_root(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
     if(!t)return EINVAL;
     int e=check_selection(t,cb,ctx);if(e)return e;
     for(size_t i=0;i<t->n;i++){
@@ -319,6 +321,52 @@ int fe_app_tree_validate(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
         int fd;e=open_entry(t,i,&fd);if(e)return e;close(fd);
     }
     return check_selection(t,cb,ctx);
+}
+typedef struct {size_t index;int fd;} ValidationDir;
+// Verify a retained directory at BOTH ends of its use and ensure its name
+// still denotes the same generation from the still-pinned parent directory.
+// A moved/deleted directory is not accepted just because its FD remains valid.
+static int leave_validation_dir(const FEAppTree *t,const ValidationDir *parent,const ValidationDir *dir){
+    const Entry *entry=&t->entries[dir->index];
+    int e=statcheck(dir->fd,&entry->st);
+    struct stat bound;
+    if(!e && fstatat(parent->fd,entry->name,&bound,AT_SYMLINK_NOFOLLOW))e=errno;
+    if(!e && !same(&bound,&entry->st))e=ESTALE;
+    close(dir->fd);
+    return e;
+}
+int fe_app_tree_validate(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
+    if(!t||!t->n)return EINVAL;
+    int e=check_selection(t,cb,ctx);if(!e)e=statcheck(t->root,&t->entries[0].st);if(e)return e;
+    ValidationDir dirs[MAX_DEPTH+1]={{0,t->root}};
+    size_t level=0;
+    // scan() freezes a pre-order tree. Open each child from its verified
+    // parent instead of reopening the same ancestor chain for every sibling.
+    for(size_t i=1;!e&&i<t->n;i++){
+        if(cancelled(cb,ctx)){e=ECANCELED;break;}
+        const Entry *a=&t->entries[i];
+        while(level && dirs[level].index!=a->parent){
+            e=leave_validation_dir(t,&dirs[level-1],&dirs[level]);level--;
+            if(e)break;
+        }
+        if(e)break;
+        if(dirs[level].index!=a->parent){e=EINVAL;break;}
+        int isDir=S_ISDIR(a->st.st_mode);
+        if(isDir && level==MAX_DEPTH){e=ELOOP;break;}
+        int fd=openat(dirs[level].fd,a->name,isDir?DF:RF);
+        if(fd<0){e=errno;break;}
+        e=statcheck(fd,&a->st);
+        if(!e && isDir){dirs[++level]=(ValidationDir){i,fd};}
+        else close(fd);
+    }
+    while(level){
+        int end=leave_validation_dir(t,&dirs[level-1],&dirs[level]);level--;
+        if(end && (!e||e==EMFILE||e==ENFILE))e=end;
+    }
+    if(e==EMFILE||e==ENFILE)return validate_from_root(t,cb,ctx);
+    if(!e && cancelled(cb,ctx))e=ECANCELED;
+    if(!e)e=statcheck(t->root,&t->entries[0].st);
+    return e?e:check_selection(t,cb,ctx);
 }
 static int owned_dir(int fd,struct stat *s){
     if(fstat(fd,s))return errno;

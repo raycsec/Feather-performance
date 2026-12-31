@@ -1,0 +1,221 @@
+{
+  "scope": "Fully checked local HTTP GET using production C and test-only HTTP, warm synthetic 512 small files at depth ten + 4MiB; no Vapor/TLS/physical device",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "baseline": "6973c1e980cea4a937c7ed653689372856a2e582",
+  "production_tree_source_sha256": "425d3c4255ddef7d6e4dbbe4756a0965c0b94471a1e5c1dcc5bad448c303a1eb",
+  "range_requests_per_trial": 8,
+  "summary": {
+    "baseline": {
+      "ranges_s": 0.0742144374999043,
+      "ranges_cpu_s": 0.06481291900000001,
+      "full_s": 0.025073325500216015,
+      "full_cpu_s": 0.027589659500000002,
+      "peak_rss_kib": 29816.0,
+      "range_requests_per_s": 107.7957371840259,
+      "full_mib_per_s": 183.1695015200767
+    },
+    "candidate": {
+      "ranges_s": 0.010636958999839408,
+      "ranges_cpu_s": 0.011769730000000006,
+      "full_s": 0.016631887499897857,
+      "full_cpu_s": 0.020752549999999995,
+      "peak_rss_kib": 29632.0,
+      "range_requests_per_s": 752.0946541319545,
+      "full_mib_per_s": 276.13633950767166
+    }
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "kind": "baseline",
+      "ranges_s": 0.0765074810005899,
+      "ranges_cpu_s": 0.06676952199999998,
+      "full_s": 0.024291963999530708,
+      "full_cpu_s": 0.03180266000000001,
+      "peak_rss_kib": 29844,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 0,
+      "kind": "candidate",
+      "ranges_s": 0.008874412000295706,
+      "ranges_cpu_s": 0.009935417000000002,
+      "full_s": 0.015619059000528068,
+      "full_cpu_s": 0.019205885000000006,
+      "peak_rss_kib": 29632,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 1,
+      "kind": "candidate",
+      "ranges_s": 0.008673878999616136,
+      "ranges_cpu_s": 0.01014928100000001,
+      "full_s": 0.01789393199942424,
+      "full_cpu_s": 0.020906434,
+      "peak_rss_kib": 29656,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 1,
+      "kind": "baseline",
+      "ranges_s": 0.063773652999771,
+      "ranges_cpu_s": 0.059609815999999996,
+      "full_s": 0.028462051000133215,
+      "full_cpu_s": 0.025332300000000002,
+      "peak_rss_kib": 29840,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 2,
+      "kind": "baseline",
+      "ranges_s": 0.07192139399921871,
+      "ranges_cpu_s": 0.062349334000000006,
+      "full_s": 0.025790976000280352,
+      "full_cpu_s": 0.027314118999999998,
+      "peak_rss_kib": 29836,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 2,
+      "kind": "candidate",
+      "ranges_s": 0.010227818999737792,
+      "ranges_cpu_s": 0.010016947999999998,
+      "full_s": 0.016907317000004696,
+      "full_cpu_s": 0.02127951800000001,
+      "peak_rss_kib": 29632,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 3,
+      "kind": "candidate",
+      "ranges_s": 0.011063856999498967,
+      "ranges_cpu_s": 0.013878993000000006,
+      "full_s": 0.014986854000198946,
+      "full_cpu_s": 0.017381778,
+      "peak_rss_kib": 29632,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 3,
+      "kind": "baseline",
+      "ranges_s": 0.06816987000001973,
+      "ranges_cpu_s": 0.05227650900000001,
+      "full_s": 0.02092630300012388,
+      "full_cpu_s": 0.02358028299999998,
+      "peak_rss_kib": 29808,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 4,
+      "kind": "baseline",
+      "ranges_s": 0.06646061000083137,
+      "ranges_cpu_s": 0.065851928,
+      "full_s": 0.022799674000452796,
+      "full_cpu_s": 0.025463082999999997,
+      "peak_rss_kib": 29816,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 4,
+      "kind": "candidate",
+      "ranges_s": 0.011046098999941023,
+      "ranges_cpu_s": 0.013390179000000002,
+      "full_s": 0.017200444999616593,
+      "full_cpu_s": 0.020825930999999992,
+      "peak_rss_kib": 29656,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 5,
+      "kind": "candidate",
+      "ranges_s": 0.016213443000197003,
+      "ranges_cpu_s": 0.020300838999999987,
+      "full_s": 0.01635645799979102,
+      "full_cpu_s": 0.020679168999999997,
+      "peak_rss_kib": 29632,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 5,
+      "kind": "baseline",
+      "ranges_s": 0.07807345600031113,
+      "ranges_cpu_s": 0.06377391000000002,
+      "full_s": 0.03239561699956539,
+      "full_cpu_s": 0.036718909999999993,
+      "peak_rss_kib": 29816,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 6,
+      "kind": "baseline",
+      "ranges_s": 0.08498942000005627,
+      "ranges_cpu_s": 0.08383392,
+      "full_s": 0.024355675000151678,
+      "full_cpu_s": 0.027865200000000007,
+      "peak_rss_kib": 29816,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 6,
+      "kind": "candidate",
+      "ranges_s": 0.009568833999765047,
+      "ranges_cpu_s": 0.009789101000000008,
+      "full_s": 0.016182790999664576,
+      "full_cpu_s": 0.019734843000000002,
+      "peak_rss_kib": 29656,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 7,
+      "kind": "candidate",
+      "ranges_s": 0.018130467999981192,
+      "ranges_cpu_s": 0.019627760999999994,
+      "full_s": 0.021074666999993497,
+      "full_cpu_s": 0.024146105,
+      "peak_rss_kib": 29592,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    },
+    {
+      "pair": 7,
+      "kind": "baseline",
+      "ranges_s": 0.08955747500021971,
+      "ranges_cpu_s": 0.07567843999999999,
+      "full_s": 0.03308679400015535,
+      "full_cpu_s": 0.037668442999999996,
+      "peak_rss_kib": 29808,
+      "size": 4815762,
+      "sha": "099513c692702bc24f146ff5fa18f9f0b83ad301074e0c342b41edfeccc37885",
+      "ranges_sha": "220515fac72794b261875632d361a1e48a0f4b2f5b3f75ce3d690b056b6c1a93"
+    }
+  ]
+}
