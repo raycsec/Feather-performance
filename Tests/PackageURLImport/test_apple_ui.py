@@ -35,6 +35,13 @@ class Checks(unittest.TestCase):
     cn.execute('create table ZIMPORTED(ZUUID text,ZIDENTIFIER text)')
     cn.execute('insert into ZIMPORTED values(?,?)',(uid,'wrong.bundle'));cn.commit()
    with self.assertRaisesRegex(ui.StageError,'wrongLibraryRows'):ui.attest_db(r,size,sha,r/'out','unused')
+ def test_only_bounded_public_job_evidence_is_read(self):
+  with tempfile.TemporaryDirectory() as t:
+   root=pathlib.Path(t);d=root/'Library/Application Support/FeatherOperations';d.mkdir(parents=True);f=d/'jobs-v1.json'
+   f.write_text(json.dumps({'jobs':[{'kind':'download','status':'failed','stage':'Importing directly to library','current':0,'receivedPackageBytes':36883655,'terminalReason':'invalidArchive','title':'UNSAFE_PRIVATE','detail':'https://private.example/?token=PRIVATE'}]}))
+   v=ui.observed_job(root);self.assertEqual(v['current'],0);self.assertEqual(v['receivedPackageBytes'],36883655);self.assertNotIn('PRIVATE',str(v))
+   f.write_text(json.dumps({'jobs':[{'kind':'download','stage':'secret','terminalReason':'secret','status':'secret','current':-1}]}))
+   v=ui.observed_job(root);self.assertNotIn('secret',str(v));self.assertNotIn('current',v)
  def test_fixed_public_addresses_only(self):
   self.assertEqual(set(ui.METHODS),{'ordinary','store'})
   self.assertEqual(len(ui.TREE),64)

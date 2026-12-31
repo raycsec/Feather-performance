@@ -24,6 +24,23 @@ def tree_hash(path):
   with f.open('rb') as src:item=hashlib.file_digest(src,'sha256').digest()
   h.update(len(name).to_bytes(4,'big')+name+length.to_bytes(8,'big')+item)
  return len(files),h.hexdigest()
+def observed_job(root):
+ # Only the new simulator and an intentionally bounded allowlist of lifecycle facts.
+ # Never export titles, identifiers, raw details, original URLs, filesystem paths or CPU data.
+ f=root/'Library/Application Support/FeatherOperations/jobs-v1.json'
+ if not f.is_file() or f.is_symlink() or not 0<f.stat().st_size<1<<20:return {}
+ rows=[r for r in json.loads(f.read_bytes()).get('jobs',[]) if r.get('kind')=='download']
+ if len(rows)!=1:return {'downloadJobs':len(rows)}
+ r=rows[0]
+ stages={'Downloading','Waiting to retry','Reading','Importing directly to library','Extracting','Saving','Completed','Checking','Preparing'}
+ reasons={'downloadRejected','transportFailure','invalidArchive','partialTransfer','receivedNotPackage','downloadPartial','downloadResponseNotPackage','sourceChanged','inboxUnavailable','diskFull','none'}
+ states={'running','succeeded','handedOff','failed','cancelled','interrupted'}
+ value={'downloadJobs':1,'status':r.get('status') if r.get('status') in states else 'other',
+        'stage':r.get('stage') if r.get('stage') in stages else 'other','terminalReason':r.get('terminalReason','none') if r.get('terminalReason','none') in reasons else 'other'}
+ for k in ['current','total','receivedPackageBytes']:
+  if type(r.get(k))==int and 0<=r[k]<=2**63-1:value[k]=r[k]
+ return value
+
 def attest_db(support,size,sha,restored,binary):
  record=support/'FeatherOriginalImportIndex-v1/records'/f'{sha}-{size}.json'
  need(record.is_file() and not record.is_symlink() and record.stat().st_size<65536,'noOriginalReceipt')
@@ -84,9 +101,18 @@ def main():
            '-maximum-test-execution-time-allowance','250','-resultBundlePath',b],330,'release-ui-execution')
      xc(b,name)
      root=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'])),device)
-     case.update(attest_db(root/'Library/Application Support',size,sha,t/(tag+'-restored'),binary));case['result']='passed'
+     case.update(attest_db(root/'Library/Application Support',size,sha,t/(tag+'-restored'),binary))
+     job=observed_job(root);case['originalDownloadJob']=job
+     need(job.get('status')=='succeeded' and job.get('receivedPackageBytes')==size,'receiptNotVisibleInDownloadHistory')
+     case['result']='passed'
     except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,sqlite3.Error) as e:
      case['stage']=str(e) if isinstance(e,StageError) else type(e).__name__
+     # A failure may originate before the transfer, during receipt or in the parser.
+     # Only read the exact disposable app if it exists. Never substitute a log for passing XCTest.
+     try:
+      observed=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'],20)),device)
+      case['originalDownloadJob']=observed_job(observed)
+     except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError): pass
     report['cases'][tag]=case;print('P9 actual URL import',tag,case['result'],case.get('stage','verified'),flush=True)
  except (StageError,subprocess.TimeoutExpired,OSError,ValueError) as e:
   report['infrastructure']=str(e) if isinstance(e,StageError) else type(e).__name__
