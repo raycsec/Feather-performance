@@ -221,13 +221,8 @@ extension SigningHandler {
 		
         for bundleURL in pluginBundles {
             let url = bundleURL.appendingPathComponent("Info.plist")
-            guard let original = NSDictionary(contentsOf:url) as? [String:Any] else {
-                throw SigningFileHandlerError.infoPlistNotFound
-            }
-            if let updated = ReviewClaims.remapNestedPlist(original,from:oldIdentifier,to:newIdentifier) {
-                // This is the private staged tree that is reviewed and then passed to the real signer.
-                try NSDictionary(dictionary:updated).write(to:url)
-            }
+            // Only the private stage is changed. The same file is then reviewed and signed.
+            try ReviewClaims.updateNestedPlist(at:url,from:oldIdentifier,to:newIdentifier)
         }
     }
 

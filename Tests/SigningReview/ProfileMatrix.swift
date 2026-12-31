@@ -45,6 +45,18 @@ import Foundation
     precondition((ext["NSExtensionAttributes"] as? [String:Any])?["WKAppBundleIdentifier"] as? String=="com.two.app.watch")
     precondition(ext["NSExtensionFileProviderDocumentGroup"] as? String==group)
     precondition(ReviewClaims.remapNestedPlist(mapped,from:"com.one.host",to:"com.two.app")==nil)
+    for format in [PropertyListSerialization.PropertyListFormat.xml,.binary] {
+        let destination=t.appendingPathComponent("map-\(format.rawValue).plist")
+        let before=try PropertyListSerialization.data(fromPropertyList:original,format:format,options:0)
+        try before.write(to:destination)
+        let changed=try ReviewClaims.updateNestedPlist(at:destination,from:"com.one.host",to:"com.two.app")
+        let after=try Data(contentsOf:destination);var stored=PropertyListSerialization.PropertyListFormat.openStep
+        let reread=try PropertyListSerialization.propertyList(from:after,options:[],format:&stored) as! [String:Any]
+        precondition(changed && stored==format && reread["CFBundleIdentifier"] as? String=="com.two.app.widget")
+        let stageExt=reread["NSExtension"] as! [String:Any];precondition(stageExt["NSExtensionFileProviderDocumentGroup"] as? String==group)
+        let again=try ReviewClaims.updateNestedPlist(at:destination,from:"com.one.host",to:"com.two.app")
+        let unchanged=try Data(contentsOf:destination);precondition(!again && unchanged==after)
+    }
     let exe=plugin.appendingPathComponent("Own")
     if FileManager.default.fileExists(atPath:t.appendingPathComponent("Linked").path) {
         try Data(contentsOf:t.appendingPathComponent("Linked")).write(to:exe)

@@ -186,6 +186,20 @@ enum ReviewClaims {
         }
         return changed ? plist : nil
     }
+    /// The caller supplies only the leased private staging path, never the external source.
+    /// An unchanged plist is left byte-for-byte untouched. Preserve the serialization
+    /// format when rewriting, and propagate write errors rather than reviewing the wrong ID.
+    @discardableResult
+    static func updateNestedPlist(at url:URL, from original:String, to replacement:String) throws->Bool {
+        guard let data=PublicSigningInputs.boundedFile(url,max:4<<20) else { throw CocoaError(.fileReadCorruptFile) }
+        var format=PropertyListSerialization.PropertyListFormat.binary
+        guard let plist=try PropertyListSerialization.propertyList(from:data,options:[],format:&format) as? [String:Any]
+            else { throw CocoaError(.fileReadCorruptFile) }
+        guard let modified=remapNestedPlist(plist,from:original,to:replacement) else { return false }
+        let encoded=try PropertyListSerialization.data(fromPropertyList:modified,format:format,options:0)
+        try encoded.write(to:url,options:.atomic);return true
+    }
+
     static func bundleID(_ id: String?, grant: String?, prefixes: [String]?) -> ReviewVerdict {
         guard let id, validIdentifier(id), let grant, grant.utf8.count <= 512,
               let dot = grant.firstIndex(of:"."), let prefixes, !prefixes.isEmpty else { return .unknown }
