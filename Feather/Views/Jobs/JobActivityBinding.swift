@@ -50,7 +50,7 @@ struct JobActivityBindings: Codable, Equatable {
 
 enum JobActivityRecovery {
     enum Decision: Equatable {case adopt, waitForInventory, endFinal, endSilently, suppressSameAttempt}
-    static func decide(link:JobActivityLink, job:JobRecord?, live:Bool, permitted:Bool, systemOwns:Bool,
+    static func decide(link:JobActivityLink, job:JobRecord?, live:Bool, publicState:PublicTaskState?, permitted:Bool, systemOwns:Bool,
                        matched:[UUID:Int]?, mayWait:Bool) -> Decision {
         guard let job, link.valid, link.job.matchesAttempt(job) else{return .endSilently}
         let pendingDaemon=job.kind == .download && job.awaitingSystemTransfer==true && job.hasStagedArchive != true
@@ -58,6 +58,9 @@ enum JobActivityRecovery {
         if systemOwns{return .endSilently}
         // Absent/dismissed/expired is ambiguous. Never recreate this old attempt based on the link.
         guard live,permitted else{return .suppressSameAttempt}
+        // Additional cross-store consistency check only. Public display values
+        // never provide the private UUID, permission or live-daemon proof.
+        guard publicState?.operation == .download, publicState?.startedAt == link.job.started else{return .suppressSameAttempt}
         guard pendingDaemon,let generation=link.job.transferGeneration,
               generation == (job.downloadRetryCount ?? 0) else{return .suppressSameAttempt}
         guard let matched else{return mayWait ? .waitForInventory : .suppressSameAttempt}
@@ -101,5 +104,14 @@ actor JobActivityBindingStore {
         try data.write(to:url,options:.atomic)
 #endif
         try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)
+        // Never acknowledge a primary-owner transition before the exact slot
+        // and its directory entry are durable. No writes for ordinary samples.
+        for (p,flags) in [(url,O_RDWR),(parent,O_RDONLY|O_DIRECTORY)] {
+            let fd=open(p.path,flags|O_CLOEXEC|O_NOFOLLOW)
+            if fd<0 {throw POSIXError(POSIXErrorCode(rawValue:errno) ?? .EIO)}
+            let rc=fsync(fd),err=errno
+            _=close(fd)
+            if rc != 0 {throw POSIXError(POSIXErrorCode(rawValue:err) ?? .EIO)}
+        }
     }
 }

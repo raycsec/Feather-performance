@@ -173,7 +173,7 @@ let link=JobActivityLink(activity:"opaque-system-presentation.1",job:JobActivity
 var newSession=JobLedger()
 newSession.recover(original.records,message:"interrupted",now:epoch.addingTimeInterval(1))
 func decide(_ row:JobRecord?,_ proof:[UUID:Int]?,live:Bool=true,permitted:Bool=true,grant:Bool=false,wait:Bool=true)->JobActivityRecovery.Decision {
-    JobActivityRecovery.decide(link:link,job:row,live:live,permitted:permitted,systemOwns:grant,matched:proof,mayWait:wait)
+    JobActivityRecovery.decide(link:link,job:row,live:live,publicState:original.records[0].publicState(activeCount:1),permitted:permitted,systemOwns:grant,matched:proof,mayWait:wait)
 }
 precondition(decide(newSession.records[0],nil) == .waitForInventory)
 precondition(decide(newSession.records[0],nil,wait:false) == .suppressSameAttempt)
@@ -181,6 +181,9 @@ precondition(decide(newSession.records[0],[transferID:0]) == .suppressSameAttemp
 precondition(newSession.restoreTransfer(transferID,now:epoch.addingTimeInterval(2)))
 let proven = newSession.records[0]
 precondition(decide(proven,[transferID:0]) == .adopt)
+let unrelatedDisplay=record("Downloading",4,50,kind:.download).publicState(activeCount:1)
+precondition(JobActivityRecovery.decide(link:link,job:proven,live:true,publicState:unrelatedDisplay,permitted:true,systemOwns:false,matched:[transferID:0],mayWait:false) == .suppressSameAttempt)
+
 precondition(decide(proven,[transferID:1]) == .suppressSameAttempt)
 precondition(decide(proven,[UUID():0]) == .suppressSameAttempt)
 precondition(decide(proven,[transferID:0],live:false) == .suppressSameAttempt)

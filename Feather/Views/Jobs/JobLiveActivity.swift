@@ -86,7 +86,10 @@ final class JobLiveActivity {
             let now=ProcessInfo.processInfo.systemUptime
             let deadline=startupDeadline ?? now+4
             startupDeadline=deadline
-            let decision=JobActivityRecovery.decide(link:link,job:row,live:present,
+            let payload: PublicTaskState?
+            if #available(iOS 16.2, *) {payload=tracked?.content.state}
+            else {payload=tracked?.contentState}
+            let decision=JobActivityRecovery.decide(link:link,job:row,live:present,publicState:payload,
                 permitted:next.permits(link.job.id) && ActivityAuthorizationInfo().areActivitiesEnabled,
                 systemOwns:center.executionModes[link.job.id] == .continued,
                 matched:DownloadManager.shared.activityTransferInventory,mayWait:now<deadline)
