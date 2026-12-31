@@ -25,6 +25,7 @@ enum ReviewWords {
     func choose(_ approve:Bool, report:UUID) { consent.decide(approve,for:report) }
     func recover(_ action:ReviewRestartState.Action, report:UUID) {
         guard let current=presented, current.id==report, !current.permitsConfirmation,
+              action != .restoreCredential || current.canOfferMissingCredentialRecovery,
               cycle.request(action,report:report) else { return }
         consent.decide(false,for:report)
     }
@@ -137,6 +138,11 @@ struct SignatureReviewSheet: View {
                 Button { recover(.checkAgain) } label: {
                     Label(ReviewWords.t("Check again"),systemImage:"arrow.clockwise")
                 }.accessibilityIdentifier("signingReview.checkAgain")
+                if report.canOfferMissingCredentialRecovery {
+                    Button { recover(.restoreCredential) } label: {
+                        Label(ReviewWords.t("Restore saved password"), systemImage:"key")
+                    }.accessibilityIdentifier("signingReview.restoreCredential")
+                }
                 Button { recover(.chooseAnotherIdentity) } label: {
                     Label(ReviewWords.t("Choose another identity"),systemImage:"person.2")
                 }.accessibilityIdentifier("signingReview.chooseIdentity")

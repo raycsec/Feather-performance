@@ -6,7 +6,7 @@ import Foundation
     let credential=SigningReviewIdentity(recordURI:URL(fileURLWithPath:"/fixture/first"),material:"same-synthetic-material")
     let wrong=SigningReviewIdentity(recordURI:URL(fileURLWithPath:"/fixture/second"),material:credential.material)
     for workerFirst in [false,true] {
-        for action in [ReviewRestartState.Action.checkAgain,.chooseAnotherIdentity] {
+        for action in [ReviewRestartState.Action.checkAgain,.chooseAnotherIdentity,.restoreCredential] {
             var gate=ReviewRestartState()
             let generation=gate.begin(identity:credential)!, report=UUID()
             precondition(!gate.canBegin && gate.present(report,for:generation))
@@ -39,6 +39,18 @@ import Foundation
         } else { precondition(gate.delivery==nil); if mode=="left" {precondition(!gate.canBegin);gate.appeared()} }
         precondition(gate.canBegin)
     }
+    // Merely displaying an empty SecureField never authorizes submitting "".
+    for empty in [true,false] { for chose in [true,false] { for active in [true,false] { for busy in [true,false] {
+        precondition(ReviewPasswordEntry.permitsSubmit(fieldEmpty:empty,choseEmpty:chose,active:active,inFlight:busy)
+                     == (active && !busy && chose == empty))
+    }}}}
+    var repair=ReviewRestartState()
+    let original=repair.begin(identity:credential)!, shown=UUID()
+    precondition(repair.present(shown,for:original) && repair.request(.restoreCredential,report:shown))
+    repair.ended(original,wasCancellation:true); repair.dismissed(shown)
+    let offered=repair.delivery!
+    precondition(repair.take(offered,selected:wrong) == .chooseAnotherIdentity)
+    // A fresh check, even after a repair, is not a previous consent.
     // A retry must re-read the same named credential and re-present a *new*
     // decision. Start with malformed private synthetic bytes; replace ONLY
     // this test's uncommitted copy with the good identity between attempts.

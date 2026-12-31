@@ -54,7 +54,7 @@ struct SigningReviewIdentity: Equatable {
 }
 
 struct ReviewRestartState {
-    enum Action: Equatable { case checkAgain, chooseAnotherIdentity }
+    enum Action: Equatable { case checkAgain, chooseAnotherIdentity, restoreCredential }
     struct Request: Equatable {
         let id: UUID
         let action: Action
@@ -107,7 +107,16 @@ struct ReviewRestartState {
         delivery=nil
         // A reordered/deleted selection must not send a second attempt with a
         // different identity merely because it happens to occupy the same row.
-        guard request.action != .checkAgain || (selected != nil && selected == request.identity) else { return .chooseAnotherIdentity }
+        guard request.action == .chooseAnotherIdentity || (selected != nil && selected == request.identity) else { return .chooseAnotherIdentity }
         return request.action
+    }
+}
+
+
+/// Editing rule only, never an authorization or Keychain decision. No password
+/// or derivative is persisted in this state model.
+enum ReviewPasswordEntry {
+    static func permitsSubmit(fieldEmpty:Bool, choseEmpty:Bool, active:Bool, inFlight:Bool) -> Bool {
+        active && !inFlight && (choseEmpty ? fieldEmpty : !fieldEmpty)
     }
 }

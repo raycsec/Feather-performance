@@ -24,6 +24,7 @@ struct SigningView: View {
 	@State private var issue: JobIssue?
 	@StateObject private var reviewGate = SignatureReviewGate()
     @State private var choosingCertificate=false
+    @State private var repairRequest:SigningCredentialRepairRequest?
 	@State private var _selectedPhoto: PhotosPickerItem? = nil
 	@State var appIcon: UIImage?
 	
@@ -126,6 +127,12 @@ struct SigningView: View {
             }
             .showingJobProgress()
         }
+        .modifier(SigningCredentialRepairPresenter(request:$repairRequest,selected:{ _selectedCert() }) { key in
+            Task { @MainActor in
+                guard reviewGate.canBegin, !_isSigning, _selectedCert()?.reviewSelectionKey == key else { return }
+                _start()
+            }
+        })
         .onChange(of:reviewGate.delivery) { request in
             guard let request else { return }
             // Defer one MainActor turn: the old worker has returned, including any synchronous cleanup.
@@ -134,6 +141,8 @@ struct SigningView: View {
                 switch action {
                 case .checkAgain: _start()
                 case .chooseAnotherIdentity: choosingCertificate=true
+                case .restoreCredential:
+                    if let key=_selectedCert()?.reviewSelectionKey { repairRequest = .init(identity:key) }
                 }
             }
         }

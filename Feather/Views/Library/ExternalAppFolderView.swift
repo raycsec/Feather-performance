@@ -16,6 +16,7 @@ struct ExternalAppFolderView: View {
     @State private var selectedCert = UserDefaults.standard.integer(forKey:"feather.selectedCert")
     @StateObject private var reviewGate = SignatureReviewGate()
     @State private var choosingCertificate=false
+    @State private var repairRequest:SigningCredentialRepairRequest?
     @State private var selection: ExternalAppSelection?
     @State private var opening: Task<Void,Never>?
     @State private var busy=false
@@ -112,6 +113,12 @@ struct ExternalAppFolderView: View {
             }
             .showingJobProgress()
         }
+        .modifier(SigningCredentialRepairPresenter(request:$repairRequest,selected:{ certificate }) { key in
+            Task { @MainActor in
+                guard reviewGate.canBegin, !busy, certificate?.reviewSelectionKey == key else { return }
+                run(.sign)
+            }
+        })
         .onChange(of:reviewGate.delivery) { request in
             guard let request else { return }
             Task { @MainActor in
@@ -119,6 +126,8 @@ struct ExternalAppFolderView: View {
                 switch action {
                 case .checkAgain: run(.sign)
                 case .chooseAnotherIdentity: choosingCertificate=true
+                case .restoreCredential:
+                    if let key=certificate?.reviewSelectionKey { repairRequest = .init(identity:key) }
                 }
             }
         }
