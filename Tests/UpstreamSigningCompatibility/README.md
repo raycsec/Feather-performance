@@ -1,0 +1,37 @@
+# 签名兼容性差分 / Signing compatibility differential
+
+比较对象是实际 Git 对象：原版 [Feather `dcd33d8`](https://github.com/claration/Feather/tree/dcd33d8483120d6c59cf20add4993e9920c39226)，与本次测试的分支生产代码。两者均锁定 [Zsign `c4ba9da`](https://github.com/khcrysalis/Zsign-Package/tree/c4ba9da4283031c07efa03bce42c4b8602d22e73)；后者额外应用本仓已记录的补丁。**不是把 P4、P5 或之前的 fork 当成原版，也没有证明所有合法 App 都已能重签。**
+
+## 同一输入得到了什么结果？
+
+[原始 12 组记录](linux-p7.json)给出每个自造输入树、元数据、新旧原生清点实现和实际二进制的 SHA-256。用同一份、不修改的 App 分别调用两版实际 `GetSignFolderInfo` 和 `GetObjectsToSign`；之后调用新分支真实 `ReviewTargets.review` 与 `ReviewedConcreteTarget`。所有读取前后检查文件树不变。不运行这些二进制，不持有开发者密钥。下表“覆盖”仅指说明性公开资料，不是已签发/可信的 Apple 描述文件。
+
+| 自有夹具与范围 | 两版原生文件及目标发现 | 新版签前 / 原生声明限制 |
+|---|---|---|
+| 显式单一主 App；XML / 二进制 Info.plist；中文可执行文件名；主程序带普通 framework（四例） | 两边均找到相同 Mach-O，含独立编译的 framework 动态库 | 可进入准备；原生能识别对应的具体最小主目标。框架不是第二个需单独配置的 App。 |
+| 同一主包，仅改变元数据：开发 `get-task-allow=true`、受限通配符、额外 APNs 授权（各一例） | 和显式单目标的输入树逐字节相同，发现结果不变 | ID 可覆盖，签前可准备，但当前原生声明路径拒绝，不会自动启用授权表中的能力。**这是尚未达到的合法兼容范围。** |
+| 同一主 App + Widget：只授权主包、覆盖两者的通配、只授权插件（三例） | 两边均发现两目标与两可执行文件；不删除扩展 | 精确 ID 不覆盖的目标明确不匹配；通配可以覆盖两者，但不能据此推断当前引擎能正确生成两个目标各自的声明。 |
+| 不相关命名空间；必需主可执行文件实际缺失（各一例） | 目标描述/枚举方法仍然返回有效元数据；后一例的二进制列表实际上为空 | 实际确认均被拒。不能把“原版成功枚举”当成有效签名或合法安装。 |
+
+新版本拒绝没有选中身份的全部 12 例。普通显式单目标封装/错误链已有[独立门](../ReviewedProfilePackaging/README.zh-CN.md)；旧权益不可安全确认则保留原签或用原项目核实，见[签前确认](../SigningAppleConsent/README.zh-CN.md)。合法 **未签名** 输入无需补造一种“原签名”才能准备。声明、资料授权、身份、系统信任、设备资格和安装结果各是不同证据。对于签名范围确实合用、但现有后端无法产生真实目标具体权益的情形，应用作者可在 Xcode 的正式工程中逐目标选择所需合法能力和对应资料；这不是“手机端已经可以签”的结论。见 Apple [TN3125](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles) 及 [TN3161](https://developer.apple.com/documentation/technotes/tn3161-inside-code-signing-certificates)。
+
+## 完整正例的验收方式 / Full lawful-signing acceptance
+
+The free fixture comparison is **not** a run of either full iOS signer with a real developer identity, nor proof of trust, on-device installation, launch, or universal compatibility. A truthful end-to-end positive requires all of the following, on the holder's private test setup. Do not send credentials, profiles or private packages to contributors.
+
+1. Use your own app and an eligible device. Record the exact source-input SHA-256, original Feather/fork commit, options and device/OS. Give each build a separate copy of identical input; do not normalize, delete or edit nested targets. Disable unrelated content changes for a default-path comparison.
+2. Assign the same actual, valid authorized identity and profile(s) to corresponding targets in both runs. Record each application's **real returned result** and whether an output exists. Do not reinterpret a legacy success toast as installation: upstream `ZsignHandler.sign` does not use the Swift return value; upstream `SigningHandler.modify` moves/records output before checking the callback error. Conversely, an upstream failure is not proof that a standard Apple-signed app is invalid.
+3. For each emitted output independently, verify the complete bundle and every nested code object using Apple's standard tools; compare per-target IDs, concrete signed entitlements, profiles, signing leaf, binary architectures/defined sections and non-signing resources to the intended values. Unsupported formats or unverifiable original claims are **unknown**, never assumed absent. Compare with Xcode's normal source-project export where appropriate.
+4. Test the exact output SHA through the ordinary authorized device install and launch path on the same device under matching conditions. Report each result separately: absent artifact, integrity failure, profile/registration/update conflict, inability to install, inability to launch, or actual success. No remote forced install, security override or identity is offered here.
+
+**Not proven:** genuine on-device stock/fork signing parity for a real Apple-issued identity; true multi-target/Wildcard entitlement production; preservation of opaque original claims; real install/launch. These are not counted as passes. A one-size-fits-all guarantee would be misleading.
+
+## Reproduce the read-only differential
+
+After checking out and preparing this fork's locked submodules normally, run from the repository root with a local Git repository containing the exact public upstream revision and a fresh output path **outside** the checkout:
+
+```sh
+bash Tests/UpstreamSigningCompatibility/run.sh /path/to/upstream-Feather /tmp/feather-compat-new.json
+```
+
+The script performs no network access. It reconstructs the pristine dependency source from the pinned local Git object, compiles both real readers independently, and compares synthetic trees without an installed app, private key, real profile, or signing attempt. Needs Python ≥3.11, C/C++, Swift, and OpenSSL. On Linux the inert arm64 executable/dylib are built using clang and ld64.lld, without Apple's iPhoneOS SDK; macOS uses Xcode's iPhoneOS SDK and libSystem. A Linux pass does not stand in for an Apple run. Current sample conditions and toolchain are saved in the JSON; not a throughput test.

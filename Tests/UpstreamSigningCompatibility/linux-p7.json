@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "originalFeather": "dcd33d8483120d6c59cf20add4993e9920c39226",
+  "forkSource": "8ed119376e8a56cc1fbc16f24562a04848af3eaf",
+  "bothZsignGitlinks": "c4ba9da4283031c07efa03bce42c4b8602d22e73",
+  "upstreamNativeBundleSourceSHA256": "3a2c3c807951394a9ce0ee8d7f4aec0164d3c0b09ec78474b929833b5cce25ab",
+  "forkNativeBundleSourceSHA256": "373ec480cdc2096c1d985e98e6319fe8d8e1bc4b3a12b717874bcefe757ecd07",
+  "platform": "Linux x86_64",
+  "toolchain": "Swift version 6.0.3 (swift-6.0.3-RELEASE)",
+  "appleDeviceSDKUsed": false,
+  "executableSHA256": "6db48f2ff8a4f963851e344df9ac4d9bdca803b45b80be96aca088524e30e2ce",
+  "frameworkSHA256": "eaabaa5253fb38c4ffb5be0377f846a250aff4ff6a279ffa8e075ce4582fd853",
+  "sourceCodeOwner": "Locally authored inert fixture; never executed.",
+  "scope": "Same input, read-only native inventory on two actual source revisions. Current review and native metadata gate additionally observed. No real Apple identity, CMS authorization, full signer return, authenticated signed output, physical device or installation.",
+  "cases": [
+    {
+      "case": "single-exact",
+      "sourceTreeSHA256": "bbba023270a895c5a1b228ab1c0b6a60f9d77628834dc07658a00c883e40e502",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "binary-plist",
+      "sourceTreeSHA256": "67d0fab2e91bcfbb059d83fb52389c74442c3dbf6a8f20e0b1396a6ceb600607",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "unicode-executable",
+      "sourceTreeSHA256": "bc477bf37017a03841609445230fd9929a11ad72649c6d8cb0d9b3b43d7bc358",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "原创"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "原创"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "embedded-framework",
+      "sourceTreeSHA256": "d5f619a9596a193fa9a5b7fd80bd622beff36f5f02575fe2ced2a5a1f81fa401",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.kit",
+            "path": "Frameworks/Kit.framework"
+          }
+        ],
+        "files": [
+          "Frameworks/Kit.framework/Kit",
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.kit",
+            "path": "Frameworks/Kit.framework"
+          }
+        ],
+        "files": [
+          "Frameworks/Kit.framework/Kit",
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "single-development",
+      "sourceTreeSHA256": "bbba023270a895c5a1b228ab1c0b6a60f9d77628834dc07658a00c883e40e502",
+      "illustrativeMetadataSHA256": "c32343e98ad1c8dc3c5f16c54a0438ff3e385951a60b23bbef406e777fabae79",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "single-scoped-wildcard",
+      "sourceTreeSHA256": "bbba023270a895c5a1b228ab1c0b6a60f9d77628834dc07658a00c883e40e502",
+      "illustrativeMetadataSHA256": "192189745e59cfabd493d9de89305b800fd92ba3e462790fa264f1ef3d541e70",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "single-extra-allowlist",
+      "sourceTreeSHA256": "bbba023270a895c5a1b228ab1c0b6a60f9d77628834dc07658a00c883e40e502",
+      "illustrativeMetadataSHA256": "4abae076187ccf50d2df07e8bd3aef856705edbb288ba6124ea93584de847db5",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "host-and-widget-exact-host",
+      "sourceTreeSHA256": "72a2c50aba7f72a9adbfbc71640ddc76b235cfe5268d2b2a112d78102e44fb7d",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": false,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          },
+          {
+            "id": "org.example.feathercompat.widget",
+            "idStatus": "Incompatible",
+            "main": false,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": true,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "host-and-widget-wildcard",
+      "sourceTreeSHA256": "72a2c50aba7f72a9adbfbc71640ddc76b235cfe5268d2b2a112d78102e44fb7d",
+      "illustrativeMetadataSHA256": "192189745e59cfabd493d9de89305b800fd92ba3e462790fa264f1ef3d541e70",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": true,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Unsigned input"
+          },
+          {
+            "id": "org.example.feathercompat.widget",
+            "idStatus": "Matches inspected values",
+            "main": false,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": true,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "host-and-widget-exact-widget",
+      "sourceTreeSHA256": "72a2c50aba7f72a9adbfbc71640ddc76b235cfe5268d2b2a112d78102e44fb7d",
+      "illustrativeMetadataSHA256": "7da679181b8154447a35da22c0979cfdd485c856922985d516bfede308c290eb",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [
+          {
+            "id": "org.example.feathercompat.widget",
+            "path": "PlugIns/Widget.appex"
+          }
+        ],
+        "files": [
+          "Mine",
+          "PlugIns/Widget.appex/Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": false,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Incompatible",
+            "main": true,
+            "original": "Unsigned input"
+          },
+          {
+            "id": "org.example.feathercompat.widget",
+            "idStatus": "Matches inspected values",
+            "main": false,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": true,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "different-namespace",
+      "sourceTreeSHA256": "bbba023270a895c5a1b228ab1c0b6a60f9d77628834dc07658a00c883e40e502",
+      "illustrativeMetadataSHA256": "cdb4a52f43719a02aceaaf39b990927c0d4f8364952995fa297b6e57ac08bee9",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": [
+          "Mine"
+        ]
+      },
+      "forkReview": {
+        "permitsPreparation": false,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Incompatible",
+            "main": true,
+            "original": "Unsigned input"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": false,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    },
+    {
+      "case": "missing-executable",
+      "sourceTreeSHA256": "257b2f730b2e49bf4b7ff42e8b8a17f6b8504125816fb897d1a116254e54985d",
+      "illustrativeMetadataSHA256": "f8d52a32b9db7e6816338d127af07c324806ba1b5e7b9fa78ecffbed0e4f087e",
+      "upstreamNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": []
+      },
+      "forkNativeInventory": {
+        "root": "org.example.feathercompat",
+        "described": true,
+        "enumerated": true,
+        "folders": [],
+        "files": []
+      },
+      "forkReview": {
+        "permitsPreparation": false,
+        "permitsWithNoIdentity": false,
+        "targets": [
+          {
+            "id": "org.example.feathercompat",
+            "idStatus": "Matches inspected values",
+            "main": true,
+            "original": "Incompatible"
+          }
+        ]
+      },
+      "forkNativeConcreteClaimTiedToHost": true,
+      "forkHasProvisionableChild": false,
+      "originalIOSSigningReturn": "not-exercised",
+      "forkIOSSigningReturn": "not-exercised",
+      "verifiedDeviceInstall": false
+    }
+  ]
+}
