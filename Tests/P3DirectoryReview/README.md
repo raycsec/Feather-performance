@@ -35,3 +35,15 @@ Do not send this synthetic header to the installation interface. A separate
 lawfully owned, tester-created executable signed with the tester's own
 appropriate identity is required for end-to-end signature/install acceptance.
 No device or APFS results are implied by these Linux tests.
+
+Optional production one-use ZIP producer tests require an existing checked-out
+Minizip source matching the checked-in dependency digests:
+
+    MINIZIP_DIR=/path/to/pinned/minizip PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
+    FEATHER_P3_FULL_SPARSE=1 MINIZIP_DIR=/path/to/pinned/minizip PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_direct_package.DirectPackage.test_sparse_zip64_full_stream_20_and_30
+
+The opt-in test actually streams both 20 and 30 GiB synthetic sparse logical
+contents and decompresses through the final marker/CRC; it creates temporary
+ZIP64 output, not expanded data. It prints elapsed producer time and logical /
+allocated output lengths. These are compressible zero-hole fixtures and must
+not be extrapolated to a real 20/30 GiB application or APFS clone cost.
