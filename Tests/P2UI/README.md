@@ -27,3 +27,13 @@ screenshot, ZIP, receipt, database, container or diagnostic log.
 
 Offline: `python3 -B Tests/P2UI/test_gate.py`. A Linux fixture or Swift parse pass is
 not an Apple pass. Do not report simulator success without the matching CI job.
+
+**P6 timing/diagnostics only.** In the [P3 Intel log](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/job/163928025394),
+simctl recorded `Finished` after 04:49; Xcode then emitted destination diagnostics,
+but the combined 49-minute step expired without recording a compiler/linker exit
+or reaching XCTest. That is neither a Files failure nor a successful build.
+The [P2 passed case](../../Docs/build-evidence/e2c061d-intel-files.json) remains
+a different source. P6 gives boot its own 12 minutes and build/product setup 65;
+one build, no retry. Every 90 seconds the build watchdog emits observed object/
+Swift-module file counts only, not a completion percentage or proof of activity.
+P3 and ActivityKit still require their own separate results on this revision.

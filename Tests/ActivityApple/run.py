@@ -89,8 +89,14 @@ def main():
             with manager.open('a') as handle:handle.write((w/'Tests/ActivityApple/NativeProgress.part').read_text())
             device=run(['xcrun','simctl','create','Feather-Activity-Probe-'+os.urandom(4).hex(),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2'],read=True).strip()
             if str(uuid.UUID(device)).lower()!=device.lower():raise SystemExit('Unexpected simulator ID')
-            run(['xcrun','simctl','boot',device]);run(['xcrun','simctl','bootstatus',device,'-b'],timeout=240)
+            boot=time.monotonic()
+            print('ACTIVITY_SIM boot.start',flush=True)
+            run(['xcrun','simctl','boot',device],timeout=150)
+            run(['xcrun','simctl','bootstatus',device,'-b'],timeout=480)
+            print('ACTIVITY_SIM boot.finished wall_seconds='+str(int(time.monotonic()-boot)),flush=True)
+            print('ACTIVITY_SIM build.start',flush=True)
             run(['xcodebuild','-quiet','-project','Feather.xcodeproj','-scheme','Feather','-configuration','Release','-destination','platform=iOS Simulator,id='+device,'-derivedDataPath',str(build),'-clonedSourcePackagesDirPath',str(spm),'-onlyUsePackageVersionsFromResolvedFile','ARCHS='+platform.machine(),'ONLY_ACTIVE_ARCH=YES','CODE_SIGN_STYLE=Manual','CODE_SIGN_IDENTITY=-','DEVELOPMENT_TEAM=','build'],cwd=w,timeout=2400)
+            print('ACTIVITY_SIM build.finished',flush=True)
             app=build/'Build/Products/Release-iphonesimulator/Feather.app'
             if not (app/'PlugIns/FeatherActivity.appex/FeatherActivity').is_file():raise SystemExit('Missing actual extension')
             if before and hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()==before:

@@ -11,7 +11,7 @@ out=temp/'Feather-activity-evidence';out.mkdir(exist_ok=False)
 normal=out/'activity.json';restart=out/'relaunch.json';grant=out/'continued.json'
 cmd=[sys.executable,'-B',str(root/'Tests/ActivityApple/run.py'),'--result',str(normal),'--relaunch-result',str(restart),
      '--grant-result',str(grant),'--spm',str(temp/'spm'),'--reuse-finished-ci-derived',str(temp/'feather-p2-ui/derived')]
-try:code=subprocess.run(cmd,cwd=root,timeout=3020).returncode
+try:code=subprocess.run(cmd,cwd=root,timeout=3320).returncode
 except subprocess.TimeoutExpired:code=124
 ok=artifact_ok()
 if not ok:code=1

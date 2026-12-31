@@ -319,7 +319,7 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 212
+    timeout-minutes: 245
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -339,10 +339,13 @@ jobs:
       - name: Verify same-run device IPA provenance and Intel compatibility of resolved XCFramework binaries
         timeout-minutes: 14
         run: bash Tests/P2UI/run.sh prepare
-      - name: Boot a fresh iOS 26.2 simulator and build the actual Release app for the native slice
+      - name: Boot a new iOS 26.2 simulator and wait for the system to finish migration
+        timeout-minutes: 12
+        run: bash Tests/P2UI/run.sh boot
+      - name: Build the actual Release app and UI bundle for the native slice, then seed the fixture
         id: release_ui_build
-        timeout-minutes: 49
-        run: bash Tests/P2UI/run.sh build
+        timeout-minutes: 65
+        run: bash Tests/P2UI/run.sh compile
       - name: Check Settings storage, About credits and one real Files import across process restart
         id: picker
         timeout-minutes: 16
@@ -411,7 +414,7 @@ jobs:
       - name: Observe real Apple ActivityKit state and exact same daemon attempt in two processes (isolated simulator)
         id: actual_activity
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}
-        timeout-minutes: 55
+        timeout-minutes: 60
         run: python3 -B Tests/ActivityApple/ci.py
       - name: Retain separate observed ActivityKit and restart reports (including unavailable)
         if: ${{ !cancelled() && (steps.actual_activity.outcome == 'success' || steps.actual_activity.outcome == 'failure') }}
