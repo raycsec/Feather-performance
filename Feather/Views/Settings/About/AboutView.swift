@@ -7,7 +7,6 @@
 
 import SwiftUI
 import NimbleViews
-import NimbleJSON
 
 // MARK: - Extension: Model
 extension AboutView {
@@ -26,7 +25,6 @@ struct AboutView: View {
 		.init(name: "Lakhan Lothiyi", desc: "AltStore Repositories", github: "llsc12"),
 	]
 	
-	let pngURL = URL(string: "https://sponsors.claration.dev/sponsors.png")!
 	
 	// MARK: Body
 	var body: some View {
@@ -58,35 +56,6 @@ struct AboutView: View {
 				.transition(.slide)
 			}
 			
-			NBSection(.localized("Sponsors")) {
-				Label(.localized("This couldn't have been done without my sponsors!"), systemImage: "heart")
-					.foregroundStyle(.secondary)
-					.padding(.vertical, 2)
-				AsyncImage(url: pngURL) { phase in
-					switch phase {
-					case .empty:
-						ProgressView()
-							.frame(maxWidth: .infinity)
-							.frame(height: 120)
-					case .success(let image):
-						image
-							.resizable()
-							.scaledToFit()
-							.frame(maxWidth: .infinity)
-							.listRowInsets(EdgeInsets())
-					case .failure:
-						Image(systemName: "photo")
-							.resizable()
-							.scaledToFit()
-							.frame(maxWidth: .infinity)
-							.foregroundColor(.gray)
-							.frame(height: 120)
-						
-					@unknown default:
-						EmptyView()
-					}
-				}
-			}
 		}
 	}
 }
@@ -103,14 +72,17 @@ extension AboutView {
 			UIApplication.open("https://github.com/\(github)")
 		} label: {
 			HStack {
-				FRIconCellView(
-					title: name ?? github,
-					subtitle: desc ?? "",
-					iconUrl: URL(string: "https://github.com/\(github).png")!,
-					size: 45,
-					isCircle: true
-				)
-				
+				Image(systemName: "person.crop.circle")
+					.font(.title2)
+					.accessibilityHidden(true)
+				VStack(alignment: .leading) {
+					Text(verbatim: name ?? github)
+					if let desc, !desc.isEmpty {
+						Text(verbatim: desc).font(.footnote).foregroundStyle(.secondary)
+					}
+				}
+				Spacer()
+
 				Image(systemName: "arrow.up.right")
 					.foregroundColor(.secondary.opacity(0.65))
 			}
