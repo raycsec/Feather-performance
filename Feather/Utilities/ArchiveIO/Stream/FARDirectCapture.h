@@ -17,6 +17,9 @@ typedef struct {
 FARResult FARCaptureOriginal(FAIFile *pin,const char *store,const char *uuid,int policy,
                              uint64_t indexBudget,unsigned chunkBytes,uint64_t reserveBytes,
                              FARProgress progress,void *context,FARDirectCaptureResult *out);
+FARResult FARCaptureOriginalDetailed(FAIFile *pin,const char *store,const char *uuid,int policy,
+                             uint64_t indexBudget,unsigned chunkBytes,uint64_t reserveBytes,
+                             FARProgress progress,void *context,FARDirectCaptureResult *out,FARPlanIssue *issue);
 #ifdef __cplusplus
 }
 #endif

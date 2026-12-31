@@ -48,7 +48,7 @@ enum FeatherArchiveIO {
 		return Unmanaged<Transfer>.fromOpaque(context).takeUnretainedValue().tick(done, total)
 	}
 
-	static func check(_ result: FARResult) throws {
+	static func check(_ result: FARResult, localDetails: [String:Any] = [:]) throws {
 		if result == FAR_OK { return }
 		if result == FAR_CANCELLED { throw CancellationError() }
 		let message: String
@@ -67,8 +67,9 @@ enum FeatherArchiveIO {
 		case FAR_INVALID_INFO: message = "The main Info.plist is empty, oversized or not a regular file. Use a fresh export."
 		default: message = "Could not read the source or write to the private staging area."
 		}
-		throw NSError(domain: "Feather.ArchiveIO", code: Int(result.rawValue),
-					  userInfo: [NSLocalizedDescriptionKey: message])
+		var details = localDetails
+		details[NSLocalizedDescriptionKey] = message
+		throw NSError(domain: "Feather.ArchiveIO", code: Int(result.rawValue), userInfo: details)
 	}
 
 	private final class ReadAccess: @unchecked Sendable {

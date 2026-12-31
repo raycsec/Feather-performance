@@ -53,14 +53,15 @@ static int try_member(void *ctx,uint64_t ordinal,uint32_t crc,int *restored){
     return fs_snapshot_import_resume_member(ctx,ordinal,crc,restored);
 }
 static FARResult map_fs(int e){return e==ECANCELED?FAR_CANCELLED:(e==ENOSPC||e==EDQUOT)?FAR_DISK_SPACE:e==EBADMSG?FAR_INTEGRITY:FAR_IO;}
-FARResult FARCaptureOriginal(FAIFile *pin,const char *store,const char *uuid,int policy,
-                             uint64_t budget,unsigned chunk,uint64_t reserve,FARProgress cb,void *user,FARDirectCaptureResult *out){
+FARResult FARCaptureOriginalDetailed(FAIFile *pin,const char *store,const char *uuid,int policy,
+                             uint64_t budget,unsigned chunk,uint64_t reserve,FARProgress cb,void *user,FARDirectCaptureResult *out,FARPlanIssue *issue){
+    if(issue)memset(issue,0,sizeof(*issue));
     if(!out||!store||!uuid||!pin||policy<0||policy>2||(chunk!=(64u<<10)&&chunk!=(256u<<10)))return FAR_IO;
     memset(out,0,sizeof(*out));
     if(!FAIUnchanged(pin))return FAR_INTEGRITY;
     FARStreamPlan *plan=NULL;FARStreamPlanInfo info={0};
     struct watch w={.fn=cb,.user=user,.reserve=reserve,.fs=-1};
-    FARResult r=FARPrepareStream(FAIDescriptor(pin),budget,progress_adapter,&w,&plan,&info);
+    FARResult r=FARPrepareStreamDetailed(FAIDescriptor(pin),budget,progress_adapter,&w,&plan,&info,issue);
     if(r!=FAR_OK)return r;
     FSSnapshotImport *tx=NULL;
     char parent[PATH_MAX];size_t n=strlen(store);
@@ -96,4 +97,9 @@ end:
     if(tx)out->abort_errno=fs_snapshot_import_abort(&tx);
     if(w.fs>=0)close(w.fs);
     FARFreeStream(plan);return r;
+}
+
+FARResult FARCaptureOriginal(FAIFile *pin,const char *store,const char *uuid,int policy,
+                             uint64_t budget,unsigned chunk,uint64_t reserve,FARProgress cb,void *user,FARDirectCaptureResult *out){
+    return FARCaptureOriginalDetailed(pin,store,uuid,policy,budget,chunk,reserve,cb,user,out,NULL);
 }

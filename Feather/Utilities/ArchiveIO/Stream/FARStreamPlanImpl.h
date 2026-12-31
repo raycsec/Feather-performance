@@ -100,10 +100,18 @@ static int matching_central_ut(const unsigned char *p,size_t n,const unsigned ch
     }
     return found;
 }
+static void note_plan_issue(FARPlanIssue *issue,FARZipPart part,const char *member,uint64_t where){
+    if(!issue || issue->part!=FAR_ZIP_PART_NONE)return;
+    issue->part=part;
+    if(where<=INT64_MAX){issue->has_offset=1;issue->offset=where;}
+    if(member){size_t len=strlen(member);if(len>0 && len<sizeof(issue->member))memcpy(issue->member,member,len+1);}
+}
 static int extras(const unsigned char *p,size_t n,int local,int64_t *mtime,
-                  const unsigned char *central,size_t centralLen){
+                  const unsigned char *central,size_t centralLen,size_t *fieldOffset){
+    const unsigned char *begin=p;
     int fallback=0,seenUT=0,usedCompact=0;
     while(n){
+        if(fieldOffset)*fieldOffset=(size_t)(p-begin);
         if(n<4)return -1;
         unsigned tag=le16(p),len=le16(p+2);p+=4;n-=4;
         if(len>n)return -1;
@@ -158,27 +166,38 @@ static int exact_at(int fd,void *out,size_t n,uint64_t pos){
    data; do not trust equal filename lengths alone. Common self-extracting
    ZIP preambles are handled via MiniZip's true positioned data offset. */
 static FARResult local_fields(int fd,unzFile zip,const unz_file_info64 *m,const char *raw,
-                              int64_t *mtime,int *fallback,const unsigned char *central,size_t centralLen){
-    if(unzOpenCurrentFile(zip)!=UNZ_OK)return FAR_INVALID_ARCHIVE;
+                              int64_t *mtime,int *fallback,const unsigned char *central,size_t centralLen,
+                              const char *checkedMember,FARPlanIssue *issue){
+    if(unzOpenCurrentFile(zip)!=UNZ_OK){
+        note_plan_issue(issue,FAR_ZIP_PART_LOCAL,checkedMember,UINT64_MAX);
+        return FAR_INVALID_ARCHIVE;
+    }
+    FARZipPart part=FAR_ZIP_PART_LOCAL;uint64_t where=UINT64_MAX;
     int extra=unzGetLocalExtrafield(zip,NULL,0);
     uint64_t data=unzGetCurrentFileZStreamPos64(zip);
     FARResult r=FAR_OK;
     if(extra<0 || data < (uint64_t)extra + m->size_filename + 30)r=FAR_INVALID_ARCHIVE;
     else{
-        uint64_t start=data-(uint64_t)extra-m->size_filename-30;
+        uint64_t start=data-(uint64_t)extra-m->size_filename-30;where=start;
         unsigned char header[30],name[FAR_PATH],buf[4096];
         if(!exact_at(fd,header,30,start)||le32(header)!=0x04034b50u||
            le16(header+6)!=(unsigned)m->flag||le16(header+8)!=(unsigned)m->compression_method||
            le16(header+26)!=m->size_filename||le16(header+28)!=(unsigned)extra||
            !exact_at(fd,name,m->size_filename,start+30)||memcmp(raw,name,m->size_filename))r=FAR_INVALID_ARCHIVE;
         else if((size_t)extra>sizeof(buf))*fallback=1;
-        else if(extra && !exact_at(fd,buf,(size_t)extra,data-(size_t)extra))r=FAR_INVALID_ARCHIVE;
-        else if(extra){int result=extras(buf,(size_t)extra,1,mtime,central,centralLen);
-            if(result<0)r=FAR_INVALID_ARCHIVE;else if(result)*fallback=1;}
+        else if(extra){
+            size_t field=0;where=data-(size_t)extra;part=FAR_ZIP_PART_EXTRA;
+            if(!exact_at(fd,buf,(size_t)extra,where))r=FAR_INVALID_ARCHIVE;
+            else{
+                int result=extras(buf,(size_t)extra,1,mtime,central,centralLen,&field);
+                if(result<0){where+=field;r=FAR_INVALID_ARCHIVE;}else if(result)*fallback=1;
+            }
+        }
     }
     /* For a nonempty file this is metadata-only; CRC is mandatory during
        replay. A claimed empty file/dir also has to pass its empty CRC. */
     if(unzCloseCurrentFile(zip)!=UNZ_OK && r==FAR_OK)r=FAR_INTEGRITY;
+    if(r==FAR_INVALID_ARCHIVE)note_plan_issue(issue,part,checkedMember,where);
     return r;
 }
 static FARResult preflight_link(unzFile z,uint64_t size){
@@ -202,7 +221,8 @@ void FARFreeStream(FARStreamPlan *plan){
     if(plan){free(plan->names);free(plan->nodes);free(plan);}
 }
 
-static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info,int namesOnly){
+static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info,int namesOnly,FARPlanIssue *issue){
+    if(issue)memset(issue,0,sizeof(*issue));
     if(fd<0 || !out || *out || !info)return FAR_IO;
     memset(info,0,sizeof(*info));if(budget>(64u<<20))budget=64u<<20;
     FARStreamPlan *p=calloc(1,sizeof(*p));if(!p)return FAR_IO;
@@ -256,7 +276,7 @@ static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,F
             }
             node->type=kind==S_IFDIR?'D':'F';node->size=m.uncompressed_size;node->crc=(uint32_t)m.crc;
             if(namesOnly){
-                int ignored=0;r=local_fields(fd,z,&m,raw,&node->mtime,&ignored,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0);
+                int ignored=0;r=local_fields(fd,z,&m,raw,&node->mtime,&ignored,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0,path,issue);
                 if(r)goto end;
                 continue;
             }
@@ -266,11 +286,11 @@ static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,F
             node->mtime=dos_mtime((uint32_t)m.dosDate,p->implicitTime);
             if(node->mtime<0)fallback=1;
             if(m.size_file_extra>sizeof(extra))fallback=1;
-            else{int e=extras(extra,m.size_file_extra,0,&node->mtime,NULL,0);if(e<0){r=FAR_INVALID_ARCHIVE;goto end;}if(e)fallback=1;}
-            r=local_fields(fd,z,&m,raw,&node->mtime,&fallback,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0);if(r)goto end;
-            if(unzGetFilePos64(z,&node->pos)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;goto end;}
+            else{int e=extras(extra,m.size_file_extra,0,&node->mtime,NULL,0,NULL);if(e<0){note_plan_issue(issue,FAR_ZIP_PART_EXTRA,path,UINT64_MAX);r=FAR_INVALID_ARCHIVE;goto end;}if(e)fallback=1;}
+            r=local_fields(fd,z,&m,raw,&node->mtime,&fallback,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0,path,issue);if(r)goto end;
+            if(unzGetFilePos64(z,&node->pos)!=UNZ_OK){note_plan_issue(issue,FAR_ZIP_PART_CENTRAL,path,UINT64_MAX);r=FAR_INVALID_ARCHIVE;goto end;}
         }
-        if(rc!=UNZ_END_OF_LIST_OF_FILE||ordinal!=global.number_entry){r=FAR_INVALID_ARCHIVE;goto end;}
+        if(rc!=UNZ_END_OF_LIST_OF_FILE||ordinal!=global.number_entry){note_plan_issue(issue,FAR_ZIP_PART_CENTRAL,NULL,UINT64_MAX);r=FAR_INVALID_ARCHIVE;goto end;}
         r=finish_layout(&layout);if(r)goto end;
         if(!pass){
             if(used>SIZE_MAX/sizeof(*p->nodes) || used>budget/sizeof(*p->nodes) ||
@@ -298,11 +318,14 @@ end:
 }
 
 FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info){
-    return prepare_plan(fd,budget,cb,user,out,info,0);
+    return prepare_plan(fd,budget,cb,user,out,info,0,NULL);
+}
+FARResult FARPrepareStreamDetailed(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info,FARPlanIssue *issue){
+    return prepare_plan(fd,budget,cb,user,out,info,0,issue);
 }
 static FARResult unicode_spelling_proof(int fd,FARProgress cb,void *user){
     FARStreamPlan *tmp=NULL;FARStreamPlanInfo info;
-    FARResult r=prepare_plan(fd,32u<<20,cb,user,&tmp,&info,1);
+    FARResult r=prepare_plan(fd,32u<<20,cb,user,&tmp,&info,1,NULL);
     FARFreeStream(tmp);
     return r==FAR_STREAM_FALLBACK?FAR_LIMIT:r;
 }

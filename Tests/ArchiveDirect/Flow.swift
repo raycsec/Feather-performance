@@ -53,6 +53,21 @@ private final class Box: @unchecked Sendable {
 		guard case .extracted(let l)=decision else{fatalError("unexpected compatibility result")};l.close()
         let restored=try Data(contentsOf:compatibility.appendingPathComponent("Payload/Test.app/extra"))
         precondition(restored==Data([0x78]))
+        let badTime = root.appendingPathComponent("conflicting-time.ipa")
+        let expectedAt = try String(contentsOf:root.appendingPathComponent("conflicting-time.offset"),encoding:.utf8)
+        do {
+            _ = try await hub.resolve(source:badTime,hashProgress:{_,_ in},isCancelled:{false},validate:{_ in false},extract:{ pin in
+                _ = try await pin.captureDirect(store:store,version:UUID(),encoding:0,progress:{_,_ in},isCancelled:{false})
+            })
+            fatalError("unsupported conflicting local/central timestamp was not rejected")
+        } catch {
+            let e=error as NSError
+            precondition(e.domain=="Feather.ArchiveIO" && e.code==Int(FAR_INVALID_ARCHIVE.rawValue))
+            precondition(e.userInfo["FeatherArchivePart"] as? String == "extraField")
+            precondition(e.userInfo["FeatherArchiveMember"] as? String == "Payload/Test.app/files/data")
+            precondition((e.userInfo["FeatherArchiveOffset"] as? NSNumber)?.int64Value == Int64(expectedAt))
+        }
+        print("PASS: actual pinned Swift error carries validated relative member, native stage and absolute byte offset")
 		print("PASS: Swift coordinated pinned source -> direct CAS, durable receipt reused with no second decode, compatibility fallback on the same fd without publishing")
 	}
 }

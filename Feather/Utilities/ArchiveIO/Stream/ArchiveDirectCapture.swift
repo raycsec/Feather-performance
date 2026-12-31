@@ -40,14 +40,14 @@ extension ArchivePinnedSource {
 				// Return committed ownership even if a user cancels immediately
 				// afterwards. Caller records it before any later cancellation check.
 				try borrow(recheck:false){pin in
-					var out=FARDirectCaptureResult()
+					var out=FARDirectCaptureResult(), issue=FARPlanIssue()
 					let budget=FeatherMemoryBudget.current()
 					let status=withExtendedLifetime(control){
-						FARCaptureOriginal(pin,store.path,version.uuidString.lowercased(),Int32(encoding),
+						FARCaptureOriginalDetailed(pin,store.path,version.uuidString.lowercased(),Int32(encoding),
 										   budget.constrained ? 6<<20 : 32<<20,budget.chunkBytes,64<<20,
 										   {ctx,d,t in guard let ctx else{return 1}
 											   return Unmanaged<DirectProgress>.fromOpaque(ctx).takeUnretainedValue().tick(d,t)
-										   },Unmanaged.passUnretained(control).toOpaque(),&out)
+										   },Unmanaged.passUnretained(control).toOpaque(),&out,&issue)
 					}
 					if status==FAR_STREAM_FALLBACK{return nil}
 					if status != FAR_OK && (out.commit_attempted != 0 || out.abort_errno != 0) {
@@ -63,7 +63,21 @@ extension ArchivePinnedSource {
 					if status==FAR_IO && out.sink_errno != 0 {
 						throw NSError(domain:NSPOSIXErrorDomain,code:Int(out.sink_errno))
 					}
-					try FeatherArchiveIO.check(status)
+					if status == FAR_INVALID_ARCHIVE, issue.part != FAR_ZIP_PART_NONE {
+                        var detail = [String:Any]()
+                        switch issue.part {
+                        case FAR_ZIP_PART_CENTRAL: detail["FeatherArchivePart"]="centralHeader"
+                        case FAR_ZIP_PART_LOCAL: detail["FeatherArchivePart"]="localHeader"
+                        case FAR_ZIP_PART_EXTRA: detail["FeatherArchivePart"]="extraField"
+                        default: break
+                        }
+                        if issue.has_offset != 0, let offset=Int64(exactly:issue.offset) { detail["FeatherArchiveOffset"]=offset }
+                        if let member=withUnsafeBytes(of:&issue.member,{String(bytes:$0.prefix(while:{$0 != 0}),encoding:.utf8)}), !member.isEmpty {
+                            detail["FeatherArchiveMember"]=member
+                        }
+                        try FeatherArchiveIO.check(status,localDetails:detail)
+                    }
+                    try FeatherArchiveIO.check(status)
 					let name=withUnsafeBytes(of:&out.snapshot.app_name){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
 					let digest=withUnsafeBytes(of:&out.snapshot.manifest_sha256){String(decoding:$0.prefix(while:{$0 != 0}),as:UTF8.self)}
 					return DirectArchiveCapture(appName:name,manifestSHA256:digest,

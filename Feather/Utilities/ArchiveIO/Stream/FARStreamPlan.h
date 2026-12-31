@@ -15,6 +15,14 @@ typedef struct {
    valid-but-unsupported representation or metadata budget, not corruption. */
 FARResult FARPrepareStream(int fd,uint64_t metadataBudget,FARProgress cb,void *user,
                            FARStreamPlan **out,FARStreamPlanInfo *info);
+/* Best-effort, first observed plan fault only. Offsets are absolute in the
+   original archive, never computed from central-relative positions (SFX).
+   Member is present only for a fully validated archive-relative spelling
+   that fits in full. Never a source URL or host filesystem path. */
+typedef enum { FAR_ZIP_PART_NONE=0, FAR_ZIP_PART_CENTRAL, FAR_ZIP_PART_LOCAL, FAR_ZIP_PART_EXTRA } FARZipPart;
+typedef struct { FARZipPart part; uint32_t has_offset; uint64_t offset; char member[256]; } FARPlanIssue;
+FARResult FARPrepareStreamDetailed(int fd,uint64_t metadataBudget,FARProgress cb,void *user,
+                                   FARStreamPlan **out,FARStreamPlanInfo *info,FARPlanIssue *issue);
 void FARFreeStream(FARStreamPlan *plan);
 typedef struct {
     uint64_t inflated_bytes, resumed_bytes, resumed_members;

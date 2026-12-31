@@ -42,6 +42,7 @@ def route(exe,source,expected,app):
         assert report['direct']==expected and report['sourceUnchanged'],(source.name,report)
         assert report['hashedBytes']==source.stat().st_size
         if expected in (0,15):
+            assert report['part']==report['hasOffset']==0,report
             assert report['validate']==report['restore']==0,report
             if expected==15:assert report['stage']==report['stageCapture']==0
             with zipfile.ZipFile(source) as z:
@@ -65,19 +66,33 @@ def route(exe,source,expected,app):
     assert source_before==hashfile(source)
     return {'archive':source.name,'sha256':source_before,**report}
 def main():
-    a=argparse.ArgumentParser();a.add_argument('exe',type=P);a.add_argument('--pair',type=P,nargs=2);args=a.parse_args();exe=str(args.exe.resolve())
+    a=argparse.ArgumentParser();a.add_argument('exe',type=P);a.add_argument('--pair',type=P,nargs=2);a.add_argument('--swift-control',type=P);args=a.parse_args();exe=str(args.exe.resolve())
     if args.pair:
         assert tuple(map(hashfile,args.pair))==KNOWN,'Unexpected inputs; refuse to inspect'
         result=[route(exe,p,15,'IMUNavigator.app') for p in args.pair]
         assert result[0]['independentTreeSha256']==result[1]['independentTreeSha256']
         print(json.dumps(result,indent=2));return
-    t=struct.pack('<I',1700000000)
+    t=struct.pack('<I',1700000000);aux=struct.pack('<HHB',0xcafe,1,6)
     cases=[('canonical',ut(1,t),None,0),('copied-atime',ut(3,t),None,15),('copied-ctime',ut(5,t),None,15),
            ('copied-both',ut(7,t),None,15),('different',ut(3,t),ut(3,struct.pack('<I',1700000001)),1),
            ('no-equal-central',ut(3,t),ut(1,t),1),('partial-time',ut(3,t+b'\x00'),None,1),
-           ('ambiguous',ut(3,t)*2,None,1)]
+           ('ambiguous',ut(3,t)*2,None,1),('second-field',aux+ut(3,t),aux+ut(1,t),1)]
     with tempfile.TemporaryDirectory() as d:
         for label,body,c,expected in cases:
-            p=P(d)/(label+'.ipa');synthetic(p,body,c);route(exe,p,expected,'Test.app')
+            p=P(d)/(label+'.ipa');synthetic(p,body,c);result=route(exe,p,expected,'Test.app')
+            if expected!=1:continue
+            assert result['part']==3 and result['namedDataMember']==1,result
+            if label=='partial-time': # The central TLV itself fails. No invented offset.
+                assert result['hasOffset']==0;continue
+            with zipfile.ZipFile(p) as z, p.open('rb') as f:
+                offset=z.getinfo('Payload/Test.app/files/data').header_offset
+                f.seek(offset+26);nameLen,extraLen=struct.unpack('<HH',f.read(4))
+                assert extraLen>0;utAt=offset+30+nameLen+(len(aux) if label=='second-field' else 0)
+            assert result['hasOffset']==1 and result['offset']==utAt,result
+            if label=='second-field' and args.swift_control:
+                # The independent Swift test must reject the same bytes with the exact observed local offset.
+                dest=args.swift_control
+                with dest.open('xb') as f:f.write(p.read_bytes())
+                with dest.with_suffix('.offset').open('x') as f:f.write(str(utAt))
     print(f'PASS: {len(cases)} local/central UT controls, decisions, full CRC/CAS restore and independent file bytes.')
 if __name__=='__main__':main()

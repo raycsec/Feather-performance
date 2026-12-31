@@ -17,9 +17,9 @@ int main(int argc,char **argv){
     if(!path(store,argv[2],"cas")||!path(stage,argv[2],"stage")||!path(dest,argv[2],"restored")||
        !path(payload,stage,"Payload")||!path(app,payload,argv[3])||mkdir(dest,0700))return 3;
     FAIFile *pin=FAIOpen(argv[1]);if(!pin)return 4;
-    unsigned char digest[32];uint64_t hashed=0;FARDirectCaptureResult direct={0};
+    unsigned char digest[32];uint64_t hashed=0;FARDirectCaptureResult direct={0};FARPlanIssue issue={0};
     if(FAIFingerprint(pin,digest,&hashed,64u<<10,NULL,NULL))return 5;
-    FARResult status=FARCaptureOriginal(pin,store,id,1,32u<<20,64u<<10,0,NULL,NULL,&direct);
+    FARResult status=FARCaptureOriginalDetailed(pin,store,id,1,32u<<20,64u<<10,0,NULL,NULL,&direct,&issue);
     FSSnapshotStats captured=direct.snapshot,verified={0},restored={0};
     int staged=-1,cas=-1,v=-1,r=-1;
     if(status==FAR_STREAM_FALLBACK){
@@ -34,7 +34,8 @@ int main(int argc,char **argv){
         if(!r && strcmp(restored.manifest_sha256,verified.manifest_sha256))return 7;
     }
     printf("{\"direct\":%d,\"stage\":%d,\"stageCapture\":%d,\"validate\":%d,\"restore\":%d,"
+           "\"part\":%d,\"hasOffset\":%u,\"offset\":%" PRIu64 ",\"namedDataMember\":%d,"
            "\"hashedBytes\":%" PRIu64 ",\"logicalBytes\":%" PRIu64 ",\"sourceUnchanged\":%s}\n",
-           status,staged,cas,v,r,hashed,captured.logical_bytes,FAIUnchanged(pin)?"true":"false");
+           status,staged,cas,v,r,issue.part,issue.has_offset,issue.offset,!strcmp(issue.member,"Payload/Test.app/files/data"),hashed,captured.logical_bytes,FAIUnchanged(pin)?"true":"false");
     FAIClose(pin);return 0;
 }

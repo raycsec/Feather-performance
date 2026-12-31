@@ -25,3 +25,5 @@
 仅对完整、有界、同一成员中央目录唯一 UT 字节逐字相同的紧凑形式允许原有受控暂存；不擅造缺少的 atime/ctime，不改变 ZIP 大小、名称、CRC、路径或存储语义。此例**仍需暂存空间**。修复前普通包已完整经备用路径导入/恢复，STORE 在直接检查时失败；修复后两份均经固定输入身份、完整暂存解码、CAS 入库/验证/恢复，还原全部 31 个文件、36,872,167 字节和 mode 均与独立 ZIP 读数一致。这里不是 iOS Files/真机安装验收。
 
 `Tests/ArchiveDirect/run.sh` 自动验证确定性自造小包的正负情况。可在持有上述两份**精确摘要**的本机，用编译好的 `time_extra_route` 和 `python3 Tests/ArchiveDirect/time_extra.py /absolute/path/to/time_extra_route --pair /path/to/IMUNavigator_Feather_STORE.ipa /path/to/IMUNavigator_Unsigned.ipa` 复核。它不寻找其他文件、不修改源、不下载资料，暂存与恢复写入独立临时目录。
+
+可选的 native 错误证据只在真实读失败的位置产生：在通过路径分类后才附有界的 ZIP 相对成员；可定位到本地头或具体 TLV 格式时给出自原始文件起的字节偏移。中央目录相对位置不直接等于物理偏移（兼容 SFX 等前缀），不确定时不报告。返回值仍为原错误分类，成功/回退不携带虚假诊断。回归从固定 FD 的 Swift 导入入口实际捕获 NSError 并核对独立读出的第二个附加字段偏移。
