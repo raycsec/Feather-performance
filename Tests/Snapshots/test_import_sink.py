@@ -1,4 +1,5 @@
 """Actual CAS import transaction; ZIP ownership/CRC tests live with the producer."""
+import contextlib
 import concurrent.futures
 import ctypes as C
 import errno
@@ -90,13 +91,15 @@ class ImportSink(unittest.TestCase):
     def test_rejected_events_poison_transaction(self):
         app='Demo.app'
         for event in ('ancestor','duplicate','case','dot','unicode','prefix','oversize','underrun','uncounted','missinginfo','link','no_traverse'):
-            with self.subTest(event=event):
-                v=new();t=Writer(self.lib,self.db,v,2,5);self.addCleanup(t.abort);self.assertEqual(t.dir(app),0)
+            with self.subTest(event=event), contextlib.ExitStack() as clean:
+                v=new();t=Writer(self.lib,self.db,v,2,5);clean.callback(t.abort);self.assertEqual(t.dir(app),0)
                 if event=='ancestor':rc=t.beginfile(app+'/missing/child',1)
                 elif event=='duplicate' or event=='case':
                     self.assertEqual(t.file(app+'/A',b'x'),0);rc=t.file(app+('/A' if event=='duplicate' else '/a'),b'y')
                 elif event=='dot':rc=t.dir(app+'/..')
-                elif event=='unicode':rc=t.dir(app+'/é')
+                elif event=='unicode':
+                    self.assertEqual(t.dir(app+'/é'),0) # a valid original spelling is accepted
+                    rc=t.dir(app+'/e\u0301') # a canonical alias in the SAME parent must poison
                 elif event=='prefix':
                     self.assertEqual(t.dir(app+'/a'),0);self.assertEqual(t.dir(app+'/b'),0);rc=t.file(app+'/a/c',b'y')
                 elif event=='oversize':
