@@ -1,0 +1,17 @@
+{
+  "productSource": "6ecbaf0e9882278b3af02f7f6f0b0708e3e973d9",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "swift": "Swift version 6.0.3 (swift-6.0.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "boundedFixtureInputsOnly": true,
+  "physicalDeviceOrOwnerCredentialsUsed": false,
+  "realAppleKeychainOrXCTestThisRun": false,
+  "logSha256": {
+    "final-review.log": "cc8b792dbd755021b20459a926e838905d5e281dc50e59f2cc9e0cf6049db99d",
+    "final-public-fixtures.log": "58338f4ca14e0f9bc894bbd696706107ca7fc6a9a837ff944681796e90b49ad9",
+    "final-private.log": "8d12ea3f55050e674519e0d74760d546aaec7d43203b02a53a645bdc70980534",
+    "final-ui-controller.log": "9386c551a4ab6b903a001d293d4bcb3ec4a6055bf87649b7d463e9500ae8e572",
+    "final-keychain-controller.log": "21d314427ab8c8ad8af338b28b7c6b5873b2320ad2339ea9add26f605e746ad0",
+    "final-locales.log": "8f1e554e53635ecfadb479fc8c0d8e8341383bca84ff503dba626c6654e5e379",
+    "final-retirement.log": "111e902d27397df381b0037db0c40c038ccd1ac78558095ef7f8aa4cf7ed696a"
+  }
+}

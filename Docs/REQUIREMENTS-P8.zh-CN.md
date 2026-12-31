@@ -16,3 +16,5 @@ P7 是上一份已发布包。本页记录后续候选的目标和验收要求�
 **不删资料的既有操作：**关闭本轮审核，到证书列表查看所选条目自身是否出现指纹、有效期，再回到签名页选择已有匹配的身份。拥有原文件时，持有人可用正确导出口令和匹配的描述文件另建一个条目，不必删除旧条目；不应把私钥或口令发给任何测试工位。
 
 [Apple：查找本应用可访问的钥匙串项](https://developer.apple.com/documentation/security/searching-for-keychain-items) · [条目未找到的返回值](https://developer.apple.com/documentation/security/errsecitemnotfound) · [Apple TN3125：证书与授权范围](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)。
+
+冻结的产品源码 `6ecbaf0` [32/32 组组件门通过](P8/portable-components.json)。[独立验收](P8/INDEPENDENT.zh-CN.md)及[补充套件](P8/identity-supplemental.json)还覆盖显式空值、证书无私钥/配置不匹配、可验证缺项的 add-only 恢复、源替换/撤销时拒绝、从旧审核安全重开、重新检查而不签名。新增25条提示×16语；主机不具备 iOS Keychain。实际 iOS 双进程与两个原生 SwiftUI 交互用例在同标准 Intel 作业独立出证，不等于物理手机的锁屏/生物认证/签安结果。
