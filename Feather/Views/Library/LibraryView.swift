@@ -22,6 +22,7 @@ struct LibraryView: View {
 	@State private var _followUp: LibraryFollowUp?
 	@State private var _routeError = false
 	@State private var _isImportingPresenting = false
+	@State private var _folderPresenting = false
 	@State private var _isDownloadingPresenting = false
 	@State private var _alertDownloadString: String = "" // for _isDownloadingPresenting
 	@State private var _updateCheckRotation = 0.0
@@ -212,6 +213,7 @@ struct LibraryView: View {
 					.presentationDetents([.medium, .large])
 					.presentationDragIndicator(.visible)
 			}
+			.sheet(isPresented: $_folderPresenting) { ExternalAppFolderView().showingJobProgress() }
 			.sheet(item: $_filesPresentation, onDismiss: _openFollowUp) { item in
 				SignFromFilesView(routeID:item.routeID) { _followUp = $0 }.showingJobProgress()
 			}
@@ -299,6 +301,9 @@ extension LibraryView {
     }
 	@ViewBuilder
 	private func _importActions() -> some View {
+		Button(ExternalAppWords.t("App folder in Files"), systemImage: "folder.badge.plus") {
+			_folderPresenting = true
+		}
 		Button(.localized("Sign from Files"), systemImage: "signature") {
 			_filesPresentation=FilesRoutePresentation(routeID:nil)
 		}

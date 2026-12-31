@@ -197,6 +197,9 @@ enum ExternalRun {
                     Logger(subsystem:"Feather",category:"ExternalRun").info("Writable stage: same-volume=\(stats.same_volume,privacy:.public) cloned logical bytes=\(stats.clone_bytes,privacy:.public) copied bytes=\(stats.copied_bytes,privacy:.public)")
                     let app=package.workspace.appendingPathComponent(source.name,isDirectory:true)
                     staged=app
+                    // The path-based signer may inspect Info.plists beyond .app/.appex.
+                    // Preserve the exact normal-library fresh-tree admission before review/signing.
+                    try await LegacySigningAdmission.check(app,cancelled:{signal.isCancelled})
                     try jobs.checkRunning(id);jobs.progress(id,stage:"Checking signature")
                     let report=try await Task.detached(priority:.utility) {
                         try ReviewTargets.review(app:app,inputs:inputs,cancelled:{signal.isCancelled})
