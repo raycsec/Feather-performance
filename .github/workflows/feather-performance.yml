@@ -86,6 +86,7 @@ jobs:
           python3 -B Tests/Localization/check_main_feature_keys.py
           python3 -B Tests/Localization/check_lookup_routes.py
           python3 -B Tests/DeviceAcceptance/test_corpus.py
+          python3 -B Tests/OpenSSLPackage/test_package.py
           python3 -B Tests/P2UI/test_gate.py
           python3 -B Tests/P3UI/test_gate.py
           python3 -B Tests/LegacyAttachments/check.py
@@ -279,6 +280,18 @@ jobs:
             echo "::error::Compiled localization or promotion audit failed"; failed=1
           fi
           exit "$failed"
+      - name: Check exact OpenSSL device and simulator SDKs, required ABI and library bytes in the unsigned IPA
+        timeout-minutes: 3
+        run: |
+          python3 -B Tests/OpenSSLPackage/package.py --spm "$RUNNER_TEMP/spm" \
+            --ipa "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa" --result "$RUNNER_TEMP/P9-OpenSSL-package.json"
+      - name: Save exact binary dependency evidence separately from the unsigned IPA
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P9-OpenSSL-package
+          path: ${{ runner.temp }}/P9-OpenSSL-package.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Witness the actual unsigned host and extension against independent signing-scope controls
         timeout-minutes: 5
         shell: bash

@@ -30,7 +30,7 @@ class Gate(unittest.TestCase):
     def test_project_layout_uses_committed_production_sources_without_fabricated_entitlements(self):
         # Source layout/code generation only; test double is confined to the missing XCFramework on Linux.
         sha=project.git(project.ROOT,'rev-parse','HEAD').decode().strip()
-        revision='623c84da314e85363236507ca38a4bde65df21c3'
+        revision='0a6149bff4fb00921ce0ec1811f726b166638095'
         with tempfile.TemporaryDirectory() as t:
             d=P(t);s=d/'spm/checkouts/OpenSSL';xc=s/'Frameworks/OpenSSL.xcframework';info={'LibraryIdentifier':'fixture-simulator','LibraryPath':'OpenSSL.framework','SupportedPlatform':'ios','SupportedPlatformVariant':'simulator','SupportedArchitectures':[platform.machine()]}
             h=xc/info['LibraryIdentifier']/info['LibraryPath']/'Headers';h.mkdir(parents=True);(h/'cms.h').write_text('/* fixture only */')

@@ -91,14 +91,15 @@ def original(folder):
           data['verified_resource_and_section_inventory'] is True, 'original verification did not attest an unsigned IPA')
     return ipa
 
-def intel_slices(spm):
+def intel_slices(spm, *, openssl_revision='623c84da314e85363236507ca38a4bde65df21c3'):
+    # Default preserves this controller's historical frozen 0712d37 run. Current gates pass their verified project pin.
     archs={}
     for n,pat in [('IDevice','artifacts/**/IDevice.xcframework/Info.plist'),('OpenSSL','checkouts/*/Frameworks/OpenSSL.xcframework/Info.plist')]:
         found=list(spm.glob(pat))
         check(len(found)==1, 'missing/ambiguous '+n+' manifest')
         f=found[0]
         if n=='OpenSSL':
-            check(output('git','-C',f.parents[2],'rev-parse','HEAD')=='623c84da314e85363236507ca38a4bde65df21c3','OpenSSL revision mismatch')
+            check(output('git','-C',f.parents[2],'rev-parse','HEAD')==openssl_revision,'OpenSSL revision mismatch')
         libs=[v for v in plistlib.loads(f.read_bytes())['AvailableLibraries'] if v['SupportedPlatform']=='ios' and v.get('SupportedPlatformVariant')=='simulator']
         check(len(libs)==1,'missing/ambiguous simulator library')
         arm=libs[0]; binary=f.parent/arm['LibraryIdentifier']/arm['BinaryPath']

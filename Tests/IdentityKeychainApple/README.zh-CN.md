@@ -11,7 +11,7 @@ python3 -B Tests/IdentityKeychainApple/run.py \
   --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P8-keychain.json"
 ```
 
-这一步不需要真机、系统登录凭据、开发者账号或任何个人资料。控制器从当前 Git 提交取出实际 `CertificateSecret`、`SecretMigration`、`PublicSigningInputs` 和签前判定的源码；依赖只来自同份 lockfile 的已解析 OpenSSL 3.3.3001 模拟器切片。仅构建一次性 simulator app，不修改 Feather、不创建开发者 profile、不向测试 app 塞入自选的 keychain access group 或放宽系统权限。测试应用的 bundle/service 与两个账号均为新随机值，只使用刚创建的、专属的 iPhone 17 模拟器。不枚举系统项目，不访问或重置 Mac 钥匙串。无论成败都尝试删掉那个新模拟器；清理失败会报错。构建、启动、两次前台进程、观测和清理各有硬时限。在既有 Intel job 的两个身份专门门只等单个模拟器切片，不再等 Files 所需的完整 SPM 解析；后面的原始完整解析和 Files/Activity 门仍独立运行。这一步保留自己的 JSON。
+这一步不需要真机、系统登录凭据、开发者账号或任何个人资料。控制器从当前 Git 提交取出实际 `CertificateSecret`、`SecretMigration`、`PublicSigningInputs` 和签前判定的源码；依赖只来自同份 lockfile 的已解析 OpenSSL 3.6.5000 模拟器切片。仅构建一次性 simulator app，不修改 Feather、不创建开发者 profile、不向测试 app 塞入自选的 keychain access group 或放宽系统权限。测试应用的 bundle/service 与两个账号均为新随机值，只使用刚创建的、专属的 iPhone 17 模拟器。不枚举系统项目，不访问或重置 Mac 钥匙串。无论成败都尝试删掉那个新模拟器；清理失败会报错。构建、启动、两次前台进程、观测和清理各有硬时限。在既有 Intel job 的两个身份专门门只等单个模拟器切片，不再等 Files 所需的完整 SPM 解析；后面的原始完整解析和 Files/Activity 门仍独立运行。这一步保留自己的 JSON。
 
 1. 第一进程通过产品的实际 Security.framework 调用区分“无条目”“明确存空串”“存一个非空串”。真实读取这组自造 PKCS#12、校验证书归属与文件代次后，通过产品的 add-only API 保存原本缺失的测试值；再次添加相同或不同值均须明确拒绝且不得替换。这个探针不把测试账号当成已验证的 Core Data 持久行，行的事务状态须由单独的数据库门证明。另单独由系统颁给本测试账号不透明引用，并读回同值；这只是控制，不假定产品以持久引用寻址——产品按 service 与账号精确寻址。
 2. 终止此测试 app，启动第二个不同 PID；以同一模拟器中模拟受保护数据可用为前提，从真实 Keychain 再取两个值。用这两个值分别检查**已知生成口令**的两个独立合成 PKCS#12（其中一个有意无口令），经生产签前入口精确核叶证书 DER 摘要与资料成员资格。正确身份可进入初步确认，资料不列此叶或口令原本没存就不能确认。离线信任未知是提示，不能单独阻挡该匹配正例。

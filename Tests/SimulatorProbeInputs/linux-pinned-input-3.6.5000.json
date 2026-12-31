@@ -1,0 +1,30 @@
+{
+  "binarySHA256": "7d6af709638c46d07dfea779b0e842f83cf8fa64bf75b73700939a89c6847faf",
+  "checkout": "0a6149bff4fb00921ce0ec1811f726b166638095",
+  "declaredArchitectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "declaredPlatform": "iOS Simulator",
+  "pinnedFileCount": 150,
+  "scope": "Linux: anonymous fixed Git tree and simulator object bytes only; no Apple OS execution",
+  "sections": [
+    {
+      "cpu": 16777223,
+      "filetype": 6,
+      "has_lc_code_signature": false,
+      "section_count": 10,
+      "section_sha256": "851168a7c9a0abddce5110491b5cdc4768abef237ea45e74defc9fbd7bd0b2ea",
+      "subtype": 3
+    },
+    {
+      "cpu": 16777228,
+      "filetype": 6,
+      "has_lc_code_signature": true,
+      "section_count": 11,
+      "section_sha256": "33e4049d59b03781a24d70c2c0be3b0da79a4810ce871efd4a6459f83090484b",
+      "subtype": 0
+    }
+  ],
+  "sliceWorkingBytes": 12468363
+}

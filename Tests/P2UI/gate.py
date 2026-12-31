@@ -133,7 +133,9 @@ def main():
         project(Path(args[0]))
     elif op == 'slices':
         with Path(args[1]).open('x') as f:
-            json.dump(controller.intel_slices(Path(args[0])), f)
+            pins = module('current_probe_pins', 'SimulatorProbeInputs/prepare.py')
+            pins.lockpins(ROOT)
+            json.dump(controller.intel_slices(Path(args[0]), openssl_revision=pins.REV), f)
     elif op == 'seed':
         prepare(native.checked(Path(args[1]), args[0]))
     elif op == 'inspect':

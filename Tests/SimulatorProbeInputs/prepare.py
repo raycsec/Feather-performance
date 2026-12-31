@@ -7,8 +7,8 @@ import argparse, hashlib, json, os, pathlib, platform, plistlib, re, signal, sta
 P=pathlib.Path
 ROOT=P(__file__).resolve().parents[2]
 URL="https://github.com/krzyzanowskim/OpenSSL"
-REV="623c84da314e85363236507ca38a4bde65df21c3"
-VERSION="3.3.3001"
+REV="0a6149bff4fb00921ce0ec1811f726b166638095"
+VERSION="3.6.5000"
 XC="Frameworks/OpenSSL.xcframework"
 SLICE="ios-arm64_x86_64-simulator"
 INFO=XC+"/Info.plist"

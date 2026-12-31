@@ -5,7 +5,7 @@ from project import APP_ID, TEST, SWIFT, KIT, project
 P=pathlib.Path
 ROOT=P(__file__).resolve().parents[2]; METHOD="testUnresolvedRecheckAndReselectionRequireFreshConsent"; REPAIR="testMissingCredentialRepairRequiresValidatedInputAndExplicitNewConsent"
 RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-26-2"; DEVICE="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
-REV="623c84da314e85363236507ca38a4bde65df21c3"
+REV="0a6149bff4fb00921ce0ec1811f726b166638095"
 class Failure(Exception): pass
 def need(ok,msg):
     if not ok:raise Failure(msg)
