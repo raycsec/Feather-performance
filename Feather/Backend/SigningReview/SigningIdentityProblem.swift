@@ -6,11 +6,22 @@ enum ReviewCredential: Sendable {
     case unavailable(SigningIdentityProblem)
 }
 
+// Fixed protocol vocabulary only; no arbitrary OID, OpenSSL error, path or identity data.
+enum P12HeaderLabel:String,Sendable {
+    case hmacSHA1="HMAC-SHA-1", hmacSHA256="HMAC-SHA-256", hmacSHA384="HMAC-SHA-384", hmacSHA512="HMAC-SHA-512"
+    case pbmac1="PBMAC1", pbes2="PBES2", pbkdf2="PBKDF2"
+    case aes128="AES-128-CBC", aes192="AES-192-CBC", aes256="AES-256-CBC"
+    case pbeRC240="PBE-SHA1-RC2-40", pbeRC2128="PBE-SHA1-RC2-128", pbe3DES="PBE-SHA1-3DES", pbe2DES="PBE-SHA1-2-key-3DES"
+}
+enum P12FailureStage:Sendable { case unknown, integrityUnavailable, authenticatedContent }
+
 enum SigningIdentityProblem: Error, Equatable, Sendable {
     case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
     case alreadyPresent, selectionChanged, certificateNotListed, certificateDate, profileDate
     case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
     case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, missingIntegrity, pbmac1Unavailable, incompleteIdentity, unreadableLeaf
+
+    case unsupportedProtection(P12FailureStage,[P12HeaderLabel])
 
     var explanation: String {
         switch self {
@@ -29,15 +40,25 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
         case .fileUnavailable: return "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again."
         case .invalidContainer: return "The PKCS#12 container is invalid or incomplete. Select an intact identity file."
         case .passwordOrIntegrity: return "The saved password did not open this PKCS#12 file, or its contents are damaged."
-        case .unsupportedContainer: return "This PKCS#12 file was read, but a protection algorithm is unavailable under the current security settings. This does not establish that the password is wrong."
+        case .unsupportedProtection(.authenticatedContent,_):
+            return "The file’s integrity check passed, but this reader cannot open its contents under the current security settings. Keep the original and request a new export from the source of this signing identity."
+        case .unsupportedProtection(.integrityUnavailable,_):
+            return "This reader could not verify the file’s integrity under the current security settings. This does not establish that the password is wrong."
+        case .unsupportedContainer, .unsupportedProtection(.unknown,_): return "This PKCS#12 file was read, but a protection algorithm is unavailable under the current security settings. This does not establish that the password is wrong."
         case .missingIntegrity: return "This PKCS#12 file is missing the required integrity check. It was not imported."
         case .pbmac1Unavailable: return "The current reader cannot verify this PKCS#12 file’s PBMAC1 integrity protection. It was not imported."
         case .incompleteIdentity: return "The PKCS#12 file has no matching certificate and private key."
         case .unreadableLeaf: return "The selected leaf certificate metadata could not be read."
         }
     }
+    func displayText(using localize:(String)->String)->String {
+        let main=localize(explanation)
+        return safeDetail.map { main+"\n"+$0 } ?? main
+    }
     var safeDetail: String? {
         switch self {
+        case let .unsupportedProtection(_,labels) where !labels.isEmpty:
+            return NSLocalizedString("Declared protection",tableName:"SigningReview",comment:"") + ": " + labels.map(\.rawValue).joined(separator:", ")
         case let .keychainInteraction(s), let .keychainDenied(s), let .keychainUnavailable(s): return "OSStatus \(s)"
         default: return nil
         }

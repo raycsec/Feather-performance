@@ -72,14 +72,14 @@ enum PublicSigningInputs {
     private static func extractIdentity(_ data:Data,password:String) -> Result<PublicLeaf,SigningIdentityProblem> {
         // C strings cannot represent an embedded NUL. Never test an unintended truncated password.
         guard !password.utf8.contains(0) else { return .failure(.savedCredentialUnreadable) }
-        var c = PMCertificate(); defer { pm_clear_certificate(&c) }
+        var issue=PMProtectionIssue(), c = PMCertificate(); defer { pm_clear_certificate(&c) }
         let code = data.withUnsafeBytes { raw in
-            password.withCString { pm_inspect_identity(raw.bindMemory(to:UInt8.self).baseAddress,raw.count,$0,&c) }
+            password.withCString { pm_inspect_identity_detail(raw.bindMemory(to:UInt8.self).baseAddress,raw.count,$0,&c,&issue) }
         }
         guard code==PM_ID_OK else {
             switch Int(code) {
             case PM_ID_PASSWORD_OR_INTEGRITY:return .failure(.passwordOrIntegrity)
-            case PM_ID_UNSUPPORTED:return .failure(.unsupportedContainer)
+            case PM_ID_UNSUPPORTED:return .failure(protectionProblem(issue))
             case PM_ID_INTEGRITY_REQUIRED:return .failure(.missingIntegrity)
             case PM_ID_PBMAC1_UNAVAILABLE:return .failure(.pbmac1Unavailable)
             case PM_ID_INCOMPLETE:return .failure(.incompleteIdentity)
@@ -93,6 +93,23 @@ enum PublicSigningInputs {
         guard let since = iso.date(from: String(cString: start)), let until = iso.date(from: String(cString: end)) else { return .failure(.unreadableLeaf) }
         return .success(PublicLeaf(subject: String(cString: subject), issuer: String(cString: issuer), serial: String(cString: serial),
                           sha256: String(cString: digest), start: since, end: until))
+    }
+    private static func protectionProblem(_ info:PMProtectionIssue)->SigningIdentityProblem {
+        let stage:P12FailureStage
+        switch Int(info.stage) {
+        case PM_STAGE_INTEGRITY_UNAVAILABLE:stage = .integrityUnavailable
+        case PM_STAGE_AUTHENTICATED_CONTENT:stage = .authenticatedContent
+        default:stage = .unknown
+        }
+        let vocabulary:[(Int,P12HeaderLabel)] = [
+            (PM_DECL_HMAC_SHA1,.hmacSHA1),(PM_DECL_HMAC_SHA256,.hmacSHA256),
+            (PM_DECL_HMAC_SHA384,.hmacSHA384),(PM_DECL_HMAC_SHA512,.hmacSHA512),
+            (PM_DECL_PBMAC1,.pbmac1),(PM_DECL_PBES2,.pbes2),(PM_DECL_PBKDF2,.pbkdf2),
+            (PM_DECL_AES128,.aes128),(PM_DECL_AES192,.aes192),(PM_DECL_AES256,.aes256),
+            (PM_DECL_PBE_RC2_40,.pbeRC240),(PM_DECL_PBE_RC2_128,.pbeRC2128),
+            (PM_DECL_PBE_3DES,.pbe3DES),(PM_DECL_PBE_2DES,.pbe2DES)]
+        let labels=vocabulary.compactMap { info.declared & UInt32($0.0) != 0 ? $0.1 : nil }
+        return stage == .unknown && labels.isEmpty ? .unsupportedContainer : .unsupportedProtection(stage,labels)
     }
     /// Import stores an identity, not a trust decision. Check the exact password
     /// and paired private key/leaf with the same parser used for signing review.

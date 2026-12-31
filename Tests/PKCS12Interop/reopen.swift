@@ -45,9 +45,15 @@ import Foundation
         try rejected(profile,root.appendingPathComponent("damaged-mac.p12"),password,.passwordOrIntegrity)
         try rejected(profile,root.appendingPathComponent("cert-only.p12"),password,.incompleteIdentity)
         try rejected(profile,root.appendingPathComponent("no-paired-leaf.p12"),password,.incompleteIdentity)
+        let declared=SigningIdentityProblem.unsupportedProtection(.authenticatedContent,[.hmacSHA256,.pbes2,.pbkdf2,.aes256])
+        try rejected(profile,root.appendingPathComponent("authenticated-content-unavailable.p12"),password,declared)
+        let report=PublicSigningInputs.inspect(profile,key:root.appendingPathComponent("authenticated-content-unavailable.p12"),password:password)
+        precondition(!report.summary().permitsConfirmation && ReviewedSigningMaterial(report)==nil)
+        let visible=declared.displayText(using:{$0})
+        precondition(visible.contains("integrity check passed") && visible.contains("PBKDF2") && !visible.contains("55555") && !visible.contains(password))
         // This object deliberately contains no identity and no legitimate MAC.
         let unknown=PublicSigningInputs.inspect(profile,key:root.appendingPathComponent("unknown-scheme.p12"),password:password)
-        precondition(!unknown.summary().permitsConfirmation && ReviewedSigningMaterial(unknown)==nil && unknown.identityProblem == .unsupportedContainer)
+        precondition(!unknown.summary().permitsConfirmation && ReviewedSigningMaterial(unknown)==nil && unknown.identityProblem == .unsupportedProtection(.integrityUnavailable,[]))
         print("PASS original durable bytes and profile, exact leaf, restored normal review, mismatched profile and authenticated refusals")
     }
     static func rejected(_ profile:URL,_ key:URL,_ pwd:String,_ reason:SigningIdentityProblem)throws {

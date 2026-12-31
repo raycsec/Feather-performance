@@ -37,7 +37,10 @@ final class CertificateFileHandler: NSObject {
 	}
 	
 	func copy() async throws {
-		let folder = try PrivateMaterialStore.saveCertificate(_uuid, key: _key, profile: _provision)
+		let folder:URL
+        do { folder=try PrivateMaterialStore.saveCertificate(_uuid,key:_key,profile:_provision) }
+        catch CertificateSourceReadError.identity { throw SigningIdentityProblem.fileUnavailable }
+        catch CertificateSourceReadError.profile { throw SigningIdentityProblem.profileUnreadable }
         do {
             let decoded=try CertificateReader.validatedImport(at:folder,password:_keyPassword ?? "")
             preparedFolder=folder;_certPair=decoded

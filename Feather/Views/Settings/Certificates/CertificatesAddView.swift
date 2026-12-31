@@ -150,7 +150,7 @@ extension CertificatesAddView {
 		) { error in
 			guard _interaction.finish(ticket) else { return }
 			if let error {
-                let details=(error as? SigningIdentityProblem).map { ReviewWords.t($0.explanation) }
+                let details=(error as? SigningIdentityProblem).map { $0.displayText(using:ReviewWords.t) }
                 UIAlertController.showAlertWithOk(title: .localized("Certificate"),
                     message: details ?? ReviewWords.t("A required signing check is incomplete."))
 				return

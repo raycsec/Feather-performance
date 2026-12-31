@@ -10,6 +10,15 @@ enum P9FixtureReview {
     static func stage(input:URL,password:String)throws->[String:String] {
         var ids:[String:String]=[:]
         let profile=input.appendingPathComponent("member.cms")
+        let absent=input.appendingPathComponent(UUID().uuidString)
+        do {
+            _=try PrivateMaterialStore.saveCertificate(UUID().uuidString,key:absent,profile:profile)
+            throw P9ProbeIssue.source
+        } catch CertificateSourceReadError.identity {}
+        do {
+            _=try PrivateMaterialStore.saveCertificate(UUID().uuidString,key:input.appendingPathComponent(members[0]),profile:absent)
+            throw P9ProbeIssue.source
+        } catch CertificateSourceReadError.profile {}
         for member in members {
             let key=input.appendingPathComponent(member),id=UUID().uuidString
             let source=try Data(contentsOf:key)
@@ -23,6 +32,7 @@ enum P9FixtureReview {
                 guard actual.Version==1 else {throw P9ProbeIssue.fixtureMetadata}
             }
             catch SigningIdentityProblem.pbmac1Unavailable {throw P9ProbeIssue.algorithm}
+            catch SigningIdentityProblem.unsupportedProtection {throw P9ProbeIssue.algorithm}
             catch SigningIdentityProblem.unsupportedContainer {throw P9ProbeIssue.algorithm}
             catch SigningIdentityProblem.passwordOrIntegrity {throw P9ProbeIssue.integrity}
             catch {throw P9ProbeIssue.identity}

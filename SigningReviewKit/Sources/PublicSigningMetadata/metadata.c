@@ -49,7 +49,91 @@ static int metadata(X509 *x, PMCertificate *out) {
     if (out->subject && out->issuer && out->serial && out->sha256 && out->notBefore && out->notAfter) return 1;
     pm_clear_certificate(out); return 0;
 }
-int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
+// Diagnostics never change the import verdict. Restrict extra work to a small
+// bounded failure path: no second key decode, no provider load, no alternate
+// password or altered input. Standard PKCS12_parse remains the admission path.
+static int alg_nid(const X509_ALGOR *alg) {
+    const ASN1_OBJECT *obj = NULL;
+    if (alg) X509_ALGOR_get0(&obj,NULL,NULL,alg);
+    return obj ? OBJ_obj2nid(obj) : NID_undef;
+}
+static uint32_t outer_integrity(int nid) {
+    switch (nid) {
+    case NID_sha1: return PM_DECL_HMAC_SHA1;
+    case NID_sha256: return PM_DECL_HMAC_SHA256;
+    case NID_sha384: return PM_DECL_HMAC_SHA384;
+    case NID_sha512: return PM_DECL_HMAC_SHA512;
+    case NID_pbmac1: return PM_DECL_PBMAC1;
+    default: return 0;
+    }
+}
+// A false result means "do not recheck", never "invalid file".
+static int bounded_iterations(const ASN1_INTEGER *v, uint64_t def) {
+    uint64_t n=def;
+    return (!v || ASN1_INTEGER_get_uint64(&n,v)) && n>0 && n<=250000;
+}
+static int affordable_mac(const X509_ALGOR *alg,const ASN1_INTEGER *iter,const ASN1_OCTET_STRING *salt) {
+    int nid=alg_nid(alg);
+    if (nid!=NID_pbmac1)
+        return outer_integrity(nid) && salt && ASN1_STRING_length(salt)<=64 && bounded_iterations(iter,1);
+#if OPENSSL_VERSION_NUMBER >= 0x30400000L
+    if (!alg || !alg->parameter) return 0;
+    PBKDF2PARAM *kdf=PBMAC1_get1_pbkdf2_param(alg);
+    uint64_t keysize=0;
+    int ok=kdf && kdf->keylength && ASN1_INTEGER_get_uint64(&keysize,kdf->keylength) &&
+        keysize>0 && keysize<=64 && kdf->iter && bounded_iterations(kdf->iter,0) &&
+        kdf->salt && ASN1_TYPE_get(kdf->salt)==V_ASN1_OCTET_STRING &&
+        kdf->salt->value.octet_string && ASN1_STRING_length(kdf->salt->value.octet_string)<=64;
+    PBKDF2PARAM_free(kdf); return ok;
+#else
+    return 0;
+#endif
+}
+static uint32_t public_content_declarations(const X509_ALGOR *a) {
+    switch (alg_nid(a)) {
+    case NID_pbe_WithSHA1And40BitRC2_CBC: return PM_DECL_PBE_RC2_40;
+    case NID_pbe_WithSHA1And128BitRC2_CBC: return PM_DECL_PBE_RC2_128;
+    case NID_pbe_WithSHA1And3_Key_TripleDES_CBC: return PM_DECL_PBE_3DES;
+    case NID_pbe_WithSHA1And2_Key_TripleDES_CBC: return PM_DECL_PBE_2DES;
+    case NID_pbes2: {
+        uint32_t mask=PM_DECL_PBES2;
+        PBE2PARAM *p=a->parameter ? ASN1_TYPE_unpack_sequence(ASN1_ITEM_rptr(PBE2PARAM),a->parameter) : NULL;
+        if (p) {
+            if (alg_nid(p->keyfunc)==NID_id_pbkdf2) mask|=PM_DECL_PBKDF2;
+            switch (alg_nid(p->encryption)) {
+            case NID_aes_128_cbc: mask|=PM_DECL_AES128; break;
+            case NID_aes_192_cbc: mask|=PM_DECL_AES192; break;
+            case NID_aes_256_cbc: mask|=PM_DECL_AES256; break;
+            }
+        }
+        PBE2PARAM_free(p); return mask;
+    }
+    default: return 0;
+    }
+}
+static void explain_unavailable(PKCS12 *bag,const char *password,size_t n,int failed_mac,PMProtectionIssue *issue) {
+    const X509_ALGOR *alg=NULL; const ASN1_INTEGER *iter=NULL;const ASN1_OCTET_STRING *salt=NULL;
+    PKCS12_get0_mac(NULL,&alg,&salt,&iter,bag);
+    issue->declared=outer_integrity(alg_nid(alg)); // declared, not authenticated
+    if (failed_mac) {issue->stage=PM_STAGE_INTEGRITY_UNAVAILABLE;return;}
+    if (n>(1u<<20) || strnlen(password,1025)>1024 || !affordable_mac(alg,iter,salt)) return;
+    // Absence of a MAC error is NOT proof of verified integrity. Prove the
+    // tag using only the original bytes and the same supplied credential.
+    // Null vs empty is never retried here. If inconclusive, stay unknown.
+    if (PKCS12_verify_mac(bag,password,-1)!=1) return;
+    issue->stage=PM_STAGE_AUTHENTICATED_CONTENT;
+    // Only read algorithm IDs in the visible outer AuthenticatedSafe. Never
+    // decrypt another bag, enumerate private-key attributes or dump library errors.
+    STACK_OF(PKCS7) *s=PKCS12_unpack_authsafes(bag);
+    if (s && sk_PKCS7_num(s)<=64) for (int i=0;i<sk_PKCS7_num(s);++i) {
+        const PKCS7 *z=sk_PKCS7_value(s,i);
+        if (z && PKCS7_type_is_encrypted(z) && z->d.encrypted && z->d.encrypted->enc_data)
+            issue->declared|=public_content_declarations(z->d.encrypted->enc_data->algorithm);
+    }
+    sk_PKCS7_pop_free(s,PKCS7_free);
+}
+int pm_inspect_identity_detail(const uint8_t *p,size_t n,const char *password,PMCertificate *out,PMProtectionIssue *issue) {
+    if (issue) memset(issue,0,sizeof(*issue));
     if (!out || !p || !password || !n || n > MAX_FILE) return PM_ID_INVALID;
     memset(out, 0, sizeof(*out));
     // OpenSSL queues are local to this thread. Never log their contents or let
@@ -83,6 +167,7 @@ int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCert
             // actually unable to verify PBMAC1. A different unsupported inner
             // cipher must not be mislabeled merely because PBMAC1 is present.
             if (unsupported) {
+                if (issue) explain_unavailable(bag,password,n,mac,issue);
                 const X509_ALGOR *integrity=NULL;const ASN1_OBJECT *oid=NULL;
                 PKCS12_get0_mac(NULL,&integrity,NULL,NULL,bag);
                 if (integrity) X509_ALGOR_get0(&oid,NULL,NULL,integrity);
@@ -100,6 +185,9 @@ int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCert
     }
     EVP_PKEY_free(key); X509_free(x); PKCS12_free(bag); ERR_clear_error();
     return status;
+}
+int pm_inspect_identity(const uint8_t *p,size_t n,const char *password,PMCertificate *out) {
+    return pm_inspect_identity_detail(p,n,password,out,NULL);
 }
 int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
     return pm_inspect_identity(p,n,password,out)==PM_ID_OK;

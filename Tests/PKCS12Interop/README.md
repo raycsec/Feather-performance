@@ -26,3 +26,31 @@ Run from a private writable checkout with the normal, pinned submodules prepared
 References: [PKCS #12 syntax, RFC 7292 §4](https://www.rfc-editor.org/rfc/rfc7292.html#section-4); [PBMAC1 in PFX, RFC 9579 §4](https://www.rfc-editor.org/rfc/rfc9579.html#section-4); [OpenSSL 3.4 release notes](https://openssl-library.org/news/openssl-3.4-notes/index.html); [OpenSSL default provider loading](https://docs.openssl.org/3.3/man7/OSSL_PROVIDER-default/); [OpenSSL PKCS12_parse](https://docs.openssl.org/3.5/man3/PKCS12_parse/).
 
 **已执行 / Recorded evidence.** Linux 上[旧读器同输入与加载顺序](evidence/p8-baseline.json)、[P9 同一版本 3.3.3](evidence/linux-source-3.3.3.json)、[升级目标 3.6.5](evidence/linux-source-3.6.5.json)及[直接的同字节跨版本差分](evidence/same-input-version-differential.json)分列。这些本地 JSON 不包含任何用户文件、口令、用户标识或私钥；只确认程序行为。两份官方 Linux 源码分别从上游归档与校验值核验，编译成独立静态 libcrypto，未安装到全局，也没有旧 provider；不把它们当作 Apple 打包二进制。专门的 Mac/iOS 结果以该 SHA 实际运行的独立证据为准。现测试执行真实应用入库的完整准入调用（含 profile 记录解码）、实际私有材料写入/重开与原生预签绑定；没有伪造 Core Data 的持有人记录或发起签名/安装。
+
+## P10：区分不能核验 MAC 与核验通过后仍无法读取 / Failure stages
+
+**What changed:** The importer still calls the same unmodified PKCS#12 admission path with
+the selected credential. On unsupported-protection errors only, it can report an observed
+integrity-stage refusal or an independently verified original MAC followed by an unreadable
+container. A missing input differs from either result. Normal inputs incur no extra MAC
+verification. New diagnostics neither enable a provider nor change policies or sign, migrate,
+convert or substitute content.
+
+**什么是证据。** “完整性核验通过”只在指定口令、原容器和正常策略下实际验证 MAC 成功后显示；
+不是设备或签名授权。第二次核验是可选诊断，仅限不超过 1 MiB 的原容器、短于或等于
+1 KiB 的口令、已知的 MAC 参数且实际 KDF 次数不超过 250,000；无结论则不显示“完整性通过”。
+规范名称来自有限白名单；只有核验通过后才读可见的外层内容声明，至多列出 64 个容器内
+的已知算法的去重标签，不额外解密内部内容。某算法出现在声明列表里，**不等于**已经证实
+它就是失败项；无 MAC、未知算法、参数受限、错误口令等结果都不作为签名材料。错误提示不会
+打印个人证书信息、任意 OID、路径、口令或原始库错误。
+
+**复现。** 冻结基线 P9 及 3.6.5 同版无 legacy provider 的库，用 OpenSSL 自己的公开、
+无签名权限证书样本实测：`v3-certs-RC2.p12` 的 MAC 成功但内容因当前库策略不可读；
+`v3-certs-TDES.p12` 可读但没有配对私钥，仍不是可签身份。两者错误口令都没有
+“完整性通过”或内部算法标签。不复制这两个文件；在自有 OpenSSL 3.6.5 源码树上可用
+`P10_OPENSSL_TEST_SOURCE=/path/to/openssl-3.6.5` 运行上文既有门。脚本严格核验上游文件
+名、大小与公开 SHA-256。必跑的新生成对照另外覆盖：真实原 MAC 已过但声明了不可用方案
+（含可读取的另一个同时声明算法）、读取器不能核验未知 MAC、显式更严格政策下的失败、
+超预算的未知阶段、正常 DER/BER/PBMAC1 以及导入—保存—复核。无任何追加 CI 或物理手机、
+系统钥匙串或真实签名测试。Sources: [OpenSSL public test recipe](https://github.com/openssl/openssl/blob/openssl-3.6.5/test/recipes/80-test_pkcs12.t);
+[PKCS12 verification API](https://docs.openssl.org/3.6/man3/PKCS12_verify_mac/).

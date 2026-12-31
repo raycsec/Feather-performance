@@ -29,6 +29,10 @@ base=SigningReviewKit/Sources/PublicSigningMetadata
 cc -std=gnu11 -I"$base/include" "${ccflags[@]}" -c "$base/metadata.c" -o "$tmp/metadata.o"
 cc -std=gnu11 -I"$base/include" "${ccflags[@]}" Tests/PKCS12Interop/inspect.c "$tmp/metadata.o" "${link[@]}" -o "$tmp/p"
 cc -std=gnu11 "${ccflags[@]}" Tests/PKCS12Interop/unpaired.c "${link[@]}" -o "$tmp/unpaired";"$tmp/unpaired" "$tmp/inputs"
+cc -std=gnu11 "${ccflags[@]}" Tests/PKCS12Interop/unavailable.c "${link[@]}" -o "$tmp/unavailable";"$tmp/unavailable" "$tmp/inputs"
+if [[ -n "${P10_OPENSSL_TEST_SOURCE:-}" ]]; then
+    python3 -B Tests/PKCS12Interop/history.py "$P10_OPENSSL_TEST_SOURCE" "$tmp/p"
+fi
 bash Tests/PKCS12Interop/build-native.sh "$tmp/native" "$PWD/Zsign/src/openssl.cpp"
 mkdir "$tmp/mod";printf 'module PublicSigningMetadata { header "%s/include/PublicSigningMetadata.h" export * }\n' "$PWD/$base" > "$tmp/mod/module.modulemap"
 swflags=()

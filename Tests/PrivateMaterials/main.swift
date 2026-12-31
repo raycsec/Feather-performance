@@ -13,6 +13,17 @@ enum Failure: Error { case unexpected, injected }
 func check(_ p:@autoclosure () throws -> Bool,_ msg:String) throws {
 	guard try p() else { fatalError(msg) }
 }
+// Failure to even read a selected item is not an integrity, keychain or password event.
+var attemptedProfile=false
+do { _=try CertificateSourceReadError.readPair(key:{throw Failure.injected},profile:{attemptedProfile=true;return Data()}); throw Failure.unexpected }
+catch CertificateSourceReadError.identity {}
+try check(!attemptedProfile,"do not read the second selection after a missing identity")
+do { _=try CertificateSourceReadError.readPair(key:{Data([1])},profile:{throw Failure.injected}); throw Failure.unexpected }
+catch CertificateSourceReadError.profile {}
+do { _=try CertificateSourceReadError.readPair(key:{throw CancellationError()},profile:{Data()}); throw Failure.unexpected }
+catch is CancellationError {}
+let inputPair=try CertificateSourceReadError.readPair(key:{Data([1])},profile:{Data([2])})
+try check(inputPair.key==Data([1]) && inputPair.profile==Data([2]),"both original selected values must survive")
 let docs = path(base,"Documents"), support = path(base,"Library/Application Support")
 try dir(docs)
 let store = PrivateMaterialMigration(documents:docs,support:support), id = UUID().uuidString

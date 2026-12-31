@@ -20,7 +20,8 @@ int main(int argc,char **argv) {
     }
 #endif
     if(argc==2 && !strcmp(argv[1],"version")) { puts(OpenSSL_version(OPENSSL_VERSION));return 0; }
-    if (argc!=4) return 2;
+    int detail=argc==5 && !strcmp(argv[4],"stage");
+    if (argc!=4 && !detail) return 2;
     if (!strcmp(argv[1],"absent-first")) {
         // Exercise the documented load-order semantics without loading ANY
         // legacy provider. Never change another application's library context.
@@ -34,6 +35,10 @@ int main(int argc,char **argv) {
     // No password/identity/path is included in the result.
     PMCertificate leaf={0};
     int shape=pm_public_container_kind(data,n);
-    int rc=pm_inspect_identity(data,n,!strcmp(argv[3],"correct")?"fixture-passphrase-with-known-value":"intentionally-not-the-fixture-value",&leaf);
+    const char *pw=!strcmp(argv[3],"correct")?"fixture-passphrase-with-known-value":
+                  !strcmp(argv[3],"published-v3-certs-test")?"v3-certs":"intentionally-not-the-fixture-value";
+    PMProtectionIssue issue={0};
+    int rc=pm_inspect_identity_detail(data,n,pw,&leaf,detail?&issue:NULL);
+    if(detail){printf("%d %d %u\n",rc,issue.stage,(unsigned)issue.declared);pm_clear_certificate(&leaf);return 0;}
     printf("%d %d %s\n",shape,rc,rc==PM_ID_OK?leaf.sha256:"-");pm_clear_certificate(&leaf);return 0;
 }

@@ -10,6 +10,7 @@ umask 077;tmp="$(mktemp -d)";trap 'rm -rf "$tmp"' EXIT
 python3 -B Tests/PKCS12Interop/fixtures.py "$tmp/inputs"
 base=SigningReviewKit/Sources/PublicSigningMetadata
 cc -std=gnu11 -I"$new/include" Tests/PKCS12Interop/unpaired.c "$new/libcrypto.a" -lpthread -ldl -o "$tmp/unpaired";"$tmp/unpaired" "$tmp/inputs"
+cc -std=gnu11 -I"$new/include" Tests/PKCS12Interop/unavailable.c "$new/libcrypto.a" -lpthread -ldl -o "$tmp/unavailable";"$tmp/unavailable" "$tmp/inputs"
 for fixtureCase in baseline33 modern; do
     src="$new";[[ "$fixtureCase" == modern ]] || src="$old"
     d="$tmp/$fixtureCase";mkdir "$d"

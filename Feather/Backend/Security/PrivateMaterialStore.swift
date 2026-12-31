@@ -267,6 +267,18 @@ final class PrivateMaterialMigration {
 	}
 }
 
+// Identify only the selected input that failed a normal read. Do not map
+// later private-storage errors (for example, ENOSPC) into "bad password".
+enum CertificateSourceReadError:Error {
+    case identity, profile
+    static func readPair(key:()throws->Data,profile:()throws->Data)throws -> (key:Data,profile:Data) {
+        let a:Data,b:Data
+        do {a=try key()} catch is CancellationError {throw CancellationError()} catch {throw Self.identity}
+        do {b=try profile()} catch is CancellationError {throw CancellationError()} catch {throw Self.profile}
+        return (a,b)
+    }
+}
+
 enum PrivateMaterialStore {
 	private static let migration = PrivateMaterialMigration(documents: FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0],
 		support: FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0])
@@ -291,7 +303,8 @@ enum PrivateMaterialStore {
 		guard let result else { throw MaterialError.io }; return try result.get()
 	}
 	static func saveCertificate(_ id:String,key:URL,profile:URL) throws -> URL {
-		try migration.saveCertificate(id,key:selectedData(key),profile:selectedData(profile))
+		let pair=try CertificateSourceReadError.readPair(key:{try selectedData(key)},profile:{try selectedData(profile)})
+        return try migration.saveCertificate(id,key:pair.key,profile:pair.profile)
 	}
     // Standalone storage consumers need not link the unrelated device-pairing
     // framework. The shipping app still requires and compiles it: no permissive stub.

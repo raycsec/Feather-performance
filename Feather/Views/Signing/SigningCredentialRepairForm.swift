@@ -63,7 +63,7 @@ struct SigningCredentialRepairForm: View {
                 didSave()
             } catch {
                 guard operation==token, scene == .active, !Task.isCancelled else { return }
-                if let issue=error as? SigningIdentityProblem { failure=ReviewWords.t(issue.explanation) }
+                if let issue=error as? SigningIdentityProblem { failure=issue.displayText(using:ReviewWords.t) }
                 else { failure=ReviewWords.t("A required signing check is incomplete.") }
             }
         }
