@@ -35,3 +35,19 @@ bash Tests/UpstreamSigningCompatibility/run.sh /path/to/upstream-Feather /tmp/fe
 ```
 
 The script performs no network access. It reconstructs the pristine dependency source from the pinned local Git object, compiles both real readers independently, and compares synthetic trees without an installed app, private key, real profile, or signing attempt. Needs Python ≥3.11, C/C++, Swift, and OpenSSL. On Linux the inert arm64 executable/dylib are built using clang and ld64.lld, without Apple's iPhoneOS SDK; macOS uses Xcode's iPhoneOS SDK and libSystem. A Linux pass does not stand in for an Apple run. Current sample conditions and toolchain are saved in the JSON; not a throughput test.
+
+### 可选：持有人本机已签输出只读比较 / Optional comparison of already-signed outputs
+
+For a lawful end-to-end run you already performed on your own device, the following **optional macOS-only** witness can inspect the unmodified source folder and two already-signed outputs. It **does not** have a signer, install anything, read passwords/private keys, alter any input bundle or transmit the report. Real authorized outputs are not supplied by this test project.
+
+```sh
+python3 -B Tests/UpstreamSigningCompatibility/compare_authorized_outputs.py \
+  --source /private/work/input/Sample.app \
+  --upstream-output /private/work/stock/Sample.app \
+  --fork-output /private/work/fork/Sample.app \
+  --output /private/work/new-comparison.json
+```
+
+Use immutable, non-nested local copies under your control; links and special files are unsupported. The witness records **unpacked tree** digests (not IPA archive SHA-256), target inventory, code architectures and defined Mach-O section contents, normalized target plists, other non-signing resource contents/modes, the equality of embedded profile bytes per target, and whether both outputs' public leaf and readable signed declarations match per Mach-O image and architecture. It uses Apple's `codesign` to verify integrity and extracts only the existing **public** certificate into a temporary directory, never your keychain identity. Build provenance, privileged rights/authority, all non-section load-command semantics, online revocation, previous signed rights preservation, installation and launch are **not certified**. Signed inputs with opaque old claims still require independent preservation review. If output flags differ it is a diagnostic, not proof that either version installed or that the other failed. Do not compare a different release, team, capabilities or changing directory as if the inputs were identical.
+
+私有实测条件和生产身份不具备时，应保留“未验证”，不提交任何证书、描述文件、私钥或用户应用。此工具只有一份最小化报告需要写入；公开提交的只是原创夹具的 6 项通用 I/O/结果判定测试。真正的 `codesign` + 已授权 iOS 输出完整比较尚未在此执行。正常比对 `0`、观察到差异 `1`、条件不可判定 `2`。如果末两者发生，保留原始包、按 App 和扩展核对，不据此关闭安全检查。
