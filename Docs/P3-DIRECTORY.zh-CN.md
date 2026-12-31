@@ -46,3 +46,6 @@ MINIZIP_DIR=/path/to/Zip/minizip python3 -B Tests/DirectoryMetrics/measure.py
 Apple 的 [Files 目录授权/书签说明](https://developer.apple.com/documentation/uikit/providing-access-to-directories) 与 [applicationBundle 类型](https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/applicationbundle) 是系统接口依据，不等于本候选的真机验证。
 
 本次新增需求编号另见[独立 P3 矩阵](REQUIREMENTS-P3.zh-CN.md)，不修改已冻结的历史基线。
+
+
+如果提供商把真实 .app 列为可用“打开方式”，Feather 仅注册系统 application-bundle 类型的**备选查看器**并声明支持就地打开。收到文件 URL 后显示与内置选择器相同的只读审查；不自动保存、签名、安装，也不声明拥有所有普通文件夹。不是所有提供商都能就地提供 .app 或显示该菜单；这时请从应用内选择 .app 或其唯一父目录。提供商/系统可能自行同步或暂存，物理空间不能由 Feather 保证。

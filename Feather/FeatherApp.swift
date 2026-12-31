@@ -12,6 +12,7 @@ import OSLog
 
 @main
 struct FeatherApp: App {
+	@State private var incomingFolder: ExternalFolderOpen?
 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 	
 	let heartbeat = HeartbeatManager.shared
@@ -23,6 +24,11 @@ struct FeatherApp: App {
 			VariedTabbarView()
 				.environment(\.managedObjectContext, storage.context)
 				.onOpenURL(perform: _handleURL)
+				.sheet(item: $incomingFolder) { incoming in
+					ExternalAppFolderView(initialURL: incoming.url)
+						.environment(\.managedObjectContext, storage.context)
+						.showingJobProgress()
+				}
 				.showingJobProgress()
 				.onReceive(NotificationCenter.default.publisher(for: .heartbeatInvalidHost)) { _ in
 					DispatchQueue.main.async {
@@ -81,6 +87,9 @@ struct FeatherApp: App {
 					]
 				)
 			}
+        } else if let request = ExternalFolderOpen(url) {
+            // Don't replace an already-open review or start an import/sign/install.
+            if incomingFolder == nil { incomingFolder = request }
         } else if url.isFileURL {
             ExternalDocumentRouter.route([url], accepted: { selected in
                 FR.handlePackageFile(selected) { _ in }

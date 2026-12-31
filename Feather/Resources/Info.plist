@@ -7,8 +7,16 @@
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).userTask.*</string>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).inbox.processing</string>
 	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>CFBundleDocumentTypes</key>
 	<array>
+        <dict>
+            <key>CFBundleTypeName</key><string>Inspect a selected app folder</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key><array><string>com.apple.application-bundle</string></array>
+        </dict>
 		<dict>
 			<key>CFBundleTypeIconFile</key>
 			<string>feather_extension</string>

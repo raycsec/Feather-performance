@@ -6,6 +6,8 @@ import NimbleViews
 /// Separate single-selection route; the multi-archive picker and its generic data
 /// sniffing never gain directory authority. Nothing starts on sheet presentation.
 struct ExternalAppFolderView: View {
+    var initialURL: URL? = nil
+    @State private var consumedInitial = false
     @Environment(\.dismiss) private var dismiss
     @FetchRequest(entity:CertificatePair.entity(),sortDescriptors:[NSSortDescriptor(keyPath:\CertificatePair.date,ascending:false)])
     private var certificates: FetchedResults<CertificatePair>
@@ -96,7 +98,13 @@ struct ExternalAppFolderView: View {
         .sheet(item:$reviewGate.presented,onDismiss:{ reviewGate.decide(false) }) { report in
             SignatureReviewSheet(report:report) { reviewGate.decide($0) }
         }
-        .onAppear { reviewGate.appeared() }
+        .onAppear {
+            reviewGate.appeared()
+            if let initialURL, !consumedInitial {
+                consumedInitial = true
+                choose(initialURL) // inspect only, never auto-commit or sign
+            }
+        }
         .onDisappear { opening?.cancel(); reviewGate.left() }
     }
 
