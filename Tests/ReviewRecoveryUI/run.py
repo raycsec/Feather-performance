@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Exercise the real review component with XCTest in a fresh, owned simulator; no signing workflow."""
+import argparse, datetime, hashlib, json, os, pathlib, platform, plistlib, re, shutil, subprocess, sys, tempfile, time, uuid
+from project import APP_ID, TEST, SWIFT, KIT, project
+P=pathlib.Path
+ROOT=P(__file__).resolve().parents[2]; METHOD="testUnresolvedRecheckAndReselectionRequireFreshConsent"
+RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-26-2"; DEVICE="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
+REV="623c84da314e85363236507ca38a4bde65df21c3"
+class Failure(Exception): pass
+def need(ok,msg):
+    if not ok:raise Failure(msg)
+def command(cmd,label,*,read=False,timeout=60):
+    try:r=subprocess.run(list(map(str,cmd)),capture_output=True,timeout=timeout,check=False)
+    except (OSError,subprocess.TimeoutExpired):raise Failure(label+"-unavailable-or-timeout") from None
+    if r.returncode:
+        if label=="build-component":
+            # Locally generated CI source only; no paths or fixture materials. File and
+            # line suffice to distinguish a toolchain error from an assertion failure.
+            notes=re.findall(r"([_A-Za-z0-9]+\.(?:swift|c|h)):(\d+):(?:\d+:)?\s*(?:fatal )?error:",(r.stdout+r.stderr).decode(errors="replace"))
+            for f,n in sorted(set(notes))[:8]:print("P8_COMPILE_ERROR",f,n,flush=True)
+        raise Failure(label+"-exit-"+str(r.returncode))
+    return r.stdout.decode(errors="strict").strip() if read else None
+
+def fixture(out,openssl):
+    if openssl is None:raise Failure("openssl-missing")
+    # All three files and temporary secret material newly generated in a private temp directory for this run.
+    priv=out/"private";priv.mkdir(mode=0o700)
+    key,cert,der=priv/"fixture.key",priv/"fixture.pem",priv/"fixture.der"
+    ssl=lambda *args:command([openssl,*args],"generate-disposable-input",timeout=35)
+    ssl("req","-x509","-newkey","rsa:2048","-nodes","-keyout",key,"-out",cert,"-days","2","-subj","/CN=UI Fixture Only/O=Local QA")
+    ssl("x509","-in",cert,"-outform","DER","-out",der)
+    ssl("pkcs12","-export","-inkey",key,"-in",cert,"-out",out/"supplied.p12","-passout","pass:ui-fixture")
+    now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    raw=priv/"fixture.plist"
+    raw.write_bytes(plistlib.dumps({"Name":"Opaque UI fixture","CreationDate":now-datetime.timedelta(minutes=1),"ExpirationDate":now+datetime.timedelta(days=1),
+        "Entitlements":{"application-identifier":"EXAMPLE001.org.example.fixture","get-task-allow":False},
+        "Platform":["iOS"],"TeamIdentifier":["EXAMPLE001"],"ApplicationIdentifierPrefix":["EXAMPLE001"],"DeveloperCertificates":[der.read_bytes()]}))
+    ssl("cms","-sign","-binary","-nodetach","-in",raw,"-signer",cert,"-inkey",key,"-outform","DER","-out",out/"allow.mobileprovision")
+
+def resolve(spm,arch):
+    found=list(spm.glob("checkouts/*/Frameworks/OpenSSL.xcframework/Info.plist"))
+    need(len(found)==1,"OpenSSL-manifest-not-unique")
+    f=found[0]; checkout=f.parents[2]
+    need(command(["git","-C",checkout,"rev-parse","HEAD"],"dependency-identity",read=True)==REV,"wrong-OpenSSL-revision")
+    command(["git","-C",checkout,"diff","--quiet","HEAD","--","Frameworks/OpenSSL.xcframework"],"modified-OpenSSL",timeout=60)
+    lib=[x for x in plistlib.loads(f.read_bytes())["AvailableLibraries"] if x["SupportedPlatform"]=="ios" and x.get("SupportedPlatformVariant")=="simulator" and arch in x["SupportedArchitectures"]]
+    need(len(lib)==1,"missing-simulator-slice")
+    b=f.parent/lib[0]["LibraryIdentifier"]/lib[0]["BinaryPath"]; fw=f.parent/lib[0]["LibraryIdentifier"]/lib[0]["LibraryPath"]
+    need(b.is_file() and fw.name=="OpenSSL.framework" and fw.is_dir() and b.resolve().is_relative_to(checkout.resolve()),"unexpected-framework-layout")
+    command(["xcrun","lipo",b,"-verify_arch",arch],"simulator-architecture")
+    header=command(["xcrun","otool","-arch",arch,"-hv",b],"simulator-image-type",read=True)
+    need("DYLIB" in header or "OBJECT" in header,"unsupported-OpenSSL-image")
+    return fw,"DYLIB" in header
+
+COUNTS={"starts":4,"completions":4,"accepted":1,"rejected":3,"lastAcceptedGeneration":4,"selected":1}
+def verify_receipts(summary,tree,counters):
+    for key,value in [("passedTests",1),("failedTests",0),("skippedTests",0)]:
+        need(type(summary.get(key))==int and summary[key]==value,"unexpected-test-count")
+    def walk(rows):
+        for node in rows:
+            if node.get("nodeType")=="Test Case":yield node
+            else:yield from walk(node.get("children",[]))
+    allcases=list(walk(tree.get("testNodes",[])))
+    need(len(allcases)==1,"unexpected-test-cases")
+    m=allcases[0];name=m.get("nodeIdentifier") or m.get("name","")
+    need(re.search(r"(?:^|[/ .])"+METHOD+r"(?:\(\))?$",name) and str(m.get("result","")).lower()=="passed","missing-exact-passed-test")
+    need(isinstance(counters,dict) and set(counters)==set(COUNTS) and all(type(counters[k])==int and counters[k]==v for k,v in COUNTS.items()),"missing-permitted-final-attempt")
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--spm",required=True,type=P);ap.add_argument("--result",required=True,type=P);a=ap.parse_args()
+    dest=a.result.resolve()
+    if dest.exists() or dest.is_relative_to(ROOT) or not dest.parent.is_dir():raise SystemExit("Fresh result outside the checkout required")
+    sha=command(["git","-C",ROOT,"rev-parse","HEAD"],"git-head",read=True)
+    need(re.fullmatch(r"[0-9a-f]{40}",sha) and os.getenv("GITHUB_SHA",sha)==sha,"candidate-mismatch")
+    fields={"source":sha,"testMethod":METHOD,"schema":1,"outcome":"not-run","physicalDevice":False,"actualUserIdentityUsed":False,
+        "installedOnPhysicalDevice":False,"authorizationOrSigningVerified":False,"scope":"Production review component, gate and metadata reader; synthetic presenter and credential-input files. Not the full Feather library, Keychain path, signer or device trust."}
+    device=None;booted=False;success=False;stage="prerequisites";began=time.monotonic()
+    try:
+        need(sys.platform=="darwin","Apple-SDK-and-simulator-required")
+        # Reject uncommitted production/fixture files; simulation can use prepared
+        # third-party paths from a prior job step but cannot tamper with the app.
+        command(["git","-C",ROOT,"diff","--quiet","HEAD","--",*SWIFT,KIT,"Tests/ReviewRecoveryUI","Feather/Resources/SigningReview.xcstrings"],"dirty-fixture-or-product")
+        arch=platform.machine();need(arch in ("x86_64","arm64"),"unsupported-runner")
+        fw,dynamic=resolve(a.spm.resolve(),arch)
+        command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"simulator-SDK")
+        os.umask(0o077)
+        with tempfile.TemporaryDirectory(prefix="Feather-review-UI-") as d:
+            work=P(d); stage="project"
+            fixture(work,shutil.which("openssl")); proj=project(ROOT,work,fw,dynamic)
+            stage="create-simulator"
+            device=command(["xcrun","simctl","create","Feather-review-"+str(uuid.uuid4()),DEVICE,RUNTIME],stage,read=True,timeout=45)
+            need(re.fullmatch(r"[A-Fa-f0-9-]{36}",device),"bad-created-identifier")
+            stage="boot-simulator";command(["xcrun","simctl","boot",device],stage,timeout=70);booted=True
+            deadline=began+810  # Keep time for cleanup under a 15-minute CI step.
+            def remaining(limit):return max(1,min(limit,int(deadline-time.monotonic())))
+            derived=work/"derived";bundle=work/"observed.xcresult"
+            xc=["xcodebuild","-quiet","-project",proj,"-scheme","Recovery","-configuration","Debug","-destination","platform=iOS Simulator,id="+device,
+                "-destination-timeout","60","-derivedDataPath",derived,"-parallel-testing-enabled","NO","ARCHS="+arch,"ONLY_ACTIVE_ARCH=YES"]
+            stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(480))
+            stage="simulator-ready";command(["xcrun","simctl","bootstatus",device,"-b"],stage,timeout=remaining(450))
+            stage="interact-with-production-review"
+            command(xc+["test-without-building","-only-testing:"+TEST+"/RecoveryUI/"+METHOD,"-test-timeouts-enabled","YES",
+                    "-maximum-test-execution-time-allowance","180","-resultBundlePath",bundle],stage,timeout=remaining(245))
+            stage="independent-readback"
+            get=lambda action:json.loads(command(["xcrun","xcresulttool","get","test-results",action,"--path",bundle],stage,read=True,timeout=remaining(30)))
+            container=P(command(["xcrun","simctl","get_app_container",device,APP_ID,"data"],"fixture-container",read=True))
+            receipt=container/"Documents/recovery-evidence.json"
+            need(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size<=2048,"missing-fixture-receipt")
+            counts=json.loads(receipt.read_bytes());verify_receipts(get("summary"),get("tests"),counts)
+            fields.update(outcome="passed",fixtureJobCounts=counts,sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"SDK-version",read=True),
+                simulator="iPhone 17 / iOS 26.2 / "+arch,
+                observations=["missing-PKCS12-disables-confirm-not-a-device-lock","same-identity-fresh-recheck-still-missing",
+                    "select-another-after-old-worker-and-sheet-ended-does-not-start-signing","repaired-file-not-retroactive",
+                    "new-report-read-real-CMS-and-leaf","only-last-explicit-confirm-accepted"]);success=True
+    except Exception as e:
+        fields.update(outcome="failed",stage=stage,reason=str(e) if isinstance(e,Failure) else type(e).__name__)
+    finally:
+        if device and re.fullmatch(r"[A-Fa-f0-9-]{36}",device):
+            if booted:
+                try:command(["xcrun","simctl","shutdown",device],"shutdown-new-simulator",timeout=20)
+                except Failure:pass # delete the same disposable device even when already shut down
+            try:command(["xcrun","simctl","delete",device],"delete-new-simulator",timeout=25)
+            except Failure:fields.update(outcome="failed",stage="cleanup",reason="delete-new-simulator-failed");success=False
+        fields['elapsedSeconds']=int(time.monotonic()-began)
+        with dest.open('x') as f:json.dump(fields,f,indent=2,sort_keys=True);f.write('\n')
+    print("P8 review interaction:",fields["outcome"],fields.get("stage","complete"),fields.get("reason",""))
+    return 0 if success else 1
+if __name__=="__main__":sys.exit(main())

@@ -1,0 +1,44 @@
+import XCTest
+
+final class RecoveryUI:XCTestCase {
+    private let app=XCUIApplication()
+    private func node(_ id:String)->XCUIElement { app.descendants(matching:.any).matching(identifier:id).firstMatch }
+    private func until(_ condition:@escaping ()->Bool, _ message:String, _ timeout:TimeInterval=12) {
+        let predicate=NSPredicate { _,_ in condition() }
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:predicate,object:nil)],timeout:timeout),.completed,message)
+    }
+    private func sheet(_ n:Int, enabled:Bool) {
+        until({ self.node("fixture.generation").exists && self.node("fixture.generation").label=="review=\(n)" },"fresh report missing")
+        let confirm=node("signingReview.confirm")
+        until({ confirm.exists && confirm.isEnabled==enabled },"eligibility mismatch")
+        if !enabled {
+            let why=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "Why signing is unavailable")).firstMatch
+            XCTAssertTrue(why.waitForExistence(timeout:4),"no blocker summary")
+            let blocker = app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "PKCS#12 file")).firstMatch
+            XCTAssertTrue(blocker.waitForExistence(timeout:4),"specific file blocker missing")
+            let blanket=app.staticTexts["Unlock the device and check the selected identity."]
+            XCTAssertFalse(blanket.exists,"unsubstantiated lock diagnosis")
+        }
+    }
+    private func tap(_ id:String) {
+        let b=node(id)
+        for _ in 0..<3 where !(b.exists && b.isHittable) { app.swipeUp() }
+        XCTAssertTrue(b.exists && b.isEnabled && b.isHittable,"expected actionable control: \(id)")
+        b.tap()
+    }
+    func testUnresolvedRecheckAndReselectionRequireFreshConsent() {
+        continueAfterFailure=false; executionTimeAllowance=180
+        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"];app.launch()
+        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
+        sheet(1,enabled:false);tap("signingReview.checkAgain")
+        sheet(2,enabled:false);tap("signingReview.chooseIdentity")
+        XCTAssertTrue(node("fixture.selectB").waitForExistence(timeout:12));tap("fixture.selectB")
+        until({ self.node("fixture.selected").exists && self.node("fixture.selected").label=="selected=1" },"fixture row B not selected")
+        until({ self.node("fixture.counts").label=="started=2;ended=2;accepted=0;rejected=2;last=0" },"reselection implicitly approved or launched")
+        tap("fixture.begin");sheet(3,enabled:false);tap("signingReview.checkAgain")
+        sheet(4,enabled:true);XCTAssertFalse(node("signingReview.checkAgain").exists,"not an eligible fresh review")
+        tap("signingReview.confirm")
+        until({ self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=4;ended=4;accepted=1;rejected=3;last=4" },"incorrect final consent or unfinished work")
+        XCTAssertFalse(node("fixture.failed").exists)
+    }
+}
