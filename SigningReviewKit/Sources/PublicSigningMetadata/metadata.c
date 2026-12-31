@@ -63,8 +63,12 @@ int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCert
             int unsupported=0, mac=0; unsigned long err;
             while ((err=ERR_get_error()) != 0) {
                 int reason=ERR_GET_REASON(err);
-                unsupported |= reason == ERR_R_UNSUPPORTED ||
-                    (ERR_GET_LIB(err)==ERR_LIB_EVP && reason==EVP_R_UNSUPPORTED_ALGORITHM);
+                unsupported |= reason==ERR_R_UNSUPPORTED || reason==ERR_R_FETCH_FAILED ||
+                    (ERR_GET_LIB(err)==ERR_LIB_EVP && (reason==EVP_R_UNSUPPORTED_ALGORITHM ||
+                     reason==EVP_R_UNKNOWN_PBE_ALGORITHM || reason==EVP_R_UNSUPPORTED_CIPHER ||
+                     reason==EVP_R_UNSUPPORTED_KEY_DERIVATION_FUNCTION)) ||
+                    (ERR_GET_LIB(err)==ERR_LIB_PKCS12 && (reason==PKCS12_R_UNKNOWN_DIGEST_ALGORITHM ||
+                     reason==PKCS12_R_UNSUPPORTED_PKCS12_MODE));
                 mac |= ERR_GET_LIB(err)==ERR_LIB_PKCS12 && reason==PKCS12_R_MAC_VERIFY_FAILURE;
             }
             status=unsupported ? PM_ID_UNSUPPORTED : mac ? PM_ID_PASSWORD_OR_INTEGRITY : PM_ID_INVALID;

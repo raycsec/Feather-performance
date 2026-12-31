@@ -76,7 +76,7 @@ struct ReviewInputs {
             let ok = allowed.contains(identity.sha256)
             checks.append(.init("Authorized certificate",ok ? .matches : .blocked,
                                 ok ? "The selected leaf is listed in the profile." : "Select a profile that lists this certificate."))
-        } else { checks.append(.init("Authorized certificate",.unknown,allowed==nil ? "The profile’s certificate list is missing or unreadable. Select an intact profile." : "Certificate membership could not be determined.",requiredEvidence:true)) }
+        } else { checks.append(.init("Authorized certificate",.unknown,allowed==nil ? "The profile’s certificate list is missing or unreadable. Select an intact profile." : "The selected identity must be read before its certificate can be compared with this profile.",requiredEvidence:true)) }
         checks.append(.init("Trust and revocation",.unknown,"Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation."))
         let list = (grants ?? [:]).keys.sorted().map { key in ReviewCheck(key,.unknown,ReviewClaims.explanation(key),ReviewClaims.display(grants?[key], key:key)) }
         return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
@@ -89,6 +89,13 @@ struct ReviewInputs {
         // positive record as a fresh authenticated online revocation result.
         if savedFlag { r.checks.append(.init("Saved identity policy",.blocked,"This identity was previously flagged. Verify it in your developer account and select a current identity.")) }
         if storedExpired { r.checks.append(.init("Saved identity policy: dates",.blocked,"The stored identity record is expired. Reimport a current identity and profile.")) }
+        if r.permitsConfirmation && ReviewedSigningMaterial(self)==nil {
+            // Metadata on an informational card cannot stand in for a bound, concrete signing input.
+            let badEnvelope=envelopeSHA256?.count != 32
+            r.checks.append(.init(badEnvelope ? "CMS profile container" : "Selected signing certificate",.unknown,
+                badEnvelope ? SigningIdentityProblem.profileUnreadable.explanation : SigningIdentityProblem.unreadableLeaf.explanation,
+                requiredEvidence:true))
+        }
         return r
     }
     /// Concrete old identity values can legitimately be replaced by a newly selected,

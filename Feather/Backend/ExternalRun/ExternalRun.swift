@@ -233,7 +233,7 @@ enum ExternalRun {
                             PublicSigningInputs.inspect(selectedProfile,key:selectedKey,credential:credential)
                         }.value
                         let report=inputs.preliminary(savedFlag:certificate.revoked,storedExpired:certificate.expiration.map{$0<=Date()} ?? false)
-                        _ = await review(report,{signal.isCancelled})
+                        guard await review(report,{signal.isCancelled}) else { throw CancellationError() }
                         throw SigningFileHandlerError.standardSigningRequired
                     }
                     let validateRecord: @MainActor () throws -> Void = {

@@ -26,6 +26,11 @@ openssl x509 -req -in "$tmp/chain.csr" -CA "$tmp/Other.pem" -CAkey "$tmp/Other.k
 openssl x509 -in "$tmp/chain.pem" -outform DER -out "$tmp/chain.der"
 openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/chain.pem" -certfile "$tmp/Other.pem" -passout pass:fixture-known-value -out "$tmp/chain.p12"
 openssl pkcs12 -export -nokeys -in "$tmp/chain.pem" -passout pass:fixture-known-value -out "$tmp/leaf-only.p12"
+# In its OWN short-lived process this negative control further RESTRICTS the
+# OpenSSL selection. The normal recognizer must report the unavailable format
+# without resetting the policy, loading an extra provider, or trying another password.
+cc -std=gnu11 -Wall -Wextra -Werror "${flags[@]}" -I"$src/include" Tests/SigningReview/policy_refusal.c "$tmp/pm.o" "${link[@]}" -o "$tmp/policy"
+"$tmp/policy" "$tmp/chain.p12"
 python3 Tests/SigningReview/fixtures.py "$tmp"
 for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern minimum chain-match chain-ca-only chain-bad-list; do
     openssl cms -sign -binary -nodetach -in "$tmp/$f.plist" -signer "$tmp/Other.pem" -inkey "$tmp/Other.key" -outform DER -out "$tmp/$f.mobileprovision"

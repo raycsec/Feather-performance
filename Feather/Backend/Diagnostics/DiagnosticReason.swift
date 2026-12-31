@@ -180,7 +180,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
         case .signerWriteSeal: return issueText("Choose a writable destination. Do not change permissions on a read-only source.")
         case .signerProfileEmbedding, .signerReadResources: return issueText("Check the source connection and available device storage, then select the package again.")
         case .signerExecutable, .signerUnspecified, .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
-		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")
+		case .credentialUnavailable: return issueText("Select your valid certificate and matching provisioning profile for this app and device.")
 		case .signatureNotDetected, .signingExpired, .signingRevoked: return issueText("Nothing was submitted to the system. Sign with your own valid identity and matching profile, or export the package without installing.")
 		case .systemRejected: return issueText("Check device confirmation, trust and profile eligibility. Use a valid build signed for this device.")
 		case .selfInstall: return issueText("Export the package and use a separate authorized installation tool.")

@@ -92,6 +92,16 @@ enum PublicSigningInputs {
         return .success(PublicLeaf(subject: String(cString: subject), issuer: String(cString: issuer), serial: String(cString: serial),
                           sha256: String(cString: digest), start: since, end: until))
     }
+    /// Import stores an identity, not a trust decision. Check the exact password
+    /// and paired private key/leaf with the same parser used for signing review.
+    /// Expiration, authorization and all final-policy conditions are still
+    /// independently checked when an actual signing attempt is reviewed.
+    static func validateImport(_ profile:URL,key:URL,password:String)throws {
+        let inputs=inspect(profile,key:key,credential:.available(password))
+        if let problem=inputs.identityProblem { throw problem }
+        guard inputs.identity != nil else { throw SigningIdentityProblem.unreadableLeaf }
+        guard inputs.profile != nil,inputs.envelopeSHA256?.count==32 else { throw SigningIdentityProblem.profileUnreadable }
+    }
     static func inspect(_ profile: URL?, key: URL?, password: String?) -> ReviewInputs {
         inspect(profile,key:key,credential:password.map(ReviewCredential.available) ?? .unavailable(.secretMissing))
     }

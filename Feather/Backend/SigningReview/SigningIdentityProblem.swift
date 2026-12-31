@@ -9,7 +9,7 @@ enum ReviewCredential: Sendable {
 enum SigningIdentityProblem: Error, Equatable, Sendable {
     case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
     case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
-    case fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, incompleteIdentity, unreadableLeaf
+    case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, incompleteIdentity, unreadableLeaf
 
     var explanation: String {
         switch self {
@@ -19,6 +19,7 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
         case .keychainDenied: return "Keychain access was denied. Check the app’s signing identity and access permissions."
         case .savedCredentialUnreadable, .keychainUnavailable: return "The saved credential could not be read. Check the selected entry again."
         case .legacyConflict: return "The saved and legacy credentials disagree. Neither was replaced."
+        case .profileUnreadable: return "Select an intact provisioning profile from your developer account."
         case .fileUnavailable: return "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again."
         case .invalidContainer: return "The PKCS#12 container is invalid or incomplete. Select an intact identity file."
         case .passwordOrIntegrity: return "The saved password did not open this PKCS#12 file, or its contents are damaged."

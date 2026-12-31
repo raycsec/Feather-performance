@@ -167,8 +167,9 @@ enum FR {
                         PublicSigningInputs.inspect(selectedProfile,key:selectedKey,credential:credential)
                             .preliminary(savedFlag:storedFlag,storedExpired:storedExpired)
                     }.value
-                    _ = await review(report,{cancel.isCancelled})
-                    completion(.failure(jobs.stopWithError(id,SigningFileHandlerError.standardSigningRequired)))
+                    let accepted=await review(report,{cancel.isCancelled})
+                    let failure:Error = accepted ? SigningFileHandlerError.standardSigningRequired : CancellationError()
+                    completion(.failure(jobs.stopWithError(id,failure)))
                 }
                 return
             }
@@ -295,24 +296,6 @@ enum FR {
 				}
 			}
 		}
-	}
-	
-	static func checkPasswordForCertificate(
-		for key: URL,
-		with password: String,
-		using provision: URL
-	) -> Bool {
-		defer {
-			password_check_fix_free(provision.path)
-		}
-		
-		password_check_fix(provision.path)
-		
-		if (!p12_password_check(key.path, password)) {
-			return false
-		}
-		
-		return true
 	}
 	
 	static func movePairing(_ url: URL, completion: @escaping (Bool) -> Void) {

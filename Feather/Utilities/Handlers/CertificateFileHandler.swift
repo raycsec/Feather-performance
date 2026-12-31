@@ -39,17 +39,15 @@ final class CertificateFileHandler: NSObject {
 	func copy() async throws {
 		let folder = try PrivateMaterialStore.saveCertificate(_uuid, key: _key, profile: _provision)
 		let profile = folder.appendingPathComponent("profile.mobileprovision")
-		guard FR.checkPasswordForCertificate(for: folder.appendingPathComponent("identity.p12"),
-			with: _keyPassword ?? "", using: profile), let decoded = CertificateReader(profile).decoded else {
-            // Classify only the already-rejected attempt; diagnostic inspection
-            // never admits a credential rejected by the normal import path.
-            let problem=PublicSigningInputs.inspect(profile,key:folder.appendingPathComponent("identity.p12"),
-                credential:.available(_keyPassword ?? "")).identityProblem
-			try? _fileManager.removeItem(at: folder)
-            if let problem { throw problem }
-			throw CertificateFileHandlerError.certNotValid
-		}
-		preparedFolder = folder; _certPair = decoded
+        do {
+            try PublicSigningInputs.validateImport(profile,key:folder.appendingPathComponent("identity.p12"),password:_keyPassword ?? "")
+            guard let decoded=CertificateReader(profile).decoded else { throw SigningIdentityProblem.profileUnreadable }
+            preparedFolder=folder;_certPair=decoded
+        } catch {
+            // Only the new private UUID staging tree, never the caller's inputs or an older record.
+            try? _fileManager.removeItem(at:folder)
+            throw error
+        }
 	}
 
 	@MainActor func addToDatabase() async throws {
@@ -66,8 +64,4 @@ final class CertificateFileHandler: NSObject {
 			throw error
 		}
 	}
-}
-
-private enum CertificateFileHandlerError: Error {
-	case certNotValid
 }

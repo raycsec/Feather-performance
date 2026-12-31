@@ -91,8 +91,8 @@ extension Storage {
         catch CredentialError.missing { return .unavailable(.secretMissing) }
         catch CredentialError.conflict { return .unavailable(.legacyConflict) }
         catch let CredentialError.keychain(code) {
-            if code == errSecInteractionNotAllowed { return .unavailable(.keychainInteraction(code)) }
-            if code == errSecAuthFailed || code == errSecMissingEntitlement || code == errSecUserCanceled {
+            if code == errSecInteractionNotAllowed || code == errSecUserCanceled { return .unavailable(.keychainInteraction(code)) }
+            if code == errSecAuthFailed || code == errSecMissingEntitlement {
                 return .unavailable(.keychainDenied(code))
             }
             return .unavailable(.keychainUnavailable(code))

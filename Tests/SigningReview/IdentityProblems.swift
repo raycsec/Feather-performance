@@ -36,5 +36,19 @@ func identityProblemFixtures(_ t:URL)throws {
     }
     let empty=PublicSigningInputs.inspect(t.appendingPathComponent("live.mobileprovision"),key:t.appendingPathComponent("local.p12"),credential:.available(""))
     precondition(empty.summary().permitsConfirmation)
+    let live=t.appendingPathComponent("live.mobileprovision"),emptyFile=t.appendingPathComponent("local.p12")
+    try PublicSigningInputs.validateImport(live,key:emptyFile,password:"")
+    try PublicSigningInputs.validateImport(normal,key:pair,password:expected)
+    for (p,k,v,expectedError) in [
+        (live,emptyFile,"a deliberately wrong nonempty fixture credential",SigningIdentityProblem.passwordOrIntegrity),
+        (normal,t.appendingPathComponent("leaf-only.p12"),expected,.incompleteIdentity),
+        (t.appendingPathComponent("absent-profile"),pair,expected,.profileUnreadable)
+    ] {
+        do { try PublicSigningInputs.validateImport(p,key:k,password:v); preconditionFailure("unusable offline identity was admitted by the import validator") }
+        catch let err as SigningIdentityProblem { precondition(err==expectedError) }
+    }
+    var unbound=good;unbound.envelopeSHA256=nil
+    precondition(unbound.summary().permitsConfirmation && !unbound.preliminary(savedFlag:false,storedExpired:false).permitsConfirmation)
+    print("PASS: real import admission and later review agree on the exact user credential; no empty fallback for a nonempty value, no certificate-only identity, no missing profile or unbound signing input.")
     print("PASS: explicit password + chain selects exact leaf; CA alone and malformed list cannot authorize; missing versus explicit empty, known-bad password, cert-only, protected and denied states stay distinct.")
 }
