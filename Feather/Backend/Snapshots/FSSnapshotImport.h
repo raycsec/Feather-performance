@@ -26,6 +26,12 @@ int fs_snapshot_import_begin(const char *store,const char *uuid,uint64_t logical
  * Each end_file MUST follow a successful source CRC + declared length check.
  * Errors stick; once an event is rejected the transaction can never publish. */
 const FSSnapshotSink *fs_snapshot_import_sink(void);
+/* Native directory producer: an already verified, pinned regular file or
+ * directory descriptor. Preserve exact representable metadata; reject
+ * native metadata that cannot be restored by this snapshot format. The
+ * producer checks the fd after consumption and the full generation before
+ * commit. Descriptor stays caller-owned. */
+int fs_snapshot_import_native_entry(FSSnapshotImport *tx,const char *path,int fd);
 /* Optional single complete-member restart. Bind only a complete SHA-256 of
  * the SAME unchanged pinned original. For schema=1 call resume_member AFTER
  * each F entry (including small/empty ones), before reading its payload.
