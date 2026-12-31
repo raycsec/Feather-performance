@@ -414,7 +414,7 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 298
+    timeout-minutes: 332
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -527,6 +527,20 @@ jobs:
           path: ${{ runner.temp }}/P2-verified.json
           if-no-files-found: error
           retention-days: 1
+      - name: Verify public IMU links through the actual Library URL input, restart and complete restored files
+        id: p9_public_url
+        if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' && contains(github.event.head_commit.message, '[imu424-test]') }}
+        timeout-minutes: 32
+        run: python3 -B Tests/PackageURLImport/apple_ui.py --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P9-public-URL.json"
+      - name: Preserve the separate public manual URL XCTest receipt
+        if: ${{ !cancelled() && (steps.p9_public_url.outcome == 'success' || steps.p9_public_url.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P9-public-URL
+          path: ${{ runner.temp }}/P9-public-URL.json
+          if-no-files-found: error
+          retention-days: 2
       # Append AFTER the original P2 artifact step, with id: release_ui_build on
       # its completed build step and a job limit of 143 (P2's 100 + independent P3).
       - name: Extend the test bundle incrementally and install the independent local Files shelf
