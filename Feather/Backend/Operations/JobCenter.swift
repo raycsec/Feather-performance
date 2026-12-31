@@ -9,7 +9,6 @@ final class JobCenter: ObservableObject {
 	static let shared = JobCenter()
 	@Published private(set) var jobs: [JobRecord] = []
 	@Published private(set) var executionModes: [UUID: JobExecutionMode] = [:]
-	@Published private(set) var systemActivityJobIDs: Set<UUID> = []
 	@Published private(set) var persistenceUnavailable = false
 	@Published private(set) var capacity = JobCapacityState()
 	private var schedulingWake:Task<Void,Never>?
@@ -200,7 +199,7 @@ final class JobCenter: ObservableObject {
 			self?.interrupt(id, message: DiagnosticReason.backgroundTimeExpired.summaryAndNextStep, reason: .backgroundTimeExpired)
 		})
 		executionModes[id] = mode
-		if mode == .requested { systemActivityJobIDs.insert(id); log(.continuedRequested,id) }
+		if mode == .requested { log(.continuedRequested,id) }
 		else { log(mode == .finite ? .finiteRuntime : .foregroundOnly,id) }
 		#endif
 	}
@@ -349,10 +348,10 @@ final class JobCenter: ObservableObject {
 		#if !targetEnvironment(macCatalyst)
 		// The BG grant protects the app's work only. On an OTA handoff close the *transfer* grant
 		// after explicitly labelling that handoff; the ledger never claims installation succeeded.
-		BackgroundTaskManager.shared.stop(id, success: status == .succeeded || status == .handedOff, handedOff: status == .handedOff)
+		let final = ledger.records.first(where: { $0.id == id })?.publicState(activeCount: 0).terminalActivitySnapshot()
+		BackgroundTaskManager.shared.stop(id, status: status, final: final)
 		#endif
 		executionModes.removeValue(forKey:id)
-		systemActivityJobIDs.remove(id)
 		publish()
 		if status == .cancelled || status == .interrupted { stopWorker?() }
 	}
@@ -386,7 +385,7 @@ final class JobCenter: ObservableObject {
 		lastPublish = ProcessInfo.processInfo.systemUptime
 		jobs = ledger.records
 		#if !targetEnvironment(macCatalyst)
-		for job in ledger.records where systemActivityJobIDs.contains(job.id) {
+		for job in ledger.records where executionModes[job.id] == .continued {
 			BackgroundTaskManager.shared.report(job)
 		}
 		#endif

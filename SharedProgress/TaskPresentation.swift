@@ -114,6 +114,27 @@ struct PublicTaskState: Codable, Hashable {
 		return TaskWords.format("Est. stage left %@", TaskWords.duration(eta.rounded(.up)))
 	}
 
+
+    /// Only closed states can linger after the activity ends. A previous
+    /// byte counter is a phase measurement, not the final installation result.
+    var terminalSymbol: String? {
+        switch phase {
+        case .completed: return "checkmark.circle"
+        case .handedOff: return "arrow.up.forward.circle"
+        case .failed: return "exclamationmark.circle"
+        case .cancelled: return "xmark.circle"
+        case .interrupted: return "pause.circle"
+        default: return nil
+        }
+    }
+
+    func terminalActivitySnapshot() -> Self? {
+        guard terminalSymbol != nil else { return nil }
+        return Self(operation: operation, startedAt: startedAt, phase: phase, unit: unit,
+                    current: nil, total: nil, activeCount: 0, estimate: nil)
+    }
+
+
 	var heading: String { phase.map { TaskWords.text($0.rawValue) } ?? operation.title }
 
 	var fraction: Double? {

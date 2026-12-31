@@ -36,7 +36,9 @@ struct FeatherActivity: Widget {
 					.minimumScaleFactor(0.75)
 			} minimal: {
 				ZStack {
-					if let fraction = state.fraction, !stale {
+					if let symbol = state.terminalSymbol {
+                        Image(systemName: symbol)
+                    } else if let fraction = state.fraction, !stale {
 						ZStack {
 							Circle().stroke(Color.secondary, lineWidth: 2)
 							Circle().trim(from: 0, to: CGFloat(fraction))
@@ -51,7 +53,7 @@ struct FeatherActivity: Widget {
 				}
 				.accessibilityElement(children: .ignore)
 				.accessibilityLabel(state.heading)
-				.accessibilityValue(stale ? TaskWords.text("Awaiting update") : (state.percent ?? TaskWords.text("In progress")))
+				.accessibilityValue(state.terminalSymbol != nil ? state.heading : (stale ? TaskWords.text("Awaiting update") : (state.percent ?? TaskWords.text("In progress"))))
 			}
 		}
 	}
@@ -62,7 +64,9 @@ private struct TaskStatusValue: View {
 	let stale: Bool
 
 	var body: some View {
-		if let percent = state.percent, !stale {
+		if let symbol = state.terminalSymbol {
+            Image(systemName: symbol).accessibilityLabel(state.heading)
+        } else if let percent = state.percent, !stale {
 			Text(verbatim: percent).monospacedDigit().lineLimit(1)
 		} else {
 			Image(systemName: stale ? "clock" : "ellipsis")
@@ -78,14 +82,14 @@ private struct TaskDetails: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 5) {
 			HStack {
-				Text(verbatim: stale ? TaskWords.text("Awaiting update") : state.heading)
+				Text(verbatim: stale && state.terminalSymbol == nil ? TaskWords.text("Awaiting update") : state.heading)
 				Spacer()
 				if let count = state.additionalCountLabel {
 					Text(verbatim: count).foregroundStyle(.secondary)
 				}
 			}
 			.font(.subheadline)
-			if !stale {
+			if !stale && state.terminalSymbol == nil {
 				if let fraction = state.fraction {
 					ProgressView(value: fraction)
 						.progressViewStyle(.linear)

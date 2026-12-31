@@ -98,3 +98,42 @@ let legacyRecord=try JSONDecoder().decode(JobRecord.self,from:legacyData)
 precondition(legacyRecord.publicState(activeCount:0).operation == .importApp)
 precondition(JobKind.sign.publicOperation(.packagePreparation) == .sign)
 print("PASS: factual inventory without denominator, separate preparation/confirmation/handoff and backwards-readable journal kinds")
+
+// Exercise the same scheduler used by the ActivityKit driver, not a parallel model.
+var selection = JobActivitySelection()
+let first=UUID(), second=UUID()
+var ledger=JobLedger()
+precondition(ledger.start(.importApp,title:"private/input",stage:TaskPhase.extracting.rawValue,id:first))
+precondition(ledger.start(.export,title:"private-output",stage:TaskPhase.packaging.rawValue,id:second))
+func expectWait(_ choice:JobActivitySelection.Choice, _ expected:TimeInterval) {
+    guard case let .wait(value)=choice else {fatalError("missing grant handoff window")}
+    precondition(abs(value-expected) < 0.0001)
+}
+func expectShow(_ choice:JobActivitySelection.Choice, _ expected:UUID, _ active:Int) {
+    guard case let .show(job,count)=choice else {fatalError("no eligible presentation")}
+    precondition(job.id==expected && count==active)
+}
+// Do not hide a system-requested job forever; integration must not treat
+// successful submit as a delivered grant. Takeover changes eligibility only
+// for the exact granted job, preserving the primary until actual handoff.
+expectWait(selection.select(ledger.records,modes:[first:.requested],primary:nil,ownsActivity:false,now:1),1)
+expectWait(selection.select(ledger.records,modes:[first:.requested],primary:nil,ownsActivity:false,now:1.75),0.25)
+expectShow(selection.select(ledger.records,modes:[first:.requested],primary:nil,ownsActivity:false,now:2), first,2)
+expectShow(selection.select(ledger.records,modes:[first:.requested],primary:first,ownsActivity:true,now:2.1),first,2)
+expectShow(selection.select(ledger.records,modes:[first:.continued,second:.requested],primary:first,ownsActivity:true,now:3),second,1)
+guard case .idle=selection.select(ledger.records,modes:[first:.continued,second:.continued],primary:first,ownsActivity:true,now:4) else {fatalError("duplicate custom presentation for granted jobs")}
+for mode: JobExecutionMode in [.finite,.foreground,.scheduled] {
+    expectShow(selection.select(ledger.records,modes:[first:mode],primary:first,ownsActivity:false,now:5),first,2)
+}
+let terminal: [(JobStatus,TaskPhase,String)] = [(.succeeded,.completed,"checkmark.circle"),(.failed,.failed,"exclamationmark.circle"),(.cancelled,.cancelled,"xmark.circle"),(.interrupted,.interrupted,"pause.circle"),(.handedOff,.handedOff,"arrow.up.forward.circle")]
+for (status,phase,symbol) in terminal {
+    var finished=record(TaskPhase.sendingPackage.rawValue,100,100,kind:.install)
+    finished.status=status
+    let actual=finished.publicState(activeCount:2)
+    precondition(actual.fraction==1) // The historical last stage count remains intact.
+    guard let display=actual.terminalActivitySnapshot() else {fatalError("missing terminal message")}
+    precondition(display.phase==phase && display.terminalSymbol==symbol && display.activeCount==0)
+    precondition(display.measurement==nil && display.percent==nil && display.sampleETA==nil && display.sampleSpeed==nil)
+}
+precondition(unknown.terminalActivitySnapshot()==nil)
+print("PASS: real selection policy, pending/granted ownership, concurrent primary changes and five truthful final snapshots")

@@ -20,13 +20,15 @@ final class JobLiveActivity {
 	private var pending = false
 	private var syncing = false
 	private var wake: Task<Void, Never>?
+	private var wakeAt: TimeInterval?
+	private var selector = JobActivitySelection()
 
 	func start() {
 		guard observers.isEmpty else { return }
 
 		// The ledger reclassifies incomplete previous-session work on launch.
 		// Reconcile any surviving lock-screen activity against that ledger.
-		Publishers.CombineLatest(JobCenter.shared.$jobs, JobCenter.shared.$systemActivityJobIDs)
+		Publishers.CombineLatest(JobCenter.shared.$jobs, JobCenter.shared.$executionModes)
 			.sink { [weak self] _ in self?.schedule() }
 			.store(in: &observers)
 		NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
@@ -61,18 +63,23 @@ final class JobLiveActivity {
 		}
 
 		let center = JobCenter.shared
-		let eligible = center.jobs.filter { $0.status == .running && !center.systemActivityJobIDs.contains($0.id) }
-		// Prefer the same operation until it finishes rather than bouncing between
-		// tasks whenever another progress callback happens.
-		guard let job = eligible.first(where: { $0.id == primaryID }) ?? eligible.last else {
-			wake?.cancel(); wake = nil
-			if let activity {
-				let final = center.jobs.first(where: { $0.id == primaryID && $0.status != .running })?.publicState(activeCount: 0)
-				await end(activity, state: final)
-			}
-			activity = nil; lastState = nil; primaryID = nil; suppressed = false; deniedID = nil
-			return
-		}
+        let job: JobRecord, activeCount: Int
+        switch selector.select(center.jobs, modes: center.executionModes, primary: primaryID,
+                               ownsActivity: activity != nil, now: ProcessInfo.processInfo.systemUptime) {
+        case .idle:
+            stopWake()
+            if let activity {
+                let final = center.jobs.first(where: { $0.id == primaryID && $0.status != .running })?
+                    .publicState(activeCount: 0).terminalActivitySnapshot()
+                await end(activity, state: final)
+            }
+            activity = nil; lastState = nil; primaryID = nil; suppressed = false; deniedID = nil
+            return
+        case .wait(let seconds):
+            wakeIfNeeded(after: seconds); return
+        case .show(let selected, let count):
+            job = selected; activeCount = count
+        }
 
 		if let activity, activity.activityState == .dismissed || activity.activityState == .ended {
 			self.activity = nil
@@ -80,7 +87,7 @@ final class JobLiveActivity {
 		}
 		guard !suppressed, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
-		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: eligible.count)
+		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: activeCount)
 		let now = ProcessInfo.processInfo.systemUptime
 		if let activity {
 			guard lastState != state || primaryID != job.id else { return }
@@ -88,17 +95,10 @@ final class JobLiveActivity {
 			// Switching tasks or stages and ending an activity bypass this delay.
 			let wait = 2 - (now - lastSent)
 			if wait > 0, lastState?.phase == state.phase, primaryID == job.id {
-				if wake == nil {
-					wake = Task {
-						do { try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
-						catch { return }
-						wake = nil
-						schedule()
-					}
-				}
+				wakeIfNeeded(after: wait)
 				return
 			}
-			wake?.cancel(); wake = nil
+			stopWake()
 			if #available(iOS 16.2, *) {
 				await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(state.estimate == nil ? 120 : 12)))
 			} else {
@@ -122,11 +122,26 @@ final class JobLiveActivity {
 		primaryID = job.id; lastState = state; lastSent = now
 	}
 
+    private func stopWake() { wake?.cancel(); wake = nil; wakeAt = nil }
+    // One timer for both ordinary sample coalescing and request -> grant grace.
+    // Earlier phase/owner transitions are still scheduled immediately.
+    private func wakeIfNeeded(after seconds: TimeInterval) {
+        let due = ProcessInfo.processInfo.systemUptime + seconds
+        if let wakeAt, wakeAt <= due { return }
+        stopWake(); wakeAt = due
+        wake = Task {
+            do { try await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000)) }
+            catch { return }
+            wake = nil; wakeAt = nil; schedule()
+        }
+    }
+
 	private func end(_ activity: Live, state: PublicTaskState?) async {
+		let policy: ActivityUIDismissalPolicy = state?.terminalSymbol == nil ? .immediate : .after(Date().addingTimeInterval(30))
 		if #available(iOS 16.2, *) {
-			await activity.end(state.map { ActivityContent(state: $0, staleDate: nil) }, dismissalPolicy: .immediate)
+			await activity.end(state.map { ActivityContent(state: $0, staleDate: nil) }, dismissalPolicy: policy)
 		} else {
-			await activity.end(using: state, dismissalPolicy: .immediate)
+			await activity.end(using: state, dismissalPolicy: policy)
 		}
 	}
 }

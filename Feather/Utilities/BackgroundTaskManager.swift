@@ -33,9 +33,11 @@ final class BackgroundTaskManager {
 					else {
 						// A short operation can finish before the scheduler delivers its grant.
 						let status = JobCenter.shared.jobs.first(where: { $0.id == id })?.status
-						if status == .handedOff, let native = task as? BGContinuedProcessingTask {
-							native.updateTitle(TaskWords.text("Sending package"), subtitle: TaskWords.text("Handed to system"))
-						}
+						if let job = JobCenter.shared.jobs.first(where: { $0.id == id && $0.status != .running }),
+                           let native = task as? BGContinuedProcessingTask {
+                            let final = job.publicState(activeCount: 0)
+                            native.updateTitle(final.operation.title, subtitle: final.heading)
+                        }
 						task.setTaskCompleted(success: status == .succeeded || status == .handedOff)
 						return
 					}
@@ -89,16 +91,17 @@ final class BackgroundTaskManager {
 		}
 	}
 
-	func stop(_ id: UUID, success: Bool, handedOff: Bool = false) {
+	func stop(_ id: UUID, status: JobStatus, final: PublicTaskState? = nil) {
 		expiration.removeValue(forKey: id)
 		generations.removeValue(forKey:id)
 		lastReported.removeValue(forKey: id)
 		if let task = nativeTasks.removeValue(forKey: id) {
 			task.expirationHandler = nil
-			if #available(iOS 26.0, *), handedOff, let native = task as? BGContinuedProcessingTask {
-				native.updateTitle(TaskWords.text("Sending package"), subtitle: TaskWords.text("Handed to system"))
-			}
-			task.setTaskCompleted(success: success)
+			if #available(iOS 26.0, *), let final, final.terminalSymbol != nil,
+               let native = task as? BGContinuedProcessingTask {
+                native.updateTitle(final.operation.title, subtitle: final.heading)
+            }
+            task.setTaskCompleted(success: status == .succeeded || status == .handedOff)
 			nativeIDs.removeValue(forKey: id)
 		} else if let key = nativeIDs.removeValue(forKey: id) {
 			BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: key)
@@ -113,10 +116,7 @@ final class BackgroundTaskManager {
 		// Expiration races with normal completion; both routes are main-actor isolated and idempotent.
 		guard generations[id] == generation, let handler = expiration[id] else { return }
 		handler()
-		stop(id, success: false)
+		stop(id, status: .interrupted)
 	}
 }
 #endif
-
-/// In-memory evidence only. Never restore a grant from a prior process or from a Live Activity.
-enum JobExecutionMode: Equatable { case requested, continued, scheduled, finite, foreground }
