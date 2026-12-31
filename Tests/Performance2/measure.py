@@ -16,6 +16,7 @@ def build(root,dep,output,workers):
         obj=output.parent/(output.name+'-'+name+'.o');subprocess.run([*cc,'-I',dep/'include','-c',dep/(name+'.c'),'-o',obj],check=True);objs.append(obj)
     if 'FARWriteSnapshotIPAWithWorkers(' in (io/'FARStreamWriter.h').read_text():
         cc+=['-DTEST_CANDIDATE_WORKER_API',f'-DFEATHER_BENCH_WORKERS={workers}']
+    if 'FARWriteSnapshotIPAWithLease(' in (io/'FARStreamWriter.h').read_text():cc+=['-DTEST_CANDIDATE_LIVE_LEASE']
     cmd=[*cc,'-Wall','-Wextra','-Werror','-I',io,'-I',snap,HERE/'driver.c',snap/'FeatherSnapshot.c',io/'FeatherArchiveIO.c',io/'Identity/ArchiveIdentityNative.c',io/'Stream/FARDirectCapture.c',io/'FARStreamWriter.c',*objs,'-pthread','-lz']
     if platform.system()!='Darwin':cmd+=['-lcrypto']
     subprocess.run([*cmd,'-o',output],check=True)

@@ -3,6 +3,10 @@
  * are owned by the companion script. */
 #include "Stream/FARDirectCapture.h"
 #include "FARStreamWriter.h"
+#ifdef TEST_CANDIDATE_LIVE_LEASE
+#include "FeatherArchiveIO.h"
+static unsigned fixed_live_budget(void){return FEATHER_BENCH_WORKERS;}
+#endif
 #include <errno.h>
 #include <inttypes.h>
 #include <stdio.h>
@@ -60,7 +64,13 @@ int main(int argc,char **argv){
         hex32(digest,hex);if(strcmp(extra,hex))return 4;
         phase("bounded_info_from_snapshot",t);
         t=stamp();
-#ifdef TEST_CANDIDATE_WORKER_API
+#ifdef TEST_CANDIDATE_LIVE_LEASE
+        FARCodecLease *lease=NULL;unsigned granted=0;
+        e=FARAcquireCodecBudget(FEATHER_BENCH_WORKERS,FEATHER_BENCH_WORKERS,fixed_live_budget,NULL,NULL,&lease,&granted);
+        if(e||granted!=FEATHER_BENCH_WORKERS)return 14;
+        e=FARWriteSnapshotIPAWithLease(store,uuid,sealarg,dest,-2,RESERVE,lease,NULL,NULL,NULL);
+        FARReleaseCodecBudget(lease);
+#elif defined(TEST_CANDIDATE_WORKER_API)
         e=FARWriteSnapshotIPAWithWorkers(store,uuid,sealarg,dest,-2,RESERVE,FEATHER_BENCH_WORKERS,NULL,NULL,NULL);
 #else
         e=FARWriteSnapshotIPAForGeneration(store,uuid,sealarg,dest,-2,RESERVE,NULL,NULL,NULL);
