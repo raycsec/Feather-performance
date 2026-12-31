@@ -53,4 +53,4 @@ convert or substitute content.
 （含可读取的另一个同时声明算法）、读取器不能核验未知 MAC、显式更严格政策下的失败、
 超预算的未知阶段、正常 DER/BER/PBMAC1 以及导入—保存—复核。无任何追加 CI 或物理手机、
 系统钥匙串或真实签名测试。Sources: [OpenSSL public test recipe](https://github.com/openssl/openssl/blob/openssl-3.6.5/test/recipes/80-test_pkcs12.t);
-[PKCS12 verification API](https://docs.openssl.org/3.6/man3/PKCS12_verify_mac/).
+[OpenSSL 3.6.5 integrity implementation](https://github.com/openssl/openssl/blob/openssl-3.6.5/crypto/pkcs12/p12_mutl.c).

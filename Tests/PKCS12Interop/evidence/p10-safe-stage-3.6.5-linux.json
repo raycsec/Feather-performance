@@ -1,0 +1,120 @@
+{
+  "kind": "synthetic PKCS12 functional interoperability only",
+  "expectedCapability": "modern",
+  "policy": {
+    "cipher": "AES-256-CBC/PBES2",
+    "KDF": "PBKDF2/HMAC-SHA256",
+    "iterations": 100000,
+    "usesUserIdentity": false,
+    "everSignedOrInstalledApp": false,
+    "rewroteInputBytes": false,
+    "legacyProvidersEnabled": false,
+    "deliberatelyRestrictivePolicyRemainedEffective": true,
+    "didNotRestoreDefaultAfterPriorUnavailableCallerProvider": true
+  },
+  "observations": [
+    {
+      "case": "modern",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "outer-ber",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "wide-ber",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1-default-omitted",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    },
+    {
+      "case": "pbmac1-default-explicit",
+      "structuralKind": 3,
+      "verifiedLeafAndPair": true,
+      "nativeLoadedAndBound": true,
+      "expectedProtectionUnsupported": false,
+      "optionalProviderLoadAttempts": 0
+    }
+  ],
+  "safeFailureStageCases": {
+    "postIntegrityWithMultipleDeclaredProtections": true,
+    "preIntegrityUnknownScheme": true,
+    "preIntegrityRestrictedPolicy": true,
+    "wrongOrDamagedDoesNotExposeDeclarations": true
+  },
+  "negativeControls": [
+    "wrong supplied credential",
+    "damaged MAC",
+    "no MAC",
+    "no private key",
+    "unpaired key and leaf",
+    "unrecognized synthetic scheme",
+    "wrong authorized leaf in profile",
+    "explicitly restricted provider selection"
+  ],
+  "source": "3b8769afe7d42eeea94c3a9ccc984b2664573e22",
+  "host": "Linux x86_64",
+  "library": "OpenSSL 3.6.5 29 Sep 2026",
+  "generator": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "bundleFramework": false,
+  "physicalIOS": false,
+  "sourceArchiveSHA256": "a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98",
+  "alsoRanOptionalPinnedUpstreamCertOnlyCases": [
+    {
+      "fixture": "v3-certs-RC2.p12",
+      "sha256": "256b253deda40a5b7fdc25516675879ecba95e0a60baebda65c3cf0e820d846e",
+      "status": "refused, authenticated content unreadable",
+      "publishedPasswordResult": [
+        -3,
+        2,
+        1025
+      ],
+      "wrongTestPasswordResult": [
+        -2,
+        0,
+        0
+      ]
+    },
+    {
+      "fixture": "v3-certs-TDES.p12",
+      "sha256": "0e8abdb7bb893639631bdde642b93036a51df8f754664664948223be9600cdcb",
+      "status": "refused, missing paired key",
+      "publishedPasswordResult": [
+        -4,
+        0,
+        0
+      ],
+      "wrongTestPasswordResult": [
+        -2,
+        0,
+        0
+      ]
+    }
+  ]
+}
