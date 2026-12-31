@@ -19,3 +19,8 @@ echo '[inbox] phase=launch-loopback-supervisor' >&2
 if python3 -u -B Tests/DownloadInbox/http-fixture.py "$work"; then
   echo '[inbox] PASS supervisor, HTTP sequence, durable delivery and process-recovery suite' >&2
 else rc=$?; echo "[inbox] FAIL supervisor status=$rc" >&2; exit "$rc"; fi
+# Keep the exact original HTTP retry/receipt trace above; this second, independent
+# server exercises only session setup/parallel independent bodies with no retries.
+"${SWIFTC:-swiftc}" "$@" -module-cache-path "$work/cache" -swift-version 5 -parse-as-library \
+  Feather/Backend/Transfers/DownloadSessionBudget.swift Tests/DownloadInbox/ParallelHTTP/Client.swift -o "$work/parallel-http"
+python3 -u -B Tests/DownloadInbox/ParallelHTTP/fixture.py "$work/parallel-http"

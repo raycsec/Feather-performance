@@ -76,7 +76,10 @@ final class DownloadManager: NSObject, ObservableObject {
         super.init()
         let config = URLSessionConfiguration.background(withIdentifier: Self.sessionIdentifier)
         config.sessionSendsLaunchEvents = true; config.isDiscretionary = false
-        config.httpMaximumConnectionsPerHost = 2
+        // HTTP/1.1 independent downloads only. Never fan one request into ranges or
+        // replace a live session when resources change. H2/H3 multiplexing remains OS-owned.
+        config.httpMaximumConnectionsPerHost = DownloadSessionBudget.http1Ceiling(configured:config.httpMaximumConnectionsPerHost,
+            roomy:!FeatherMemoryBudget.current().constrained, cores:ProcessInfo.processInfo.activeProcessorCount)
         // Durable rename/fsync happens here before the temporary URL expires; never on the UI thread.
         let q=OperationQueue()
         q.name="Feather.background-transfer.events"; q.maxConcurrentOperationCount=1; q.qualityOfService = .utility

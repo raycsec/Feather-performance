@@ -88,7 +88,8 @@ private final class OTAFile: @unchecked Sendable {
 }
 
 final class OTAPayload: @unchecked Sendable {
-	static let chunkSize = 128 * 1024
+	static let chunkSize = Int(FOTA_BASE) // baseline for small/metadata ranges
+	fileprivate let hasHeadroom: @Sendable () -> Bool
 	let size: Int64
 	private let lock = NSLock()
 	private var file: OTAFile?
@@ -99,7 +100,8 @@ final class OTAPayload: @unchecked Sendable {
 	private let opened = DispatchTime.now().uptimeNanoseconds
 	private var touched: UInt64
 
-	init(url: URL) throws {
+	init(url: URL, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
+		self.hasHeadroom = hasHeadroom
 		let file = try OTAFile(url: url)
 		self.file = file
 		size = file.size
@@ -127,10 +129,10 @@ final class OTAPayload: @unchecked Sendable {
 		streams -= 1
 	}
 
-	fileprivate func readableFile() throws -> OTAFile {
+	fileprivate func readContext() throws -> (file: OTAFile, singleStream: Bool) {
 		lock.lock(); defer { lock.unlock() }
 		guard let file else { throw OTATransportError.closed }
-		return file
+		return (file, streams == 1)
 	}
 
 	fileprivate func acknowledge(_ range: Range<Int64>) throws {
@@ -200,17 +202,26 @@ final class OTATransfer: Sendable {
 	// available to future Range requests, including overlapping retries.
 	func stream(write: (Data) async throws -> Void, finish: () async throws -> Void) async throws {
 		var offset = range.lowerBound
+		let bulk = range.upperBound - range.lowerBound >= Int64(FOTA_BULK)
+		var budget = FOTAInitial()
 		while offset < range.upperBound {
 			try Task.checkCancellation()
-			let count = Int(min(Int64(OTAPayload.chunkSize), range.upperBound - offset))
-			let bytes = try await owner.readableFile().read(offset: offset, count: count)
+			let context = try owner.readContext()
+			let wide = bulk && context.singleStream && owner.hasHeadroom()
+			let count = FOTANext(&budget, UInt64(range.upperBound-offset), bulk ? 1 : 0, wide ? 1 : 0)
+			let bytes = try await context.file.read(offset:offset, count:Int(count))
 			try Task.checkCancellation()
 			guard owner.snapshot.open else { throw OTATransportError.closed }
+			let start = bulk ? DispatchTime.now().uptimeNanoseconds : 0
 			try await write(bytes)
+			let elapsed = bulk ? DispatchTime.now().uptimeNanoseconds - start : 0
 			let next = offset + Int64(bytes.count)
 			try owner.acknowledge(offset..<next)
 			offset = next
+			if bulk { FOTAAcknowledge(&budget,UInt32(bytes.count),elapsed) }
 		}
+		try Task.checkCancellation()
+		guard owner.snapshot.open else { throw OTATransportError.closed }
 		try await finish()
 		owner.ended()
 	}

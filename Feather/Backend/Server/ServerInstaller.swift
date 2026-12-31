@@ -52,7 +52,8 @@ final class ServerInstaller: @unchecked Sendable {
 		delivered: @escaping Notice, expired: @escaping Notice
 	) throws {
 		let tls = try OTAIdentity.configuration(in: OTAIdentity.directory())
-		let payload = try OTAPayload(url: packageURL)
+		// Recheck headroom/thermal/low-power and recent warnings before each bulk read.
+		let payload = try OTAPayload(url: packageURL, hasHeadroom:{ !FeatherMemoryBudget.current().constrained })
 		let token = UUID().uuidString.lowercased()
 		let small = try OTAMetadata.icon(57), large = try OTAMetadata.icon(512)
 		// Own one loop so timed-out, non-reading clients cannot outlive

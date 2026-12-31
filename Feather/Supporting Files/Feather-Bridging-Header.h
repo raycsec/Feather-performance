@@ -16,3 +16,5 @@
 
 #include "FARDirectCapture.h"
 #include "FSSnapshotImport.h"
+
+#include "../Backend/Server/FOTAWriteBudget.h"

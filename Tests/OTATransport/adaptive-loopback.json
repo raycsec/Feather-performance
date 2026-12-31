@@ -1,0 +1,43 @@
+{
+  "bytes": 16777216,
+  "measurement": "TCP loopback C policy, Python read/write+peer SHA; no TLS/iOS",
+  "sha256": "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1",
+  "trials": [
+    {
+      "body_writes": 128,
+      "max_bytes": 131072,
+      "mode": "fixed",
+      "wall_ms": 30.555
+    },
+    {
+      "body_writes": 36,
+      "max_bytes": 524288,
+      "mode": "adaptive",
+      "wall_ms": 34.667
+    },
+    {
+      "body_writes": 36,
+      "max_bytes": 524288,
+      "mode": "adaptive",
+      "wall_ms": 28.732
+    },
+    {
+      "body_writes": 128,
+      "max_bytes": 131072,
+      "mode": "fixed",
+      "wall_ms": 26.724
+    },
+    {
+      "body_writes": 128,
+      "max_bytes": 131072,
+      "mode": "fixed",
+      "wall_ms": 27.834
+    },
+    {
+      "body_writes": 36,
+      "max_bytes": 524288,
+      "mode": "adaptive",
+      "wall_ms": 26.095
+    }
+  ]
+}

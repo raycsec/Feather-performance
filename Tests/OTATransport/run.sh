@@ -3,6 +3,7 @@ set -eu
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
+python3 -B Tests/OTATransport/budget_loopback.py
 python3 - "$work/synthetic.ipa" <<'PY'
 import pathlib, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "w", compression=zipfile.ZIP_STORED) as ipa:
@@ -17,5 +18,6 @@ with open(pathlib.Path(sys.argv[1]).with_name("large.ipa"), "w+b") as output:
         assert ipa.read("Payload/Test.app/marker") == b"AFTER_4GiB"
 PY
 "${SWIFTC:-swiftc}" -module-cache-path "$work/cache" -swift-version 5 -parse-as-library \
+  -import-objc-header Feather/Backend/Server/FOTAWriteBudget.h \
   Feather/Backend/Server/OTAPayload.swift Tests/OTATransport/TransportTests.swift -o "$work/check"
 "$work/check" "$work/synthetic.ipa"

@@ -31,6 +31,13 @@ actor Gate {
 	func release() { resume?.resume(); resume = nil }
 }
 
+private final class Room: @unchecked Sendable {
+	private let lock = NSLock()
+	private var value = true
+	func check() -> Bool { lock.lock(); defer { lock.unlock() }; return value }
+	func constrain() { lock.lock(); value = false; lock.unlock() }
+}
+
 @main enum TransportTests {
 	static func main() async throws {
 		// A regression leaving a writer blocked must fail rather than hang CI.
@@ -133,6 +140,26 @@ actor Gate {
 		// compare the peer's received bytes, not just payload length.
 		try await socketRoundTrip(url: url, fixture: fixture)
 
+		// Actual production pread/stream/range coverage on a multi-MiB file, not a timing gate.
+		let bulkURL = url.deletingLastPathComponent().appendingPathComponent("bulk.ipa")
+		var input = Data()
+		for _ in 0..<10 { input.append(fixture) }
+		try input.write(to:bulkURL)
+		let room = Room()
+		let bulk = try OTAPayload(url:bulkURL,hasHeadroom:{ room.check() })
+		var received = 0, writes = 0
+		try await bulk.admit(0..<bulk.size).stream(write:{ bytes in
+			try check(bytes == input[received..<received+bytes.count], "adaptive bytes/position")
+			try check(bytes.count <= Int(FOTA_MAX), "adaptive read exceeded bound")
+			if writes >= 6 { try check(bytes.count <= Int(FOTA_MIN), "did not shrink next read under pressure") }
+			received += bytes.count; writes += 1
+			if writes == 6 { room.constrain() }
+		},finish:{})
+		try check(received == input.count && bulk.snapshot.delivered, "adaptive transfer coverage")
+		bulk.close()
+		try await socketRoundTrip(url:bulkURL,fixture:input,bulk:true)
+		print("PASS: ordered adaptive production body reader, resource backoff, bounded socket and exact peer bytes")
+
 		let finishFailed = try OTAPayload(url: url)
 		do {
 			try await finishFailed.admit(0..<n).stream(write: { _ in }, finish: { throw OTATransportError.busy })
@@ -191,7 +218,7 @@ actor Gate {
 		print("PASS: range bounds, pinned bytes, two-session isolation, overlap/failed writes, cancellation, expiry, bounded backpressure and socket peer equality")
 	}
 
-	static func socketRoundTrip(url: URL, fixture: Data) async throws {
+	static func socketRoundTrip(url: URL, fixture: Data, bulk: Bool = false) async throws {
 		#if canImport(Darwin)
 		let kind = SOCK_STREAM
 		#else
@@ -203,7 +230,7 @@ actor Gate {
 		let writer = FileHandle(fileDescriptor: fds[1], closeOnDealloc: true)
 		var small: Int32 = 4096
 		try check(setsockopt(fds[1], SOL_SOCKET, SO_SNDBUF, &small, socklen_t(MemoryLayout<Int32>.size)) == 0, "socket send buffer")
-		let p = try OTAPayload(url: url)
+		let p = try OTAPayload(url: url, hasHeadroom:{ bulk })
 		let queue = DispatchQueue(label: "ota.test.socket")
 		let task = Task {
 			try await p.admit(0..<p.size).stream(write: { bytes in
