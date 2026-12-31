@@ -141,7 +141,7 @@ struct DiagnosticsView: View {
 					else if let archive = local.archive { LabeledContent(issueText("Package"), value: archive) }
 					if let bid = local.bundleID { LabeledContent(issueText("Bundle identifier"), value: bid) }
 					if let domain = local.domain, let code = local.code {
-						LabeledContent(issueText("System error"), value: "\(domain.rawValue) \(code)")
+						LabeledContent(domain == .reviewedSigner ? issueText("Reason code") : issueText("System error"), value: "\(domain.rawValue) \(code)")
 					}
 				}
 				.font(.caption)

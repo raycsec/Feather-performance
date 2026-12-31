@@ -4,7 +4,7 @@
 import Foundation
 
 struct DiagnosticLocal: Codable, Equatable, Sendable {
-	enum Domain: String, Codable { case cocoa = "NSCocoaErrorDomain", posix = "NSPOSIXErrorDomain", url = "NSURLErrorDomain", osStatus = "NSOSStatusErrorDomain", provider = "NSFileProviderErrorDomain", archive = "Feather.ArchiveIO", snapshot = "Feather.SnapshotIPA", eligibility = "Feather.InstallEligibility" }
+	enum Domain: String, Codable { case reviewedSigner = "Feather.ReviewedSigner", cocoa = "NSCocoaErrorDomain", posix = "NSPOSIXErrorDomain", url = "NSURLErrorDomain", osStatus = "NSOSStatusErrorDomain", provider = "NSFileProviderErrorDomain", archive = "Feather.ArchiveIO", snapshot = "Feather.SnapshotIPA", eligibility = "Feather.InstallEligibility" }
 	let domain: Domain?
 	let code: Int?
 	let archive: String?
@@ -15,7 +15,8 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 
 	init(archive url: URL? = nil, bundleID: String? = nil, error: Error? = nil) {
 		let e = error.map { $0 as NSError }
-		let d = e.flatMap { Domain(rawValue: $0.domain) }
+		let signer = error as? ReviewedSignerFailure
+        let d = e.flatMap { Domain(rawValue: $0.domain) }
 		self.domain = d; self.code = d == nil ? nil : e?.code
 		if let url, url.isFileURL, url.query == nil, url.fragment == nil, url.user == nil,
 		   url.password == nil, url.host?.isEmpty != false || url.host == "localhost" {
@@ -24,7 +25,7 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 			if let archive, Self.allowed(folder), !folder.hasPrefix("."), UUID(uuidString: folder) == nil {
 				relativePath = folder + "/" + archive
 			} else { relativePath = nil }
-		} else { archive = nil; relativePath = nil }
+		} else { archive = nil; relativePath = signer?.member }
 		self.bundleID = Self.identifier(bundleID)
 	}
 
@@ -58,7 +59,8 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		archive = Self.package(try c.decodeIfPresent(String.self, forKey: .archive))
 		bundleID = Self.identifier(try c.decodeIfPresent(String.self, forKey: .bundleID))
 		let parts = try c.decodeIfPresent(String.self, forKey: .relativePath)?.components(separatedBy: "/")
-		if let parts, parts.count == 2, Self.allowed(parts[0]), UUID(uuidString: parts[0]) == nil,
+		if domain == .reviewedSigner { relativePath = ReviewedSignerFailure.safeMember(parts?.joined(separator:"/")) }
+        else if let parts, parts.count == 2, Self.allowed(parts[0]), UUID(uuidString: parts[0]) == nil,
 		   let archive, parts[1] == archive {
 			relativePath = parts.joined(separator: "/")
 		} else { relativePath = nil }

@@ -19,6 +19,10 @@ struct JobIssueView: View {
 						LabeledContent(issueText("Stage"), value: TaskWords.text(phase.rawValue))
 					}
 					LabeledContent(issueText("Reason code"), value: issue.reason.rawValue)
+					if let signer = issue.signer {
+                        Text(verbatim: "\(ReviewedSignerFailure.errorDomain): \(signer.errorCode)")
+                        if let member = signer.member { LabeledContent(issueText("Relative path"), value: member) }
+                    }
 					if let id = issue.id {
 						Text(verbatim: issueText("Task ID") + ": " + id.uuidString)
 							.accessibilityIdentifier("job.issue.uuid")

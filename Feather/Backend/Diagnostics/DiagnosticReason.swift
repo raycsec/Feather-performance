@@ -43,6 +43,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case signingIdentity
 	case signingReviewChanged
 	case signingFailure
+	case signerTargetClaims,signerOutputProfile,signerOutputSeal,signerOutputExecutable,signerReadResources,signerWriteSeal,signerExecutable,signerUnspecified
 	case credentialUnavailable
 	case systemRejected
 	case signatureNotDetected
@@ -101,6 +102,14 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .signingReviewChanged: return issueText("The reviewed signing identity or profile changed or is unavailable.")
 		case .signingIdentity: return issueText("A valid signing identity is required.")
 		case .signingFailure: return issueText("The signer could not finish.")
+		case .signerTargetClaims: return issueText("The signer cannot produce the required entitlements for this target.")
+		case .signerOutputProfile: return issueText("The signed output is missing its embedded provisioning profile.")
+		case .signerOutputSeal: return issueText("The signed output is missing its resource seal.")
+		case .signerOutputExecutable: return issueText("The output executable has no readable embedded signature.")
+		case .signerReadResources: return issueText("The signer could not read the bundle resources.")
+		case .signerWriteSeal: return issueText("The signer could not write the bundle’s resource seal.")
+		case .signerExecutable: return issueText("The signer could not sign the bundle executable.")
+		case .signerUnspecified: return issueText("The native signer returned a failure without a more specific cause.")
 		case .credentialUnavailable: return issueText("The signing credential is unavailable.")
 		case .signatureNotDetected: return issueText("A complete developer-signature candidate was not detected.")
 		case .signingExpired: return issueText("The package’s signing authorization has expired.")
@@ -164,7 +173,12 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .providerAuthentication: return issueText("Sign in through the provider in Files, then select the source again.")
 		case .signingReviewChanged: return issueText("Reopen the signing review with the current identity and provisioning profile. No new signed version was saved.")
 		case .signingIdentity: return issueText("Select your valid certificate and matching provisioning profile for this app and device.")
-		case .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
+		case .signerTargetClaims: return issueText("Sign each target in Xcode or select a matching explicit provisioning profile.")
+        case .signerOutputProfile, .signerOutputSeal, .signerOutputExecutable:
+            return issueText("Use a fresh, complete copy of the original. Do not install this output.")
+        case .signerWriteSeal: return issueText("Choose a writable destination. Do not change permissions on a read-only source.")
+        case .signerReadResources: return issueText("Check the source connection and available device storage, then select the package again.")
+        case .signerExecutable, .signerUnspecified, .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
 		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")
 		case .signatureNotDetected, .signingExpired, .signingRevoked: return issueText("Nothing was submitted to the system. Sign with your own valid identity and matching profile, or export the package without installing.")
 		case .systemRejected: return issueText("Check device confirmation, trust and profile eligibility. Use a valid build signed for this device.")
@@ -253,11 +267,84 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	}
 }
 
+/// Diagnostics of a provisioned, reviewed sign operation only. The numeric value is the
+/// bridge's real result (including 0 for an incomplete output); this is not an OSStatus.
+struct ReviewedSignerFailure: DiagnosticReasonProviding, CustomNSError, Equatable, Sendable {
+    static let errorDomain = "Feather.ReviewedSigner"
+    let diagnosticReason: DiagnosticReason
+    let errorCode: Int
+    let member: String?
+    var errorUserInfo: [String: Any] { [:] }
+
+    init(_ reason: DiagnosticReason, status: Int, member: String? = nil) {
+        self.diagnosticReason = reason
+        self.errorCode = status
+        self.member = Self.safeMember(member)
+    }
+
+    /// Show only a structural bundle path and a conventional, bounded member name.
+    /// In particular, never retain raw error strings, arbitrary absolute/relative resource
+    /// names, provision contents, credential paths or source URLs from a dependency.
+    static func safeMember(_ candidate: String?) -> String? {
+        guard let s = candidate, !s.isEmpty, s.utf8.count <= 180 else { return nil }
+        let a = s.components(separatedBy: "/")
+        guard a.count <= 12, a.allSatisfy({ component in
+            guard !component.isEmpty, component.utf8.count <= 48, !component.hasPrefix("."), !component.contains(".."),
+                  component.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) || [45,46,95].contains($0) })
+            else { return false }
+            let l = component.lowercased()
+            return !["password","token","secret","private","credential","keychain","cookie","bearer","ghp_","api_key",".p12",".pem",".pfx",".key","github_pat"].contains(where:l.contains)
+        }) else { return nil }
+        var i = 0
+        while i + 1 < a.count, ["PlugIns","Extensions","Frameworks","Watch","AppClips"].contains(a[i]) {
+            guard [".app",".appex",".framework"].contains(where:a[i+1].hasSuffix) else { return nil }
+            i += 2
+        }
+        let tail = Array(a.dropFirst(i))
+        if i > 0, tail.isEmpty { return s }
+        if tail == ["Info.plist"] || tail == ["embedded.mobileprovision"] || tail == ["_CodeSignature","CodeResources"] { return s }
+        // Other arbitrary bundle-controlled names may contain personal or sensitive data.
+        // Report the enclosing bundle when known, or just the failure type.
+        return i > 0 ? a.prefix(i).joined(separator:"/") : nil
+    }
+}
+
+/// One observer per sync signer call. Ignore unknown detail codes, keep the
+/// first observed failure; cancellation/expiry is separately authoritative.
+final class ReviewedSignerTrace: @unchecked Sendable {
+    private let lock = NSLock()
+    private var first: (DiagnosticReason, String?)?
+    func record(_ code: Int32, member: String?) {
+        let reason: DiagnosticReason
+        switch code {
+        case 1: reason = .invalidInfo
+        case 2: reason = .signerReadResources
+        case 3: reason = .signerWriteSeal
+        case 4: reason = .signerExecutable
+        case 5: reason = .signerTargetClaims
+        case 6: reason = .notWritable
+        default: return
+        }
+        let safe = ReviewedSignerFailure.safeMember(member)
+        lock.lock(); defer { lock.unlock() }
+        if first == nil { first = (reason, safe) }
+    }
+    func check(status: Int32, output: () -> ReviewedSignerFailure?) throws {
+        if status == -2 { throw ReviewedSignerFailure(.signingReviewChanged, status:Int(status)) }
+        if status != 0 {
+            lock.lock(); let detail = first; lock.unlock()
+            throw ReviewedSignerFailure(detail?.0 ?? .signerUnspecified, status:Int(status), member:detail?.1)
+        }
+        if let issue = output() { throw issue }
+    }
+}
+
 /// May be returned from an operation instead of retaining a third-party NSError with an arbitrary payload.
 struct JobIssue: LocalizedError, Equatable {
 	let id: UUID?
 	let phase: TaskPhase?
 	let reason: DiagnosticReason
+    var signer: ReviewedSignerFailure? = nil
 	var errorDescription: String? { reason.summary }
 	var recoverySuggestion: String? { reason.nextStep }
 	init(id: UUID? = nil, phase: TaskPhase? = nil, reason: DiagnosticReason) {

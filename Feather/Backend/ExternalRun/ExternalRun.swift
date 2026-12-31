@@ -188,12 +188,12 @@ enum ExternalRun {
         typealias Sample = (Bool,Int64,Int64)
         let (samples,sink)=AsyncStream<Sample>.makeStream(bufferingPolicy:.bufferingNewest(2))
         let reporter=Task { for await (finished,done,total) in samples { await progress(finished,done,total) } }
-        let status=zsign_reviewed_resources(staged.path,profile.path,key.path,password,binding.leaf,binding.profile,
-            {signal.isCancelled},{finished,done,total in _=sink.yield((finished,done,total))},{_ in})
+        let trace = ReviewedSignerTrace()
+        let status=zsign_reviewed_resources_diagnostic(staged.path,profile.path,key.path,password,binding.leaf,binding.profile,
+            {signal.isCancelled},{finished,done,total in _=sink.yield((finished,done,total))},{code,member in trace.record(code,member:member)},{_ in})
         sink.finish();await reporter.value
         try signal.check()
-        if status == -2 { throw JobIssue(reason:.signingReviewChanged) }
-        guard status==0,ImportInspection.candidate(staged) else { throw SigningFileHandlerError.signFailed }
+        try trace.check(status:status) { ImportInspection.signedOutputIssue(staged) }
     }
 
     /// Must be invoked by the explicit native action. Nil identity does not

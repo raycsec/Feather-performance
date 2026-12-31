@@ -1,0 +1,154 @@
+diff --git a/src/bundle.cpp b/src/bundle.cpp
+index 4ca04cdfefd34a6f498434e19ce9bde50bbba3e0..d00db5460c2fabf43716fc4fdba5fbe27f4a3dcb 100644
+--- a/src/bundle.cpp
++++ b/src/bundle.cpp
+@@ -377,7 +377,7 @@ bool ZBundle::SignNode(jvalue& jvNode)
+ 	if (strBundleId.empty() || strBundleExe.empty() || strInfoSHA1.empty() ||
+ 		strInfoSHA256.empty()) {
+ 		ZLog::ErrorV(">>> Can't get BundleID or BundleExecute or Info.plist SHASum in Info.plist! %s\n", strFolder.c_str());
+-		return false;
++		return NoteReviewedFailure(1, strFolder, "Info.plist");
+ 	}
+ 
+ #ifdef _WIN32
+@@ -397,6 +397,7 @@ bool ZBundle::SignNode(jvalue& jvNode)
+ 	ZMachO macho;
+ 	if (!macho.Init(strExePath.c_str())) {
+ 		ZLog::ErrorV(">>> Can't parse BundleExecute file! %s\n", strExePath.c_str());
++if (reviewedFailure) return NoteReviewedFailure(4, strFolder, strBundleExe);
+ #if !TARGET_OS_IOS
+ 		return false;
+ #else
+@@ -435,7 +436,7 @@ bool ZBundle::SignNode(jvalue& jvNode)
+ 	if (bForceSign || jvCodeRes.is_null()) { // create
+ 		if (!GenerateCodeResources(strBaseFolder, jvCodeRes)) {
+ 			ZLog::ErrorV(">>> Create CodeResources failed! %s\n", strBaseFolder.c_str());
+-			return false;
++			return NoteReviewedFailure(2, strFolder, "");
+ 		}
+ 	} else if (jvNode.has("changed")) { // use existsed
+ 		for (size_t i = 0; i < jvNode["changed"].size(); i++) {
+@@ -466,7 +467,7 @@ bool ZBundle::SignNode(jvalue& jvNode)
+ 	jvCodeRes.style_write_plist(strCodeResData);
+ 	if (!ZFile::WriteFile(strCodeResFile.c_str(), strCodeResData)) {
+ 		ZLog::ErrorV("\tWriting CodeResources failed! %s\n", strCodeResFile.c_str());
+-		return false;
++		return NoteReviewedFailure(3, strFolder, "_CodeSignature/CodeResources");
+ 	}
+ 
+ 	if (m_pSignAssets) {
+@@ -504,7 +505,7 @@ bool ZBundle::SignNode(jvalue& jvNode)
+ 	}
+ 
+ 	if (!macho.Sign(m_pSignAsset, bForceSign, strBundleId, strInfoSHA1, strInfoSHA256, strCodeResData)) {
+-		return false;
++		return NoteReviewedFailure(4, strFolder, strBundleExe);
+ 	}
+ 
+ 	return true;
+@@ -759,7 +760,7 @@ bool ZBundle::SignFolder(ZSignAsset* pSignAsset,
+ 		jvRoot["root"] = m_strAppFolder;
+ 		if (!GetSignFolderInfo(m_strAppFolder, jvRoot, true)) {
+ 			ZLog::ErrorV(">>> Can't get BundleID, BundleVersion, or BundleExecute in Info.plist! %s\n", m_strAppFolder.c_str());
+-			return false;
++			return NoteReviewedFailure(1, "/", "Info.plist");
+ 		}
+ 		if (!GetObjectsToSign(m_strAppFolder, jvRoot)) {
+ 			return false;
+diff --git a/src/bundle.h b/src/bundle.h
+index 9185972489c6ba158b73b3f22cd229a50bfe9302..3eaf3d2c8936423e30a1f6b3dd5f5d0e1da741a8 100644
+--- a/src/bundle.h
++++ b/src/bundle.h
+@@ -11,6 +11,17 @@ class ZBundle
+ public:
+ 	// Per-sign operation, synchronous; no cross-job state or resource names.
+ 	function<bool()> resourceCancelled;
++	// Diagnostic observer for reviewed operations only. Never pass full filesystem paths,
++	// certificate data or raw global logger/error text across this boundary.
++	function<void(int, const string&)> reviewedFailure;
++	bool NoteReviewedFailure(int code, const string& folder, const string& leaf) {
++		if (reviewedFailure) {
++			string member = (folder == "/" || folder.empty()) ? leaf : folder + (leaf.empty() ? "" : "/" + leaf);
++			if (member.size() > 256 || (!member.empty() && member[0] == '/')) member.clear();
++			reviewedFailure(code, member);
++		}
++		return false;
++	}
+ 	function<void(bool finished, int64_t read, int64_t total)> mainResourceProgress;
+ 	ZBundle();
+ 
+diff --git a/swift/zsign.hpp b/swift/zsign.hpp
+index 833256c4255be71085cbdf0cda233531a2cb8c50..2673c36c93e7716dea2e4d4a962cad089502a188 100644
+--- a/swift/zsign.hpp
++++ b/swift/zsign.hpp
+@@ -51,6 +51,12 @@ int zsign_reviewed_resources(
+     void(^completionHandler)(BOOL success)
+ );
+ 
++// Same reviewed material binding and signing options; separate typed diagnostics, never logger text.
++int zsign_reviewed_resources_diagnostic(NSString *app, NSString *prov, NSString *key, NSString *pass,
++                             NSData *leafSHA256, NSData *profileSHA256, bool(^cancelled)(void),
++                             void(^progress)(bool, int64_t, int64_t), void(^diagnostic)(int, NSString *),
++                             void(^completionHandler)(BOOL success));
++
+ int checkCert(
+ 	NSString *prov,
+ 	NSString *key,
+diff --git a/swift/zsign.mm b/swift/zsign.mm
+index 6ae1375b5beac918bca9e171fedf30e3923c2338..38361e51efceda359abcc2e125bb5878891f8fc5 100644
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -179,6 +179,7 @@ static int signBundle(
+ 	bool adhoc,
+ 	bool excludeprovion,
+ 	NSData *reviewedLeaf, NSData *reviewedProfile,
++	void(^diagnostic)(int, NSString *),
+ 	bool(^cancelled)(void),
+ 	void(^progress)(bool, int64_t, int64_t),
+ 	void(^completionHandler)(BOOL success)
+@@ -230,6 +231,10 @@ static int signBundle(
+ 	
+ 	atimer.Reset();
+ 	ZBundle bundle;
++	if (diagnostic) bundle.reviewedFailure = [diagnostic](int code, const string& member) {
++		NSString *relative = member.empty() ? @"" : [[NSString alloc] initWithBytes:member.data() length:member.size() encoding:NSUTF8StringEncoding];
++		diagnostic(code, relative ?: @"");
++	};
+ 	if (cancelled) bundle.resourceCancelled = [cancelled] { return cancelled(); };
+ 	if (progress) bundle.mainResourceProgress = [progress](bool finished, int64_t n, int64_t total) {
+ 		progress(finished, n, total);
+@@ -249,14 +254,14 @@ int zsign(NSString *app, NSString *prov, NSString *key, NSString *pass, NSString
+           NSString *bundleid, NSString *displayname, NSString *bundleversion, bool adhoc,
+           bool excludeprovion, void(^completionHandler)(BOOL success)) {
+ 	return signBundle(app, prov, key, pass, entitlement, bundleid, displayname, bundleversion,
+-	                  adhoc, excludeprovion, nil, nil, nil, nil, completionHandler);
++	                  adhoc, excludeprovion, nil, nil, nil, nil, nil, completionHandler);
+ }
+ 
+ int zsign_standard_resources(NSString *app, NSString *prov, NSString *key, NSString *pass,
+                              bool(^cancelled)(void), void(^progress)(bool, int64_t, int64_t),
+                              void(^completionHandler)(BOOL success)) {
+ 	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
+-	                  nil, nil, cancelled, progress, completionHandler);
++	                  nil, nil, nil, cancelled, progress, completionHandler);
+ }
+ 
+ int zsign_reviewed_resources(NSString *app, NSString *prov, NSString *key, NSString *pass,
+@@ -264,7 +269,16 @@ int zsign_reviewed_resources(NSString *app, NSString *prov, NSString *key, NSStr
+                              void(^progress)(bool, int64_t, int64_t), void(^completionHandler)(BOOL success)) {
+ 	if (leafSHA256.length != 32 || profileSHA256.length != 32) return -2;
+ 	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
+-	                  leafSHA256, profileSHA256, cancelled, progress, completionHandler);
++	                  leafSHA256, profileSHA256, nil, cancelled, progress, completionHandler);
++}
++
++int zsign_reviewed_resources_diagnostic(NSString *app, NSString *prov, NSString *key, NSString *pass,
++                             NSData *leafSHA256, NSData *profileSHA256, bool(^cancelled)(void),
++                             void(^progress)(bool, int64_t, int64_t), void(^diagnostic)(int, NSString *),
++                             void(^completionHandler)(BOOL success)) {
++	if (leafSHA256.length != 32 || profileSHA256.length != 32 || !diagnostic) return -2;
++	return signBundle(app, prov, key, pass, @"", @"", @"", @"", false, false,
++	                  leafSHA256, profileSHA256, diagnostic, cancelled, progress, completionHandler);
+ }
+ 
+ int checkCert(

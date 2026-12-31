@@ -16,8 +16,9 @@ extension JobCenter {
         let captured = issue(id, reason: reason)
         // A paired proxy failure during installation is not proof that signature
         // verification failed; distinguish it from an explicitly rejected system request.
-        let result = captured.reason == .workerFailed && captured.phase == .installing
+        var result = captured.reason == .workerFailed && captured.phase == .installing
             ? JobIssue(id: id, phase: captured.phase, reason: .deviceInstallFailure) : captured
+        if let signer = error as? ReviewedSignerFailure, result.reason == signer.diagnosticReason { result.signer = signer }
         // A worker unwinding after Stop/expiration is not a user revocation of the
         // dormant receipt. Only an explicit Cancel action may revoke that checkpoint.
         if reason == .userCancelled { cancelRunning(id) }

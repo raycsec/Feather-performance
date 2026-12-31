@@ -34,15 +34,27 @@ enum ImportInspection {
     // unsigned/ad-hoc or unprovisioned/ambiguous bundles retain the signing action.
     // Never advertise CMS metadata as a successful trust, entitlement or device check.
     static func candidate(_ app: URL) -> Bool {
-        guard regularFile(app.appendingPathComponent("embedded.mobileprovision")),
-              regularFile(app.appendingPathComponent("_CodeSignature/CodeResources")),
-              let exe = Bundle(url: app)?.infoDictionary?["CFBundleExecutable"] as? String,
-              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\")
-        else { return false }
-        return app.appendingPathComponent(exe).withUnsafeFileSystemRepresentation {
+        signedOutputIssue(app) == nil
+    }
+
+    // A native success alone does not prove even the required output structure.
+    // This is intentionally not a trust/entitlement/installation verifier.
+    static func signedOutputIssue(_ app: URL) -> ReviewedSignerFailure? {
+        guard regularFile(app.appendingPathComponent("embedded.mobileprovision")) else {
+            return ReviewedSignerFailure(.signerOutputProfile, status:0, member:"embedded.mobileprovision")
+        }
+        guard regularFile(app.appendingPathComponent("_CodeSignature/CodeResources")) else {
+            return ReviewedSignerFailure(.signerOutputSeal, status:0, member:"_CodeSignature/CodeResources")
+        }
+        guard let exe = Bundle(url: app)?.infoDictionary?["CFBundleExecutable"] as? String,
+              !exe.isEmpty, exe != ".", exe != "..", !exe.contains("/"), !exe.contains("\\") else {
+            return ReviewedSignerFailure(.invalidInfo,status:0,member:"Info.plist")
+        }
+        let detected = app.appendingPathComponent(exe).withUnsafeFileSystemRepresentation {
             guard let path = $0 else { return false }
             return fp_embedded_signature_present(path) == 1
         }
+        return detected ? nil : ReviewedSignerFailure(.signerOutputExecutable,status:0,member:exe)
     }
 
     static func regularFile(_ url: URL) -> Bool {

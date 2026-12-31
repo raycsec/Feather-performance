@@ -18,6 +18,8 @@ with tempfile.TemporaryDirectory() as folder:
         r = subprocess.run(["bash", temp / "Scripts/prepare-performance.sh"], capture_output=True)
         assert r.returncode == expected, r.stderr
     prepare(0)
+    final_bundle = (temp / "Zsign/src/bundle.cpp").read_bytes()
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-diagnostics.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-identity.patch"],check=True)
     bundle = temp / "Zsign/src/bundle.cpp"
     # Known v1 from the first adapter: only these metadata checks were absent.
@@ -28,7 +30,7 @@ with tempfile.TemporaryDirectory() as folder:
     v1 = v1[:begin] + v1[begin:].replace(b'\n\tif (strBundleExe.empty()) return false;', b'', 1)
     bundle.write_bytes(v1)
     prepare(0)
-    assert bundle.read_bytes() == generated
+    assert bundle.read_bytes() == final_bundle
     target = temp / "Zsign/src/common/sha.cpp"
     after = target.read_bytes()
     prepare(0)

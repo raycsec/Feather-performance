@@ -47,9 +47,9 @@ def check():
     require(current.count(install) == 1 and current.split(install, 1)[1].split(")", 1)[0] == original_callback,
             "unexpected change to system install invocation")
     signer = (ROOT / "Feather/Utilities/Handlers/SigningHandler.swift").read_text()
-    call = signer.split("let result = zsign_reviewed_resources(", 1)[1].split("sink.finish()", 1)[0]
+    call = signer.split("let result = zsign_reviewed_resources_diagnostic(", 1)[1].split("sink.finish()", 1)[0]
     require(re.search(r",\s*\{\s*_ in\s*\}\s*\)", call), "missing non-nil callback for the pinned signer bridge")
-    bridge = (ROOT / "Zsign/swift/zsign.mm").read_text().split("int zsign_reviewed_resources(", 1)[1].split("int checkCert(", 1)[0]
+    bridge = (ROOT / "Zsign/swift/zsign.mm").read_text().split("int zsign_reviewed_resources_diagnostic(", 1)[1].split("int checkCert(", 1)[0]
     require('@"", @"", @"", @"", false, false,' in bridge, "normal sign options changed")
     native = (ROOT / "Zsign/swift/zsign.mm").read_text().split("static int signBundle(", 1)[1].split("int zsign(", 1)[0]
     require(native.index("zsa.Init(") < native.index("zsa.MatchesReview(") < native.index("bundle.SignFolder("),

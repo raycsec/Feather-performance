@@ -76,15 +76,15 @@ final class SigningHandler: NSObject {
         let reporter = Task {
             for await sample in samples { await progress(sample.finished, sample.read, sample.total) }
         }
-        let result = zsign_reviewed_resources(app.path, profile.path, key.path, password, binding.leaf, binding.profile,
+        let trace = ReviewedSignerTrace()
+        let result = zsign_reviewed_resources_diagnostic(app.path, profile.path, key.path, password, binding.leaf, binding.profile,
                                                { cancelled() },
                                                { finished, read, total in _ = sink.yield((finished, read, total)) },
-                                               { _ in })
+                                               { code, member in trace.record(code,member:member) }, { _ in })
         sink.finish()
         await reporter.value
         guard !cancelled() else { throw CancellationError() }
-        if result == -2 { throw JobIssue(reason:.signingReviewChanged) }
-        guard result == 0, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
+        try trace.check(status:result) { ImportInspection.signedOutputIssue(app) }
     }
 
     func publishSnapshot(isCancelled:@escaping @Sendable ()->Bool,progress:@escaping @Sendable (Int64,Int64)->Void) async throws -> String {

@@ -65,17 +65,30 @@ reviewed='27cb6308e1c541e4e5d93b59596636afd0acc6cf src/openssl.cpp
 8b71ba8453bfb1a25c87d7bcd60bf758e7a5dc15 src/openssl.h
 833256c4255be71085cbdf0cda233531a2cb8c50 swift/zsign.hpp
 6ae1375b5beac918bca9e171fedf30e3923c2338 swift/zsign.mm'
+diagnostic_post() {
+    case "$1" in
+        src/bundle.cpp) echo d00db5460c2fabf43716fc4fdba5fbe27f4a3dcb ;;
+        src/bundle.h) echo 3eaf3d2c8936423e30a1f6b3dd5f5d0e1da741a8 ;;
+        swift/zsign.hpp) echo 2673c36c93e7716dea2e4d4a962cad089502a188 ;;
+        swift/zsign.mm) echo 38361e51efceda359abcc2e125bb5878891f8fc5 ;;
+        *) echo "$2" ;;
+    esac
+}
 complete_review() {
     local hash path expected_hash
     while read -r hash path; do
         expected_hash="$hash"
+        if [[ "${1:-}" == diagnostic ]]; then expected_hash="$(diagnostic_post "$path" "$hash")"; fi
         case "$path" in swift/zsign.hpp|swift/zsign.mm) continue ;; esac
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$images"
     while read -r hash path; do
-        [ "$(git -C "$sub" hash-object "$path")" = "$hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
+        expected_hash="$hash"
+        if [[ "${1:-}" == diagnostic ]]; then expected_hash="$(diagnostic_post "$path" "$hash")"; fi
+        [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$reviewed"
 }
+if ! complete_review diagnostic; then
 if ! complete_review; then
     # Do not touch unstaged or staged changes to the two previously unpatched files.
     git -C "$sub" diff --quiet "$expected" -- src/openssl.cpp src/openssl.h &&
@@ -102,4 +115,9 @@ if ! complete_review; then
     git -C "$sub" apply --check "$reviewpatch"
     git -C "$sub" apply "$reviewpatch"
     complete_review || { echo "Unexpected identity review adapter." >&2; exit 1; }
+fi
+    diagpatch="$root/Patches/Zsign-reviewed-diagnostics.patch"
+    git -C "$sub" apply --check "$diagpatch"
+    git -C "$sub" apply "$diagpatch"
+    complete_review diagnostic || { echo "Unexpected signing diagnostic adapter." >&2; exit 1; }
 fi
