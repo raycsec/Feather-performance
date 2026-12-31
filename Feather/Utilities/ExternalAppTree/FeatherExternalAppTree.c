@@ -12,6 +12,7 @@
 #include <strings.h>
 #include <stdio.h>
 #include <limits.h>
+#include <pthread.h>
 #ifdef __APPLE__
 #include <sys/clonefile.h>
 #include <sys/attr.h>
@@ -35,10 +36,12 @@
 #define MAX_NAMES (32u*1024u*1024u)
 #define MAX_PATH 4096
 typedef struct {char *path; const char *name; size_t parent; struct stat st;} Entry;
+typedef struct {pthread_mutex_t lock; struct stat checked;} GrantView;
 struct FEAppTree {
     int root,grant;
     char *selection,*name;
     struct stat grant_st;
+    GrantView *view;
     Entry *entries;
     Entry **ordered;
     size_t n,cap,names,pending_names,pending_count;
@@ -123,6 +126,7 @@ void fe_app_tree_close(FEAppTree *t){
     if(!t)return;
     if(t->root>=0)close(t->root);
     if(t->grant>=0)close(t->grant);
+    if(t->view){pthread_mutex_destroy(&t->view->lock);free(t->view);}
     for(size_t i=0;i<t->n;i++)free(t->entries[i].path);
     free(t->ordered);free(t->entries);free(t->selection);free(t->name);free(t);
 }
@@ -188,6 +192,9 @@ int fe_app_tree_select(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void
     if(!t->name){e=ENOENT;goto done;}
     t->root=openat(t->grant,t->name,DF);if(t->root<0){e=errno;goto done;}
     if((e=statcheck(t->root,&candidate))||(e=statcheck(t->grant,&t->grant_st)))goto done;
+    GrantView *view=calloc(1,sizeof(*view));if(!view){e=ENOMEM;goto done;}
+    if((e=pthread_mutex_init(&view->lock,NULL))){free(view);goto done;}
+    view->checked=t->grant_st;t->view=view;
     return finish_tree(t,out,cb,ctx);
 done:
     fe_app_tree_close(t);return e;
@@ -252,29 +259,66 @@ int fe_app_tree_check_file(const FEAppTree *t,uint64_t i,int fd){
     if(!t||i>=t->n||fd<0||!S_ISREG(t->entries[i].st.st_mode))return EINVAL;
     return statcheck(fd,&t->entries[i].st);
 }
-int fe_app_tree_check_selection(const FEAppTree *t){
+// A parent grant names the one direct .app selected, not its unrelated
+// siblings. Refresh the bounded uniqueness proof only when the parent changes.
+// Never refresh the selected app's identity, grant ownership or access mode.
+static int recheck_parent(const FEAppTree *t,const struct stat *named,fe_app_cancel_cb cb,void *ctx){
+    const struct stat *original=&t->grant_st;
+    if(named->st_dev!=original->st_dev||named->st_ino!=original->st_ino||
+       named->st_mode!=original->st_mode||named->st_uid!=original->st_uid||named->st_gid!=original->st_gid)return ESTALE;
+    int e=statcheck(t->grant,named);if(e)return e;
+    if(same(original,named))return 0;
+    GrantView *v=t->view;if(!v)return ESTALE;
+    e=pthread_mutex_lock(&v->lock);if(e)return e;
+    if(!same(&v->checked,named)){
+        // Re-open the named directory with the ordinary current access grant.
+        // Readdir at a private position; do not follow or read any sibling.
+        int fd=open(t->selection,DF);DIR *d=NULL;
+        if(fd<0)e=errno;
+        else if(!(e=statcheck(fd,named))&&!(d=fdopendir(fd)))e=errno;
+        if(d){
+            size_t visited=0;int found=0;
+            for(;;){
+                if(cancelled(cb,ctx)){e=ECANCELED;break;}
+                errno=0;struct dirent *de=readdir(d);if(!de){e=errno;break;}
+                if(++visited>MAX_ENTRIES){e=E2BIG;break;}
+                if(!app_name(de->d_name))continue;
+                if(strcmp(de->d_name,t->name)||found++){e=ESTALE;break;}
+            }
+            if(!e&&!found)e=ESTALE;
+            if(!e)e=statcheck(dirfd(d),named);
+            closedir(d);
+        }else if(fd>=0)close(fd);
+        struct stat after;
+        if(!e&&lstat(t->selection,&after))e=errno;
+        if(!e&&!same(named,&after))e=ESTALE;
+        if(!e)v->checked=*named;
+    }
+    pthread_mutex_unlock(&v->lock);return e;
+}
+static int check_selection(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
     if(!t)return EINVAL;
     struct stat st;
     if(lstat(t->selection,&st))return errno;
     if(t->grant>=0){
-        if(!same(&st,&t->grant_st))return ESTALE;
-        int e=statcheck(t->grant,&t->grant_st);if(e)return e;
+        int e=recheck_parent(t,&st,cb,ctx);if(e)return e;
         if(fstatat(t->grant,t->name,&st,AT_SYMLINK_NOFOLLOW))return errno;
     }
     return same(&st,&t->entries[0].st)?0:ESTALE;
 }
+int fe_app_tree_check_selection(const FEAppTree *t){return check_selection(t,NULL,NULL);}
 int fe_app_tree_check_root(const FEAppTree *t){
     if(!t)return EINVAL;
     int e=fe_app_tree_check_selection(t);return e?e:statcheck(t->root,&t->entries[0].st);
 }
 int fe_app_tree_validate(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
     if(!t)return EINVAL;
-    int e=fe_app_tree_check_selection(t);if(e)return e;
+    int e=check_selection(t,cb,ctx);if(e)return e;
     for(size_t i=0;i<t->n;i++){
         if(cancelled(cb,ctx))return ECANCELED;
         int fd;e=open_entry(t,i,&fd);if(e)return e;close(fd);
     }
-    return fe_app_tree_check_selection(t);
+    return check_selection(t,cb,ctx);
 }
 static int owned_dir(int fd,struct stat *s){
     if(fstat(fd,s))return errno;

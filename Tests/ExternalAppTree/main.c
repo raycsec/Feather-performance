@@ -42,6 +42,18 @@ int main(int argc,char **argv){
     FEAppTreeIdentity id;assert(!fe_app_tree_identity(t,find(t,"original"),&id)&&id.size==7);
     int fd=-1;assert(!fe_app_tree_open_entry(t,0,&fd));assert(!fe_app_tree_check_entry(t,0,fd));close(fd);
     assert(!fe_app_tree_open_file(t,find(t,"original"),&fd));assert(!fe_app_tree_check_file(t,find(t,"original"),fd));close(fd);
+    // Parent grant pins only the sole .app, tolerating unrelated Files activity.
+    char sibling[2048],duplicate[2048];path(sibling,sizeof(sibling),grant,"note.txt");
+    create(sibling,"ordinary Files sibling",0600);
+    assert(!fe_app_tree_validate(t,NULL,NULL));assert(!fe_app_tree_check_root(t));
+    path(duplicate,sizeof(duplicate),grant,"Another.app");dir(duplicate);
+    assert(fe_app_tree_validate(t,NULL,NULL)==ESTALE);assert(!rmdir(duplicate));
+    assert(!fe_app_tree_validate(t,NULL,NULL));assert(!unlink(sibling));
+    assert(fe_app_tree_validate(t,always_cancel,NULL)==ECANCELED);
+    assert(!fe_app_tree_validate(t,NULL,NULL));
+    assert(!chmod(grant,0500));assert(fe_app_tree_validate(t,NULL,NULL)==ESTALE);
+    assert(!chmod(grant,0700));assert(!fe_app_tree_validate(t,NULL,NULL));
+    puts("parent grant: ordinary sibling tolerated; second app/access mutation rejected");
     FEAppTreeStageStats stats={0};Progress pr={0};
     FEAppTreeStageReason reason=FE_APP_STAGE_SPACE;
     int rc=fe_app_tree_stage(t,stage,"Fixture.app",0,NULL,progress,&pr,&stats);
