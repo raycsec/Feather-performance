@@ -18,6 +18,8 @@ Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点�
 
 **2.11.0 测试预发布（P9）：**[下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/Feather-c73a2c9ae05a-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-c73a2c9ae05a)。16,203,196 字节，SHA-256：`23e58f459ee86b1c8c3fd1a1bbc2f144ae260ae1417022c003da24a44488ed69`。[构建和平台证据](Docs/build-evidence/p9-c73a2c9/P9-verified-build.json)。没有据此认定真机签安或系统分享菜单已通过。
 
+**P9 模拟器最终结果：**Intel 设置/文件 UI 走到选择器后超时，但随后独立读回确认原文件、封印收据和数据库条目匹配；未证实完整重开 UI。目录预检超时，两条手输 URL 均无下载作业记录；实时活动测试在构建测试宿主时超时，尚未实际观察 ActivityKit。[对应运行、阶段及工件摘要](Docs/build-evidence/p9-c73a2c9/terminal-simulator-observations.json)。
+
 **P8 公开预发布：**[发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c) · [未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/Feather-P8-identity-review-raysec-43a57fc-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/SHA256SUMS)。对应源码 `43a57fc`，不是 Latest 或 App Store 正式版本。已知 P8 对 IMUNavigator 4.2.4（424）STORE 包的直接入库兼容性问题，见发行说明。
 
 P8 签名身份排查：[43a57fc 设备构建](https://github.com/raycsec/Feather-performance/actions/runs/52980563398)，15,900,008 字节；[包体与 SHA-256](Docs/build-evidence/43a57fc-unsigned.json) · [手机已解锁却无法确认时，该区分哪些信息](Docs/REQUIREMENTS-P8.zh-CN.md)。

@@ -15,3 +15,5 @@
 
 
 **同输入原版对照。** [16 组原版元数据读取与候选私库准入/重开](../Tests/UpstreamSigningCompatibility/evidence/p10-linux-stock-profile.json)：候选四项可准备，一项缺平台可保存但阻止签前，11 项无效拒绝。原版完整 iOS UI 未在此执行。[同一惰性 Mach-O 的两版底层 ad hoc 签名](../Tests/UpstreamSigningCompatibility/evidence/p10-linux-native-adhoc.json)证实两个依赖对有效控制均产生可独立验算的代码目录、缺可执行文件均拒绝；这不是 Apple 开发者签名或安装证明。
+
+P9 已全部终态，参见 [P9 模拟器分项记录](build-evidence/p9-c73a2c9/terminal-simulator-observations.json)。P2 超时不等于没能入库，P3 与 Activity 也没有通过独立读回；P10 对应的正式 Apple 验收仍须另跑。

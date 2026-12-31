@@ -1,0 +1,102 @@
+{
+  "repository": "raycsec/Feather-performance",
+  "sha": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "run": 52994685113,
+  "runConclusion": "failure",
+  "intelJob": 164103578676,
+  "intelConclusion": "failure",
+  "officialIntelLogSha256": "ef0c041797ce2af2d2f8aca852fe2abf2fb5c25b6cd92c062a1c3bb9d86f71ef",
+  "jobs": {
+    "portable": "success",
+    "ios": "success",
+    "publish_verified_unsigned": "success",
+    "simulator": "cancelled",
+    "p2_release_picker": "failure"
+  },
+  "observations": {
+    "manualURL": {
+      "artifactID": 18351756630,
+      "outerSHA256": "5bb49e953fa57f23d23a5945c5be08c84ba797f17121bb99b25fc13e4bbababd",
+      "jsonNames": [
+        "P9-public-URL.json"
+      ],
+      "bothCases": "timed out; no originalDownloadJob recorded in either case",
+      "diagnosticLimit": "does not locate a transfer or archive parsing failure"
+    },
+    "keychain": {
+      "artifactID": 18345161347,
+      "outerSHA256": "1c4faa6a8084d19a0ae698a627c2bff37b4d0aa97a9cddbf9b70269c9ada872f",
+      "jsonNames": [
+        "P8-Keychain.json"
+      ],
+      "scope": "test-only host installation timed out before two-process observation"
+    },
+    "reviewUI": {
+      "artifactID": 18344663993,
+      "outerSHA256": "5d3d2bd17a269f603b58881a862e7b78a2550dece3b088ca40d6ad0713af8035",
+      "jsonNames": [
+        "P8-Review-UI.json"
+      ],
+      "scope": "build-component-unavailable-or-timeout; no passing XCTest observation"
+    },
+    "activity": {
+      "artifactID": 18355998735,
+      "outerSHA256": "422e54a90b471cf1c3d313b117f83ae27841fa1bb84f538cbd07523f5fb62d57",
+      "jsonNames": [
+        "summary.json"
+      ],
+      "summary": {
+        "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+        "exit": 1,
+        "status": "failed-or-incomplete",
+        "artifactsObserved": {
+          "activityObject": "not-run-or-missing",
+          "sameDaemonGenerationAcrossTwoProcesses": "not-run-or-missing",
+          "continuedSystemGrant": "not-run-or-missing"
+        },
+        "originalDeviceIPAUnchanged": true,
+        "instrumentedSimulatorOnly": true,
+        "physicalDeviceOrIslandVisuals": false,
+        "userForceQuitTested": false
+      },
+      "logSignals": [
+        "ACTIVITY_SIM boot.start",
+        "ACTIVITY_SIM boot.finished wall_seconds=450",
+        "ACTIVITY_SIM build.start",
+        "subprocess-timeout xcodebuild 2400s",
+        "step-process-exit-1"
+      ]
+    },
+    "releaseFilesPicker": {
+      "step": 13,
+      "outcome": "failure",
+      "reason": "Actions step timed out",
+      "methodWasNotVerified": true,
+      "lateReadOnlyInspection": {
+        "outcome": "failed",
+        "uiRoutes": [
+          "sourcesFirstFour",
+          "sourcesAfterRestart",
+          "storage",
+          "attribution",
+          "picker"
+        ],
+        "failureLabels": [],
+        "importAudit": "sourceReceiptGenerationAndRowMatchButUIFailed"
+      },
+      "limit": "Storage/attribution checks returned before the picker marker. Post-failure audit independently found the exact source, receipt, sealed generation and matching SQLite row. The full UI test, reopened row and context actions did not receive a passing XCResult."
+    },
+    "releaseDirectory": {
+      "step": 21,
+      "outcome": "failure",
+      "reason": "Actions step timed out",
+      "emittedMarkers": [
+        "P3_ROUTE preflight"
+      ],
+      "verifyStep": "skipped",
+      "readbackOrUIProof": false
+    }
+  },
+  "userIdentityUsed": false,
+  "physicalDeviceObserved": false
+}
