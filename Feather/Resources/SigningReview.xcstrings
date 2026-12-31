@@ -11009,6 +11009,713 @@
           }
         }
       }
+    },
+    "The selected identity must be read before its certificate can be compared with this profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب قراءة هوية التوقيع المحددة أولًا حتى يمكن مقارنة شهادتها بملف تعريف التزويد هذا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Než bude možné porovnat certifikát s tímto profilem, je nutné načíst vybranou podpisovou identitu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Identität muss zuerst gelesen werden, bevor ihr Zertifikat mit diesem Profil verglichen werden kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected identity must be read before its certificate can be compared with this profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero hay que leer la identidad seleccionada para poder comparar su certificado con este perfil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité sélectionnée doit être lue avant de pouvoir comparer son certificat à ce profil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas yang dipilih harus dibaca sebelum sertifikatnya dapat dibandingkan dengan profil ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occorre leggere l’identità selezionata prima di confrontare il suo certificato con questo profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書をこのプロファイルと照合するには、まず選択した署名用識別情報を読み取る必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 서명 ID를 먼저 읽어야 해당 인증서를 이 프로파일과 비교할 수 있습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norint palyginti sertifikatą su šiuo profiliu, pirmiausia reikia perskaityti pasirinktą pasirašymo tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby porównać certyfikat z tym profilem, należy najpierw odczytać wybraną tożsamość podpisującą."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы сравнить сертификат с этим профилем, сначала необходимо прочитать выбранное удостоверение подписи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifika bu profille karşılaştırılmadan önce seçili imzalama kimliği okunmalıdır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần đọc danh tính ký đã chọn trước khi có thể đối chiếu chứng chỉ của danh tính này với hồ sơ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需先读取所选签名身份，才能将其证书与此描述文件比对。"
+          }
+        }
+      }
+    },
+    "A saved credential already exists. It was not overwritten. Check the entry again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توجد بالفعل بيانات اعتماد محفوظة. لم تُستبدل. أعد التحقق من الإدخال."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložený přihlašovací údaj už existuje. Nebyl přepsán. Zkontrolujte záznam znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es sind bereits Anmeldedaten gespeichert. Sie wurden nicht überschrieben. Prüfe den Eintrag erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A saved credential already exists. It was not overwritten. Check the entry again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay una credencial guardada. No se ha sobrescrito. Vuelve a comprobar la entrada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des informations d’identification sont déjà enregistrées. Elles n’ont pas été écrasées. Vérifiez à nouveau l’entrée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredensial yang tersimpan sudah ada dan tidak ditimpa. Periksa kembali entri ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esiste già una credenziale salvata. Non è stata sovrascritta. Verifica di nuovo la voce."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの認証情報がすでにあります。上書きしていません。項目をもう一度確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 저장된 자격 증명이 있습니다. 덮어쓰지 않았습니다. 항목을 다시 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jau yra įrašytų prisijungimo duomenų. Jie nebuvo perrašyti. Dar kartą patikrinkite įrašą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisane dane uwierzytelniające już istnieją. Nie zostały nadpisane. Sprawdź wpis ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учётные данные уже сохранены. Они не были перезаписаны. Проверьте запись ещё раз."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimlik bilgileri zaten var. Üzerine yazılmadı. Kaydı yeniden denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin xác thực đã được lưu từ trước và không bị ghi đè. Hãy kiểm tra lại mục này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已有保存的凭据，未覆盖。请重新检查此条目。"
+          }
+        }
+      }
+    },
+    "The selected identity or profile changed. Check the entry again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّرت هوية التوقيع المحددة أو ملف تعريف التزويد. أعد التحقق من الإدخال."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraná identita nebo profil se změnily. Zkontrolujte záznam znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Identität oder das Profil hat sich geändert. Prüfe den Eintrag erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected identity or profile changed. Check the entry again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La identidad o el perfil que seleccionaste ha cambiado. Vuelve a comprobar la entrada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité ou le profil sélectionné a changé. Vérifiez à nouveau l’entrée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas atau profil yang dipilih telah berubah. Periksa kembali entrinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identità o il profilo selezionato è cambiato. Verifica di nuovo la voce."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択した署名用識別情報またはプロファイルが変更されました。項目をもう一度確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 서명 ID 또는 프로파일이 변경되었습니다. 항목을 다시 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkta tapatybė arba profilis pasikeitė. Dar kartą patikrinkite įrašą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrana tożsamość lub profil uległy zmianie. Sprawdź wpis ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранное удостоверение или профиль изменились. Проверьте запись ещё раз."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili kimlik veya profil değişti. Kaydı yeniden denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính ký hoặc hồ sơ đã chọn đã thay đổi. Hãy kiểm tra lại mục này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选签名身份或描述文件已发生变化。请重新检查此条目。"
+          }
+        }
+      }
+    },
+    "Restore saved password": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة كلمة السر المحفوظة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovit uložené heslo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichertes Passwort wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore saved password"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar la contraseña guardada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer le mot de passe enregistré"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan kata sandi tersimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina la password salvata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存用パスワードを復元"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 암호 복원"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atkurti įrašytą slaptažodį"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywróć zapisane hasło"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить сохранённый пароль"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı parolayı geri yükle"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục mật khẩu đã lưu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "补回缺失的密码"
+          }
+        }
+      }
+    },
+    "This identity uses an empty password": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدم هوية التوقيع هذه كلمة سر فارغة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato identita používá prázdné heslo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Identität verwendet ein leeres Passwort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This identity uses an empty password"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta identidad usa una contraseña vacía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette identité utilise un mot de passe vide"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas ini menggunakan kata sandi kosong"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa identità usa una password vuota"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この署名用識別情報は空のパスワードを使用します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서명 ID는 빈 암호를 사용합니다"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šiai tapatybei naudojamas tuščias slaptažodis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta tożsamość używa pustego hasła"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этого удостоверения используется пустой пароль"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kimlik boş parola kullanıyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính này sử dụng mật khẩu trống"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此签名身份使用空密码"
+          }
+        }
+      }
+    },
+    "Restores only the missing password for this entry. It does not sign an app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستعيد هذا الإجراء كلمة السر المفقودة لهذا الإدخال فقط. لا يؤدي إلى توقيع أي تطبيق."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnoví se pouze chybějící heslo tohoto záznamu. Žádná aplikace se nepodepíše."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur das fehlende Passwort dieses Eintrags wird wiederhergestellt. Es wird keine App signiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restores only the missing password for this entry. It does not sign an app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se recupera la contraseña que falta para esta entrada. No se firma ninguna app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul le mot de passe manquant pour cette entrée est restauré. Aucune app n’est signée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya kata sandi yang hilang dari entri ini yang dipulihkan. Tidak ada aplikasi yang ditandatangani."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina solo la password mancante per questa voce. Non firma alcuna app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この項目に保存されていないパスワードのみを復元します。アプリに署名することはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 항목에서 누락된 암호만 복원합니다. 앱에 서명하지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atkuriamas tik šio įrašo trūkstamas slaptažodis. Jokia programa nepasirašoma."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywraca tylko brakujące hasło dla tego wpisu. Nie podpisuje żadnej aplikacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстанавливается только отсутствующий пароль этой записи. Приложение при этом не подписывается."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bu kaydın eksik parolasını geri yükler. Herhangi bir uygulamayı imzalamaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ khôi phục mật khẩu bị thiếu của mục này. Thao tác này không ký ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只补回此条目缺失的密码，不会为应用签名。"
+          }
+        }
+      }
+    },
+    "Restore and check again": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة كلمة السر وإعادة التحقق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovit heslo a znovu zkontrolovat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort wiederherstellen und erneut prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore and check again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar la contraseña y volver a comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer le mot de passe et vérifier à nouveau"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan kata sandi dan periksa kembali"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina la password e verifica di nuovo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスワードを復元してもう一度確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "암호 복원 후 다시 확인"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atkurti slaptažodį ir patikrinti dar kartą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywróć hasło i sprawdź ponownie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить пароль и проверить ещё раз"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolayı geri yükle ve yeniden denetle"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục mật khẩu và kiểm tra lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "补回密码并重新检查"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
