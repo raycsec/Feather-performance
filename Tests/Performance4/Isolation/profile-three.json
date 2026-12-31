@@ -1,0 +1,1600 @@
+{
+ "linux_only": true,
+ "source_sha": "e1887778b4012538ab8fbbdb2713957d6a1f7e7524d1a6176ff8e4eeb6c6e776",
+ "input_bytes": 90088211,
+ "commits": {
+  "p2": "e2c061daecafc55cf1733de7e81da287293ea8f8",
+  "pre_unicode": "568a97507b3abec416b1c191fdf2b147d4b221f3",
+  "p4": "0d507df0d882983e5606eee0719223ebeb002ed7"
+ },
+ "order": [
+  [
+   "p2",
+   "pre_unicode",
+   "p4"
+  ],
+  [
+   "p2",
+   "p4",
+   "pre_unicode"
+  ],
+  [
+   "pre_unicode",
+   "p2",
+   "p4"
+  ],
+  [
+   "pre_unicode",
+   "p4",
+   "p2"
+  ],
+  [
+   "p4",
+   "p2",
+   "pre_unicode"
+  ],
+  [
+   "p4",
+   "pre_unicode",
+   "p2"
+  ]
+ ],
+ "median_milliseconds": {
+  "p2": {
+   "plan": 0.5092335,
+   "replay": 635.169108,
+   "commit": 4.846665,
+   "block_or_file_sha": 195.230309,
+   "minizip_read": 209.697859,
+   "inflate": 119.876197,
+   "explicit_crc": 38.5156895,
+   "compress2": 1.213296,
+   "fsync": 136.5749225,
+   "read": 3.2629785,
+   "pread": 10.126968,
+   "write": 77.7178145
+  },
+  "pre_unicode": {
+   "plan": 0.510135,
+   "replay": 566.8027115,
+   "commit": 5.479805,
+   "block_or_file_sha": 179.3893715,
+   "minizip_read": 137.383824,
+   "inflate": 115.906057,
+   "explicit_crc": 38.1656215,
+   "compress2": 1.138488,
+   "fsync": 127.1361245,
+   "read": 3.3104845,
+   "pread": 11.489522,
+   "write": 24.2926955
+  },
+  "p4": {
+   "plan": 0.6053075,
+   "replay": 543.8794055,
+   "commit": 4.89032,
+   "block_or_file_sha": 174.282068,
+   "minizip_read": 140.5746535,
+   "inflate": 117.822756,
+   "explicit_crc": 39.1263245,
+   "compress2": 1.149736,
+   "fsync": 135.4290015,
+   "read": 2.998073,
+   "pread": 9.406268,
+   "write": 14.693604
+  }
+ },
+ "trials": [
+  {
+   "order": 1,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 483875,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 1030981820,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 5524262,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 242441323,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 256128430,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 122927032,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 49586307,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 1340420,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 242352281,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 4532086,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 12731077,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 248233313,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.0707,
+     "cpu_s": 0.070701,
+     "native_maxrss_kib": 3636,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 1.039135,
+     "cpu_s": 0.797694,
+     "native_maxrss_kib": 6324,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 1,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 546728,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 769951707,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4676304,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 205165243,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 174576537,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 147457591,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 37121241,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 2039681,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 133244395,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 12338967,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 22636996,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 158364602,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.066739,
+     "cpu_s": 0.066739,
+     "native_maxrss_kib": 3664,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.777015,
+     "cpu_s": 0.644722,
+     "native_maxrss_kib": 6296,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 1,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 542491,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 522253054,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 5595774,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 171179883,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 140073998,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 118303912,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 38868898,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1136872,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 140018659,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2950256,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 9750265,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 15243058,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.063015,
+     "cpu_s": 0.063016,
+     "native_maxrss_kib": 3620,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.529816,
+     "cpu_s": 0.390968,
+     "native_maxrss_kib": 6300,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 958148,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 572896201,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4746016,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 190756909,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 206846980,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 119939089,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 35771199,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 987882,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 134376170,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2707558,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 8941878,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 13110396,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.069818,
+     "cpu_s": 0.069811,
+     "native_maxrss_kib": 3672,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.58071,
+     "cpu_s": 0.447138,
+     "native_maxrss_kib": 6300,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 458168,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 745413231,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4665446,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 192045073,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 147127993,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 121415164,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 39722271,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1799249,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 130839344,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 8027449,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 18734557,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 180179729,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.060305,
+     "cpu_s": 0.060151,
+     "native_maxrss_kib": 3588,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.752325,
+     "cpu_s": 0.621635,
+     "native_maxrss_kib": 6304,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 516174,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 544741837,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 13564455,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 208899207,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 137787610,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 117621924,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 37475093,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1000108,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 120500220,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2808574,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 9195234,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 16028691,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.061103,
+     "cpu_s": 0.061103,
+     "native_maxrss_kib": 3644,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.560436,
+     "cpu_s": 0.432886,
+     "native_maxrss_kib": 6324,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 477987,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 501910437,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 14665801,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 175702689,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 130972531,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 108343748,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 38856150,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1126630,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 125050045,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2666937,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 8687297,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 16188793,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.060068,
+     "cpu_s": 0.060068,
+     "native_maxrss_kib": 3632,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.518558,
+     "cpu_s": 0.384133,
+     "native_maxrss_kib": 6324,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 534020,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 752625617,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4182512,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 208848852,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 222134701,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 125927691,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 38606792,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 1202859,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 138773675,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 5846919,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 16104217,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 134821269,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.079359,
+     "cpu_s": 0.0793,
+     "native_maxrss_kib": 3660,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.763656,
+     "cpu_s": 0.625186,
+     "native_maxrss_kib": 6296,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 681699,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 700300964,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4672823,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 168975757,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 131975275,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 111586014,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 36653387,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1162600,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 330473166,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 4394938,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 8936126,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 14144150,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.063266,
+     "cpu_s": 0.063267,
+     "native_maxrss_kib": 3628,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.740456,
+     "cpu_s": 0.37832,
+     "native_maxrss_kib": 6272,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 504096,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 588863586,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 5986188,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 183076054,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 148518799,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 126471907,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 43543851,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1150346,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 147025816,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 11118572,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 12097847,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 14217144,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.072112,
+     "cpu_s": 0.071962,
+     "native_maxrss_kib": 3636,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.59677,
+     "cpu_s": 0.444964,
+     "native_maxrss_kib": 6324,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 531495,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 565505757,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 6167222,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 177384253,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 160320464,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 136924779,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 39383751,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1183063,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 154728485,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2561627,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 10074370,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 15811241,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.065983,
+     "cpu_s": 0.065974,
+     "native_maxrss_kib": 3628,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.573818,
+     "cpu_s": 0.42183,
+     "native_maxrss_kib": 6588,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 482744,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 598527884,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 6725576,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 189782525,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 204710295,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 114674819,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 38424587,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 1139464,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 147603676,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 3070995,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 8961695,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 20614360,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.073178,
+     "cpu_s": 0.073164,
+     "native_maxrss_kib": 3656,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.608719,
+     "cpu_s": 0.461577,
+     "native_maxrss_kib": 6296,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 1092483,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 521148964,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 5107817,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 180968664,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 141075309,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 117341600,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 42217029,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1133582,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 120000944,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 3045890,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 9062271,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 13600379,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.069212,
+     "cpu_s": 0.069215,
+     "native_maxrss_kib": 3636,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.532973,
+     "cpu_s": 0.407563,
+     "native_maxrss_kib": 6588,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 581217,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 671810332,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4947314,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 193287484,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 203448655,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 116982111,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 36396646,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 1348968,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 106456306,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 3296106,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 9186119,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 137644345,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.093967,
+     "cpu_s": 0.093953,
+     "native_maxrss_kib": 3664,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.680461,
+     "cpu_s": 0.573553,
+     "native_maxrss_kib": 6292,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 488352,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 515931205,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4199453,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 175311183,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 136980038,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 114190190,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 39579918,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1003635,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 117823679,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2600265,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 10881197,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 32396598,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.063795,
+     "cpu_s": 0.063798,
+     "native_maxrss_kib": 3640,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.522061,
+     "cpu_s": 0.406253,
+     "native_maxrss_kib": 6324,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "arm": "p4",
+   "profile": {
+    "plan": {
+     "ns": 668124,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 479954621,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 3825273,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 168026977,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 130101093,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 109757386,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 36931346,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1083445,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 116865480,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 2660747,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 8335334,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 12859912,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.071009,
+     "cpu_s": 0.070995,
+     "native_maxrss_kib": 3640,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.486033,
+     "cpu_s": 0.371161,
+     "native_maxrss_kib": 6584,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "arm": "pre_unicode",
+   "profile": {
+    "plan": {
+     "ns": 558807,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 657328680,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4973422,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 168253547,
+     "bytes": 274340328,
+     "calls": 4666
+    },
+    "minizip_read": {
+     "ns": 135267522,
+     "bytes": 67109387,
+     "calls": 1060
+    },
+    "inflate": {
+     "ns": 112653930,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 35524105,
+     "bytes": 137367259,
+     "calls": 2460
+    },
+    "compress2": {
+     "ns": 1651797,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 129222204,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 3812395,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 14441484,
+     "bytes": 90736913,
+     "calls": 1452
+    },
+    "write": {
+     "ns": 150478304,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.062374,
+     "cpu_s": 0.062373,
+     "native_maxrss_kib": 3660,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.664283,
+     "cpu_s": 0.535712,
+     "native_maxrss_kib": 6168,
+     "process_read_chars": 127261027,
+     "process_write_chars": 88468659
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "arm": "p2",
+   "profile": {
+    "plan": {
+     "ns": 484447,
+     "bytes": 0,
+     "calls": 1
+    },
+    "replay": {
+     "ns": 589893444,
+     "bytes": 0,
+     "calls": 1
+    },
+    "commit": {
+     "ns": 4498059,
+     "bytes": 0,
+     "calls": 1
+    },
+    "block_or_file_sha": {
+     "ns": 197173134,
+     "bytes": 307894760,
+     "calls": 4698
+    },
+    "minizip_read": {
+     "ns": 212548738,
+     "bytes": 137367259,
+     "calls": 2172
+    },
+    "inflate": {
+     "ns": 119813305,
+     "bytes": 0,
+     "calls": 1315
+    },
+    "explicit_crc": {
+     "ns": 39669036,
+     "bytes": 137367259,
+     "calls": 2390
+    },
+    "compress2": {
+     "ns": 1223733,
+     "bytes": 229007,
+     "calls": 14
+    },
+    "fsync": {
+     "ns": 132063895,
+     "bytes": 0,
+     "calls": 101
+    },
+    "read": {
+     "ns": 3229851,
+     "bytes": 35651713,
+     "calls": 35
+    },
+    "pread": {
+     "ns": 11067817,
+     "bytes": 90149893,
+     "calls": 1448
+    },
+    "write": {
+     "ns": 16619010,
+     "bytes": 88086264,
+     "calls": 101
+    }
+   },
+   "import": [
+    {
+     "phase": "pin_and_fingerprint_entire_original",
+     "wall_s": 0.069441,
+     "cpu_s": 0.069432,
+     "native_maxrss_kib": 3652,
+     "process_read_chars": 90101740,
+     "process_write_chars": 0
+    },
+    {
+     "phase": "preflight_inflate_verify_and_commit_direct",
+     "wall_s": 0.596799,
+     "cpu_s": 0.466354,
+     "native_maxrss_kib": 6296,
+     "process_read_chars": 126674007,
+     "process_write_chars": 88468659
+    }
+   ]
+  }
+ ]
+}
