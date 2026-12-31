@@ -4,15 +4,28 @@
   "unsigned_device_product": "verified",
   "device_build_run": 52827007544,
   "apple_silicon_ui": {
-    "job_ids": [163543878490, 163553240662],
-    "executed_steps": [0, 0],
+    "job_ids": [
+      163543878490,
+      163553240662
+    ],
+    "executed_steps": [
+      0,
+      0
+    ],
     "outcome": "not run; hosted arm64 capacity"
   },
   "intel_initial_ui": {
     "run": 52837457268,
     "job": 163562287653,
     "test_control": "4136e1f0f64e4c4685d52ac64154c5a244e70369",
-    "observed": ["application launch", "archive and library preference changes", "preference persistence after relaunch", "Library tab", "document URL open", "Cannot import this file alert"],
+    "observed": [
+      "application launch",
+      "archive and library preference changes",
+      "preference persistence after relaunch",
+      "Library tab",
+      "document URL open",
+      "Cannot import this file alert"
+    ],
     "failed_assertion": "Synthetic document was not imported",
     "alert_reason": "not recorded by first harness",
     "second_case": "not executed"
@@ -40,6 +53,41 @@
     },
     "screenshots_published": 0
   },
-  "qualification": "A verified unsigned device build is available. End-to-end Files/Open, export and remaining simulator UI checks are not all verified. The diagnostic showed container relocation and a failed test handoff; it did not establish an application defect or prove the original rejection was solely a fixture issue.",
-  "physical_device": "not tested"
+  "qualification": "Both known inputs were actually committed from the native Files picker on the Intel simulator. The small item was visible after relaunch. The 11-minute test process ceiling prevented confirmation of the combined final restart UI assertion; the job failed (no passed attestation). This does not certify the external Open action, whole UX, full background execution or a physical device.",
+  "physical_device": "not tested",
+  "intel_native_files_picker": {
+    "run": 52859331404,
+    "job": 163636555462,
+    "control_commit": "567fc10567a75e0435a089b6eb40e9e594f31051",
+    "platform": "Intel iOS 26.2 simulator; native UIDocumentPicker, no external document-launch URL",
+    "official_job_conclusion": "failure",
+    "bounded_test_exit": 124,
+    "test_process_timeout_seconds": 660,
+    "test_build": "succeeded",
+    "small_reopened_boundary": true,
+    "both_reopened_boundary": false,
+    "successful_attestation_uploaded": false,
+    "verified_inputs": [
+      {
+        "kind": "synthetic ZIP",
+        "source_sha256": "2ca78d8c2a5e5341e1178d20286b9ceb786c72aef8719a6a336a1db8577c2b1a",
+        "source_bytes": 66699,
+        "source_mode": "0444",
+        "committed_bundle": "org.example.feather.fixture0",
+        "original_and_receipt_seal_and_unique_database_row_matched": true,
+        "visible_after_app_restart": true,
+        "sign_present_direct_install_absent_ui_check": true
+      },
+      {
+        "kind": "original device IPA as data",
+        "source_sha256": "570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01",
+        "source_bytes": 15105940,
+        "source_mode": "0444",
+        "committed_bundle": "thewonderofyou.Feather",
+        "original_and_receipt_seal_and_unique_database_row_matched": true,
+        "final_restart_ui_and_both_rows": "not confirmed"
+      }
+    ],
+    "scope": "The two audit messages require each unchanged source length/digest/mode, the real checksum-validated import receipt for that source, its manifest hash and seal, and a unique Imported database row with the exact version and bundle identifier. This is not a new full rehash of the entire object pool. No signing or device installation was performed."
+  }
 }

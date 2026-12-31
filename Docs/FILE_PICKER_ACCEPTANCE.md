@@ -1,6 +1,6 @@
 # 单项后续验收：在系统“文件”中选择本地只读安装包
 
-**这是未执行的方案，不是绿色测试报告。** 设备源 `0712d370f740d69ec30161568021c45919ff496d` 的未签 IPA 与[原生包体验证](build-evidence/0712d370-unsigned.json)独立成立。两次 Intel UI 的实际结论请见[原始结果摘要](build-evidence/0712d370-ui-outcomes.json)。没有为本方案启动新 CI。
+**下列为原先的单项设计，不能充当绿色测试报告。** 设备源 `0712d370f740d69ec30161568021c45919ff496d` 的未签 IPA 与[原生包体验证](build-evidence/0712d370-unsigned.json)独立成立。两次 Intel UI 的实际结论请见[原始结果摘要](build-evidence/0712d370-ui-outcomes.json)。后来仅运行一次[真实 Files 单项](https://github.com/raycsec/Feather-performance/actions/runs/52859331404)：两份输入均实际入库，小样本重启仍见；整门超时且无成功报告。具体结果见[证据记录](build-evidence/0712d370-ui-outcomes.json)。
 
 ## 为什么这条路有新信息
 

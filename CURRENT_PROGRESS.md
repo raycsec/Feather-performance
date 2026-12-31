@@ -1,6 +1,6 @@
 # Feather Performance · 当前进度
 
-**当前：已编译并取得经过独立校验的真正未签名 arm64 iPhoneOS IPA。Ubuntu 与 Intel Mac 的设备编译/原生验收均已通过；ARM 模拟器两次均未获机器；Intel 已实际启动应用并验证部分设置，但文件打开及完整端到端 UI **未验收通过**，真机未测。**
+**已取得并独立核验真正未签名的 arm64 iPhoneOS IPA。Intel 模拟器上，通过系统“文件”选择的小 ZIP 和这份完整设备 IPA 均已实际入库；小样本重启后仍可见。整个 Files 用例达 11 分钟上限，第二个包的最终重启界面未确认。ARM 模拟器两次未获机器，真机未测。**
 
 [构建与完整日志](https://github.com/raycsec/Feather-performance/actions/runs/52827007544) · [GitHub Actions 制品](https://github.com/raycsec/Feather-performance/actions/runs/52827007544/artifacts/18274206600)（有保留期限、可能需要登录） · [本次验证报告](Docs/build-evidence/0712d370-unsigned.json)。源 `0712d370f740d69ec30161568021c45919ff496d`，Xcode 26.3 / iPhoneOS 26.2，包内版本/构建号为上游源码中的 2.10.0。IPA 自身 15,105,940 B、SHA-256 `570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01`。提取同次制品后独立检查 128 个成员 CRC、主程序/Widget 扩展/OpenSSL arm64、0 个签名 load command、0 个签名信封和 0 个 profile。该包不能直接安装到普通 iPhone；需要适合目标设备和扩展的合法签名。
 
@@ -64,3 +64,9 @@
 [唯一诊断复验](https://github.com/raycsec/Feather-performance/actions/runs/52846578113)确实编译了原应用的 Intel 模拟器版本和独立测试，未修改设备产物。两次主机夹具均在测试方法开始前报告 `FEATHER_FIXTURE host verification failed`。合成用例启动应用后等待初始握手 84.394 秒超时，没有发出经确认的文档打开；事后实测旧容器位置已无原件、实际活动容器有与预期尺寸和 SHA 完全相同的文件，但没有导入收条/事件。第二个中文真实 IPA 用例启动了应用，外层 68 分钟限制结束前没有运行结论。没有上传“通过”截图。[结构化两轮证据](Docs/build-evidence/0712d370-ui-outcomes.json)。
 
 **不要把测试发送路径错误解释为已证实的生产导入缺陷，也不要声称端到端功能已通过。** 此次可交付的是顶部经过真实 Apple 构建/完整包体验证的未签 IPA，不能直接安装到普通 iPhone。后续可将固定样本打入独立 XCTest runner 的测试资源、从该发送方真实拥有的只读 URL 打开（不改产品），或走设备 Files 文档选择器，以小型合成包和原 0712d37 包核实“选中 → 识别 → 入库收条/目录”。真正设备的合法签名、系统安装确认、后台时间、外接介质与灵动岛仍需另行验收；不需要上传任何个人签名密钥。
+
+### 系统 Files 用户入口：已证明的部分与未完成的断言
+- [单项真实运行](https://github.com/raycsec/Feather-performance/actions/runs/52859331404/job/163636555462)，设备源仍为 `0712d37`，验证控制为 `567fc10`。原生选择器按文件名选择，而不是构造旧容器 URL。两件只读输入分别为 66,699 B 的小合成 ZIP、15,105,940 B 的真正未签 Feather 安装包。
+- 作业日志实际出现 `small.receiptSealAndRowMatched` 和 `frozen.receiptSealAndRowMatched`。二者都要求活动容器里**原件大小、SHA-256、0444 只读模式未变**，正式导入收条的校验/版本匹配、真实 manifest 的完整 SHA 与 32 B seal 匹配、Core Data 中对应 bundleID 和版本 UUID 有唯一已入库记录。因此不是只看文件名或推测已经导入。
+- `smallReopened` 说明小文件 UI 上可选“签名”、不能直接“安装”，且重新打开应用后条目还在。测试子进程达 660 秒上限而退出 124，没有 `bothReopened` 或通过报告，因此实际 IPA 的最终重启界面/两行联合断言未确认；**不能宣称这个用例或完整 UI 套件通过**。这个超时也不是应用导入耗时的基准。
+- 不再自动重试。先前外部 `.open`、真实 iPhone 安装、锁屏后台/灵动岛与物理外置盘仍需分别验收。本结论不更改已可交付的未签设备包或其 SHA-256。
