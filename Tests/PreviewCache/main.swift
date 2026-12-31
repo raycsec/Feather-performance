@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 private struct TestError: Error {}
 private let fm = FileManager.default
@@ -19,6 +22,51 @@ private final class Gate: @unchecked Sendable {
 		try fm.createDirectory(at: docs, withIntermediateDirectories: true)
 		let store = PublicPreviewCache(documents: docs, support: support)
 		let shared = try await store.folderURL(), pool = shared.appendingPathComponent("Previews")
+
+        let iconURL=URL(string:"https://raw.githubusercontent.com/fixture/repo/main/ordinary.png")!
+        let instant=Date(timeIntervalSince1970:1_000_000)
+        func expiry(_ fields:[String:String]) -> Date? {
+            let h=HTTPURLResponse(url:iconURL,statusCode:200,httpVersion:"HTTP/1.1",headerFields:fields)!
+            return PublicArtworkResponse.expiry(h,now:instant)
+        }
+        let headers=["Access-Control-Allow-Origin":"*","Cache-Control":"max-age=60","Age":"13","Vary":"Authorization,Accept-Encoding"]
+        try check(expiry(headers)==instant.addingTimeInterval(47),"bounded explicit anonymous public freshness")
+        for addition in [["Cache-Control":"public,max-age=60,private"],["Cache-Control":"no-store"],["Age":"60"],
+                         ["Set-Cookie":"session=x"],["Vary":"Cookie"],["Access-Control-Allow-Origin":"https://private.invalid"],
+                         ["Cache-Control":"max-age=9,max-age=90"]] {
+            try check(expiry(headers.merging(addition){_,new in new})==nil,"unknown/private response not persisted")
+        }
+        let src=shared.appendingPathComponent("Public Source Icons")
+        let anon=Data("scrubbed fixture pixels".utf8), expiryDate=Date().addingTimeInterval(60)
+        @Sendable func render() -> PublicPreviewCache.Rendered { .init(bytes:anon,expires:expiryDate) }
+        let ephemeral=await store.sourceIcon(key:"memory-only"){.init(bytes:anon,expires:nil)}
+        try check(ephemeral==anon && (try? files(src).isEmpty)==true,"private response serves only memory")
+        _ = await store.sourceIcon(key:"source-url-secret"){ render() }
+        let publicHit=await store.sourceIcon(key:"source-url-secret"){fatalError("public hit should not fetch")}
+        let slot=try files(src).first!
+        try check(publicHit==anon && !slot.lastPathComponent.contains("secret"),"anonymous single public slot")
+        try fm.removeItem(at:slot)
+        let replay=await store.sourceIcon(key:"source-url-secret"){ render() }
+        try check(replay==anon && (try? files(src).count)==1,"external removal regenerates")
+        let running=Gate()
+        let flight=Task {await store.sourceIcon(key:"racing") {
+            running.entered.signal();running.leave.wait();return render()
+        }}
+        _ = await Task.detached {running.entered.wait(timeout:.now()+5)}.value
+        do {try await store.clear(.publicSources); throw TestError()} catch PublicPreviewCache.Failure.busy {}
+        let moved=shared.appendingPathComponent("Moved public icons");try fm.moveItem(at:src,to:moved)
+        try fm.createDirectory(at:src,withIntermediateDirectories:false);running.leave.signal()
+        try check(await flight.value==anon && (try? files(src).isEmpty)==true,"directory replacement during rendering is not published into")
+        try fm.removeItem(at:src);try fm.moveItem(at:moved,to:src)
+        _ = try await store.clear(.publicSources)
+        try check((try? files(src).isEmpty)==true,"category clear touches only verified public-source slots")
+        #if canImport(ImageIO)
+        // CRC-valid synthetic RGBA PNG: its text chunk must not survive rendering.
+        let tagged=Data(base64Encoded:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAH3RFWHRDb21tZW50AHNvdXJjZS1wcml2YXRlLW1ldGFkYXRhKorxlAAAAA1JREFUeJxj4DGI+A8AAnQBlD3aMUgAAAAASUVORK5CYII=")!
+        let flat=PreviewArtworkPixels.thumbnail(tagged,mime:"image/png")
+        try check(flat != nil && flat?.range(of:Data("source-private-metadata".utf8))==nil &&
+                  PreviewArtworkPixels.thumbnail(tagged,mime:"image/jpeg")==nil,"decoded pixels re-rendered, never publish original metadata")
+        #endif
 
 		let a = await store.image(category: .library, key: "first secret path") { png }
 		let b = await store.image(category: .bundled, key: "built in artwork") { png }

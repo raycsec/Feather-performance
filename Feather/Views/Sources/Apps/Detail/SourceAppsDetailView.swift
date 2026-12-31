@@ -36,8 +36,8 @@ struct SourceAppsDetailView: View {
 			VStack(alignment: .leading, spacing: 10) {
 				HStack(spacing: 10) {
 					if let iconURL = app.iconURL {
-						LazyImage(url: iconURL) { state in
-							if let image = state.image {
+						SubscribedIcon(url: iconURL, source: sourceURL) { sourceImage in
+							if let image = sourceImage {
 								image.appIconStyle(size: 111, isCircle: false)
 							} else {
 								standardIcon
@@ -236,8 +236,8 @@ extension SourceAppsDetailView {
 	private func _header() -> some View {
 		ZStack {
 			if let iconURL = source.currentIconURL {
-				LazyImage(url: iconURL) { state in
-					if let image = state.image {
+				SubscribedIcon(url: iconURL, source: sourceURL) { sourceImage in
+					if let image = sourceImage {
 						image.resizable()
 							.aspectRatio(contentMode: .fill)
 							.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)

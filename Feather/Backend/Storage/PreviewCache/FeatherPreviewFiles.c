@@ -148,3 +148,32 @@ int fpc_reclaim(int pool,int quarantine,int recovered,const char *name,
     uint64_t ignored;
     return fpc_reclaim_measured(pool,quarantine,recovered,name,expected,restore_name,&ignored);
 }
+
+static int literal_path(const char *url,size_t *repo_end) {
+    static const char prefix[]="https://raw.githubusercontent.com/";
+    if (!url || strncmp(url,prefix,sizeof(prefix)-1) || strnlen(url,1025)>1024) return 0;
+    const char *start=url+sizeof(prefix)-1,*p=start;
+    int components=0;
+    for (;;++p) {
+        unsigned char c=(unsigned char)*p;
+        if (c=='/' || c==0) {
+            if (start==p || p-start>200 || *start=='.') return 0;
+            if (++components==2) *repo_end=(size_t)(p-url);
+            if (!c) return components>=4;
+            start=p+1;
+        } else if (!((c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||
+                     c=='-'||c=='_'||c=='.')) return 0;
+    }
+}
+int fpc_public_icon_pair(const char *source,const char *icon) {
+    size_t a=0,b=0;
+    if (!literal_path(source,&a) || !literal_path(icon,&b) || a!=b || memcmp(source,icon,a)) return 0;
+    const char *s=strrchr(source,'.'), *i=strrchr(icon,'.');
+    return s && !strcmp(s,".json") && i && (!strcmp(i,".png") || !strcmp(i,".jpg") || !strcmp(i,".jpeg"));
+}
+
+int fpc_same_directory(int first,int live) {
+    struct stat a,b;
+    return first>=0 && live>=0 && !fstat(first,&a) && !fstat(live,&b) &&
+           S_ISDIR(a.st_mode) && S_ISDIR(b.st_mode) && a.st_dev==b.st_dev && a.st_ino==b.st_ino;
+}

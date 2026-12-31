@@ -54,7 +54,7 @@ struct ExtendedTabbarView: View {
 							SourceAppsView(object: [source], viewModel: viewModel)
 						}
 					} label: {
-						_icon(source.name ?? .localized("Unknown"), iconUrl: source.iconURL)
+						_icon(source.name ?? .localized("Unknown"), iconUrl: source.iconURL, source: source.sourceURL)
 					}
 					.swipeActions {
 						Button(.localized("Delete"), systemImage: "trash", role: .destructive) {
@@ -81,11 +81,16 @@ struct ExtendedTabbarView: View {
 	}
 	
 	@ViewBuilder
-	private func _icon(_ title: String, iconUrl: URL?) -> some View {
+	private func _icon(_ title: String, iconUrl: URL?, source: URL?) -> some View {
 		Label {
 			Text(title)
 		} icon: {
-			if let iconURL = iconUrl {
+			if let iconURL = iconUrl, PublicSourceArtwork.candidate(source,iconURL) {
+                SubscribedIcon(url:iconURL,source:source) { image in
+                    if let image {image.resizable().scaledToFill().frame(width:14,height:14).clipShape(Circle())}
+                    else {standardIcon}
+                }
+            } else if let iconURL = iconUrl {
 				LazyImage(url: iconURL) { state in
 					if let image = state.image {
 						image

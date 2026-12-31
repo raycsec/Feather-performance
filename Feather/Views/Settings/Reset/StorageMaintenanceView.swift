@@ -32,9 +32,9 @@ import Nuke
         List {
             Section("Private image and network caches") {
                 LabeledContent("Private image cache (provider-reported)",value:images.map{size(Int64($0))} ?? "—")
-                Picker("Private image disk budget",selection:$imageMiB) {
+                Picker("Total image disk budget",selection:$imageMiB) {
                     ForEach(NetworkImageBudget.options,id:\.self){n in Text(verbatim:"\(n) MiB").tag(n)}
-                }.disabled(imageCache==nil).onChange(of:imageMiB){n in imageCache?.sizeLimit=NetworkImageBudget.clamped(n)*1024*1024}
+                }.disabled(imageCache==nil).onChange(of:imageMiB){n in imageCache?.sizeLimit=NetworkImageBudget.privateLimit(n)}
                 Button("Review image cache cleanup"){prepare(.images)}.disabled(busy || active || images==nil)
                 LabeledContent("Shared HTTP disk use (system-reported)",value:http.map{size(Int64($0))} ?? "—")
                 LabeledContent("HTTP cache capacity",value:httpLimit.map{size(Int64($0))} ?? "—")

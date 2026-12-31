@@ -22,7 +22,7 @@ struct SourcesCellView: View {
 		FRIconCellView(
 			title: source.name ?? .localized("Unknown"),
 			subtitle: source.sourceURL?.absoluteString ?? "",
-			iconUrl: source.iconURL
+			iconUrl: source.iconURL, subscribedSource: source.sourceURL
 		)
 		.padding(isRegular ? 12 : 0)
 		.background(

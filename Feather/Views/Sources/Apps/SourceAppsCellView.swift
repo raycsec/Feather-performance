@@ -25,12 +25,12 @@ struct SourceAppsCellView: View {
 				FRIconCellView(
 					title: app.currentName,
 					subtitle: Self.appDescription(app: app),
-					iconUrl: app.iconURL
+					iconUrl: app.iconURL, subscribedSource: sourceURL
 				)
 				.overlay(alignment: .bottomLeading) {
 					if let iconURL = source.currentIconURL {
-						LazyImage(url: iconURL) { state in
-							if let image = state.image {
+						SubscribedIcon(url: iconURL, source: sourceURL) { image in
+							if let image {
 								image
 									.appIconStyle(size: 20, isCircle: true, background: Color(uiColor: .secondarySystemBackground))
 									.offset(x: 41, y: 4)

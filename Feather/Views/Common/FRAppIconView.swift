@@ -53,7 +53,7 @@ final class FRAppIconLoader: ObservableObject {
 				if builtIn {
 					let bytes = await cache.image(category: .bundled, key: bundledKey) {
 						guard let cg = iconTest(bundleURL)?.cgImage else { return nil }
-						return Self.flatten(cg)
+						return PreviewArtworkPixels.flatten(cg)
 					}
 					if let bytes, let image = UIImage(data: bytes) { return image }
 				} else if !isTinted && !dynamic,
@@ -72,7 +72,7 @@ final class FRAppIconLoader: ObservableObject {
 							kCGImageSourceThumbnailMaxPixelSize: 180,
 							kCGImageSourceShouldCacheImmediately: true
 						      ] as CFDictionary) else { return nil }
-						return Self.flatten(thumbnail)
+						return PreviewArtworkPixels.flatten(thumbnail)
 					}
 					if let bytes, let image = UIImage(data: bytes) { return image }
 				}
@@ -90,22 +90,6 @@ final class FRAppIconLoader: ObservableObject {
 		}
 	}
 
-	/// Render pixels into fresh sRGB storage; never preserve EXIF, text chunks,
-	/// web metadata, paths or an archive's original encoded payload.
-	private nonisolated static func flatten(_ image: CGImage) -> Data? {
-		let n = 180
-		guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-		      let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n*4,
-		                          space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-		ctx.interpolationQuality = .high
-		ctx.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(n), height: CGFloat(n)))
-		guard let flat = ctx.makeImage() else { return nil }
-		let data = NSMutableData()
-		guard let out = CGImageDestinationCreateWithData(data as CFMutableData, "public.png" as CFString, 1, nil) else { return nil }
-		CGImageDestinationAddImage(out, flat, nil)
-		guard CGImageDestinationFinalize(out) else { return nil }
-		return data as Data
-	}
 
 	func cancel() {
 		task?.cancel()

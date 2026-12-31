@@ -16,7 +16,11 @@ struct CacheManagementView: View {
 		ByteCountFormatter.string(fromByteCount: Int64(clamping: bytes), countStyle: .file)
 	}
 	private func name(_ c: PreviewCategory) -> LocalizedStringKey {
-		c == .library ? "Library icon previews" : "Feather artwork previews"
+		switch c {
+        case .library: return "Library icon previews"
+        case .bundled: return "Feather artwork previews"
+        case .publicSources: return "Public source icons"
+        }
 	}
 
 	var body: some View {
@@ -35,7 +39,7 @@ struct CacheManagementView: View {
 				LabeledContent("Managed allocation", value: text(total.allocated))
 				LabeledContent("Unique managed files", value: "\(total.files)")
 			} footer: {
-				Text("Only rebuildable previews are shared in Files. Network images may be private and stay in the separate network cache. Credentials, installed packages and operation history are never cleared here.")
+				Text("Only rebuildable previews are shared in Files. Eligible anonymous public source icons are stored as clean thumbnails. Other network images stay private. Credentials, packages and history are never cleared here.")
 			}
 			ForEach(PreviewCategory.allCases, id: \.self) { c in
 				let u = items[c] ?? PreviewUsage()

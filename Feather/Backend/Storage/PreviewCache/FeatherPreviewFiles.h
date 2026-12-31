@@ -17,3 +17,7 @@ int fpc_reclaim(int pool, int quarantine, int recovered, const char *name,
 // Returns positive allocation only after actually unlinking a verified inode.
 int fpc_reclaim_measured(int pool, int quarantine, int recovered, const char *name,
                          const char *expected_hex, const char *recovery_name, uint64_t *removed);
+// Conservative candidate filter only: anonymous raw repo URLs with identical
+// owner/repository. A successful HTTP/image check is separately REQUIRED.
+int fpc_public_icon_pair(const char *source, const char *icon);
+int fpc_same_directory(int first, int live);

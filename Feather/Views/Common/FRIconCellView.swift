@@ -14,6 +14,7 @@ struct FRIconCellView: View {
 	var title: String
 	var subtitle: String
 	var iconUrl: URL?
+	var subscribedSource: URL? = nil
 	var size: CGFloat = 56
 	var isCircle: Bool = false
 	
@@ -21,8 +22,8 @@ struct FRIconCellView: View {
 	var body: some View {
 		HStack(spacing: 18) {
 			if let iconURL = iconUrl {
-				LazyImage(url: iconURL) { state in
-					if let image = state.image {
+				SubscribedIcon(url: iconURL, source: subscribedSource) { image in
+					if let image {
 						image.appIconStyle(size: size, isCircle: isCircle)
 					} else {
 						standardIcon

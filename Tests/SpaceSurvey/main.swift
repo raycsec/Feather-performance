@@ -26,6 +26,7 @@ private func allocation(_ path: URL) throws -> UInt64 {
 	static func main() async throws {
 		let base = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
 		try check(NetworkImageBudget.clamped(-1)==500 && NetworkImageBudget.clamped(128)==128,"bounded persistent image budget")
+        try check(NetworkImageBudget.privateLimit(64)+8*1024*1024==64*1024*1024,"public and private disk budget do not add")
         let selected=URLCache(memoryCapacity:1<<20,diskCapacity:0,diskPath:nil),unselected=URLCache(memoryCapacity:1<<20,diskCapacity:0,diskPath:nil)
         let request=URLRequest(url:URL(string:"https://fixture.invalid/test")!)
         let cached=CachedURLResponse(response:URLResponse(url:request.url!,mimeType:"text/plain",expectedContentLength:3,textEncodingName:nil),data:Data([1,2,3]))

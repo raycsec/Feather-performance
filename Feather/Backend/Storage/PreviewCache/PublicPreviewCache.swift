@@ -1,6 +1,7 @@
 // Only metadata-stripped artwork derived from the app bundle or a regular PNG
 // already in a user-visible library bundle may enter this cache. Never pass
-// network responses, authorization URLs, job records, IPA contents or keys.
+// raw network responses, authorization URLs, job records, IPA contents or keys.
+// The subscribed-source icon path accepts separately qualified anonymous, flattened pixels.
 import Foundation
 #if canImport(Darwin)
 import Darwin
@@ -9,7 +10,7 @@ import Glibc
 #endif
 
 enum PreviewCategory: String, Codable, CaseIterable, Sendable {
-	case library, bundled
+	case library, bundled, publicSources
 }
 
 struct PreviewUsage: Sendable {
@@ -29,6 +30,7 @@ actor PublicPreviewCache {
 	private struct Ref: Codable {
 		let category: PreviewCategory, blob: String, digest: String
 		let created: Date
+		var expires: Date? = nil
 	}
 	private struct Catalog: Codable {
 		let version: Int
@@ -51,7 +53,12 @@ actor PublicPreviewCache {
 	private var catalog = Catalog(version: 1)
 	private var loaded = false
 	private var inUse: [PreviewCategory: Int] = [:]
-	private var flights: [String: Task<Data?, Never>] = [:]
+	struct Rendered: Sendable {
+        let bytes: Data
+        // For public network icons nil means memory-only; local renders need no TTL.
+        let expires: Date?
+    }
+    private var flights: [String: Task<Rendered?, Never>] = [:]
 	private let fileLimit = 1024 * 1024
 	private let maxRefs = 2048
 	private let folder = "Feather Cache"
@@ -138,9 +145,16 @@ actor PublicPreviewCache {
 	}
 
 	private func valid(_ blob: String, _ digest: String) -> Bool {
-		blob.hasSuffix(".png") && UUID(uuidString: String(blob.dropLast(4))) != nil &&
+		blob.hasSuffix(".png") && UUID(uuidString: String((blob.hasPrefix("src-") ? String(blob.dropFirst(4)) : blob).dropLast(4))) != nil &&
 		digest.count == 64 && digest.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
 	}
+	private func forget(_ key:String) throws {
+        var next=catalog
+        guard let old=next.refs.removeValue(forKey:key) else {return}
+        if !next.refs.values.contains(where:{$0.blob==old.blob}) {next.pending[old.blob]=old.digest}
+        try save(next)
+        try drain()
+    }
 	private func save(_ c: Catalog) throws {
 		guard c.pending.count <= maxRefs * 2 else { throw Failure.unavailable }
 		let d = try JSONEncoder().encode(c)
@@ -152,51 +166,86 @@ actor PublicPreviewCache {
 		catalog = c
 	}
 
-	private func indexed(_ ref: Ref, pool: Int32) -> Data? {
-		guard let bytes = Self.data(fd: pool, name: ref.blob, limit: fileLimit),
+	private func poolFD(_ source:Bool, create:Int32 = 1) -> Int32 {
+        fpc_directory(documents.path,folder+(source ? "/Public Source Icons" : "/Previews"),create)
+    }
+    private func indexed(_ ref:Ref,pool:Int32,source:Bool) -> Data? {
+        // Equal pixels may be shared across categories; the prefix in the
+        // private ref tells us which pool originally published this unique blob.
+        let remote=ref.blob.hasPrefix("src-")
+        let fd=source==remote ? pool : poolFD(remote,create:0)
+        guard fd>=0 else {return nil}
+        defer {if fd != pool {_ = close(fd)} }
+		guard let bytes = Self.data(fd: fd, name: ref.blob, limit: fileLimit),
 		      Self.digest(bytes) == ref.digest else { return nil }
 		return bytes
 	}
 
 	func image(category: PreviewCategory, key: String, render: @escaping @Sendable () -> Data?) async -> Data? {
-		let input = category.rawValue + ":" + Self.digest(Data(key.utf8))
-		// Storage failure must never hide an app icon: render from the trusted
-		// source into memory; do not consume unauthenticated disk bytes.
-		do { try prepare() } catch { return await Task.detached(priority: .utility, operation: render).value }
-		let pool = fpc_directory(documents.path, folder + "/Previews", 1)
-		guard pool >= 0 else { return await Task.detached(priority: .utility, operation: render).value }
-		let hit = catalog.refs[input].flatMap { indexed($0, pool: pool) }
-		_ = close(pool)
-		if let hit { return hit }
-		while flights.count >= 2, flights[input] == nil, let active = flights.values.first {
-			if Task.isCancelled { return nil }
-			_ = await active.value
-			await Task.yield()
-		}
-		if let existing = flights[input] { return await existing.value }
-		inUse[category, default: 0] += 1
-		let task = Task.detached(priority: .utility, operation: render)
-		flights[input] = task
-		defer { flights[input] = nil; inUse[category, default: 1] -= 1 }
-		guard let bytes = await task.value, bytes.count <= fileLimit else { return nil }
-		let digest = Self.digest(bytes)
+        guard category != .publicSources else { return nil }
+        return await lookup(category: category,key: key) { render().map { Rendered(bytes: $0,expires: nil) } }
+    }
+
+    func sourceIcon(key:String, render:@escaping @Sendable () async -> Rendered?) async -> Data? {
+        await lookup(category:.publicSources,key:key,render:render)
+    }
+
+    private func lookup(category:PreviewCategory,key:String,
+                        render:@escaping @Sendable () async -> Rendered?) async -> Data? {
+        let input = category.rawValue + ":" + Self.digest(Data(key.utf8))
+        let source = category == .publicSources
+        var ready = false
+        do {
+            try prepare()
+            let pool = poolFD(source)
+            if pool >= 0 {
+                defer { _ = close(pool) }
+                ready = true
+                if let ref = catalog.refs[input],
+                   category != .publicSources || (ref.expires ?? .distantPast) > Date(),
+                   let hit = indexed(ref,pool:pool,source:source) { return hit }
+            }
+        } catch { /* Same bounded flights even when Files is unavailable. */ }
+        while flights.count >= 2, flights[input] == nil, let active = flights.values.first {
+            if Task.isCancelled { return nil }
+            _ = await active.value
+            await Task.yield()
+        }
+        if let existing = flights[input] { return await existing.value?.bytes }
+        let initial = ready ? poolFD(source,create:0) : -1
+        defer { if initial>=0 {_ = close(initial)} }
+        inUse[category, default: 0] += 1
+        let task = Task.detached(priority: .utility, operation: render)
+        flights[input] = task
+        defer { flights[input] = nil; inUse[category, default: 1] -= 1 }
+        guard let result = await task.value,result.bytes.count <= fileLimit else { return nil }
+        let bytes = result.bytes
+        guard ready else { return bytes }
 		// Reopen after suspend: Files may have moved/replaced the directory.
-		let live = fpc_directory(documents.path, folder + "/Previews", 1)
+		let live = poolFD(source,create:0)
 		guard live >= 0 else { return bytes }
 		defer { _ = close(live) }
+        guard fpc_same_directory(initial,live) != 0 else {return bytes}
+        if category == .publicSources,
+           bytes.count > 256 * 1024 || (result.expires ?? .distantPast) <= Date() {
+            try? forget(input) // don't retain a superseded now-private response
+            return bytes
+        }
+        let digest = Self.digest(bytes)
 		do {
-			let reusable = catalog.refs.values.first { $0.digest == digest && indexed($0, pool: live) == bytes }
-			let name = reusable?.blob ?? UUID().uuidString + ".png"
+			let reusable = catalog.refs.values.first { $0.digest == digest && indexed($0,pool:live,source:source) == bytes }
+			let name = reusable?.blob ?? ((source ? "src-" : "") + UUID().uuidString + ".png")
 			var next = catalog
 			var retired = [Ref]()
 			if let old = next.refs.removeValue(forKey: input) { retired.append(old) }
-			if next.refs.count >= maxRefs {
-				// Never evict an active source key; other refs keep their shared blob.
-				guard let first = next.refs.filter({ flights[$0.key] == nil })
+			let sourceLimit = category == .publicSources && next.refs.values.filter { $0.category == .publicSources }.count >= 32
+			if next.refs.count >= maxRefs || sourceLimit {
+				// Public source icons occupy at most 32 * 256 KiB; never evict a running render.
+				guard let first = next.refs.filter({ flights[$0.key] == nil && (!sourceLimit || $0.value.category == .publicSources) })
 					.min(by: { $0.value.created < $1.value.created }) else { return bytes }
 				retired.append(first.value); next.refs[first.key] = nil
 			}
-			next.refs[input] = Ref(category: category, blob: name, digest: digest, created: Date())
+			next.refs[input] = Ref(category: category, blob: name, digest: digest, created: Date(), expires: result.expires)
 			for old in retired where !next.refs.values.contains(where: { $0.blob == old.blob }) {
 				next.pending[old.blob] = old.digest
 			}
@@ -226,13 +275,15 @@ actor PublicPreviewCache {
 	func estimatedReclaim(_ category: PreviewCategory) throws -> UInt64 {
 		try prepare()
 		guard inUse[category, default: 0] == 0 else { throw Failure.busy }
-		let fd = fpc_directory(documents.path, folder + "/Previews", 1)
-		guard fd >= 0 else { throw Failure.unavailable }
-		defer { _ = close(fd) }
+		let needsRemote=catalog.refs.values.contains(where:{$0.blob.hasPrefix("src-")})
+        let local = poolFD(false), remote = poolFD(true,create:needsRemote ? 1 : 0)
+        defer {for d in [local,remote] where d>=0 {_ = close(d)}}
+        guard local>=0, !needsRemote || remote>=0 else {throw Failure.unavailable}
 		let others = Set(catalog.refs.values.filter { $0.category != category }.map(\.blob))
 		var counted = Set<String>(), result: UInt64 = 0
 		for ref in catalog.refs.values where ref.category == category && !others.contains(ref.blob) {
-			guard counted.insert(ref.blob).inserted, indexed(ref, pool: fd) != nil else { continue }
+			let src=ref.blob.hasPrefix("src-"), fd=src ? remote : local
+            guard counted.insert(ref.blob).inserted, indexed(ref,pool:fd,source:src) != nil else { continue }
 			var l: UInt64 = 0, a: UInt64 = 0
 			if fpc_usage(fd, ref.blob, &l, &a) == 0 { result += a }
 		}
@@ -263,14 +314,15 @@ actor PublicPreviewCache {
 	@discardableResult private func drain(measuring: Set<String> = []) throws -> UInt64 {
 		guard !catalog.pending.isEmpty else { return 0 }
 		var removed: UInt64 = 0
-		let pool = fpc_directory(documents.path, folder + "/Previews", 1)
+		let local=poolFD(false),remote=poolFD(true,create:catalog.pending.keys.contains(where:{$0.hasPrefix("src-")}) ? 1 : 0)
 		let q = fpc_directory(home.path, "Quarantine", 1)
 		let r = fpc_directory(documents.path, folder + "/Recovered Items", 1)
-		defer { for fd in [pool,q,r] where fd >= 0 { _ = close(fd) } }
-		guard pool >= 0, q >= 0, r >= 0 else { throw Failure.unavailable }
+		defer { for fd in [local,remote,q,r] where fd >= 0 { _ = close(fd) } }
+		guard q >= 0, r >= 0 else { throw Failure.unavailable }
 		var next = catalog
 		let keep = Set(next.refs.values.map(\.blob))
 		for (name, digest) in catalog.pending {
+            let pool=name.hasPrefix("src-") ? remote : local
 			var actual: UInt64 = 0
 			if keep.contains(name) || fpc_reclaim_measured(pool, q, r, name, digest, UUID().uuidString + ".preserved", &actual) == 0 {
 				if measuring.contains(name) { removed += actual }
@@ -292,14 +344,15 @@ actor PublicPreviewCache {
 	}
 	func usage() throws -> ([PreviewCategory: PreviewUsage], PreviewUsage, PreviewUsage) {
 		try prepare()
-		let fd = fpc_directory(documents.path, folder + "/Previews", 1)
-		guard fd >= 0 else { throw Failure.unavailable }
-		defer { _ = close(fd) }
+		let needsRemote=catalog.refs.values.contains(where:{$0.blob.hasPrefix("src-")})
+        let fd=poolFD(false), remote=poolFD(true,create:needsRemote ? 1 : 0)
+        defer {for d in [fd,remote] where d>=0 {_ = close(d)}}
+        guard fd>=0, !needsRemote || remote>=0 else {throw Failure.unavailable}
 		func totals(_ names: Set<String>) -> PreviewUsage {
 			var u = PreviewUsage()
 			for n in names {
 				var l: UInt64 = 0, a: UInt64 = 0
-				if fpc_usage(fd, n, &l, &a) == 0 { u.files += 1; u.logical += l; u.allocated += a }
+				if fpc_usage(n.hasPrefix("src-") ? remote : fd, n, &l, &a) == 0 { u.files += 1; u.logical += l; u.allocated += a }
 				else { u.missing += 1 }
 			}
 			return u
@@ -313,7 +366,7 @@ actor PublicPreviewCache {
 		let recovered = fpc_directory(documents.path, folder + "/Recovered Items", 0)
 		defer { if recovered >= 0 { _ = close(recovered) } }
 		var all = PreviewUsage()
-		for d in [fd, recovered] where d >= 0 {
+		for d in [fd, remote, recovered] where d >= 0 {
 			var n: UInt64 = 0, l: UInt64 = 0, a: UInt64 = 0
 			guard fpc_totals(d, &n, &l, &a) == 0 else { throw Failure.unavailable }
 			all.files += Int(clamping: n); all.logical += l; all.allocated += a
