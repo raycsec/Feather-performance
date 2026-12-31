@@ -15996,6 +15996,713 @@
           }
         }
       }
+    },
+    "The signed output is missing its embedded provisioning profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف تعريف التزويد المضمّن غير موجود في ناتج التوقيع."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve výstupu podepisování chybí vložený zřizovací profil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Ergebnis des Signiervorgangs fehlt das eingebettete Bereitstellungsprofil."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signed output is missing its embedded provisioning profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el perfil de aprovisionamiento integrado en el paquete resultante de la firma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le profil d’approvisionnement intégré est absent du paquet issu de la signature."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil penyediaan yang disematkan tidak ditemukan pada paket hasil penandatanganan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel pacchetto ottenuto dalla firma manca il profilo di provisioning incorporato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名処理後のパッケージに埋め込みプロビジョニングプロファイルがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 처리 결과에 내장 프로비저닝 프로파일이 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo rezultate nėra įdėto parengimo profilio."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W wyniku podpisywania brakuje osadzonego profilu aprowizacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В результате подписания отсутствует встроенный профиль подготовки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama çıktısında gömülü hazırlama profili yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói đầu ra sau khi ký thiếu hồ sơ cấp phép nhúng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名输出中缺少嵌入的描述文件。"
+          }
+        }
+      }
+    },
+    "The signed output is missing its resource seal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ختم سلامة الموارد غير موجود في ناتج التوقيع."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve výstupu podepisování chybí záznam o integritě prostředků."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Ergebnis des Signiervorgangs fehlt das Integritätssiegel für die Ressourcen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signed output is missing its resource seal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el sello de integridad de los recursos en el paquete resultante de la firma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le sceau d’intégrité des ressources est absent du paquet issu de la signature."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segel integritas sumber daya tidak ditemukan pada paket hasil penandatanganan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel pacchetto ottenuto dalla firma manca il sigillo di integrità delle risorse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名処理後のパッケージにリソースの整合性を示すシールがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 처리 결과에 리소스 무결성 기록이 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo rezultate nėra išteklių vientisumo įrašo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W wyniku podpisywania brakuje zapisu integralności zasobów."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В результате подписания отсутствует запись о целостности ресурсов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama çıktısında kaynak bütünlüğü mührü yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói đầu ra sau khi ký thiếu dấu xác nhận tính toàn vẹn của tài nguyên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名输出中缺少资源完整性清单。"
+          }
+        }
+      }
+    },
+    "The output executable has no readable embedded signature.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي الملف التنفيذي الناتج على توقيع مضمّن يمكن قراءته."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Výstupní spustitelný soubor neobsahuje čitelný vložený podpis."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die erzeugte ausführbare Datei enthält keine lesbare eingebettete Signatur."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The output executable has no readable embedded signature."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ejecutable resultante no contiene una firma integrada que se pueda leer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’exécutable produit ne contient aucune signature intégrée lisible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas eksekusi hasil keluaran tidak memuat tanda tangan tersemat yang dapat dibaca."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’eseguibile generato non contiene una firma incorporata leggibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力された実行ファイルには、読み取り可能な埋め込み署名がありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출력된 실행 파일에는 읽을 수 있는 내장 서명이 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gautame vykdomajame faile nėra įdėto parašo, kurį būtų galima perskaityti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wynikowy plik wykonywalny nie zawiera czytelnego podpisu osadzonego w pliku."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В выходном исполняемом файле нет встроенной подписи, доступной для чтения."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıdaki yürütülebilir dosyada okunabilir bir gömülü imza yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp thực thi đầu ra không có chữ ký nhúng nào có thể đọc được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出的可执行文件中没有可读取的嵌入签名。"
+          }
+        }
+      }
+    },
+    "The signer could not read the bundle resources.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على أداة التوقيع قراءة موارد الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisovací nástroj nemohl načíst prostředky balíčku."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierwerkzeug konnte die Bundle-Ressourcen nicht lesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signer could not read the bundle resources."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma no pudo leer los recursos del paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature n’a pas pu lire les ressources du paquet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alat penandatanganan tidak dapat membaca sumber daya bundel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma non è riuscito a leggere le risorse del bundle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名ツールがバンドルのリソースを読み取れませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 번들의 리소스를 읽지 못했습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo įrankiui nepavyko perskaityti paketo išteklių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie mogło odczytać zasobów pakietu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средству подписи не удалось прочитать ресурсы пакета."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı paket kaynaklarını okuyamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể đọc tài nguyên của gói."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名器无法读取应用包资源。"
+          }
+        }
+      }
+    },
+    "The signer could not write the bundle’s resource seal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على أداة التوقيع كتابة ختم سلامة موارد الحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisovací nástroj nemohl zapsat záznam o integritě prostředků balíčku."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierwerkzeug konnte das Integritätssiegel für die Bundle-Ressourcen nicht schreiben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signer could not write the bundle’s resource seal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma no pudo escribir el sello de integridad de los recursos del paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature n’a pas pu écrire le sceau d’intégrité des ressources du paquet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alat penandatanganan tidak dapat menulis segel integritas sumber daya bundel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma non è riuscito a scrivere il sigillo di integrità delle risorse del bundle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名ツールがバンドルのリソースの整合性を示すシールを書き込めませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 번들의 리소스 무결성 기록을 쓰지 못했습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo įrankiui nepavyko įrašyti paketo išteklių vientisumo įrašo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie mogło zapisać informacji o integralności zasobów pakietu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средству подписи не удалось записать сведения о целостности ресурсов пакета."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı paketin kaynak bütünlüğü mührünü yazamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể ghi dấu xác nhận tính toàn vẹn cho tài nguyên của gói."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名器无法写入应用包的资源完整性清单。"
+          }
+        }
+      }
+    },
+    "The signer could not sign the bundle executable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على أداة التوقيع توقيع الملف التنفيذي للحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisovací nástroj nemohl podepsat spustitelný soubor balíčku."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierwerkzeug konnte die ausführbare Datei des Bundles nicht signieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signer could not sign the bundle executable."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma no pudo firmar el ejecutable del paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature n’a pas pu signer l’exécutable du paquet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alat penandatanganan tidak dapat menandatangani berkas eksekusi bundel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma non è riuscito a firmare l’eseguibile del bundle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名ツールがバンドルの実行ファイルに署名できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 번들의 실행 파일에 서명하지 못했습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo įrankiui nepavyko pasirašyti paketo vykdomojo failo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie mogło podpisać pliku wykonywalnego pakietu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средству подписи не удалось подписать исполняемый файл пакета."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı paketin yürütülebilir dosyasını imzalayamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể ký tệp thực thi của gói."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名器未能为应用包的可执行文件签名。"
+          }
+        }
+      }
+    },
+    "The native signer returned a failure without a more specific cause.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبلغت أداة التوقيع الأصلية عن فشل دون تحديد سبب أدق."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nativní podepisovací nástroj ohlásil chybu bez bližšího uvedení příčiny."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das native Signierwerkzeug hat einen Fehler ohne nähere Angabe der Ursache gemeldet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native signer returned a failure without a more specific cause."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma nativa comunicó un fallo sin indicar una causa más concreta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature natif a signalé un échec sans en préciser la cause."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alat penandatanganan native melaporkan kegagalan tanpa menyebutkan penyebab yang lebih spesifik."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma nativo ha segnalato un errore senza fornire una causa più precisa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ネイティブ署名ツールが失敗を報告しましたが、詳しい原因は示されませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네이티브 서명 도구가 실패를 보고했지만 구체적인 원인을 제공하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savasis pasirašymo įrankis pranešė apie klaidą, bet nenurodė tikslesnės priežasties."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natywne narzędzie do podpisywania zgłosiło błąd bez podania dokładniejszej przyczyny."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нативное средство подписи сообщило об ошибке, не уточнив причину."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel imzalama aracı daha ayrıntılı bir neden belirtmeden hata bildirdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký gốc báo lỗi nhưng không cung cấp nguyên nhân cụ thể hơn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底层签名器报告失败，但未提供更具体的原因。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
