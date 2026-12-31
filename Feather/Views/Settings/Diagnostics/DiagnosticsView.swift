@@ -8,6 +8,7 @@ struct DiagnosticsView: View {
 	@State private var query = ""
 	@State private var filter = DiagnosticFilter()
 	@State private var requestID = UUID()
+	@State private var pageTask: Task<Void,Never>?
 	@State private var more = false
 	@State private var busy = false
 	@State private var problem: String?
@@ -82,6 +83,7 @@ struct DiagnosticsView: View {
 		}
 		.navigationTitle(TaskWords.text("Task diagnostics"))
 		.onAppear { reload() }
+		.onDisappear { pageTask?.cancel(); pageTask = nil; requestID = UUID() }
 		.toolbar { Button { reload() } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel(TaskWords.text("Refresh")).accessibilityIdentifier("diagnostics.refresh") }
 		.confirmationDialog(TaskWords.text(newLimit == nil ? "Delete matching log events?" : "Reduce retention and evict old segments?"),
 							isPresented: $confirming, titleVisibility: .visible) {
@@ -178,8 +180,9 @@ struct DiagnosticsView: View {
 	private func load(older: Bool) {
 		let token = UUID(), selection = filter
 		let before = older ? rows.last?.cursor : nil
+		pageTask?.cancel()
 		requestID = token; busy = true
-		Task {
+		pageTask = Task {
 			let current = await store.summary()
 			do {
 				let page = try await store.page(selection, before: before)

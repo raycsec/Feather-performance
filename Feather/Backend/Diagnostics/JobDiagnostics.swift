@@ -74,10 +74,10 @@ final class JobDiagnostics: @unchecked Sendable {
 		}
 	}
 
-	private func read<T>(_ body: @escaping () throws -> T) async throws -> T {
+	private func read<T>(flushPending: Bool = true, _ body: @escaping () throws -> T) async throws -> T {
 		try await withCheckedThrowingContinuation { continuation in
 			queue.async {
-				self.flush()
+				if flushPending { self.flush() }
 				do { continuation.resume(returning: try body()) }
 				catch { continuation.resume(throwing: DiagnosticError.inaccessible) }
 			}
@@ -99,7 +99,19 @@ final class JobDiagnostics: @unchecked Sendable {
 	}
 
 	func page(_ filter: DiagnosticFilter, before: DiagnosticCursor? = nil, count: Int = 100) async throws -> [DiagnosticRow] {
-		try await read { try self.disk.page(filter, before: before, count: count) }
+		let limit = max(1, min(250, count))
+        try Task.checkCancellation()
+        let plan = try await read { try self.disk.exportPlan() }
+        var result: [DiagnosticRow] = []
+        for n in plan.segments.reversed() where before == nil || n <= before!.segment {
+            try Task.checkCancellation()
+            let remaining = limit - result.count
+            result += try await read(flushPending: false) {
+                try self.disk.pageChunk(n, plan: plan, filter: filter, before: before, count: remaining)
+            }
+            if result.count == limit { break }
+        }
+        return result
 	}
 	func resize(_ limit: Int64) async throws {
 		try await read {

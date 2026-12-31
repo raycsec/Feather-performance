@@ -24,6 +24,46 @@ final class DiagnosticRing {
 	private let enc = JSONEncoder()
 	private let dec = JSONDecoder()
 
+    // Negative hints only, scoped to the exact private file generation inspected.
+    // A false positive costs a segment read; a changed/unknown file always falls
+    // back to decoding it. No new diagnostic details or indexes are persisted.
+    private struct Bloom {
+        var a: UInt64 = 0, b: UInt64 = 0
+        mutating func insert(_ id: UUID) {
+            let h = UInt(bitPattern: id.hashValue)
+            a |= UInt64(1) << (h & 63); b |= UInt64(1) << ((h >> 6) & 63)
+        }
+        func mayContain(_ id: UUID) -> Bool {
+            let h = UInt(bitPattern: id.hashValue)
+            return a & (UInt64(1) << (h & 63)) != 0 && b & (UInt64(1) << ((h >> 6) & 63)) != 0
+        }
+    }
+    private struct Facts {
+        var all = Bloom(), errors = Bloom(), hasError = false
+        mutating func insert(_ e: DiagnosticEvent) {
+            if let job = e.job { all.insert(job); if e.isError { errors.insert(job) } }
+            hasError = hasError || e.isError
+        }
+        func excludes(_ filter: DiagnosticFilter) -> Bool {
+            if filter.errorsOnly && !hasError { return true }
+            guard let job = filter.job else { return false }
+            return !(filter.errorsOnly ? errors : all).mayContain(job)
+        }
+    }
+    private struct Stamp: Equatable {
+        let device, inode: UInt64
+        let size, seconds, nanos: Int64
+        init(_ s: stat) {
+            device = UInt64(truncatingIfNeeded: s.st_dev); inode = UInt64(s.st_ino); size = Int64(s.st_size)
+            #if canImport(Darwin)
+            seconds = Int64(s.st_ctimespec.tv_sec); nanos = Int64(s.st_ctimespec.tv_nsec)
+            #else
+            seconds = Int64(s.st_ctim.tv_sec); nanos = Int64(s.st_ctim.tv_nsec)
+            #endif
+        }
+    }
+    private var hints: [Int64: (Stamp, Facts)] = [:]
+
 	init(root: URL, limit: Int64) {
 		self.root = root; self.limit = Self.choices.contains(limit) ? limit : 25_000_000
 		enc.dateEncodingStrategy = .millisecondsSince1970
@@ -55,7 +95,7 @@ final class DiagnosticRing {
 		try fm.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: root.path)
 		var dir = root, flags = URLResourceValues(); flags.isExcludedFromBackup = true; try dir.setResourceValues(flags)
 		#endif
-		numbers = []
+		numbers = []; hints.removeAll(keepingCapacity: true)
 		for item in try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
 			if item.lastPathComponent == ".pending" {
 				guard (try metadata(item).st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else { throw DiagnosticError.corrupt }
@@ -76,7 +116,7 @@ final class DiagnosticRing {
 	private func trim(to maxFiles: Int) throws {
 		while numbers.count > maxFiles {
 			try fm.removeItem(at: url(numbers[0]))
-			numbers.removeFirst()
+			hints.removeValue(forKey: numbers[0]); numbers.removeFirst()
 		}
 		if numbers.isEmpty { tail.removeAll() }
 	}
@@ -152,30 +192,63 @@ final class DiagnosticRing {
 		return try data.split(separator: 10).map { try dec.decode(DiagnosticEvent.self, from: Data($0)) }
 	}
 
-	func page(_ filter: DiagnosticFilter, before: DiagnosticCursor?, count: Int) throws -> [DiagnosticRow] {
-		try open()
-		var result: [DiagnosticRow] = []
-		let maximum = max(1, min(250, count))
-		for n in numbers.reversed() where before == nil || n <= before!.segment {
-			let entries = try events(n)
-			for i in entries.indices.reversed() {
-				if let before, n == before.segment && i >= before.line { continue }
-				if filter.accepts(entries[i]) {
-					result.append(DiagnosticRow(cursor: DiagnosticCursor(segment: n, line: i), event: entries[i]))
-					if result.count == maximum { return result }
-				}
-			}
-		}
-		return result
-	}
+    /// One bounded segment inspected at a time. Between calls the outer service
+    /// yields the serial writer to lifecycle records. Appends to the tail never
+    /// join a read in progress; erasure/rotation cannot produce a mixed page.
+    func pageChunk(_ n: Int64, plan: ExportPlan, filter: DiagnosticFilter,
+                   before: DiagnosticCursor?, count: Int) throws -> [DiagnosticRow] {
+        guard plan.epoch == exportEpoch else { throw DiagnosticError.outputConflict }
+        if let before, n > before.segment { return [] }
+        let st = try metadata(url(n))
+        guard (st.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG),
+              st.st_size >= 0 && st.st_size <= Self.segmentBytes else { throw DiagnosticError.corrupt }
+        let stamp = Stamp(st)
+        if let hint = hints[n], hint.0 == stamp, hint.1.excludes(filter) { return [] }
+        let data = try bytes(n)
+        let length = n == plan.segments.last ? plan.tailLength : data.count
+        guard length <= data.count, length == 0 || data[length-1] == 10 else { throw DiagnosticError.corrupt }
+        // Validate the complete captured segment. A partial or malformed row
+        // remains an error, including when a matching row occurs earlier.
+        var matches: [DiagnosticRow] = [], facts = Facts()
+        let lines = data.prefix(length).split(separator: 10)
+        let upper = before?.segment == n ? min(before!.line, lines.count) : lines.count
+        let limit = max(1, min(250, count))
+        for i in lines.indices.reversed() {
+            let event = try dec.decode(DiagnosticEvent.self, from: Data(lines[i]))
+            facts.insert(event)
+            if i < upper && matches.count < limit && filter.accepts(event) {
+                matches.append(DiagnosticRow(cursor: DiagnosticCursor(segment: n, line: i), event: event))
+            }
+        }
+        // A prefix of a subsequently extended tail cannot describe the full file.
+        // Atomic replacements by any other writer also invalidate the hint.
+        if length == data.count, Int64(length) == stamp.size, Stamp(try metadata(url(n))) == stamp {
+            hints[n] = (stamp, facts)
+        }
+        return matches
+    }
+
+    func page(_ filter: DiagnosticFilter, before: DiagnosticCursor?, count: Int) throws -> [DiagnosticRow] {
+        let plan = try exportPlan(), limit = max(1,min(250,count))
+        var result: [DiagnosticRow] = []
+        for n in plan.segments.reversed() where before == nil || n <= before!.segment {
+            result += try pageChunk(n, plan: plan, filter: filter, before: before, count: limit-result.count)
+            if result.count == limit { break }
+        }
+        return result
+    }
 
 	func clear(_ filter: DiagnosticFilter) throws {
 		try open()
 		exportEpoch = UUID()
 		if filter.job == nil && !filter.errorsOnly { try trim(to: 0); return }
 		for n in numbers {
+            // Same generation and definitely no matching event: no payload read,
+            // re-encoding or rewrite. Unknown or replaced files are fully checked.
+            if let hint = hints[n], hint.1.excludes(filter), hint.0 == Stamp(try metadata(url(n))) { continue }
 			let list = try events(n), kept = list.filter { !filter.accepts($0) }
 			guard list.count != kept.count else { continue }
+            hints.removeValue(forKey: n)
 			if kept.isEmpty {
 				try fm.removeItem(at: url(n)); numbers.removeAll { $0 == n }
 			} else {
