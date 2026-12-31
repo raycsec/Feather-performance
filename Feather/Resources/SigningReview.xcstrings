@@ -12019,6 +12019,309 @@
           }
         }
       }
+    },
+    "The file’s integrity check passed, but this reader cannot open its contents under the current security settings. Keep the original and request a new export from the source of this signing identity.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجتاز الملف فحص السلامة، لكن يتعذّر على هذا القارئ فتح محتواه بإعدادات الأمان الحالية. احتفظ بالملف الأصلي واطلب نسخة مُصدَّرة جديدة من المصدر الذي حصلت منه على هوية التوقيع."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor prošel kontrolou integrity, ale s aktuálním nastavením zabezpečení nelze jeho obsah otevřít. Původní soubor si ponechte a vyžádejte si nový export tam, odkud máte tuto podpisovou identitu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Integritätsprüfung der Datei war erfolgreich. Mit den aktuellen Sicherheitseinstellungen kann ihr Inhalt jedoch nicht geöffnet werden. Behalte das Original und fordere bei der Quelle dieser Signieridentität einen neuen Export an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file’s integrity check passed, but this reader cannot open its contents under the current security settings. Keep the original and request a new export from the source of this signing identity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo ha superado la comprobación de integridad, pero este lector no puede abrir su contenido con la configuración de seguridad actual. Conserva el original y solicita una nueva exportación donde obtuviste esta identidad de firma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’intégrité du fichier a été vérifiée, mais ce lecteur ne peut pas ouvrir son contenu avec les réglages de sécurité actuels. Conservez l’original et demandez un nouvel export à la source de cette identité de signature."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas lolos pemeriksaan integritas, tetapi isinya tidak dapat dibuka dengan pengaturan keamanan saat ini. Simpan berkas asli dan minta salinan ekspor baru dari sumber identitas penandatanganan ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’integrità del file è stata verificata, ma questo lettore non può aprirne il contenuto con le impostazioni di sicurezza attuali. Conserva l’originale e richiedi una nuova esportazione alla fonte di questa identità di firma."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルの整合性は検証できましたが、現在のセキュリティ設定では内容を開けません。元のファイルは残し、この署名用識別情報の入手元からもう一度書き出したファイルを取得してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일의 무결성은 확인했지만 현재 보안 설정으로는 내용을 열 수 없습니다. 원본을 보관하고 이 서명 ID를 받은 곳에서 새로 내보낸 파일을 받으세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failo vientisumas patikrintas, tačiau su dabartinėmis saugos nuostatomis jo turinio atverti nepavyksta. Išsaugokite originalą ir paprašykite naujo eksporto ten, iš kur gavote šią pasirašymo tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik przeszedł kontrolę integralności, ale przy obecnych ustawieniach zabezpieczeń nie można otworzyć jego zawartości. Zachowaj oryginał i poproś o nowy eksport tam, skąd pochodzi ta tożsamość podpisująca."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целостность файла подтверждена, но при текущих настройках безопасности прочитать его содержимое не удаётся. Сохраните оригинал и запросите новый экспорт там, где вы получили удостоверение для подписи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyanın bütünlüğü doğrulandı, ancak mevcut güvenlik ayarlarıyla içeriği açılamıyor. Asıl dosyayı saklayın ve bu imzalama kimliğini aldığınız kaynaktan yeniden dışa aktarılmış bir kopya isteyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã vượt qua bước kiểm tra tính toàn vẹn, nhưng không thể mở nội dung với cài đặt bảo mật hiện tại. Hãy giữ bản gốc và xin một bản xuất mới từ nơi bạn nhận danh tính ký này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件已通过完整性校验，但当前安全设置不支持读取其中的内容。请保留原件，从最初导出这份签名身份的工具或提供方重新获取一份。"
+          }
+        }
+      }
+    },
+    "This reader could not verify the file’s integrity under the current security settings. This does not establish that the password is wrong.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على هذا القارئ التحقق من سلامة الملف بإعدادات الأمان الحالية. لا يعني ذلك أن كلمة السر خاطئة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S aktuálním nastavením zabezpečení se nepodařilo ověřit integritu souboru. Neznamená to, že je heslo chybné."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit den aktuellen Sicherheitseinstellungen konnte die Integrität der Datei nicht geprüft werden. Das bedeutet nicht, dass das Passwort falsch ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This reader could not verify the file’s integrity under the current security settings. This does not establish that the password is wrong."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este lector no ha podido verificar la integridad del archivo con la configuración de seguridad actual. Esto no significa que la contraseña sea incorrecta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce lecteur n’a pas pu vérifier l’intégrité du fichier avec les réglages de sécurité actuels. Cela ne signifie pas que le mot de passe est incorrect."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Integritas berkas tidak dapat diverifikasi dengan pengaturan keamanan saat ini. Ini tidak berarti kata sandinya salah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo lettore non ha potuto verificare l’integrità del file con le impostazioni di sicurezza attuali. Ciò non significa che la password sia errata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のセキュリティ設定ではファイルの整合性を検証できませんでした。パスワードが間違っているとは限りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 보안 설정으로는 파일의 무결성을 확인할 수 없습니다. 비밀번호가 틀렸다는 뜻은 아닙니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su dabartinėmis saugos nuostatomis nepavyko patikrinti failo vientisumo. Tai nereiškia, kad slaptažodis neteisingas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przy obecnych ustawieniach zabezpieczeń nie udało się potwierdzić integralności pliku. Nie oznacza to, że hasło jest błędne."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При текущих настройках безопасности не удалось проверить целостность файла. Это не означает, что пароль неверен."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut güvenlik ayarlarıyla dosyanın bütünlüğü doğrulanamadı. Bu, parolanın yanlış olduğunu göstermez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xác minh tính toàn vẹn của tệp với cài đặt bảo mật hiện tại. Điều này không có nghĩa là mật khẩu sai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在当前安全设置下，无法验证文件完整性。这并不表示密码错误。"
+          }
+        }
+      }
+    },
+    "Declared protection": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحماية المُعلنة في الملف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ochrana uvedená v souboru"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Datei angegebener Schutz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declared protection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protección declarada en el archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protection déclarée dans le fichier"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proteksi yang dinyatakan dalam berkas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protezione dichiarata nel file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルに記載された保護方式"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일에 명시된 보호 방식"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faile nurodyta apsauga"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ochrona zadeklarowana w pliku"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Защита, указанная в файле"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyada belirtilen koruma"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cơ chế bảo vệ được khai báo trong tệp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件声明的保护方案"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
