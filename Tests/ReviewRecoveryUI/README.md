@@ -11,7 +11,7 @@ After the normal resolver has created `$RUNNER_TEMP/spm` on a Mac with Xcode and
 ```sh
 export PATH="$(brew --prefix openssl@3)/bin:$PATH"
 python3 -B Tests/ReviewRecoveryUI/run.py \
-    --spm "$RUNNER_TEMP/spm" --result "$RUNNER_TEMP/P8-review-ui.json"
+    --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P8-review-ui.json"
 ```
 
 Budget 15 minutes (new simulator boot and build can overlap; unavailable runtime, budget expiry, one failed/missing/skipped test or bad counters are not evidence of success). On a hosted Mac this is a ceiling, not a promise. The runner creates its **own** simulator, work tree, two-target Xcode project, inert test identity and self-issued CMS; only that simulator is shut down and deleted. Nothing is added to a user's Keychain or profile, no real account is contacted, and no distribution target is changed. Upload **only** the bounded JSON report, not the temporary .app, XCResult, certificate or key. The result must match the candidate/source SHA. Existing results are never overwritten.
@@ -19,3 +19,5 @@ Budget 15 minutes (new simulator boot and build can overlap; unavailable runtime
 Before running the Mac gate, `python3 -B -m unittest discover -s Tests/ReviewRecoveryUI -p 'test_*.py'` exercises synthetic-fixture certificates/CMS, the generated two-target project and the exact-XCResult/counter reader. Those checks and a Swift syntax parse are **not** an Apple simulator pass.
 
 The second independent method uses the **production secure recovery form** and production `CredentialRecovery.prepare/commit`. A fixture with intact local identity + profile and known missing saved credential can open the form. An untouched blank is disabled, one intentionally wrong test input must be rejected with no store write, and the known fixture input may make exactly one add to process-private test memory. The new report is read after the old sheet/worker end. It still takes another explicit confirmation. Nothing goes into the user's Keychain, and the typed field/fixture data is not exported. Both exact passing XCTest method names and their separate app receipts are mandatory; a single passing method cannot satisfy this gate.
+
+The Intel job now prepares [only the pinned simulator framework](../SimulatorProbeInputs/README.zh-CN.md) before this test. The full P2/P3 package graph and same-run product checks remain independent, later steps. No entitlement, certificate or simulator success is inferred from preparing or inspecting the framework.

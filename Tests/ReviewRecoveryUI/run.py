@@ -86,9 +86,17 @@ def main():
     device=None;booted=False;success=False;stage="prerequisites";began=time.monotonic()
     try:
         need(sys.platform=="darwin","Apple-SDK-and-simulator-required")
+        if os.getenv("GITHUB_ACTIONS"):
+            need(os.environ.get("GITHUB_REPOSITORY","").lower()=="raycsec/feather-performance" and
+                 a.spm.resolve()==(P(os.environ["RUNNER_TEMP"])/"feather-p8-probe-spm").resolve(),"wrong-dedicated-probe-input")
         # Reject uncommitted production/fixture files; simulation can use prepared
         # third-party paths from a prior job step but cannot tamper with the app.
         command(["git","-C",ROOT,"diff","--quiet","HEAD","--",*SWIFT,KIT,"Tests/ReviewRecoveryUI","Feather/Resources/SigningReview.xcstrings"],"dirty-fixture-or-product")
+        if a.spm.resolve().name=='feather-p8-probe-spm':
+            sys.path.insert(0,str(ROOT/'Tests/SimulatorProbeInputs'))
+            from prepare import verify_consumer,Fail
+            try:verify_consumer(a.spm.resolve())
+            except Fail as error:raise Failure("pinned-input-"+str(error)) from None
         arch=platform.machine();need(arch in ("x86_64","arm64"),"unsupported-runner")
         fw,dynamic=resolve(a.spm.resolve(),arch)
         command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"simulator-SDK")

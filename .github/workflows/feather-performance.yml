@@ -117,6 +117,7 @@ jobs:
           bash Tests/IdentityKeychainApple/portable.sh
           python3 -B -m unittest discover -s Tests/IdentityKeychainApple -p 'test_*.py'
           python3 -B -m unittest discover -s Tests/ReviewRecoveryUI -p 'test_*.py'
+          python3 -B -m unittest discover -s Tests/SimulatorProbeInputs -p 'test_*.py'
       - name: Production archive reader including sparse multi-GiB ZIP64
         timeout-minutes: 8
         env:
@@ -413,7 +414,7 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 291
+    timeout-minutes: 298
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -424,25 +425,29 @@ jobs:
           ref: ${{ github.sha }}
           submodules: recursive
           persist-credentials: false
-      - timeout-minutes: 5
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - name: Fetch and attest only the pinned iOS simulator OpenSSL slice for the two identity probes
+        id: p8_probe_input
+        if: ${{ !cancelled() && steps.isolation_checkout.outcome == 'success' }}
+        timeout-minutes: 5
+        run: python3 -B Tests/SimulatorProbeInputs/prepare.py --destination "$RUNNER_TEMP/feather-p8-probe-spm" --report "$RUNNER_TEMP/P8-probe-input.json"
+      - name: Keep the independent simulator prerequisite receipt, including failure
+        if: ${{ !cancelled() && (steps.p8_probe_input.outcome == 'success' || steps.p8_probe_input.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: Feather-unsigned
-          digest-mismatch: error
-          path: ${{ runner.temp }}/tested-product
-      - name: Verify same-run device IPA provenance and Intel compatibility of resolved XCFramework binaries
-        id: picker_inputs
-        timeout-minutes: 14
-        run: bash Tests/P2UI/run.sh prepare
+          name: Feather-P8-probe-input
+          path: ${{ runner.temp }}/P8-probe-input.json
+          if-no-files-found: error
+          retention-days: 2
       - name: Observe P8-Keychain on a fresh iOS simulator using original fixture data only
         id: p8_keychain
-        if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.p8_probe_input.outcome == 'success' }}
         timeout-minutes: 22
         shell: bash
         run: |
           OPENSSL_PREFIX="$(brew --prefix openssl@3)"
           export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
-          python3 -B Tests/IdentityKeychainApple/run.py --spm "$RUNNER_TEMP/spm" --result "$RUNNER_TEMP/P8-Keychain.json"
+          python3 -B Tests/IdentityKeychainApple/run.py --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P8-Keychain.json"
       - name: Retain independent P8-Keychain scope and result even on observed failure
         if: ${{ !cancelled() && (steps.p8_keychain.outcome == 'success' || steps.p8_keychain.outcome == 'failure') }}
         timeout-minutes: 2
@@ -454,13 +459,13 @@ jobs:
           retention-days: 2
       - name: Observe P8-Review-UI on a fresh iOS simulator using original fixture data only
         id: p8_review_ui
-        if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.p8_probe_input.outcome == 'success' }}
         timeout-minutes: 21
         shell: bash
         run: |
           OPENSSL_PREFIX="$(brew --prefix openssl@3)"
           export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
-          python3 -B Tests/ReviewRecoveryUI/run.py --spm "$RUNNER_TEMP/spm" --result "$RUNNER_TEMP/P8-Review-UI.json"
+          python3 -B Tests/ReviewRecoveryUI/run.py --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P8-Review-UI.json"
       - name: Retain independent P8-Review-UI scope and result even on observed failure
         if: ${{ !cancelled() && (steps.p8_review_ui.outcome == 'success' || steps.p8_review_ui.outcome == 'failure') }}
         timeout-minutes: 2
@@ -470,6 +475,21 @@ jobs:
           path: ${{ runner.temp }}/P8-Review-UI.json
           if-no-files-found: error
           retention-days: 2
+      # Independent arm: even a failed/timed-out identity fixture does not cancel
+      # the original released product, full package resolution, Files or Activity suites.
+      - timeout-minutes: 5
+        id: picker_artifact
+        if: ${{ !cancelled() && steps.isolation_checkout.outcome == 'success' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: Feather-unsigned
+          digest-mismatch: error
+          path: ${{ runner.temp }}/tested-product
+      - name: Verify same-run device IPA provenance and Intel compatibility of resolved XCFramework binaries
+        id: picker_inputs
+        if: ${{ !cancelled() && steps.picker_artifact.outcome == 'success' }}
+        timeout-minutes: 14
+        run: bash Tests/P2UI/run.sh prepare
       - name: Boot a new iOS 26.2 simulator and wait for the system to finish migration
         id: picker_boot
         if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}

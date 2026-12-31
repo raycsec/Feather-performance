@@ -70,13 +70,18 @@ def main():
             os.getenv('GITHUB_SHA',sha)==sha,'committed checkout required')
     if os.getenv('GITHUB_ACTIONS'):
         require(os.environ.get('GITHUB_REPOSITORY','').lower()=='raycsec/feather-performance' and
-                args.spm.resolve()==(P(os.environ['RUNNER_TEMP'])/'spm').resolve(),'unexpected CI origin or dependency location')
+                args.spm.resolve()==(P(os.environ['RUNNER_TEMP'])/'feather-p8-probe-spm').resolve(),'unexpected CI origin or dependency location')
     r={'source':sha,'fixture':'fresh-app-on-new-simulator','usesOwnerIdentity':False,'physicalDevice':False,
        'actualPhoneLockOrUnlockTested':False,'developerAuthorizationVerified':False,'defaultKeychainChanged':False,
        'systemInstallTested':False,'phases':{}}
     device=None;stage='host';code=1
     try:
         if sys.platform!='darwin':raise StageFailure('apple-simulator-required','system-unavailable')
+        if args.spm.resolve().name=='feather-p8-probe-spm':
+            sys.path.insert(0,str(ROOT/'Tests/SimulatorProbeInputs'))
+            from prepare import verify_consumer,Fail
+            try:verify_consumer(args.spm.resolve())
+            except Fail as error:raise StageFailure('pinned-input-'+str(error)) from None
         sdk=command('xcrun','--sdk','iphonesimulator','--show-sdk-version')
         require(sdk=='26.2','expected the CI simulator SDK')
         r['simulatorSDK']=sdk;bid='com.raysec.tests.keychain-'+str(uuid.uuid4())

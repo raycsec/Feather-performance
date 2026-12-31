@@ -1,0 +1,25 @@
+{
+  "checkout": "623c84da314e85363236507ca38a4bde65df21c3",
+  "pinnedFileCount": 146,
+  "sliceWorkingBytes": 11102665,
+  "binarySHA256": "035349f154952fac66c53783070e908f0ad473e1f3c96df6c8972ffc41e536f0",
+  "declaredPlatform": "iOS Simulator",
+  "declaredArchitectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "sourceBase": "cf3b83d9317997c6ff9022e936d52f7514f48118",
+  "host": "Linux x86_64; one anonymous fetch through existing HTTPS transport",
+  "fetchSeconds": 9.52,
+  "generatedBothProjectsAgainstSameSlice": true,
+  "independentFiletypes": [
+    6,
+    6
+  ],
+  "independentBuildPlatforms": [
+    7,
+    7
+  ],
+  "AppleSDKOrSimulatorRun": false,
+  "networkOrTimeGuarantee": false
+}

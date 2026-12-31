@@ -52,7 +52,7 @@ class Gate(unittest.TestCase):
             self.assertIn(bundle,pb); self.assertIn('SUPPORTED_PLATFORMS = iphonesimulator',pb)
             for forbidden in ('CODE_SIGN_ENTITLEMENTS','keychain-access-groups','DEVELOPMENT_TEAM','PROVISIONING_PROFILE'):
                 self.assertNotIn(forbidden,pb)
-            self.assertEqual((app/'Framework/OpenSSL.xcframework').resolve(),xc)
+            self.assertIn(str(xc/info['LibraryIdentifier']/info['LibraryPath']),pb); self.assertIn('FRAMEWORK_SEARCH_PATHS',pb)
             self.assertTrue((app/'Headers/openssl/cms.h').is_file())
     def test_limited_exact_keychain_queries_and_synthetic_run_origin(self):
         text=P(__file__).with_name('Probe.swift').read_text()

@@ -25,7 +25,7 @@ def configure(base,spm,bundle,source):
     headers=xc/specs[0]['LibraryIdentifier']/'OpenSSL.framework/Headers'
     if (headers/'openssl/cms.h').is_file(): headers=headers/'openssl'
     require((headers/'cms.h').is_file(),'pinned OpenSSL headers not found')
-    (base/'Framework').mkdir();(base/'Framework/OpenSSL.xcframework').symlink_to(xc,target_is_directory=True)
+    fw=xc/specs[0]['LibraryIdentifier']/'OpenSSL.framework'
     (base/'Headers').mkdir();(base/'Headers/openssl').symlink_to(headers,target_is_directory=True)
     (base/'Module').mkdir();csrc='SigningReviewKit/Sources/PublicSigningMetadata'
     (base/'Module/PublicSigningMetadata.h').write_bytes(git(ROOT,'show',source+':'+csrc+'/include/PublicSigningMetadata.h'))
@@ -48,7 +48,7 @@ def configure(base,spm,bundle,source):
         add('ref'+name,'isa = PBXFileReference; lastKnownFileType = '+('sourcecode.c.c' if name.endswith('.c') else 'sourcecode.swift')+'; path = '+quote('Source/'+name)+'; sourceTree = SOURCE_ROOT;')
         add('src'+name,'isa = PBXBuildFile; fileRef = '+ident('ref'+name)+';')
     add('product','isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IdentityProbe.app; sourceTree = BUILT_PRODUCTS_DIR;')
-    add('framework','isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Framework/OpenSSL.xcframework; sourceTree = SOURCE_ROOT;')
+    add('framework','isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = '+quote(fw)+'; sourceTree = "<absolute>";')
     add('fwlink','isa = PBXBuildFile; fileRef = '+ident('framework')+';')
     add('fwembed','isa = PBXBuildFile; fileRef = '+ident('framework')+'; settings = { ATTRIBUTES = (CodeSignOnCopy,RemoveHeadersOnCopy); };')
     add('group','isa = PBXGroup; children = '+seq(*['ref'+P(f).name for f in files],'framework','products')+'; sourceTree = "<group>";')
@@ -57,7 +57,7 @@ def configure(base,spm,bundle,source):
     add('frameworks','isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = '+seq('fwlink')+'; runOnlyForDeploymentPostprocessing = 0;')
     add('embed','isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 10; files = '+seq('fwembed')+'; name = "Embed Frameworks"; runOnlyForDeploymentPostprocessing = 0;')
     add('project-config','isa = XCBuildConfiguration; name = Release; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphonesimulator; SWIFT_VERSION = 5.0; };')
-    add('app-config','isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = IdentityProbe; PRODUCT_BUNDLE_IDENTIFIER = '+quote(bundle)+'; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; TARGETED_DEVICE_FAMILY = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); HEADER_SEARCH_PATHS = ("$(SRCROOT)/Module","$(SRCROOT)/Headers"); SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Module"; SUPPORTED_PLATFORMS = iphonesimulator; };')
+    add('app-config','isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = IdentityProbe; PRODUCT_BUNDLE_IDENTIFIER = '+quote(bundle)+'; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; TARGETED_DEVICE_FAMILY = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); FRAMEWORK_SEARCH_PATHS = ("$(inherited)", '+quote(fw.parent)+'); HEADER_SEARCH_PATHS = ("$(SRCROOT)/Module","$(SRCROOT)/Headers"); SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Module"; SUPPORTED_PLATFORMS = iphonesimulator; };')
     for level in ('project','app'):
         add(level+'-list','isa = XCConfigurationList; buildConfigurations = '+seq(level+'-config')+'; defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;')
     add('target','isa = PBXNativeTarget; buildConfigurationList = '+ident('app-list')+'; buildPhases = '+seq('sources','frameworks','embed')+'; buildRules = (); dependencies = (); name = IdentityProbe; productName = IdentityProbe; productReference = '+ident('product')+'; productType = "com.apple.product-type.application";')
