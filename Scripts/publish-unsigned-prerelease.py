@@ -151,8 +151,11 @@ def verify_assets(api, rid, values):
 def release_shape(row, rid, tag, sha, draft):
     require(type(rid) is int and rid > 0 and row["id"] == rid and row["tag_name"] == tag
             and row["prerelease"] is True and row["draft"] is draft, "release metadata mismatch")
-    # Older published releases can have a branch as target_commitish; do not adopt them.
-    require(row.get("target_commitish") == sha, "unexpected release target_commitish")
+    # GitHub documents target_commitish as unused if the tag already exists. A
+    # branch hint is not proof of (or a substitute for) the Git ref we verify.
+    hint = row.get("target_commitish", "")
+    if isinstance(hint, str) and re.fullmatch("[0-9a-f]{40}", hint):
+        require(hint == sha, "contradictory release commit hint")
 
 def publish(api, sha, run, files):
     tag = "feather-unsigned-" + sha[:12]

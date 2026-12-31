@@ -110,6 +110,13 @@ class TestPublish(unittest.TestCase):
             self.api.ref=sha
             with self.assertRaises(ValueError):pub.publish(self.api,SHA,23,files)
             self.assertFalse(self.api.writes)
+    def test_branch_hint_cannot_override_actual_tag(self):
+        self.make_input();files=self.files();pub.publish(self.api,SHA,23,files)
+        self.api.release["target_commitish"]="main";self.api.writes.clear()
+        self.assertEqual(pub.publish(self.api,SHA,23,files),(TAG,False))
+        self.api.ref="e"*40
+        with self.assertRaises(ValueError):pub.publish(self.api,SHA,23,files)
+        self.assertFalse(self.api.writes)
     def test_duplicate_wrong_published_asset_is_not_replaced(self):
         self.make_input();files=self.files();pub.publish(self.api,SHA,23,files)
         self.api.assets.append(self.api.assets[0]);self.api.writes.clear()
