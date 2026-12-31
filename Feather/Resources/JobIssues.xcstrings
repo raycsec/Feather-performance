@@ -16905,6 +16905,107 @@
           }
         }
       }
+    },
+    "The signer could not safely embed the reviewed provisioning profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على أداة التوقيع تضمين ملف تعريف التزويد الذي تمت مراجعته بصورة آمنة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisovací nástroj nemohl bezpečně vložit zkontrolovaný profil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierwerkzeug konnte das überprüfte Bereitstellungsprofil nicht sicher einbetten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signer could not safely embed the reviewed provisioning profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma no pudo integrar de forma segura el perfil de aprovisionamiento revisado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature n’a pas pu intégrer en toute sécurité le profil d’approvisionnement examiné."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil penyediaan yang sudah ditinjau tidak dapat disematkan dengan aman oleh alat penandatanganan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma non è riuscito a incorporare in modo sicuro il profilo di provisioning esaminato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名ツールが確認済みのプロビジョニングプロファイルを安全に埋め込めませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 검토한 프로비저닝 프로파일을 안전하게 포함하지 못했습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo įrankiui nepavyko saugiai įdėti peržiūrėto parengimo profilio."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie mogło bezpiecznie osadzić sprawdzonego profilu aprowizacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средству подписи не удалось безопасно встроить проверенный профиль подготовки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı incelenen hazırlama profilini güvenli biçimde gömemedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể nhúng an toàn hồ sơ cấp phép đã được xem xét."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名器无法安全地嵌入本次审核过的描述文件。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
