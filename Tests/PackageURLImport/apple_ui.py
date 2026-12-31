@@ -1,0 +1,99 @@
+"""Two independent public-asset tests through the real Release app on a new simulator.
+Same derived product as the P2 release UI build. No private input/credential and no signing."""
+import argparse,contextlib,hashlib,importlib.util,json,os,pathlib,plistlib,platform,re,sqlite3,subprocess,sys,tempfile,time,uuid
+from public_witness import ASSETS
+P=pathlib.Path;ROOT=P(__file__).resolve().parents[2];BID='com.raysec.IMUNavigator'
+TREE='6dae5ef30ec7d2bc007a3d2ad5dbc1f0cd09f405f00664ef5c04e67a62459938'
+METHODS={'store':'testP9ManualStoreAsset','ordinary':'testP9ManualOrdinaryAsset'}
+class StageError(Exception):pass
+def need(x,msg):
+ if not x:raise StageError(msg)
+def call(args,timeout=80,stage='host-tool'):
+ p=subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)
+ if p.returncode:
+  markers=re.findall(r'P9_URL_FAILURE ([a-zA-Z]+)',p.stdout+'\n'+p.stderr)
+  raise StageError(markers[-1] if markers else stage)
+ return p.stdout.strip()
+def p2module():
+ spec=importlib.util.spec_from_file_location('p2url',ROOT/'Tests/P2UI/gate.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+def tree_hash(path):
+ h=hashlib.sha256();files=[p for p in path.rglob('*') if p.is_file()]
+ need(not any(p.is_symlink() for p in path.rglob('*')),'unexpectedLinkInRestoredTree')
+ for f in sorted(files,key=lambda x:x.relative_to(path).as_posix().encode()):
+  name=f.relative_to(path).as_posix().encode();length=f.stat().st_size
+  with f.open('rb') as src:item=hashlib.file_digest(src,'sha256').digest()
+  h.update(len(name).to_bytes(4,'big')+name+length.to_bytes(8,'big')+item)
+ return len(files),h.hexdigest()
+def attest_db(support,size,sha,restored,binary):
+ record=support/'FeatherOriginalImportIndex-v1/records'/f'{sha}-{size}.json'
+ need(record.is_file() and not record.is_symlink() and record.stat().st_size<65536,'noOriginalReceipt')
+ j=json.loads(record.read_bytes());need(j.get('schema')==1 and j['original']=={'sha256':sha,'byteCount':size},'wrongSourceBytes')
+ rid=str(uuid.UUID(j['versionID']));seal=j['manifestSHA256'];need(re.fullmatch('[a-f0-9]{64}',seal),'invalidSeal')
+ need(hashlib.sha256(f'Feather-Original-IPA/v1\n{sha}\n{size}\n{rid}\n{seal}'.encode()).hexdigest()==j['checksum'],'receiptChecksum')
+ store=support/'FeatherBundleSnapshots-v1'
+ need((store/rid/'seal').read_bytes().hex()==seal,'wrongManifestSeal')
+ db=support/'Feather.sqlite';need(db.is_file() and not db.is_symlink(),'missingProductLibrary')
+ with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True,timeout=3)) as cn:
+  cn.execute('pragma query_only=on')
+  row=cn.execute('select count(*) from ZIMPORTED where lower(ZUUID)=? and ZIDENTIFIER=?',(rid,BID)).fetchone()[0]
+  total=cn.execute('select count(*) from ZIMPORTED where ZIDENTIFIER=?',(BID,)).fetchone()[0]
+  need(row==total==1,'wrongLibraryRows')
+ restored.mkdir();v=json.loads(call([binary,'verify',store,rid,'-'],90,'CAS-validation'))
+ need(v['error']==0 and v['seal']==seal,'invalidCAS')
+ v=json.loads(call([binary,'restore',store,rid,restored],90,'CAS-restore'));need(v['error']==0,'couldNotRestore')
+ app=restored/'IMUNavigator.app';need(app.is_dir() and plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']==BID,'wrongRestoredApp')
+ count,digest=tree_hash(app);need(count==31 and digest==TREE,'restoredBytesDifferFromOfficialIPA')
+ return dict(stableDatabaseRow=True,verifiedOriginalBytes=size,verifiedOriginalSHA256=sha,restoredFiles=count,restoredTreeSHA256=digest)
+def xc(bundle,name):
+ def read(x):return json.loads(call(['xcrun','xcresulttool','get','test-results',x,'--path',bundle],70,'xcresult-report'))
+ s=read('summary');need(s['failedTests']==0 and s['passedTests']==1 and s['skippedTests']==0,'wrongXCTestCounts')
+ def walk(nodes):
+  for n in nodes:
+   if n.get('nodeType')=='Test Case':yield n
+   else:yield from walk(n.get('children',[]))
+ cases=list(walk(read('tests')['testNodes']));need(len(cases)==1 and name in str(cases[0].get('nodeIdentifier',cases[0].get('name'))) and str(cases[0]['result']).lower()=='passed','wrongXCTestMethod')
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--derived',required=True,type=P);ap.add_argument('--result',required=True,type=P);a=ap.parse_args()
+ out=a.result.resolve();dd=a.derived.resolve()
+ need(platform.system()=='Darwin' and platform.machine()=='x86_64' and os.getenv('RUNNER_ARCH')=='X64','requiresStandardIntelSimulator')
+ need(dd==(P(os.environ['RUNNER_TEMP'])/'feather-p2-ui/derived').resolve() and out.parent.is_dir() and not out.exists() and not out.is_relative_to(ROOT),'freshExternalResultsRequired')
+ p2=p2module();deviceArtifact=p2.ci_input();src=call(['git','-C',ROOT,'rev-parse','HEAD']);need(src==os.getenv('GITHUB_SHA'),'sourceSHA')
+ specs=list((dd/'Build/Products').glob('*.xctestrun'));need(len(specs)==1,'wrongXCTestBundle')
+ report={'source':src,'run':os.getenv('GITHUB_RUN_ID'),'configuration':'actual Release iOS simulator UI','deviceArtifact':deviceArtifact,'cases':{},'network':'official public HTTPS asset URL typed into Library; no credentials, ATS override or injected download','physicalIOS':False,'installationOrSigningExercised':False}
+ device=None
+ try:
+  with tempfile.TemporaryDirectory(prefix='feather-p9-url-') as tmp:
+   t=P(tmp);binary=t/'snapshot'
+   call(['xcrun','--sdk','macosx','clang','-std=gnu11','-O1','-IFeather/Backend/Snapshots','Tests/PackageURLImport/cas-stage.c','Feather/Backend/Snapshots/FeatherSnapshot.c','-lz','-o',binary],120,'native-CAS-auditor')
+   device=call(['xcrun','simctl','create','Feather-P9-URL-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2'])
+   need(re.fullmatch('[a-fA-F0-9-]{36}',device),'unexpectedSimulator')
+   call(['xcrun','simctl','boot',device],150,'boot');call(['xcrun','simctl','bootstatus',device,'-b'],520,'bootstatus')
+   app=dd/'Build/Products/Release-iphonesimulator/Feather.app'
+   need(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']=='com.raysec.feather','wrongProduct')
+   for tag,file,size,sha in ASSETS:
+    case={'result':'failed'}
+    try:
+     if tag=='store':
+      # Only our own disposable simulator. The same bundleID in both archives
+      # must NOT allow the second test to pass from a stale first-case row.
+      call(['xcrun','simctl','uninstall',device,'com.raysec.feather'],55,'resetOurFixtureApp')
+     call(['xcrun','simctl','install',device,app],100,'installSimulatorProduct')
+     b=t/(tag+'.xcresult');name=METHODS[tag]
+     call(['xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+device,
+           '-only-testing:FeatherSmoke/FeatherSmoke/'+name,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
+           '-maximum-test-execution-time-allowance','250','-resultBundlePath',b],330,'release-ui-execution')
+     xc(b,name)
+     root=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'])),device)
+     case.update(attest_db(root/'Library/Application Support',size,sha,t/(tag+'-restored'),binary));case['result']='passed'
+    except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,sqlite3.Error) as e:
+     case['stage']=str(e) if isinstance(e,StageError) else type(e).__name__
+    report['cases'][tag]=case;print('P9 actual URL import',tag,case['result'],case.get('stage','verified'),flush=True)
+ except (StageError,subprocess.TimeoutExpired,OSError,ValueError) as e:
+  report['infrastructure']=str(e) if isinstance(e,StageError) else type(e).__name__
+ finally:
+  if device and re.fullmatch('[a-fA-F0-9-]{36}',device):
+   subprocess.run(['xcrun','simctl','shutdown',device],capture_output=True,timeout=55)
+   subprocess.run(['xcrun','simctl','delete',device],check=True,capture_output=True,timeout=55)
+  with out.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+ need(all(report['cases'].get(tag,{}).get('result')=='passed' for tag in METHODS),'oneOrMoreURLCasesNotVerified')
+if __name__=='__main__':main()

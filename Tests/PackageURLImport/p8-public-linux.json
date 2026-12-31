@@ -1,0 +1,101 @@
+{
+  "scope": "Foundation URLSession actual public HTTP plus production durable Inbox and native CAS/extractor. No Apple daemon, UIKit, Core Data save or device install claimed by this test.",
+  "mode": "p8-baseline",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cases": [
+    {
+      "case": "ordinary",
+      "origin": "public-URLSession-to-inbox",
+      "expectedSHA256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "network": {
+        "actualBytes": 25397096,
+        "finalHost": "release-assets.githubusercontent.com",
+        "generation": 0,
+        "hasPublication": true,
+        "mime": "application/octet-stream",
+        "receiptBytes": 25397096,
+        "redirects": [
+          302
+        ],
+        "reportedBytes": 25397096,
+        "sameJob": true,
+        "status": 200
+      },
+      "route": {
+        "directResult": 15,
+        "originalBytesFingerprinted": 25397096,
+        "compatibilityExtractedBytes": 36872167,
+        "verifiedRestoredFiles": 31,
+        "bundleID": "com.raysec.IMUNavigator",
+        "seal": "cdc7d2fac3a0521318b36c19f3cba76ec943cb67df4f33da322d68d438dc07fd"
+      }
+    },
+    {
+      "case": "ordinary",
+      "origin": "original-file",
+      "expectedSHA256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "network": null,
+      "route": {
+        "directResult": 15,
+        "originalBytesFingerprinted": 25397096,
+        "compatibilityExtractedBytes": 36872167,
+        "verifiedRestoredFiles": 31,
+        "bundleID": "com.raysec.IMUNavigator",
+        "seal": "317bddaa6163687f23f683a1ed9920e19a01af7c648ab7758212b8898e742ade"
+      }
+    },
+    {
+      "case": "store",
+      "origin": "public-URLSession-to-inbox",
+      "expectedSHA256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "network": {
+        "actualBytes": 36883655,
+        "finalHost": "release-assets.githubusercontent.com",
+        "generation": 0,
+        "hasPublication": true,
+        "mime": "application/octet-stream",
+        "receiptBytes": 36883655,
+        "redirects": [
+          302
+        ],
+        "reportedBytes": 36883655,
+        "sameJob": true,
+        "status": 200
+      },
+      "route": {
+        "directResult": 1,
+        "originalBytesFingerprinted": 36883655
+      }
+    },
+    {
+      "case": "store",
+      "origin": "original-file",
+      "expectedSHA256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "network": null,
+      "route": {
+        "directResult": 1,
+        "originalBytesFingerprinted": 36883655
+      }
+    },
+    {
+      "case": "release-page",
+      "network": {
+        "copyError": 0,
+        "finalHost": "github.com",
+        "inboxError": "invalid",
+        "mime": "text/html",
+        "redirects": [],
+        "responseBytes": -1,
+        "sameFilesystem": true,
+        "status": 200,
+        "taskBytes": 147761,
+        "temporaryFileLinks": 1,
+        "temporaryFileSize": 147761
+      },
+      "accepted": false
+    }
+  ],
+  "sourceP8": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "observationUTC": "2026-12-31T15:37:00Z",
+  "sourceDescription": "Native reader/sink/source tree and DownloadInbox at P8; HTTP asset selection also passed the proposed strict manual-address parser. No private URLs, token, authentication, or personal identity used."
+}

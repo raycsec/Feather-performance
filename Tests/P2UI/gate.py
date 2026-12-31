@@ -73,6 +73,7 @@ def project(target):
     with merged.open('xb') as f:
         f.write((ROOT / 'Tests/NativePicker/FeatherSmoke.swift').read_bytes())
         f.write(b'\n' + (HERE / 'P2Case.swift').read_bytes())
+        f.write(b'\n' + (ROOT / 'Tests/PackageURLImport/ReleaseCase.swift').read_bytes())
     refs[0]['path'] = str(merged.relative_to(ROOT))
     pbx.write_bytes(plistlib.dumps(data))
     path = target / 'xcshareddata/xcschemes/FeatherSmoke.xcscheme'

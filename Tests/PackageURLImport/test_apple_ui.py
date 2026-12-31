@@ -1,0 +1,43 @@
+import contextlib,hashlib,importlib.util,json,pathlib,sqlite3,sys,tempfile,unittest,uuid
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+import apple_ui as ui
+
+class Checks(unittest.TestCase):
+ def test_method_cannot_be_substituted(self):
+  original=ui.call
+  for passed,failed,skipped,name,ok in [(1,0,0,'testP9ManualOrdinaryAsset',True),(1,0,0,'testP9ManualStoreAsset',False),(0,0,1,'testP9ManualOrdinaryAsset',False),(1,1,0,'testP9ManualOrdinaryAsset',False)]:
+   with self.subTest(passed=passed,skipped=skipped,name=name):
+    def fake(args,*_):
+     return json.dumps({'passedTests':passed,'failedTests':failed,'skippedTests':skipped} if 'summary' in args else {'testNodes':[{'nodeType':'Test Case','nodeIdentifier':name,'result':'Passed'}]})
+    try:
+     ui.call=fake
+     if ok:ui.xc('none','testP9ManualOrdinaryAsset')
+     else:
+      with self.assertRaises(ui.StageError):ui.xc('none','testP9ManualOrdinaryAsset')
+    finally:ui.call=original
+ def test_restored_tree_checks_contents_names_and_links(self):
+  with tempfile.TemporaryDirectory() as t:
+   r=pathlib.Path(t);(r/'a').write_bytes(b'hi');i=ui.tree_hash(r)
+   (r/'a').rename(r/'b');self.assertNotEqual(i,ui.tree_hash(r));(r/'b').rename(r/'a')
+   (r/'a').write_bytes(b'ho');self.assertNotEqual(i,ui.tree_hash(r))
+   (r/'link').symlink_to(r/'a')
+   with self.assertRaises(ui.StageError):ui.tree_hash(r)
+ def test_missing_receipt_and_mismatched_committed_row_do_not_pass(self):
+  with tempfile.TemporaryDirectory() as t:
+   r=pathlib.Path(t);sha='a'*64;seal='b'*64;size=23;uid=str(uuid.uuid4())
+   with self.assertRaisesRegex(ui.StageError,'noOriginalReceipt'):ui.attest_db(r,size,sha,r/'out','unused')
+   records=r/'FeatherOriginalImportIndex-v1/records';records.mkdir(parents=True);f=records/(sha+'-23.json')
+   base={'schema':1,'original':{'sha256':sha,'byteCount':size},'manifestSHA256':seal,'versionID':uid,'checksum':'x'};f.write_text(json.dumps(base))
+   with self.assertRaisesRegex(ui.StageError,'receiptChecksum'):ui.attest_db(r,size,sha,r/'out','unused')
+   base['checksum']=hashlib.sha256(f'Feather-Original-IPA/v1\n{sha}\n{size}\n{uid}\n{seal}'.encode()).hexdigest();f.write_text(json.dumps(base))
+   v=r/'FeatherBundleSnapshots-v1'/uid;v.mkdir(parents=True);(v/'seal').write_bytes(bytes.fromhex(seal))
+   with contextlib.closing(sqlite3.connect(r/'Feather.sqlite')) as cn:
+    cn.execute('create table ZIMPORTED(ZUUID text,ZIDENTIFIER text)')
+    cn.execute('insert into ZIMPORTED values(?,?)',(uid,'wrong.bundle'));cn.commit()
+   with self.assertRaisesRegex(ui.StageError,'wrongLibraryRows'):ui.attest_db(r,size,sha,r/'out','unused')
+ def test_fixed_public_addresses_only(self):
+  self.assertEqual(set(ui.METHODS),{'ordinary','store'})
+  self.assertEqual(len(ui.TREE),64)
+  for _,f,size,h in ui.ASSETS:self.assertRegex(f,r'^IMUNavigator_\w+\.ipa$');self.assertGreater(size,1<<20);self.assertEqual(len(h),64)
+
+if __name__=='__main__':unittest.main()
