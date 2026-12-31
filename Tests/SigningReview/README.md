@@ -42,3 +42,5 @@ The constrained-lane async regression holds two real consent continuations open,
 生产的受限元数据读取不再混用 URL 缓存属性及后来重开的文件。每次以只读、非阻塞且末级不跟随符号链接的 fd 打开，在这个 fd 上取得大小、精确读取，核对前后设备/节点、类型/模式、所有者、链接数、大小及纳秒级修改/变更时间；末尾以不跟随末级链接的元数据查询确认原名仍指同代，不从第二条路径重读数据。Mach-O 命令表的有界读取采用同一代次检查。调用方仍须负责可信的父目录及授权；返回的一次读取不构成未来授权，原有证书和整份 CMS 绑定、真正原生签名前复核均保留。
 
 `Tests/SigningReview/run.sh` 保留真实 Apple SDK 链接和原有全部签前断言。新增同一 URL 预热后长/等/短字节替换、只读旧 inode、保留旧 fd 时同名替换、截短、空、超限、目录、链接、FIFO；XML 与二进制 plist 的编码、首次重映射、重读和第二次同 URL 无操作分别写入**只含自有夹具阶段**的标准错误流，异常仅带数值和白名单内的域。把这一完整 Apple 短套件前移至依赖解析和 Release 编译之前，同一运行不重复执行；早失败时不启动昂贵的后续步骤。Linux/Swift 6.0.3 已通过，不替代同一候选真实 macOS/iPhoneOS 运行。
+
+Linux 公共 runner 的[只读对照失败记录](../../Docs/build-evidence/8699490-portable-fixture.json)已保留。只读旧 inode、替换后 0444/0600 两种合成状态分别验证；截短、空文件、链接、FIFO 都使用独立自有文件，不改变任何实际签名输入的权限。
