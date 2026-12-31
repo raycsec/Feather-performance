@@ -230,6 +230,23 @@ class Snapshots(unittest.TestCase):
             with self.assertRaises(OSError): self.runop(op,self.v,dest)
         self.assertFalse(list(self.out.iterdir()))
         with self.assertRaises(OSError): self.capture(v=new())
+    def test_repeated_input_raw_match_does_not_hide_changed_canonical(self):
+        # Three equal blocks exercise same-transaction verified-buffer reuse.
+        # Inject a trusted fixture fault only AFTER the second block supplied
+        # a verified buffer: a current inode mismatch must reject publication.
+        data=os.urandom(BLOCK);(self.app/'Repeat').write_bytes(data*3)
+        d=hashlib.sha256(data).hexdigest();obj=self.db/'objects'/f'{int(d[0],16):02x}'/d
+        touched=[]
+        def alter(_,done,total):
+            if done!=2*BLOCK or touched:return
+            touched.append(1);stamp=obj.stat().st_mtime_ns;obj.chmod(0o600)
+            with obj.open('r+b') as f:f.seek(BLOCK-1);f.write(bytes([data[-1]^1]))
+            os.utime(obj,ns=(stamp,stamp));obj.chmod(0o400)
+        with self.assertRaises(OSError):self.runop(CAPTURE,self.v,self.app,progress=PROGRESS(alter))
+        self.assertEqual(touched,[1])
+        self.assertFalse((self.db/self.v).exists())
+        self.assertFalse((self.db/'.stage').exists())
+
     def test_manifest_corruption_and_missing_reference_block_gc(self):
         (self.app/'orig').write_bytes(b'content')
         self.capture(); (self.db/self.v/'seal').chmod(0o600); (self.db/self.v/'seal').write_bytes(b'X'*32)
