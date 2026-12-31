@@ -1,0 +1,11 @@
+{
+  "source": "86994905e8c4607ae8e9f0f59162b7f34ce61fd3",
+  "run": 52965957081,
+  "job": 163989968355,
+  "step": "Verify public certificate metadata using disposable generated identities",
+  "failure": "FreshFileFixtures.swift:42 failed truncate(url.path,5) precondition in the fixture after retaining a read-only original",
+  "productionReadValidationFailed": false,
+  "appleJobExecuted": false,
+  "releaseArtifact": false,
+  "scope": "The original Linux run did not include errno. Do not infer Apple Foundation or a user profile result."
+}
