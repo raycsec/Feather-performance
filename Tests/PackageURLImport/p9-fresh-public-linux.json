@@ -1,0 +1,53 @@
+[
+  {
+    "asset": "ordinary",
+    "bytes": 25397096,
+    "sha256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+    "network": {
+      "redirects": [
+        302
+      ],
+      "status": 200,
+      "finalHost": "release-assets.githubusercontent.com",
+      "actualBytes": 25397096,
+      "receiptBytes": 25397096,
+      "hasPublication": true,
+      "sameJob": true
+    },
+    "native": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 25397096,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "3a0044a6c35bbb90cf5f9c8959600e90b6588b9f8ad4c128826e5134d8fda501"
+    }
+  },
+  {
+    "asset": "store",
+    "bytes": 36883655,
+    "sha256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+    "network": {
+      "actualBytes": 36883655,
+      "finalHost": "release-assets.githubusercontent.com",
+      "generation": 0,
+      "hasPublication": true,
+      "mime": "application/octet-stream",
+      "receiptBytes": 36883655,
+      "redirects": [
+        302
+      ],
+      "reportedBytes": 36883655,
+      "sameJob": true,
+      "status": 200
+    },
+    "native": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 36883655,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "4a7c1acbf3c3c6ec579446e979cc4f03a8533e88823f3f989bf1b10fb4732887"
+    }
+  }
+]

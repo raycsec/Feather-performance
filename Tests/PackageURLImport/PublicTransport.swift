@@ -7,7 +7,7 @@ import FoundationNetworking
 // response bodies, and names outside these three public cases do not enter the report.
 final class TransportProbe: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
     let output: URL
-    let done=DispatchSemaphore(value:0)
+    let done=DispatchSemaphore(value:0), ended=DispatchSemaphore(value:0)
     var result:[String:Any]=[:], redirects:[Int]=[]
     init(output: URL) { self.output=output }
     func urlSession(_ session: URLSession,task:URLSessionTask,willPerformHTTPRedirection response:HTTPURLResponse,
@@ -49,6 +49,7 @@ final class TransportProbe: NSObject, URLSessionDownloadDelegate, @unchecked Sen
     func urlSession(_ session:URLSession,task:URLSessionTask,didCompleteWithError error:Error?) {
         if let error { result["errorCode"]=(error as NSError).code};done.signal()
     }
+    func urlSession(_ session:URLSession,didBecomeInvalidWithError error:Error?) { ended.signal() }
 }
 @main enum PublicTransport {
     static func tryWithoutError(_ raw:String) -> URL? { try? PackageDownloadAddress.manual(raw) }
@@ -66,8 +67,11 @@ final class TransportProbe: NSObject, URLSessionDownloadDelegate, @unchecked Sen
         c.urlCache=nil;c.httpCookieStorage=nil;c.urlCredentialStorage=nil;c.timeoutIntervalForRequest=30;c.timeoutIntervalForResource=100
         let s=URLSession(configuration:c,delegate:d,delegateQueue:nil)
         s.downloadTask(with:url).resume()
-        guard d.done.wait(timeout:.now()+120) == .success else {s.invalidateAndCancel();exit(3)}
-        defer{s.finishTasksAndInvalidate()}
+        guard d.done.wait(timeout:.now()+120) == .success else {s.invalidateAndCancel();_ = d.ended.wait(timeout:.now()+5);exit(3)}
+        // Wait for final delegate teardown too: Linux FoundationNetworking's
+        // libcurl multi-handle finishes asynchronously after the last download.
+        s.finishTasksAndInvalidate()
+        guard d.ended.wait(timeout:.now()+8) == .success else {exit(4)}
         print(String(decoding:try JSONSerialization.data(withJSONObject:d.result,options:[.sortedKeys]),as:UTF8.self))
     }
 }

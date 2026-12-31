@@ -32,3 +32,5 @@ python3 -B Tests/PackageURLImport/public_witness.py --tools /new/work/tools --re
 ### P9 窄修验证
 
 以 `84968c8` 的 ZIP 兼容修复及 `2bb8810` 的原生证据修复重编实际 native 实现，把上面**已实际下载且校验通过的两份响应体**和两份 SHA 相同的本地原件重新输入：[逐项记录](p9-verified-public-bytes.json)。两包各两种来源均走经校验的 15→兼容解包，CAS 保存/验证/还原后，31 个文件全量逐字节 SHA 比对通过。此对照没有改变任何 IMU/Feather 实物，没有替代正式 iOS Release 的资料库界面与持久化验收。
+
+在同一 P9 原生候选上还重新发起了两次独立公开 HTTPS 请求，各自从真实 URLSession 回调产生一张可领取的完整收件，再逐一做相同的 CAS / 还原校验。[两份新收件和逐字节还原结果](p9-fresh-public-linux.json)均为 302→200、与官方 SHA/长度一致、31/31 文件一致。先前一次独立的合成宿主探针无结构化输出；没有把那次算为通过。为避免命令行 FoundationNetworking 的异步 libcurl 退出竞态，采集器显式等待 URLSession 完成失效回调；此为测试宿主生命周期，不是 iOS 产品权限或传输策略修改。
