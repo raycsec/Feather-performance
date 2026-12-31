@@ -1,0 +1,161 @@
+{
+  "revisions": {
+    "baseline": {
+      "commit": "a1a39c91d3c1cdab62b77b057fde8631ee8e72d1",
+      "binary_sha256": "c9754c4332acdbfb0c4ab5c790b230c6a0c5228f26d70b6ce892555c903f2ef0"
+    },
+    "candidate": {
+      "commit": "6d5cdcddbbff53adab7d402dab1179683ae619e8",
+      "binary_sha256": "e04df03811dbca9f6c9f2f6ac9dee4335681e1054e09a2a47c59dd5540abfd87"
+    }
+  },
+  "fixture": "128 identical dense pseudorandom 1-MiB blocks, regular readonly source",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_file_bytes": 134217728,
+  "source_file_allocated": 134217728,
+  "source_sha256": "f8afad0e77610a3e268053e74ee0a4c0193746ff4687c132dfd545462e03dc1c",
+  "thread": "single native writer; validation, full restore and independent SHA outside timers",
+  "pairs": 8,
+  "rounds": [
+    {
+      "pair": 1,
+      "arm": "baseline",
+      "wall_s": 0.25814154500039876,
+      "cpu_s": 0.23103374899999995,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 1,
+      "arm": "candidate",
+      "wall_s": 0.15279139199992642,
+      "cpu_s": 0.14469868399999997,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 2,
+      "arm": "candidate",
+      "wall_s": 0.10462295199977234,
+      "cpu_s": 0.0967906329999999,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 2,
+      "arm": "baseline",
+      "wall_s": 0.17017000500072754,
+      "cpu_s": 0.16442519900000008,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 3,
+      "arm": "baseline",
+      "wall_s": 0.20148684400010097,
+      "cpu_s": 0.19624706099999978,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 3,
+      "arm": "candidate",
+      "wall_s": 0.10378655400018033,
+      "cpu_s": 0.0990954180000001,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 4,
+      "arm": "candidate",
+      "wall_s": 0.10365323600035481,
+      "cpu_s": 0.09801232799999982,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 4,
+      "arm": "baseline",
+      "wall_s": 0.1930351659993903,
+      "cpu_s": 0.17932020199999998,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 5,
+      "arm": "baseline",
+      "wall_s": 0.24198240599980636,
+      "cpu_s": 0.23587483799999953,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 5,
+      "arm": "candidate",
+      "wall_s": 0.1426904870004364,
+      "cpu_s": 0.12364112599999988,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 6,
+      "arm": "candidate",
+      "wall_s": 0.11089597099999082,
+      "cpu_s": 0.10525629100000078,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 6,
+      "arm": "baseline",
+      "wall_s": 0.1704933399996662,
+      "cpu_s": 0.16500964699999976,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 7,
+      "arm": "baseline",
+      "wall_s": 0.17813471900080913,
+      "cpu_s": 0.17215256799999956,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 7,
+      "arm": "candidate",
+      "wall_s": 0.09899420800047665,
+      "cpu_s": 0.09372945899999952,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 8,
+      "arm": "candidate",
+      "wall_s": 0.15529931199944258,
+      "cpu_s": 0.14285464899999933,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    },
+    {
+      "pair": 8,
+      "arm": "baseline",
+      "wall_s": 0.18647285400038527,
+      "cpu_s": 0.1737315559999999,
+      "new_stored_bytes": 1048576,
+      "logical_bytes": 134217728
+    }
+  ],
+  "median": {
+    "baseline": {
+      "wall_s": 0.18975400999988778,
+      "cpu_s": 0.17652587899999994,
+      "new_stored_bytes": 1048576.0
+    },
+    "candidate": {
+      "wall_s": 0.10775946149988158,
+      "cpu_s": 0.10217585450000044,
+      "new_stored_bytes": 1048576.0
+    }
+  }
+}

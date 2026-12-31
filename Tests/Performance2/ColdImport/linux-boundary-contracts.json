@@ -1,0 +1,46 @@
+{
+  "candidate": "6d5cdcddbbff53adab7d402dab1179683ae619e8",
+  "scope": "Linux synthetic stream with actual bytes verified; runtimes are functional observations, not paired performance measurements or phone tests",
+  "records": [
+    {
+      "direct_primary": "Test.app",
+      "synthetic_origin_sha256": "977b64bb76e582bcf08c221c881dd10656f208d9a3e9dc0b4bed023270cad711",
+      "restored_and_verified_entries": 20,
+      "index_bytes": 904,
+      "logical_file_bytes": 500413,
+      "wide_archive_logical": 34359742438,
+      "wide_archive_physical": 4096,
+      "stable_content": true,
+      "expected_errors_and_fallbacks": true
+    },
+    {
+      "fixture": "full_30GiB_logical_stored_zero_member_direct_ingest_no_materialization",
+      "logical_member_bytes": 32212254723,
+      "zip_logical_bytes": 32212255490,
+      "zip_allocated_bytes": 8192,
+      "actual_free_at_start": 18646036480,
+      "minimum_remaining_free": 18109165568,
+      "source_central_offset": 32212255221,
+      "cas_incremental_allocated_bytes": 3850240,
+      "verified_all_regular_bytes": 32212255082,
+      "index_bytes": 157,
+      "capture_seconds": 38.805,
+      "full_cas_validation_seconds": 21.322,
+      "seal": "a9048e946f2dc1b132686ab887aadebc41747bf46678b88b4625430d269e4bbb"
+    },
+    {
+      "checkpoint": "actual SIGKILL, fresh process & UUID; immutable CAS restored/verified",
+      "archive_bytes_rehashed": 9444236,
+      "inflated_on_retry": 1520057,
+      "resumed_member_bytes_verified_from_CAS": 9437184,
+      "total_payload_bytes": 10957241,
+      "cancel_during_resume_verified_bytes": 3145728,
+      "explicit_cancel_removes_checkpoint": true,
+      "damaged_local_block_rejected": true,
+      "partial_member_reinflated": true,
+      "same_size_alternate_envelope_reinflated": true,
+      "no_whole_source_fingerprint_no_skip": true,
+      "member_sha256": "3b946aeba889cb4caee1319b9241dfbe22bc3007b656bbc87435ee38ab57554f"
+    }
+  ]
+}
