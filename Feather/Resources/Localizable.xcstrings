@@ -33,6 +33,18 @@
             "state" : "translated",
             "value" : "라이브러리 버전을 사용할 수 없거나 기록이 일치하지 않습니다. 원본 패키지를 다시 가져오세요."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bibliotheksversion ist nicht verfügbar oder inkonsistent. Importiere das Originalpaket erneut."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار المكتبة غير متاح أو أن بياناته غير متسقة. أعد استيراد الحزمة الأصلية."
+          }
         }
       }
     },
@@ -67,6 +79,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "패키지의 Payload에는 읽을 수 있는 앱이 정확히 하나 있어야 합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payload muss genau eine lesbare App enthalten."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب أن يحتوي مجلد Payload في الحزمة على تطبيق واحد فقط قابل للقراءة."
           }
         }
       }
@@ -103,6 +127,18 @@
             "state" : "translated",
             "value" : "패키지 내용"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketinhalt"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محتويات الحزمة"
+          }
         }
       }
     },
@@ -137,6 +173,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "압축을 푼 공유 객체"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeinsam genutzte entpackte Objekte"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكائنات المشتركة المفكوكة"
           }
         }
       }
@@ -173,6 +221,18 @@
             "state" : "translated",
             "value" : "IPA를 만들려면 내보내기를 사용하세요. 라이브러리는 패키지 아카이브의 복사본을 별도로 보관하지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über „Exportieren“ erstellst du eine IPA-Datei. Die Bibliothek behält kein zweites Paketarchiv."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم «تصدير» لإنشاء ملف IPA. لا تحتفظ المكتبة بنسخة إضافية من أرشيف الحزمة."
+          }
         }
       }
     },
@@ -207,6 +267,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finder에서 열기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder öffnen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح في فايندر"
           }
         }
       }
@@ -243,6 +315,18 @@
             "state" : "translated",
             "value" : "이전"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السابق"
+          }
         }
       }
     },
@@ -277,6 +361,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "페이지"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفحة"
           }
         }
       }
@@ -313,6 +409,18 @@
             "state" : "translated",
             "value" : "다음"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
         }
       }
     },
@@ -347,6 +455,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 이름과 크기를 한 페이지씩 읽습니다. 페이로드의 실제 내용은 요청할 때만 엽니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest eine Seite mit Dateinamen und Größen. Nutzdaten werden nur auf Anforderung geöffnet."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُقرأ أسماء الملفات وأحجامها صفحةً بصفحة. ولا يُفتح محتوى الملفات إلا عند الطلب."
           }
         }
       }
@@ -383,6 +503,18 @@
             "state" : "translated",
             "value" : "바이트 수"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البايتات"
+          }
         }
       }
     },
@@ -417,6 +549,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모드"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateimodus"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النمط"
           }
         }
       }
@@ -453,6 +597,18 @@
             "state" : "translated",
             "value" : "수정 일시"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاريخ التعديل"
+          }
         }
       }
     },
@@ -487,6 +643,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "링크 대상"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verknüpfungsziel"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وجهة الرابط"
           }
         }
       }
@@ -523,6 +691,18 @@
             "state" : "translated",
             "value" : "작은 파일 검증 및 확인"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleine Datei prüfen und ansehen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحقق من الملف الصغير وفحصه"
+          }
         }
       }
     },
@@ -557,6 +737,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 파일만 읽고 검증합니다. 링크를 따라가거나 번들 안의 코드를 실행하지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest und prüft nur diese Datei. Verknüpfungen wird nicht gefolgt und Paketcode wird nicht ausgeführt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُقرأ هذا الملف وحده ويُتحقق منه، من دون تتبّع الروابط أو تشغيل أي كود في الحزمة."
           }
         }
       }
@@ -593,6 +785,18 @@
             "state" : "translated",
             "value" : "항목 세부사항"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objektdetails"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفاصيل العنصر"
+          }
         }
       }
     },
@@ -628,6 +832,18 @@
             "state" : "translated",
             "value" : "설치 계속하기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation fortsetzen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة التثبيت"
+          }
         }
       }
     },
@@ -662,6 +878,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가져오지 못했습니다. 기기의 잠금을 해제하고 선택한 인증서, 프로파일 및 암호를 확인하세요."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import fehlgeschlagen. Entsperre das Gerät und prüfe das gewählte Zertifikat, Profil und Passwort."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر الاستيراد. افتح قفل الجهاز وتحقق من الشهادة وملف التعريف وكلمة السر التي حددتها."
           }
         }
       }
@@ -793,6 +1021,18 @@
             "state" : "translated",
             "value" : "일부 이전 자격 증명을 옮기지 못했습니다. 기기의 잠금을 해제하고 Feather를 다시 여세요. 충돌하는 원본은 덮어쓰지 않고 보존합니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige ältere Zugangsdaten konnten nicht verschoben werden. Entsperre das Gerät und öffne Feather erneut. Bei Konflikten bleiben die Originale erhalten und werden nicht überschrieben."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر نقل بعض بيانات الاعتماد القديمة. افتح قفل الجهاز وأعد فتح Feather. تُحفظ الأصول المتعارضة ولا تُستبدل."
+          }
         }
       }
     },
@@ -827,6 +1067,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "라이브러리 문서는 파일 앱에서 열 수 있습니다. 가져온 자격 증명은 이 기기의 비공개 영역에 저장됩니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotheksdokumente sind in „Dateien“ verfügbar. Importierte Zugangsdaten werden auf diesem Gerät privat gespeichert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستندات المكتبة متاحة في تطبيق «الملفات». وتُحفظ بيانات الاعتماد المستوردة في مساحة خاصة على هذا الجهاز."
           }
         }
       }
@@ -863,6 +1115,18 @@
             "state" : "translated",
             "value" : "%@바이트를 검증했습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Byte geprüft."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التحقق من %@ بايت."
+          }
         }
       }
     },
@@ -897,6 +1161,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "객체 풀 할당량 감소분(측정값)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beobachteter Rückgang der Speicherbelegung des Objektpools"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانخفاض المقاس في المساحة المخصصة لمجمّع الكائنات"
           }
         }
       }
@@ -933,6 +1209,18 @@
             "state" : "translated",
             "value" : "중단된 가져오기의 체크포인트"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfpunkt des unterbrochenen Imports"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقطة استئناف الاستيراد المنقطع"
+          }
         }
       }
     },
@@ -967,6 +1255,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "재시도용 체크포인트 검토"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfpunkt für erneuten Versuch ansehen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة نقطة الاستئناف لإعادة المحاولة"
           }
         }
       }
@@ -1003,6 +1303,18 @@
             "state" : "translated",
             "value" : "체크포인트가 포함하는 논리적 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logischer Umfang des Prüfpunkts"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي الذي تغطيه نقطة الاستئناف"
+          }
         }
       }
     },
@@ -1037,6 +1349,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 체크포인트 하나에 검증된 항목 데이터를 보관해 같은 원본으로 재시도할 때 사용할 수 있습니다. 참조가 있다고 해서 페이로드 사본이 하나 더 생기는 것은 아닙니다. 유지 관리 시 체크포인트가 24시간을 넘겼거나 디스크 공간이 부족하면 자동으로 만료됩니다. 체크포인트를 버려도 라이브러리 버전은 삭제되지 않으며, 디스크 블록이 하나도 반환되지 않을 수 있습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein privater Prüfpunkt kann geprüfte Eintragsdaten für einen weiteren Versuch mit derselben Originaldatei aufbewahren. Verweise sind keine weitere Kopie der Nutzdaten. Bei der Wartung verfällt ein Prüfpunkt, wenn er älter als 24 Stunden oder der Speicherplatz knapp ist. Sein Verwerfen entfernt keine Bibliotheksversion und gibt eventuell keine Speicherblöcke frei."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لنقطة استئناف خاصة واحدة الاحتفاظ بالبيانات المتحقق منها من عناصر الحزمة لإعادة المحاولة باستخدام الأصل نفسه. ولا تشكل المراجع نسخة إضافية من المحتوى. أثناء الصيانة تنتهي صلاحية النقطة تلقائيًا إذا تجاوز عمرها 24 ساعة أو انخفضت مساحة القرص المتاحة. التخلص منها لا يحذف أي إصدار من المكتبة، وقد لا يحرر أي كتل على القرص."
           }
         }
       }
@@ -1073,6 +1397,18 @@
             "state" : "translated",
             "value" : "검토한 체크포인트만 버릴까요? 이 체크포인트가 있으면 같은 원본 파일로 더 빠르게 재시도할 수 있습니다. 포함된 데이터의 논리적 크기만큼 공간을 확보할 수 있다는 보장은 없습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur den geprüften Prüfpunkt verwerfen? Er kann einen erneuten Versuch mit derselben Originaldatei beschleunigen. Sein logischer Umfang entspricht nicht unbedingt dem freigebbaren Speicher."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد التخلص من نقطة الاستئناف التي راجعتها فقط؟ قد تسرّع إعادة المحاولة بالملف الأصلي نفسه. وحجم البيانات المنطقي الذي تغطيه لا يضمن استرداد مساحة مساوية له."
+          }
         }
       }
     },
@@ -1107,6 +1443,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "재시도에 사용할 체크포인트가 없습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Prüfpunkt für einen erneuten Versuch verfügbar."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تتوفر نقطة استئناف لإعادة المحاولة."
           }
         }
       }
@@ -1143,6 +1491,18 @@
             "state" : "translated",
             "value" : "보존된 버전을 파일 앱에서 열기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beibehaltene Version in „Dateien“ öffnen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الإصدار المحتفَظ به في «الملفات»"
+          }
         }
       }
     },
@@ -1177,6 +1537,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에서 이 폴더를 열지 못했습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner konnte in „Dateien“ nicht geöffnet werden."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر فتح هذا المجلد في تطبيق «الملفات»."
           }
         }
       }
@@ -1213,6 +1585,18 @@
             "state" : "translated",
             "value" : "저장한 내보내기 파일은 파일 앱 → Feather → Archives에 있는 사용자의 문서입니다. 자동으로 삭제되지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Exporte gehören zu deinen Dokumenten unter „Dateien“ → Feather → Archives. Sie werden nicht automatisch gelöscht."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملفات المُصدَّرة المحفوظة هي مستنداتك، وتجدها في «الملفات» ← Feather ← Archives. ولا تُحذف تلقائيًا."
+          }
         }
       }
     },
@@ -1247,6 +1631,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 이미지 및 네트워크 캐시"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Bild- und Netzwerkcaches"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرتا التخزين المؤقت الخاصتان للصور والشبكة"
           }
         }
       }
@@ -1283,6 +1679,18 @@
             "state" : "translated",
             "value" : "비공개 이미지 캐시(제공자가 보고한 값)"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privater Bildcache (Anbieterangabe)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرة الصور المؤقتة الخاصة (بحسب المزوّد)"
+          }
         }
       }
     },
@@ -1317,6 +1725,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 이미지 캐시의 디스크 용량 한도"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherlimit für private Bilder"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حد مساحة القرص لذاكرة الصور المؤقتة الخاصة"
           }
         }
       }
@@ -1353,6 +1773,18 @@
             "state" : "translated",
             "value" : "이미지 캐시 정리 대상 검토"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung des Bildcaches prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة تنظيف ذاكرة الصور المؤقتة"
+          }
         }
       }
     },
@@ -1387,6 +1819,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 HTTP 캐시의 디스크 사용량(시스템 보고값)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegung des gemeinsamen HTTP-Caches (Systemangabe)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام ذاكرة HTTP المشتركة للقرص (بحسب النظام)"
           }
         }
       }
@@ -1423,6 +1867,18 @@
             "state" : "translated",
             "value" : "HTTP 캐시 용량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapazität des HTTP-Caches"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سعة ذاكرة HTTP المؤقتة"
+          }
         }
       }
     },
@@ -1457,6 +1913,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HTTP 응답 캐시 정리 대상 검토"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung des HTTP-Antwortcaches prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة تنظيف ذاكرة استجابات HTTP المؤقتة"
           }
         }
       }
@@ -1493,6 +1961,18 @@
             "state" : "translated",
             "value" : "제공자가 관리하는 응답에는 비공개 URL이 포함될 수 있습니다. 항목을 표시하거나 파일 앱에 복사하지 않습니다. 어느 캐시를 비우더라도 쿠키, 자격 증명 및 사용자가 다운로드한 파일은 삭제되지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese vom Anbieter verwalteten Antworten können private URLs enthalten. Die Einträge werden nicht in „Dateien“ angezeigt oder dorthin kopiert. Beim Leeren der Caches werden weder Cookies noch Zugangsdaten oder deine Downloads entfernt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد تحتوي الاستجابات التي يديرها المزوّد على عناوين URL خاصة. لا تُعرض أي مدخلات ولا تُنسخ إلى «الملفات». إفراغ أيٍّ من الذاكرتين لا يحذف ملفات تعريف الارتباط أو بيانات الاعتماد أو تنزيلات المستخدم."
+          }
         }
       }
     },
@@ -1527,6 +2007,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "임시 작업 공간"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporäre Arbeitsbereiche"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحات العمل المؤقتة"
           }
         }
       }
@@ -1563,6 +2055,18 @@
             "state" : "translated",
             "value" : "보존 기한이 지난 영역의 예상 할당량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte Belegung nach Ablauf der Aufbewahrungsfrist"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة المقدّرة لما تجاوز مدة الاحتفاظ"
+          }
         }
       }
     },
@@ -1597,6 +2101,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오래된 작업 공간의 정리 대상 검토"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung veralteter Arbeitsbereiche prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة تنظيف مساحات العمل القديمة"
           }
         }
       }
@@ -1633,6 +2149,18 @@
             "state" : "translated",
             "value" : "식별된 오래된 비공개 작업 공간만 대상입니다. 유효한 임대가 있는 공간, 최근 작업 및 비공개 다운로드 수신함은 제외합니다. 공유용 임시 IPA는 마지막 임대가 끝난 뒤 또는 이후 앱을 새로 시작할 때 이루어지는 정리 과정에서 만료됩니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur alte, bekannte private Arbeitsbereiche kommen infrage. Aktive Reservierungen, aktuelle Arbeiten und der private Download-Eingang sind ausgenommen. Gemeinsam genutzte temporäre IPAs verfallen nach der letzten Reservierung oder bei einer späteren Bereinigung beim App-Start."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تُرشَّح للتنظيف إلا مساحات العمل الخاصة القديمة المعروفة. ويُستثنى العمل الحديث والمساحات ذات الحجوزات السارية وصندوق التنزيلات الخاص. تنتهي صلاحية ملفات IPA المؤقتة المشتركة بعد آخر حجز أو أثناء عملية تنظيف لاحقة عند بدء التطبيق من جديد."
+          }
         }
       }
     },
@@ -1667,6 +2195,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "참조되지 않는 라이브러리 객체"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotheksobjekte ohne Verweise"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كائنات المكتبة التي لا تشير إليها مراجع"
           }
         }
       }
@@ -1703,6 +2243,18 @@
             "state" : "translated",
             "value" : "미참조 후보 검증"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliche verwaiste Objekte prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحقق من الكائنات المرشحة لعدم وجود مراجع"
+          }
         }
       }
     },
@@ -1737,6 +2289,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 매니페스트와 객체 소유권을 명시적으로 확인합니다. 어떤 버전에서도 참조하지 않는 것으로 검증된 객체만 삭제할 수 있습니다. 라이브러리가 손상되었거나 완료되지 않은 트랜잭션이 있으면 정리를 중단합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Manifeste und die Zuordnung der Objekte werden ausdrücklich geprüft. Nur verifizierte Objekte, auf die keine Version verweist, dürfen entfernt werden. Bei beschädigter Bibliothek oder nicht abgeschlossener Transaktion wird die Bereinigung gestoppt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفحص هذا الإجراء صراحةً ملفات البيان الخاصة وملكية الكائنات. لا يمكن حذف إلا الكائنات المتحقق من عدم إشارة أي إصدار إليها. يتوقف التنظيف إذا كانت المكتبة تالفة أو كانت هناك معاملة غير مكتملة."
           }
         }
       }
@@ -1773,6 +2337,18 @@
             "state" : "translated",
             "value" : "정리 후 측정값"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach der Bereinigung beobachtet"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "القياسات بعد التنظيف"
+          }
         }
       }
     },
@@ -1807,6 +2383,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카테고리 사용량 감소분"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückgang der Kategoriebelegung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانخفاض في استخدام الفئة للمساحة"
           }
         }
       }
@@ -1843,6 +2431,18 @@
             "state" : "translated",
             "value" : "제공자는 캐시를 비동기적으로 비울 수 있습니다. 측정값은 추정치 및 기기 전체에서 실제로 확보한 공간과 다를 수 있습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter können Daten zeitversetzt auslagern. Diese Messungen können von der Schätzung und von der tatsächlichen Einsparung auf dem Gerät abweichen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد يزيل المزوّدون العناصر من الذاكرة المؤقتة بصورة غير متزامنة. وقد تختلف هذه القياسات عن التقدير وعن المساحة المستردة فعليًا على مستوى الجهاز."
+          }
         }
       }
     },
@@ -1877,6 +2477,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "안전한 저장 공간 관리 작업"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Speicheraktionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إجراءات آمنة لإدارة التخزين"
           }
         }
       }
@@ -1913,6 +2525,18 @@
             "state" : "translated",
             "value" : "이 카테고리만 비울까요?"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur diese Kategorie leeren?"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد إفراغ هذه الفئة فقط؟"
+          }
         }
       }
     },
@@ -1947,6 +2571,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정리 확인"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung bestätigen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكيد التنظيف"
           }
         }
       }
@@ -1983,6 +2619,18 @@
             "state" : "translated",
             "value" : "정리 대상의 예상 사용량:"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte bereinigbare Belegung:"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستخدام المقدّر المؤهل للتنظيف:"
+          }
         }
       }
     },
@@ -2017,6 +2665,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "확인 시점에 이 카테고리에는 정리할 항목이 없었습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Zeitpunkt der Prüfung war in dieser Kategorie nichts zu bereinigen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يكن في هذه الفئة ما يستوفي شروط التنظيف عند الفحص."
           }
         }
       }
@@ -2053,6 +2713,18 @@
             "state" : "translated",
             "value" : "정리가 승인되지 않았습니다. 저장 공간이 사용 중이거나 사용할 수 없거나 손상되었을 수 있습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung nicht freigegeben. Der Speicher ist möglicherweise belegt, nicht verfügbar oder beschädigt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُؤذن بالتنظيف. قد تكون مساحة التخزين مشغولة أو غير متاحة أو تالفة."
+          }
         }
       }
     },
@@ -2087,6 +2759,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정리가 끝났습니다. 측정된 변화만 표시합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung abgeschlossen. Angezeigt werden nur gemessene Änderungen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتمل التنظيف. لا تُعرض إلا التغييرات المقاسة."
           }
         }
       }
@@ -2123,6 +2807,18 @@
             "state" : "translated",
             "value" : "이 앱의 Signed 또는 Unsigned 폴더에 있고 데이터베이스에 등록된 버전만 가져올 수 있습니다. 기존 서명과 파일 내용은 변경하지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur in der Datenbank erfasste Versionen im Ordner für signierte oder unsignierte Apps können übernommen werden. Vorhandene Signaturen und Dateiinhalte bleiben unverändert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن ضمّ سوى الإصدارات المسجّلة في قاعدة البيانات والموجودة في مجلد Signed أو Unsigned الخاص بهذا التطبيق. ولا تتغير التوقيعات الحالية أو محتويات الملفات."
+          }
         }
       }
     },
@@ -2157,6 +2853,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 버전에는 파일 앱에 있는 폴더의 소유권을 증명하는 비공개 기록이 없습니다. 외부에서 편집할 수 있는 이 파일들을 안전하게 삭제할 수 있는지 Feather가 확인할 수 없습니다. 마이그레이션 후에도 파일 앱에 남으므로 자동으로 확보할 수 있는 공간은 0입니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Ordner älterer Versionen in „Dateien“ gibt es keinen privaten Eigentumsnachweis. Feather kann nicht bestätigen, dass die extern bearbeitbaren Dateien gefahrlos gelöscht werden können. Sie bleiben nach der Migration in „Dateien“. Automatisch wird kein Speicher freigegeben."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تملك الإصدارات القديمة سجلًا خاصًا يثبت ملكية مجلدها في «الملفات». ولأن هذه الملفات قابلة للتعديل من الخارج، لا يستطيع Feather إثبات أن حذفها آمن. تبقى في «الملفات» بعد الترحيل، لذا فإن المساحة الممكن استردادها تلقائيًا تساوي صفرًا."
           }
         }
       }
@@ -2193,6 +2901,18 @@
             "state" : "translated",
             "value" : "선택한 이전 버전"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewählte ältere Version"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار القديم المحدد"
+          }
         }
       }
     },
@@ -2227,6 +2947,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 버전의 논리적 크기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logische Größe der älteren Version"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي للإصدار القديم"
           }
         }
       }
@@ -2263,6 +2995,18 @@
             "state" : "translated",
             "value" : "이전 버전의 할당 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher der älteren Version"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المخصص للإصدار القديم"
+          }
         }
       }
     },
@@ -2297,6 +3041,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "여기서 안전하게 확보할 수 있는 공간"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier sicher freigebbarer Speicher"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة الممكن استردادها بأمان هنا"
           }
         }
       }
@@ -2333,6 +3089,18 @@
             "state" : "translated",
             "value" : "이 버전에는 이미 비공개 스냅샷이 있습니다. 원본은 파일 앱에 남습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Version gibt es bereits einen privaten Snapshot. Das Original bleibt in „Dateien“."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لهذا الإصدار لقطة خاصة بالفعل. يبقى الأصل في «الملفات»."
+          }
         }
       }
     },
@@ -2367,6 +3135,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "원본을 보존하고 마이그레이션"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrieren und Original behalten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترحيل مع الاحتفاظ بالأصل"
           }
         }
       }
@@ -2403,6 +3183,18 @@
             "state" : "translated",
             "value" : "버전 확인 중…"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version wird geprüft …"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فحص الإصدار…"
+          }
         }
       }
     },
@@ -2437,6 +3229,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 버전"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere Versionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدارات القديمة"
           }
         }
       }
@@ -2473,6 +3277,18 @@
             "state" : "translated",
             "value" : "조건에 맞는 이전 버전이 없습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine geeigneten älteren Versionen gefunden."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُعثر على إصدارات قديمة مستوفية للشروط."
+          }
         }
       }
     },
@@ -2507,6 +3323,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 라이브러리 마이그레이션"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migration der alten Bibliothek"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترحيل المكتبة القديمة"
           }
         }
       }
@@ -2543,6 +3371,18 @@
             "state" : "translated",
             "value" : "이전 저장 공간 또는 데이터베이스를 사용할 수 없습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Speicher oder die Datenbank ist nicht verfügbar."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحة التخزين القديمة أو قاعدة البيانات غير متاحة."
+          }
         }
       }
     },
@@ -2577,6 +3417,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전을 비공개 라이브러리로 옮길까요?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Version in die private Bibliothek migrieren?"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد ترحيل هذا الإصدار إلى المكتبة الخاصة؟"
           }
         }
       }
@@ -2613,6 +3465,18 @@
             "state" : "translated",
             "value" : "선택한 버전만 공유 저장 공간에 추가합니다. 파일 앱에 있는 원본 폴더는 삭제하지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur die gewählte Version wird in den gemeinsam genutzten Speicher aufgenommen. Der ursprüngliche Ordner in „Dateien“ wird nicht gelöscht."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يُضاف إلى مساحة التخزين المشتركة سوى الإصدار المحدد. ولا يُحذف المجلد الأصلي في «الملفات» مطلقًا."
+          }
         }
       }
     },
@@ -2647,6 +3511,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 버전을 검증할 수 없습니다. 파일은 보존했습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Version konnte nicht geprüft werden. Ihre Dateien bleiben erhalten."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتعذر التحقق من هذا الإصدار. تم الاحتفاظ بملفاته."
           }
         }
       }
@@ -2683,6 +3559,18 @@
             "state" : "translated",
             "value" : "검증된 비공개 스냅샷이 준비되었습니다. 원본 파일은 보존했습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geprüfter privater Snapshot ist bereit. Die Originaldateien bleiben erhalten."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللقطة الخاصة المتحقق منها جاهزة. تم الاحتفاظ بالملفات الأصلية."
+          }
         }
       }
     },
@@ -2717,6 +3605,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업이 이 버전을 점유하고 있거나 실행 중인 작업이 있습니다. 작업이 끝나면 다시 시도하세요."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Aufgabe nutzt diese Version oder wird noch ausgeführt. Versuche es nach Abschluss der Aufgaben erneut."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هناك مهمة تحتفظ بهذا الإصدار أو مهمة قيد التشغيل. أعد المحاولة بعد انتهاء المهام."
           }
         }
       }
@@ -2753,6 +3653,18 @@
             "state" : "translated",
             "value" : "마이그레이션을 일시 정지했습니다. 원본은 계속 사용할 수 있습니다. 재개하려면 버전을 선택하세요."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migration pausiert. Das Original ist noch verfügbar. Wähle die Version zum Fortsetzen aus."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف الترحيل مؤقتًا. لا يزال الأصل متاحًا؛ حدد الإصدار لاستئناف الترحيل."
+          }
         }
       }
     },
@@ -2787,6 +3699,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기기 페어링 데이터"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopplungsdaten des Geräts"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات إقران الجهاز"
           }
         }
       }
@@ -2823,6 +3747,18 @@
             "state" : "translated",
             "value" : "보호된 복구 파일 및 식별되지 않은 파일"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschützte Wiederherstellungsdaten und unbekannte Dateien"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات الاسترداد المحمية والملفات مجهولة الهوية"
+          }
         }
       }
     },
@@ -2857,6 +3793,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "식별되지 않은 라이브러리 저장 영역"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erkannter Bibliotheksspeicher"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحة تخزين غير معروفة في المكتبة"
           }
         }
       }
@@ -2893,6 +3841,18 @@
             "state" : "translated",
             "value" : "가져오려고 임시로 압축을 푼 항목"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporär entpackte Importe"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الواردات المفكوكة مؤقتًا"
+          }
         }
       }
     },
@@ -2927,6 +3887,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서명용으로 생성한 작업 복사본"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitskopien zum Signieren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ العمل المُنشأة للتوقيع"
           }
         }
       }
@@ -2963,6 +3935,18 @@
             "state" : "translated",
             "value" : "설치 및 내보내기용 임시 IPA"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporäre IPAs für Installation und Export"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات IPA المؤقتة للتثبيت والتصدير"
+          }
         }
       }
     },
@@ -2997,6 +3981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 전송 작업 공간"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Arbeitsbereiche für Übertragungen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحات عمل النقل الخاصة"
           }
         }
       }
@@ -3033,6 +4029,18 @@
             "state" : "translated",
             "value" : "이전 라이브러리 마이그레이션 검토"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migration der alten Bibliothek prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة ترحيل المكتبة القديمة"
+          }
         }
       }
     },
@@ -3067,6 +4075,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진단 데이터 보존 및 로그 관리"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufbewahrung und Diagnoseprotokolle verwalten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إدارة الاحتفاظ ببيانات التشخيص والسجلات"
           }
         }
       }
@@ -3103,6 +4123,18 @@
             "state" : "translated",
             "value" : "캐시 및 미참조 객체 정리 대상 검토"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung von Caches und verwaisten Objekten prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة تنظيف الذاكرة المؤقتة والكائنات غير المُشار إليها"
+          }
         }
       }
     },
@@ -3137,6 +4169,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 다운로드 수신함"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privater Download-Eingang"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صندوق التنزيلات الخاص"
           }
         }
       }
@@ -3173,6 +4217,18 @@
             "state" : "translated",
             "value" : "완료된 전송의 저장 공간"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher abgeschlossener Übertragungen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحة تخزين عمليات النقل المكتملة"
+          }
         }
       }
     },
@@ -3207,6 +4263,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인계용 디렉터리"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übergabeordner"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلدات التسليم"
           }
         }
       }
@@ -3243,6 +4311,18 @@
             "state" : "translated",
             "value" : "수신 중인 초안 디렉터리"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner für eingehende Entwürfe"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلدات المسودات الواردة"
+          }
         }
       }
     },
@@ -3277,6 +4357,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 비공개 파일은 다운로드 서비스가 관리합니다. 가져오기가 진행되는 동안 임대가 유지되며, 중단된 인계도 재개될 수 있습니다. 완료, 취소 및 만료는 전송을 관리하는 서비스가 처리합니다. 이 화면에서는 사용량만 측정합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Downloaddienst verwaltet diese privaten Dateien. Aktive Importe halten eine Reservierung; unterbrochene Übergaben können noch fortgesetzt werden. Abschluss, Abbruch und Ablauf werden vom zuständigen Übertragungsdienst bearbeitet. Diese Ansicht zeigt nur Messwerte."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتولى خدمة التنزيل إدارة هذه الملفات الخاصة. تحتفظ عمليات الاستيراد الجارية بحجز، وقد تُستأنف عمليات التسليم المنقطعة. وتتولى الجهة المسؤولة عن النقل معالجة الإكمال والإلغاء وانتهاء الصلاحية. يقتصر عمل هذه الشاشة على القياس."
           }
         }
       }
@@ -3313,6 +4405,18 @@
             "state" : "translated",
             "value" : "자동 조정(콘텐츠에 따라 선택)"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptiv (inhaltsabhängig)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تكيّفي (حسب المحتوى)"
+          }
         }
       }
     },
@@ -3347,6 +4451,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 설정은 내보내는 IPA 파일에 적용되며, 이 기기의 라이브러리에는 영향을 주지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Einstellung gilt für exportierte IPA-Dateien, nicht für die Bibliothek auf diesem Gerät."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينطبق هذا الإعداد على ملفات IPA المُصدَّرة، لا على المكتبة الموجودة على هذا الجهاز."
           }
         }
       }
@@ -3383,6 +4499,18 @@
             "state" : "translated",
             "value" : "쓰기 속도 우선"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnellstes Schreiben"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكتابة بأقصى سرعة"
+          }
         }
       }
     },
@@ -3417,6 +4545,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "속도와 용량의 균형"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewogener Speicher"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توازن بين السرعة والمساحة"
           }
         }
       }
@@ -3453,6 +4593,18 @@
             "state" : "translated",
             "value" : "저장 공간 절약 우선"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geringeren Speicherbedarf bevorzugen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيل حجم تخزين أصغر"
+          }
         }
       }
     },
@@ -3487,6 +4639,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 라이브러리 데이터"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Bibliotheksdaten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات المكتبة الجديدة"
           }
         }
       }
@@ -3523,6 +4687,18 @@
             "state" : "translated",
             "value" : "모든 모드에서 동일한 데이터를 재사용합니다. 쓰기 속도 우선 모드는 새 데이터를 압축하지 않고 저장합니다. 균형 모드는 반복이 뚜렷한 데이터를 압축하며, 공간 절약 모드는 압축 효과가 기대되는 다른 데이터도 시험합니다. 설정을 바꿔도 기존 라이브러리를 다시 쓰지 않습니다. 전력 및 메모리 제한이 우선합니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identische Daten werden in allen Modi wiederverwendet. Der schnellste Modus speichert neue Daten unkomprimiert. Der ausgewogene Modus komprimiert klare Wiederholungen; der platzsparende Modus prüft weitere geeignete Daten. Änderungen schreiben deine Bibliothek nicht um. Energie- und Speichergrenzen haben Vorrang."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُعاد الاستفادة من البيانات المتطابقة في كل الأوضاع. يحفظ وضع الكتابة بأقصى سرعة البيانات الجديدة من دون ضغط. يضغط الوضع المتوازن البيانات ذات التكرار الواضح، ويختبر وضع الحجم الأصغر أيضًا بيانات أخرى يُرجّح أن تستفيد من الضغط. لا تؤدي تغييرات الإعداد إلى إعادة كتابة مكتبتك. لقيود الطاقة والذاكرة الأولوية."
+          }
         }
       }
     },
@@ -3557,6 +4733,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장 공간 관리"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherverwaltung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إدارة مساحة التخزين"
           }
         }
       }
@@ -3593,6 +4781,18 @@
             "state" : "translated",
             "value" : "파일 할당량 측정값"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemessene Dateibelegung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة للملفات حسب القياس"
+          }
         }
       }
     },
@@ -3627,6 +4827,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 객체"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeinsame Objekte"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكائنات المشتركة"
           }
         }
       }
@@ -3663,6 +4875,18 @@
             "state" : "translated",
             "value" : "라이브러리 메타데이터"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotheksmetadaten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات المكتبة الوصفية"
+          }
         }
       }
     },
@@ -3697,6 +4921,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 형식의 번들"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere Pakete"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحِزم القديمة"
           }
         }
       }
@@ -3733,6 +4969,18 @@
             "state" : "translated",
             "value" : "저장된 IPA 아카이브"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte IPA-Archive"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرشيفات IPA المحفوظة"
+          }
         }
       }
     },
@@ -3768,6 +5016,18 @@
             "state" : "translated",
             "value" : "작업 공간"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereiche"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحات العمل"
+          }
         }
       }
     },
@@ -3802,6 +5062,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아트워크 및 파일 앱에 보존된 항목"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafiken und aufbewahrte Objekte in „Dateien“"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرسومات والعناصر المحتفَظ بها في «الملفات»"
           }
         }
       }
@@ -3933,6 +5205,18 @@
             "state" : "translated",
             "value" : "보호된 자격 증명 파일"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschützte Dateien mit Zugangsdaten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات بيانات الاعتماد المحمية"
+          }
         }
       }
     },
@@ -3967,6 +5251,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 할당량 측정 중…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateibelegung wird ermittelt …"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ قياس المساحة المخصصة للملفات…"
           }
         }
       }
@@ -4003,6 +5299,18 @@
             "state" : "translated",
             "value" : "일부만 스캔했습니다. 사용할 수 없거나 변경 중인 항목은 집계하지 않았습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilweise erfasst: Nicht verfügbare oder gerade geänderte Einträge wurden nicht gezählt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فحص جزئي: لم تُحتسب العناصر غير المتاحة أو التي كانت تتغير."
+          }
         }
       }
     },
@@ -4037,6 +5345,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 스캔"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Prüfung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر فحص"
           }
         }
       }
@@ -4073,6 +5393,18 @@
             "state" : "translated",
             "value" : "볼륨의 현재 사용 가능 공간"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derzeit verfügbarer Speicher des Volumes"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المتاحة حاليًا على وحدة التخزين"
+          }
         }
       }
     },
@@ -4107,6 +5439,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "볼륨 용량"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapazität des Volumes"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سعة وحدة التخزين"
           }
         }
       }
@@ -4143,6 +5487,18 @@
             "state" : "translated",
             "value" : "저장 공간 다시 스캔"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher erneut prüfen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة فحص مساحة التخزين"
+          }
         }
       }
     },
@@ -4177,6 +5533,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정한 카테고리의 파일에 할당된 블록을 나타냅니다. 기기 전체의 사용량이나 확보가 보장되는 공간이 아닙니다. 공유 객체 참조와 하드 링크는 중복 집계하지 않습니다. APFS 복제본의 할당 영역은 겹칠 수 있습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies sind die belegten Dateiblöcke der erfassten Kategorien, weder die Gesamtbelegung des Geräts noch garantiert freier Speicher. Verweise auf gemeinsame Objekte und harte Links werden nicht doppelt gezählt. APFS-Klone können dieselben Blöcke belegen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "القيم تمثّل كتل القرص المخصصة للملفات في الفئات التي قِيست، ولا تمثّل استخدام الجهاز بأكمله ولا مساحة فارغة مضمونة. لا تُحتسب مراجع الكائنات المشتركة والروابط الصلبة مرتين. وقد تتداخل المساحات المخصصة لنُسخ APFS المستنسخة."
           }
         }
       }
@@ -4213,6 +5581,18 @@
             "state" : "translated",
             "value" : "라이브러리 버전"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotheksversionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدارات المكتبة"
+          }
         }
       }
     },
@@ -4247,6 +5627,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 버전"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Versionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدارات المخزنة"
           }
         }
       }
@@ -4283,6 +5675,18 @@
             "state" : "translated",
             "value" : "전체 버전 페이로드의 논리적 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logische Nutzdaten aller Versionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي لمحتوى جميع الإصدارات"
+          }
         }
       }
     },
@@ -4317,6 +5721,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고유 객체의 저장 형식 기준 크기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Darstellung eindeutiger Objekte"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم الكائنات الفريدة بصيغتها المخزنة"
           }
         }
       }
@@ -4353,6 +5769,18 @@
             "state" : "translated",
             "value" : "객체 풀 할당량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegung des Objektpools"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة لمجمّع الكائنات"
+          }
         }
       }
     },
@@ -4387,6 +5815,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 서명: 새 페이로드의 논리적 크기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Signierung: neue logische Nutzdaten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر توقيع: الحجم المنطقي للمحتوى الجديد"
           }
         }
       }
@@ -4423,6 +5863,18 @@
             "state" : "translated",
             "value" : "최근 서명: 새 데이터의 저장 형식 기준 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Signierung: neue gespeicherte Darstellung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر توقيع: حجم البيانات الجديدة بصيغتها المخزنة"
+          }
         }
       }
     },
@@ -4457,6 +5909,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정된 서명 추가분"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemessene Zuwächse durch Signierung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافات التوقيع التي تتوفر لها قياسات"
           }
         }
       }
@@ -4493,6 +5957,18 @@
             "state" : "translated",
             "value" : "측정된 서명 버전 수"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemessene signierte Versionen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدارات الموقّعة التي قِيست"
+          }
         }
       }
     },
@@ -4527,6 +6003,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서명 추가분은 커밋 시점에 새로 추가된 객체의 비압축 바이트 수입니다. 서명된 버전을 삭제했을 때 실제로 확보되는 바이트 수가 아닙니다. 기록이 없는 이전 버전은 측정하지 않은 상태로 남습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signierzuwächse zählen beim Speichern neu hinzugekommene unkomprimierte Objektbytes, nicht den durch Löschen einer signierten Version physisch freigegebenen Speicher. Für ältere Versionen ohne Beleg liegt keine Messung vor."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحتسب إضافات التوقيع بعدد بايتات الكائنات الجديدة غير المضغوطة عند تثبيت التغييرات، لا بعدد البايتات الفعلية التي يحررها حذف إصدار موقّع. وتظل الإصدارات الأقدم التي لا سجلّ لها من دون قياس."
           }
         }
       }
@@ -4563,6 +6051,18 @@
             "state" : "translated",
             "value" : "작업 공간 및 임대"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereiche und Nutzungsreservierungen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحات العمل والحجوزات"
+          }
         }
       }
     },
@@ -4597,6 +6097,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "임대된 작업 공간 할당량"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegung reservierter Arbeitsbereiche"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة لمساحات العمل المحجوزة"
           }
         }
       }
@@ -4633,6 +6145,18 @@
             "state" : "translated",
             "value" : "확인된 임대 디렉터리"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erkannte reservierte Ordner"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجلدات المحجوزة التي رُصدت"
+          }
         }
       }
     },
@@ -4667,6 +6191,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기타 현재 작업 공간"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere aktuelle Arbeitsbereiche"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحات العمل الحالية الأخرى"
           }
         }
       }
@@ -4703,6 +6239,18 @@
             "state" : "translated",
             "value" : "오래된 작업의 보존 기한 초과"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufbewahrungsfrist abgelaufen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاوز مدة الاحتفاظ بالعمل القديم"
+          }
         }
       }
     },
@@ -4737,6 +6285,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "실행 중인 작업"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufende Aufgaben"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهام الجارية"
           }
         }
       }
@@ -4773,6 +6333,18 @@
             "state" : "translated",
             "value" : "서명용 임시 작업 복사본과 설치를 위해 제공되는 아카이브는 각 작업이 관리합니다. 오래된 디렉터리는 정리 후보일 뿐이며 유효한 임대는 보호됩니다. 이 화면에서는 삭제할 수 없습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporäre Signierkopien und bereitgestellte Installationsarchive gehören zur jeweiligen Aufgabe. Ein alter Ordner kommt nur für die Bereinigung infrage; aktive Reservierungen sind geschützt. Hier lassen sie sich nicht entfernen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتولى كل مهمة إدارة نسخ العمل المؤقتة التي تُنشئها للتوقيع وأرشيفات التثبيت التي تُقدّمها. قِدم المجلد يجعله مرشحًا للتنظيف فقط، أما الحجوزات السارية فمحمية. لا يمكن حذف هذه العناصر من هذه الشاشة."
+          }
         }
       }
     },
@@ -4807,6 +6379,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장 공간 세부사항"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherdetails"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفاصيل التخزين"
           }
         }
       }
@@ -4843,6 +6427,18 @@
             "state" : "translated",
             "value" : "이전 형식으로 가져온 번들"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere importierte Pakete"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحِزم المستوردة القديمة"
+          }
         }
       }
     },
@@ -4877,6 +6473,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 형식의 서명된 번들"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere signierte Pakete"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحِزم الموقّعة القديمة"
           }
         }
       }
@@ -4913,6 +6521,18 @@
             "state" : "translated",
             "value" : "비공개 메타데이터 및 라이브러리 표시용 데이터"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Metadaten und Bibliotheksansichten"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات الوصفية الخاصة وتمثيلات المكتبة"
+          }
         }
       }
     },
@@ -4947,6 +6567,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "커밋된 로그 세그먼트"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festgeschriebene Protokollsegmente"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقاطع السجلات المثبَّتة"
           }
         }
       }
@@ -4983,6 +6615,18 @@
             "state" : "translated",
             "value" : "비공개 로그 할당량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegung privater Protokolle"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة للسجلات الخاصة"
+          }
         }
       }
     },
@@ -5017,6 +6661,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 네트워크 캐시(보고된 크기)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privater Netzwerkcache (gemeldete Größe)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرة الشبكة المؤقتة الخاصة (الحجم المُبلَّغ عنه)"
           }
         }
       }
@@ -5053,6 +6709,18 @@
             "state" : "translated",
             "value" : "비공개 카테고리는 합계만 표시합니다. 키체인 내용, 외부 소스 및 시스템 자체 캐시는 스캔하지 않습니다. 영구 보관되는 라이브러리 버전, 내보낸 파일, 자격 증명 및 비공개 인덱스는 여기서 정리할 수 없습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Kategorien zeigen nur Summen. Schlüsselbund, externe Quellen und systemeigene Caches werden nicht durchsucht. Dauerhafte Bibliotheksversionen, Exporte, Zugangsdaten und private Indizes lassen sich hier nicht bereinigen."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعرض الفئات الخاصة الإجماليات فقط. لا تُفحص محتويات سلسلة المفاتيح أو المصادر الخارجية أو ذاكرات النظام المؤقتة. لا يتوفر هنا إجراء لتنظيف إصدارات المكتبة الدائمة أو الصادرات أو بيانات الاعتماد أو الفهارس الخاصة."
+          }
         }
       }
     },
@@ -5087,6 +6755,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 생성할 수 있는 미리보기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu erzeugbare Vorschauen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينات يمكن إنشاؤها من جديد"
           }
         }
       }
@@ -5123,6 +6803,18 @@
             "state" : "translated",
             "value" : "관리 대상 미리보기 할당량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegung verwalteter Vorschauen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة للمعاينات المُدارة"
+          }
         }
       }
     },
@@ -5157,6 +6849,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱 내 기타 항목의 할당량"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonstige Belegung in „Dateien“"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة لعناصر أخرى في «الملفات»"
           }
         }
       }
@@ -5193,6 +6897,18 @@
             "state" : "translated",
             "value" : "선택한 미리보기 검토 및 지우기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewählte Vorschauen prüfen und löschen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة المعاينات المحددة ومسحها"
+          }
         }
       }
     },
@@ -5227,6 +6943,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정되지 않음"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gemessen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُقَس"
           }
         }
       }
@@ -5263,6 +6991,18 @@
             "state" : "translated",
             "value" : "논리적 크기:"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logisch:"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي:"
+          }
         }
       }
     },
@@ -5297,6 +7037,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "할당 크기:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegt:"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المخصص:"
           }
         }
       }
@@ -5333,6 +7085,18 @@
             "state" : "translated",
             "value" : "사용 중"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Verwendung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد الاستخدام"
+          }
         }
       }
     },
@@ -5367,6 +7131,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 정리"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Bereinigung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر عملية تنظيف"
           }
         }
       }
@@ -5403,6 +7179,18 @@
             "state" : "translated",
             "value" : "링크 해제된 검증 파일의 할당량"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geprüfte Belegung gelöster Verknüpfungen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة للملفات المتحقق منها التي أزيلت روابطها"
+          }
         }
       }
     },
@@ -5437,6 +7225,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "볼륨 여유 공간 변화(측정값)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beobachtete Änderung des freien Volumespeichers"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التغير المقاس في المساحة الفارغة لوحدة التخزين"
           }
         }
       }
@@ -5473,6 +7273,18 @@
             "state" : "translated",
             "value" : "여유 공간 변화에는 기기에서 수행된 다른 작업의 영향도 반영됩니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch andere Aktivitäten auf dem Gerät beeinflussen den freien Speicher."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعكس تغيرات المساحة الفارغة أيضًا الأنشطة الأخرى على الجهاز."
+          }
         }
       }
     },
@@ -5507,6 +7319,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "삭제 가능한 파일의 예상 할당량: %@. 공유 중이거나 수정된 파일은 보존합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte entfernbare Belegung: %@. Gemeinsame und geänderte Dateien bleiben erhalten."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقدير المساحة المخصصة للملفات القابلة للإزالة: %@. يُحتفظ بالملفات المشتركة والمعدّلة."
           }
         }
       }
@@ -5543,6 +7367,18 @@
             "state" : "translated",
             "value" : "미리보기 캐시"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschaucache"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرة المعاينات المؤقتة"
+          }
         }
       }
     },
@@ -5577,6 +7413,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "라이브러리 아이콘 미리보기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothekssymbol-Vorschauen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينات أيقونات المكتبة"
           }
         }
       }
@@ -5613,6 +7461,18 @@
             "state" : "translated",
             "value" : "Feather 아트워크 미리보기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafikvorschauen von Feather"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينات رسومات Feather"
+          }
         }
       }
     },
@@ -5647,6 +7507,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에서 Feather 캐시 열기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather-Cache in „Dateien“ öffnen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح ذاكرة Feather المؤقتة في «الملفات»"
           }
         }
       }
@@ -5683,6 +7555,18 @@
             "state" : "translated",
             "value" : "관리 대상의 논리적 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwaltete logische Größe"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي للعناصر المُدارة"
+          }
         }
       }
     },
@@ -5717,6 +7601,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "관리 대상 할당량"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwaltete Belegung"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة للعناصر المُدارة"
           }
         }
       }
@@ -5753,6 +7649,18 @@
             "state" : "translated",
             "value" : "중복을 제외한 관리 대상 파일 수"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eindeutige verwaltete Dateien"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملفات المُدارة الفريدة"
+          }
         }
       }
     },
@@ -5787,6 +7695,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에는 다시 생성할 수 있는 미리보기만 공유됩니다. 네트워크 이미지는 비공개일 수 있어 별도 네트워크 캐시에 남습니다. 여기서는 자격 증명, 설치된 패키지 또는 작업 기록을 지우지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur neu erzeugbare Vorschauen werden in „Dateien“ bereitgestellt. Netzwerkbilder können privat sein und bleiben im gesonderten Netzwerkcache. Zugangsdaten, installierte Pakete und der Aufgabenverlauf werden hier nie gelöscht."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تُشارك في «الملفات» إلا المعاينات التي يمكن إنشاؤها من جديد. قد تكون صور الشبكة خاصة، وتبقى في ذاكرة الشبكة المؤقتة المنفصلة. لا تُمسح هنا بيانات الاعتماد أو الحِزم المثبّتة أو سجل العمليات مطلقًا."
           }
         }
       }
@@ -5823,6 +7743,18 @@
             "state" : "translated",
             "value" : "논리적 크기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logische Größe"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المنطقي"
+          }
         }
       }
     },
@@ -5857,6 +7789,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "할당 크기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم المخصص"
           }
         }
       }
@@ -5893,6 +7837,18 @@
             "state" : "translated",
             "value" : "없거나 사용할 수 없음"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlt oder nicht verfügbar"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفقود أو غير متاح"
+          }
         }
       }
     },
@@ -5927,6 +7883,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 카테고리 비우기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Kategorie leeren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إفراغ هذه الفئة"
           }
         }
       }
@@ -5963,6 +7931,18 @@
             "state" : "translated",
             "value" : "기타 일반 파일"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere reguläre Dateien"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملفات العادية الأخرى"
+          }
         }
       }
     },
@@ -5997,6 +7977,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previews 및 Recovered Items의 다른 파일은 사용자의 파일입니다. 파일 앱에서 검토하세요. 정리할 때 알 수 없는 폴더의 하위 항목까지 일괄 삭제하지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Dateien in „Previews“ und „Recovered Items“ kannst du selbst in „Dateien“ prüfen. Unbekannte Ordner werden nicht rekursiv gelöscht."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملفات الأخرى في Previews وRecovered Items تخصّك ويمكنك مراجعتها في «الملفات». لا يحذف التنظيف المجلدات غير المعروفة ومحتوياتها بشكل متكرر عبر مستوياتها."
           }
         }
       }
@@ -6033,6 +8025,18 @@
             "state" : "translated",
             "value" : "보류 중인 공간 회수 재시도"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausstehende Speicherfreigabe erneut versuchen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة محاولة استرداد المساحة المعلّقة"
+          }
         }
       }
     },
@@ -6067,6 +8071,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "동일한 미리보기는 여러 카테고리에서 파일 하나를 공유합니다. 한 카테고리를 비워도 다른 곳에서 사용하는 파일은 남습니다. 수정된 파일은 보존하고, 누락된 미리보기는 필요할 때 다시 생성합니다. 할당 바이트 수는 파일 시스템 측정값으로, 그만큼의 여유 공간을 보장하지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identische Vorschauen nutzen kategorienübergreifend eine Datei. Beim Leeren einer Kategorie bleiben anderweitig genutzte Dateien erhalten. Geänderte Dateien werden aufbewahrt, fehlende Vorschauen bei Bedarf neu erzeugt. Die belegten Bytes sind Dateisystemmesswerte und keine Zusage für freien Speicher."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشترك المعاينات المتطابقة في ملف واحد عبر الفئات. عند إفراغ فئة، تبقى الملفات المستخدمة في أماكن أخرى. يُحتفظ بالملفات المعدّلة وتُنشأ المعاينات المفقودة من جديد عند الحاجة. عدد البايتات المخصصة هو قياس من نظام الملفات، وليس ضمانًا لمساحة ستصبح فارغة."
           }
         }
       }
@@ -6103,6 +8119,18 @@
             "state" : "translated",
             "value" : "선택한 미리보기를 지울까요?"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewählte Vorschauen löschen?"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد مسح المعاينات المحددة؟"
+          }
         }
       }
     },
@@ -6137,6 +8165,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 카테고리는 사용 중입니다. 미리보기가 끝나면 다시 시도하세요."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Kategorie wird verwendet. Versuche es nach Abschluss der Vorschauerstellung erneut."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الفئة قيد الاستخدام. أعد المحاولة بعد انتهاء المعاينة."
           }
         }
       }
@@ -6173,6 +8213,18 @@
             "state" : "translated",
             "value" : "캐시 폴더를 사용할 수 없습니다. 다른 파일은 변경하지 않았습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Cache-Ordner ist nicht verfügbar. Andere Dateien wurden nicht verändert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلد الذاكرة المؤقتة غير متاح. لم تُمسّ الملفات الأخرى."
+          }
         }
       }
     },
@@ -6207,6 +8259,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비공개 캐시 카탈로그를 읽을 수 없습니다. 기존 파일은 보존했습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der private Cache-Katalog ist nicht lesbar. Vorhandene Dateien wurden beibehalten."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذرت قراءة فهرس الذاكرة المؤقتة الخاص. تم الاحتفاظ بالملفات الموجودة."
           }
         }
       }
@@ -6243,6 +8307,18 @@
             "state" : "translated",
             "value" : "파일 앱 또는 외장 드라이브에서 아카이브를 선택하세요. Feather는 원본을 현재 위치에서 읽고 이 기기의 비공개 임시 영역에서 압축 해제 및 서명을 진행합니다. 원본은 변경하지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Archiv in „Dateien“ oder auf einem externen Laufwerk. Feather liest das Original an seinem Speicherort. Entpacken und Signieren erfolgen in einem privaten Arbeitsbereich auf diesem Gerät. Die Quelle bleibt unverändert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر أرشيفًا من «الملفات» أو من محرك أقراص خارجي. يقرأ Feather الأصل في مكانه ويجري فك الضغط والتوقيع في مساحة مؤقتة خاصة على هذا الجهاز. ولا يُعدَّل الأصل مطلقًا."
+          }
         }
       }
     },
@@ -6277,6 +8353,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서명 ID 선택 또는 가져오기"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signieridentität auswählen oder importieren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار هوية توقيع أو استيرادها"
           }
         }
       }
@@ -6313,6 +8401,18 @@
             "state" : "translated",
             "value" : "라이브러리에서 계속"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Bibliothek fortfahren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتابعة في المكتبة"
+          }
         }
       }
     },
@@ -6347,6 +8447,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가져오지 못했습니다. 파일 접근 권한, 각 PEM의 크기가 256 KiB 이하인지 여부, 키가 신뢰된 localhost 인증서와 일치하는지 확인하세요. 기존 ID는 변경되지 않았습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import fehlgeschlagen. Prüfe den Dateizugriff, die maximale PEM-Größe von jeweils 256 KiB und ob der Schlüssel zu einem vertrauenswürdigen localhost-Zertifikat passt. Die bisherige Identität bleibt unverändert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر الاستيراد. تحقق من إمكانية الوصول إلى الملفات، ومن أن حجم كل ملف PEM لا يتجاوز 256 KiB وأن المفتاح يطابق شهادة موثوقًا بها لـ localhost. لم تتغير أي هوية سابقة."
           }
         }
       }
@@ -6383,6 +8495,18 @@
             "state" : "translated",
             "value" : "localhost TLS ID 가져오기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS-Identität für localhost importieren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استيراد هوية TLS لـ localhost"
+          }
         }
       }
     },
@@ -6417,6 +8541,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에서 가져오는 중"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import aus „Dateien“"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الاستيراد من «الملفات»"
           }
         }
       }
@@ -6453,6 +8589,18 @@
             "state" : "translated",
             "value" : "기존 서명으로 설치"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit vorhandener Signatur installieren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تثبيت باستخدام التوقيع الحالي"
+          }
         }
       }
     },
@@ -6487,6 +8635,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "라이브러리 항목을 사용할 수 없음"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothekseintrag nicht verfügbar"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنصر المكتبة غير متاح"
           }
         }
       }
@@ -6523,6 +8683,18 @@
             "state" : "translated",
             "value" : "로컬 HTTPS"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokales HTTPS"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS محلي"
+          }
         }
       }
     },
@@ -6557,6 +8729,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 HTTPS는 루프백을 통해 패키지를 iOS에 전달합니다. 페어링 설치는 사용자의 기기에 대해 승인된 페어링 기록을 사용합니다. 어느 경우든 앱 검증은 iOS가 수행합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über lokales HTTPS wird das Paket per Loopback an iOS übergeben. Die gekoppelte Installation nutzt einen autorisierten Kopplungseintrag für dein eigenes Gerät. In beiden Fällen prüft iOS die App."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسلّم HTTPS المحلي الحزمة إلى iOS عبر واجهة الاسترجاع المحلية. ويستخدم التثبيت بالإقران سجل إقران مصرّحًا به لجهازك. يتحقق iOS من التطبيق في كلتا الحالتين."
           }
         }
       }
@@ -6593,6 +8777,18 @@
             "state" : "translated",
             "value" : "로컬 HTTPS ID"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokale HTTPS-Identität"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هوية HTTPS المحلية"
+          }
         }
       }
     },
@@ -6627,6 +8823,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아직 검증된 서명이 없습니다. 앱을 변경하지 않고 설치하거나 자신의 ID로 직접 다시 서명하세요. 최종 검증은 iOS가 수행합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde noch keine Signatur verifiziert. Installiere die App unverändert oder signiere sie ausdrücklich erneut mit deiner eigenen Identität. iOS übernimmt die abschließende Prüfung."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُتحقق من أي توقيع بعد. ثبّت التطبيق من دون تغييره، أو اختر صراحةً إعادة توقيعه بهويتك الخاصة. يتولى iOS التحقق النهائي."
           }
         }
       }
@@ -6663,6 +8871,18 @@
             "state" : "translated",
             "value" : "페어링된 기기"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekoppeltes Gerät"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجهاز المُقترن"
+          }
         }
       }
     },
@@ -6697,6 +8917,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TLS ID 저장"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS-Identität sichern"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ هوية TLS"
           }
         }
       }
@@ -6733,6 +8965,18 @@
             "state" : "translated",
             "value" : "인증서 체인(리프 인증서가 먼저)과 그에 맞는 PEM 개인 키를 각각 선택하세요. 직접 관리하는 파일만 선택하세요. 원본은 읽기만 하고 수정하지 않습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Zertifikatskette (Endzertifikat zuerst) und den passenden privaten PEM-Schlüssel getrennt aus. Verwende nur Dateien, die du kontrollierst. Die Originale werden gelesen, aber nicht verändert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر سلسلة الشهادات (الشهادة الطرفية أولًا) ومفتاحها الخاص المطابِق بصيغة PEM كلًا على حدة. لا تختر إلا ملفات تتحكم فيها. تُقرأ الملفات الأصلية ولا تُعدَّل مطلقًا."
+          }
         }
       }
     },
@@ -6767,6 +9011,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에서 서명"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus „Dateien“ signieren"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقيع من «الملفات»"
           }
         }
       }
@@ -6803,6 +9059,18 @@
             "state" : "translated",
             "value" : "서명 감지됨"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signatur erkannt"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتُشف توقيع"
+          }
         }
       }
     },
@@ -6837,6 +9105,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TLS ID를 비공개 영역에 저장했습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS-Identität privat gesichert."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُفظت هوية TLS في مساحة خاصة."
           }
         }
       }
@@ -6873,6 +9153,18 @@
             "state" : "translated",
             "value" : "서명 옵션을 열지 않아도 가져오기를 완료할 수 있습니다. 가져온 앱은 라이브러리에서 찾을 수 있습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Import kann ohne Öffnen der Signieroptionen abgeschlossen werden. Die importierte App findest du in deiner Bibliothek."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن إكمال الاستيراد من دون فتح خيارات التوقيع. ستجد التطبيق المستورَد في مكتبتك."
+          }
         }
       }
     },
@@ -6907,6 +9199,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 파일을 열 수 없습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die gewählte Datei konnte nicht geöffnet werden."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر فتح الملف المحدد."
           }
         }
       }
@@ -6943,6 +9247,18 @@
             "state" : "translated",
             "value" : "이 항목은 더 이상 사용할 수 없습니다. 다른 앱을 대신 선택하지 않았습니다."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Objekt ist nicht mehr verfügbar. Es wurde keine andere App ausgewählt."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد هذا العنصر متاحًا. لم يُحدَّد أي تطبيق آخر."
+          }
         }
       }
     },
@@ -6977,6 +9293,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에서 이미 신뢰하며 localhost에 유효한 본인의 TLS ID를 사용하세요. 비공개 복사본은 파일 앱에 표시되지 않습니다. Feather는 키를 다운로드하거나 기기의 신뢰 설정을 변경하지 않습니다. 이 ID가 없으면 승인된 페어링 설치를 사용하세요."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende eine eigene TLS-Identität für localhost, der dieses Gerät bereits vertraut. Ihre private Kopie ist in „Dateien“ nicht sichtbar. Feather lädt keine Schlüssel herunter und ändert keine Vertrauenseinstellungen. Nutze ohne diese Identität die autorisierte gekoppelte Installation."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم هوية TLS تخصّك وصالحة لـ localhost وموثوقًا بها مسبقًا على هذا الجهاز. لا تظهر نسختها الخاصة في «الملفات». لا ينزّل Feather المفاتيح ولا يغيّر إعدادات الثقة بالجهاز مطلقًا. إذا لم تتوفر هذه الهوية، فاستخدم التثبيت بالإقران المصرّح به."
           }
         }
       }
@@ -29781,6 +32109,18 @@
             "state" : "translated",
             "value" : "IPA, TIPA 또는 ZIP 선택"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA, TIPA oder ZIP auswählen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار ملف IPA أو TIPA أو ZIP"
+          }
         }
       }
     },
@@ -29815,6 +32155,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공개 소스 아이콘"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbole öffentlicher Quellen"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيقونات المصادر العامة"
           }
         }
       }
@@ -29851,6 +32203,18 @@
             "state" : "translated",
             "value" : "이미지용 디스크 용량 총한도"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamtes Festplattenlimit für Bilder"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحد الإجمالي لمساحة الصور على القرص"
+          }
         }
       }
     },
@@ -29885,6 +32249,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일 앱에는 다시 생성할 수 있는 미리보기만 공유됩니다. 조건에 맞으며 익명으로 가져올 수 있는 공개 소스 아이콘은 불필요한 데이터를 제거한 축소판으로 저장됩니다. 다른 네트워크 이미지는 비공개로 유지됩니다. 여기서는 자격 증명, 패키지 또는 기록을 지우지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur neu erzeugbare Vorschauen werden in „Dateien“ bereitgestellt. Geeignete anonym abrufbare Quellsymbole werden als bereinigte Miniaturen gespeichert. Andere Netzwerkbilder bleiben privat. Zugangsdaten, Pakete und Verlauf werden hier nie gelöscht."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تُشارك في «الملفات» إلا المعاينات التي يمكن إنشاؤها من جديد. تُحفظ أيقونات المصادر العامة التي تستوفي الشروط ويمكن جلبها دون تعريف الهوية كصور مصغّرة منقّاة. وتبقى صور الشبكة الأخرى خاصة. لا تُمسح هنا بيانات الاعتماد أو الحِزم أو السجل مطلقًا."
           }
         }
       }
