@@ -1,0 +1,10 @@
+{
+  "result": "unavailable",
+  "executionMode": "finite-only",
+  "verifiedReadBytes": 6291456,
+  "case": "continued",
+  "source": "754d5597b3b857b34f29a8c492818fb9f0c27cb2",
+  "testOnly": true,
+  "physicalDevice": false,
+  "systemVisualsInspected": false
+}

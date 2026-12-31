@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "fixture": "bounded slow loopback",
+  "evidence": "two distinct processes, original ActivityKit object, matched actual daemon generation, advancing counters and observed cancellation",
+  "forceQuitTested": false,
+  "case": "relaunch",
+  "source": "754d5597b3b857b34f29a8c492818fb9f0c27cb2",
+  "testOnly": true,
+  "physicalDevice": false,
+  "systemVisualsInspected": false
+}

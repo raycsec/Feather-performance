@@ -1,0 +1,14 @@
+{
+  "source": "754d5597b3b857b34f29a8c492818fb9f0c27cb2",
+  "exit": 77,
+  "status": "unavailable-or-not-held",
+  "artifactsObserved": {
+    "activityObject": "passed",
+    "sameDaemonGenerationAcrossTwoProcesses": "passed",
+    "continuedSystemGrant": "unavailable"
+  },
+  "originalDeviceIPAUnchanged": true,
+  "instrumentedSimulatorOnly": true,
+  "physicalDeviceOrIslandVisuals": false,
+  "userForceQuitTested": false
+}
