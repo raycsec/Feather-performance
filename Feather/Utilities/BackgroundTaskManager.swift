@@ -14,8 +14,8 @@ final class BackgroundTaskManager {
 	private var nativeTasks: [UUID: BGTask] = [:]
 	private var lastReported: [UUID: PublicTaskState] = [:]
 
-	/// True when an iOS 26 request was accepted, so a second custom Live Activity isn't needed.
-	func start(_ id: UUID, kind: JobKind, expired: @escaping () -> Void) -> Bool {
+	/// A successful submit is a request, not a delivered grant. The caller distinguishes them.
+	func start(_ id: UUID, kind: JobKind, granted: @escaping () -> Void, expired: @escaping () -> Void) -> JobExecutionMode {
 		let generation=UUID()
 		generations[id]=generation; expiration[id] = expired
 		let title: String
@@ -26,7 +26,7 @@ final class BackgroundTaskManager {
 		case .install: title = NSLocalizedString("Installing", comment: "")
 		case .export: title = NSLocalizedString("Exporting", comment: "")
 		}
-		if #available(iOS 26.0, *), UIApplication.shared.applicationState != .background,
+		if #available(iOS 26.0, *), UIApplication.shared.applicationState == .active,
 			let bundleID = Bundle.main.bundleIdentifier {
 			let key = "\(bundleID).userTask.\(UUID().uuidString)" // New grant generation even for a resumed inbox job.
 			// Continued processing (unlike deferred BGProcessingTask) supports dynamic identifiers
@@ -45,6 +45,7 @@ final class BackgroundTaskManager {
 						return
 					}
 					self.nativeTasks[id] = native
+					granted()
 					native.expirationHandler = { [weak self] in
 						Task { @MainActor in self?.expire(id,generation) }
 					}
@@ -60,7 +61,7 @@ final class BackgroundTaskManager {
 				do {
 					try BGTaskScheduler.shared.submit(request)
 					nativeIDs[id] = key
-					return true
+					return .requested
 				} catch {
 					// Refused/unsupported: still run in the foreground with only UIKit's finite grace time.
 				}
@@ -70,8 +71,9 @@ final class BackgroundTaskManager {
 		let assertion = UIApplication.shared.beginBackgroundTask(withName: title) { [weak self] in
 			MainActor.assumeIsolated { self?.expire(id,generation) }
 		}
-		if assertion != .invalid { assertions[id] = assertion }
-		return false
+		guard assertion != .invalid else { return .foreground }
+		assertions[id] = assertion
+		return .finite
 	}
 
 	func report(_ job: JobRecord) {
@@ -120,3 +122,6 @@ final class BackgroundTaskManager {
 	}
 }
 #endif
+
+/// In-memory evidence only. Never restore a grant from a prior process or from a Live Activity.
+enum JobExecutionMode: Equatable { case requested, continued, scheduled, finite, foreground }

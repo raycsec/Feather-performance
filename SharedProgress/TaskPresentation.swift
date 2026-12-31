@@ -27,6 +27,7 @@ enum TaskOperation: String, Codable, Hashable {
 }
 
 enum TaskPhase: String, Codable, Hashable {
+	case waitingImport = "Received — waiting to import"
 	case waitingNetwork = "Waiting for network retry"
 	case waitingForSlot = "Waiting for a slot"
 	case verifyingLibrary = "Verifying stored data"

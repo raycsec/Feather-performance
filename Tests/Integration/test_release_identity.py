@@ -40,6 +40,14 @@ class ReleaseIdentity(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "background"):
             check_plists(self.host, self.ext)
 
+    def test_private_inbox_handler_must_use_host_namespace(self):
+        for last in ("com.other.inbox.processing", RELEASE_ID + ".inbox.*", None):
+            with self.subTest(last=last):
+                broken = copy.deepcopy(self.host)
+                broken["BGTaskSchedulerPermittedIdentifiers"] = [RELEASE_ID + ".userTask.*"] + ([last] if last else [])
+                with self.assertRaisesRegex(ValueError, "background"):
+                    check_plists(broken, self.ext)
+
     def test_stale_url_type_or_document_handler(self):
         for key in ("CFBundleURLTypes", "CFBundleDocumentTypes", "UTExportedTypeDeclarations"):
             with self.subTest(key=key):

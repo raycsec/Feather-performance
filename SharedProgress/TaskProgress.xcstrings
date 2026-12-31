@@ -846,6 +846,17 @@
           }
         }
       }
+    },
+    "Received — waiting to import": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已接收，等待导入"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

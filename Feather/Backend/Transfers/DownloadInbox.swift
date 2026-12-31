@@ -265,11 +265,12 @@ final class DownloadInbox: @unchecked Sendable {
 			}
 		}
 	}
-	func claim(_ id:UUID, previous:UUID?) throws -> InboxClaim {
+	func claim(_ expected:InboxReceipt) throws -> InboxClaim {
 		try locked {
+			let id = expected.identity.jobID
 			guard leases[id]==nil else { throw InboxError.busy }
 			let d=slot(id); var r=try receipt(d,id:id)
-			guard try info(d.appendingPathComponent("cancelled"))==nil, r.publication==previous, try checkedFile(payload(d))==r.bytes else { throw InboxError.invalid }
+			guard try info(d.appendingPathComponent("cancelled"))==nil, r == expected, try checkedFile(payload(d))==r.bytes else { throw InboxError.invalid }
 			r.publication=UUID(); try write(r,to:d)
 			let token=UUID(); leases[id]=token
 			return InboxClaim(receipt:r,file:payload(d),token:token)

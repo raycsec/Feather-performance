@@ -8,6 +8,8 @@ import Glibc
 
 enum JobKind: String, Codable, Sendable { case download, importApp, sign, install, export }
 enum JobStatus: String, Codable, Sendable { case running, succeeded, handedOff, failed, cancelled, interrupted }
+// Every entry into the durable import pipeline has an explicit source of execution authority.
+enum InboxTrigger: Equatable { case foreground, userResume, scheduled }
 enum JobUnit: String, Codable, Sendable { case bytes, items, percent }
 
 /// Verified publication facts, never a network/IO progress sample or an estimate of on-disk size.
@@ -40,6 +42,26 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	var downloadRetryAt:Date?
 	var downloadRetryDeadline:Date?
 	var archiveReuse:ArchiveReuseFacts?
+
+	// Parked is a *received* private archive that no CPU consumer started. An interrupted
+	// consumer has different consent semantics (iOS Stop and expiration may look identical).
+	var isParkedImport: Bool {
+		kind == .download && hasStagedArchive == true && awaitingSystemTransfer != true &&
+		stage == TaskPhase.waitingImport.rawValue && (status == .running || status == .interrupted)
+	}
+	var requiresInboxConsent: Bool {
+		kind == .download && status == .interrupted && hasStagedArchive == true && !isParkedImport
+	}
+	func canBeginInbox(_ trigger: InboxTrigger, generation: Int) -> Bool {
+		guard kind == .download, (downloadRetryCount ?? 0) == generation,
+			status == .running || status == .interrupted else { return false }
+		if isParkedImport { return true }
+		// Background launches can redeem only parked deliveries, never an interrupted consumer,
+		// an unverified daemon request, or a user-initiated Files/sign/export/install action.
+		if case .scheduled = trigger { return false }
+		if requiresInboxConsent { return trigger == .userResume }
+		return hasStagedArchive != true && awaitingSystemTransfer == true
+	}
 
 	// This is the fraction of the *current stage*, never a weighted estimate of the job.
 	var fraction: Double? {
@@ -174,16 +196,30 @@ struct JobLedger {
 		return true
 	}
 
-	/// A verified inbox record plus an existing transfer authorization are BOTH required.
-	mutating func restoreInbox(_ id: UUID, foreground: Bool, now: Date = Date()) -> Bool {
-		guard let i = records.firstIndex(where: {
-			$0.id == id && $0.kind == .download && ($0.hasStagedArchive == true || $0.awaitingSystemTransfer == true)
-		}) else { return false }
-		switch records[i].status {
-		case .running: guard records[i].awaitingSystemTransfer == true else { return false }
-		case .interrupted: guard foreground else { return false }
-		default: return false
-		}
+	/// A fresh URLSession delivery during suspension is not an execution grant. Call only after
+	/// moving the complete private file into the inbox. No file path or source URL is persisted.
+	mutating func parkInbox(_ id: UUID, generation: Int, now: Date = Date()) -> Bool {
+		guard let i = records.firstIndex(where: { $0.id == id && $0.canBeginInbox(.foreground, generation: generation) }),
+			records[i].awaitingSystemTransfer == true, records[i].hasStagedArchive != true else { return false }
+		records[i].status = .running; records[i].detail = nil; records[i].terminalReason = nil
+		records[i].updatedAt = now; records[i].stage = TaskPhase.waitingImport.rawValue
+		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = nil
+		records[i].downloadRetryAt = nil; records[i].downloadRetryDeadline = nil
+		records[i].current = nil; records[i].total = nil
+		return true
+	}
+
+	/// Only for the inbox's verified unleased TTL removals, never an inaccessible/missing file.
+	mutating func expireInbox(_ id: UUID, generation: Int) -> Bool {
+		guard let i = records.firstIndex(where:{ $0.id == id && $0.canBeginInbox(.userResume, generation:generation) }) else { return false }
+		records[i].status = .running // delegate to shared terminal transition, never launch a worker
+		return end(id, status:.failed, detail:nil, reason:.inboxExpired)
+	}
+
+	/// Both an app-owned verified receipt and an authorized job are necessary.
+	mutating func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, now: Date = Date()) -> Bool {
+		guard let i = records.firstIndex(where: { $0.id == id && $0.canBeginInbox(trigger, generation: generation) })
+			else { return false }
 		retiredStages.removeValue(forKey:id); stageBeforeWaiting.removeValue(forKey:id)
 		records[i].terminalReason = nil
 		records[i].status = .running; records[i].detail = nil; records[i].updatedAt = now

@@ -8,6 +8,7 @@ import UIKit
 final class JobCenter: ObservableObject {
 	static let shared = JobCenter()
 	@Published private(set) var jobs: [JobRecord] = []
+	@Published private(set) var executionModes: [UUID: JobExecutionMode] = [:]
 	@Published private(set) var systemActivityJobIDs: Set<UUID> = []
 	@Published private(set) var persistenceUnavailable = false
 	@Published private(set) var capacity = JobCapacityState()
@@ -131,12 +132,40 @@ final class JobCenter: ObservableObject {
 	}
 
 	/// Called only for a filesystem-validated ready receipt in our app-owned inbox.
-	func restoreInbox(_ id: UUID, foreground: Bool, onCancel handler: @escaping () -> Void) -> Bool {
+	func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, onCancel handler: @escaping () -> Void) -> Bool {
 		bootstrap()
-		guard !persistenceUnavailable, ledger.restoreInbox(id, foreground:foreground) else { return false }
-		onCancel[id] = handler
-		log(.restored, id, reason: .resumedTransfer)
-		checkpoint(immediate: true); publish()
+		guard mayWrite, !persistenceUnavailable else { return false }
+		var next = ledger
+		guard next.restoreInbox(id, trigger:trigger, generation:generation) else { return false }
+		// Persist the consumed authorization BEFORE work starts. If the process then dies
+		// (including force-quit), recovery cannot replay this consumer without a tap.
+		let snapshot = next.records, store = journal
+		do { try writeQueue.sync { try store.writeDurably(snapshot) } }
+		catch { persistenceUnavailable = true; return false }
+		ledger = next; onCancel[id] = handler
+		log(.restored, id, reason: .resumedTransfer); publish()
+		return true
+	}
+
+	func expiredInbox(_ id: UUID, generation: Int) {
+		guard ledger.expireInbox(id, generation:generation) else { return }
+		onCancel.removeValue(forKey:id)
+		log(.ended, id, reason:.inboxExpired)
+		checkpoint(immediate:true); publish()
+	}
+
+
+	/// Do not ask the OS to schedule work until the *exact* private receipt generation is
+	/// journaled. Receiving a network callback in background does not grant CPU time.
+	func parkInbox(_ id: UUID, generation: Int, onCancel handler: @escaping () -> Void) -> Bool {
+		guard mayWrite, !persistenceUnavailable else { return false }
+		var next = ledger
+		guard next.parkInbox(id, generation:generation) else { return false }
+		let snapshot = next.records, store = journal
+		do { try writeQueue.sync { try store.writeDurably(snapshot) } }
+		catch { persistenceUnavailable = true; return false }
+		ledger = next; onCancel[id] = handler
+		log(.phase, id); publish()
 		return true
 	}
 
@@ -155,23 +184,27 @@ final class JobCenter: ObservableObject {
 	func noteDetachedRetry(_ id:UUID) {
 		if ledger.noteDetachedRetry(id) {log(.recovery,id,reason:.downloadSourceUnavailable);checkpoint(immediate:true);publish()}
 	}
-	func requestProcessingTime(_ id: UUID) {
+	func requestProcessingTime(_ id: UUID, scheduled: Bool = false) {
 		guard ledger.acceptTransferHandoff(id) else { return }
 		checkpoint(immediate: true)
-		beginProcessingTime(id, kind: .download)
+		if scheduled { executionModes[id] = .scheduled; log(.scheduledImportGranted,id) }
+		else { beginProcessingTime(id, kind: .download) }
 		publish()
 	}
 
 	private func beginProcessingTime(_ id: UUID, kind: JobKind) {
 		// Only fixed operation names are sent to system/lock-screen UI, never file names or error messages.
 		#if !targetEnvironment(macCatalyst)
-		if BackgroundTaskManager.shared.start(id, kind: kind, expired: { [weak self] in
+		let mode = BackgroundTaskManager.shared.start(id, kind: kind, granted: { [weak self] in
+			self?.executionModes[id] = .continued; self?.log(.continuedGranted,id)
+		}, expired: { [weak self] in
 			self?.interrupt(id, message: NSLocalizedString(
 				"Background time ended. Check the result before retrying from the original action.",
 				comment: "System interrupted background processing"), reason: .backgroundTimeExpired)
-		}) {
-			systemActivityJobIDs.insert(id)
-		}
+		})
+		executionModes[id] = mode
+		if mode == .requested { systemActivityJobIDs.insert(id); log(.continuedRequested,id) }
+		else { log(mode == .finite ? .finiteRuntime : .foregroundOnly,id) }
 		#endif
 	}
 
@@ -293,8 +326,9 @@ final class JobCenter: ObservableObject {
 			ledger=updated;log(.ended,id,reason:.userCancelled);publish()
 			DownloadManager.shared.revokeDormant(id);return
 		}
-		end(id,.cancelled,nil)
+		cancelRunning(id)
 	}
+	func cancelRunning(_ id: UUID) { end(id, .cancelled, nil) }
 	func interrupt(_ id: UUID, message: String, reason: DiagnosticReason = .interrupted) { end(id, .interrupted, message, reason: reason) }
 
 	private func end(_ id: UUID, _ status: JobStatus, _ detail: String?, reason override: DiagnosticReason? = nil, local: DiagnosticLocal? = nil) {
@@ -320,6 +354,7 @@ final class JobCenter: ObservableObject {
 		// after explicitly labelling that handoff; the ledger never claims installation succeeded.
 		BackgroundTaskManager.shared.stop(id, success: status == .succeeded || status == .handedOff, handedOff: status == .handedOff)
 		#endif
+		executionModes.removeValue(forKey:id)
 		systemActivityJobIDs.remove(id)
 		publish()
 		if status == .cancelled || status == .interrupted { stopWorker?() }

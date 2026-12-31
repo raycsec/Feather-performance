@@ -1713,6 +1713,94 @@
           }
         }
       }
+    },
+    "Resume received import": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续导入已接收的文件"
+          }
+        }
+      }
+    },
+    "Received. Waiting for system processing time or for Feather to open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已接收。正在等待系统分配处理时间或重新打开 Feather。"
+          }
+        }
+      }
+    },
+    "The system manages the network transfer, not the import.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统负责网络传输，导入由 Feather 处理。"
+          }
+        }
+      }
+    },
+    "Continued processing requested; not yet granted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已申请持续处理，尚未获准。"
+          }
+        }
+      }
+    },
+    "Continued processing granted. The system can stop this work.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已获准持续处理，系统仍可将其停止。"
+          }
+        }
+      }
+    },
+    "Using scheduled system time to import the received file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在系统分配的时间内导入已接收的文件。"
+          }
+        }
+      }
+    },
+    "Only limited background time is available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅可使用有限的后台时间。"
+          }
+        }
+      }
+    },
+    "App processing. No background time is confirmed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由应用处理，未确认后台执行时间。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

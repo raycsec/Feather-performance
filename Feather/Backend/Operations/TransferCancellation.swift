@@ -18,7 +18,9 @@ extension JobCenter {
         // verification failed; distinguish it from an explicitly rejected system request.
         let result = captured.reason == .workerFailed && captured.phase == .installing
             ? JobIssue(id: id, phase: captured.phase, reason: .deviceInstallFailure) : captured
-        if reason == .userCancelled { cancel(id) }
+        // A worker unwinding after Stop/expiration is not a user revocation of the
+        // dormant receipt. Only an explicit Cancel action may revoke that checkpoint.
+        if reason == .userCancelled { cancelRunning(id) }
         else { fail(id, message: result.reason.summary, reason: result.reason, local: DiagnosticLocal(error: error)) }
         return result
     }

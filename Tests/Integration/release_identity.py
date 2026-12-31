@@ -10,7 +10,7 @@ RELEASE_ID = "com.raysec.feather"
 def check_plists(host, widget):
     require(host.get("CFBundleIdentifier") == RELEASE_ID, "not the Raysec release host")
     require(widget.get("CFBundleIdentifier") == RELEASE_ID + ".activity", "wrong Live Activity identity")
-    require(host.get("BGTaskSchedulerPermittedIdentifiers") == [RELEASE_ID + ".userTask.*"],
+    require(host.get("BGTaskSchedulerPermittedIdentifiers") == [RELEASE_ID + ".userTask.*", RELEASE_ID + ".inbox.processing"],
             "wrong background task namespace")
     urls = host["CFBundleURLTypes"]
     require(any(row.get("CFBundleURLName") == RELEASE_ID and "feather" in row.get("CFBundleURLSchemes", [])

@@ -125,6 +125,7 @@ struct JobHistoryView: View {
 			.foregroundStyle(.secondary)
 			if job.status == .running {
 				JobBar(state: state)
+				Text(verbatim: executionDetail(job)).font(.footnote).foregroundStyle(.secondary)
 			}
 			if let facts=job.archiveReuse { ArchiveReuseDetails(facts:facts) }
 			if let attempts=job.downloadRetryCount {
@@ -147,11 +148,30 @@ struct JobHistoryView: View {
 			} else if let detail = job.detail, !detail.isEmpty {
 				Text(verbatim: detail).font(.footnote)
 			}
+			if job.requiresInboxConsent {
+				Button(issueText("Resume received import")) { DownloadManager.shared.resumeReceivedImport(job.id) }
+					.buttonStyle(.borderless)
+			}
 			if center.canCancel(job.id) {
 				Button(TaskWords.text("Cancel"), role: .destructive) { center.cancel(job.id) }
 					.buttonStyle(.borderless)
 			}
 		}
 		.padding(.vertical, 3)
+	}
+
+	/// Describe *observed* ownership only; a progress bar or a Live Activity isn't runtime.
+	private func executionDetail(_ job: JobRecord) -> String {
+		if job.isParkedImport { return issueText("Received. Waiting for system processing time or for Feather to open.") }
+		if job.kind == .download && job.awaitingSystemTransfer == true {
+			return issueText("The system manages the network transfer, not the import.")
+		}
+		switch center.executionModes[job.id] ?? .foreground {
+		case .requested: return issueText("Continued processing requested; not yet granted.")
+		case .continued: return issueText("Continued processing granted. The system can stop this work.")
+		case .scheduled: return issueText("Using scheduled system time to import the received file.")
+		case .finite: return issueText("Only limited background time is available.")
+		case .foreground: return issueText("App processing. No background time is confirmed.")
+		}
 	}
 }

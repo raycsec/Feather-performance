@@ -94,6 +94,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		_ application: UIApplication,
 		didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
 	) -> Bool {
+		#if os(iOS) && !targetEnvironment(macCatalyst)
+		InboxProcessingScheduler.shared.register()
+		#endif
 		HeartbeatManager.setPairingFileResolver { PrivateMaterialStore.pairingPath() }
 		DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
 		Storage.shared.migrateCertificatePasswords()

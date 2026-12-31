@@ -62,9 +62,9 @@ func crashWorker(_ dir:URL,id:UUID,point:String)throws {
         try fm.moveItem(at:root.appendingPathComponent(id.uuidString),to:root.appendingPathComponent(".incoming-"+id.uuidString))
         _exit(23)
     }
-    try expect(jobs.restoreInbox(id,foreground:false),"live handoff")
+    try expect(jobs.restoreInbox(id,trigger:.foreground,generation:0),"live handoff")
     _=jobs.acceptTransferHandoff(id); try db.write(jobs.records)
-    let claim=try store.claim(id,previous:r.publication)
+    let claim=try store.claim(r)
     try expect(claim.receipt.publication != nil,"publication marker not written")
     if point=="cancel" {
         // Simulate the harder case: cancelled inbox but STALE independent running journal.
@@ -142,7 +142,8 @@ if CommandLine.arguments.count==2 {
     session.downloadTask(with:URL(string:"http://127.0.0.1:\(port)/synthetic")!).resume()
     guard delegate.done.wait(timeout:.now()+60) == .success else{stop(72,"first transfer timed out")}
     session.finishTasksAndInvalidate()
-    let c=try local.claim(id,previous:nil)
+    guard let received = try local.scan().ready.first(where:{ $0.identity.jobID == id }) else { stop(73,"missing delivered receipt") }
+    let c=try local.claim(received)
     try expect(try Data(contentsOf:c.file)==Data(contentsOf:http.appendingPathComponent("expected.zip")),"delegate temp did not survive callback")
     try local.release(c,retain:false)
     // A separately reconnected daemon task is represented by a new real URLSession transfer here.
@@ -160,7 +161,7 @@ if CommandLine.arguments.count==2 {
     guard adapter.done.wait(timeout:.now()+60) == .success else{stop(72,"reattached transfer timed out")};second.finishTasksAndInvalidate()
     let resumed=try retryStore.scan().ready
     try expect(resumed.count==1 && resumed[0].generation==1 && resumed[0].identity.jobID==retryID,"new retry made another import identity")
-    try expect(ledger.restoreInbox(retryID,foreground:true) && ledger.acceptTransferHandoff(retryID),"recovered delivery not redeemable")
+    try expect(ledger.restoreInbox(retryID,trigger:.foreground,generation:1) && ledger.acceptTransferHandoff(retryID),"recovered delivery not redeemable")
     _=ledger.end(retryID,status:.succeeded,detail:nil)
     try expect(!ledger.reserveDownloadRetry(retryID,previous:1,at:Date(),deadline:Date().addingTimeInterval(10)),"success retried")
     print("PASS: real 503 Retry-After -> flushed retry journal -> process exit -> 200 ZIP, one receipt and original job")
@@ -177,10 +178,13 @@ for point in ["delivery","in-flight","cancel"] {
     try expect(scan.ready.count==1,"failed to salvage previously delivered bytes")
     let r=scan.ready[0]
     try expect(r.identity==identity(id) && r.bytes==bytes,"recovered wrong transfer")
-    try expect(!jobs.restoreInbox(id,foreground:false),"interrupted CPU or cold transfer started in background")
-    try expect(jobs.restoreInbox(id,foreground:true),"authorized foreground could not resume")
+    try expect(!jobs.restoreInbox(id,trigger:.scheduled,generation:0),"interrupted CPU or cold transfer started in background")
+    if point == "in-flight" {
+        try expect(!jobs.restoreInbox(id,trigger:.foreground,generation:0),"automatic foreground resurrected interrupted CPU")
+    }
+    try expect(jobs.restoreInbox(id,trigger: point == "in-flight" ? .userResume : .foreground,generation:0),"authorized import could not resume")
     try expect(jobs.acceptTransferHandoff(id),"missing separate CPU handoff")
-    let c=try store.claim(id,previous:r.publication)
+    let c=try store.claim(r)
     try expect(r.publication != c.receipt.publication && (r.publication != nil)==(point=="in-flight"),"crash-time publication attempt not distinguished")
     try expect(try Data(contentsOf:c.file)==signature,"reopened archive damaged")
     let receiptBytes=try Data(contentsOf:c.file.deletingLastPathComponent().appendingPathComponent("receipt.json"))
@@ -197,6 +201,45 @@ for point in ["delivery","in-flight","cancel"] {
     try expect(acks==2,"reversed system callbacks not acknowledged exactly once")
     try store.release(c,retain:false)
     try expect(try store.scan().ready.isEmpty,"original retained after import")
+}
+// Same production reducer/receipt/journal as the delegate and scheduler. This tests custody,
+// not iOS scheduler timing. A download, a worker grant, and consent to restart are distinct.
+do {
+    let dir=try subdir(), store=inbox(dir), db=journal(dir), job=UUID()
+    var live=JobLedger()
+    _=live.start(.download,title:"",stage:"Downloading",id:job,systemTransfer:true)
+    let r=try store.receive(systemFile:fixture(dir),identity:identity(job),response:ok)
+    try expect(!live.restoreInbox(job,trigger:.scheduled,generation:0),"network delivery is not a processing grant")
+    try expect(!live.parkInbox(job,generation:1) && live.parkInbox(job,generation:0),"wrong generation parked")
+    try expect(live.records[0].fraction == nil && live.records[0].isParkedImport,"waiting import claimed a percentage")
+    try db.writeDurably(live.records)
+    var next=JobLedger();next.recover(try db.read(),message:"stopped")
+    try expect(next.records[0].isParkedImport && !next.restoreTransfer(job),"staged package became a daemon transfer")
+    try expect(!next.restoreInbox(job,trigger:.scheduled,generation:1),"stale grant admitted")
+    try expect(next.restoreInbox(job,trigger:.scheduled,generation:0) && next.acceptTransferHandoff(job),"deferred handoff refused")
+    try db.writeDurably(next.records)
+    var stale = r; stale.generation = 2
+    try expect(rejects { _=try store.claim(stale) }, "stale receipt claimed a different generation")
+    let c=try store.claim(r)
+    _=next.end(job,status:.interrupted,detail:nil,reason:.backgroundTimeExpired)
+    try expect(!next.end(job,status:.cancelled,detail:nil),"late cancellation revoked interrupted input")
+    try store.release(c,retain:true)
+    try expect(try store.scan().ready.count == 1,"expiry lost private file")
+    for t in [InboxTrigger.foreground,.scheduled] {
+        try expect(!next.restoreInbox(job,trigger:t,generation:0),"Stop or expiry silently restarted")
+    }
+    var afterForceQuit=JobLedger();afterForceQuit.recover(try db.read(),message:"stopped")
+    try expect(afterForceQuit.records[0].requiresInboxConsent && !afterForceQuit.restoreInbox(job,trigger:.foreground,generation:0),"force-quit resurrected work")
+    try expect(next.restoreInbox(job,trigger:.userResume,generation:0),"explicit local resume failed")
+    _=next.end(job,status:.cancelled,detail:nil)
+    for t in [InboxTrigger.scheduled,.foreground,.userResume] {
+        try expect(!next.restoreInbox(job,trigger:t,generation:0),"cancellation ignored")
+    }
+    for kind in [JobKind.install,.sign,.export,.importApp] {
+        var bad=JobLedger();_=bad.start(kind,title:"",stage:TaskPhase.waitingImport.rawValue,id:job,systemTransfer:true)
+        try expect(!bad.parkInbox(job,generation:0) && !bad.restoreInbox(job,trigger:.scheduled,generation:0),"deferred non-download side effect")
+    }
+    print("PASS: deferred import custody, exact generation, expiration/Stop/force-quit and no blind install replay")
 }
 note("phase=http-envelope-ownership-and-negative-cases")
 let d=try subdir(),store=inbox(d),id=UUID(),key=identity(id)
@@ -222,8 +265,8 @@ let badDuplicate=try fixture(d,Data("Not found".utf8))
 try expect(try store.receive(systemFile:badDuplicate,identity:key,response:.init(status:404,expected:nil,range:nil,encoding:nil))==r,"rejected duplicate invalidated good receipt")
 let conflict=InboxIdentity(jobID:id,rowKey:String(repeating:"e",count:64),manual:false,source:nil)
 try expect(rejects { _=try store.receive(systemFile:dup,identity:conflict,response:ok) },"same UUID with a different identity accepted")
-let c=try store.claim(id,previous:nil)
-try expect(rejects { _=try store.claim(id,previous:nil) },"multiple readers leased same archive")
+let c=try store.claim(r)
+try expect(rejects { _=try store.claim(r) },"multiple readers leased same archive")
 try store.discard(id)
 let later=r.received.addingTimeInterval(3*86400)
 try expect(try store.scan(now:later).expired.isEmpty && fm.fileExists(atPath:c.file.path),"TTL deleted active reader")
@@ -232,11 +275,11 @@ try expect(try store.scan(now:later).expired==[id],"expired unleased archive ret
 try expect(try Data(contentsOf:outside)==signature,"outside file mutated")
 for terminal in [JobStatus.failed,.cancelled,.succeeded,.handedOff] {
     var j=JobLedger(); _=j.start(.download,title:"",stage:"",id:id,systemTransfer:true); _=j.end(id,status:terminal,detail:nil)
-    try expect(!j.restoreInbox(id,foreground:true),"revived terminal job")
+    try expect(!j.restoreInbox(id,trigger:.userResume,generation:0),"revived terminal job")
 }
 for kind in [JobKind.download,.importApp,.install,.sign,.export] {
     var j=JobLedger(); _=j.start(kind,title:"",stage:"",id:id)
-    try expect(!j.restoreInbox(id,foreground:true),"receipt created authorization")
+    try expect(!j.restoreInbox(id,trigger:.userResume,generation:0),"receipt created authorization")
 }
 let cap=DownloadInbox(root:try subdir().appendingPathComponent("inbox"),limits:.init(maxEntries:1,maxFileBytes:bytes,totalBytes:bytes,ttl:24))
 let candidates=try (0..<4).map { _ in (try fixture(d),identity(UUID())) }
@@ -292,6 +335,6 @@ _=dormant.start(.download,title:"",stage:"Downloading",id:dormantID,systemTransf
 _=dormant.reserveDownloadRetry(dormantID,previous:0,at:t,deadline:end,now:now)
 freshLedger.recover(dormant.records,message:"relaunch")
 try expect(freshLedger.canRevokeDormant(dormantID) && freshLedger.revokeDormant(dormantID),"cannot cancel prior to daemon reattachment")
-try expect(!freshLedger.restoreTransfer(dormantID) && !freshLedger.restoreInbox(dormantID,foreground:true),"late OS transfer revived revoked intent")
+try expect(!freshLedger.restoreTransfer(dormantID) && !freshLedger.restoreInbox(dormantID,trigger:.userResume,generation:0),"late OS transfer revived revoked intent")
 
 } catch {stop(74,"synthetic fixture operation threw",error:error)}

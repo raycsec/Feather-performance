@@ -1,7 +1,7 @@
 import Foundation
 
 /// Portable events contain only controlled values. Optional local metadata is removed by default on sharing.
-enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context, queued, admitted, archiveFacts }
+enum DiagnosticAction: String, Codable { case started, phase, sample, ended, restored, recovery, housekeeping, context, queued, admitted, archiveFacts, continuedRequested, continuedGranted, scheduledImportGranted, finiteRuntime, foregroundOnly }
 struct DiagnosticEvent: Codable, Identifiable {
 	let id: UUID
 	let at: Date
@@ -90,6 +90,11 @@ struct DiagnosticSummary {
 extension DiagnosticAction {
 	var title: String {
 		switch self {
+		case .continuedRequested: return issueText("Continued processing requested; not yet granted.")
+		case .continuedGranted: return issueText("Continued processing granted. The system can stop this work.")
+		case .scheduledImportGranted: return issueText("Using scheduled system time to import the received file.")
+		case .finiteRuntime: return issueText("Only limited background time is available.")
+		case .foregroundOnly: return issueText("App processing. No background time is confirmed.")
 		case .archiveFacts:return issueText("Archive publication facts")
 		case .queued: return issueText("Waiting for capacity")
 		case .admitted: return issueText("Resource granted")

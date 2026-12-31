@@ -195,38 +195,72 @@ final class DownloadManager: NSObject, ObservableObject {
                     }
                 }
                 for receipt in list.ready where !fresh.values.contains(where:{$0.identity.jobID==receipt.identity.jobID}) {
-                    begin(receipt,fromCallback:false)
+                    begin(receipt, trigger: .foreground)
                 }
             } catch {
                 // Never infer absence from a locked/inaccessible inbox. Reconcile on next foreground/unlock.
             }
         }
     }
+    func observeExpiredInbox(_ generations: [UUID:Int]) {
+        for (id, gen) in generations { markExpired(id, generation:gen) }
+    }
+
     private func markExpired(_ id:UUID,generation:Int) {
         let jobs=JobCenter.shared
         guard let row=jobs.jobs.first(where:{$0.id==id}), (row.downloadRetryCount ?? 0)==generation,
               !downloads.contains(where:{$0.jobID==id && $0.task != nil}) else{return}
-        if jobs.restoreInbox(id,foreground:true,onCancel:{}) { jobs.fail(id,message:DiagnosticReason.inboxExpired.summary,reason:.inboxExpired) }
-    }
-    private func begin(_ receipt:InboxReceipt,fromCallback:Bool) {
-        let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
         guard !processing.contains(id) else { return }
-        jobs.bootstrap()
-        if let old=jobs.jobs.first(where:{$0.id==id}), (old.downloadRetryCount ?? 0) != (receipt.generation ?? 0) {discard(id);return}
-        if let old=jobs.jobs.first(where:{$0.id==id}), [.failed,.cancelled,.succeeded,.handedOff].contains(old.status) {
-            discard(id); return
+        jobs.expiredInbox(id, generation:generation)
+    }
+    /// A person explicitly requested this **one** interrupted import. Do not authorize another
+    /// item on an incidental scene activation or network callback.
+    func resumeReceivedImport(_ id: UUID) {
+        guard JobCenter.shared.jobs.first(where: { $0.id == id })?.requiresInboxConsent == true else { return }
+        Task {
+            guard UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable,
+                  let scan = try? await Task.detached(priority:.utility, operation: { try DownloadInbox.shared.scan() }).value else { return }
+            for (expired,gen) in scan.expiredGenerations { markExpired(expired,generation:gen) }
+            guard let receipt = scan.ready.first(where: { $0.identity.jobID == id }) else { return }
+            begin(receipt, trigger:.userResume)
         }
-        // Never turn a receipt into fresh authorization. Recovery of interrupted CPU work runs only
-        // in an active, unlocked foreground; a newly delivered live download may continue in background.
-        let foreground=UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable
-        guard foreground || fromCallback else { return }
+    }
+
+    /// Park a live, fully accepted transfer. The delegate completion remains independent from
+    /// our local compute. A denial, a locked store or lack of BGProcessing support does not
+    /// grant permission to process in the network wake or to discard the received copy.
+    private func received(_ receipt: InboxReceipt) {
+        if UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable {
+            begin(receipt, trigger:.foreground)
+            return
+        }
+        let id = receipt.identity.jobID
+        if JobCenter.shared.parkInbox(id, generation:receipt.generation ?? 0, onCancel:{ [weak self] in
+            self?.revokeDormant(id)
+        }) {
+            downloads.first(where: { $0.jobID == id })?.task = nil
+            #if os(iOS) && !targetEnvironment(macCatalyst)
+            InboxProcessingScheduler.shared.request()
+            #endif
+        }
+    }
+
+    @discardableResult
+    func begin(_ receipt:InboxReceipt, trigger:InboxTrigger, completion: ((Bool) -> Void)? = nil) -> Bool {
+        let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
+        guard !processing.contains(id), UIApplication.shared.isProtectedDataAvailable,
+              trigger == .scheduled || UIApplication.shared.applicationState == .active else { return false }
+        jobs.bootstrap()
+        // Never discard by old UUID alone when a stale delegate/scan races a newer generation.
+        guard let old=jobs.jobs.first(where:{$0.id==id}), (old.downloadRetryCount ?? 0)==(receipt.generation ?? 0) else { return false }
+        if [.failed,.cancelled,.succeeded,.handedOff].contains(old.status) { discard(id); return false }
         let validationSignal=TransferCancellation()
-        guard jobs.restoreInbox(id,foreground:foreground,onCancel:{
+        guard jobs.restoreInbox(id,trigger:trigger,generation:receipt.generation ?? 0,onCancel:{
             validationSignal.cancel()
             if jobs.jobs.first(where:{$0.id==id})?.status == .cancelled {
                 Task.detached(priority:.utility) { try? DownloadInbox.shared.revoke(id) }
             }
-        }) else { return }
+        }) else { return false }
         processing.insert(id)
         let dl:Download
         if let current=downloads.first(where:{$0.jobID==id}) { dl=current }
@@ -237,8 +271,9 @@ final class DownloadManager: NSObject, ObservableObject {
         }
         dl.task=nil
         dl.sourceProvenance=Self.provenance(key.source) // no persisted download link, even on the original live delivery
-        jobs.requestProcessingTime(id)
+        jobs.requestProcessingTime(id, scheduled:trigger == .scheduled)
         Task {
+            defer { completion?(jobs.jobs.first(where: { $0.id == id })?.status == .succeeded) }
             do {
                 // Critical crash window: Core Data committed but the app hadn't acknowledged the inbox.
                 if let publication=receipt.publication, try LibraryPayload.exists("Imported",publication,storage:.shared) {
@@ -256,23 +291,23 @@ final class DownloadManager: NSObject, ObservableObject {
                     try jobs.checkRunning(id)
                     jobs.finish(id); discard(id); forget(id); return
                 }
-                let claim=try await Task.detached(priority:.utility) { try DownloadInbox.shared.claim(id, previous:receipt.publication) }.value
+                let claim=try await Task.detached(priority:.utility) { try DownloadInbox.shared.claim(receipt) }.value
                 guard jobs.jobs.first(where:{$0.id==id})?.status == .running else {
                     let keep=jobs.jobs.first(where:{$0.id==id})?.status == .interrupted
                     await Task.detached(priority:.utility) { try? DownloadInbox.shared.release(claim,retain:keep) }.value
                     forget(id); return
                 }
                 dl.inboxVersionID=claim.receipt.publication
-                // Acquire OS CPU time independently of the URLSession delivery contract.
-                FR.handlePackageFile(claim.file,download:dl) { error in
-                    Task { @MainActor in
-                        let state=jobs.jobs.first(where:{$0.id==id})?.status
-                        // Native cancellation/expiration can take time to unwind. Retain the file
-                        // until the consumer returns; only an interrupted attempt is eligible for recovery.
-                        await Task.detached(priority:.utility) { try? DownloadInbox.shared.release(claim,retain:state == .interrupted) }.value
-                        self.forget(id)
-                        if error != nil && state == .failed { UINotificationFeedbackGenerator().notificationOccurred(.error) }
-                    }
+                let failed: Bool = await withCheckedContinuation { continuation in
+                    FR.handlePackageFile(claim.file,download:dl) { error in continuation.resume(returning:error != nil) }
+                }
+                let state=jobs.jobs.first(where:{$0.id==id})?.status
+                // The worker really returned. Don't drop a lease or complete a deferred grant
+                // early merely because its UI disappeared. Only an interrupted attempt is resumable.
+                await Task.detached(priority:.utility) { try? DownloadInbox.shared.release(claim,retain:state == .interrupted) }.value
+                forget(id)
+                if failed && state == .failed && UIApplication.shared.applicationState == .active {
+                    UINotificationFeedbackGenerator().notificationOccurred(.error)
                 }
             } catch {
                 // Inability to inspect the library or claim a protected receipt is not proof the
@@ -283,6 +318,7 @@ final class DownloadManager: NSObject, ObservableObject {
                 forget(id)
             }
         }
+        return true
     }
     /// Reserve once before dispatch. A delayed background task remains OS-owned across suspension.
     /// Never schedule signing, importing or device installation here.
@@ -402,7 +438,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
             if let token=Self.token(task),let row=JobCenter.shared.jobs.first(where:{$0.id==key.jobID}),
                (row.downloadRetryCount ?? 0) != token.generation {return}
             guard let error else {
-                if let receipt { self.begin(receipt,fromCallback:true) }
+                if let receipt { self.received(receipt) }
                 return
             }
             guard !self.processing.contains(key.jobID) else { return }
