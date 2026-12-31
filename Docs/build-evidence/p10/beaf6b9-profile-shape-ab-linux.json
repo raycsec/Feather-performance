@@ -1,0 +1,25 @@
+{
+  "baseline": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "candidate": "beaf6b96a968e389e1c11f8350ac7ed79ed9bedc",
+  "kind": "one original synthetic input generation and exact private staging/review/registration-model admission",
+  "host": "Linux",
+  "appleIdentityOrDevice": false,
+  "databaseRowCreated": false,
+  "sourcePairAndLeafMembershipChecked": true,
+  "cases": {
+    "old": {
+      "schema-full": "accepted",
+      "schema-thin": "refused",
+      "schema-native": "refused",
+      "schema-native-binary": "refused",
+      "schema-no-platform": "refused"
+    },
+    "candidate": {
+      "schema-full": "accepted",
+      "schema-thin": "accepted",
+      "schema-native": "accepted",
+      "schema-native-binary": "accepted",
+      "schema-no-platform": "accepted"
+    }
+  }
+}
