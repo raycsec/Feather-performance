@@ -1,0 +1,17 @@
+{
+  "actualPhoneLockOrUnlockTested": false,
+  "defaultKeychainChanged": false,
+  "developerAuthorizationVerified": false,
+  "fixture": "fresh-app-on-new-simulator",
+  "fixtureContentsRemovedWithDevice": true,
+  "phases": {},
+  "physicalDevice": false,
+  "pkcs12Coverage": "production import/store/reopen with the resolved iOS simulator binary slice; no codesigning or installation",
+  "reason": "TimeoutExpired",
+  "result": "failed",
+  "simulatorSDK": "26.2",
+  "source": "c73a2c9ae05a139b7a4a774b859a51dac8b4db28",
+  "stage": "install-test-only",
+  "systemInstallTested": false,
+  "usesOwnerIdentity": false
+}

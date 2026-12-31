@@ -85,6 +85,15 @@ def await_report(p,phase,pid):
             return validate(json.loads(p.read_text()),phase,pid)
         time.sleep(.25)
     raise StageFailure(phase+'-receipt-timeout')
+def install_probe(device,app):
+    # Fresh, exact simulator only. A timeout is never a pass and never a reason to
+    # start another install/launch. Preserve the cutoff, not the full private environment.
+    started=time.monotonic()
+    try:command('xcrun','simctl','install',device,app,limit=180)
+    except subprocess.TimeoutExpired as error:
+        raise StageFailure('test-app-install-timeout') from error
+    return int(time.monotonic()-started)
+
 def parse_pid(s):
     m=re.search(r':\s*([1-9][0-9]*)\s*$',s);require(m,'no launched process evidence');return int(m.group(1))
 def main():
@@ -125,7 +134,8 @@ def main():
             raw=command('xcrun','simctl','create','Feather-KC-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2')
             device=str(uuid.UUID(raw));stage='boot'
             command('xcrun','simctl','boot',device,limit=150);command('xcrun','simctl','bootstatus',device,'-b',limit=480)
-            stage='install-test-only';command('xcrun','simctl','install',device,app)
+            stage='install-test-only';r['testInstallLimitSeconds']=180
+            r['testInstallElapsedSeconds']=install_probe(device,app)
             container=P(command('xcrun','simctl','get_app_container',device,bid,'data')).resolve()
             parts=[s.lower() for s in container.parts]
             require(device.lower() in parts and container.is_dir() and 'application' in parts,'unexpected disposable container')
