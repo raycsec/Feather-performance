@@ -15,11 +15,14 @@ struct ReviewCheck: Sendable, Identifiable {
     /// Most unknowns are advisory (for example, offline revocation).  This flag
     /// is only for original rights that this path cannot establish or preserve.
     let requiresExternalEntitlementReview: Bool
-    var preventsSigning: Bool { verdict == .blocked || requiresExternalEntitlementReview }
+    let requiredEvidence: Bool
+    /// Only missing mandatory evidence blocks. Unknown offline trust, for example,
+    /// is informational and must not be presented as the reason consent is disabled.
+    var preventsSigning: Bool { verdict == .blocked || requiresExternalEntitlementReview || (requiredEvidence && verdict != .matches) }
     var id: String { label }
-    init(_ label: String, _ verdict: ReviewVerdict, _ note: String, _ actual: String? = nil, requiresExternalEntitlementReview: Bool = false) {
+    init(_ label: String, _ verdict: ReviewVerdict, _ note: String, _ actual: String? = nil, requiresExternalEntitlementReview: Bool = false, requiredEvidence: Bool = false) {
         self.label=label; self.verdict=verdict; self.note=note; self.actual=actual
-        self.requiresExternalEntitlementReview=requiresExternalEntitlementReview
+        self.requiresExternalEntitlementReview=requiresExternalEntitlementReview; self.requiredEvidence=requiredEvidence
     }
 }
 struct ReviewTarget: Sendable, Identifiable {
