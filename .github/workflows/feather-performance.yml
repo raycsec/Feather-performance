@@ -86,6 +86,8 @@ jobs:
           python3 -B Tests/P2UI/test_gate.py
           python3 -B Tests/P3UI/test_gate.py
           python3 -B Tests/LegacyAttachments/check.py
+          python3 -B Tests/Performance2/AppleHost/test_attest.py
+          cc -std=c11 -Wall -Wextra -Werror -O2 Tests/Performance2/AppleHost/crc_probe.c -lz -pthread -o "$RUNNER_TEMP/crc-verify" && "$RUNNER_TEMP/crc-verify"
           python3 -B -m unittest discover -s Tests/Localization -p 'test_*.py'
           python3 Tests/Storage/test_extent_store.py
       - name: Prepare pinned public MiniZip source (no signing material)
@@ -246,6 +248,7 @@ jobs:
           name: Feather-unsigned
           path: ${{ runner.temp }}/tested-product
       - name: Validate same-run asset and prepare the same source revision for simulator
+        id: sim_sources
         run: |
           (cd "$RUNNER_TEMP/tested-product" && shasum -a 256 -c Feather-unsigned.ipa.sha256)
           python3 - "$RUNNER_TEMP/tested-product" <<'PY_VERIFY'
@@ -277,6 +280,20 @@ jobs:
           path: ${{ runner.temp }}/FeatherSmoke-screens/*.png
           if-no-files-found: error
           retention-days: 1
+
+      - name: Native Apple Silicon paired data-path measurement (separate from iOS UI)
+        id: arm_measure
+        if: ${{ !cancelled() && runner.arch == 'ARM64' && steps.sim_sources.outcome == 'success' }}
+        timeout-minutes: 12
+        run: bash Tests/Performance2/AppleHost/run.sh
+      - name: Save only the independently verified native host timing report
+        if: ${{ !cancelled() && steps.arm_measure.outcome == 'success' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Feather-Apple-Silicon-host-paired
+          path: ${{ runner.temp }}/Feather-apple-arm-paired.json
+          if-no-files-found: error
+          retention-days: 3
 
   p2_release_picker:
     # Additional same-revision gate, not a fallback or replacement for simulator.
