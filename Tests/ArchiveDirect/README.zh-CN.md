@@ -17,3 +17,11 @@
 **被系统终止后的成员恢复**：标准 direct 路径可保留一个已完整通过 ZIP 长度/CRC 的 8–512 MiB 常规成员。仅保留已存在、独立可验证的整块 CAS 引用；不缓存原 IPA、临时整树、签名密钥或半个 DEFLATE 流。每次重启都重新读取并 SHA-256 整个只读原件。完整原件身份、顺序、路径/模式/时间、长度、CRC 等条件一致后，重新逐块校验 CAS、再算整成员散列/CRC 才能跳过这一个成员的解压。其余成员照常处理，全部通过后才能发布。整源哈希、恢复验块的开销仍在；不是从任意字节续传。全库最多一个槽，有剩余空间水位、24 小时有效期与维护回收；正常完成/主动取消/普通失败会释放本次拥有的槽。不同来源不冒领旧状态。
 
 默认 `Tests/ArchiveDirect/run.sh` 包含真实双进程测试：第一进程在已通过 CRC 的 9 MiB 成员之后、下一个成员处理中被 SIGKILL，不发布版本。下一进程用新 UUID 重新指纹、恢复并逐字节对比；部分文件、改 ZIP 注释（长度仍相同）、未完整指纹三种情形均不跳过解压。恢复的第 3 MiB 主动取消，须在真实验块处停止且无版本/遗留槽。工作量实测见 `checkpoint-evidence.json`。
+
+## P9：只含修改时间的本地扩展元数据
+
+[IMUNavigator 4.2.4 (424) 的两份原始未签名包对照](imu-424-compatibility.json)。P8 在 STORE 版本第一层 App 目录的本地附加字段（偏移 117）拒绝输入：47 个成员的 Info-ZIP UT `0x5455` 都保留时间 flags=3，却复制了中央目录常用的 5 字节形式，只含 mtime。普通版本本地字段为 9 字节；两个包的中央目录、成员解码及全部 CRC 都可验证。**这是可选附加数据的非规范编码，不是下载为零，也不是 ZIP 整体损坏。** [Info-ZIP 的本地与中央时间字段说明](https://libzip.org/specifications/extrafld.txt)。
+
+仅对完整、有界、同一成员中央目录唯一 UT 字节逐字相同的紧凑形式允许原有受控暂存；不擅造缺少的 atime/ctime，不改变 ZIP 大小、名称、CRC、路径或存储语义。此例**仍需暂存空间**。修复前普通包已完整经备用路径导入/恢复，STORE 在直接检查时失败；修复后两份均经固定输入身份、完整暂存解码、CAS 入库/验证/恢复，还原全部 31 个文件、36,872,167 字节和 mode 均与独立 ZIP 读数一致。这里不是 iOS Files/真机安装验收。
+
+`Tests/ArchiveDirect/run.sh` 自动验证确定性自造小包的正负情况。可在持有上述两份**精确摘要**的本机，用编译好的 `time_extra_route` 和 `python3 Tests/ArchiveDirect/time_extra.py /absolute/path/to/time_extra_route --pair /path/to/IMUNavigator_Feather_STORE.ipa /path/to/IMUNavigator_Unsigned.ipa` 复核。它不寻找其他文件、不修改源、不下载资料，暂存与恢复写入独立临时目录。

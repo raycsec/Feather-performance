@@ -82,8 +82,27 @@ static int conflict(const struct FARNode *previous,const struct FARNode *current
 }
 static unsigned le16(const unsigned char *p){return (unsigned)p[0]|((unsigned)p[1]<<8);}
 static uint32_t le32(const unsigned char *p){return (uint32_t)le16(p)|((uint32_t)le16(p+2)<<16);}
-static int extras(const unsigned char *p,size_t n,int local,int64_t *mtime){
-    int fallback=0;
+/* Some STORE rewriters copy the central 0x5455 body verbatim into the
+   local header: mtime is present, flags for optional atime/ctime remain set.
+   Accept only the byte-identical, unambiguous central representation. This
+   exception concerns timestamps, never a payload bound, path, CRC or size. */
+static int matching_central_ut(const unsigned char *p,size_t n,const unsigned char *local){
+    int found=0;
+    while(n){
+        if(n<4)return 0;
+        unsigned tag=le16(p),len=le16(p+2);p+=4;n-=4;
+        if(len>n)return 0;
+        if(tag==0x5455){
+            if(found || len!=5 || memcmp(p,local,5))return 0;
+            found=1;
+        }
+        p+=len;n-=len;
+    }
+    return found;
+}
+static int extras(const unsigned char *p,size_t n,int local,int64_t *mtime,
+                  const unsigned char *central,size_t centralLen){
+    int fallback=0,seenUT=0,usedCompact=0;
     while(n){
         if(n<4)return -1;
         unsigned tag=le16(p),len=le16(p+2);p+=4;n-=4;
@@ -96,7 +115,15 @@ static int extras(const unsigned char *p,size_t n,int local,int64_t *mtime){
             if(flags&1)expected+=4;
             if(local && (flags&2))expected+=4;
             if(local && (flags&4))expected+=4;
-            if(len!=expected)return -1;
+            if(usedCompact)return -1;
+            if(len!=expected){
+                if(!local || seenUT || len!=5 || (flags!=3 && flags!=5 && flags!=7) ||
+                   !matching_central_ut(central,centralLen,p))return -1;
+                /* Imported by the existing checked staging path. Do not invent
+                   missing optional times or silently change CAS semantics. */
+                usedCompact=1;fallback=1;
+            }
+            seenUT=1;
             if(flags&1){int64_t value=(int64_t)(int32_t)le32(p+1);
                 if(value<0)fallback=1;else *mtime=value;}
             if(local && (flags&6))fallback=1; /* stage complex timestamp sets */
@@ -131,7 +158,7 @@ static int exact_at(int fd,void *out,size_t n,uint64_t pos){
    data; do not trust equal filename lengths alone. Common self-extracting
    ZIP preambles are handled via MiniZip's true positioned data offset. */
 static FARResult local_fields(int fd,unzFile zip,const unz_file_info64 *m,const char *raw,
-                              int64_t *mtime,int *fallback){
+                              int64_t *mtime,int *fallback,const unsigned char *central,size_t centralLen){
     if(unzOpenCurrentFile(zip)!=UNZ_OK)return FAR_INVALID_ARCHIVE;
     int extra=unzGetLocalExtrafield(zip,NULL,0);
     uint64_t data=unzGetCurrentFileZStreamPos64(zip);
@@ -146,7 +173,7 @@ static FARResult local_fields(int fd,unzFile zip,const unz_file_info64 *m,const 
            !exact_at(fd,name,m->size_filename,start+30)||memcmp(raw,name,m->size_filename))r=FAR_INVALID_ARCHIVE;
         else if((size_t)extra>sizeof(buf))*fallback=1;
         else if(extra && !exact_at(fd,buf,(size_t)extra,data-(size_t)extra))r=FAR_INVALID_ARCHIVE;
-        else if(extra){int result=extras(buf,(size_t)extra,1,mtime);
+        else if(extra){int result=extras(buf,(size_t)extra,1,mtime,central,centralLen);
             if(result<0)r=FAR_INVALID_ARCHIVE;else if(result)*fallback=1;}
     }
     /* For a nonempty file this is metadata-only; CRC is mandatory during
@@ -229,7 +256,7 @@ static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,F
             }
             node->type=kind==S_IFDIR?'D':'F';node->size=m.uncompressed_size;node->crc=(uint32_t)m.crc;
             if(namesOnly){
-                int ignored=0;r=local_fields(fd,z,&m,raw,&node->mtime,&ignored);
+                int ignored=0;r=local_fields(fd,z,&m,raw,&node->mtime,&ignored,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0);
                 if(r)goto end;
                 continue;
             }
@@ -239,8 +266,8 @@ static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,F
             node->mtime=dos_mtime((uint32_t)m.dosDate,p->implicitTime);
             if(node->mtime<0)fallback=1;
             if(m.size_file_extra>sizeof(extra))fallback=1;
-            else{int e=extras(extra,m.size_file_extra,0,&node->mtime);if(e<0){r=FAR_INVALID_ARCHIVE;goto end;}if(e)fallback=1;}
-            r=local_fields(fd,z,&m,raw,&node->mtime,&fallback);if(r)goto end;
+            else{int e=extras(extra,m.size_file_extra,0,&node->mtime,NULL,0);if(e<0){r=FAR_INVALID_ARCHIVE;goto end;}if(e)fallback=1;}
+            r=local_fields(fd,z,&m,raw,&node->mtime,&fallback,extra,m.size_file_extra<=sizeof(extra)?m.size_file_extra:0);if(r)goto end;
             if(unzGetFilePos64(z,&node->pos)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;goto end;}
         }
         if(rc!=UNZ_END_OF_LIST_OF_FILE||ordinal!=global.number_entry){r=FAR_INVALID_ARCHIVE;goto end;}

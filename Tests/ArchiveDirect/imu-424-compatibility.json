@@ -1,0 +1,83 @@
+{
+  "baselineSource": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "host": "Linux x86_64; pinned MiniZip 2.1.2; production native archive and snapshot modules",
+  "inputOrigin": "Owner-authorized original IMUNavigator 4.2.4 (424) unsigned public release outputs (not copied into this repository).",
+  "baseline": [
+    {
+      "archive": "IMUNavigator_Feather_STORE.ipa",
+      "sha256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "direct": 1,
+      "stage": -1,
+      "stageCapture": -1,
+      "validate": -1,
+      "restore": -1,
+      "hashedBytes": 36883655,
+      "logicalBytes": 0,
+      "sourceUnchanged": true
+    },
+    {
+      "archive": "IMUNavigator_Unsigned.ipa",
+      "sha256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "direct": 15,
+      "stage": 0,
+      "stageCapture": 0,
+      "validate": 0,
+      "restore": 0,
+      "hashedBytes": 25397096,
+      "logicalBytes": 36872167,
+      "sourceUnchanged": true,
+      "files": 31,
+      "logicalVerifiedBytes": 36872167,
+      "verifiedZipEntries": 47,
+      "independentTreeSha256": "ee051d0db8cf62a8bbfae095db2bada5b911a5b537f5a2b37c2575fe4678c738"
+    }
+  ],
+  "withCompactUTCCompatibility": [
+    {
+      "archive": "IMUNavigator_Feather_STORE.ipa",
+      "sha256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "direct": 15,
+      "stage": 0,
+      "stageCapture": 0,
+      "validate": 0,
+      "restore": 0,
+      "hashedBytes": 36883655,
+      "logicalBytes": 36872167,
+      "sourceUnchanged": true,
+      "files": 31,
+      "logicalVerifiedBytes": 36872167,
+      "verifiedZipEntries": 47,
+      "independentTreeSha256": "ee051d0db8cf62a8bbfae095db2bada5b911a5b537f5a2b37c2575fe4678c738"
+    },
+    {
+      "archive": "IMUNavigator_Unsigned.ipa",
+      "sha256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "direct": 15,
+      "stage": 0,
+      "stageCapture": 0,
+      "validate": 0,
+      "restore": 0,
+      "hashedBytes": 25397096,
+      "logicalBytes": 36872167,
+      "sourceUnchanged": true,
+      "files": 31,
+      "logicalVerifiedBytes": 36872167,
+      "verifiedZipEntries": 47,
+      "independentTreeSha256": "ee051d0db8cf62a8bbfae095db2bada5b911a5b537f5a2b37c2575fe4678c738"
+    }
+  ],
+  "firstDivergence": {
+    "zipMember": "Payload/IMUNavigator.app/",
+    "localHeaderOffset": 62,
+    "localExtraFieldOffset": 117,
+    "tag": "0x5455",
+    "flags": 3,
+    "encodedBodyBytes": 5,
+    "mtimePresent": true,
+    "atimePresent": false,
+    "matchingCentralTimestampBytes": true
+  },
+  "nativeReadersAndCRCAndCASAndRestoredBytesVerified": true,
+  "actualiOSFilesUIOrInstallationTestedHere": false,
+  "stageRequiredForThisPair": true
+}

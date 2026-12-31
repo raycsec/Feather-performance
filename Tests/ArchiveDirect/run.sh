@@ -23,6 +23,8 @@ done
 crypto="-lcrypto";target=""
 if [ "$(uname -s)" = Darwin ]; then crypto="";target="-target $(uname -m)-apple-macosx13.0"; fi
 cc -std=gnu11 -O2 -I"$io" "$root/Tests/ArchiveDirect/native.c" "$work"/*.o -pthread -lz $crypto -o "$work/native"
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -I"$io" "$root/Tests/ArchiveDirect/time_extra_route.c" "$work"/*.o -pthread -lz $crypto -o "$work/time_extra_route"
+python3 -B "$root/Tests/ArchiveDirect/time_extra.py" "$work/time_extra_route"
 python3 -B "$root/Tests/ArchiveDirect/fixtures.py" "$work/native" "$work"
 python3 -B "$root/Tests/ArchiveDirect/checkpoint.py" "$work/native" "$work"
 if command -v swiftc >/dev/null 2>&1; then
