@@ -48,3 +48,11 @@ dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead
 "$tmp/asset" "$tmp"
 swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,ProfileMatrix,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
 "$tmp/test" "$tmp"
+# P7: live Apple reference inputs are mandatory on Darwin, never replaced by portable stand-ins.
+# An optional local Linux run exercises the same consumer with explicitly labelled existing controls.
+if [[ "$(uname -s)" == Darwin || "${FEATHER_P7_PORTABLE_CONSENT:-0}" == 1 ]]; then
+    mode=apple-tools; [[ "$(uname -s)" == Darwin ]] || mode=non-apple-controls
+    swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift \
+        Feather/Backend/SigningReview/*.swift Tests/SigningAppleConsent/probe.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/p7-consent-probe"
+    python3 -B Tests/SigningAppleConsent/control.py "$tmp" "$mode"
+fi
