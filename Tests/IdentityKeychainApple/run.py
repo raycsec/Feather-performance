@@ -57,7 +57,7 @@ def generate(work,fixtures,*,modern=False):
     (fixtures/'public-leaf-sha256').write_text(hashlib.sha256((work/'selected.der').read_bytes()).hexdigest().upper())
     now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     for name,cert in (('member','selected'),('other','foreign')):
-        body={'Name':'not an Apple authorization','ApplicationIdentifierPrefix':['PROBE00001'],'TeamIdentifier':['PROBE00001'],
+        body={'Name':'not an Apple authorization','AppIDName':'Test only','TeamName':'Local tests','TimeToLive':1,'UUID':'B0EA3AC4-CC91-4F36-9B49-37F38469C35C','Version':1,'ApplicationIdentifierPrefix':['PROBE00001'],'TeamIdentifier':['PROBE00001'],
               'Entitlements':{'application-identifier':'PROBE00001.org.example.keychainprobe','com.apple.developer.team-identifier':'PROBE00001','get-task-allow':False},
               'CreationDate':now-datetime.timedelta(hours=1),'ExpirationDate':now+datetime.timedelta(hours=12),
               'Platform':['iOS'],'DeveloperCertificates':[(work/(cert+'.der')).read_bytes()]}

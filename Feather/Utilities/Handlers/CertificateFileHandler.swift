@@ -38,10 +38,8 @@ final class CertificateFileHandler: NSObject {
 	
 	func copy() async throws {
 		let folder = try PrivateMaterialStore.saveCertificate(_uuid, key: _key, profile: _provision)
-		let profile = folder.appendingPathComponent("profile.mobileprovision")
         do {
-            try PublicSigningInputs.validateImport(profile,key:folder.appendingPathComponent("identity.p12"),password:_keyPassword ?? "")
-            guard let decoded=CertificateReader(profile).decoded else { throw SigningIdentityProblem.profileUnreadable }
+            let decoded=try CertificateReader.validatedImport(at:folder,password:_keyPassword ?? "")
             preparedFolder=folder;_certPair=decoded
         } catch {
             // Only the new private UUID staging tree, never the caller's inputs or an older record.

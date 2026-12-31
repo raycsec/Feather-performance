@@ -35,7 +35,7 @@ def create(root):
         run('x509','-req','-in','leaf.csr','-CA','issuer.pem','-CAkey','issuer.key','-set_serial','424242','-days','2','-sha256','-out','leaf.pem')
         cert=run('x509','-in','leaf.pem','-outform','DER');P('leaf.der').write_bytes(cert)
         now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-        profile={'Name':'Local functional fixture','TeamIdentifier':['TEAM000001'],'ApplicationIdentifierPrefix':['PREFIX0001'],
+        profile={'Name':'Local functional fixture','AppIDName':'Test only','TeamName':'Local tests','TimeToLive':1,'UUID':'91AC9963-6611-448D-8412-7219ED1C9DC4','Version':1,'TeamIdentifier':['TEAM000001'],'ApplicationIdentifierPrefix':['PREFIX0001'],
                  'Platform':['iOS'],'CreationDate':now-datetime.timedelta(days=1),'ExpirationDate':now+datetime.timedelta(days=1),
                  'DeveloperCertificates':[cert],'Entitlements':{'application-identifier':'PREFIX0001.org.example.p9','get-task-allow':False}}
         P('profile.plist').write_bytes(plistlib.dumps(profile));run('cms','-sign','-binary','-nodetach','-in','profile.plist','-signer','issuer.pem','-inkey','issuer.key','-outform','DER','-out','profile.mobileprovision')

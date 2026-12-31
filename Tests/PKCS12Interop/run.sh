@@ -38,7 +38,8 @@ else
     swlink=("${link[@]}")
 fi
 swiftc -swift-version 5 -module-cache-path "$tmp/swift" -I "$tmp/mod" "${swflags[@]}" Feather/Backend/Operations/JobAdmission.swift \
-    Feather/Backend/Security/PrivateMaterialStore.swift Feather/Backend/SigningReview/*.swift Tests/PKCS12Interop/reopen.swift \
+    Feather/Backend/Security/PrivateMaterialStore.swift Feather/Backend/SigningReview/*.swift Feather/Utilities/AnyCodable.swift \
+    Feather/Utilities/CertificateReader/{CertificateReader,Models/CertificateModel}.swift Tests/PKCS12Interop/reopen.swift \
     "$tmp/metadata.o" "${swlink[@]}" -o "$tmp/reopen"
 "$tmp/reopen" "$tmp/inputs" "$mode"
 python3 -B Tests/PKCS12Interop/check.py "$tmp/inputs" "$tmp/p" "$tmp/native/test" "$mode" "$tmp/result.json"

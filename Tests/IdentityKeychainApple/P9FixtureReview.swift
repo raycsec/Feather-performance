@@ -3,7 +3,7 @@ import Foundation
 
 /// Only embedded in the separate fresh simulator executable. The regular, private
 /// store uses that disposable app's own document/support/Keychain namespace.
-enum P9ProbeIssue:String,Error {case source,storage,identity,authorization,integrity,algorithm}
+enum P9ProbeIssue:String,Error {case source,storage,identity,authorization,integrity,algorithm,fixtureMetadata}
 
 enum P9FixtureReview {
     private static let members=["modern-pbmac1.p12","modern-ber.p12"]
@@ -17,8 +17,11 @@ enum P9FixtureReview {
             let stage:URL
             do { stage=try PrivateMaterialStore.saveCertificate(id,key:key,profile:profile) }
             catch { throw P9ProbeIssue.storage }
-            let stored=stage.appendingPathComponent("identity.p12"),pub=stage.appendingPathComponent("profile.mobileprovision")
-            do { try PublicSigningInputs.validateImport(pub,key:stored,password:password) }
+            let stored=stage.appendingPathComponent("identity.p12")
+            do {
+                let actual=try CertificateReader.validatedImport(at:stage,password:password)
+                guard actual.Version==1 else {throw P9ProbeIssue.fixtureMetadata}
+            }
             catch SigningIdentityProblem.pbmac1Unavailable {throw P9ProbeIssue.algorithm}
             catch SigningIdentityProblem.unsupportedContainer {throw P9ProbeIssue.algorithm}
             catch SigningIdentityProblem.passwordOrIntegrity {throw P9ProbeIssue.integrity}

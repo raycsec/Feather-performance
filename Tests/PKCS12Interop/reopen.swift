@@ -27,6 +27,8 @@ import Foundation
             try PublicSigningInputs.validateImport(profile,key:src,password:password)
             let certID=UUID().uuidString
             let dest=try material.saveCertificate(certID,key:original,profile:envelope)
+            let admitted=try CertificateReader.validatedImport(at:dest,password:password)
+            precondition(admitted.Name=="Local functional fixture" && admitted.Version==1)
             let current=try PrivateMaterialMigration(documents:docs,support:support).privateDirectory(certID)
             precondition(dest.standardizedFileURL.path==current.standardizedFileURL.path)
             let pair=current.appendingPathComponent("identity.p12"),receipt=current.appendingPathComponent("profile.mobileprovision")
