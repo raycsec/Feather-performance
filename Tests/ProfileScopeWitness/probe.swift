@@ -12,12 +12,12 @@ func need(_ yes: Bool,_ why:String) throws {if !yes {throw Failed.observation(wh
         let high:[String:Any]=["com.apple.developer.kernel.increased-memory-limit":true,
                                 "com.apple.developer.kernel.extended-virtual-addressing":true,
                                 "com.apple.security.application-groups":["group.org.example.fixture"],
-                                "aps-environment":"development"]
+                                "aps-environment":"production"]
         let expectedRows = [
             "com.apple.developer.kernel.increased-memory-limit":("Requests a larger memory limit on supported devices.","true"),
             "com.apple.developer.kernel.extended-virtual-addressing":("Requests additional virtual address space on supported devices.","true"),
             "com.apple.security.application-groups":("Shares an app-group container with approved targets.","group.org.example.fixture"),
-            "aps-environment":("Selects the development or production push-notification environment.","development")]
+            "aps-environment":("Selects the development or production push-notification environment.","production")]
         let common:Set<String>=["application-identifier","com.apple.developer.team-identifier","keychain-access-groups","get-task-allow"]
         var rows=[[String:Any]]();var signedContainers=[Data]()
         for exact in [true,false] {

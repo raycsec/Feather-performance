@@ -12,7 +12,7 @@ if sys.argv[1]=='prepare':
           'ProvisionedDevices':['FAKE-ONE','FAKE-TWO','FAKE-THREE'],'DeveloperCertificates':[der]}
     base={'com.apple.developer.team-identifier':team,'get-task-allow':False,'keychain-access-groups':[seed+'.*']}
     advanced={'com.apple.developer.kernel.increased-memory-limit':True,'com.apple.developer.kernel.extended-virtual-addressing':True,
-              'com.apple.security.application-groups':['group.org.example.fixture'],'aps-environment':'development'}
+              'com.apple.security.application-groups':['group.org.example.fixture'],'aps-environment':'production'}
     for label,rule,delta in [('A','org.example.other.only',advanced),('B','org.example.testspace.*',{})]:
         p={**meta,'Entitlements':{**base,'application-identifier':seed+'.'+rule,**delta}}
         (tmp/(label+'.plist')).write_bytes(plistlib.dumps(p))

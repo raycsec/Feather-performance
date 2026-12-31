@@ -12,7 +12,7 @@
         {
           "declaredInProfile": true,
           "displayNote": "Selects the development or production push-notification environment.",
-          "displayValue": "development",
+          "displayValue": "production",
           "key": "aps-environment",
           "zhHansExplanationFromProductCatalog": "选择开发或生产推送通知环境。"
         },
@@ -164,7 +164,7 @@
   "sameGeneratedSelectedLeafBoth": true,
   "sameProfileDisplayNameBoth": true,
   "signedApplication": false,
-  "source": "60328764aaa18bff0a2486bc75c4c9706c1af29c",
+  "source": "941275ac2768a5e7170d3337e159e06c7fed452e",
   "testedRealP8ReviewModel": true,
   "visualDeviceUIObserved": false
 }
