@@ -41,3 +41,5 @@ Apple 系统边界：[长任务](https://developer.apple.com/documentation/backg
 
 
 另设同次构建、独立重装一次性测试 App 的 `--grant-result` 正式门。iOS26前台明确发起一次有真实字节的测试任务，读完经独立校验的 6 MiB 合成文件（模拟慢源节奏），不强制、伪造或绕开 BGContinuedProcessingTask。只有实际收到系统任务、系统 Foundation Progress 与同一 JobCenter 发布计数一致、且无同任务自有活动重复时，才记 observed pass。系统仅准有限 UIKit、拒绝或申请未交付则记录观察到的实际模式及未验证状态；仅在前台观察到系统授权**不等于**锁屏后已成功执行或系统卡片可视验证。三项测试互不以“另一个没获准”为跳过理由，分别存报告；没有证明就不放绿。
+
+网络夹具是仅127.0.0.1监听的合成试验，不为它放宽 App Transport Security、设系统代理或改信任库。[Apple 的本地网络/ATS 说明](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowslocalnetworking)指出近年系统对数字 IP 有访问限制；系统若拒绝该试验的本地传输，该项记为未验证/失败，不能据占位进度宣称后台重连通过。真实用户会话还必须分别验证本人授权的常规 HTTPS 来源。
