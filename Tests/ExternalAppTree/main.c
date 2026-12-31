@@ -14,7 +14,9 @@ static char base[1024],grant[2048],app[2048],stage[2048],file[2048],nested[2048]
 static void path(char *p,size_t n,const char *a,const char *b){int k=snprintf(p,n,"%s/%s",a,b);assert(k>0&&(size_t)k<n);}
 static void dir(const char *p){assert(!mkdir(p,0700));}
 static void create(const char *p,const char *text,mode_t mode){
-    int fd=open(p,O_CREAT|O_EXCL|O_RDWR,0600);assert(fd>=0);
+    int fd=open(p,O_CREAT|O_EXCL|O_RDWR,0600);
+    if(fd<0)fprintf(stderr,"synthetic fixture create failed (%s): %s\n",strerror(errno),strrchr(p,'/')?strrchr(p,'/')+1:p);
+    assert(fd>=0);
     assert(write(fd,text,strlen(text))==(ssize_t)strlen(text));assert(!fchmod(fd,mode));assert(!close(fd));
 }
 static FEAppTree *select_tree(void){FEAppTree *t=NULL;assert(!fe_app_tree_select(grant,&t,NULL,NULL));assert(t);return t;}
@@ -105,7 +107,18 @@ int main(int argc,char **argv){
     close(fd);assert(fe_app_tree_validate(t,NULL,NULL)!=0);fe_app_tree_close(t);
     path(p,sizeof(p),app,"link");assert(!symlink("original",p));expect_bad();assert(!unlink(p));
     assert(!link(file,p));expect_bad();assert(!unlink(p));
-    path(p,sizeof(p),app,"ORIGINAL");create(p,"duplicate",0600);expect_bad();assert(!unlink(p));
+    path(p,sizeof(p),app,"ORIGINAL");
+    struct stat alias,raw;
+    if(lstat(p,&alias)==0){
+        // Standard case-insensitive APFS cannot create two distinct siblings
+        // with these names. Prove it resolves to the untouched original.
+        assert(!lstat(file,&raw)&&alias.st_dev==raw.st_dev&&alias.st_ino==raw.st_ino);
+        assert_data(file,"fixture");
+        int collision=open(p,O_CREAT|O_EXCL|O_RDWR,0600);assert(collision<0&&errno==EEXIST);
+        puts("case-insensitive volume: original spelling resolves to identical inode; duplicate creation refused");
+    }else{
+        assert(errno==ENOENT);create(p,"duplicate",0600);expect_bad();assert(!unlink(p));
+    }
     path(p,sizeof(p),app,"unsupported");assert(!mkfifo(p,0600));expect_bad();assert(!unlink(p));
     path(p,sizeof(p),grant,"Other.app");dir(p);expect_bad();assert(!rmdir(p));
     assert(!symlink(app,p));expect_bad();assert(!unlink(p));
