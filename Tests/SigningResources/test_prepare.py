@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
         assert r.returncode == expected, r.stderr
     prepare(0)
     final_bundle = (temp / "Zsign/src/bundle.cpp").read_bytes()
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-packaging.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-diagnostics.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-identity.patch"],check=True)
     bundle = temp / "Zsign/src/bundle.cpp"

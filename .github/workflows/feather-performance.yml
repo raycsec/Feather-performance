@@ -57,6 +57,7 @@ jobs:
         run: |
           bash Tests/SigningReview/run.sh
           bash Tests/ReviewedSignerDiagnostics/run.sh
+          bash Tests/ReviewedProfilePackaging/run.sh
       - name: Ensure a real Mach-O assembler and linker are present (Ubuntu distribution packages)
         run: |
           if ! test -x /usr/lib/llvm-18/bin/ld64.lld; then
@@ -172,6 +173,7 @@ jobs:
           export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
           bash Tests/SigningReview/run.sh
           bash Tests/ReviewedSignerDiagnostics/run.sh
+          bash Tests/ReviewedProfilePackaging/run.sh
           bash Tests/ExternalDocuments/run.sh
           export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
           bash Tests/ArchiveIO/run.sh

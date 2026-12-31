@@ -74,20 +74,37 @@ diagnostic_post() {
         *) echo "$2" ;;
     esac
 }
+packaging_post() {
+    case "$1" in
+        src/bundle.cpp) echo 96313a06790c25b7dabde711e6731970b0b83ef5 ;;
+        src/bundle.h) echo efef39929e5b3025657abdb5ac373f80b5a829ed ;;
+        src/openssl.cpp) echo a288116074db19e8416ddf4e030cebff8ae0b798 ;;
+        src/openssl.h) echo 9f9d07d4a513ba06a219f6a2876ab4c1ecbd210f ;;
+        swift/zsign.mm) echo 52e630fb6f41552e46e63e1c3eef01d84e459817 ;;
+        *) diagnostic_post "$1" "$2";;
+    esac
+}
 complete_review() {
     local hash path expected_hash
     while read -r hash path; do
         expected_hash="$hash"
-        if [[ "${1:-}" == diagnostic ]]; then expected_hash="$(diagnostic_post "$path" "$hash")"; fi
+        case "${1:-}" in
+            diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
+        esac
         case "$path" in swift/zsign.hpp|swift/zsign.mm) continue ;; esac
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$images"
     while read -r hash path; do
         expected_hash="$hash"
-        if [[ "${1:-}" == diagnostic ]]; then expected_hash="$(diagnostic_post "$path" "$hash")"; fi
+        case "${1:-}" in
+            diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
+        esac
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$reviewed"
 }
+if complete_review packaging; then exit 0; fi
 if ! complete_review diagnostic; then
 if ! complete_review; then
     # Do not touch unstaged or staged changes to the two previously unpatched files.
@@ -121,3 +138,7 @@ fi
     git -C "$sub" apply "$diagpatch"
     complete_review diagnostic || { echo "Unexpected signing diagnostic adapter." >&2; exit 1; }
 fi
+packagepatch="$root/Patches/Zsign-reviewed-packaging.patch"
+git -C "$sub" apply --check "$packagepatch"
+git -C "$sub" apply "$packagepatch"
+complete_review packaging || { echo "Unexpected reviewed profile packaging adapter." >&2; exit 1; }

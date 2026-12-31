@@ -1,0 +1,243 @@
+diff --git a/src/bundle.cpp b/src/bundle.cpp
+index d00db5460c2fabf43716fc4fdba5fbe27f4a3dcb..96313a06790c25b7dabde711e6731970b0b83ef5 100644
+--- a/src/bundle.cpp
++++ b/src/bundle.cpp
+@@ -5,6 +5,11 @@
+ #include "sys/stat.h"
+ #include "sys/types.h"
+ #include <chrono>
++#include <cerrno>
++#ifndef _WIN32
++#include <fcntl.h>
++#include <unistd.h>
++#endif
+ 
+ ZBundle::ZBundle()
+ {
+@@ -118,6 +123,9 @@ bool ZBundle::GetObjectsToSign(const string& strFolder, jvalue& jvInfo)
+ 		jvalue jvNode;
+ 		if (GetSignFolderInfo(bundlePath, jvNode)) {
+ 			jvInfo["folders"].push_back(jvNode);
++		} else if (reviewedProfilePackaging && (ZFile::IsPathSuffix(bundlePath, ".app") ||
++		                                        ZFile::IsPathSuffix(bundlePath, ".appex"))) {
++			return NoteReviewedFailure(1, bundlePath.substr(m_strAppFolder.size()+1), "Info.plist");
+ 		}
+ 	}
+ 	
+@@ -343,6 +351,68 @@ void ZBundle::GetNodeChangedFiles(jvalue& jvNode, bool excludeProvisioning)
+ 	}
+ }
+ 
++// Restricted packaging for the existing single-identity, unmodified-entitlement
++// signer. A profile is an allowlist, NOT a request. Never write a wildcard grant
++// as a signed entitlement, choose rights on behalf of a target, or invent an ID.
++namespace {
++// Caller owns this private, leased staging directory. Never truncate a previous
++// inode (it may be a clone, link or read-only source), and never follow a link.
++bool replaceStagedProfile(const string& app, const string& bytes) {
++#if defined(_WIN32)
++	return false; // This reviewed path is for the iOS product.
++#else
++	if (bytes.empty() || bytes.size() > (16u<<20)) return false;
++	const char* dest = "embedded.mobileprovision";
++	const char* tmp = ".feather-profile-in-progress"; // reserved only in this owner's staging root
++	int dir = open(app.c_str(), O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
++	if (dir < 0) return false;
++	struct stat st;
++	bool ok = (fstatat(dir,dest,&st,AT_SYMLINK_NOFOLLOW)==0) ? S_ISREG(st.st_mode) : errno==ENOENT;
++	int fd = ok ? openat(dir,tmp,O_WRONLY|O_CLOEXEC|O_NOFOLLOW|O_CREAT|O_EXCL,0600) : -1;
++	if (fd < 0) { close(dir); return false; }
++	size_t n = 0;
++	while (n < bytes.size()) {
++		ssize_t wrote = write(fd,bytes.data()+n,bytes.size()-n);
++		if (wrote < 0 && errno==EINTR) continue;
++		if (wrote <= 0) break;
++		n += static_cast<size_t>(wrote);
++	}
++	ok = n == bytes.size() && fsync(fd)==0;
++	if (close(fd)!=0) ok = false;
++	if (ok) ok = renameat(dir,tmp,dir,dest)==0;
++	if (!ok) unlinkat(dir,tmp,0); // only the file exclusively created above
++	close(dir);
++	return ok;
++#endif
++}
++}
++
++bool ZBundle::PrepareReviewedProfile(const jvalue& tree) {
++	const string member = "embedded.mobileprovision";
++	if (!m_pSignAsset || m_pSignAssets || m_pSignAsset->m_bAdhoc || m_bRemoveProvision ||
++	    m_pSignAsset->m_strProvData.empty() || m_pSignAsset->m_strProvData.size() > (16u<<20) ||
++	    m_pSignAsset->m_strEntitleData.size() > (4u<<20) || tree["path"].as_string() != "/" ||
++	    (resourceCancelled && resourceCancelled())) return NoteReviewedFailure(5,"/",member);
++	// The current single-ID signer cannot safely produce distinct host/extension
++	// entitlement claims. Check the whole inventory *before* writing any profile.
++	for (size_t i=0; i<tree["folders"].size(); i++) {
++		const string name=tree["folders"][i]["path"].as_string();
++		if (ZFile::IsPathSuffix(name,".app") || ZFile::IsPathSuffix(name,".appex"))
++			return NoteReviewedFailure(5,name,member);
++	}
++	const string& concrete = m_pSignAsset->m_reviewedConcreteTarget;
++	if (concrete.empty() || concrete != tree["bundle_id"].as_string())
++		return NoteReviewedFailure(5,"/",member);
++	return replaceStagedProfile(m_strAppFolder,m_pSignAsset->m_strProvData) || NoteReviewedFailure(6,"/",member);
++}
++
++bool ZBundle::SealsReviewedProfile(const jvalue& manifest) const {
++	string one,two;
++	if (!m_pSignAsset || !ZSHA::SHA(m_pSignAsset->m_strProvData,one,two) || one.size()!=20 || two.size()!=32) return false;
++	const jvalue& item=manifest["files2"]["embedded.mobileprovision"];
++	return manifest["files"]["embedded.mobileprovision"].as_data()==one && item["hash"].as_data()==one && item["hash2"].as_data()==two;
++}
++
+ bool ZBundle::SignNode(jvalue& jvNode)
+ {
+ 	if (jvNode.has("files")) {
+@@ -463,6 +533,9 @@ if (reviewedFailure) return NoteReviewedFailure(4, strFolder, strBundleExe);
+ 		}
+ 	}
+ 
++	if (reviewedProfilePackaging && strFolder == "/" && !SealsReviewedProfile(jvCodeRes)) {
++		return NoteReviewedFailure(2, strFolder, "embedded.mobileprovision");
++	}
+ 	string strCodeResData;
+ 	jvCodeRes.style_write_plist(strCodeResData);
+ 	if (!ZFile::WriteFile(strCodeResFile.c_str(), strCodeResData)) {
+@@ -728,8 +801,10 @@ bool ZBundle::SignFolder(ZSignAsset* pSignAsset,
+ 		}
+ 	}
+ 
+-	ZFile::RemoveFileV("%s/embedded.mobileprovision", m_strAppFolder.c_str());
+-	if (!pSignAsset->m_strProvData.empty()) {
++	// The legacy exclusion flags have conflicting write/remove semantics. Never run
++	// that path for a reviewed operation, and never change the verified CMS bytes.
++	if (!reviewedProfilePackaging) ZFile::RemoveFileV("%s/embedded.mobileprovision", m_strAppFolder.c_str());
++	if (!reviewedProfilePackaging && !pSignAsset->m_strProvData.empty()) {
+ 		if (bRemoveProvision) {
+ 			if (!ZFile::WriteFileV(pSignAsset->m_strProvData, "%s/embedded.mobileprovision", m_strAppFolder.c_str())) { // embedded.mobileprovision
+ 				ZLog::ErrorV(">>> Can't write embedded.mobileprovision!\n");
+@@ -786,6 +861,7 @@ bool ZBundle::SignFolder(ZSignAsset* pSignAsset,
+ 	ZLog::PrintV(">>> ReadCache: \t%s\n", m_bForceSign ? "NO" : "YES");
+ 	ZLog::PrintV(">>> Exclude MobileProvision: \t%s\n", bRemoveProvision ? "NO" : "YES");
+ 
++	if (reviewedProfilePackaging && (!m_bForceSign || !PrepareReviewedProfile(jvRoot))) return false;
+ 	if (SignNode(jvRoot)) {
+ 		if (bEnableCache) {
+ 			ZFile::CreateFolder("./.zsign_cache");
+diff --git a/src/bundle.h b/src/bundle.h
+index 3eaf3d2c8936423e30a1f6b3dd5f5d0e1da741a8..efef39929e5b3025657abdb5ac373f80b5a829ed 100644
+--- a/src/bundle.h
++++ b/src/bundle.h
+@@ -11,6 +11,8 @@ class ZBundle
+ public:
+ 	// Per-sign operation, synchronous; no cross-job state or resource names.
+ 	function<bool()> resourceCancelled;
++	// Set only after the native loaded leaf and entire profile match the reviewed material.
++	bool reviewedProfilePackaging = false;
+ 	// Diagnostic observer for reviewed operations only. Never pass full filesystem paths,
+ 	// certificate data or raw global logger/error text across this boundary.
+ 	function<void(int, const string&)> reviewedFailure;
+@@ -52,6 +54,8 @@ public:
+ 
+ private:
+ 	bool SignNode(jvalue& jvNode);
++	bool PrepareReviewedProfile(const jvalue& tree);
++	bool SealsReviewedProfile(const jvalue& manifest) const;
+ 	void GetNodeChangedFiles(jvalue& jvNode, bool dontGenerateEmbeddedMobileProvision);
+ 	void GetChangedFiles(jvalue& jvNode, vector<string>& arrChangedFiles);
+ 	bool ModifyPluginsBundleId(const string& strOldBundleId, const string& strNewBundleId);
+diff --git a/src/openssl.cpp b/src/openssl.cpp
+index 27cb6308e1c541e4e5d93b59596636afd0acc6cf..a288116074db19e8416ddf4e030cebff8ae0b798 100644
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -566,6 +566,47 @@ ZSignAsset::ZSignAsset()
+ 	m_bSHA256Only = false;
+ }
+ 
++// The ordinary signer uses the whole profile dictionary as its output. Classify
++// only the conservative identity defaults; never rewrite or expand its claims.
++namespace {
++bool exactString(const jvalue& v, const string& expected) {
++	return v.is_string() && v.as_string() == expected;
++}
++bool stringListHas(const jvalue& list, const string& s) {
++	if (!list.is_array() || list.size() > 128) return false;
++	for (size_t i = 0; i < list.size(); i++) if (exactString(list[i], s)) return true;
++	return false;
++}
++bool simpleBundleID(const string& id) {
++	if (id.empty() || id.size() > 255 || id.front() == '.' || id.back() == '.' || id.find("..") != string::npos) return false;
++	for (unsigned char c : id) if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') &&
++	                             !(c >= '0' && c <= '9') && c != '.' && c != '-') return false;
++	return true;
++}
++} // namespace
++string ZSignAsset::ReviewedConcreteTarget(const jvalue& profile) {
++	const jvalue& grants = profile["Entitlements"];
++	if (!grants.is_object() || !grants["application-identifier"].is_string() ||
++	    !stringListHas(profile["Platform"],"iOS") || !profile["TeamIdentifier"].is_array() ||
++	    profile["TeamIdentifier"].size()!=1 || !profile["TeamIdentifier"][0].is_string()) return "";
++	const string id = grants["application-identifier"].as_string();
++	const string team = profile["TeamIdentifier"][0].as_string();
++	auto dot = id.find('.');
++	if (team.empty() || dot==string::npos || dot==0 || !simpleBundleID(id.substr(dot+1)) ||
++	    !stringListHas(profile["ApplicationIdentifierPrefix"],id.substr(0,dot))) return "";
++	vector<string> keys;
++	if (!grants.get_keys(keys)) return "";
++	for (const string& k : keys) {
++		const jvalue& v=grants[k];
++		if (k=="application-identifier") continue;
++		if (k=="com.apple.developer.team-identifier" && exactString(v,team)) continue;
++		if (k=="get-task-allow" && v.is_bool() && !v.as_bool()) continue;
++		if (k=="keychain-access-groups" && v.is_array() && v.size()==1 && exactString(v[0],id)) continue;
++		return "";
++	}
++	return id.substr(dot+1);
++}
++
+ bool ZSignAsset::Init(
+ 	const string& strCertFile,
+ 	const string& strPKeyFile, 
+@@ -576,6 +617,7 @@ bool ZSignAsset::Init(
+ 	bool bSHA256Only,
+ 	bool bSingleBinary)
+ {
++	m_reviewedConcreteTarget.clear();
+ 	m_bAdhoc = bAdhoc;
+ 	m_bSHA256Only = bSHA256Only;
+ 	m_bSingleBinary = bSingleBinary;
+@@ -605,6 +647,7 @@ bool ZSignAsset::Init(
+ 			m_strTeamId = jvProv["TeamIdentifier"][0].as_cstr();
+ 			if (m_strEntitleData.empty()) {
+ 				jvProv["Entitlements"].style_write_plist(m_strEntitleData);
++				if (strEntitleFile.empty()) m_reviewedConcreteTarget = ReviewedConcreteTarget(jvProv);
+ 			}
+ 		}
+ 	}
+diff --git a/src/openssl.h b/src/openssl.h
+index 8b71ba8453bfb1a25c87d7bcd60bf758e7a5dc15..9f9d07d4a513ba06a219f6a2876ab4c1ecbd210f 100644
+--- a/src/openssl.h
++++ b/src/openssl.h
+@@ -55,6 +55,10 @@ public:
+ 	string	m_strProvData;
+ 	string	m_strEntitleData;
+ 	string	m_strApplicationId;
++	// Nonempty only when the original, unmodified signing entitlement input is
++	// already narrowly scoped to this specific app. Not a trust decision.
++	string m_reviewedConcreteTarget;
++	static string ReviewedConcreteTarget(const jvalue& profile);
+ 
+ public:
+ 	void*	m_evpPKey;
+diff --git a/swift/zsign.mm b/swift/zsign.mm
+index 38361e51efceda359abcc2e125bb5878891f8fc5..52e630fb6f41552e46e63e1c3eef01d84e459817 100644
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -231,6 +231,7 @@ static int signBundle(
+ 	
+ 	atimer.Reset();
+ 	ZBundle bundle;
++	bundle.reviewedProfilePackaging = (reviewedLeaf != nil && reviewedProfile != nil);
+ 	if (diagnostic) bundle.reviewedFailure = [diagnostic](int code, const string& member) {
+ 		NSString *relative = member.empty() ? @"" : [[NSString alloc] initWithBytes:member.data() length:member.size() encoding:NSUTF8StringEncoding];
+ 		diagnostic(code, relative ?: @"");
