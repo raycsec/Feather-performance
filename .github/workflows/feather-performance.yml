@@ -76,6 +76,8 @@ jobs:
           python3 Tests/Storage/test_store_startup.py
           python3 Tests/SignaturePresence/test_presence.py
           python3 Tests/Activity/verify.py
+          python3 -B Tests/Performance2/test_fragments.py
+          python3 -B Tests/NoPromotions/verify.py
           python3 Tests/Storage/test_extent_store.py
       - name: Prepare pinned public MiniZip source (no signing material)
         run: |
