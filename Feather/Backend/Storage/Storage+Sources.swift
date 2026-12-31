@@ -82,7 +82,8 @@ extension Storage {
 		do {
 			for (url, repo) in rows {
 				try Task.checkCancellation()
-				let id = repo.id ?? url.absoluteString
+				let candidate = repo.id?.trimmingCharacters(in: .whitespacesAndNewlines)
+				let id = candidate.flatMap { $0.isEmpty ? nil : $0 } ?? url.absoluteString
 				guard seen.insert(id).inserted else { continue }
 				let query: NSFetchRequest<AltSource> = AltSource.fetchRequest()
 				query.predicate = NSPredicate(format: "identifier == %@ OR sourceURL == %@", id, url as NSURL)
