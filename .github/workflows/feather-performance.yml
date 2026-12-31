@@ -145,23 +145,6 @@ jobs:
           case "$sdk" in 26.2|26.2.*) ;; *) exit 1 ;; esac
           xcrun swift --version
           git submodule status --recursive
-      - name: Resolve project lockfile
-        id: resolve
-        run: |
-          xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
-            -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
-      - name: Compile Release for generic iPhoneOS (not simulator)
-        shell: bash
-        run: |
-          args=(-project Feather.xcodeproj -scheme Feather -configuration Release
-                -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived"
-                -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile
-                DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
-          xcodebuild "${args[@]}" build
-          xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
-      - name: Report all independent native macOS suites (never suppress a failing check)
-        if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
-        run: bash Scripts/check-macos-native.sh
       - name: Exercise and report each native signing-input, failure and profile-sealing suite
         if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
         timeout-minutes: 10
@@ -180,6 +163,23 @@ jobs:
             fi
           done
           exit "$failed"
+      - name: Resolve project lockfile
+        id: resolve
+        run: |
+          xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
+            -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+      - name: Compile Release for generic iPhoneOS (not simulator)
+        shell: bash
+        run: |
+          args=(-project Feather.xcodeproj -scheme Feather -configuration Release
+                -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived"
+                -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile
+                DEPLOYMENT_LOCATION=NO CODE_SIGNING_ALLOWED=NO)
+          xcodebuild "${args[@]}" build
+          xcodebuild "${args[@]}" -showBuildSettings -json > "$RUNNER_TEMP/build-settings.json"
+      - name: Report all independent native macOS suites (never suppress a failing check)
+        if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
+        run: bash Scripts/check-macos-native.sh
       - name: Archive reader plus unsigned and ad-hoc import round trips
         if: ${{ !cancelled() && steps.resolve.outcome == 'success' && steps.sdk.outcome == 'success' }}
         shell: bash
