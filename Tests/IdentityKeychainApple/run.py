@@ -2,7 +2,7 @@
 import argparse,datetime,hashlib,json,os,pathlib,plistlib,platform,re,secrets,shutil,subprocess,sys,tempfile,time,uuid
 from project import configure,require,ROOT,git
 P=pathlib.Path
-CASES={"first":{"missingDistinctFromEmpty","explicitEmptyRead","nonEmptyRead","conflictingInsertPreserved","mintedReference"},
+CASES={"first":{"missingDistinctFromEmpty","explicitEmptyRead","nonEmptyRead","conflictingInsertPreserved","mintedReference","verifiedRecoveryAddOnly","equalAndUnequalExistingBothRefused"},
        "second":{"productionKeychainAcrossRelaunch","selectedLeafAndProfileMember","nonmemberCannotConfirm","deletedPersistentRefIsNotFound","exactAccountRemovalPreservedNeighbour","exactCleanup","explicitEmptyIdentityEligible","missingCannotClaimEmptyIdentity","offlineAdvisoryDidNotBlock"}}
 UNAVAILABLE={-34018,-25308,-25291,-25293}
 class StageFailure(Exception):

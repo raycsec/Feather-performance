@@ -46,7 +46,7 @@ class Gate(unittest.TestCase):
             with patch.object(project,'git',command):
                 proj=project.configure(app,d/'spm',bundle,sha)
             pb=(proj/'project.pbxproj').read_text()
-            for name in ('Probe.swift','PublicSigningInputs.swift','CertificateSecret.swift','FixtureReview.swift','metadata.c'):
+            for name in ('Probe.swift','PublicSigningInputs.swift','CertificateSecret.swift','FixtureReview.swift','CredentialRecovery.swift','metadata.c'):
                 self.assertTrue((app/'Source'/name).is_file());self.assertIn('Source/'+name,pb)
             self.assertEqual((app/'Source/CertificateSecret.swift').read_bytes(),real(project.ROOT,'show',sha+':Feather/Backend/Security/CertificateSecret.swift'))
             self.assertIn(bundle,pb); self.assertIn('SUPPORTED_PLATFORMS = iphonesimulator',pb)
@@ -57,6 +57,9 @@ class Gate(unittest.TestCase):
     def test_limited_exact_keychain_queries_and_synthetic_run_origin(self):
         text=P(__file__).with_name('Probe.swift').read_text()
         self.assertIn('#if targetEnvironment(simulator)',text);self.assertIn('catch CredentialError.missing',text)
+        self.assertIn('CertificateSecret.insertOnlyIfAbsent(bytes,for:full)',text)
+        self.assertIn('CredentialRecovery.prepare(profile:profile,key:key,password:secret)',text)
+        self.assertIn('catch CredentialError.alreadyExists',text)
         self.assertIn('kSecAttrService as String:try service()',text);self.assertIn('kSecAttrAccount as String:account',text)
         self.assertIn('kSecValuePersistentRef as String:ref',text);self.assertNotIn('kSecMatchLimitAll',text)
         for bad in ('SecKeychainSetDefault','SecKeychainSetSearchList','SecItemDelete(','SecItemAdd(','SecPKCS12Import('):

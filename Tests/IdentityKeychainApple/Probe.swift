@@ -54,10 +54,21 @@ private func probe(_ phase:String)throws->[String:Any] {
         // Do not use a missing legacy item as an empty password.
         do {_ = try password(empty);throw Failed("missing-must-not-be-an-empty-password")}
         catch CredentialError.missing {}
-        try CertificateSecret.insert(Data(),for:empty)
-        try demand(try CertificateSecret.read(empty)==Data() && password(empty)=="","explicit-empty")
-        try CertificateSecret.insert(Data(secret.utf8),for:full)
-        try demand(try password(full)==secret,"explicit-value")
+        try demand(try CertificateSecret.isAbsent(empty) && CertificateSecret.isAbsent(full),"initial-presence")
+        try CertificateSecret.insertOnlyIfAbsent(Data(),for:empty)
+        try demand(try CertificateSecret.read(empty)==Data() && password(empty)=="" && !CertificateSecret.isAbsent(empty),"explicit-empty")
+        let profile=input.appendingPathComponent("member.cms"),key=input.appendingPathComponent("selected.p12")
+        let proof=try CredentialRecovery.prepare(profile:profile,key:key,password:secret)
+        // This isolated probe owns the UUID; production Core Data row checks belong
+        // to the separate store tests. Real file generation, leaf and SecItemAdd are used.
+        try proof.commit(profile:profile,key:key,requireLiveMissing:{
+            try demand(try CertificateSecret.isAbsent(full),"credential-no-longer-missing")
+        },addIfAbsent:{bytes in try CertificateSecret.insertOnlyIfAbsent(bytes,for:full)})
+        for duplicate in [Data(secret.utf8),Data()] {
+            do {try CertificateSecret.insertOnlyIfAbsent(duplicate,for:full);throw Failed("add-only-duplicate-accepted")}
+            catch CredentialError.alreadyExists {}
+        }
+        try demand(try password(full)==secret && !CertificateSecret.isAbsent(full),"explicit-value")
         let ref=try persistentRef(full), observed=readByMintedRef(ref)
         try demand(observed.0==errSecSuccess && observed.1==Data(secret.utf8),"ref-reads-same-value")
         // A racing duplicate must never change another stored passphrase.
@@ -67,7 +78,8 @@ private func probe(_ phase:String)throws->[String:Any] {
         let ids=SecretIDs(empty:empty,full:full,originalPID:getpid(),ref:ref)
         try JSONEncoder().encode(ids).write(to:state,options:.atomic)
         return ["result":"passed","stage":"first","pid":getpid(),"missingDistinctFromEmpty":true,
-                "explicitEmptyRead":true,"nonEmptyRead":true,"conflictingInsertPreserved":true,"mintedReference":true]
+                "explicitEmptyRead":true,"nonEmptyRead":true,"conflictingInsertPreserved":true,"verifiedRecoveryAddOnly":true,
+                "equalAndUnequalExistingBothRefused":true,"mintedReference":true]
     }
     let ids=try JSONDecoder().decode(SecretIDs.self,from:Data(contentsOf:state))
     try demand(UUID(uuidString:ids.empty) != nil && UUID(uuidString:ids.full) != nil && ids.empty != ids.full && getpid() != ids.originalPID,"different-process-required")
