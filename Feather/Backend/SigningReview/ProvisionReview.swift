@@ -104,7 +104,7 @@ struct ReviewInputs {
         case .invalid:
             checks.append(.init("Original entitlements",.blocked,invalidInput))
         case .notInspectable:
-            checks.append(.init("Original entitlements",.unknown,"Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification."))
+            checks.append(.init("Original entitlements",.unknown,"This signature format or architecture does not expose readable original entitlements. No capability is assumed."))
         }
         return .init(id:n,bundleID:id,main:n==0,checks:checks)
     }
