@@ -76,6 +76,17 @@ class ImportSink(unittest.TestCase):
         exe=dst/'Two.app/Media/Two';self.assertEqual(exe.read_bytes(),b'X'+original[1:-1]+b'Z')
         self.assertEqual((exe.stat().st_mode&0o777,exe.stat().st_mtime_ns),(0o751,1730000001000000000))
         self.assertEqual((dst/'Two.app/Empty').stat().st_mode&0o777,0o711)
+    def test_file_hash_boundaries_with_fragmented_input(self):
+        txid=new();app='Edges.app'
+        cases=[('A',b'a'*BLOCK),('B',b''),('C',b'c'*(BLOCK+1)),
+               ('D',b'd'*(BLOCK-1)),('E',b''),('Info.plist',b'x')]
+        tx=Writer(self.lib,self.db,txid,sum(len(data) for _,data in cases),len(cases)+1)
+        self.addCleanup(tx.abort);self.assertEqual(tx.dir(app),0)
+        for name,data in cases:self.assertEqual(tx.file(app+'/'+name,data),0)
+        self.assertEqual(tx.commit()[0],0);self.assertEqual(call(self.lib,VALIDATE,self.db,txid).entries,len(cases)+1)
+        dst=self.root/'dst';dst.mkdir();call(self.lib,RESTORE,self.db,txid,dst)
+        for name,data in cases:self.assertEqual((dst/app/name).read_bytes(),data)
+
     def test_rejected_events_poison_transaction(self):
         app='Demo.app'
         for event in ('ancestor','duplicate','case','dot','unicode','prefix','oversize','underrun','uncounted','missinginfo','link','no_traverse'):

@@ -37,8 +37,8 @@ static int gc_one(Job *j,int dir,int idx,dev_t dev,const char *n,int apply,uint6
     Meta m={0};int ok=!fstat(fd,&now)&&same_marker(st,now)&&now.st_nlink==1&&metadata(j,fd,dir,n,now,&m);
     // For an orphan do not trust the name, codec envelope, mode or samples.
     // Bypass the one-block cache; bind the actual read inode to the name again.
-    size_t len=0;j->loaded_n=0;
-    if(ok)ok=load_obj(j,key,j->base,&len)&&same_marker(j->cached,st)&&
+    size_t len=0;j->base_cache.n=0;
+    if(ok)ok=load_obj(j,key,j->base,&len)&&same_marker(j->base_cache.marker,st)&&
         !fstatat(dir,n,&now,AT_SYMLINK_NOFOLLOW)&&same_marker(now,st)&&now.st_nlink==1;
     if(!ok){close(fd);return fail(j,EBADMSG);}
     if(st.st_blocks<0||(uint64_t)st.st_blocks>(UINT64_MAX-*bytes)/512||*count==UINT64_MAX){close(fd);return fail(j,EOVERFLOW);}

@@ -86,8 +86,8 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
         // This version is only usable if the root Info.plist can be projected.
         if(t->depth==1&&!strcmp(name,"Info.plist")){if(!size||size>4*1024*1024)return import_errno(j,EFBIG);t->info=1;}
         if(!u64(j,&size))return j->err;
-        if(t->cp){strcpy(t->leaf,leaf);t->entry_mode=mode;t->entry_mtime=mtime;t->entry_size=size;t->cp->tracking=0;t->cp->offered=0;}
-        t->file=1;t->remaining=size;t->buffered=0;hinit(&t->file_hash);
+        if(t->cp){strcpy(t->leaf,leaf);t->entry_mode=mode;t->entry_mtime=mtime;t->cp->tracking=0;t->cp->offered=0;}
+        t->file=1;t->entry_size=t->remaining=size;t->buffered=0;hinit(&t->file_hash);
     }
     t->stats.entries++;return 0;
 }
@@ -107,7 +107,7 @@ static int fi_bytes(void *ctx,const void *buffer,size_t n){
     if(!running(j))return j->err;
     if(!t->file||n>t->remaining||(!buffer&&n))return import_errno(j,EBADMSG);
     const Byte *p=buffer;while(n){size_t k=BLOCK-t->buffered;if(k>n)k=n;
-        memcpy(j->original+t->buffered,p,k);hadd(&t->file_hash,p,k);
+        memcpy(j->original+t->buffered,p,k);if(t->entry_size>BLOCK)hadd(&t->file_hash,p,k);
         t->buffered+=k;t->remaining-=k;n-=k;p+=k;
         if(t->buffered==BLOCK&&fi_flush(t))return j->err;}
     return 0;
@@ -117,7 +117,7 @@ static int fi_file_end(void *ctx){
     if(!running(j))return j->err;
     if(!t->file||t->remaining)return import_errno(j,EBADMSG);
     if(fi_flush(t))return j->err;
-    Byte h[32];hend(&t->file_hash,h);if(!raw(j,h,32))return j->err;
+    Byte h[32];capture_file_digest(j,t->entry_size,&t->file_hash,h);if(!raw(j,h,32))return j->err;
     t->file=0;
     return t->cp&&t->cp->tracking?cp_seal(t,h):0;
 }

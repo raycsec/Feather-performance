@@ -146,6 +146,55 @@ class Snapshots(unittest.TestCase):
         self.assertEqual(s.new_payload_bytes,sum(x!=y for x,y in zip(a,b)))
         self.assertLess(s.manifest_bytes,10000)
         self.runop(RESTORE,v,self.out);self.assertEqual((self.out/self.app.name/'App').read_bytes(),b)
+    def test_whole_file_vs_partial_object_digest(self):
+        base=(b'01234567'*BLOCK)[:BLOCK]
+        p=self.app/'Asset';p.write_bytes(base);self.capture()
+        # A single span can cover only a prefix of a larger decoded object.
+        # Its key is NOT the file digest; both reconstruction and digest must match.
+        prefix=base[:BLOCK-63];p.write_bytes(prefix);v=new();s=self.capture(v=v)
+        self.assertEqual(s.new_payload_bytes,0)
+        self.runop(RESTORE,v,self.out)
+        self.assertEqual((self.out/self.app.name/p.name).read_bytes(),prefix)
+        # Single whole-object fast path must still check the independently
+        # recorded file digest *before* reporting end_file to a stream sink.
+        from test_import_sink import Sink, ENTRY, BYTES, END
+        ends=[];sink=Sink(ENTRY(lambda *_:0),BYTES(lambda *_:0),END(lambda _:ends.append(1) or 0))
+        stream=self.lib.fs_snapshot_stream
+        stream.argtypes=[C.c_char_p,C.c_char_p,C.POINTER(Sink),P,P,P,C.POINTER(Stats)]
+        args=(bytes(self.db),self.v.encode(),C.byref(sink),None,None,None,C.byref(Stats()))
+        self.assertEqual(stream(*args),0);self.assertEqual(ends,[1]);ends.clear()
+        mf=self.db/self.v/'manifest';blob=bytearray(mf.read_bytes())
+        digest=hashlib.sha256(base).digest();self.assertEqual(blob[-33:-1],digest)
+        blob[-2]^=1;mf.chmod(0o600);mf.write_bytes(blob);mf.chmod(0o400)
+        self.assertEqual(stream(*args),errno.EBADMSG);self.assertFalse(ends)
+
+    def test_alternating_overlay_cache_rejects_in_lease_damage(self):
+        import random
+        base=random.Random(212).randbytes(BLOCK);delta=bytearray(base)
+        # 65 alternating spans per logical block, including unaligned boundaries.
+        offsets=list(range(8191,BLOCK,32767));literals=bytearray()
+        for i in offsets:
+            delta[i]^=127;literals.append(delta[i])
+        p=self.app/'Code';p.write_bytes(base*2);self.capture()
+        p.write_bytes(delta*2);v=new();s=self.capture(v=v)
+        self.assertEqual(s.new_payload_bytes,len(offsets))
+        self.runop(RESTORE,v,self.out)
+        actual=self.out/self.app.name/p.name
+        self.assertEqual(actual.read_bytes(),delta*2);shutil.rmtree(self.out/self.app.name)
+        for original in (base,literals):
+            key=hashlib.sha256(original).hexdigest();obj=self.db/'objects'/f'{int(key[0],16):02x}'/key
+            data=obj.read_bytes();stamp=obj.stat().st_mtime_ns;events=[]
+            def change(_,done,total):
+                if done!=BLOCK:return
+                events.append(done);obj.chmod(0o600)
+                with obj.open('r+b') as f:f.write(bytes([data[0]^1]))
+                os.utime(obj,ns=(stamp,stamp));obj.chmod(0o400)
+            with self.assertRaises(OSError):
+                self.runop(RESTORE,v,self.out,progress=PROGRESS(change))
+            self.assertEqual(events,[BLOCK]);self.assertFalse(list(self.out.iterdir()))
+            obj.chmod(0o600);obj.write_bytes(data);obj.chmod(0o400)
+            self.runop(VALIDATE,v)
+
     def test_damage_never_publishes_output(self):
         (self.app/'data').write_bytes(os.urandom(BLOCK+125)); s=self.capture()
         with self.assertRaises(OSError): self.capture() # ID never overwritten

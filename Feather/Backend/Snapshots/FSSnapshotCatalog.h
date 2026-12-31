@@ -145,7 +145,7 @@ static int cat_range(Job *j,const CatRow *r,Query *q) {
         /* Same metadata-only decoding mode as a cold catalog build. Clearing
            catalog_add for a touched block enables the normal reference checks. */
         j->op=touch?FS_STREAM:FS_GC;j->catalog_add=touch?NULL:cat_add;
-        ok=running(j)&&restore_block(j,n);j->catalog_add=NULL;
+        ok=running(j)&&restore_block(j,n,NULL);j->catalog_add=NULL;
         if(ok&&touch){
             uint64_t first=off>q->range_off?off:q->range_off,last=off+n<upper?off+n:upper;
             size_t take=(size_t)(last-first);

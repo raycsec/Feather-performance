@@ -47,14 +47,15 @@ static const int DF=O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC;
 static const int RF=O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC;
 static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
 typedef unsigned char Byte;
+typedef struct {struct stat marker; size_t n; Byte key[32];} VerifiedObject;
 typedef struct {
-    int root,objects,hints,stage,refs,added,err,op,encode,shards[16]; Byte dirty[16]; struct stat cached;
+    int root,objects,hints,stage,refs,added,err,op,encode,shards[16]; Byte dirty[16]; VerifiedObject base_cache;
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
     void *catalog_ctx; Hash body_hash; int hashing_body;
-    FILE *mf,*audit; Hash mh; uint64_t total,manifest_written; size_t loaded_n,path_len;
-    Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],loaded[32],written_block_sha[32]; char path[(DEPTH+2)*256];
+    FILE *mf,*audit; Hash mh; uint64_t total,manifest_written; size_t path_len;
+    Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],written_block_sha[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
 static int running(Job *j){return !j->err&&(!(j->cancel&&j->cancel(j->ctx))||fail(j,ECANCELED));}
@@ -127,19 +128,22 @@ static int same_marker(struct stat a,struct stat b){
     return a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_mode==b.st_mode&&a.st_size==b.st_size&&
         CT(a).tv_sec==CT(b).tv_sec&&CT(a).tv_nsec==CT(b).tv_nsec&&MT(a).tv_sec==MT(b).tv_sec&&MT(a).tv_nsec==MT(b).tv_nsec;
 }
-static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
+static int load_cached(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObject *cache){
     char name[65];hex(key,name);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
     struct stat prior;
-    if(p==j->base&&j->loaded_n&&!memcmp(key,j->loaded,32)&&
-       !fstatat(dir,name,&prior,AT_SYMLINK_NOFOLLOW)&&same_marker(prior,j->cached)){*n=j->loaded_n;return 1;}
+    if(cache&&cache->n&&!memcmp(key,cache->key,32)&&
+       !fstatat(dir,name,&prior,AT_SYMLINK_NOFOLLOW)&&same_marker(prior,cache->marker)){*n=cache->n;return 1;}
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
     struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
     if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
     if(ok){int code=fsc_unpack(p,*n,key,n,sha);if(code)ok=fail(j,code);}
     struct stat after;
     if(ok)ok=!fstat(fd,&after)&&same_marker(s,after);
-    if(ok&&p==j->base){j->cached=after;memcpy(j->loaded,key,32);j->loaded_n=*n;}
+    if(ok&&cache){cache->marker=after;memcpy(cache->key,key,32);cache->n=*n;}
     close(fd);return ok||fail(j,EBADMSG);
+}
+static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
+    return load_cached(j,key,p,n,p==j->base?&j->base_cache:NULL);
 }
 static int reference(Job *j,const Byte key[32],int create){
     char n[65];hex(key,n);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);

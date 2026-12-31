@@ -91,6 +91,12 @@ static int probe_metadata(Job *j,char type,Meta *m){
     return ok;
 }
 #endif
+// save_block computed the digest over the original source (not an overlay
+// key). For a nonempty one-block file these are exactly the same SHA input.
+static void capture_file_digest(Job *j,uint64_t size,Hash *h,Byte out[32]){
+    if(size&&size<=BLOCK)memcpy(out,j->written_block_sha,32);
+    else hend(h,out);
+}
 static int capture_node(Job *j,int parent,char *name,int depth){
     if(depth>DEPTH||!component(name))return fail(j,EINVAL);
     if(!running(j))return 0;
@@ -111,11 +117,12 @@ static int capture_node(Job *j,int parent,char *name,int depth){
 #endif
     j->s->entries++;
     if(ok&&type=='F'){
-        uint64_t n=(uint64_t)s.st_size;Hash h;hinit(&h);ok=u64(j,&n);
+        uint64_t size=(uint64_t)s.st_size,n=size;Hash h;hinit(&h);ok=u64(j,&n);
         while(ok&&n&&running(j)){size_t k=n>BLOCK?BLOCK:(size_t)n;
             if(!readn(fd,j->original,k)){ok=fail(j,errno);break;}
-            hadd(&h,j->original,k);ok=save_block(j,k)&&report(j,k);n-=k;}
-        Byte file[32];hend(&h,file);if(ok)ok=raw(j,file,32);
+            if(size>BLOCK)hadd(&h,j->original,k);
+            ok=save_block(j,k)&&report(j,k);n-=k;}
+        if(ok){Byte file[32];capture_file_digest(j,size,&h,file);ok=raw(j,file,32);}
     }else if(ok&&type=='D'){
         DIR *d=list(fd);if(!d)ok=fail(j,errno);
         while(ok&&running(j)){struct dirent *v=next_entry(d);if(!v){if(errno)ok=fail(j,errno);break;}
@@ -138,16 +145,16 @@ static int replay_file(Job *j,int fd,Meta *m){
     off_t off=0;if(j->catalog_add){off=ftello(j->mf);if(off<0)return fail(j,errno);hinit(&j->body_hash);j->hashing_body=1;}
     uint64_t n=0;if(!u64(j,&n)||n>j->total-j->s->logical_bytes)return fail(j,EBADMSG);
     uint64_t size=n;if(!emit(j,'F',m,n,NULL))return 0;
-    Hash h;hinit(&h);
+    Hash h;hinit(&h);const Byte *whole_sha=NULL;
     while(n){size_t k=n>BLOCK?BLOCK:(size_t)n;
-        if(!running(j)||!restore_block(j,k))return 0;
-        if(j->op!=FS_GC)hadd(&h,j->original,k);
+        if(!running(j)||!restore_block(j,k,size<=BLOCK?&whole_sha:NULL))return 0;
+        if(j->op!=FS_GC&&!whole_sha)hadd(&h,j->original,k);
         if(j->sink){int rc=j->sink->bytes(j->ctx,j->original,k);if(rc)return fail(j,rc);}
         if(fd>=0&&!writen(fd,j->original,k))return fail(j,errno);
         if(!report(j,k))return 0;
         n-=k;}
-    Byte expected[32],real[32];hend(&h,real);
-    if(!raw(j,expected,32)||(j->op!=FS_GC&&memcmp(real,expected,32)))return fail(j,EBADMSG);
+    Byte expected[32],real[32];if(!whole_sha){hend(&h,real);whole_sha=real;}
+    if(!raw(j,expected,32)||(j->op!=FS_GC&&memcmp(whole_sha,expected,32)))return fail(j,EBADMSG);
     if(j->catalog_add){Byte h[32];hend(&j->body_hash,h);j->hashing_body=0;
         int e=j->catalog_add(j->catalog_ctx,j->path,'F',m->mode,(int64_t)m->sec,size,NULL,(uint64_t)off,h);
         if(e)return fail(j,e);}

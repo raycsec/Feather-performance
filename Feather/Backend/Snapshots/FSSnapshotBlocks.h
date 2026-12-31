@@ -14,13 +14,26 @@ static int candidate(Job *j,const Byte *p,size_t n,int which,Byte key[32],size_t
 typedef struct {uint32_t off,len;int equal;} Span;
 static int segment(Job *j,Byte key[32],uint64_t off,uint64_t n){return raw(j,key,32)&&u64(j,&off)&&u64(j,&n);}
 static int single(Job *j,Byte key[32],size_t n){uint64_t one=1;return u64(j,&one)&&segment(j,key,0,n);}
+// Find the *exact* end of a run. Bulk memcmp handles long unchanged
+// regions without a branch per byte. Never sample or round a run boundary.
+static size_t run_end(const Byte *a,const Byte *b,size_t n,size_t bn,size_t i,int equal){
+    size_t end=n<bn?n:bn;
+    if(equal){
+        i++; // Caller already compared the first byte.
+        while(end-i>=64&&!memcmp(a+i,b+i,64))i+=64;
+        while(i<end&&a[i]==b[i])i++;
+        return i;
+    }
+    while(++i<end)if(a[i]==b[i])return i;
+    return n; // Everything beyond the base is a literal.
+}
 // Dense signature blobs can contain hundreds of incidental matching bytes.
 // Keep exact changed literals; encode alternating equality-run lengths instead
 // of exploding each run into a separate 48-byte extent record.
 static int save_dense(Job *j,size_t n,Byte bk[32],size_t bn){
     uint64_t c=MAXSPAN+1,used=0;Byte start=j->original[0]==j->base[0];size_t i=0,literals=0;
-    while(i<n){size_t begin=i;int eq=i<bn&&j->original[i]==j->base[i];i++;
-        while(i<n&&eq==(i<bn&&j->original[i]==j->base[i]))i++;
+    while(i<n){size_t begin=i;int eq=i<bn&&j->original[i]==j->base[i];
+        i=run_end(j->original,j->base,n,bn,i,eq);
         size_t run=i-begin;
         if(!eq){memcpy(j->patch+literals,j->original+begin,run);literals+=run;}
         do{if(used>=sizeof(j->recipe))return 0;
@@ -38,7 +51,7 @@ static int restore_dense(Job *j,size_t n){
         !raw(j,j->recipe,(size_t)used)||(!j->catalog_add&&(!reference(j,bk,0)||!reference(j,dk,0))))return fail(j,EBADMSG);
     size_t bn=BLOCK,dn=BLOCK;
     if(j->op!=FS_GC){
-        j->loaded_n=0;
+        j->base_cache.n=0;
         if(!load_obj(j,bk,j->base,&bn)||!load_obj(j,dk,j->patch,&dn))return 0;
     }
     size_t i=0,lit=0,pos=0;
@@ -61,8 +74,8 @@ static int save_block(Job *j,size_t n){
         if(!candidate(j,j->original,n,w,bk,&bn))continue;
         Span spans[MAXSPAN];unsigned count=0;size_t changed=0,i=0;
         while(i<n&&count<MAXSPAN){
-            int equal=i<bn&&j->original[i]==j->base[i];size_t start=i++;
-            while(i<n&&equal==(i<bn&&j->original[i]==j->base[i]))i++;
+            int equal=i<bn&&j->original[i]==j->base[i];size_t start=i;
+            i=run_end(j->original,j->base,n,bn,i,equal);
             spans[count++]=(Span){(uint32_t)(equal?start:changed),(uint32_t)(i-start),equal};
             if(!equal){memcpy(j->patch+changed,j->original+start,i-start);changed+=i-start;}
         }
@@ -79,16 +92,27 @@ static int save_block(Job *j,size_t n){
     }
     return single(j,key,n);
 }
-static int restore_block(Job *j,size_t k){
+// whole_sha (when requested) describes the restored bytes only if they
+// exactly cover one complete canonical object verified by load_cached.
+static int restore_block(Job *j,size_t k,const Byte **whole_sha){
+    if(whole_sha)*whole_sha=NULL;
     uint64_t c=0;size_t done=0;if(!u64(j,&c)||!c)return fail(j,EBADMSG);
     if(c==MAXSPAN+1)return restore_dense(j,k);
     if(c>MAXSPAN)return fail(j,EBADMSG);
+    // Ordinary delta recipes alternate the same base and packed literals.
+    // Keep the first key in base, and other keys in the existing patch scratch.
+    // Its cache marker expires at block end (patch has other writers elsewhere).
+    VerifiedObject second={0};
     for(uint64_t i=0;i<c;i++){Byte key[32];uint64_t off=0,len=0;
         if(!raw(j,key,32)||!u64(j,&off)||!u64(j,&len)||!len||len>k-done||off>BLOCK-len||(!j->catalog_add&&!reference(j,key,0)))return fail(j,EBADMSG);
         if(j->op!=FS_GC){
-            if(!load_obj(j,key,j->base,&j->loaded_n))return 0;
-            if(off+len>j->loaded_n)return fail(j,EBADMSG);
-            memcpy(j->original+done,j->base+off,(size_t)len);}
+            int alternate=i&&memcmp(key,j->base_cache.key,32);
+            Byte *src=alternate?j->patch:j->base;
+            VerifiedObject *cache=alternate?&second:&j->base_cache;
+            size_t n;if(!load_cached(j,key,src,&n,cache))return 0;
+            if(off+len>n)return fail(j,EBADMSG);
+            memcpy(j->original+done,src+off,(size_t)len);
+            if(whole_sha&&c==1&&!off&&len==n)*whole_sha=j->base_cache.key;}
         done+=(size_t)len;
     }return done==k||fail(j,EBADMSG);
 }
