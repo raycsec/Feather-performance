@@ -14,6 +14,8 @@ Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点�
 2. 在该次运行的 **Artifacts** 区下载 **Feather-unsigned**，解开外层归档。在解出的目录执行 `shasum -a 256 -c Feather-unsigned.ipa.sha256`，并对照 `Feather-unsigned.verification.json` 内的提交与本次运行一致。
 3. 下载可能需要登录 GitHub，制品有保留期限。可参考 [P4 实际设备构建记录](https://github.com/raycsec/Feather-performance/actions/runs/52947638417)及[对应摘要和包体检查](Docs/build-evidence/e5654d2-unsigned.json)。记录仍在不代表过期制品仍能下载。这是**未签名**测试包，不能在普通 iPhone 上点开即装；安装仍取决于有效签名、描述文件和设备资格。
 
+[原版与本分支的签名兼容性对照：12 组相同的自造输入、已验证的结构差异、明确缺口，以及为什么不能拿工具返回成功当作真机授权签安](Tests/UpstreamSigningCompatibility/README.md)。
+
 ## 常用操作
 
 | 目的 | 从哪里开始 |

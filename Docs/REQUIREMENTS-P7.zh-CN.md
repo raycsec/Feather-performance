@@ -16,3 +16,5 @@
 - P4 的[5 项 Apple 隔离实验](build-evidence/e5654d2-apple-persistence-isolated.json)明确不代表 P4/P6 已含产品修复。P7 候选将相同原库启动和证书删除收据接入生产，包括冷启动后台授予、持久收件释放前的真实副本核验。详细见[产品持久层证据](P7/PRODUCT-PERSISTENCE.zh-CN.md)。真实收据、数据库行或文件代次不能证实时保留原件，不把“看不到”当作可删；受保护数据首次解锁前的真实 iOS 行为仍需物理验收。
 - 原生 Files 小 ZIP 已在 P4 模拟器通过；[P4 目录测试](build-evidence/e5654d2-directory-ui-boundary.json)没有证明第一次交付到 App。后续测试以自造父目录和该目录唯一标记确认当前位置，仍核同一具体目标、只读源/入库/重启和完整字节。
 - Linux 组件：[32/32 组](P7/linux-components-7a86de7.json)、[产品库启动/退休三组](P7/linux-product-storage-7a86de7.json)与[最终选择控制](P7/linux-consent-32fa59b.json)；后者是真实生产确认逻辑，但所用资料明确为非 Apple 平台对照。以上均不构成 iPhone 安装/锁屏或有效 Apple 开发者授权的验收。
+
+R53：锁定原版 `dcd33d8` 和依赖 `c4ba9da` 的[12 组相同合法自造输入测量](../Tests/UpstreamSigningCompatibility/README.md)。主/扩展、非 ASCII、二进制 plist、框架等识别结果和权限/设备未验范围分开。原生发现或受限签前匹配，并非原版和当前均已用某真实身份完成签名；通配与可选权益真实签安仍不能保证。R54：[中英首页与仓库清理审计](maintenance/README-AND-CLEANUP.zh-CN.md)保留 GPL 署名；小约 2.42MB 的 Git 追踪资产删减不是应用体积收益。
