@@ -25,8 +25,8 @@ class ReleaseIdentity(unittest.TestCase):
 
 
     def test_old_consistent_marketing_and_build_versions_are_rejected(self):
-        old = "2.10.0"
-        self.assertGreater(tuple(map(int,configured_release_version().split("."))), (2,10,0))
+        old = "2.11.0"
+        self.assertGreater(tuple(map(int,configured_release_version().split("."))), (2,11,0))
         for target in (self.host,self.ext):
             target.update(CFBundleShortVersionString=old,CFBundleVersion=old)
         with self.assertRaisesRegex(ValueError, "release CFBundleShortVersionString"):
@@ -37,7 +37,7 @@ class ReleaseIdentity(unittest.TestCase):
             for key in ("CFBundleVersion","CFBundleShortVersionString"):
                 with self.subTest(role=role,key=key):
                     host,widget=copy.deepcopy(self.host),copy.deepcopy(self.ext)
-                    (host if role=="host" else widget)[key]="2.10.0"
+                    (host if role=="host" else widget)[key]="2.11.0"
                     with self.assertRaisesRegex(ValueError,"wrong "+role+" release "+key):
                         check_plists(host,widget)
 

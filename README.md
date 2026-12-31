@@ -1,6 +1,6 @@
 # Feather Performance
 
-P9 fork version: **2.11.0** (Release marketing/build, host and Live Activity widget). This is this fork’s version, not an upstream release. See the same-commit test and prerelease records for availability.
+P10 source version: **2.12.0**, for both the app and its Live Activity widget. [Changes and limits](Docs/releases/2.12.0.md). A source version is not a download or proof of installation: only a published prerelease with its own commit and checksum is a verified IPA.
 
 ![Feather](.github/landing.png)
 
@@ -36,6 +36,8 @@ Verified P6 example: [run 52966695397, commit `8f8f928`](https://github.com/rayc
 
 | I want to… | In Feather |
 |---|---|
+| Import a certificate and profile | In Settings → Certificates, select the protected P12 and its matching provisioning profile. If a specific stage fails, note the short error code; replace either file in place. Replacing the P12 clears its prior password. No support report needs your private key or password. [Registration and format limits](Docs/P10-PROGRESS.zh-CN.md). |
+| Receive a document from another app | If its document menu offers **Open in Feather**, review the archive and choose **Import**. Dismissing the offer does not import it. This is not a general Share Extension and does not sign or install anything. If Feather is not offered, use the Files picker. [Supported types and checks](Tests/SystemDocumentOpen/README.md). |
 | Keep a package in the library | **Library → Import → Import from Files**. Choose an IPA, TIPA or ZIP with an app bundle. For an unpacked directory choose **App folder in Files** and select the `.app` or a parent containing exactly one `.app`. Check the displayed bundle ID before importing. |
 | Sign without keeping an extra input IPA | Use **Sign from Files** for an archive, or **App folder in Files → Use once** for a directory. Keep the selected drive connected. The source is read-only. A different volume or a transport requiring a whole IPA can still require a temporary copy and sufficient free space. |
 | Use a package already signed by its developer | Use the existing-signature route when offered. A signature *candidate* means evidence was found, not that the certificate is trusted, unrevoked, or valid for this device. If you need a standalone archive, export from the library. |

@@ -109,6 +109,9 @@ jobs:
           python3 -B Tests/VirtualOTA/test_virtual.py
           python3 -B Tests/ExternalAppPicker/test_program.py
           python3 -B Tests/ExternalAppPicker/test_external_open.py
+          python3 -B Tests/SystemDocumentOpen/fixture_check.py "$MINIZIP_DIR"
+          swiftc -parse-as-library Feather/Utilities/ExternalApp/ExternalFolderOpen.swift Tests/SystemDocumentOpen/intent_probe.swift -o "$RUNNER_TEMP/p10-document-policy"
+          "$RUNNER_TEMP/p10-document-policy"
           (cd Tests/P3DirectoryReview && python3 -B -m unittest -v)
           (cd Tests/Snapshots && python3 -B -m unittest -v test_external_app_capture)
           bash Tests/ExternalDocuments/run.sh
@@ -247,6 +250,9 @@ jobs:
           python3 -B Tests/ExternalAppWords/test_catalog.py
           python3 -B Tests/ExternalAppPicker/test_program.py
           python3 -B Tests/ExternalAppPicker/test_external_open.py
+          python3 -B Tests/SystemDocumentOpen/fixture_check.py "$MINIZIP_DIR"
+          swiftc -parse-as-library Feather/Utilities/ExternalApp/ExternalFolderOpen.swift Tests/SystemDocumentOpen/intent_probe.swift -o "$RUNNER_TEMP/p10-document-policy"
+          "$RUNNER_TEMP/p10-document-policy"
           (cd Tests/P3DirectoryReview && python3 -B -m unittest -v)
           (cd Tests/Snapshots && python3 -B -m unittest -v test_external_app_capture)
           bash Tests/SnapshotIPA/run.sh
@@ -573,6 +579,24 @@ jobs:
           retention-days: 2
       # Append AFTER the original P2 artifact step, with id: release_ui_build on
       # its completed build step and a job limit of 143 (P2's 100 + independent P3).
+      - name: Observe Apple Security PKCS12 API on an isolated simulator (not migration)
+        id: p10_apple_pkcs12
+        if: ${{ !cancelled() && github.repository == 'raycsec/Feather-performance' && github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && steps.isolation_checkout.outcome == 'success' }}
+        timeout-minutes: 22
+        shell: bash
+        run: |
+          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export PATH="$OPENSSL_PREFIX/bin:$PATH"
+          python3 -B Tests/ApplePKCS12Observation/run.py --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
+      - name: Retain the independent platform API observation, even on failure
+        if: ${{ !cancelled() && (steps.p10_apple_pkcs12.outcome == 'success' || steps.p10_apple_pkcs12.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P10-Apple-PKCS12
+          path: ${{ runner.temp }}/P10-Apple-PKCS12.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Extend the test bundle incrementally and install the independent local Files shelf
         id: p3prepare
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}
