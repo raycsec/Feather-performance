@@ -31,7 +31,13 @@ import Foundation
                     preconditionFailure("Missing target or App ID observation")
                 }
                 precondition(appID.verdict == (expected[i] ? .matches : .blocked))
-                observed.append(["case":tag,"bundle":bundleID,"appID":appID.verdict.rawValue])
+                // This witness uses the real unmodified executable and plist from the
+                // verified release, not just the extension or an inferred absence.
+                let original = target.checks.filter { $0.label == "Original entitlements" }
+                precondition(original.count == 1 && original[0].verdict == .unsigned)
+                precondition(r.grantID == prefix + "." + pattern)
+                observed.append(["case":tag,"bundle":bundleID,"authorizedAppID":r.grantID ?? "",
+                                 "appID":appID.verdict.rawValue,"original":original[0].verdict.rawValue])
             }
             precondition(r.permitsConfirmation == expected.allSatisfy{$0})
             let noIdentity = try observe(nil)
