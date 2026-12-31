@@ -51,6 +51,24 @@
             "state": "translated",
             "value": "Identitas penandatanganan yang valid diperlukan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효한 서명 ID가 필요합니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli bir imzalama kimliği gerekiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần có danh tính ký hợp lệ."
+          }
         }
       }
     },
@@ -103,6 +121,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waktu eksekusi di latar belakang telah habis."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드 실행 시간이 종료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka planda yürütme süresi sona erdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời gian thực thi trong nền đã hết."
           }
         }
       }
@@ -157,6 +193,24 @@
             "state": "translated",
             "value": "Pengenal bundel"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번들 식별자"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket tanıtıcısı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã định danh gói"
+          }
         }
       }
     },
@@ -209,6 +263,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa konfirmasi di perangkat, status kepercayaan, dan kesesuaian profil. Gunakan build valid yang ditandatangani untuk perangkat ini."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 확인 메시지, 신뢰 설정 및 프로파일 적용 가능 여부를 확인하세요. 이 기기용으로 유효하게 서명된 빌드를 사용하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıttaki onayı, güven durumunu ve profilin uygunluğunu kontrol edin. Bu aygıt için imzalanmış geçerli bir derleme kullanın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra yêu cầu xác nhận trên thiết bị, trạng thái tin cậy và điều kiện áp dụng hồ sơ. Hãy dùng bản dựng hợp lệ đã ký cho thiết bị này."
           }
         }
       }
@@ -263,6 +335,24 @@
             "state": "translated",
             "value": "Pastikan file masih ada dan sudah diunduh, lalu pilih lagi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일이 아직 존재하고 다운로드되었는지 확인한 뒤 다시 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyanın hâlâ var olduğunu ve indirildiğini kontrol edip yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra xem tệp còn tồn tại và đã được tải xuống chưa, rồi chọn lại."
+          }
         }
       }
     },
@@ -315,6 +405,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa koneksi dan ketersediaan sumber, lalu coba lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 상태와 원본을 사용할 수 있는지 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı ve kaynağın erişilebilir olduğunu kontrol edip yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối và xem nguồn còn khả dụng hay không, rồi thử lại."
           }
         }
       }
@@ -369,6 +477,24 @@
             "state": "translated",
             "value": "Periksa perangkat sebelum mencoba lagi; instalasi belum dikonfirmasi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도하기 전에 기기를 확인하세요. 설치 여부는 확인되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden denemeden önce aygıtı kontrol edin; yükleme doğrulanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy kiểm tra thiết bị trước khi thử lại; chưa xác nhận được việc cài đặt."
+          }
         }
       }
     },
@@ -421,6 +547,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa jumlah entri dan ukuran setelah diekstrak. Jika memungkinkan, ekspor paket yang lebih kecil."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목 수와 압축 해제 후 크기를 확인하고, 가능하면 더 작은 패키지로 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girdi sayısını ve açılmış boyutu kontrol edin; mümkünse daha küçük bir paket dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra số mục và kích thước sau khi giải nén; nếu có thể, hãy xuất một gói nhỏ hơn."
           }
         }
       }
@@ -475,6 +619,24 @@
             "state": "translated",
             "value": "Periksa hasilnya sebelum mencoba lagi dari layar semula."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원래 화면에서 다시 시도하기 전에 결과를 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce sonucu kontrol edin, ardından işlemi başlattığınız ekrandan yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết quả trước khi thử lại từ màn hình ban đầu."
+          }
         }
       }
     },
@@ -527,6 +689,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa profil yang dipilih, masa berlaku sertifikat, dan bundel asli, lalu coba lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 프로파일, 인증서 유효성 및 원본 번들을 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen profili, sertifikanın geçerliliğini ve özgün paketi kontrol edip yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra hồ sơ đã chọn, hiệu lực của chứng chỉ và gói ứng dụng gốc, rồi thử lại."
           }
         }
       }
@@ -581,6 +761,24 @@
             "state": "translated",
             "value": "Periksa koneksi ke sumber dan ruang kosong di perangkat, lalu pilih paket lagi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 연결과 기기의 남은 저장 공간을 확인한 뒤 패키지를 다시 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak bağlantısını ve aygıttaki boş alanı kontrol edip paketi yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối tới nguồn và dung lượng còn trống trên thiết bị, rồi chọn lại gói."
+          }
         }
       }
     },
@@ -633,6 +831,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa tahap di bawah ini, lalu coba lagi dari layar semula."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래의 단계를 확인한 뒤 원래 화면에서 다시 시도하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağıdaki aşamayı kontrol edin ve işlemi başlattığınız ekrandan yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra giai đoạn bên dưới, rồi thử lại từ màn hình ban đầu."
           }
         }
       }
@@ -687,6 +903,24 @@
             "state": "translated",
             "value": "Ruang kerja yang kedaluwarsa telah diperiksa."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만료된 작업 공간을 확인했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi dolmuş çalışma alanları kontrol edildi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kiểm tra các vùng làm việc hết hạn."
+          }
         }
       }
     },
@@ -739,6 +973,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pilih tujuan yang dapat ditulisi. Jangan ubah izin sumber yang hanya dapat dibaca."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쓰기가 가능한 대상을 선택하세요. 읽기 전용 원본의 권한은 변경하지 마세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazılabilir bir hedef seçin. Salt okunur kaynağın izinlerini değiştirmeyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn đích có quyền ghi. Không thay đổi quyền của nguồn chỉ đọc."
           }
         }
       }
@@ -793,6 +1045,24 @@
             "state": "translated",
             "value": "Pembersihan"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정리"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizleme"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dọn dẹp"
+          }
         }
       }
     },
@@ -845,6 +1115,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket tidak dapat dibaca atau data sementara tidak dapat ditulis."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지를 읽거나 임시 작업 데이터를 쓸 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket okunamadı veya geçici çalışma verileri yazılamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc gói hoặc ghi dữ liệu trung gian."
           }
         }
       }
@@ -899,6 +1187,24 @@
             "state": "translated",
             "value": "Data tidak lolos pemeriksaan ukuran atau integritas."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터의 크기 또는 무결성 검사에 실패했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veri, boyut veya bütünlük denetiminden geçemedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu không vượt qua kiểm tra kích thước hoặc tính toàn vẹn."
+          }
         }
       }
     },
@@ -951,6 +1257,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Detail"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세부사항"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiết"
           }
         }
       }
@@ -1005,6 +1329,24 @@
             "state": "translated",
             "value": "Unduh paket asli lagi atau ekspor IPA baru dari build."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 패키지를 다시 다운로드하거나 빌드에서 새 IPA를 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asıl paketi yeniden indirin veya derlemeden yeni bir IPA dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải lại gói gốc hoặc xuất IPA mới từ bản dựng."
+          }
         }
       }
     },
@@ -1057,6 +1399,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekspor IPA bersih tanpa jalur duplikat, tautan, atau rujukan ke direktori induk."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중복 경로, 링크, 상위 디렉터리 참조가 없는 깨끗한 IPA를 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yinelenen yollar, bağlantılar veya üst dizine başvurular içermeyen temiz bir IPA dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất một IPA sạch, không có đường dẫn trùng lặp, liên kết hoặc tham chiếu đến thư mục cha."
           }
         }
       }
@@ -1111,6 +1471,24 @@
             "state": "translated",
             "value": "Ekspor IPA dengan satu .app utama langsung di dalam Payload."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payload 바로 아래에 기본 .app 하나만 있는 IPA를 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan Payload içinde tek bir ana .app içeren bir IPA dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất một IPA có đúng một .app chính nằm ngay bên trong Payload."
+          }
         }
       }
     },
@@ -1163,6 +1541,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekspor IPA, bukan ZIP dari folder pembungkus. Tempatkan .app utama langsung di Payload."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상위 폴더를 통째로 압축한 ZIP이 아니라 IPA를 내보내세요. 기본 .app을 Payload 바로 아래에 두세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir üst klasörü ZIP olarak paketlemek yerine IPA dışa aktarın. Ana .app öğesini doğrudan Payload içine yerleştirin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy xuất IPA, không nén cả thư mục bao ngoài thành ZIP. Đặt .app chính ngay trong Payload."
           }
         }
       }
@@ -1217,6 +1613,24 @@
             "state": "translated",
             "value": "Ekspor setiap aplikasi sebagai IPA tersendiri dengan satu .app utama di Payload."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 앱을 별도의 IPA로 내보내고 Payload마다 기본 .app을 하나만 두세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her uygulamayı, Payload içinde tek bir ana .app olacak şekilde ayrı bir IPA olarak dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất từng ứng dụng thành IPA riêng, với đúng một .app chính trong Payload."
+          }
         }
       }
     },
@@ -1269,6 +1683,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekspor satu IPA yang tidak dienkripsi atau dibagi, menggunakan metode Store atau Deflate."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store 또는 Deflate 방식을 사용해 암호화되지 않은 단일 IPA로 내보내세요. 분할하지 마세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store veya Deflate kullanarak şifrelenmemiş, bölünmemiş tek bir IPA dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất một IPA duy nhất, không mã hóa, không chia nhỏ, bằng phương thức Store hoặc Deflate."
           }
         }
       }
@@ -1323,6 +1755,24 @@
             "state": "translated",
             "value": "Ekspor paket dan gunakan alat instalasi lain yang berwenang."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지를 내보낸 뒤 별도의 승인된 설치 도구를 사용하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketi dışa aktarın ve ayrı bir yetkili yükleme aracı kullanın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất gói và dùng một công cụ cài đặt riêng được cấp quyền."
+          }
         }
       }
     },
@@ -1375,6 +1825,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feather tidak dapat menggantikan dirinya sendiri dalam sesi ini."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 세션에서는 Feather가 자기 자신을 교체할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather bu oturumda kendisinin yerine başka bir sürüm yükleyemez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather không thể tự thay thế trong phiên này."
           }
         }
       }
@@ -1429,6 +1897,24 @@
             "state": "translated",
             "value": "Kosongkan ruang di volume tujuan, lalu coba lagi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상 볼륨에 공간을 확보한 뒤 다시 시도하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef diskte yer açıp yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giải phóng dung lượng trên ổ đích, rồi thử lại."
+          }
         }
       }
     },
@@ -1481,6 +1967,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kosongkan ruang di volume sementara. Ukuran terkompresi bukan ukuran ruang yang diperlukan untuk mengekstrak."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임시 작업 볼륨에 공간을 확보하세요. 압축 파일의 크기와 압축 해제에 필요한 공간은 다릅니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçici çalışma diskinde yer açın; sıkıştırılmış boyut, dosyaları açmak için gereken alan değildir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giải phóng dung lượng trên ổ dùng cho dữ liệu trung gian; kích thước gói nén không phải dung lượng cần để giải nén."
           }
         }
       }
@@ -1535,6 +2039,24 @@
             "state": "translated",
             "value": "Di pengaturan instalasi, pilih identitas TLS localhost yang valid dan dipercaya sistem."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치 설정에서 시스템이 신뢰하는 유효한 localhost TLS ID를 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleme ayarlarında sistemin güvendiği geçerli localhost TLS kimliğinizi seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong phần cài đặt cho quá trình cài ứng dụng, chọn danh tính TLS cho localhost còn hiệu lực và được hệ thống tin cậy."
+          }
         }
       }
     },
@@ -1587,6 +2109,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sertakan detail lokal saat mengekspor"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내보낼 때 로컬 세부 정보 포함"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktarırken yerel ayrıntıları dahil et"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kèm thông tin chi tiết cục bộ khi xuất"
           }
         }
       }
@@ -1641,6 +2181,24 @@
             "state": "translated",
             "value": "Detail lokal"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 세부 정보"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ayrıntılar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiết cục bộ"
+          }
         }
       }
     },
@@ -1693,6 +2251,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ditemukan lebih dari satu aplikasi utama."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱이 두 개 이상 발견되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birden fazla ana uygulama bulundu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tìm thấy nhiều hơn một ứng dụng chính."
           }
         }
       }
@@ -1747,6 +2323,24 @@
             "state": "translated",
             "value": "Nama, pengenal bundel, dan kode sistem tetap di perangkat ini kecuali Anda menyertakannya dalam ekspor."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름, 번들 식별자, 시스템 코드는 내보내기에 직접 포함하지 않는 한 이 기기에만 남습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adlar, paket tanıtıcıları ve sistem kodları, siz dışa aktarmaya dahil etmedikçe bu aygıtta kalır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên, mã định danh gói và mã hệ thống chỉ nằm trên thiết bị này, trừ khi bạn đưa chúng vào bản xuất."
+          }
         }
       }
     },
@@ -1799,6 +2393,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Langkah berikutnya"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 단계"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki adım"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước tiếp theo"
           }
         }
       }
@@ -1853,6 +2465,24 @@
             "state": "translated",
             "value": "Aplikasi utama tidak ditemukan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱을 찾을 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana uygulama bulunamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy ứng dụng chính."
+          }
         }
       }
     },
@@ -1905,6 +2535,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruang tidak cukup untuk memulai tahap ini."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 단계를 시작할 공간이 부족합니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu aşamayı başlatmak için yeterli alan yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đủ dung lượng để bắt đầu giai đoạn này."
           }
         }
       }
@@ -1959,6 +2607,24 @@
             "state": "translated",
             "value": "Paket"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói"
+          }
         }
       }
     },
@@ -2011,6 +2677,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket telah diserahkan ke sistem."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지를 시스템에 전달했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket sisteme teslim edildi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuyển gói cho hệ thống."
           }
         }
       }
@@ -2065,6 +2749,24 @@
             "state": "translated",
             "value": "Sampel kemajuan"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진행률 측정값"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerleme ölçümü"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mẫu đo tiến độ"
+          }
         }
       }
     },
@@ -2117,6 +2819,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Akses baca ditolak."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "읽기 권한이 거부되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuma erişimi reddedildi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền đọc bị từ chối."
           }
         }
       }
@@ -2171,6 +2891,24 @@
             "state": "translated",
             "value": "Kode alasan"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사유 코드"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neden kodu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã lý do"
+          }
         }
       }
     },
@@ -2223,6 +2961,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terhubung kembali"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 연결됨"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden bağlandı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kết nối lại"
           }
         }
       }
@@ -2277,6 +3033,24 @@
             "state": "translated",
             "value": "Build ulang aplikasi dan sertakan Info.plist di akar .app utama."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 다시 빌드하고 기본 .app의 루트에 Info.plist를 포함하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı yeniden derleyin ve Info.plist dosyasını ana .app dizininin köküne ekleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dựng lại ứng dụng và đặt Info.plist ở thư mục gốc của .app chính."
+          }
         }
       }
     },
@@ -2329,6 +3103,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Build ulang dengan file Info.plist biasa yang valid, berisi pengenal bundel dan nama berkas eksekusi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번들 식별자와 실행 파일 이름이 들어 있는 유효한 일반 파일 Info.plist를 포함해 다시 빌드하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket tanıtıcısını ve çalıştırılabilir dosya adını içeren, geçerli ve normal bir Info.plist dosyasıyla yeniden derleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dựng lại với Info.plist hợp lệ là tệp thông thường, chứa mã định danh gói và tên tệp thực thi."
           }
         }
       }
@@ -2383,6 +3175,24 @@
             "state": "translated",
             "value": "Sambungkan kembali drive atau buka penyedia di File, unduh file, lalu pilih kembali."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드라이브를 다시 연결하거나 파일 앱에서 제공자를 연 다음, 파일을 다운로드하고 다시 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürücüyü yeniden bağlayın veya Dosyalar’da sağlayıcıyı açın, dosyayı indirip yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối lại ổ đĩa hoặc mở nhà cung cấp trong ứng dụng Tệp, tải tệp về rồi chọn lại."
+          }
         }
       }
     },
@@ -2435,6 +3245,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terhubung kembali ke transfer yang tertunda."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대기 중인 전송에 다시 연결했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekleyen bir aktarıma yeniden bağlanıldı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kết nối lại với một lượt truyền đang chờ."
           }
         }
       }
@@ -2489,6 +3317,24 @@
             "state": "translated",
             "value": "Pemulihan"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복구"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục"
+          }
         }
       }
     },
@@ -2541,6 +3387,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impor kembali file asli. Jangan gunakan salinan pratinjau untuk instalasi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 파일을 다시 가져오세요. 설치에 미리보기 사본을 사용하지 마세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asıl dosyayı yeniden içe aktarın. Yükleme için önizleme kopyası kullanmayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập lại tệp gốc. Không dùng bản sao xem trước để cài đặt."
           }
         }
       }
@@ -2595,6 +3459,24 @@
             "state": "translated",
             "value": "Jalur relatif"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대 경로"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göreli yol"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đường dẫn tương đối"
+          }
         }
       }
     },
@@ -2647,6 +3529,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pilih sertifikat Anda yang valid dan profil penyediaan yang sesuai untuk aplikasi dan perangkat ini."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱과 기기에 맞는 유효한 인증서 및 일치하는 프로비저닝 프로파일을 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulama ve aygıt için geçerli sertifikanızı ve eşleşen temel hazırlık profilini seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn chứng chỉ hợp lệ và hồ sơ cấp phép tương ứng với ứng dụng và thiết bị này."
           }
         }
       }
@@ -2701,6 +3601,24 @@
             "state": "translated",
             "value": "Masuk melalui penyedia di File, lalu pilih lagi sumbernya."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 앱에서 제공자 계정에 로그인한 뒤 원본을 다시 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar’da sağlayıcı üzerinden giriş yapın ve kaynağı yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập vào nhà cung cấp qua ứng dụng Tệp, rồi chọn lại nguồn."
+          }
         }
       }
     },
@@ -2753,6 +3671,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tahap"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşama"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giai đoạn"
           }
         }
       }
@@ -2807,6 +3743,24 @@
             "state": "translated",
             "value": "Tahap berubah"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계 변경됨"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşama değişti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuyển giai đoạn"
+          }
         }
       }
     },
@@ -2859,6 +3813,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tahap tidak tersedia"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계를 확인할 수 없음"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşama bilgisi yok"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có thông tin giai đoạn"
           }
         }
       }
@@ -2913,6 +3885,24 @@
             "state": "translated",
             "value": "Penyimpanan penuh saat tugas berjalan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 도중 저장 공간이 가득 찼습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev sırasında depolama alanı doldu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ nhớ đã đầy trong lúc thực hiện tác vụ."
+          }
         }
       }
     },
@@ -2965,6 +3955,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kesalahan sistem"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 오류"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem hatası"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lỗi hệ thống"
           }
         }
       }
@@ -3019,6 +4027,24 @@
             "state": "translated",
             "value": "ID tugas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 ID"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev kimliği"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID tác vụ"
+          }
         }
       }
     },
@@ -3071,6 +4097,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tugas dibatalkan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업이 취소되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev iptal edildi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hủy tác vụ."
           }
         }
       }
@@ -3125,6 +4169,24 @@
             "state": "translated",
             "value": "Tugas selesai."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업이 완료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev tamamlandı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hoàn tất tác vụ."
+          }
         }
       }
     },
@@ -3177,6 +4239,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Konteks tugas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 정보"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev bağlamı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngữ cảnh tác vụ"
           }
         }
       }
@@ -3231,6 +4311,24 @@
             "state": "translated",
             "value": "Tugas berakhir"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 종료됨"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev sona erdi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tác vụ đã kết thúc"
+          }
         }
       }
     },
@@ -3283,6 +4381,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Riwayat tugas tidak tersedia."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 기록을 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev geçmişine erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể truy cập lịch sử tác vụ."
           }
         }
       }
@@ -3337,6 +4453,24 @@
             "state": "translated",
             "value": "Tugas terputus."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업이 중단되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev kesintiye uğradı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tác vụ bị gián đoạn."
+          }
         }
       }
     },
@@ -3389,6 +4523,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tugas dimulai"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 시작됨"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev başladı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bắt đầu tác vụ"
           }
         }
       }
@@ -3443,6 +4595,24 @@
             "state": "translated",
             "value": "Penyedia di File memerlukan otorisasi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 제공자에 대한 접근 승인이 필요합니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar’daki sağlayıcı için yetkilendirme gerekiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhà cung cấp trong ứng dụng Tệp yêu cầu cấp quyền."
+          }
         }
       }
     },
@@ -3495,6 +4665,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direktori ZIP tidak valid atau tidak lengkap."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP 디렉터리가 유효하지 않거나 불완전합니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP dizini geçersiz veya eksik."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thư mục ZIP không hợp lệ hoặc chưa đầy đủ."
           }
         }
       }
@@ -3549,6 +4737,24 @@
             "state": "translated",
             "value": "Aplikasi berhenti sebelum selesai."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료되기 전에 앱이 중지되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama işlem tamamlanmadan durdu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng đã dừng trước khi hoàn tất."
+          }
         }
       }
     },
@@ -3601,6 +4807,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arsip berisi jalur yang tidak aman atau saling bertentangan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아카이브에 안전하지 않거나 충돌하는 경로가 있습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşiv güvenli olmayan veya çakışan bir yol içeriyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói lưu trữ chứa đường dẫn không an toàn hoặc xung đột."
           }
         }
       }
@@ -3655,6 +4879,24 @@
             "state": "translated",
             "value": "Arsip melampaui batas yang didukung."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아카이브가 지원 한도를 초과했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşiv desteklenen sınırı aşıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói lưu trữ vượt quá giới hạn hỗ trợ."
+          }
         }
       }
     },
@@ -3707,6 +4949,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tujuan tidak dapat ditulisi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상에 쓸 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe yazılamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể ghi vào đích."
           }
         }
       }
@@ -3761,6 +5021,24 @@
             "state": "translated",
             "value": "Identitas transfer lokal tidak tersedia."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 전송용 ID를 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel aktarım kimliği kullanılamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính dùng để truyền cục bộ không khả dụng."
+          }
         }
       }
     },
@@ -3813,6 +5091,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aplikasi utama tidak memiliki Info.plist."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱에 Info.plist가 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana uygulamada Info.plist yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng chính thiếu Info.plist."
           }
         }
       }
@@ -3867,6 +5163,24 @@
             "state": "translated",
             "value": "Metadata aplikasi utama tidak dapat dibaca atau tidak valid."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱의 메타데이터를 읽을 수 없거나 유효하지 않습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana uygulamanın üst verileri okunamıyor veya geçersiz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đọc được siêu dữ liệu của ứng dụng chính hoặc siêu dữ liệu không hợp lệ."
+          }
         }
       }
     },
@@ -3919,6 +5233,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Susunan paket tidak didukung."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되지 않는 패키지 구조입니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket düzeni desteklenmiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cấu trúc gói không được hỗ trợ."
           }
         }
       }
@@ -3973,6 +5305,24 @@
             "state": "translated",
             "value": "File yang dipilih tidak tersedia."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 파일을 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen dosyaya erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã chọn không khả dụng."
+          }
         }
       }
     },
@@ -4025,6 +5375,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proses penandatanganan tidak dapat diselesaikan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 작업을 완료하지 못했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı işlemi tamamlayamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể hoàn tất."
           }
         }
       }
@@ -4079,6 +5447,24 @@
             "state": "translated",
             "value": "Kredensial penandatanganan tidak tersedia."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 자격 증명을 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama için gereken kimlik bilgilerine erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin xác thực dùng để ký không khả dụng."
+          }
         }
       }
     },
@@ -4131,6 +5517,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sumber berubah saat sedang dibaca."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "읽는 도중 원본이 변경되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak okunurken değişti."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nguồn đã thay đổi trong lúc đọc."
           }
         }
       }
@@ -4185,6 +5589,24 @@
             "state": "translated",
             "value": "Perangkat sumber atau penyedia di File tidak tersedia."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 기기 또는 파일 제공자를 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak aygıta veya Dosyalar sağlayıcısına erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị nguồn hoặc nhà cung cấp trong ứng dụng Tệp không khả dụng."
+          }
         }
       }
     },
@@ -4237,6 +5659,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versi yang disimpan di perpustakaan tidak tersedia."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이브러리에 저장된 버전을 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitaplığa kaydedilmiş sürüme erişilemiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản lưu trong thư viện không khả dụng."
           }
         }
       }
@@ -4291,6 +5731,24 @@
             "state": "translated",
             "value": "Sistem tidak menerima permintaan instalasi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템이 설치 요청을 수락하지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem yükleme isteğini kabul etmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ thống không chấp nhận yêu cầu cài đặt."
+          }
         }
       }
     },
@@ -4343,6 +5801,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tugas tidak dapat diselesaikan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업을 완료하지 못했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev tamamlanamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể hoàn tất tác vụ."
           }
         }
       }
@@ -4397,6 +5873,24 @@
             "state": "translated",
             "value": "Transfer tidak selesai."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전송이 완료되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktarım tamamlanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình truyền chưa hoàn tất."
+          }
         }
       }
     },
@@ -4449,6 +5943,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transfer berakhir sebelum pengiriman dikonfirmasi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전달을 확인하기 전에 전송이 종료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teslimat doğrulanmadan aktarım sona erdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình truyền đã kết thúc trước khi xác nhận được việc giao gói."
           }
         }
       }
@@ -4503,6 +6015,24 @@
             "state": "translated",
             "value": "Format arsip ini tidak didukung."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되지 않는 아카이브 형식입니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu arşiv biçimi desteklenmiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Định dạng lưu trữ này không được hỗ trợ."
+          }
         }
       }
     },
@@ -4555,6 +6085,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka kunci perangkat dan periksa ruang penyimpanan yang tersedia."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 잠금을 해제하고 남은 저장 공간을 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açın ve boş depolama alanını kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và kiểm tra dung lượng còn trống."
           }
         }
       }
@@ -4609,6 +6157,24 @@
             "state": "translated",
             "value": "Buka kunci perangkat dan periksa identitas penandatanganan yang diimpor di Pengaturan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 잠금을 해제하고 설정에서 가져온 서명 ID를 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açın ve Ayarlar’da içe aktardığınız imzalama kimliğini kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và kiểm tra danh tính ký đã nhập trong Cài đặt."
+          }
         }
       }
     },
@@ -4661,6 +6227,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka kunci perangkat dan pilih kembali sumber di File. Sumber hanya memerlukan akses baca."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 잠금을 해제하고 파일 앱에서 원본을 다시 선택하세요. 원본에는 읽기 권한만 있으면 됩니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açıp kaynağı Dosyalar’da yeniden seçin. Kaynak için yalnızca okuma erişimi yeterlidir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và chọn lại nguồn trong ứng dụng Tệp. Nguồn chỉ cần quyền đọc."
           }
         }
       }
@@ -4715,6 +6299,24 @@
             "state": "translated",
             "value": "Gunakan salinan baru dan lengkap dari sumber asli. Jangan instal hasil ini."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본에서 새로 가져온 완전한 사본을 사용하세요. 이 출력물은 설치하지 마세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asıl dosyanın eksiksiz ve yeni bir kopyasını kullanın. Bu çıktıyı yüklemeyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng bản sao mới và đầy đủ của bản gốc. Không cài đặt kết quả này."
+          }
         }
       }
     },
@@ -4767,6 +6369,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tunggu penyalinan atau sinkronisasi selesai, lalu pilih kembali file setelah tidak berubah lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사 또는 동기화가 완료될 때까지 기다린 뒤 변경이 끝난 파일을 다시 선택하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalama veya eşzamanlama bitene kadar bekleyin, ardından artık değişmeyen dosyayı yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chờ sao chép hoặc đồng bộ xong, rồi chọn lại tệp khi tệp không còn thay đổi."
           }
         }
       }
@@ -4821,6 +6441,24 @@
             "state": "translated",
             "value": "Akses ditolak."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근이 거부되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim reddedildi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền truy cập bị từ chối."
+          }
         }
       }
     },
@@ -4873,6 +6511,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka kunci perangkat, pilih kembali file masukan di File, dan pastikan tujuan dapat ditulisi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 잠금을 해제하고 파일 앱에서 입력 파일을 다시 선택한 뒤 대상에 쓰기가 가능한지 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açın, girdiyi Dosyalar’da yeniden seçin ve hedefin yazılabilir olduğunu kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị, chọn lại tệp đầu vào trong ứng dụng Tệp và kiểm tra quyền ghi ở đích."
           }
         }
       }
@@ -4927,6 +6583,24 @@
             "state": "translated",
             "value": "Berkas eksekusi utama hilang atau tidak dapat dibaca."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 실행 파일이 없거나 읽을 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana çalıştırılabilir dosya eksik veya okunamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp thực thi chính bị thiếu hoặc không đọc được."
+          }
         }
       }
     },
@@ -4979,6 +6653,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Build ulang aplikasi dan pastikan berkas eksekusi yang disebut di Info.plist tersedia dalam bundel utama."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 다시 빌드하고 Info.plist에 지정한 실행 파일이 기본 번들에 있는지 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı yeniden derleyin ve Info.plist içinde belirtilen çalıştırılabilir dosyanın ana pakette bulunduğundan emin olun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dựng lại ứng dụng và đảm bảo gói chính có tệp thực thi mang tên được ghi trong Info.plist."
           }
         }
       }
@@ -5033,6 +6725,24 @@
             "state": "translated",
             "value": "Kotak masuk unduhan telah mencapai batasnya."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드 수신함이 한도에 도달했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirilenlerin beklediği alan sınırına ulaştı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hộp nhận tệp tải xuống đã đạt giới hạn."
+          }
         }
       }
     },
@@ -5085,6 +6795,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selesaikan impor yang tertunda atau gunakan paket yang lebih kecil sebelum mengunduh lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대기 중인 가져오기를 마치거나 더 작은 패키지를 사용한 뒤 다시 다운로드하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden indirmeden önce bekleyen içe aktarmaları tamamlayın veya daha küçük bir paket kullanın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn tất các lượt nhập đang chờ hoặc dùng gói nhỏ hơn trước khi tải lại."
           }
         }
       }
@@ -5139,6 +6867,24 @@
             "state": "translated",
             "value": "Paket unduhan sementara telah kedaluwarsa."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임시 다운로드 패키지가 만료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirilen geçici paketin süresi doldu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói tải xuống tạm thời đã hết hạn."
+          }
         }
       }
     },
@@ -5191,6 +6937,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unduh kembali paket asli."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 패키지를 다시 다운로드하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asıl paketi yeniden indirin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải lại gói gốc."
           }
         }
       }
@@ -5245,6 +7009,24 @@
             "state": "translated",
             "value": "Paket yang diunduh tidak tersedia untuk diimpor."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드한 패키지를 가져올 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirilen paket içe aktarma için kullanılamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói đã tải xuống không khả dụng để nhập."
+          }
         }
       }
     },
@@ -5297,6 +7079,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka kunci perangkat dan kembali ke Feather. Periksa apakah ada impor tertunda sebelum mengunduh lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기의 잠금을 해제한 뒤 Feather로 돌아오세요. 다시 다운로드하기 전에 대기 중인 가져오기가 있는지 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açıp Feather’a dönün. Yeniden indirmeden önce bekleyen bir içe aktarma olup olmadığını kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và quay lại Feather. Kiểm tra xem có lượt nhập nào đang chờ trước khi tải lại."
           }
         }
       }
@@ -5351,6 +7151,24 @@
             "state": "translated",
             "value": "Server tidak mengirimkan paket yang lengkap."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버가 완전한 패키지를 전달하지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucu paketin tamamını iletmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ chưa gửi gói đầy đủ."
+          }
         }
       }
     },
@@ -5403,6 +7221,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa koneksi dan sumbernya, lalu unduh lagi paket lengkap."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 상태와 원본을 확인한 뒤 전체 패키지를 다시 다운로드하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı ve kaynağı kontrol edin, ardından paketin tamamını yeniden indirin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối và nguồn, rồi tải lại toàn bộ gói."
           }
         }
       }
@@ -5457,6 +7293,24 @@
             "state": "translated",
             "value": "Sesi instalasi pada perangkat tidak selesai."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 설치 세션이 완료되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıta yükleme oturumu tamamlanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên cài đặt trên thiết bị chưa hoàn tất."
+          }
         }
       }
     },
@@ -5509,6 +7363,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa koneksi, pemasangan perangkat, dan pesan di perangkat sebelum mencoba lagi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도하기 전에 연결 상태, 페어링 및 기기에 표시된 메시지를 확인하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden denemeden önce bağlantıyı, eşlemeyi ve aygıttaki iletileri kontrol edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối, trạng thái ghép đôi và mọi thông báo trên thiết bị trước khi thử lại."
           }
         }
       }
@@ -5563,6 +7435,24 @@
             "state": "translated",
             "value": "Kombinasi tanda tangan pengembang dan profil untuk instalasi tidak terdeteksi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치에 사용할 개발자 서명과 프로파일이 감지되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleme için geliştirici imzası ve profil algılanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không phát hiện được chữ ký nhà phát triển và hồ sơ dùng để cài đặt."
+          }
         }
       }
     },
@@ -5615,6 +7505,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otorisasi penandatanganan paket telah kedaluwarsa."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지의 서명 권한이 만료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketin imzalama yetkisinin süresi dolmuş."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền ký của gói đã hết hạn."
           }
         }
       }
@@ -5669,6 +7577,24 @@
             "state": "translated",
             "value": "Otorisasi penandatanganan paket diketahui telah dicabut."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지의 서명 권한이 취소되었음이 확인되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketin imzalama yetkisinin iptal edildiği biliniyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xác định quyền ký của gói bị thu hồi."
+          }
         }
       }
     },
@@ -5721,6 +7647,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada yang dikirim ke sistem. Tandatangani dengan identitas Anda sendiri yang valid dan profil yang sesuai, atau ekspor paket tanpa menginstalnya."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템에 제출된 내용은 없습니다. 본인의 유효한 서명 ID와 일치하는 프로파일로 서명하거나 설치하지 않고 패키지를 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisteme hiçbir şey gönderilmedi. Kendi geçerli kimliğiniz ve eşleşen profilinizle imzalayın veya paketi yüklemeden dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa gửi gì tới hệ thống. Hãy ký bằng danh tính hợp lệ của bạn cùng hồ sơ tương ứng hoặc xuất gói mà không cài đặt."
           }
         }
       }
@@ -5775,6 +7719,24 @@
             "state": "translated",
             "value": "Kemungkinan tanda tangan · belum diverifikasi oleh iOS"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명으로 추정됨 · iOS에서 확인되지 않음"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olası imza · iOS tarafından doğrulanmadı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dấu hiệu có chữ ký · iOS chưa xác minh"
+          }
         }
       }
     },
@@ -5827,6 +7789,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada profil penyediaan tertanam"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포함된 프로비저닝 프로파일 없음"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gömülü temel hazırlık profili yok"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có hồ sơ cấp phép nhúng"
           }
         }
       }
@@ -5881,6 +7861,24 @@
             "state": "translated",
             "value": "Tidak ada calon tanda tangan pengembang yang terdeteksi"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발자 서명으로 볼 만한 구조가 감지되지 않음"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirici imzasına işaret eden yapı algılanmadı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không phát hiện dấu hiệu chữ ký nhà phát triển"
+          }
         }
       }
     },
@@ -5933,6 +7931,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metadata tanda tangan tidak lengkap"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "불완전한 서명 메타데이터"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama üst verileri eksik"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siêu dữ liệu ký chưa đầy đủ"
           }
         }
       }
@@ -5987,6 +8003,24 @@
             "state": "translated",
             "value": "Status tanda tangan tidak diketahui"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 상태 알 수 없음"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmza durumu bilinmiyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa rõ trạng thái chữ ký"
+          }
         }
       }
     },
@@ -6039,6 +8073,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket berisi struktur tanda tangan, profil, dan sumber daya penandatanganan. Hanya iOS yang dapat memutuskan apakah instalasi ini diizinkan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지에 서명 구조, 프로파일 및 서명 리소스가 포함되어 있습니다. 설치 허용 여부는 iOS만 결정할 수 있습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakette imza yapıları, bir profil ve imzalama kaynakları var. Bu yüklemeye izin verilip verilmeyeceğine yalnızca iOS karar verebilir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói chứa cấu trúc chữ ký, hồ sơ và tài nguyên ký. Chỉ iOS mới có thể quyết định có cho phép cài đặt hay không."
           }
         }
       }
@@ -6093,6 +8145,24 @@
             "state": "translated",
             "value": "Tidak ditemukan profil penyediaan tertanam pada versi ini. Ini saja tidak membuktikan bahwa berkas eksekusi tidak ditandatangani. Tandatangani dengan profil Anda sendiri yang sesuai atau ekspor."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 버전에는 포함된 프로비저닝 프로파일이 없습니다. 이것만으로 실행 파일이 서명되지 않았다고 단정할 수는 없습니다. 일치하는 본인 프로파일로 서명하거나 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sürümde gömülü temel hazırlık profili bulunamadı. Tek başına bu durum, çalıştırılabilir dosyanın imzasız olduğunu kanıtlamaz. Kendi eşleşen profilinizle imzalayın veya dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy hồ sơ cấp phép nhúng trong phiên bản này. Chỉ riêng điều đó không chứng minh rằng tệp thực thi chưa được ký. Hãy ký bằng hồ sơ phù hợp của bạn hoặc xuất gói."
+          }
         }
       }
     },
@@ -6145,6 +8215,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pemeriksaan tidak mengidentifikasi tanda tangan pengembang. Hasil ini tidak membedakan berkas eksekusi tanpa tanda tangan dari tanda tangan ad hoc. Tandatangani dengan identitas Anda sendiri atau ekspor."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검사에서 개발자 서명을 식별하지 못했습니다. 이 결과로는 서명되지 않은 실행 파일과 애드혹 서명이 있는 실행 파일을 구분할 수 없습니다. 본인의 서명 ID로 서명하거나 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İncelemede geliştirici imzası saptanmadı. Bu sonuç, imzasız bir çalıştırılabilir dosya ile ad hoc imzalı bir dosyayı birbirinden ayırmaz. Kendi kimliğinizle imzalayın veya dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá trình kiểm tra không nhận diện được chữ ký nhà phát triển. Kết quả này không phân biệt được tệp thực thi chưa ký với tệp có chữ ký ad hoc. Hãy ký bằng danh tính của bạn hoặc xuất gói."
           }
         }
       }
@@ -6199,6 +8287,24 @@
             "state": "translated",
             "value": "Sumber daya penandatanganan atau profil tertanam tidak lengkap. Impor kembali paket lengkap, tandatangani dengan identitas Anda sendiri, atau ekspor."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 리소스 또는 포함된 프로파일이 불완전합니다. 완전한 패키지를 다시 가져오거나, 본인의 서명 ID로 서명하거나, 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama kaynakları veya gömülü profil eksik. Eksiksiz bir paketi yeniden içe aktarın, kendi kimliğinizle imzalayın ya da dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài nguyên ký hoặc hồ sơ nhúng chưa đầy đủ. Hãy nhập lại gói hoàn chỉnh, ký bằng danh tính của bạn hoặc xuất gói."
+          }
         }
       }
     },
@@ -6251,6 +8357,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada catatan pemeriksaan yang meyakinkan untuk versi ini. Impor kembali sumber asli untuk memeriksanya, tandatangani dengan identitas Anda sendiri, atau ekspor."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 버전에 대해 확정적인 검사 기록이 없습니다. 원본을 다시 가져와 검사하거나, 본인의 서명 ID로 서명하거나, 내보내세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sürüm için kesin sonuç veren bir inceleme kaydı yok. İncelemek için asıl dosyayı yeniden içe aktarın, kendi kimliğinizle imzalayın veya dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản này chưa có kết quả kiểm tra xác thực. Hãy nhập lại bản gốc để kiểm tra, ký bằng danh tính của bạn hoặc xuất gói."
           }
         }
       }
@@ -6305,6 +8429,24 @@
             "state": "translated",
             "value": "Indikasi lengkap adanya tanda tangan pengembang tidak terdeteksi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완전한 개발자 서명으로 볼 만한 구조가 감지되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksiksiz bir geliştirici imzasına işaret eden yapı algılanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không phát hiện đủ dấu hiệu của một chữ ký nhà phát triển hoàn chỉnh."
+          }
         }
       }
     },
@@ -6356,6 +8498,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrean tugas penuh."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 대기열이 가득 찼습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev kuyruğu dolu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hàng đợi tác vụ đã đầy."
           }
         }
       }
@@ -6409,6 +8569,24 @@
             "state": "translated",
             "value": "Biarkan tugas dalam antrean selesai atau batalkan tugas yang tidak diperlukan sebelum mencoba lagi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도하기 전에 대기 중인 작업이 끝나기를 기다리거나 불필요한 작업을 취소하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden denemeden önce kuyruktaki işlerin bitmesini bekleyin veya gereksiz bir görevi iptal edin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chờ công việc trong hàng đợi hoàn tất hoặc hủy tác vụ không cần thiết trước khi thử lại."
+          }
         }
       }
     },
@@ -6460,6 +8638,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapasitas pemrosesan"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처리 용량"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşleme kapasitesi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Năng lực xử lý"
           }
         }
       }
@@ -6513,6 +8709,24 @@
             "state": "translated",
             "value": "Pemrosesan lokal"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 처리"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel işleme"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xử lý cục bộ"
+          }
         }
       }
     },
@@ -6564,6 +8778,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Penandatanganan (termasuk di atas)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명(위 항목에 포함됨)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama (yukarıdakilere dahil)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký (đã tính ở trên)"
           }
         }
       }
@@ -6617,6 +8849,24 @@
             "state": "translated",
             "value": "Jaringan yang dikelola aplikasi"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱이 관리하는 네트워크"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamanın yönettiği ağ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mạng do ứng dụng quản lý"
+          }
         }
       }
     },
@@ -6668,6 +8918,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Operasi akhir pada perangkat"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최종 기기 작업"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son aygıt işlemi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác cuối trên thiết bị"
           }
         }
       }
@@ -6721,6 +8989,24 @@
             "state": "translated",
             "value": "Menunggu kapasitas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처리 용량 대기 중"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapasite bekleniyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ tài nguyên xử lý"
+          }
         }
       }
     },
@@ -6772,6 +9058,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sumber daya diberikan"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리소스 할당됨"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak tahsis edildi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cấp tài nguyên"
           }
         }
       }
@@ -6831,6 +9135,24 @@
             "state": "translated",
             "value": "Batas normal saat aplikasi di depan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일반 포그라운드 제한이 적용됩니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal ön plan sınırları geçerli."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp dụng giới hạn thông thường khi chạy ở tiền cảnh."
+          }
         }
       }
     },
@@ -6888,6 +9210,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Di latar belakang: lebih sedikit tugas baru yang diizinkan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드: 새로 시작할 수 있는 작업 수가 제한됩니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plan: daha az yeni iş kabul edilir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy nền: số tác vụ mới được tiếp nhận giảm."
           }
         }
       }
@@ -6947,6 +9287,24 @@
             "state": "translated",
             "value": "Mode Daya Rendah: jumlah tugas paralel dikurangi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저전력 모드: 동시 처리 수가 줄어듭니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşük Güç Modu: eşzamanlı iş sayısı azaltılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ nguồn điện thấp: giảm số tác vụ đồng thời."
+          }
         }
       }
     },
@@ -7004,6 +9362,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suhu tinggi: jumlah tugas paralel dikurangi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "온도 부하: 동시 처리 수가 줄어듭니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isıl yük: eşzamanlı iş sayısı azaltılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp lực nhiệt: giảm số tác vụ đồng thời."
           }
         }
       }
@@ -7063,6 +9439,24 @@
             "state": "translated",
             "value": "Tekanan memori: jumlah tugas paralel dikurangi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모리 부족: 동시 처리 수가 줄어듭니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek baskısı: eşzamanlı iş sayısı azaltılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp lực bộ nhớ: giảm số tác vụ đồng thời."
+          }
         }
       }
     },
@@ -7120,6 +9514,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruang sementara menipis: jumlah tugas paralel dikurangi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임시 작업 공간 부족: 동시 처리 수가 줄어듭니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçici çalışma alanı az: eşzamanlı iş sayısı azaltılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ít chỗ trống cho dữ liệu trung gian: giảm số tác vụ đồng thời."
           }
         }
       }
@@ -7179,6 +9591,24 @@
             "state": "translated",
             "value": "Sumber daya tidak dapat diukur: batas konservatif digunakan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리소스 측정값 없음: 보수적인 제한을 적용합니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak ölçümleri yok: ihtiyatlı sınırlar uygulanır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có số liệu đo tài nguyên: áp dụng giới hạn thận trọng."
+          }
         }
       }
     },
@@ -7237,6 +9667,24 @@
             "state": "translated",
             "value": "Lebih sedikit inti prosesor aktif: jumlah tugas paralel dikurangi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "활성 프로세서 코어 수가 적어 동시 처리 수를 줄입니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin işlemci çekirdeği az: eşzamanlı iş sayısı azaltılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ít lõi xử lý hoạt động: giảm số tác vụ đồng thời."
+          }
         }
       }
     },
@@ -7289,6 +9737,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket telah diekspor ke File."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지를 파일 앱으로 내보냈습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket Dosyalar’a aktarıldı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xuất gói sang ứng dụng Tệp."
           }
         }
       }
@@ -7343,6 +9809,24 @@
             "state": "translated",
             "value": "Perangkat yang dipasangkan melaporkan bahwa percobaan instalasi ini berhasil."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링된 기기가 이 설치 시도의 성공을 보고했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşlenen aygıt bu yükleme denemesinin başarılı olduğunu bildirdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đã ghép đôi báo lần cài đặt này thành công."
+          }
         }
       }
     },
@@ -7396,6 +9880,24 @@
             "state": "translated",
             "value": "Paket telah dikirim ke iOS. Hasil akhir instalasi belum dikonfirmasi."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패키지를 iOS에 전달했습니다. 최종 설치 결과는 확인되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket iOS sistemine teslim edildi. Nihai yükleme sonucu doğrulanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuyển gói cho iOS. Chưa xác nhận được kết quả cài đặt cuối cùng."
+          }
         }
       }
     },
@@ -7447,6 +9949,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Percobaan ulang unduhan otomatis telah berakhir."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 다운로드 재시도가 종료되었습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik indirme denemeleri sona erdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kết thúc các lần tự động thử tải lại."
           }
         }
       }
@@ -7500,6 +10020,24 @@
             "state": "translated",
             "value": "Tidak ada transfer sistem yang cocok yang terhubung kembali."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일치하는 시스템 전송이 다시 연결되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleşen bir sistem aktarımı yeniden bağlanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có lượt truyền nào của hệ thống khớp và kết nối lại."
+          }
         }
       }
     },
@@ -7551,6 +10089,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server unduhan menolak permintaan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드 서버가 요청을 거부했습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme sunucusu isteği reddetti."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ tải xuống đã từ chối yêu cầu."
           }
         }
       }
@@ -7604,6 +10160,24 @@
             "state": "translated",
             "value": "Periksa akses jaringan dan pilih kembali sumber asli. Alamat sumber tidak disimpan dalam riwayat tugas."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네트워크 접근 상태를 확인하고 원본 소스를 다시 선택하세요. 작업 기록에는 원본 주소를 저장하지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağ erişimini kontrol edip asıl kaynağı yeniden seçin. Görev geçmişine kaynak adresi kaydedilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra quyền truy cập mạng và chọn lại nguồn ban đầu. Địa chỉ nguồn không được lưu trong lịch sử tác vụ."
+          }
         }
       }
     },
@@ -7655,6 +10229,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Percobaan ulang unduhan yang telah digunakan"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용한 다운로드 재시도 횟수"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan indirme yeniden denemesi sayısı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lần đã thử tải lại"
           }
         }
       }
@@ -7708,6 +10300,24 @@
             "state": "translated",
             "value": "Waktu transfer berikutnya paling awal"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 전송 가능 시각"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki aktarımın en erken zamanı"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời điểm truyền tiếp theo sớm nhất"
+          }
         }
       }
     },
@@ -7759,6 +10369,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistem mungkin menunggu koneksi lebih lama."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템이 연결을 더 오래 기다릴 수 있습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem bağlantı için daha uzun süre bekleyebilir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ thống có thể chờ kết nối lâu hơn."
           }
         }
       }
@@ -7813,6 +10441,24 @@
             "state": "translated",
             "value": "Identitas penandatanganan atau profil yang ditinjau berubah atau tidak tersedia."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검토한 서명 ID 또는 프로파일이 변경되었거나 사용할 수 없습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İncelenen imzalama kimliği veya profil değişmiş ya da kullanılamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính ký hoặc hồ sơ đã kiểm tra đã thay đổi hoặc không còn khả dụng."
+          }
         }
       }
     },
@@ -7865,6 +10511,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka kembali tinjauan tanda tangan dengan identitas dan profil penyediaan saat ini. Tidak ada versi bertanda tangan baru yang disimpan."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 서명 ID와 프로비저닝 프로파일로 서명 검토 화면을 다시 여세요. 새로 서명된 버전은 저장되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel kimlik ve temel hazırlık profiliyle imzalama incelemesini yeniden açın. Yeni imzalı bir sürüm kaydedilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở lại màn hình kiểm tra ký với danh tính và hồ sơ cấp phép hiện tại. Không có phiên bản mới đã ký nào được lưu."
           }
         }
       }
@@ -7919,6 +10583,24 @@
             "state": "translated",
             "value": "Sistem operasi"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "운영 체제"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşletim sistemi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ điều hành"
+          }
         }
       }
     },
@@ -7970,6 +10652,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sisa percobaan ulang otomatis"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남은 자동 재시도 횟수"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan otomatik yeniden denemeler"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lần tự động thử lại còn lại"
           }
         }
       }
@@ -8023,6 +10723,24 @@
             "state": "translated",
             "value": "Rincian publikasi arsip"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아카이브 등록 정보"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşivin yayımlanma bilgileri"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin ghi nhận khi công bố gói lưu trữ"
+          }
         }
       }
     },
@@ -8074,6 +10792,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Byte yang baru didekompresi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로 압축 해제한 바이트"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni açılan baytlar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số byte mới giải nén"
           }
         }
       }
@@ -8127,6 +10863,24 @@
             "state": "translated",
             "value": "Byte yang digunakan kembali setelah verifikasi penuh"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완전히 검증하여 재사용한 바이트"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam doğrulanıp yeniden kullanılan baytlar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số byte tái sử dụng đã xác minh đầy đủ"
+          }
         }
       }
     },
@@ -8178,6 +10932,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entri lengkap yang dipulihkan"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원한 완전한 항목 수"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yüklenen eksiksiz arşiv girdileri"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số mục hoàn chỉnh đã khôi phục"
           }
         }
       }
@@ -8232,6 +11004,24 @@
             "state": "translated",
             "value": "Lanjutkan impor file yang diterima"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수신한 파일 가져오기 재개"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan dosyanın içe aktarılmasına devam et"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục nhập tệp đã nhận"
+          }
         }
       }
     },
@@ -8284,6 +11074,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "File diterima. Menunggu jatah waktu pemrosesan dari sistem atau Feather dibuka."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수신했습니다. 시스템에서 처리 시간을 허용하거나 Feather가 열리기를 기다리는 중입니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alındı. Sistemin işleme süresi tanıması veya Feather’ın açılması bekleniyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã nhận. Đang chờ hệ thống cấp thời gian xử lý hoặc chờ Feather được mở."
           }
         }
       }
@@ -8338,6 +11146,24 @@
             "state": "translated",
             "value": "Sistem mengelola transfer jaringan, bukan proses impor."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네트워크 전송은 시스템이 관리하지만 가져오기는 시스템이 관리하지 않습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem ağ aktarımını yönetir; içe aktarmayı yönetmez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ thống quản lý việc truyền qua mạng, không quản lý việc nhập."
+          }
         }
       }
     },
@@ -8390,6 +11216,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kelanjutan pemrosesan telah diminta, tetapi belum disetujui."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속 처리할 시간을 요청했지만 아직 허용되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşleme devam etmek için süre istendi; henüz izin verilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã yêu cầu tiếp tục xử lý; chưa được cấp quyền."
           }
         }
       }
@@ -8444,6 +11288,24 @@
             "state": "translated",
             "value": "Kelanjutan pemrosesan disetujui. Sistem dapat menghentikan pekerjaan ini."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속 처리하도록 허용되었습니다. 시스템이 이 작업을 중지할 수 있습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşleme devam izni verildi. Sistem bu işi durdurabilir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã được phép tiếp tục xử lý. Hệ thống có thể dừng tác vụ này."
+          }
         }
       }
     },
@@ -8496,6 +11358,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menggunakan waktu yang dijadwalkan sistem untuk mengimpor file yang diterima."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템이 배정한 시간에 수신한 파일을 가져오는 중입니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan dosya, sistemin planladığı süre kullanılarak içe aktarılıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang dùng thời gian hệ thống đã lên lịch để nhập tệp nhận được."
           }
         }
       }
@@ -8550,6 +11430,24 @@
             "state": "translated",
             "value": "Waktu eksekusi di latar belakang terbatas."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제한된 백그라운드 시간만 사용할 수 있습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca sınırlı arka plan süresi kullanılabilir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ có một khoảng thời gian giới hạn để chạy nền."
+          }
         }
       }
     },
@@ -8602,6 +11500,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aplikasi sedang memproses. Belum ada waktu latar belakang yang dikonfirmasi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱에서 처리 중입니다. 백그라운드 실행 시간은 보장되지 않았습니다."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama işliyor. Arka planda çalışma süresi doğrulanmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng đang xử lý. Chưa xác nhận có thời gian chạy nền."
           }
         }
       }
