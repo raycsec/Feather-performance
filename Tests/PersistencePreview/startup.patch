@@ -1625,7 +1625,7 @@ index 955e72b26cd62f4d5d8c16868775a84d9c2b4d30..b56a6dee88769bfd9307c496ba3593ad
 +if __name__ == "__main__": unittest.main()
 diff --git a/Tests/StoreStartup/README.md b/Tests/StoreStartup/README.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..dfd1a7e0260c6f9a3aee10ad206c2a35c5e86ea1
+index 0000000000000000000000000000000000000000..ad1ac1f1e2a7b04b007d9f3604afd5a60d1f8f91
 --- /dev/null
 +++ b/Tests/StoreStartup/README.md
 @@ -0,0 +1,12 @@
@@ -1637,19 +1637,20 @@ index 0000000000000000000000000000000000000000..dfd1a7e0260c6f9a3aee10ad206c2a35
 +- A private, bounded presence marker is created for legacy installs before attempting to mount an existing file. On first successful verified mount, it records the Core Data UUID. On future startup read-only metadata must match the pin **before** an open; post-open store URL/UUID/read-only checks are independent. An intentionally replaced restore with a different UUID is refused: explicit recovery/migration needs separate provenance, not automatic acceptance. This does not prove every historical row or full physical-disk durability.
 +- Only one open per attempt; stale results are ignored. Protected-data failure can retry on unlock; a space/migration/corruption failure requires an explicit retry, no polling loop. Successful opening that races a lock does not activate library consumers while locked. A successful open is not a guarantee that every later write succeeds.
 +- Native UI uses ten startup keys (English plus all fifteen non-English locales). No raw URL, path, key or detailed NSError is shown or logged.
-+- Run `bash Tests/StoreStartup/run.sh` and `python3 Tests/Storage/test_store_startup.py`. Linux exercises the production state machine and POSIX guard, nested ENOSPC, actual sidecar, marker/identity, no resetting, locked completion and single-flight. A separate real SQLite fixture constrains its allowed pages, observes SQLite returning FULL (13) for the attempted transaction, checks the sole committed row and integrity, moves the original temporarily, invokes the production missing-library check, restores it, and rechecks that exact row. It does not exhaust the host filesystem or claim an iPhone lock test. Darwin additionally runs the actual production loader with an Apple Core Data model, app-created synthetic SQLite, missing original, alternate real store UUID, rejected incompatible model and same-loader retry retrieving the exact original probe row. Test fixtures alone may move/delete their own temporary files. No existing library, Keychain or physical iPhone is accessed.
++- Run `bash Tests/StoreStartup/run.sh` and `python3 Tests/Storage/test_store_startup.py`. Linux exercises the production state machine and POSIX guard, nested ENOSPC, actual sidecar, marker/identity, no resetting, locked completion and single-flight. A separate real SQLite fixture constrains its allowed pages, observes SQLite returning FULL (13) for the attempted transaction, checks the sole committed row and integrity, moves the original temporarily, invokes the production missing-library check, restores it, and rechecks that exact row. It does not exhaust the host filesystem or claim an iPhone lock test. Darwin additionally runs the actual production loader with an Apple Core Data model, app-created synthetic SQLite, abrupt child-process exit after committing a row without unmounting, missing original, alternate real store UUID, rejected incompatible model and same-loader retry retrieving the exact original probe row. Test fixtures alone may move/delete their own temporary files. No existing library, Keychain or physical iPhone is accessed.
 +- Apple native and device CI must be separately observed at the candidate SHA. An injected full-disk error is not a full physical iPhone; native file-protection state before first unlock, disk-full recovery and background delivery need a signed-device acceptance pass. The pending cross-resource certificate-delete transaction is independently scoped; startup readiness alone **does not** close that issue.
 +
 +API basis: [Apple persistent store loading](https://developer.apple.com/documentation/coredata/nspersistentcontainer/loadpersistentstores(completionhandler:)), [Apple store metadata](https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/metadataforpersistentstore(type:at:options:)).
 diff --git a/Tests/StoreStartup/apple.swift b/Tests/StoreStartup/apple.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..638d1e2edb2da6da0410ae0d7726674a5f5910d7
+index 0000000000000000000000000000000000000000..82bb28ac87d3e4e57716a42ca0179e0e78c0087a
 --- /dev/null
 +++ b/Tests/StoreStartup/apple.swift
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,97 @@
 +// Runs only with genuine Apple Core Data, using disposable user-independent stores.
 +import CoreData
 +import Foundation
++import Darwin
 +
 +struct FixtureFailure: Error { let label:String }
 +func check(_ predicate:@autoclosure () throws->Bool,_ label:String)throws {
@@ -1682,6 +1683,23 @@ index 0000000000000000000000000000000000000000..638d1e2edb2da6da0410ae0d7726674a
 +		}
 +	}
 +	@MainActor static func main() async throws {
++		// Child writes a sentinel with a real Core Data save, then exits before
++		// the container is unmounted. Never accept a real library from the CLI.
++		let args = CommandLine.arguments
++		if args.count == 4 && args[1] == "--seed-and-exit" {
++			let db = URL(fileURLWithPath:args[2]).standardizedFileURL
++			let parent = db.deletingLastPathComponent()
++			guard db.lastPathComponent == "Original.sqlite", parent.lastPathComponent.hasPrefix("Feather-Apple-store-"),
++				parent.deletingLastPathComponent().resolvingSymlinksInPath().path == FileManager.default.temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL.path,
++				!FileManager.default.fileExists(atPath:db.path), UUID(uuidString:args[3]) != nil else {
++				throw FixtureFailure(label:"expected a fresh, disposable Apple fixture")
++			}
++			let c = make(db)
++			try await open(SameLibraryStore(container:c,legacyRoots:[])).get()
++			let value=NSEntityDescription.insertNewObject(forEntityName:"Probe",into:c.viewContext)
++			value.setValue(args[3],forKey:"value"); try c.viewContext.save()
++			Darwin._exit(33) // no cleanup, no reset, no unmount
++		}
 +		let fm=FileManager.default,root=fm.temporaryDirectory.appendingPathComponent("Feather-Apple-store-"+UUID().uuidString)
 +		try fm.createDirectory(at:root,withIntermediateDirectories:false);defer{try? fm.removeItem(at:root)}
 +		let old=root.appendingPathComponent("Original.sqlite"),hold=root.appendingPathComponent("Paused.sqlite")
@@ -1689,11 +1707,18 @@ index 0000000000000000000000000000000000000000..638d1e2edb2da6da0410ae0d7726674a
 +		try fm.createDirectory(at:secondDir,withIntermediateDirectories:false)
 +		let foreign=secondDir.appendingPathComponent("Other.sqlite")
 +		let marker=UUID().uuidString
++		let child=Process()
++		child.executableURL=URL(fileURLWithPath:CommandLine.arguments[0]).standardizedFileURL
++		child.arguments=["--seed-and-exit",old.path,marker]
++		try child.run(); child.waitUntilExit()
++		try check(child.terminationReason == .exit && child.terminationStatus == 33,"child did not reach post-commit crash boundary")
 +		do {
-+			let c=make(old),l=SameLibraryStore(container:c,legacyRoots:[])
-+			try await open(l).get()
-+			let value=NSEntityDescription.insertNewObject(forEntityName:"Probe",into:c.viewContext)
-+			value.setValue(marker,forKey:"value");try c.viewContext.save();c.viewContext.reset();try unmount(c)
++			let c=make(old)
++			try await open(SameLibraryStore(container:c,legacyRoots:[])).get()
++			let recovered=try c.viewContext.fetch(NSFetchRequest<NSManagedObject>(entityName:"Probe"))
++			try check(recovered.count == 1 && recovered[0].value(forKey:"value") as? String == marker,
++				"first process death lost or duplicated its committed row")
++			c.viewContext.reset(); try unmount(c)
 +		}
 +		do {
 +			let foreignC=make(foreign)
@@ -1716,7 +1741,7 @@ index 0000000000000000000000000000000000000000..638d1e2edb2da6da0410ae0d7726674a
 +		let rows=try retry.viewContext.fetch(NSFetchRequest<NSManagedObject>(entityName:"Probe"))
 +		try check(rows.count == 1 && rows[0].value(forKey:"value") as? String == marker,"exact original row preserved once")
 +		try unmount(retry)
-+		print("PASS: real SQLite startup, absent pinned file, alternate real SQLite UUID, incompatible model rejection, same-loader retry preserves unique original row")
++		print("PASS: real Core Data process death after save, SQLite startup, absent pinned file, alternate real SQLite UUID, incompatible model rejection, same-loader retry preserves unique original row")
 +	}
 +}
 diff --git a/Tests/StoreStartup/portable.swift b/Tests/StoreStartup/portable.swift

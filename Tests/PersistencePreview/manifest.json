@@ -3,8 +3,8 @@
   "patches": [
     {
       "file": "startup.patch",
-      "source_commit": "99b9dc25284a7aed464fc3c364e39ab7d2ff626b",
-      "sha256": "553f26aaacb1d50f3c02e83cd00b4f46ea05890816bc0cf449a1afcd1c71bbc0"
+      "source_commit": "19eb339c5d25931418ed0867d15a9c3fd72e85ab",
+      "sha256": "18ed93d75d9bb155bee119ceec124243aa1ba79fb1715c1d3b44929b82d6642c"
     },
     {
       "file": "retirement.patch",
