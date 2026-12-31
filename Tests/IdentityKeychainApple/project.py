@@ -32,8 +32,8 @@ def configure(base,spm,bundle,source):
     (base/'Module/module.modulemap').write_text('module PublicSigningMetadata { header "PublicSigningMetadata.h" export * }\n')
     relative=sorted(git(ROOT,'ls-tree','-r','--name-only',source,'Feather/Backend/SigningReview').decode().splitlines())
     relative=[s for s in relative if s.endswith('.swift')]
-    files=relative+['Feather/Backend/Security/CertificateSecret.swift','Feather/Backend/Operations/JobAdmission.swift',
-                   csrc+'/metadata.c','Tests/IdentityKeychainApple/FixtureReview.swift','Tests/IdentityKeychainApple/Probe.swift']
+    files=relative+['Feather/Backend/Security/PrivateMaterialStore.swift','Feather/Backend/Security/CertificateSecret.swift','Feather/Backend/Operations/JobAdmission.swift',
+                   csrc+'/metadata.c','Tests/IdentityKeychainApple/FixtureReview.swift','Tests/IdentityKeychainApple/P9FixtureReview.swift','Tests/IdentityKeychainApple/Probe.swift']
     # The test never substitutes a mock, edited source file, or fake Security service.
     (base/'Source').mkdir()
     require(len({P(x).name for x in files})==len(files),'source file name collision')

@@ -2,8 +2,8 @@
 import argparse,datetime,hashlib,json,os,pathlib,plistlib,platform,re,secrets,shutil,subprocess,sys,tempfile,time,uuid
 from project import configure,require,ROOT,git
 P=pathlib.Path
-CASES={"first":{"missingDistinctFromEmpty","explicitEmptyRead","nonEmptyRead","conflictingInsertPreserved","mintedReference","verifiedRecoveryAddOnly","equalAndUnequalExistingBothRefused"},
-       "second":{"productionKeychainAcrossRelaunch","selectedLeafAndProfileMember","nonmemberCannotConfirm","deletedPersistentRefIsNotFound","exactAccountRemovalPreservedNeighbour","exactCleanup","explicitEmptyIdentityEligible","missingCannotClaimEmptyIdentity","offlineAdvisoryDidNotBlock"}}
+CASES={"first":{"missingDistinctFromEmpty","explicitEmptyRead","nonEmptyRead","conflictingInsertPreserved","mintedReference","storedModernAndBERWithExactSources","verifiedRecoveryAddOnly","equalAndUnequalExistingBothRefused"},
+       "second":{"productionKeychainAcrossRelaunch","selectedLeafAndProfileMember","nonmemberCannotConfirm","deletedPersistentRefIsNotFound","reopenedModernAndBERFromPrivateStore","untouchedExactSourcesVerified","noImportOnDamagedMACOrWrongCredential","exactAccountRemovalPreservedNeighbour","exactCleanup","explicitEmptyIdentityEligible","missingCannotClaimEmptyIdentity","offlineAdvisoryDidNotBlock"}}
 UNAVAILABLE={-34018,-25308,-25291,-25293}
 class StageFailure(Exception):
     def __init__(self,stage,status="failed",osstatus=None):
@@ -17,7 +17,7 @@ def command(*args,limit=90):
             print('P8 probe compiler:',re.sub(r'/[^\s:]+/', '',line)[:320],flush=True)
     if r.returncode: raise StageFailure('tool-'+P(str(args[0])).name+':'+str(r.returncode))
     return r.stdout.strip()
-def generate(work,fixtures):
+def generate(work,fixtures,*,modern=False):
     # Never point this at the checkout, an identity source, or an existing user's files.
     work.mkdir(mode=0o700);fixtures.mkdir(mode=0o700)
     passfile=fixtures/'password';passfile.write_text(secrets.token_hex(16))
@@ -29,6 +29,31 @@ def generate(work,fixtures):
         command('openssl','x509','-in',leaf,'-outform','DER','-out',work/(tag+'.der'))
     command('openssl','pkcs12','-export','-inkey',work/'selected.key','-in',work/'selected.pem','-passout',enc,'-out',fixtures/'selected.p12')
     command('openssl','pkcs12','-export','-inkey',work/'selected.key','-in',work/'selected.pem','-passout','pass:','-out',fixtures/'empty.p12')
+    if modern:
+        require(not (fixtures/'modern-pbmac1.p12').exists(),'new private test directory required')
+        # Same ephemeral fixture identity and same explicitly stored password;
+        # only the public encoding/strong protection differs.
+        command('openssl','pkcs12','-export','-inkey',work/'selected.key','-in',work/'selected.pem',
+                '-keypbe','AES-256-CBC','-certpbe','AES-256-CBC','-iter','100000','-macalg','SHA256',
+                '-pbmac1_pbkdf2','-pbmac1_pbkdf2_md','SHA256','-passout',enc,'-out',fixtures/'modern-pbmac1.p12')
+        raw=(fixtures/'modern-pbmac1.p12').read_bytes()
+        def field(b):
+            require(len(b)>=2,'invalid generated field');n=b[1];k=2
+            if n>=128:
+                count=n-128;require(0<count<=4 and len(b)>=k+count,'invalid generated length')
+                n=int.from_bytes(b[k:k+count],'big');k+=count
+            require(k+n<=len(b),'invalid generated size')
+            return b[0],b[k:k+n],b[k+n:]
+        tg,allFields,tail=field(raw);require(tg==48 and not tail,'unexpected generated PFX')
+        (fixtures/'modern-ber.p12').write_bytes(b'\x30\x80'+allFields+b'\0\0')
+        # A negative only: corrupt one byte of the generated public integrity
+        # tag, never the original and never a user's identity.
+        _,_,rem=field(allFields);_,_,rem=field(rem);tag,mac,end=field(rem)
+        require(tag==48 and not end,'missing generated MAC')
+        _,dig,_=field(mac);_,_,val=field(dig);tag,tagBytes,last=field(val)
+        require(tag==4 and len(tagBytes)==32 and not last and raw.count(tagBytes)==1,'unexpected generated integrity tag')
+        damaged=bytearray(raw);damaged[raw.index(tagBytes)]^=1
+        (fixtures/'damaged.p12').write_bytes(damaged)
     (fixtures/'public-leaf-sha256').write_text(hashlib.sha256((work/'selected.der').read_bytes()).hexdigest().upper())
     now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     for name,cert in (('member','selected'),('other','foreign')):
@@ -73,7 +98,7 @@ def main():
                 args.spm.resolve()==(P(os.environ['RUNNER_TEMP'])/'feather-p8-probe-spm').resolve(),'unexpected CI origin or dependency location')
     r={'source':sha,'fixture':'fresh-app-on-new-simulator','usesOwnerIdentity':False,'physicalDevice':False,
        'actualPhoneLockOrUnlockTested':False,'developerAuthorizationVerified':False,'defaultKeychainChanged':False,
-       'systemInstallTested':False,'phases':{}}
+       'systemInstallTested':False,'pkcs12Coverage':'production import/store/reopen with the resolved iOS simulator binary slice; no codesigning or installation', 'phases':{}}
     device=None;stage='host';code=1
     try:
         if sys.platform!='darwin':raise StageFailure('apple-simulator-required','system-unavailable')
@@ -95,7 +120,7 @@ def main():
             app=w/'products/IdentityProbe.app'
             require(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']==bid,'wrong disposable app')
             command('xcrun','lipo',app/'IdentityProbe','-verify_arch',platform.machine())
-            stage='generate-tests';generate(w/'host-only',w/'synthetic')
+            stage='generate-tests';generate(w/'host-only',w/'synthetic',modern=True)
             stage='create-new-simulator'
             raw=command('xcrun','simctl','create','Feather-KC-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2')
             device=str(uuid.UUID(raw));stage='boot'

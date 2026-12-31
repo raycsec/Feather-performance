@@ -1,7 +1,7 @@
 // Do not trust a legacy path. Every sandbox-relative directory and file is opened without following links.
 // The journal is the namespace: completed group at its UUID, unpublished stage, protected original in recovery.
 import Foundation
-#if os(iOS)
+#if os(iOS) && canImport(IDeviceSwift)
 import IDeviceSwift
 #endif
 #if canImport(Darwin)
@@ -293,9 +293,13 @@ enum PrivateMaterialStore {
 	static func saveCertificate(_ id:String,key:URL,profile:URL) throws -> URL {
 		try migration.saveCertificate(id,key:selectedData(key),profile:selectedData(profile))
 	}
+    // Standalone storage consumers need not link the unrelated device-pairing
+    // framework. The shipping app still requires and compiles it: no permissive stub.
+    #if canImport(IDeviceSwift)
 	static func importPairing(_ source:URL) throws {
 		let bytes = try selectedData(source)
 		try migration.replacePairing(bytes) { HeartbeatManager.validatesPairingFile(at: $0.path) }
 	}
+    #endif
 	#endif
 }

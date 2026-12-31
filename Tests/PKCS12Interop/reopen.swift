@@ -45,7 +45,7 @@ import Foundation
         try rejected(profile,root.appendingPathComponent("no-paired-leaf.p12"),password,.incompleteIdentity)
         // This object deliberately contains no identity and no legitimate MAC.
         let unknown=PublicSigningInputs.inspect(profile,key:root.appendingPathComponent("unknown-scheme.p12"),password:password)
-        precondition(!unknown.summary().permitsConfirmation && ReviewedSigningMaterial(unknown)==nil && unknown.identityProblem != nil)
+        precondition(!unknown.summary().permitsConfirmation && ReviewedSigningMaterial(unknown)==nil && unknown.identityProblem == .unsupportedContainer)
         print("PASS original durable bytes and profile, exact leaf, restored normal review, mismatched profile and authenticated refusals")
     }
     static func rejected(_ profile:URL,_ key:URL,_ pwd:String,_ reason:SigningIdentityProblem)throws {

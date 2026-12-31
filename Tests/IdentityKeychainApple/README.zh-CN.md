@@ -22,3 +22,5 @@ python3 -B Tests/IdentityKeychainApple/run.py \
 Linux 可跑 `bash Tests/IdentityKeychainApple/portable.sh`（生产解析及“未存≠空串”的内存状态控制，**不是钥匙串实测**），以及 `python3 -B -m unittest discover -s Tests/IdentityKeychainApple -p 'test_*.py'`（项目构造、来源、报告接受/拒绝与作用域）。这些过关不能替代模拟器证据。
 
 Apple 参考：[Keychain item return results](https://developer.apple.com/documentation/security/item-return-result-keys)、[持久引用](https://developer.apple.com/documentation/security/ksecvaluepersistentref)、[Keychain 可访问性与数据保护](https://developer.apple.com/documentation/security/restricting-keychain-item-accessibility)。
+
+P9 在同一台一次性 iOS 模拟器原有的两次进程中增加了另一层观察，不混同为真机或系统钥匙串自动授权。第一次进程将自己新生成的现代 PBMAC1、BER 两份相同身份放入正常私有材料库，并按正常导入路径验证；第二个不同 PID 用原 UUID 重开实物与模拟器当前测试项的准确口令，核原始文件/完整配置字节、同一真实叶、允许列表与不匹配负例，以及错口令和损坏 MAC 不可接纳。试验始终没有给用户应用签名、没有读取真实证书、没有安装用户包；文件选择来自已授权的合成沙盒，不是物理外接盘/文件提供商。若 Apple Security/模拟器拒绝，保留真实未通过，不以原 Linux/资料鉴别结果代替。

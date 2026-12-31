@@ -7,7 +7,7 @@ import Foundation
 private struct Failed: Error { let stage:String; init(_ s:String){stage=s} }
 private struct ObservedStatus: Error { let stage:String, code:OSStatus }
 private func demand(_ ok:Bool,_ stage:String)throws { if !ok {throw Failed(stage)} }
-private struct SecretIDs:Codable { let empty:String, full:String, originalPID:Int32, ref:Data }
+private struct SecretIDs:Codable { let empty:String, full:String, originalPID:Int32, ref:Data, material:[String:String] }
 private let namespacePrefix="com.raysec.tests.keychain-"
 private func service()throws->String {
     guard let id=Bundle.main.bundleIdentifier, id.hasPrefix(namespacePrefix),
@@ -75,15 +75,17 @@ private func writeReport(_ r:[String:Any],_ phase:String)throws {
         do {try CertificateSecret.insert(Data(),for:full);throw Failed("conflicting-insert-accepted")}
         catch CredentialError.conflict {}
         try demand(try password(full)==secret,"duplicate-did-not-overwrite")
-        let ids=SecretIDs(empty:empty,full:full,originalPID:getpid(),ref:ref)
+        let material=try P9FixtureReview.stage(input:input,password:try password(full))
+        let ids=SecretIDs(empty:empty,full:full,originalPID:getpid(),ref:ref,material:material)
         try JSONEncoder().encode(ids).write(to:state,options:.atomic)
         return ["result":"passed","stage":"first","pid":getpid(),"missingDistinctFromEmpty":true,
-                "explicitEmptyRead":true,"nonEmptyRead":true,"conflictingInsertPreserved":true,"verifiedRecoveryAddOnly":true,
+                "storedModernAndBERWithExactSources":true,"explicitEmptyRead":true,"nonEmptyRead":true,"conflictingInsertPreserved":true,"verifiedRecoveryAddOnly":true,
                 "equalAndUnequalExistingBothRefused":true,"mintedReference":true]
     }
     let ids=try JSONDecoder().decode(SecretIDs.self,from:Data(contentsOf:state))
     try demand(UUID(uuidString:ids.empty) != nil && UUID(uuidString:ids.full) != nil && ids.empty != ids.full && getpid() != ids.originalPID,"different-process-required")
     try demand(try password(ids.empty)=="" && password(ids.full)==secret,"real-keychain-after-relaunch")
+    let p9facts=try P9FixtureReview.reopen(input:input,ids:ids.material,password:try password(ids.full))
     let facts=try reviewFixture(input,full:try password(ids.full),empty:try password(ids.empty))
     // Negative choices, separate credential resolution and offline trust are not authorization.
     try CertificateSecret.remove(ids.full)
@@ -95,6 +97,7 @@ private func writeReport(_ r:[String:Any],_ phase:String)throws {
     try demand(try CertificateSecret.read(ids.empty)==nil,"no-leftover")
     try fm.removeItem(at:state)
     var receipt:[String:Any]=facts
+    for (key,value) in p9facts {receipt[key]=value}
     receipt["result"]="passed";receipt["stage"]="second";receipt["pid"]=getpid()
     receipt["productionKeychainAcrossRelaunch"]=true;receipt["deletedPersistentRefIsNotFound"]=true
     receipt["exactAccountRemovalPreservedNeighbour"]=true;receipt["exactCleanup"]=true

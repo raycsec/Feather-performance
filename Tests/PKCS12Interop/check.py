@@ -25,7 +25,7 @@ for f,expected in [('missing-integrity',-6),('damaged-mac',-2),('cert-only',-4),
     assert observation(f)[1:]==(expected,'-'),f
 deny=subprocess.run([native,root,'modern','denied'],text=True,capture_output=True,check=True,timeout=40)
 assert any(x.strip()=='P9NATIVE 0 -3 0 0' for x in deny.stdout.splitlines()), 'configured policy did not remain in force in native/inspection'
-for f in ('unknown-scheme',):assert observation(f)[1]<0 and observation(f)[2]=='-'
+assert observation('unknown-scheme')[1:]==(-3,'-'), 'an unfamiliar integrity scheme is not evidence of a wrong password'
 assert sum(1 for k in m['inputs'] if hashlib.sha256((r/k).read_bytes()).hexdigest()!=m['inputs'][k])==0
 result={'kind':'synthetic PKCS12 functional interoperability only','expectedCapability':mode,'policy':{'cipher':'AES-256-CBC/PBES2','KDF':'PBKDF2/HMAC-SHA256','iterations':m['pwIterations'],'usesUserIdentity':False,'everSignedOrInstalledApp':False,
         'rewroteInputBytes':False,'legacyProvidersEnabled':False,'deliberatelyRestrictivePolicyRemainedEffective':True},'observations':rows,'negativeControls':['wrong supplied credential','damaged MAC','no MAC','no private key','unpaired key and leaf','unrecognized synthetic scheme','wrong authorized leaf in profile','explicitly restricted provider selection']}

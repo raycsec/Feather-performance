@@ -15,6 +15,12 @@ class Gate(unittest.TestCase):
         del valid['deletedPersistentRefIsNotFound']
         with self.assertRaises(ValueError):run.validate(valid,'second',22)
         with self.assertRaises(ValueError):run.parse_pid('did not launch')
+        for mandatory in ('reopenedModernAndBERFromPrivateStore','untouchedExactSourcesVerified','noImportOnDamagedMACOrWrongCredential'):
+            with self.subTest(mandatory=mandatory),self.assertRaises(ValueError):
+                run.validate({**self.observation('second',22),mandatory:False},'second',22)
+        with self.assertRaises(ValueError):
+            run.validate({**self.observation('first',11),'storedModernAndBERWithExactSources':False},'first',11)
+
     def test_denial_or_indeterminate_never_passes(self):
         with self.assertRaises(run.StageFailure) as supplied:
             run.validate({'result':'system-unavailable','osStatus':-34018,'stage':'production-keychain'},'first',1)
@@ -46,7 +52,7 @@ class Gate(unittest.TestCase):
             with patch.object(project,'git',command):
                 proj=project.configure(app,d/'spm',bundle,sha)
             pb=(proj/'project.pbxproj').read_text()
-            for name in ('Probe.swift','PublicSigningInputs.swift','CertificateSecret.swift','FixtureReview.swift','CredentialRecovery.swift','metadata.c'):
+            for name in ('Probe.swift','PrivateMaterialStore.swift','P9FixtureReview.swift','PublicSigningInputs.swift','CertificateSecret.swift','FixtureReview.swift','CredentialRecovery.swift','metadata.c'):
                 self.assertTrue((app/'Source'/name).is_file());self.assertIn('Source/'+name,pb)
             self.assertEqual((app/'Source/CertificateSecret.swift').read_bytes(),real(project.ROOT,'show',sha+':Feather/Backend/Security/CertificateSecret.swift'))
             self.assertIn(bundle,pb); self.assertIn('SUPPORTED_PLATFORMS = iphonesimulator',pb)
