@@ -109,26 +109,28 @@ final class OTAPayload: @unchecked Sendable {
 	private var sent: Int64 = 0
 	private var delivered = false
 	private var invalidated = false
-	private let opened = DispatchTime.now().uptimeNanoseconds
-	private var touched: UInt64
+	private let clock: @Sendable () -> UInt64
+	private var lease: FOTALease
 
 	convenience init(url: URL, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
 		try self.init(source: OTAFile(url: url), hasHeadroom: hasHeadroom)
 	}
 
-	init(source file: any OTAByteSource, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
+	init(source file: any OTAByteSource, hasHeadroom: @escaping @Sendable () -> Bool = { false },
+	     clock: @escaping @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }) throws {
 		guard file.size > 0 else { throw OTATransportError.unavailable }
 		self.hasHeadroom = hasHeadroom
 		self.file = file
 		size = file.size
-		touched = opened
+		self.clock = clock
+		lease = FOTALeaseStart(clock(), UInt64(file.size))
 	}
 
 	// Every admitted range can add at most one span. At the fragmentation
 	// cap allow a full retry (at most one extra span, always starts at zero).
 	func admit(_ range: Range<Int64>) throws -> OTATransfer {
 		lock.lock(); defer { lock.unlock() }
-		guard file != nil else { throw OTATransportError.closed }
+		guard file != nil, FOTALeaseExpired(&lease, clock()) == 0 else { throw OTATransportError.closed }
 		guard range.lowerBound >= 0, range.upperBound <= size, !range.isEmpty else {
 			throw OTATransportError.invalidRange
 		}
@@ -136,8 +138,17 @@ final class OTAPayload: @unchecked Sendable {
 			throw OTATransportError.busy
 		}
 		streams += 1
-		touched = DispatchTime.now().uptimeNanoseconds
 		return OTATransfer(owner: self, range: range)
+	}
+
+	func claimSystemPrompt() -> Bool {
+		lock.lock(); defer { lock.unlock() }
+		return file != nil && FOTALeasePrompt(&lease, clock()) != 0
+	}
+
+	fileprivate func beginBody() throws {
+		lock.lock(); defer { lock.unlock() }
+		guard file != nil, FOTALeaseBeginBody(&lease, clock()) != 0 else { throw OTATransportError.closed }
 	}
 
 	fileprivate func release() {
@@ -153,8 +164,7 @@ final class OTAPayload: @unchecked Sendable {
 
 	fileprivate func acknowledge(_ range: Range<Int64>) throws {
 		lock.lock(); defer { lock.unlock() }
-		guard file != nil else { throw OTATransportError.closed }
-		touched = DispatchTime.now().uptimeNanoseconds
+		guard file != nil, FOTALeaseWrote(&lease, clock()) != 0 else { throw OTATransportError.closed }
 		var start = 0
 		while start < spans.count && spans[start].upperBound < range.lowerBound { start += 1 }
 		var end = start
@@ -172,7 +182,7 @@ final class OTAPayload: @unchecked Sendable {
 
 	fileprivate func ended() {
 		lock.lock(); defer { lock.unlock() }
-		if file != nil && sent == size { delivered = true }
+		if file != nil, sent == size, FOTALeaseFinish(&lease, clock()) != 0 { delivered = true }
 	}
 
 	struct Snapshot {
@@ -188,10 +198,9 @@ final class OTAPayload: @unchecked Sendable {
 	}
 
 	// Claim expiry atomically with the most recent acknowledged write.
-	func expireIfNeeded(at now: UInt64 = DispatchTime.now().uptimeNanoseconds) -> Bool {
+	func expireIfNeeded(at sample: UInt64? = nil) -> Bool {
 		lock.lock(); defer { lock.unlock() }
-		guard file != nil, now >= touched,
-		      now - touched >= 120_000_000_000 || now - opened >= 3_600_000_000_000 else { return false }
+		guard file != nil, FOTALeaseExpired(&lease, sample ?? clock()) != 0 else { return false }
 		file?.cancel()
 		file = nil
 		return true
@@ -252,6 +261,7 @@ final class OTATransfer: Sendable {
 		var offset = range.lowerBound
 		let bulk = range.upperBound - range.lowerBound >= Int64(FOTA_BULK)
 		var budget = FOTAInitial()
+		try owner.beginBody()
 		try await initialCheck()
 		while offset < range.upperBound {
 			try Task.checkCancellation()

@@ -64,7 +64,9 @@ final class InstallSession: ObservableObject {
     private var systemOwnsArchive = false
     private var observers = Set<AnyCancellable>()
     private var foreground: NSObjectProtocol?
-    private var pendingURL: URL?
+    private var foregroundWait: CheckedContinuation<Void, Error>?
+    private var foregroundTimeout: Task<Void, Never>?
+    private var foregroundDeadline: UInt64 = 0
     private var ended = false
     private var started = false
 
@@ -87,6 +89,7 @@ final class InstallSession: ObservableObject {
         jobs.start(exporting ? .export : .install, title: exporting ? "Export" : "Install", stage: "Preparing", id: operationID) { [weak self] in
             guard let self else { return }
             self.cancelSignal.cancel()
+            self.resolveForeground(.failure(CancellationError()))
             // Streaming workers own their file handles; their own defer unwinds. The OTA
             // server has an independent read lease once started and can release it here.
             if self.systemOwnsArchive { self.ended = true; self.closeServerAndRelease() }
@@ -181,9 +184,14 @@ final class InstallSession: ObservableObject {
                 confirmedInstall = true; jobs.finish(id, detail: issueText("The paired device reported success for this installation attempt."))
                 ended = true; closeServerAndRelease()
             } else {
-                give(); try await take(.deviceInstall)
-                try jobs.checkRunning(id)
+                give()
                 jobs.progress(id, stage: "Waiting for confirmation")
+                // A prepared request in the background must not monopolize the
+                // final device slot, start a listener or present a system prompt.
+                // A foreground transition during listener creation is checked again.
+                let deadline = FOTADeadline(DispatchTime.now().uptimeNanoseconds, UInt64(FOTA_WAIT_FRONT))
+                try await acquireForegroundSlot(before: deadline)
+                try jobs.checkRunning(id)
                 let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: bundleVersion, byteSource: stream, progress: { [weak self] sent, total in
                     guard let self, !self.ended else { return }
                     jobs.progress(id, stage: "Sending package", current: sent, total: total, unit: .bytes)
@@ -191,14 +199,13 @@ final class InstallSession: ObservableObject {
                    invalidated: { [weak self] in self?.sourceChanged() })
                 server = transport; systemOwnsArchive = true
                 try jobs.checkRunning(id)
-                pendingURL = transport.installURL
-                if UIApplication.shared.applicationState == .active { presentSystemConfirmation() }
-                else {
-                    waitingForForeground = true
-                    foreground = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
-                        Task { @MainActor in self?.presentSystemConfirmation() }
-                    }
+                if UIApplication.shared.applicationState != .active {
+                    give()
+                    try await acquireForegroundSlot(before: deadline)
                 }
+                try jobs.checkRunning(id)
+                guard transport.claimSystemPrompt() else { throw InstallSessionFailure.transferExpired }
+                openSystemConfirmation(transport.installURL)
             }
         } catch {
             if !ended { ended = true; jobs.stopWithError(id, error) }
@@ -211,10 +218,59 @@ final class InstallSession: ObservableObject {
         JobCenter.shared.setCancellation(operationID, handler: nil)
         JobCenter.shared.progress(operationID, stage: "Installing")
     }
-    func presentSystemConfirmation() {
-        guard let url = pendingURL, !ended, UIApplication.shared.applicationState == .active else { return }
-        pendingURL = nil; waitingForForeground = false
+    private func acquireForegroundSlot(before deadline: UInt64) async throws {
+        while true {
+            try cancelSignal.check()
+            let now = DispatchTime.now().uptimeNanoseconds
+            guard now < deadline else { throw InstallSessionFailure.transferExpired }
+            if UIApplication.shared.applicationState == .active {
+                try await take(.deviceInstall)
+                try cancelSignal.check()
+                guard DispatchTime.now().uptimeNanoseconds < deadline else { throw InstallSessionFailure.transferExpired }
+                if UIApplication.shared.applicationState == .active { return }
+                give()
+                continue
+            }
+            try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
+                foregroundWait = c
+                foregroundDeadline = deadline
+                waitingForForeground = true
+                foreground = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                    Task { @MainActor in self?.presentSystemConfirmation() }
+                }
+                foregroundTimeout = Task { [weak self] in
+                    do { try await Task.sleep(nanoseconds: deadline - now) } catch { return }
+                    self?.resolveForeground(.failure(InstallSessionFailure.transferExpired))
+                }
+                // Close the notification-registration race and process a cancel
+                // that arrived while the task was yielding to the main actor.
+                if cancelSignal.isCancelled { resolveForeground(.failure(CancellationError())) }
+                else { presentSystemConfirmation() }
+            }
+        }
+    }
+
+    private func resolveForeground(_ result: Result<Void, Error>) {
+        guard let c = foregroundWait else { return }
+        foregroundWait = nil
+        waitingForForeground = false
         if let foreground { NotificationCenter.default.removeObserver(foreground); self.foreground = nil }
+        foregroundTimeout?.cancel(); foregroundTimeout = nil
+        c.resume(with: result)
+    }
+
+    // Public action resumes readiness, never bypasses the serialized device
+    // lane or the native installation confirmation.
+    func presentSystemConfirmation() {
+        guard foregroundWait != nil, !ended else { return }
+        if DispatchTime.now().uptimeNanoseconds >= foregroundDeadline {
+            resolveForeground(.failure(InstallSessionFailure.transferExpired))
+        } else if UIApplication.shared.applicationState == .active {
+            resolveForeground(.success(()))
+        }
+    }
+
+    private func openSystemConfirmation(_ url: URL) {
         UIApplication.shared.open(url, options: [:]) { [weak self] accepted in
             Task { @MainActor in
                 guard let self, !accepted, !self.ended else { return }
@@ -245,8 +301,7 @@ final class InstallSession: ObservableObject {
         closeServerAndRelease()
     }
     private func closeServerAndRelease() {
-        if let foreground { NotificationCenter.default.removeObserver(foreground); self.foreground = nil }
-        pendingURL = nil; waitingForForeground = false
+        resolveForeground(.failure(CancellationError()))
         let transport = server; server = nil; systemOwnsArchive = false
         transport?.close()
         give(); observers.removeAll()

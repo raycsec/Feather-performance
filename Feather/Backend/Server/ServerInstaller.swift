@@ -148,6 +148,8 @@ final class ServerInstaller: @unchecked Sendable {
 		}
 	}
 
+	func claimSystemPrompt() -> Bool { payload.claimSystemPrompt() }
+
 	@MainActor private func poll() {
 		let snapshot = payload.snapshot
 		if snapshot.invalidated {close(); invalidated(); return}

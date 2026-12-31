@@ -51,6 +51,20 @@ private final class RevokedSource: OTAByteSource, @unchecked Sendable {
     func cancel(){lock.lock();stopped=true;lock.unlock()}
     var wasStopped:Bool {lock.lock();defer{lock.unlock()};return stopped}
 }
+// Deterministic host time for the real payload life cycle and Range admissions.
+private final class TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var seconds: UInt64 = 0
+    var now: UInt64 { lock.lock(); defer { lock.unlock() }; return seconds * 1_000_000_000 }
+    func set(_ value: UInt64) { lock.lock(); seconds = value; lock.unlock() }
+}
+private final class SparseTransportFixture: OTAByteSource, @unchecked Sendable {
+    let size: Int64 = 30 << 30
+    let invalidatesOnReadError = false
+    func read(offset: Int64, count: Int) async throws -> Data { Data(repeating: 7, count: count) }
+    func validate() async throws {}
+    func cancel() {}
+}
 @main enum TransportTests {
 	static func main() async throws {
 		// A regression leaving a writer blocked must fail rather than hang CI.
@@ -89,6 +103,29 @@ private final class RevokedSource: OTAByteSource, @unchecked Sendable {
         try refuses {_ = try sealed.admit(0..<1)}
         sealed.close();sealed.close()
 
+        // An active writer, not a HEAD, controls the phase. The older policy
+        // dropped all sessions after 3600 s regardless of acknowledged writes.
+        let clock = TestClock()
+        let long = try OTAPayload(source: SparseTransportFixture(), clock: { clock.now })
+        clock.set(720); try check(long.claimSystemPrompt(), "foreground preparation should outlive two minutes")
+        clock.set(1100)
+        for i in 0..<80 {
+            clock.set(UInt64(1100 + i*60))
+            let pos = Int64(i)
+            try await long.admit(pos..<pos+1).stream(write: { b in try check(b == Data([7]), "byte") }, finish: {})
+            try check(!long.expireIfNeeded(), "acknowledged large transfer lost lease at hour boundary")
+        }
+        try check(long.snapshot.sent == 80 && !long.snapshot.delivered, "range coverage across hour")
+        clock.set(1100 + 79*60 + 179)
+        _ = try long.admit(0..<1)   // HEAD-style admission must not extend the stall window
+        clock.set(1100 + 79*60 + 180)
+        try refuses { _ = try long.admit(0..<1) }
+        try check(long.expireIfNeeded(), "stalled accepted range did not release")
+        let hanging = try OTAPayload(source: SparseTransportFixture(), clock: { clock.now })
+        let base = clock.now/1_000_000_000
+        clock.set(base + 1799); _ = try hanging.admit(0..<1)
+        clock.set(base + 1800)
+        try check(!hanging.claimSystemPrompt() && hanging.expireIfNeeded(), "late foreground must not pop an expired URL")
 		let p = try OTAPayload(url: url), other = try OTAPayload(url: url)
 		let k = Int64(OTAPayload.chunkSize)
 		func transmit(_ r: Range<Int64>, via p: OTAPayload) async throws {

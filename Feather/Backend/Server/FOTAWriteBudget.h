@@ -2,6 +2,7 @@
 #define FEATHER_OTA_WRITE_BUDGET_H
 
 #include <stdint.h>
+#include "FOTALease.h"
 
 /* One decision per acknowledged, ordered response-body write. This state belongs to
    the current response only. No thread, socket, retry, file offset, or OS grant here. */

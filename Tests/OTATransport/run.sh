@@ -3,6 +3,8 @@ set -eu
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
+"${CC:-cc}" -std=c11 -Wall -Wextra -Werror Tests/OTATransport/lease_test.c -o "$work/lease"
+"$work/lease"
 python3 -B Tests/OTATransport/budget_loopback.py
 python3 - "$work/synthetic.ipa" <<'PY'
 import pathlib, sys, zipfile

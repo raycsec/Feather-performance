@@ -8,3 +8,28 @@ The production Vapor 4.104.0 adapter uses [the counted async body](https://githu
 
 
 **Comparable transfer measurement:** `budget_loopback.py` calls the production C decision with actual elapsed `sendall` time and verifies all 16,777,216 bytes at a real TCP loopback peer. Six alternating fixed/adaptive trials use one file and address family; the checkout's [reference observation](adaptive-loopback.json) records application-level *body writes* and wall time (including peer SHA). These are **completion/read scheduling counts, not TCP packet counts, on-device goodput or an installation result**. The Python producer doesn't exercise Vapor, TLS, pending async Swift callbacks or iOS. The recorded 16 MiB trial medians were **128 → 36 body calls** and **27.834 → 28.732 ms**; this small fixture shows fewer handoffs, not faster median wall time. No speed threshold in CI. The Swift suite separately drives the production body reader with a socket that initially refuses to drain, a real multi-MiB file and a mid-transfer headroom downgrade, checking exact bytes, no early coverage, bounds and cancellation.
+
+### Finite leases for large transfers and foreground confirmation
+
+Waiting for the foreground does not start a listener or monopolize the final
+device lane. Resume checks the same finite 30-minute readiness deadline and
+re-acquires the lane before opening the normal system prompt; iOS may suspend
+the app and the check runs when execution resumes. An actual prompt gets 15
+minutes for the first body. Once a body starts, only successfully awaited
+writes count as activity; 180 seconds without one is a stall, even if a HEAD or
+another range was admitted. A 1–48 hour ceiling based on length (256 KiB/s +
+15 minutes, clamped) bounds repeated overlapping retries. Successful full
+coverage/end starts a fixed two-minute final retry window; metadata and retries
+cannot keep it alive indefinitely. Closing, source invalidation, cancellation
+and an expired user authorization never become automatic installs. These are
+server retention policies, **not** an iOS execution grant, client receipt,
+speed estimate, or installation result.
+
+`lease_test.c` uses the production clock policy: a synthetic 30 GiB transfer
+modeled at 4 MiB/s completes its 7,680-second active phase without the former
+unconditional one-hour cutoff (not a 30 GiB throughput benchmark). It checks
+readiness, unrenewed prompts, stalled writes, post-delivery retries, giant-size
+clamping and overflow. The Swift host suite also exercises the real body/Range
+path with deterministic elapsed time, cancellation, short writes and a socket
+sink. UI transitions, actual system approval, background execution and paired
+device installation require separate Apple testing.
