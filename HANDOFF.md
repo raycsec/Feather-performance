@@ -1,5 +1,10 @@
 # 续接
 
+## P8：已解锁但签名身份未核验
+
+P7 已交付实际未签名设备 IPA，15,779,962 字节，SHA-256 `2a8f0a5f8ab7015c9e72db858a6563da3f989bb28c08f81173e54081d2d80379`；[制品与真实库模型门](Docs/build-evidence/754d559-unsigned.json)，[同次签名前置](Docs/build-evidence/754d559-apple-original-consent.json)。P8 单独处理此前 UI 在没有拿到可读叶证书时即提示解锁的问题：描述文件日期可读和离线吊销未知不会证明身份或锁态，必须区分可操作的真正阻断；没有访问用户私钥或真实描述文件。
+
+
 ## P7：已发布的 P6 与后续生产候选严格分开
 
 P6 正式 iPhoneOS 工作流 [52966695397](https://github.com/raycsec/Feather-performance/actions/runs/52966695397) 生成了新的未签名 IPA：15,693,233 字节，SHA-256 `9454f37d008a3478507c2923696793f7de8b141e2608b1c67882b090ccc4e44b`。[出件证据](Docs/build-evidence/8f8f928-unsigned.json)和[实际未签名目标 + 授权范围只读验收](Docs/build-evidence/8f8f928-apple-signing-inputs.json)；不证明物理签安，也不将已有签名未知权益视为已保留。下一版的[产品安全/状态矩阵](Docs/REQUIREMENTS-P7.zh-CN.md)须另跑 Apple 上的实际生产文件、真实 SQLite 与随包模型和未签/含旧签对照。
