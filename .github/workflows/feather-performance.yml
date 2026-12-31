@@ -368,7 +368,7 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 245
+    timeout-minutes: 291
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -386,17 +386,58 @@ jobs:
           digest-mismatch: error
           path: ${{ runner.temp }}/tested-product
       - name: Verify same-run device IPA provenance and Intel compatibility of resolved XCFramework binaries
+        id: picker_inputs
         timeout-minutes: 14
         run: bash Tests/P2UI/run.sh prepare
+      - name: Observe P8-Keychain on a fresh iOS simulator using original fixture data only
+        id: p8_keychain
+        if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}
+        timeout-minutes: 22
+        shell: bash
+        run: |
+          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
+          python3 -B Tests/IdentityKeychainApple/run.py --spm "$RUNNER_TEMP/spm" --result "$RUNNER_TEMP/P8-Keychain.json"
+      - name: Retain independent P8-Keychain scope and result even on observed failure
+        if: ${{ !cancelled() && (steps.p8_keychain.outcome == 'success' || steps.p8_keychain.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P8-Keychain
+          path: ${{ runner.temp }}/P8-Keychain.json
+          if-no-files-found: error
+          retention-days: 2
+      - name: Observe P8-Review-UI on a fresh iOS simulator using original fixture data only
+        id: p8_review_ui
+        if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}
+        timeout-minutes: 21
+        shell: bash
+        run: |
+          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
+          python3 -B Tests/ReviewRecoveryUI/run.py --spm "$RUNNER_TEMP/spm" --result "$RUNNER_TEMP/P8-Review-UI.json"
+      - name: Retain independent P8-Review-UI scope and result even on observed failure
+        if: ${{ !cancelled() && (steps.p8_review_ui.outcome == 'success' || steps.p8_review_ui.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P8-Review-UI
+          path: ${{ runner.temp }}/P8-Review-UI.json
+          if-no-files-found: error
+          retention-days: 2
       - name: Boot a new iOS 26.2 simulator and wait for the system to finish migration
+        id: picker_boot
+        if: ${{ !cancelled() && steps.picker_inputs.outcome == 'success' }}
         timeout-minutes: 12
         run: bash Tests/P2UI/run.sh boot
       - name: Build the actual Release app and UI bundle for the native slice, then seed the fixture
         id: release_ui_build
+        if: ${{ !cancelled() && steps.picker_boot.outcome == 'success' }}
         timeout-minutes: 65
         run: bash Tests/P2UI/run.sh compile
       - name: Check Settings storage, About credits and one real Files import across process restart
         id: picker
+        if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}
         timeout-minutes: 16
         run: bash Tests/P2UI/run.sh test
       - name: Diagnose import stage after a failed XCTest (never satisfies the gate)
@@ -404,13 +445,17 @@ jobs:
         timeout-minutes: 2
         run: bash Tests/P2UI/run.sh inspect
       - name: Verify the exact XCTest result, read-only source, receipt, sealed generation and SQLite row
+        id: picker_verified
+        if: ${{ !cancelled() && steps.picker.outcome == 'success' }}
         timeout-minutes: 3
         run: bash Tests/P2UI/run.sh verify
       - name: Dispose only of this newly created simulator
+        id: picker_disposed
         if: always()
         timeout-minutes: 2
         run: bash Tests/P2UI/run.sh cleanup
       - timeout-minutes: 2
+        if: ${{ !cancelled() && steps.picker_verified.outcome == 'success' && steps.picker_disposed.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: Feather-P2-Release-Picker
