@@ -56,7 +56,7 @@ func identityProblemFixtures(_ t:URL)throws {
 /// Prepared from real fixture P12 and full CMS; no real Keychain access here.
 /// The product binding supplies the fresh SQLite and Keychain checks. Apple tests
 /// separately exercise those actual components on newly created records.
-func credentialRecoveryFixtures(_ t:URL)throws {
+@MainActor func credentialRecoveryFixtures(_ t:URL)throws {
     let key=t.appendingPathComponent("chain.p12"),p=t.appendingPathComponent("chain-match.mobileprovision")
     let pw="fixture-known-value"
     let missing=PublicSigningInputs.inspect(p,key:key,credential:.unavailable(.secretMissing))

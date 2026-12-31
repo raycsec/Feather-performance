@@ -67,7 +67,15 @@ enum CertificateRetirement {
                                 in container: NSPersistentContainer, now: Date = Date(), requireNoLegacyPassword: Bool = false) throws {
         try fresh(container) { context in
             let current = try live(objectID, id: id, in: context)
-            if requireNoLegacyPassword && current.value(forKey: "password") != nil { throw Failure.staleSelection }
+            if requireNoLegacyPassword {
+                // A case-insensitive UUID directory may have old aliases. Repair
+                // one uniquely owned missing credential only, not shared/pending
+                // material (ordinary signing continues to use its existing rules).
+                guard current.value(forKey:"password")==nil,
+                      try context.count(for:request("CertificatePair",key:"uuid",id:id))==1,
+                      try context.count(for:request(receiptEntity,key:"materialID",id:id))==0
+                else {throw Failure.staleSelection}
+            }
             guard (current.value(forKey: "revoked") as? NSNumber)?.boolValue != true,
                   let expires = current.value(forKey: "expiration") as? Date, expires > now
             else { throw Failure.staleSelection }

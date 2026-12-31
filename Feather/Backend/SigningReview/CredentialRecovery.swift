@@ -61,7 +61,8 @@ struct CredentialRecovery:Sendable {
 
     /// Invoked under the single product certificate-write lock, with the live,
     /// persisted row and app-only file locations checked again by the caller.
-    func commit(profile:URL,key:URL,now:Date=Date(),requireLiveMissing:()throws->Void,addIfAbsent:(Data)throws->Void)throws {
+    @MainActor func commit(profile:URL,key:URL,now:Date=Date(),requireLiveMissing:@MainActor ()throws->Void,
+                           addIfAbsent:@MainActor (Data)throws->Void)throws {
         try Task.checkCancellation()
         try requireLiveMissing()
         guard now >= certificateStart && now < certificateEnd else { throw SigningIdentityProblem.certificateDate }

@@ -89,6 +89,8 @@ try Flow.checkSigningRow(original,id:id,in:c,now:Date(timeIntervalSince1970:1))
 // The migrated original still owns a legacy password. A different fresh row
 // has no legacy value. Neither is changed by the add-only repair preflight.
 try expectError { try Flow.checkSigningRow(original,id:id,in:c,now:Date(timeIntervalSince1970:1),requireNoLegacyPassword:true) }
+let sharedNoLegacy=rowsBefore.first { ($0.value(forKey:"uuid") as? String)==id.lowercased() }!.objectID
+try expectError {try Flow.checkSigningRow(sharedNoLegacy,id:id.lowercased(),in:c,now:Date(timeIntervalSince1970:1),requireNoLegacyPassword:true)}
 let noLegacyID=rowsBefore.first { ($0.value(forKey:"uuid") as? String) == other }!.objectID
 try Flow.checkSigningRow(noLegacyID,id:other,in:c,now:Date(timeIntervalSince1970:1),requireNoLegacyPassword:true)
 try expectError { try Flow.checkSigningRow(original,id:id,in:c,now:Date.distantFuture) }

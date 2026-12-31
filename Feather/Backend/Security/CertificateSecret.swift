@@ -51,7 +51,9 @@ enum CertificateSecret {
     /// repair is appropriate. SecItemAdd below remains the atomic arbiter.
     static func isAbsent(_ id:String)throws->Bool {
         var q=try query(id); q[kSecMatchLimit as String]=kSecMatchLimitOne
-        let code=SecItemCopyMatching(q as CFDictionary,nil)
+        q[kSecReturnAttributes as String]=true // Never request the existing value for an absence check.
+        var attributes:CFTypeRef?
+        let code=SecItemCopyMatching(q as CFDictionary,&attributes)
         if code==errSecItemNotFound { return true }
         guard code==errSecSuccess else { throw CredentialError.keychain(code) }
         return false
