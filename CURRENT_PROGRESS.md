@@ -1,5 +1,10 @@
 # Feather Performance · 当前进度
 
+## P6：签名兼容性与 P5 活动编译修复（正式候选）
+
+P4 是已验证的设备包。P5 的[真实 Apple 编译](Docs/build-evidence/4b62399-apple-compile-failure.json)因为 iOS 16.1 路径使用 iOS 16.2 的状态值而失败，并未出包；修复后保留不同版本的真实系统判定，本机进度测试通过，等待下一次 iPhoneOS 编译。P6 的[签名/错误验收矩阵](Docs/REQUIREMENTS-P6.zh-CN.md)区分可审的未签名输入、真正合格的单目标配置封装，以及需要 Xcode 逐目标签名的情形；未用真实身份证明用户的签名或安装。
+
+
 **P4 性能版真实设备制品：** [e5654d2 构建](https://github.com/raycsec/Feather-performance/actions/runs/52947638417/job/163930739918)成功，[制品](https://github.com/raycsec/Feather-performance/actions/runs/52947638417/artifacts/18323209250)中 IPA 本体 15,611,224 B，SHA-256 `f0e58c5b863d1f906a5180cc4450068d5521b4c4a374852dfc1feb767c28ff33`。[独立验包](Docs/build-evidence/e5654d2-unsigned.json)：222 项 CRC、三个 arm64 都无签、0 个 profile、宿主/扩展身份、就地打开与 10,350 个编译多语言值；不再随附已退役的可选 DEB 或旧 SWCompression 资源。相对 P3 IPA 小 268,404 B，不等于同幅运行时提升。P4 不含后面 P5 的活动改动，持久层暂列隔离实验。
 
 [P5 后台/进度专项与实证边界](Docs/REQUIREMENTS-P5.zh-CN.md)。证据分设备包、系统对象、模拟器 UI 和物理锁屏四层。

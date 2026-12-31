@@ -1,0 +1,19 @@
+{
+  "sha": "4b62399654a5a5b4bdf900d1173cc367c8a35515",
+  "run": 52952513369,
+  "iosJob": 163947461472,
+  "step": "Compile Release for generic iPhoneOS (not simulator)",
+  "outcome": "failure",
+  "exit": 65,
+  "compilerDiagnostics": [
+    {
+      "file": "Feather/Views/Jobs/JobLiveActivity.swift",
+      "line": 85,
+      "column": 89,
+      "error": "'stale' is only available in iOS 16.2 or newer"
+    }
+  ],
+  "candidateFixSource": "648abaca19ffbe7986d134d3616a3f69c82b72a7",
+  "p5ReleaseArtifactClaimed": false,
+  "note": "The iOS 16.1 path now only reads .active. The continued-task/system activity scope is otherwise unchanged. Require the next true Apple build; a host test is not enough."
+}
