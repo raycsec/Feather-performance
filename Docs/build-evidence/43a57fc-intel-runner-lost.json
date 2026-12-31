@@ -1,0 +1,19 @@
+{
+  "source": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "run": 52980563398,
+  "intelJob": 164051801396,
+  "conclusion": "failure",
+  "finished": "2026-12-31T15:35:15Z",
+  "officialAnnotation": "The hosted runner lost communication with the server.",
+  "lastReportedPhase": "Verifying same-run artifact and resolving the entire dependency graph for the subsequent original UI suites",
+  "p8Keychain": {
+    "ran": false,
+    "report": null
+  },
+  "p8ReviewUI": {
+    "ran": false,
+    "report": null
+  },
+  "productBehaviorConclusion": null,
+  "note": "The machine did not report back from prerequisite setup. Do not infer lock-state, identity eligibility, a working button or a product regression from this job."
+}
