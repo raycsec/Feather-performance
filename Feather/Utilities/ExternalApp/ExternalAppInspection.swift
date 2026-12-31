@@ -26,7 +26,7 @@ struct ExternalAppInspection: Sendable {
     // A bounded inventory identity, NOT a digest of resource contents or an Apple trust result.
     let generation: Data
 
-    static func inspect(_ tree: OpaquePointer, cancelled: () -> Bool) throws -> Self {
+    static func inspect(_ tree: OpaquePointer, requireCandidate: Bool = false, cancelled: () -> Bool) throws -> Self {
         let count = fe_app_tree_count(tree)
         guard count > 0, let rawName = fe_app_tree_name(tree) else { throw ExternalAppError.select }
         let name = String(cString: rawName)
@@ -72,6 +72,11 @@ struct ExternalAppInspection: Sendable {
             guard fe_app_tree_check_file(tree,i,fd) == 0 else { throw ExternalAppError.changed }; return value
         }
 
+        func hasRegular(_ path: String) -> Bool {
+            guard let i = index(path) else { return false }
+            return fe_app_tree_mode(tree,i) & UInt32(S_IFMT) == UInt32(S_IFREG) && fe_app_tree_size(tree,i)>0
+        }
+
         for (prefix,ext) in targets {
             if cancelled() { throw CancellationError() }
             let base = prefix.isEmpty ? "" : prefix + "/"
@@ -102,7 +107,13 @@ struct ExternalAppInspection: Sendable {
             let isRoot = prefix.isEmpty
             let present = try descriptor(program) { fd, n in
                 guard fe_external_program(fd,n,kind) == 1 else { throw ExternalAppError.unsupported }
-                return isRoot && fe_external_signature_hint(fd,n) == 1
+                return (isRoot || requireCandidate) && fe_external_signature_hint(fd,n) == 1
+            }
+            if requireCandidate {
+                guard present,hasRegular(base + "_CodeSignature/CodeResources") else {throw ExternalAppError.unsupported}
+                if ext=="app" || ext=="appex" {
+                    guard hasRegular(base + "embedded.mobileprovision") else {throw ExternalAppError.unsupported}
+                }
             }
             if isRoot {
                 rootID = id; rootExe = exe
@@ -113,10 +124,6 @@ struct ExternalAppInspection: Sendable {
                 }
                 build = field("CFBundleVersion") ?? ""
                 version = field("CFBundleShortVersionString") ?? build
-                func hasRegular(_ path: String) -> Bool {
-                    guard let i = index(path) else { return false }
-                    return fe_app_tree_mode(tree,i) & UInt32(S_IFMT) == UInt32(S_IFREG) && fe_app_tree_size(tree,i)>0
-                }
                 candidate = present && hasRegular("embedded.mobileprovision") && hasRegular("_CodeSignature/CodeResources")
             }
         }

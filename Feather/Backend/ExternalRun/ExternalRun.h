@@ -6,6 +6,9 @@
 int fe_run_signature_candidate(const FEAppTree *, uint64_t index);
 // Refuse encrypted, malformed or unsupported Mach-O images before re-signing.
 // Non-Mach-O resources are untouched; all slices of a fat executable are examined.
+// Also require a structural signature candidate on every recognized native image,
+// including nested/undeclared code. This never validates platform trust.
+int fe_run_check_signed_candidate(const FEAppTree *, fe_app_cancel_cb, void *);
 int fe_run_check_unencrypted(const FEAppTree *, fe_app_cancel_cb, void *);
 // Sum recognizable Mach-O file lengths for conservative private signing scratch.
 int fe_run_signing_bytes(const FEAppTree *, fe_app_cancel_cb, void *, uint64_t *);

@@ -16,6 +16,8 @@ struct ExternalAppFolderView: View {
     @State private var busy=false
     @State private var picking=false
     @State private var allowCopy=false
+    @State private var virtualOTA=false
+    @AppStorage("Feather.installationMethod") private var installationMethod=0
     @State private var message: String?
     @State private var issue: JobIssue?
     @State private var staged: (UInt64,UInt64)?
@@ -44,6 +46,9 @@ struct ExternalAppFolderView: View {
                         Button(t("Import to library")) { run(.save) }
                     }.disabled(busy)
                     Section {
+                        if installationMethod != 1 {
+                            Toggle(t("Experimental: stream without a temporary IPA (local OTA only)"),isOn:$virtualOTA)
+                        }
                         if selection.inspection.signatureCandidate {
                             Button(.localized("Install with existing signature")) { run(.existing) }
                         }
@@ -56,6 +61,9 @@ struct ExternalAppFolderView: View {
                     } header: { Text(verbatim:t("Use once")) } footer: {
                         VStack(alignment:.leading,spacing:4) {
                             Text(verbatim:t("Use only an app you own or have permission to sign."))
+                            if virtualOTA && installationMethod != 1 {
+                                Text(verbatim:t("Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space."))
+                            }
                             Text(verbatim:t("The original folder stays read-only. Temporary output may require additional space."))
                         }
                     }.disabled(busy)
@@ -92,16 +100,16 @@ struct ExternalAppFolderView: View {
         .onDisappear { opening?.cancel(); reviewGate.left() }
     }
 
-    private func forget() { selection=nil; message=nil; issue=nil; allowCopy=false; staged=nil }
+    private func forget() { selection=nil; message=nil; issue=nil; allowCopy=false; virtualOTA=false; staged=nil }
     private func failed(_ error:Error) {
         busy=false
         if error is CancellationError {return}
         if let local=error as? ExternalAppError {
-            selection=nil; allowCopy=false; message=local.errorDescription; return
+            selection=nil; allowCopy=false; virtualOTA=false; message=local.errorDescription; return
         }
         let classified=JobIssue.safe(error)
         if [.sourceChanged,.accessDenied,.fileMissing,.notReadable,.providerUnavailable,.providerAuthentication].contains(classified.reason) {
-            selection=nil; allowCopy=false; message=t("The folder changed or access expired. Choose it again.")
+            selection=nil; allowCopy=false; virtualOTA=false; message=t("The folder changed or access expired. Choose it again.")
         }
         issue=classified
     }
@@ -116,6 +124,7 @@ struct ExternalAppFolderView: View {
     }
     private func run(_ action:Action) {
         guard !busy, let item=selection else {return}
+        let streamed=virtualOTA && installationMethod != 1
         let chosen = action == .sign ? certificate : nil
         guard action != .sign || chosen != nil else {return}
         busy=true; message=nil; issue=nil; staged=nil
@@ -131,13 +140,13 @@ struct ExternalAppFolderView: View {
                         switch result {case .success: forget(); message=t("App imported"); case .failure(let error): failed(error)}
                     }
                 case .existing,.sign:
-                    ExternalRun.start(source:source,certificate:chosen,allowCopyFallback:allowCopy,review:{ report, stop in
+                    ExternalRun.start(source:source,certificate:chosen,allowCopyFallback:allowCopy,virtualOTA:streamed,review:{ report, stop in
                         await reviewGate.ask(report,cancelled:stop)
                     },stageResult:{ cloned,copied in staged=(cloned,copied) }) { result in
                         busy=false
                         switch result {
                         case .failure(let error): failed(error)
-                        case .success: selection=nil; allowCopy=false; message=t("Temporary IPA ready")
+                        case .success: selection=nil; allowCopy=false; virtualOTA=false; message=t(streamed ? "Streaming package ready (installation not confirmed)" : "Temporary IPA ready")
                         }
                     }
                 }

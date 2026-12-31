@@ -252,7 +252,8 @@ int fe_app_tree_check_file(const FEAppTree *t,uint64_t i,int fd){
     if(!t||i>=t->n||fd<0||!S_ISREG(t->entries[i].st.st_mode))return EINVAL;
     return statcheck(fd,&t->entries[i].st);
 }
-static int check_selection(const FEAppTree *t){
+int fe_app_tree_check_selection(const FEAppTree *t){
+    if(!t)return EINVAL;
     struct stat st;
     if(lstat(t->selection,&st))return errno;
     if(t->grant>=0){
@@ -262,14 +263,18 @@ static int check_selection(const FEAppTree *t){
     }
     return same(&st,&t->entries[0].st)?0:ESTALE;
 }
+int fe_app_tree_check_root(const FEAppTree *t){
+    if(!t)return EINVAL;
+    int e=fe_app_tree_check_selection(t);return e?e:statcheck(t->root,&t->entries[0].st);
+}
 int fe_app_tree_validate(const FEAppTree *t,fe_app_cancel_cb cb,void *ctx){
     if(!t)return EINVAL;
-    int e=check_selection(t);if(e)return e;
+    int e=fe_app_tree_check_selection(t);if(e)return e;
     for(size_t i=0;i<t->n;i++){
         if(cancelled(cb,ctx))return ECANCELED;
         int fd;e=open_entry(t,i,&fd);if(e)return e;close(fd);
     }
-    return check_selection(t);
+    return fe_app_tree_check_selection(t);
 }
 static int owned_dir(int fd,struct stat *s){
     if(fstat(fd,s))return errno;
@@ -322,7 +327,7 @@ int fe_app_tree_validate_portable_metadata(const FEAppTree *t,fe_app_cancel_cb c
             close(fd);
         }
     }
-    return e?e:check_selection(t);
+    return e?e:fe_app_tree_check_selection(t);
 }
 static int copy_bytes(int from,int to,uint64_t size,const FEAppTree *t,FEAppTreeStageStats *stats,fe_app_cancel_cb cb,fe_app_progress_cb progress,void *ctx){
     unsigned char *buf=malloc(1024*1024);if(!buf)return ENOMEM;

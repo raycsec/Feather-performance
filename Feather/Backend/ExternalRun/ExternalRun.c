@@ -93,7 +93,7 @@ static int executable_unencrypted(int fd,uint64_t sz) {
     }
     return 0;
 }
-int fe_run_signing_bytes(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,uint64_t *bytes) {
+static int inspect_code(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,uint64_t *bytes,int requireCandidate) {
     if(!tree||!bytes)return EINVAL;
     *bytes=0;
     for(uint64_t i=0;i<fe_app_tree_count(tree);i++){
@@ -109,6 +109,10 @@ int fe_run_signing_bytes(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,u
             if(magic==0xfeedface||magic==0xfeedfacf||magic==0xcefaedfe||magic==0xcffaedfe||
                magic==0xcafebabe||magic==0xcafebabf||magic==0xbebafeca||magic==0xbfbafeca){
                 if(*bytes>UINT64_MAX-size)rc=EOVERFLOW;else *bytes+=size;
+                // Fail closed for a virtual install, including undeclared/nested native
+                // images. This detects missing/incomplete signature structures; only
+                // iOS can decide certificate trust, integrity, and install eligibility.
+                if(!rc && requireCandidate && fp_probe_signature(size,read_window,&fd)!=FP_SIG_CANDIDATE)rc=ENOTSUP;
             }
         }
         if(!rc)rc=executable_unencrypted(fd,size);
@@ -116,6 +120,14 @@ int fe_run_signing_bytes(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,u
         close(fd);if(rc)return rc;
     }
     return fe_app_tree_validate(tree,stop,ctx);
+}
+int fe_run_signing_bytes(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,uint64_t *bytes){
+    return inspect_code(tree,stop,ctx,bytes,0);
+}
+int fe_run_check_signed_candidate(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx){
+    uint64_t bytes=0;
+    int rc=inspect_code(tree,stop,ctx,&bytes,1);
+    return !rc&&!bytes?ENOTSUP:rc;
 }
 int fe_run_check_unencrypted(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx){
     uint64_t bytes=0;return fe_run_signing_bytes(tree,stop,ctx,&bytes);

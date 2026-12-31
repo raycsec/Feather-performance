@@ -12,6 +12,9 @@ baseline = json.loads((resources / "ExternalDocuments.xcstrings").read_text(enco
 locales = set().union(*(entry["localizations"] for entry in baseline["strings"].values()))
 assert locales == {"ar", "cs", "de", "en", "es", "fr", "id", "it", "ja", "ko", "lt", "pl", "ru", "tr", "vi", "zh-Hans"}
 expected = {
+    "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space.",
+    "Experimental: stream without a temporary IPA (local OTA only)",
+    "Streaming package ready (installation not confirmed)",
     "App folder in Files",
     "Choose an app folder",
     "Choose again",
