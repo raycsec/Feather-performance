@@ -1,5 +1,7 @@
 # 续接
 
+**P2 真实设备目标制品（不包含 P3/P4）：** [e2c061d 设备作业](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163883193555) 已成功，[原始未签 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/artifacts/18316799846) 内 IPA 本体 15,700,413 B、SHA-256 `010cdb91d1fda05b1044ee15892d6734a9c75fb5765125771d389121c1a9c428`。下载后复核 213 个成员 CRC、3 个 arm64 镜像均无 LC 签名、主/扩展标识正确及 9,825 个编译词表值（含扩展复用项）；[结果](Docs/build-evidence/e2c061d-unsigned.json)。当前未验物理设备签安、启动或后台；两个 P2 模拟器作业另列，不能算为已通过。
+
 **P3 接手入口：** [目录/一次性工作流](Docs/P3-DIRECTORY.zh-CN.md)、[R31–34 矩阵](Docs/REQUIREMENTS-P3.zh-CN.md)、[5 GiB 密集完整 HTTP 读回证据](Tests/VirtualOTA/linux-dense5-full.json)。默认源只读、非配对实验虚拟 OTA 须主动启用，scope/系统安装结果不可假定；请按当前精确 SHA 的设备 IPA 与独立 Files UI 作业取证。
 
 **P2 接手入口：** 先核当前分支和精确源码、产物。读 [P2 逐项矩阵](Docs/REQUIREMENTS-P2.zh-CN.md)、[冻结对照协议及原始八对](Tests/Performance2/README.zh-CN.md)及[后台所有权](Docs/BACKGROUND_EXECUTION.md)。仅对受控 4-worker Linux 密集样本的本地数据流水作性能结论；不要把身份版本 cfa3fc1 的 IPA、模拟器或便携测试当作 P2 真实设备验收。签名意外中断后只消费受核验既有产物，平台写入保持租约和有限并发。
