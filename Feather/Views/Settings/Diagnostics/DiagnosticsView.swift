@@ -182,8 +182,14 @@ struct DiagnosticsView: View {
 		let before = older ? rows.last?.cursor : nil
 		pageTask?.cancel()
 		requestID = token; busy = true
-		pageTask = Task {
-			let current = await store.summary()
+        let existingSummary = older ? summary : nil
+        pageTask = Task {
+            // Paginating the same query does not require a full rescan of every
+            // segment allocation. Refresh and new filters still remeasure.
+            let current: DiagnosticSummary
+            if let existingSummary { current = existingSummary }
+            else { current = await store.summary() }
+            guard !Task.isCancelled else { return }
 			do {
 				let page = try await store.page(selection, before: before)
 				guard token == requestID else { return }

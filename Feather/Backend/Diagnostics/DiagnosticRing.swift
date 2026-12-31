@@ -40,9 +40,13 @@ final class DiagnosticRing {
     }
     private struct Facts {
         var all = Bloom(), errors = Bloom(), hasError = false
-        mutating func insert(_ e: DiagnosticEvent) {
-            if let job = e.job { all.insert(job); if e.isError { errors.insert(job) } }
-            hasError = hasError || e.isError
+        mutating func insert(_ e: DiagnosticEvent, lastJob: inout UUID?, lastError: inout UUID?) {
+            let failed = e.isError
+            if let job = e.job {
+                if job != lastJob { all.insert(job); lastJob = job }
+                if failed, job != lastError { errors.insert(job); lastError = job }
+            }
+            hasError = hasError || failed
         }
         func excludes(_ filter: DiagnosticFilter) -> Bool {
             if filter.errorsOnly && !hasError { return true }
@@ -63,6 +67,14 @@ final class DiagnosticRing {
         }
     }
     private var hints: [Int64: (Stamp, Facts)] = [:]
+    // A normal "refresh latest 100" should not decode the same recent rows
+    // again. This cache is separate from the per-segment negative hints: at most
+    // two positive slices of <=125 rows; no exported bytes or persisted index.
+    private struct HotKey: Equatable {
+        let segment: Int64, stamp: Stamp, length: Int, filter: DiagnosticFilter
+        let before: Int?, limit: Int
+    }
+    private var hot: [(HotKey, [DiagnosticRow])] = []
 
 	init(root: URL, limit: Int64) {
 		self.root = root; self.limit = Self.choices.contains(limit) ? limit : 25_000_000
@@ -95,7 +107,7 @@ final class DiagnosticRing {
 		try fm.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: root.path)
 		var dir = root, flags = URLResourceValues(); flags.isExcludedFromBackup = true; try dir.setResourceValues(flags)
 		#endif
-		numbers = []; hints.removeAll(keepingCapacity: true)
+		numbers = []; hints.removeAll(keepingCapacity: true); hot.removeAll()
 		for item in try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
 			if item.lastPathComponent == ".pending" {
 				guard (try metadata(item).st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else { throw DiagnosticError.corrupt }
@@ -116,7 +128,8 @@ final class DiagnosticRing {
 	private func trim(to maxFiles: Int) throws {
 		while numbers.count > maxFiles {
 			try fm.removeItem(at: url(numbers[0]))
-			hints.removeValue(forKey: numbers[0]); numbers.removeFirst()
+			let evicted = numbers.removeFirst()
+            hints.removeValue(forKey: evicted); hot.removeAll { $0.0.segment == evicted }
 		}
 		if numbers.isEmpty { tail.removeAll() }
 	}
@@ -124,7 +137,7 @@ final class DiagnosticRing {
 		guard Self.choices.contains(size) else { throw DiagnosticError.invalidLimit }
 		try open()
 		try trim(to: Int(size) / Self.segmentBytes - 2)
-		exportEpoch = UUID(); limit = size
+		exportEpoch = UUID(); hot.removeAll(); limit = size
 	}
 
 	private func publish(_ data: Data, to dest: URL) throws {
@@ -203,6 +216,11 @@ final class DiagnosticRing {
         guard (st.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG),
               st.st_size >= 0 && st.st_size <= Self.segmentBytes else { throw DiagnosticError.corrupt }
         let stamp = Stamp(st)
+        let limit = max(1, min(250, count))
+        let captured = n == plan.segments.last ? plan.tailLength : Int(st.st_size)
+        let key = HotKey(segment: n, stamp: stamp, length: captured, filter: filter,
+                         before: before?.segment == n ? before?.line : nil, limit: limit)
+        if let rows = hot.first(where: { $0.0 == key })?.1 { return rows }
         if let hint = hints[n], hint.0 == stamp, hint.1.excludes(filter) { return [] }
         let data = try bytes(n)
         let length = n == plan.segments.last ? plan.tailLength : data.count
@@ -211,11 +229,11 @@ final class DiagnosticRing {
         // remains an error, including when a matching row occurs earlier.
         var matches: [DiagnosticRow] = [], facts = Facts()
         let lines = data.prefix(length).split(separator: 10)
-        let upper = before?.segment == n ? min(before!.line, lines.count) : lines.count
-        let limit = max(1, min(250, count))
+        let upper = min(key.before ?? lines.count, lines.count)
+        var lastJob: UUID?, lastError: UUID?
         for i in lines.indices.reversed() {
             let event = try dec.decode(DiagnosticEvent.self, from: Data(lines[i]))
-            facts.insert(event)
+            facts.insert(event, lastJob: &lastJob, lastError: &lastError)
             if i < upper && matches.count < limit && filter.accepts(event) {
                 matches.append(DiagnosticRow(cursor: DiagnosticCursor(segment: n, line: i), event: event))
             }
@@ -224,6 +242,10 @@ final class DiagnosticRing {
         // Atomic replacements by any other writer also invalidate the hint.
         if length == data.count, Int64(length) == stamp.size, Stamp(try metadata(url(n))) == stamp {
             hints[n] = (stamp, facts)
+            if !matches.isEmpty && matches.count <= 125 {
+                if hot.count == 2 { hot.removeFirst() }
+                hot.append((key, matches))
+            }
         }
         return matches
     }
@@ -240,7 +262,7 @@ final class DiagnosticRing {
 
 	func clear(_ filter: DiagnosticFilter) throws {
 		try open()
-		exportEpoch = UUID()
+		exportEpoch = UUID(); hot.removeAll()
 		if filter.job == nil && !filter.errorsOnly { try trim(to: 0); return }
 		for n in numbers {
             // Same generation and definitely no matching event: no payload read,

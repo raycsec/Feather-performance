@@ -114,6 +114,8 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
         let indexed = DiagnosticRing(root:indexedRoot,limit:1_000_000)
         try indexed.append([DiagnosticEvent(.started,record:good)])
         let noB = DiagnosticFilter(job:b, errorsOnly:false)
+        try check(try indexed.page(all,before:nil,count:1).first?.event.job == a, "positive page candidate")
+        try check(try indexed.page(all,before:nil,count:1).first?.event.job == a, "stable positive page")
         try check(try indexed.page(noB,before:nil,count:1).isEmpty, "trained negative hint")
         try check(try indexed.page(noB,before:nil,count:1).isEmpty, "reused negative hint")
         let segmentURL = try fm.contentsOfDirectory(at:indexedRoot,includingPropertiesForKeys:nil)[0]
@@ -121,6 +123,7 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
         let replacement = source.replacingOccurrences(of:a.uuidString,with:b.uuidString)
         try check(replacement != source && replacement.utf8.count == source.utf8.count,"same-length external replacement fixture")
         try Data(replacement.utf8).write(to:segmentURL,options:.atomic)
+        try check(try indexed.page(all,before:nil,count:1).first?.event.job == b, "positive cache cannot expose a replaced generation")
         try check(try indexed.page(noB,before:nil,count:1).first?.event.job == b, "never hide matches after atomic replacement")
         // Use another writer instance after replacing the file outside the ring.
         let changed = DiagnosticRing(root:indexedRoot, limit:1_000_000)
