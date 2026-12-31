@@ -1,0 +1,14 @@
+{
+  "selected_parent": {
+    "rc": 116,
+    "status": "ESTALE",
+    "same_app": true,
+    "number_of_app_roots": 1
+  },
+  "selected_app": {
+    "rc": 0,
+    "status": "OK",
+    "same_app": true,
+    "number_of_app_roots": 1
+  }
+}

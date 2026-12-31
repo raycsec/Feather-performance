@@ -1,0 +1,93 @@
+{
+  "code": "a1a39c9",
+  "env": "Linux; cache warm within each fixture; native validation before+after one 32-byte read, not network or iPhone; synthetic files contain small text. No validation omitted from delivery; bare read is cost attribution only.",
+  "names": {
+    "scene.txt": {
+      "rc": 0,
+      "errno": "OK"
+    },
+    "场景.txt": {
+      "rc": 95,
+      "errno": "ENOTSUP"
+    },
+    "école.txt": {
+      "rc": 95,
+      "errno": "ENOTSUP"
+    },
+    "音声.txt": {
+      "rc": 95,
+      "errno": "ENOTSUP"
+    }
+  },
+  "range": [
+    {
+      "regulars": 1,
+      "size": 463,
+      "memory_index_plus_scratch": 262544,
+      "single_tree_validation": {
+        "median_ms": 0.0039,
+        "min_ms": 0.0034,
+        "max_ms": 0.0058,
+        "n": 7
+      },
+      "read_32_bytes": {
+        "median_ms": 0.0022,
+        "min_ms": 0.002,
+        "max_ms": 0.1239,
+        "n": 7
+      },
+      "bracketed_read_ms": {
+        "median_ms": 0.0096,
+        "min_ms": 0.0088,
+        "max_ms": 0.0322,
+        "n": 7
+      }
+    },
+    {
+      "regulars": 256,
+      "size": 51356,
+      "memory_index_plus_scratch": 282992,
+      "single_tree_validation": {
+        "median_ms": 0.4013,
+        "min_ms": 0.3263,
+        "max_ms": 0.4271,
+        "n": 7
+      },
+      "read_32_bytes": {
+        "median_ms": 0.002,
+        "min_ms": 0.0019,
+        "max_ms": 0.0115,
+        "n": 7
+      },
+      "bracketed_read_ms": {
+        "median_ms": 0.7566,
+        "min_ms": 0.6637,
+        "max_ms": 1.0248,
+        "n": 7
+      }
+    },
+    {
+      "regulars": 4096,
+      "size": 827854,
+      "memory_index_plus_scratch": 591632,
+      "single_tree_validation": {
+        "median_ms": 8.4835,
+        "min_ms": 7.1917,
+        "max_ms": 12.9289,
+        "n": 7
+      },
+      "read_32_bytes": {
+        "median_ms": 0.0023,
+        "min_ms": 0.0021,
+        "max_ms": 0.0311,
+        "n": 7
+      },
+      "bracketed_read_ms": {
+        "median_ms": 17.5185,
+        "min_ms": 16.9257,
+        "max_ms": 21.0217,
+        "n": 7
+      }
+    }
+  ]
+}

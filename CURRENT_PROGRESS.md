@@ -1,5 +1,7 @@
 # Feather Performance · 当前进度
 
+[全流程 P4 独立深审、8 阶段基准与6项发现](Docs/P4-audit/FLOW-AUDIT.zh-CN.md)已建立。F1 与 F5 已通过独立小样，F2 目前只改善诊断；不把已列出的问题标成全部修复。
+
 ## 第三阶段：已解包 app 文件夹
 
 请看 [Files 导入、一次性签名与安装模式](Docs/P3-DIRECTORY.zh-CN.md)、[R31–34 验收矩阵](Docs/REQUIREMENTS-P3.zh-CN.md)及[独立复核](Docs/P3-INDEPENDENT-0313bf3.zh-CN.md)。真实 5 GiB 密集源已做两次完整 HTTP/ZIP 回读，20/30 GiB 稀疏源已全长读取。三者均使用原创素材；不能替代 20/30 GiB 稠密真机、真实 Apple 安装及后台验收。本阶段不更改 P2 的性能对照与包体结论。
