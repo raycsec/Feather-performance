@@ -132,7 +132,7 @@ class Projection(unittest.TestCase):
     def test_receipt_witness_uses_real_sealed_metadata_and_detects_loss(self):
         self.large();self.capture()
         def verify(gen=None):
-            return subprocess.check_output([self.helper,self.store,self.v,APP,(gen or self.g).decode(),self.target,'verify-publication'],text=True).strip()
+            return subprocess.check_output([self.helper,self.store,self.v,APP,(gen or self.g).decode(),self.target,'verify-publication'],text=True,timeout=30).strip()
         expected=plistlib.loads(metadata())['CFBundleIdentifier']
         self.assertNotEqual(verify(),expected)
         self.assertEqual(self.runproject(),'published')

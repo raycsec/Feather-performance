@@ -7,7 +7,12 @@ import Glibc
 
 /// A presentation-only "exists" check is insufficient to release the last received archive.
 enum InboxProjectionWitness {
-    enum Failure: Error { case unavailable, inconsistent }
+    private enum Failure {
+        // Preserve a bounded, public OS category rather than relying on NSError's
+        // reflection-based bridge of a private nested Swift error across tasks.
+        static var unavailable: NSError { NSError(domain:NSPOSIXErrorDomain,code:Int(errno == 0 ? EIO : errno)) }
+        static var inconsistent: NSError { NSError(domain:NSPOSIXErrorDomain,code:Int(ESTALE)) }
+    }
     static func matches(_ root: URL, sealedInfo: Data) throws {
         guard !sealedInfo.isEmpty, sealedInfo.count <= 4 << 20 else { throw Failure.inconsistent }
         let dirFlags = O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW
