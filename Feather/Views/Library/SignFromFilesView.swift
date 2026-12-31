@@ -159,7 +159,7 @@ struct SignFromFilesView: View {
     private func childSection(_ title:String,_ a:RouteAttempt)->some View {
         Section(title) {
             if let j=jobs.jobs.first(where:{$0.id==a.jobID}) {
-                let state=j.publicState(activeCount:1)
+                JobDisplayView(state:j.publicState(activeCount:1)) { state in
                 Text(verbatim:state.heading)
                 if let issue = j.visibleIssue { JobIssueView(issue: issue) }
                 if j.status == .running {
@@ -167,6 +167,7 @@ struct SignFromFilesView: View {
                     if let text=state.percent {Text(verbatim:text).monospacedDigit()}
                     JobTimingView(job:j)
                     if jobs.canCancel(j.id) { Button(TaskWords.text("Cancel"),role:.destructive) { jobs.cancel(j.id) } }
+                }
                 }
             } else { Text(verbatim:RouteWords.text("No live child measurement is available.")) }
         }

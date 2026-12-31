@@ -100,7 +100,7 @@ final class JobLiveActivity {
 			}
 			stopWake()
 			if #available(iOS 16.2, *) {
-				await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(state.estimate == nil ? 120 : 12)))
+				await activity.update(ActivityContent(state: state, staleDate: state.staleDeadline))
 			} else {
 				await activity.update(using: state)
 			}
@@ -108,7 +108,7 @@ final class JobLiveActivity {
 			guard UIApplication.shared.applicationState == .active, deniedID != job.id else { return }
 			do {
 				if #available(iOS 16.2, *) {
-					activity = try Live.request(attributes: FeatherTaskAttributes(), content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(state.estimate == nil ? 120 : 12)), pushType: nil)
+					activity = try Live.request(attributes: FeatherTaskAttributes(), content: ActivityContent(state: state, staleDate: state.staleDeadline), pushType: nil)
 				} else {
 					activity = try Live.request(attributes: FeatherTaskAttributes(), contentState: state, pushType: nil)
 				}

@@ -5,8 +5,11 @@ import WidgetKit
 @main
 struct FeatherActivity: Widget {
 	private func isStale(_ context: ActivityViewContext<FeatherTaskAttributes>) -> Bool {
-		if #available(iOS 16.2, *) { return context.isStale }
-		return false
+		guard context.state.terminalSymbol == nil else { return false }
+        let elapsed = context.state.isDisplayStale(at:Date())
+        if #available(iOS 16.2, *) { return elapsed || context.isStale }
+        // On 16.1 this only updates when WidgetKit actually renders again.
+        return elapsed
 	}
 
 	var body: some WidgetConfiguration {

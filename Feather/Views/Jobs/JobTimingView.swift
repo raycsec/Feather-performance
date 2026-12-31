@@ -60,9 +60,10 @@ struct JobTimingView: View {
 		state.estimate = estimate
 		let elapsed = TaskWords.format("Elapsed %@", TaskWords.duration(date.timeIntervalSince(job.startedAt)))
 		let stageElapsed = stageStart.map { TaskWords.format("Stage %@", TaskWords.duration(date.timeIntervalSince($0))) }
-		let measurement = compact ? state.measurement : state.exactMeasurement
-		let speed = state.sampleSpeed
-		let eta = state.sampleETA
+		let outdated = job.status == .running && state.isDisplayStale(at:date)
+        let measurement = outdated ? TaskWords.text("Awaiting update") : (compact ? state.measurement : state.exactMeasurement)
+		let speed = outdated ? nil : state.sampleSpeed
+		let eta = outdated ? nil : state.sampleETA
 		return VStack(alignment: .leading, spacing: 2) {
 			if compact {
 				Text(verbatim: [measurement, elapsed, speed, eta].compactMap { $0 }.joined(separator: " · "))

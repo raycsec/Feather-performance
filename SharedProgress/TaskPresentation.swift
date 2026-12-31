@@ -31,6 +31,7 @@ enum TaskOperation: String, Codable, Hashable {
 }
 
 enum TaskPhase: String, Codable, Hashable {
+    case awaitingUpdate = "Awaiting update"
     case inspectingFolder = "Inspecting app folder"
 	case waitingImport = "Received — waiting to import"
 	case waitingNetwork = "Waiting for network retry"
@@ -87,6 +88,29 @@ struct PublicTaskState: Codable, Hashable {
 	let total: Int64?
 	let activeCount: Int
 	var estimate: PublicTaskEstimate?
+    // An optional non-sensitive timestamp, not an always-on timer or grant.
+    // Older public snapshots decode without it. Never renew on unrelated jobs.
+    var lastObservation: Date? = nil
+
+    var staleDeadline: Date? {
+        guard terminalSymbol == nil, phase != .awaitingUpdate,let time=lastObservation else { return nil }
+        return time.addingTimeInterval(current == nil ? 120 : 15)
+    }
+    func isDisplayStale(at time:Date) -> Bool {
+        staleDeadline.map { time >= $0 } ?? false
+    }
+    func displaySnapshot(at time:Date) -> PublicTaskState {
+        guard isDisplayStale(at:time) else { return self }
+        let visible:TaskPhase?
+        // Explicit waits are still waits (not a failed or completed job).
+        switch phase {
+        case .waiting?,.waitingImport?,.waitingNetwork?,.waitingForSlot?: visible=phase
+        default: visible = .awaitingUpdate
+        }
+        return Self(operation:operation,startedAt:startedAt,phase:visible,unit:unit,
+                    current:nil,total:nil,activeCount:activeCount)
+    }
+
 
 	var exactMeasurement: String? {
 		guard unit == .bytes, let current, current >= 0 else { return measurement }

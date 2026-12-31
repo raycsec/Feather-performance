@@ -75,12 +75,12 @@ final class BackgroundTaskManager {
 
 	func report(_ job: JobRecord) {
 		guard #available(iOS 26.0, *), let task = nativeTasks[job.id] as? BGContinuedProcessingTask else { return }
-		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: 1)
+		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: 1).displaySnapshot(at:Date())
 		guard lastReported[job.id] != state else { return }
 		lastReported[job.id] = state
 		let subtitle = [state.heading, state.percent, state.measurement, state.sampleSpeed, state.sampleETA].compactMap { $0 }.joined(separator: " · ")
 		task.updateTitle(state.operation.title, subtitle: subtitle)
-		if let total = job.total, let current = job.current, job.fraction != nil {
+		if let total = state.total, let current = state.current, state.fraction != nil {
 			task.progress.totalUnitCount = total
 			task.progress.completedUnitCount = current
 		} else {

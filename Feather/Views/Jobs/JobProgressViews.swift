@@ -9,6 +9,18 @@ extension View {
 	}
 }
 
+/// One scheduled appearance change at the real sample expiry, not periodic
+/// re-publication from the task or an attempt to keep an app alive.
+struct JobDisplayView<Content:View>:View {
+    @Environment(\.scenePhase) private var scene
+    let state:PublicTaskState
+    @ViewBuilder let content:(PublicTaskState)->Content
+    var body:some View {
+        if scene == .active,let from=state.lastObservation,let expiry=state.staleDeadline,expiry>Date() {
+            TimelineView(.explicit([from,expiry])) { context in content(state.displaySnapshot(at:max(context.date,Date()))) }
+        } else { content(state.displaySnapshot(at:Date())) }
+    }
+}
 private struct JobBanner: View {
 	@ObservedObject private var center = JobCenter.shared
 	@State private var showJobs = false
@@ -17,7 +29,7 @@ private struct JobBanner: View {
 		let active = center.jobs.filter { $0.status == .running }
 		VStack(spacing: 0) {
 			if let primary = active.last {
-				let state = primary.publicState(activeCount: active.count)
+				JobDisplayView(state:primary.publicState(activeCount:active.count)) { state in
 				Button {
 					showJobs = true
 				} label: {
@@ -32,7 +44,7 @@ private struct JobBanner: View {
 									.accessibilityLabel(state.additionalCountLabel ?? "")
 							}
 							Spacer(minLength: 0)
-							Text(verbatim: state.percent ?? TaskWords.text("In progress"))
+							Text(verbatim: state.percent ?? (state.phase == .awaitingUpdate ? state.heading:TaskWords.text("In progress")))
 								.font(.caption).monospacedDigit().lineLimit(2)
 							Image(systemName: "chevron.down")
 								.font(.caption2).accessibilityHidden(true)
@@ -50,6 +62,7 @@ private struct JobBanner: View {
 				.background(.regularMaterial)
 				.accessibilityElement(children: .combine)
 				.accessibilityHint(TaskWords.text("Shows all tasks"))
+                }
 			}
 		}
 		.sheet(isPresented: $showJobs) {
@@ -70,9 +83,12 @@ struct JobBar: View {
 
 	var body: some View {
 		Group {
-			if let fraction = state.fraction {
-				ProgressView(value: fraction)
-			} else {
+            if state.phase == .awaitingUpdate {
+                // No animated progress suggesting another byte was observed.
+                Image(systemName:"clock").foregroundStyle(.secondary)
+            } else if let fraction = state.fraction {
+                ProgressView(value: fraction)
+            } else {
 				ProgressView()
 			}
 		}
@@ -111,15 +127,15 @@ struct JobHistoryView: View {
 	}
 
 	private func row(_ job: JobRecord) -> some View {
-		let state = job.publicState(activeCount: 1)
-		return VStack(alignment: .leading, spacing: 6) {
+		return JobDisplayView(state:job.publicState(activeCount:1)) { state in
+        VStack(alignment: .leading, spacing: 6) {
 			Label(job.title.isEmpty ? state.operation.title : job.title, systemImage: state.operation.symbol)
 				.font(.headline)
 			HStack {
 				Text(verbatim: state.phase == nil && job.status == .running ? job.stage : state.heading)
 				Spacer()
 				if job.status == .running {
-					Text(verbatim: state.percent ?? TaskWords.text("In progress")).monospacedDigit()
+					Text(verbatim: state.percent ?? (state.phase == .awaitingUpdate ? state.heading:TaskWords.text("In progress"))).monospacedDigit()
 				}
 			}
 			.foregroundStyle(.secondary)
@@ -158,6 +174,7 @@ struct JobHistoryView: View {
 			}
 		}
 		.padding(.vertical, 3)
+        }
 	}
 
 	/// Describe *observed* ownership only; a progress bar or a Live Activity isn't runtime.

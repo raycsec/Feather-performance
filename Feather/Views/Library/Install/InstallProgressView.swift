@@ -25,7 +25,7 @@ struct InstallProgressView: View {
 				.frame(width: 40, height: 40)
 				.accessibilityHidden(true)
 			if let job = center.jobs.first(where: { $0.id == jobID }) {
-				let state = job.publicState(activeCount: 1)
+				JobDisplayView(state:job.publicState(activeCount:1)) { state in
 				VStack(alignment: .leading, spacing: 5) {
 					HStack {
 						Text(verbatim: state.heading)
@@ -40,6 +40,7 @@ struct InstallProgressView: View {
 					if let issue = job.visibleIssue { JobIssueView(issue: issue) }
 					else if let detail = job.detail { Text(verbatim: detail).font(.caption) }
 				}
+                }
 			} else {
 				Text(verbatim: TaskWords.text("Preparing")).foregroundStyle(.secondary)
 			}

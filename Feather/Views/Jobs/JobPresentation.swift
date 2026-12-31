@@ -20,6 +20,6 @@ extension JobRecord {
 		case .items: countUnit = .items
 		case .percent: countUnit = .percent
 		}
-		return PublicTaskState(operation: operation, startedAt: startedAt, phase: phase, unit: countUnit, current: current, total: total, activeCount: activeCount)
+		return PublicTaskState(operation: operation, startedAt: startedAt, phase: phase, unit: countUnit, current: current, total: total, activeCount: activeCount, lastObservation: updatedAt)
 	}
 }

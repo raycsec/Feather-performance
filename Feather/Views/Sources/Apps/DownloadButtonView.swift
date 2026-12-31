@@ -60,8 +60,13 @@ private struct SourceTransferButton: View {
 
 	var body: some View {
 		let job = center.jobs.first(where: { $0.id == download.jobID })
-		let state = job?.publicState(activeCount: 1)
-		let canCancel = job?.status == .running && center.canCancel(download.jobID)
+        if let job {
+            JobDisplayView(state:job.publicState(activeCount:1)) { state in
+                transferButton(state:state,canCancel:job.status == .running && center.canCancel(download.jobID))
+            }
+        } else { transferButton(state:nil,canCancel:false) }
+    }
+    private func transferButton(state:PublicTaskState?,canCancel:Bool)->some View {
 		Button {
 			guard canCancel else { return }
 			DownloadManager.shared.cancelDownload(download)
@@ -69,6 +74,8 @@ private struct SourceTransferButton: View {
 			HStack(spacing: 5) {
 				if let percent = state?.percent {
 					Text(verbatim: percent).font(.caption).monospacedDigit()
+                } else if state?.phase == .awaitingUpdate {
+                    Image(systemName:"clock")
 				} else {
 					ProgressView().controlSize(.small)
 				}
@@ -79,6 +86,6 @@ private struct SourceTransferButton: View {
 		.buttonStyle(.borderless)
 		.disabled(!canCancel)
 		.accessibilityLabel(canCancel ? TaskWords.text("Cancel download") : (state?.heading ?? TaskWords.text("Preparing")))
-		.accessibilityValue(state?.percent ?? TaskWords.text("In progress"))
+		.accessibilityValue(state?.phase == .awaitingUpdate ? TaskWords.text("Awaiting update") : (state?.percent ?? TaskWords.text("In progress")))
 	}
 }

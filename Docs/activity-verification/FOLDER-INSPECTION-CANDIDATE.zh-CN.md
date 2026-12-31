@@ -7,3 +7,10 @@
 为避免把“一次性目录成品打包好了”显示成“iOS 安装成功”，现有签名不重签的准备作业标为 Packaging。真正 InstallSession 的另一作业沿用真实系统/设备回执。历史用原有 job kind + 可选的受控用途，兼容旧档、不采用新用途去合法化任何重放。已有旧条目不会被猜测性重写。
 
 验证：真正 C 目录读回，在直接选 app 与唯一父目录时，数出完整条目、单调、分母始终未知、无额外遍历；到64项取消后返回 ECANCELED，无已打开树。Swift 生产 ledger/state 在无分母时决不产生百分比，取消后迟到样本不能复活，准备完成与系统确认/交付状态不同，旧字段能读回。16语字符串与日志门通过。扩充原有 P3 Files 实际 UI 观察器：正式测试除只读、单行、CAS等原门外，还须在真实进程重启后的 journal 中找到相符的已完成盘点和来源实际条目数；不上传日志内容。此时仅主机组件与测试观察器已执行，真实 Apple 编译、系统 Files 盘点实跑、实体设备上的实时活动/岛/锁屏仍需独立过门。
+
+
+## 同一记录的观测时效
+
+App 顶部任务条、任务列表、安装面板、签名子阶段、下载按钮和锁屏/岛读取同一记录的最后观测时间。对已有计数的阶段超过15秒、其余活动阶段超过120秒未获新样本，展示“等待更新”（已知等待审核/重试/队列等仍显示其具体等待），不把旧百分比或速率重复当作新进度，也**不**据此宣称工作失败或自动重启。另一任务出现/结束所引发的重新绘制不会延期这份旧样本。App 只为当前可见视图安排一次显示到期更新，不唤醒后台 worker；iOS 16.2+ 的自有 Activity 原生 staleDate 同取这个截止时间，16.1 只能在 WidgetKit 实际重新渲染时纠正。系统原生活动的 UI/预算最终由 iOS 裁定，不能由 App 在自身已被挂起时强制改屏。多个系统/自有活动并存时 iOS 选择哪条出现在岛上；“同一 job 的计数一致”不等于能指定设备上所有表面的主任务。
+
+[Apple：后台传输和强制退出](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29)区分系统终止后可按既存 session 重连，与用户从切换器强退后系统取消传输且不会自动重启 App。[Apple：Continued Processing](https://developer.apple.com/documentation/BackgroundTasks/performing-long-running-tasks-on-ios-and-ipados)说明系统有自己的实时活动，用户停止时与系统到期都可能结束执行；不能从缺少回调推出具体终止原因。
