@@ -70,6 +70,7 @@ jobs:
           python3 -B Tests/SimulatorUI/test_seed.py
           python3 Tests/Distribution/test_packaging.py
           python3 Tests/Integration/test_ipa.py
+          python3 -B Tests/Integration/test_release_identity.py
       - name: Metadata recovery and storage cases
         run: |
           python3 Tests/Storage/test_store_startup.py

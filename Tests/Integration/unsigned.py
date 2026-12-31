@@ -133,6 +133,9 @@ def unsigned(tool,source,settings,output,temp):
     provisional=temp/'Feather-unsigned.ipa'
     run(tool,'write',app,provisional,'1')
     report=verify(provisional,unsigned=True)
+    # An internally consistent host/extension pair could still be the old app.
+    from release_identity import check_archive
+    check_archive(provisional)
     recovered=temp/'unpacked';recovered.mkdir()
     run(tool,'extract',provisional,recovered)
     restored=recovered/HOST

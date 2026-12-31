@@ -1,4 +1,11 @@
 # 续接
+
+## Raysec 包名迁移
+
+新的设备 Release 目标为 `com.raysec.feather`；唯一自有扩展为 `com.raysec.feather.activity`。后台任务、下载会话、UTI、URL 类型名称和图像缓存随宿主身份解析。保留原 `feather://` 链接兼容；两版并装时请从目标应用的“文件”入口导入。当前实现不使用 App Group；没有为此次更名增加共享容器权限。
+
+iOS 会将其视为新应用，不会自动继承旧版沙盒、钥匙串或后台任务。不要先卸载旧版；在旧版导出需要的文件，确认新版导入正常后再处置旧版。本人合法签名时需使用和新宿主/扩展匹配的描述文件。下方旧 SHA 和 UI 测试仅指旧包，新包以同提交设备 CI 实际产物为准。
+
 1. 从 [功能分支](https://github.com/raycsec/Feather-performance/tree/work/performance-background) 的真实当前 HEAD 继续，阅读 CURRENT_PROGRESS.md、Actions 的相应提交记录与最近测试。
 2. 使用 `git submodule update --init --recursive`、`bash Scripts/prepare-performance.sh`。该脚本只对固定上游子模块应用受检查的软件适配；不覆盖不明本地改动，不下载证书。
 3. Linux/Apple 分平台的命令在 `.github/workflows/feather-performance.yml`；签名前检查 profile、App Group 和目标能力，不提供或上传钥匙。CI 产物必须按日志区分未授权 ad-hoc 结构核验和真实设备安装。

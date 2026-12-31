@@ -1,5 +1,11 @@
 # Feather Performance · 当前进度
 
+## Raysec 包名迁移
+
+新的设备 Release 目标为 `com.raysec.feather`；唯一自有扩展为 `com.raysec.feather.activity`。后台任务、下载会话、UTI、URL 类型名称和图像缓存随宿主身份解析。保留原 `feather://` 链接兼容；两版并装时请从目标应用的“文件”入口导入。当前实现不使用 App Group；没有为此次更名增加共享容器权限。
+
+iOS 会将其视为新应用，不会自动继承旧版沙盒、钥匙串或后台任务。不要先卸载旧版；在旧版导出需要的文件，确认新版导入正常后再处置旧版。本人合法签名时需使用和新宿主/扩展匹配的描述文件。下方旧 SHA 和 UI 测试仅指旧包，新包以同提交设备 CI 实际产物为准。
+
 **已取得并独立核验真正未签名的 arm64 iPhoneOS IPA。Intel 模拟器上，通过系统“文件”选择的小 ZIP 和这份完整设备 IPA 均已实际入库；小样本重启后仍可见。整个 Files 用例达 11 分钟上限，第二个包的最终重启界面未确认。ARM 模拟器两次未获机器，真机未测。**
 
 [构建与完整日志](https://github.com/raycsec/Feather-performance/actions/runs/52827007544) · [GitHub Actions 制品](https://github.com/raycsec/Feather-performance/actions/runs/52827007544/artifacts/18274206600)（有保留期限、可能需要登录） · [本次验证报告](Docs/build-evidence/0712d370-unsigned.json)。源 `0712d370f740d69ec30161568021c45919ff496d`，Xcode 26.3 / iPhoneOS 26.2，包内版本/构建号为上游源码中的 2.10.0。IPA 自身 15,105,940 B、SHA-256 `570fdfcb1d43cdd1fb21022a042c156453697df36027226a094e344d217fbb01`。提取同次制品后独立检查 128 个成员 CRC、主程序/Widget 扩展/OpenSSL arm64、0 个签名 load command、0 个签名信封和 0 个 profile。该包不能直接安装到普通 iPhone；需要适合目标设备和扩展的合法签名。
