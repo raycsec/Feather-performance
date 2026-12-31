@@ -143,7 +143,9 @@ static int load_or_match(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObj
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
     struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
     if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
-    if(ok&&expected&&*n==expected_n){
+    if(ok&&expected&&*n==expected_n&&(*n<sizeof(fsc_magic)||memcmp(p,fsc_magic,sizeof(fsc_magic)))){
+        // Preserve the original packed/legacy ambiguity rule for *all*
+        // magic-prefixed inputs, even when disk length happens to match.
         if(memcmp(p,expected,*n))ok=fail(j,EBADMSG);
     }else if(ok){
         int code=fsc_unpack(p,*n,key,n,sha);
