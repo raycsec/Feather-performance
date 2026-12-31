@@ -137,6 +137,12 @@ enum FR {
             let cancel = TransferCancellation()
             let id = jobs.start(.sign, title: "Sign", stage: "Preparing", id: jobID) { cancel.cancel() }
             jobs.noteInput(id, bundleID: app.identifier)
+            // Older settings are normally migrated by standardProvisioning.
+            // An explicitly supplied legacy attachment must fail before
+            // resolving signing files, staging a bundle or opening an archive.
+            if options.injectionFiles.contains(where: { $0.pathExtension.lowercased() == "deb" }) {
+                completion(.failure(jobs.stopWithError(id,JobIssue(reason:.legacySigningArchive)))); return
+            }
             guard let identity = certificate,
                   let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
                   let profile = Storage.shared.getFile(.provision, from: identity),

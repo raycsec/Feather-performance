@@ -15896,6 +15896,106 @@
           }
         }
       }
+    },
+    "DEB attachments are not supported for standard signing. Remove the attachment and sign the original app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يدعم التوقيع القياسي مرفقات DEB. أزل المرفق ووقّع التطبيق الأصلي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardní podepisování nepodporuje přílohy DEB. Odeberte přílohu a podepište původní aplikaci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEB-Anhänge werden beim regulären Signieren nicht unterstützt. Entferne den Anhang und signiere die ursprüngliche App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEB attachments are not supported for standard signing. Remove the attachment and sign the original app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma estándar no admite adjuntos DEB. Quita el adjunto y firma la app original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La signature standard ne prend pas en charge les pièces jointes DEB. Retirez la pièce jointe et signez l’app d’origine."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penandatanganan standar tidak mendukung lampiran DEB. Hapus lampiran tersebut, lalu tanda tangani app asli."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma standard non supporta gli allegati DEB. Rimuovi l’allegato e firma l’app originale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準の署名では DEB 添付ファイルを使用できません。添付ファイルを外して、元のアプリに署名してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표준 서명은 DEB 첨부 파일을 지원하지 않습니다. 첨부 파일을 제거한 뒤 원래 앱에 서명하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standartiniam pasirašymui DEB priedai netinka. Pašalinkite priedą ir pasirašykite pradinę programą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardowe podpisywanie nie obsługuje załączników DEB. Usuń załącznik i podpisz oryginalną aplikację."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стандартное подписание не поддерживает вложения DEB. Удалите вложение и подпишите исходное приложение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart imzalama DEB eklerini desteklemez. Eki kaldırıp asıl uygulamayı imzalayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ ký tiêu chuẩn không hỗ trợ tệp đính kèm DEB. Hãy bỏ tệp đính kèm và ký ứng dụng gốc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准签名不支持 DEB 附件。请移除附件，再给原始 App 签名。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

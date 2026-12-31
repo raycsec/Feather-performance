@@ -39,3 +39,8 @@
 F3/F4/F6 尚未凭此轮证据关闭。新增报告本身不是修复、产品 artifact 或系统通过。
 
 复现说明：`python3 -B Docs/P4-audit/probe.py /path/to/checkout-at-exact-SHA` 和 `python3 -B Docs/P4-audit/sibling_probe.py /path/to/checkout-at-exact-SHA`。代码目录须含仓库源文件；前者输出被测 Git SHA，不把新的测试伪装成旧数据。
+
+
+### F6 调用图纠正与防御性移除
+
+P3 `ab4606d` 的正式入口 `FR.signPackageFile` 已先拒绝附加可执行注入和非标准选项；`SigningHandler._inject` 没有调用者，旧附件选择页也没有导航入口。因此旧 AR/TAR 实现的强制解包、不设界的整件读取和工作区寿命是**不可达遗留代码里的缺陷**，不是已复现的当前主应用崩溃。P4 删除这些孤立的解包器、唯一调用链和未使用的选择页，普通 IPA/ZIP/.app 导入和标准签名不受影响。显式传入旧 DEB 附件选项时在解析签名文件/创建工作区之前报告多语言原因；历史偏好仍按已存在的规则迁移。既有安全清理仅针对原本受到保护的旧工作区，不删除用户的原始文件。本变更不支持 DEB 附件、不增强注入/加载能力，也不宣称正常 IPA 处理因此提速。验证：`python3 -B Tests/LegacyAttachments/check.py`、生产查表及诊断测试。无任何真实用户附件/凭据。

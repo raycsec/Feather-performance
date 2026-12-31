@@ -28,6 +28,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case invalidArchive
 	case unsafePath
 	case unsupportedArchive
+	case legacySigningArchive
 	case archiveLimit
 	case integrityMismatch
 	case sourceChanged
@@ -84,6 +85,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .archiveFailure: return issueText("Could not read the package or write staging data.")
 		case .invalidArchive: return issueText("The ZIP directory is invalid or incomplete.")
 		case .unsafePath: return issueText("The archive contains an unsafe or conflicting path.")
+		case .legacySigningArchive: return issueText("DEB attachments are not supported for standard signing. Remove the attachment and sign the original app.")
 		case .unsupportedArchive: return issueText("This archive format is not supported.")
 		case .archiveLimit: return issueText("The archive exceeds a supported limit.")
 		case .integrityMismatch: return issueText("Data failed its size or integrity check.")
@@ -147,6 +149,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .archiveFailure: return issueText("Check the source connection and available device storage, then select the package again.")
 		case .invalidArchive: return issueText("Download the original package again or export a new IPA from the build.")
 		case .unsafePath: return issueText("Export a clean IPA without duplicate paths, links or parent-directory references.")
+		case .legacySigningArchive: return nil // the action is included in the short reason
 		case .unsupportedArchive: return issueText("Export one unencrypted, non-split IPA using Store or Deflate.")
 		case .archiveLimit: return issueText("Check the number of entries and expanded size; export a smaller package if possible.")
 		case .integrityMismatch: return issueText("Use a fresh, complete copy of the original. Do not install this output.")

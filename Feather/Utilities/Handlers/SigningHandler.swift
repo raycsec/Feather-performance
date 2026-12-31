@@ -320,11 +320,6 @@ extension SigningHandler {
 		}
 	}
 	
-	private func _inject(for app: URL, with options: Options) async throws {
-		let handler = TweakHandler(app: app, options: options)
-		try await handler.getInputFiles()
-	}
-	
 	private func _locateMachosAndChangeToSDK26(for app: URL) async throws {
 		if let url = Bundle(url: app)?.executableURL {
 			LCPatchMachOForSDK26(app.appendingPathComponent(url.relativePath).relativePath)
