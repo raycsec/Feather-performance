@@ -9191,6 +9191,1319 @@
           }
         }
       }
+    },
+    "Protected data is unavailable. Unlock this device, then check again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات المحمية غير متاحة. افتح قفل هذا الجهاز ثم أعد التحقق."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chráněná data nejsou dostupná. Odemkněte zařízení a poté kontrolu zopakujte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützte Daten sind nicht verfügbar. Entsperre dieses Gerät und prüfe erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protected data is unavailable. Unlock this device, then check again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los datos protegidos no están disponibles. Desbloquea este dispositivo y vuelve a comprobarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les données protégées sont indisponibles. Déverrouillez cet appareil, puis vérifiez à nouveau."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data yang dilindungi tidak tersedia. Buka kunci perangkat ini, lalu periksa kembali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dati protetti non sono disponibili. Sblocca questo dispositivo e verifica di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護されたデータを利用できません。このデバイスのロックを解除してから、もう一度確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보호된 데이터를 사용할 수 없습니다. 이 기기의 잠금을 해제한 뒤 다시 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apsaugoti duomenys neprieinami. Atrakinkite šį įrenginį ir patikrinkite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chronione dane są niedostępne. Odblokuj to urządzenie, a następnie sprawdź ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Защищённые данные недоступны. Разблокируйте устройство и повторите проверку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korumalı verilere erişilemiyor. Bu aygıtın kilidini açıp yeniden denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu được bảo vệ hiện không khả dụng. Hãy mở khóa thiết bị này rồi kiểm tra lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受保护的数据当前不可用。请解锁此设备后重新检查。"
+          }
+        }
+      }
+    },
+    "The saved password was not found. Add the original identity as a new entry without deleting the old one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على كلمة السر المحفوظة. أضف هوية التوقيع الأصلية في إدخال جديد من دون حذف الإدخال القديم."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložené heslo nebylo nalezeno. Přidejte původní identitu jako nový záznam a starý ponechte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das gespeicherte Passwort wurde nicht gefunden. Füge die ursprüngliche Identität als neuen Eintrag hinzu, ohne den alten zu löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved password was not found. Add the original identity as a new entry without deleting the old one."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró la contraseña guardada. Añade la identidad original como una entrada nueva sin eliminar la anterior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mot de passe enregistré est introuvable. Ajoutez l’identité d’origine comme nouvelle entrée sans supprimer l’ancienne."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata sandi yang tersimpan tidak ditemukan. Tambahkan identitas asli sebagai entri baru tanpa menghapus entri lama."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La password salvata non è stata trovata. Aggiungi l’identità originale come nuova voce senza eliminare quella precedente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みのパスワードが見つかりません。古い項目を削除せず、元の署名用識別情報を新しい項目として追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 암호를 찾을 수 없습니다. 기존 항목을 삭제하지 말고 원래 서명 ID를 새 항목으로 추가하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašytas slaptažodis nerastas. Pridėkite pradinę pasirašymo tapatybę kaip naują įrašą neištrindami senojo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono zapisanego hasła. Dodaj pierwotną tożsamość jako nowy wpis, nie usuwając starego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённый пароль не найден. Добавьте исходное удостоверение подписи как новую запись, не удаляя старую."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı parola bulunamadı. Eski kaydı silmeden özgün kimliği yeni bir kayıt olarak ekleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy mật khẩu đã lưu. Hãy thêm danh tính ký ban đầu dưới dạng mục mới mà không xóa mục cũ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到已保存的密码。请将原签名身份添加为新条目，保留旧条目。"
+          }
+        }
+      }
+    },
+    "Keychain interaction is unavailable. Return to the foreground and check again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاعل مع سلسلة المفاتيح غير متاح. أعِد التطبيق إلى المقدمة ثم تحقق مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interakce s klíčenkou není dostupná. Vraťte aplikaci do popředí a kontrolu zopakujte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Interaktion mit dem Schlüsselbund ist nicht möglich. Hole die App in den Vordergrund und prüfe erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keychain interaction is unavailable. Return to the foreground and check again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede interactuar con el llavero. Vuelve a la app en primer plano y compruébalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’interaction avec le trousseau est indisponible. Ramenez l’app au premier plan, puis vérifiez à nouveau."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interaksi dengan Rantai Kunci tidak tersedia. Buka kembali aplikasi di latar depan, lalu periksa lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è possibile interagire con il portachiavi. Riporta l’app in primo piano e verifica di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在キーチェーンとやり取りできません。アプリを前面に戻して、もう一度確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 키체인과 상호 작용할 수 없습니다. 앱을 포그라운드로 가져온 뒤 다시 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šiuo metu negalima sąveikauti su raktine. Grįžkite į programą ir patikrinkite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interakcja z pękiem kluczy jest niedostępna. Wróć do aplikacji na pierwszym planie i sprawdź ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Взаимодействие со связкой ключей недоступно. Вернитесь в приложение и повторите проверку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar Zinciri ile etkileşim kurulamıyor. Uygulamayı ön plana getirip yeniden denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện không thể tương tác với Chuỗi khóa. Hãy trở lại ứng dụng ở chế độ tiền cảnh và kiểm tra lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前无法与钥匙串交互。请返回应用前台后重新检查。"
+          }
+        }
+      }
+    },
+    "Keychain access was denied. Check the app’s signing identity and access permissions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رُفض الوصول إلى سلسلة المفاتيح. تحقّق من هوية توقيع التطبيق وأذونات وصوله."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přístup ke klíčence byl odepřen. Zkontrolujte podpisovou identitu aplikace a její přístupová oprávnění."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf den Schlüsselbund wurde verweigert. Prüfe die Signieridentität und die Zugriffsrechte der App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keychain access was denied. Check the app’s signing identity and access permissions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se denegó el acceso al llavero. Comprueba la identidad de firma y los permisos de acceso de la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès au trousseau a été refusé. Vérifiez l’identité de signature de l’app et ses droits d’accès."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses ke Rantai Kunci ditolak. Periksa identitas penandatanganan dan izin akses aplikasi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso al portachiavi è stato negato. Verifica l’identità di firma dell’app e i suoi permessi di accesso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーチェーンへのアクセスが拒否されました。このアプリの署名用識別情報とアクセス権を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키체인 접근이 거부되었습니다. 이 앱의 서명 ID와 접근 권한을 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieiga prie raktinės atmesta. Patikrinkite programos pasirašymo tapatybę ir jos prieigos teises."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmówiono dostępu do pęku kluczy. Sprawdź tożsamość podpisującą aplikacji i jej uprawnienia dostępu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к связке ключей отклонён. Проверьте удостоверение подписи приложения и его права доступа."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar Zinciri’ne erişim reddedildi. Uygulamanın imzalama kimliğini ve erişim izinlerini denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền truy cập Chuỗi khóa bị từ chối. Hãy kiểm tra danh tính ký của ứng dụng và các quyền truy cập của ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钥匙串拒绝了访问。请检查此应用的签名身份和访问权限。"
+          }
+        }
+      }
+    },
+    "The saved credential could not be read. Check the selected entry again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة بيانات الاعتماد المحفوظة. أعد التحقق من الإدخال المحدد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložený přihlašovací údaj se nepodařilo přečíst. Znovu zkontrolujte vybraný záznam."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherten Anmeldedaten konnten nicht gelesen werden. Prüfe den ausgewählten Eintrag erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved credential could not be read. Check the selected entry again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer la credencial guardada. Vuelve a comprobar la entrada seleccionada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les informations d’identification enregistrées sont illisibles. Vérifiez à nouveau l’entrée sélectionnée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredensial yang tersimpan tidak dapat dibaca. Periksa kembali entri yang dipilih."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile leggere la credenziale salvata. Verifica di nuovo la voce selezionata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの認証情報を読み取れませんでした。選択した項目をもう一度確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 자격 증명을 읽지 못했습니다. 선택한 항목을 다시 확인하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko perskaityti įrašytų prisijungimo duomenų. Dar kartą patikrinkite pasirinktą įrašą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać zapisanych danych uwierzytelniających. Sprawdź ponownie wybrany wpis."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать сохранённые учётные данные. Ещё раз проверьте выбранную запись."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimlik bilgileri okunamadı. Seçili kaydı yeniden denetleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc thông tin xác thực đã lưu. Hãy kiểm tra lại mục đã chọn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取已保存的凭据。请重新检查所选条目。"
+          }
+        }
+      }
+    },
+    "The saved and legacy credentials disagree. Neither was replaced.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تختلف بيانات الاعتماد المحفوظة عن بيانات الإصدار السابق. لم تُستبدل أيّ منهما."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložené přihlašovací údaje a údaje ze starší verze se liší. Ani jedny nebyly nahrazeny."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherten und die früheren Anmeldedaten stimmen nicht überein. Keiner der beiden Einträge wurde ersetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved and legacy credentials disagree. Neither was replaced."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La credencial guardada y la de la versión anterior no coinciden. No se ha sustituido ninguna de las dos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les informations d’identification enregistrées diffèrent des anciennes. Aucune n’a été remplacée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredensial yang tersimpan berbeda dengan kredensial versi lama. Keduanya tidak diganti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La credenziale salvata e quella della versione precedente non corrispondono. Nessuna delle due è stata sostituita."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの認証情報と旧版の認証情報が一致しません。どちらも置き換えていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 자격 증명과 이전 버전의 자격 증명이 일치하지 않습니다. 어느 쪽도 교체하지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašyti prisijungimo duomenys skiriasi nuo ankstesnės versijos duomenų. Nei vieni, nei kiti nebuvo pakeisti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisane dane uwierzytelniające różnią się od danych ze starszej wersji. Żadne z nich nie zostały zastąpione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённые учётные данные отличаются от данных старой версии. Ни те ни другие не были заменены."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimlik bilgileri ile eski sürümdeki kimlik bilgileri uyuşmuyor. Hiçbiri değiştirilmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin xác thực đã lưu khác với thông tin của phiên bản cũ. Cả hai đều được giữ nguyên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的凭据与旧版凭据不一致。两者均未被替换。"
+          }
+        }
+      }
+    },
+    "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف PKCS#12 المحدد مفقود أو غير قابل للقراءة أو تغيّر. حدّد الملف الأصلي مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný soubor PKCS#12 chybí, není čitelný nebo byl změněn. Znovu vyberte původní soubor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte PKCS#12-Datei fehlt, ist nicht lesbar oder wurde geändert. Wähle die Originaldatei erneut aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo PKCS#12 seleccionado no está disponible, no se puede leer o ha cambiado. Vuelve a seleccionar el archivo original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier PKCS#12 sélectionné est absent, illisible ou a été modifié. Sélectionnez à nouveau le fichier d’origine."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas PKCS#12 yang dipilih tidak ada, tidak dapat dibaca, atau telah berubah. Pilih kembali berkas aslinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file PKCS#12 selezionato manca, è illeggibile o è stato modificato. Seleziona di nuovo il file originale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択した PKCS#12 ファイルが見つからないか、読み取れないか、変更されています。元のファイルをもう一度選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 PKCS#12 파일이 없거나 읽을 수 없거나 변경되었습니다. 원본 파일을 다시 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkto PKCS#12 failo nėra, jo negalima perskaityti arba jis pasikeitė. Dar kartą pasirinkite pradinį failą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybranego pliku PKCS#12 nie ma, nie można go odczytać lub uległ zmianie. Wybierz ponownie oryginalny plik."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный файл PKCS#12 отсутствует, недоступен для чтения или был изменён. Выберите исходный файл ещё раз."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili PKCS#12 dosyası eksik, okunamıyor veya değişmiş. Özgün dosyayı yeniden seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp PKCS#12 đã chọn bị thiếu, không đọc được hoặc đã thay đổi. Hãy chọn lại tệp gốc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选 PKCS#12 文件不存在、无法读取或已发生变化。请重新选择原始文件。"
+          }
+        }
+      }
+    },
+    "The PKCS#12 container is invalid or incomplete. Select an intact identity file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاوية PKCS#12 غير صالحة أو غير مكتملة. حدّد ملف هوية سليمًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontejner PKCS#12 je neplatný nebo neúplný. Vyberte neporušený soubor identity."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der PKCS#12-Container ist ungültig oder unvollständig. Wähle eine unbeschädigte Identitätsdatei aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The PKCS#12 container is invalid or incomplete. Select an intact identity file."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenedor PKCS#12 no es válido o está incompleto. Selecciona un archivo de identidad intacto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le conteneur PKCS#12 est invalide ou incomplet. Choisissez un fichier d’identité intact."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wadah PKCS#12 tidak valid atau tidak lengkap. Pilih berkas identitas yang utuh."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contenitore PKCS#12 non è valido o è incompleto. Seleziona un file di identità integro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 コンテナが無効か、不完全です。破損していない署名用識別情報ファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 컨테이너가 유효하지 않거나 불완전합니다. 손상되지 않은 서명 ID 파일을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 konteineris netinkamas arba neišsamus. Pasirinkite nepažeistą tapatybės failą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontener PKCS#12 jest nieprawidłowy lub niekompletny. Wybierz nieuszkodzony plik tożsamości."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контейнер PKCS#12 некорректен или неполон. Выберите неповреждённый файл удостоверения."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 kapsayıcısı geçersiz veya eksik. Sağlam bir kimlik dosyası seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vùng chứa PKCS#12 không hợp lệ hoặc không đầy đủ. Hãy chọn tệp danh tính còn nguyên vẹn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 容器无效或不完整。请选择完整的签名身份文件。"
+          }
+        }
+      }
+    },
+    "The saved password did not open this PKCS#12 file, or its contents are damaged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح ملف PKCS#12 هذا بكلمة السر المحفوظة، أو أن محتوياته تالفة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor PKCS#12 se nepodařilo otevřít pomocí uloženého hesla nebo je jeho obsah poškozený."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die PKCS#12-Datei ließ sich mit dem gespeicherten Passwort nicht öffnen, oder ihr Inhalt ist beschädigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved password did not open this PKCS#12 file, or its contents are damaged."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La contraseña guardada no abrió este archivo PKCS#12 o su contenido está dañado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mot de passe enregistré n’a pas permis d’ouvrir ce fichier PKCS#12, ou son contenu est endommagé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata sandi yang tersimpan tidak dapat membuka berkas PKCS#12 ini, atau isinya rusak."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La password salvata non ha aperto questo file PKCS#12 oppure il suo contenuto è danneggiato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みのパスワードではこの PKCS#12 ファイルを開けないか、ファイルの内容が破損しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 암호로 이 PKCS#12 파일을 열 수 없거나 파일 내용이 손상되었습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašytu slaptažodžiu nepavyko atverti šio PKCS#12 failo arba jo turinys yra pažeistas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisane hasło nie otworzyło tego pliku PKCS#12 lub zawartość pliku jest uszkodzona."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённый пароль не позволил открыть этот файл PKCS#12, либо его содержимое повреждено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı parola bu PKCS#12 dosyasını açamadı veya dosyanın içeriği bozuk."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không mở được tệp PKCS#12 này bằng mật khẩu đã lưu hoặc nội dung tệp bị hỏng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的密码无法打开此 PKCS#12 文件，或文件内容已损坏。"
+          }
+        }
+      }
+    },
+    "This PKCS#12 format is unsupported. Export the identity again using current settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنسيق PKCS#12 هذا غير مدعوم. أعِد تصدير هوية التوقيع باستخدام الإعدادات الحالية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento formát PKCS#12 není podporován. Znovu exportujte identitu s aktuálním nastavením."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses PKCS#12-Format wird nicht unterstützt. Exportiere die Identität erneut mit den aktuellen Einstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PKCS#12 format is unsupported. Export the identity again using current settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este formato PKCS#12 no es compatible. Vuelve a exportar la identidad con los ajustes actuales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce format PKCS#12 n’est pas pris en charge. Exportez à nouveau l’identité avec les réglages actuels."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format PKCS#12 ini tidak didukung. Ekspor kembali identitas menggunakan pengaturan saat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo formato PKCS#12 non è supportato. Esporta di nuovo l’identità con le impostazioni attuali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この PKCS#12 形式には対応していません。現在の設定で署名用識別情報を書き出し直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 PKCS#12 형식은 지원되지 않습니다. 현재 설정으로 서명 ID를 다시 내보내세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šis PKCS#12 formatas nepalaikomas. Dar kartą eksportuokite tapatybę naudodami dabartines nuostatas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten format PKCS#12 nie jest obsługiwany. Ponownie wyeksportuj tożsamość przy użyciu bieżących ustawień."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот формат PKCS#12 не поддерживается. Снова экспортируйте удостоверение с текущими настройками."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu PKCS#12 biçimi desteklenmiyor. Kimliği güncel ayarları kullanarak yeniden dışa aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Định dạng PKCS#12 này không được hỗ trợ. Hãy xuất lại danh tính bằng các cài đặt hiện tại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此 PKCS#12 格式。请使用当前设置重新导出签名身份。"
+          }
+        }
+      }
+    },
+    "The PKCS#12 file has no matching certificate and private key.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي ملف PKCS#12 على شهادة ومفتاح خاص متطابقين."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor PKCS#12 neobsahuje certifikát a odpovídající soukromý klíč."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die PKCS#12-Datei enthält kein zusammengehöriges Paar aus Zertifikat und privatem Schlüssel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The PKCS#12 file has no matching certificate and private key."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo PKCS#12 no contiene un certificado y una clave privada que formen pareja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier PKCS#12 ne contient aucun certificat associé à une clé privée correspondante."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas PKCS#12 tidak memuat sertifikat dan kunci privat yang saling cocok."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file PKCS#12 non contiene un certificato e la relativa chiave privata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この PKCS#12 ファイルには、対になる証明書と秘密鍵がありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 파일에 서로 일치하는 인증서와 개인 키가 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 faile nėra tarpusavyje derančių sertifikato ir privačiojo rakto."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik PKCS#12 nie zawiera certyfikatu i odpowiadającego mu klucza prywatnego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В файле PKCS#12 нет сертификата и соответствующего ему закрытого ключа."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PKCS#12 dosyasında birbiriyle eşleşen bir sertifika ve özel anahtar yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp PKCS#12 không chứa cặp chứng chỉ và khóa riêng khớp nhau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 PKCS#12 文件中没有相互匹配的证书和私钥。"
+          }
+        }
+      }
+    },
+    "The selected leaf certificate metadata could not be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة البيانات الوصفية للشهادة الطرفية المحددة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata vybraného koncového certifikátu se nepodařilo přečíst."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Metadaten des ausgewählten Endzertifikats konnten nicht gelesen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected leaf certificate metadata could not be read."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer los metadatos del certificado final seleccionado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire les métadonnées du certificat final sélectionné."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata sertifikat akhir yang dipilih tidak dapat dibaca."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile leggere i metadati del certificato finale selezionato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したリーフ証明書のメタデータを読み取れませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 리프 인증서의 메타데이터를 읽지 못했습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko perskaityti pasirinkto galutinio sertifikato metaduomenų."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać metadanych wybranego certyfikatu końcowego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать метаданные выбранного конечного сертификата."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili uç sertifikanın üst verileri okunamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc siêu dữ liệu của chứng chỉ thực thể cuối đã chọn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取所选最终实体证书的元数据。"
+          }
+        }
+      }
+    },
+    "The profile’s certificate list is missing or unreadable. Select an intact profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة الشهادات في ملف تعريف التزويد مفقودة أو غير قابلة للقراءة. حدّد ملف تعريف سليمًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seznam certifikátů v profilu chybí nebo není čitelný. Vyberte neporušený profil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zertifikatsliste des Profils fehlt oder ist nicht lesbar. Wähle ein unbeschädigtes Profil aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The profile’s certificate list is missing or unreadable. Select an intact profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta la lista de certificados del perfil o no se puede leer. Selecciona un perfil intacto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La liste des certificats du profil est absente ou illisible. Sélectionnez un profil intact."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar sertifikat pada profil tidak ada atau tidak dapat dibaca. Pilih profil yang utuh."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’elenco dei certificati del profilo è assente o illeggibile. Seleziona un profilo integro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの証明書リストが見つからないか、読み取れません。破損していないプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일의 인증서 목록이 없거나 읽을 수 없습니다. 손상되지 않은 프로파일을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilyje nėra sertifikatų sąrašo arba jo negalima perskaityti. Pasirinkite nepažeistą profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brakuje listy certyfikatów profilu lub nie można jej odczytać. Wybierz nieuszkodzony profil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список сертификатов профиля отсутствует или недоступен для чтения. Выберите неповреждённый профиль."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilin sertifika listesi eksik veya okunamıyor. Sağlam bir profil seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách chứng chỉ của hồ sơ bị thiếu hoặc không đọc được. Hãy chọn một hồ sơ còn nguyên vẹn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "描述文件的证书列表缺失或无法读取。请选择完整的描述文件。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
