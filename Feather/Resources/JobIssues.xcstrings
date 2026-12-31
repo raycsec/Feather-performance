@@ -9,6 +9,30 @@
             "state": "translated",
             "value": "需要有效的签名身份。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesita una identidad de firma válida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une identité de signature valide est requise."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine gültige Signieridentität ist erforderlich."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効な署名用IDが必要です。"
+          }
         }
       }
     },
@@ -19,6 +43,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "后台执行时间已结束。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se agotó el tiempo de ejecución en segundo plano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps d’exécution en arrière-plan est écoulé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die verfügbare Hintergrundzeit ist abgelaufen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンド実行時間が終了しました。"
           }
         }
       }
@@ -31,6 +79,30 @@
             "state": "translated",
             "value": "包标识"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificador del paquete"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant de paquet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle-ID"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドル識別子"
+          }
         }
       }
     },
@@ -41,6 +113,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查设备确认、信任状态和描述文件适用范围；使用为本设备合法签名的构建。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la confirmación en el dispositivo, la confianza y la compatibilidad del perfil. Usa una compilación válida firmada para este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la confirmation sur l’appareil, la confiance et la compatibilité du profil. Utilisez une version valide signée pour cet appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Bestätigung auf dem Gerät, die Vertrauenseinstellungen und die Eignung des Profils. Verwende einen gültigen, für dieses Gerät signierten Build."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末での確認、信頼設定、プロファイルの適用対象を確認してください。この端末向けに正しく署名されたビルドを使用してください。"
           }
         }
       }
@@ -53,6 +149,30 @@
             "state": "translated",
             "value": "确认文件仍然存在且已下载，再重新选择。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba que el archivo exista y que se haya descargado; después, selecciónalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez que le fichier existe toujours et qu’il est téléchargé, puis sélectionnez-le à nouveau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe, ob die Datei noch vorhanden und geladen ist. Wähle sie dann erneut aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルが存在し、ダウンロード済みであることを確認して、もう一度選択してください。"
+          }
         }
       }
     },
@@ -63,6 +183,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "确认连接和来源可用后重试。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la conexión y que el origen esté disponible. Después, reintenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la connexion et la disponibilité de la source, puis réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Verbindung und die Verfügbarkeit der Quelle und versuche es erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続と読み込み元の状態を確認してから再試行してください。"
           }
         }
       }
@@ -75,6 +219,30 @@
             "state": "translated",
             "value": "重试前先检查设备；尚未确认安装结果。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba el dispositivo antes de reintentar: la instalación no está confirmada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l’appareil avant de réessayer : l’installation n’est pas confirmée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe vor einem neuen Versuch das Gerät. Die Installation ist nicht bestätigt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行する前に端末を確認してください。インストールは確認されていません。"
+          }
         }
       }
     },
@@ -85,6 +253,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查条目数和展开大小；如可行，请导出较小的包。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba el número de entradas y el tamaño descomprimido. Si puedes, exporta un paquete más pequeño."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le nombre d’entrées et la taille décompressée. Si possible, exportez un paquet plus petit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Anzahl der Einträge und die entpackte Größe. Exportiere nach Möglichkeit ein kleineres Paket."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エントリ数と展開後のサイズを確認し、可能なら小さいパッケージを書き出してください。"
           }
         }
       }
@@ -97,6 +289,30 @@
             "state": "translated",
             "value": "先检查结果，再从原来的界面重试。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba el resultado antes de reintentar desde la pantalla original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le résultat avant de réessayer depuis l’écran d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe das Ergebnis, bevor du den Vorgang auf dem ursprünglichen Bildschirm wiederholst."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結果を確認してから、元の画面で再試行してください。"
+          }
         }
       }
     },
@@ -107,6 +323,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查所选描述文件、证书有效期以及原始应用包后重试。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba el perfil seleccionado, la vigencia del certificado y el paquete original. Después, reintenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le profil choisi, la validité du certificat et le paquet d’origine, puis réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe das gewählte Profil, die Gültigkeit des Zertifikats und das Original-Bundle. Versuche es dann erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したプロファイル、証明書の有効性、元のバンドルを確認してから再試行してください。"
           }
         }
       }
@@ -119,6 +359,30 @@
             "state": "translated",
             "value": "检查源文件连接和设备可用空间，然后重新选择安装包。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la conexión con el origen y el espacio disponible en el dispositivo. Después, vuelve a seleccionar el paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la connexion avec la source et l’espace disponible sur l’appareil, puis resélectionnez le paquet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Verbindung zur Quelle und den freien Gerätespeicher. Wähle das Paket dann erneut aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み元への接続と端末の空き容量を確認して、パッケージを選び直してください。"
+          }
         }
       }
     },
@@ -129,6 +393,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看下方失败阶段，再从原来的界面重试。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la fase que se indica abajo y reintenta desde la pantalla original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l’étape ci-dessous et réessayez depuis l’écran d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die unten genannte Phase und versuche es auf dem ursprünglichen Bildschirm erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以下の段階を確認して、元の画面で再試行してください。"
           }
         }
       }
@@ -141,6 +429,30 @@
             "state": "translated",
             "value": "已检查过期的工作目录。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han comprobado los espacios de trabajo caducados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les espaces de travail expirés ont été vérifiés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufene Arbeitsbereiche wurden geprüft."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期限切れの作業領域を確認しました。"
+          }
         }
       }
     },
@@ -151,6 +463,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择可写入的目标位置。无需更改只读源文件的权限。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un destino de escritura. No cambies los permisos de un origen de solo lectura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une destination accessible en écriture. Ne modifiez pas les autorisations d’une source en lecture seule."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein beschreibbares Ziel. Ändere nicht die Rechte einer schreibgeschützten Quelle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き込み可能な保存先を選択してください。読み取り専用の読み込み元の権限は変更しないでください。"
           }
         }
       }
@@ -163,6 +499,30 @@
             "state": "translated",
             "value": "清理"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpieza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigung"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ"
+          }
         }
       }
     },
@@ -173,6 +533,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法读取安装包或写入暂存数据。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer el paquete o escribir los datos temporales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire le paquet ou d’écrire les données temporaires."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Paket konnte nicht gelesen oder die temporären Daten konnten nicht geschrieben werden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージを読み取れないか、一時データを書き込めませんでした。"
           }
         }
       }
@@ -185,6 +569,30 @@
             "state": "translated",
             "value": "数据大小或完整性校验失败。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los datos no superaron la comprobación de tamaño o integridad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vérification de la taille ou de l’intégrité des données a échoué."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Daten haben die Größen- oder Integritätsprüfung nicht bestanden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データのサイズまたは整合性の検証に失敗しました。"
+          }
         }
       }
     },
@@ -195,6 +603,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "详细信息"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細"
           }
         }
       }
@@ -207,6 +639,30 @@
             "state": "translated",
             "value": "重新下载原始安装包，或从原构建重新导出 IPA。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a descargar el paquete original o exporta un IPA nuevo a partir de la compilación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargez à nouveau le paquet d’origine ou exportez un nouvel IPA depuis la compilation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade das Originalpaket erneut oder exportiere aus dem Build eine neue IPA-Datei."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のパッケージを再ダウンロードするか、ビルドから新しいIPAを書き出してください。"
+          }
         }
       }
     },
@@ -217,6 +673,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新导出不含重复路径、链接或上级目录引用的 IPA。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta un IPA limpio, sin rutas duplicadas, enlaces ni referencias al directorio superior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez un IPA sans chemins en double, liens ni références au dossier parent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere eine saubere IPA-Datei ohne doppelte Pfade, Links oder Verweise auf übergeordnete Verzeichnisse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複パス、リンク、親ディレクトリへの参照を含まないIPAを書き出してください。"
           }
         }
       }
@@ -229,6 +709,30 @@
             "state": "translated",
             "value": "重新导出 IPA，并确保 Payload 下直接包含一个主 .app。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta un IPA con una única .app principal directamente dentro de Payload."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez un IPA avec une seule .app principale directement dans Payload."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere eine IPA-Datei mit genau einer Haupt-.app direkt in Payload."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payload直下にメインの.appを1つだけ含むIPAを書き出してください。"
+          }
         }
       }
     },
@@ -239,6 +743,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "请导出 IPA，而非外层文件夹的 ZIP。主 .app 应直接位于 Payload 下。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta un IPA, no un ZIP de la carpeta contenedora. Pon la .app principal directamente en Payload."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez un IPA, pas un ZIP du dossier englobant. Placez la .app principale directement dans Payload."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere eine IPA-Datei und kein ZIP des umschließenden Ordners. Lege die Haupt-.app direkt in Payload ab."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外側のフォルダをZIP化するのではなく、IPAを書き出してください。メインの.appはPayload直下に置いてください。"
           }
         }
       }
@@ -251,6 +779,30 @@
             "state": "translated",
             "value": "将每个应用分别导出为 IPA；每个 Payload 下只放一个主 .app。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta cada aplicación en su propio IPA con una única .app principal en Payload."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez chaque application dans son propre IPA, avec une seule .app principale dans Payload."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere jede App als eigene IPA-Datei mit genau einer Haupt-.app in Payload."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各アプリを個別のIPAとして書き出し、それぞれのPayload直下にメインの.appを1つだけ置いてください。"
+          }
         }
       }
     },
@@ -261,6 +813,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出未加密、未分卷且以存储或 Deflate 压缩的单个 IPA。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta un único IPA sin cifrar ni dividir, con Store o Deflate."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez un seul IPA non chiffré et non fractionné avec la méthode Store ou Deflate."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere eine einzelne unverschlüsselte, nicht aufgeteilte IPA-Datei mit Store oder Deflate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StoreまたはDeflate方式で、暗号化も分割もされていない1つのIPAを書き出してください。"
           }
         }
       }
@@ -273,6 +849,30 @@
             "state": "translated",
             "value": "导出安装包后使用独立的授权安装工具。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta el paquete y utiliza otra herramienta de instalación autorizada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportez le paquet et utilisez un autre outil d’installation autorisé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportiere das Paket und verwende ein separates, autorisiertes Installationswerkzeug."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージを書き出し、別の正規のインストールツールを使用してください。"
+          }
         }
       }
     },
@@ -283,6 +883,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feather 无法在当前会话替换自身。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather no puede reemplazarse a sí misma en esta sesión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather ne peut pas se remplacer elle-même dans cette session."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather kann sich in dieser Sitzung nicht selbst ersetzen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このセッションではFeather自身を置き換えられません。"
           }
         }
       }
@@ -295,6 +919,30 @@
             "state": "translated",
             "value": "释放目标卷的空间后重试。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libera espacio en el volumen de destino y reintenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libérez de l’espace sur le volume de destination, puis réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib Speicher auf dem Zielvolume frei und versuche es erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存先ボリュームの空き容量を増やして再試行してください。"
+          }
         }
       }
     },
@@ -305,6 +953,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "释放暂存卷空间；解包所需空间不是压缩包大小。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libera espacio en el volumen temporal. El tamaño comprimido no indica el espacio necesario para descomprimir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libérez de l’espace sur le volume temporaire. La taille compressée ne correspond pas à l’espace nécessaire à l’extraction."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib Speicher auf dem temporären Volume frei. Die komprimierte Größe entspricht nicht dem Platzbedarf beim Entpacken."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時作業用ボリュームの空き容量を増やしてください。圧縮サイズと展開に必要な容量は異なります。"
           }
         }
       }
@@ -317,6 +989,30 @@
             "state": "translated",
             "value": "在安装设置中选择自己有效且受系统信任的 localhost TLS 身份。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los ajustes de instalación, elige una identidad TLS válida para localhost en la que confíe el sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les réglages d’installation, sélectionnez une identité TLS valide pour localhost, approuvée par le système."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle in den Installationseinstellungen eine gültige, vom System als vertrauenswürdig eingestufte TLS-Identität für localhost."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール設定で、システムから信頼されている有効なlocalhost用TLS IDを選択してください。"
+          }
         }
       }
     },
@@ -327,6 +1023,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出时包含本机详情"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir detalles locales al exportar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure les détails locaux dans l’exportation"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale Details beim Export einschließen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出しにローカルの詳細情報を含める"
           }
         }
       }
@@ -339,6 +1059,30 @@
             "state": "translated",
             "value": "本机详情"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles locales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails locaux"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale Details"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルの詳細情報"
+          }
         }
       }
     },
@@ -349,6 +1093,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "找到多个主应用。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se encontró más de una aplicación principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs applications principales ont été trouvées."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurden mehrere Haupt-Apps gefunden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインアプリが複数見つかりました。"
           }
         }
       }
@@ -361,6 +1129,30 @@
             "state": "translated",
             "value": "除非选择导出本机详情，否则文件名、包标识和系统错误码仅保留在本机。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los nombres, identificadores de paquete y códigos del sistema se quedan en este dispositivo, a menos que los incluyas al exportar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les noms, identifiants de paquet et codes système restent sur cet appareil sauf si vous les incluez dans une exportation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namen, Bundle-IDs und Systemcodes bleiben auf diesem Gerät, sofern du sie nicht in einen Export aufnimmst."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出しに含めない限り、名前、バンドル識別子、システムコードはこの端末内にとどまります。"
+          }
         }
       }
     },
@@ -371,6 +1163,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "下一步"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape suivante"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächster Schritt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の手順"
           }
         }
       }
@@ -383,6 +1199,30 @@
             "state": "translated",
             "value": "未找到主应用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ninguna aplicación principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune application principale trouvée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde keine Haupt-App gefunden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインアプリが見つかりませんでした。"
+          }
         }
       }
     },
@@ -393,6 +1233,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有足够空间开始此阶段。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay espacio suficiente para iniciar esta fase."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace insuffisant pour commencer cette étape."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht genug Speicher, um diese Phase zu starten."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この段階を開始する空き容量が足りません。"
           }
         }
       }
@@ -405,6 +1269,30 @@
             "state": "translated",
             "value": "安装包"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージ"
+          }
         }
       }
     },
@@ -415,6 +1303,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装包已交给系统。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete entregado al sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet remis au système."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket an das System übergeben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージをシステムに引き渡しました。"
           }
         }
       }
@@ -427,6 +1339,30 @@
             "state": "translated",
             "value": "进度采样"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra de progreso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure de progression"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortschrittsmessung"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進捗の測定値"
+          }
         }
       }
     },
@@ -437,6 +1373,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "未获读取权限。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se denegó el acceso de lectura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès en lecture a été refusé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Lesezugriff wurde verweigert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取りアクセスが拒否されました。"
           }
         }
       }
@@ -449,6 +1409,30 @@
             "state": "translated",
             "value": "原因码"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código del motivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code du motif"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursachencode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原因コード"
+          }
         }
       }
     },
@@ -459,6 +1443,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已重新连接"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinculada de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rattaché"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieder verbunden"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再接続済み"
           }
         }
       }
@@ -471,6 +1479,30 @@
             "state": "translated",
             "value": "重新构建，并将 Info.plist 放在主 .app 的根目录。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a compilar la aplicación e incluye su Info.plist en la raíz de la .app principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recompilez l’app en plaçant son Info.plist à la racine de la .app principale."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle die App neu und lege ihre Info.plist im Stammverzeichnis der Haupt-.app ab."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリをビルドし直し、メインの.app直下にInfo.plistを含めてください。"
+          }
         }
       }
     },
@@ -481,6 +1513,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新构建，确保 Info.plist 为有效普通文件且含包标识和可执行文件名。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a compilar con un archivo Info.plist normal y válido que contenga el identificador del paquete y el nombre del ejecutable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recompilez avec un fichier Info.plist ordinaire et valide contenant l’identifiant de paquet et le nom de l’exécutable."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle die App mit einer gültigen, regulären Datei Info.plist neu, die die Bundle-ID und den Namen der ausführbaren Datei enthält."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドル識別子と実行ファイル名を含む正しい通常ファイルのInfo.plistを用意して、ビルドし直してください。"
           }
         }
       }
@@ -493,6 +1549,30 @@
             "state": "translated",
             "value": "重新连接外置盘，或在“文件”中打开提供方并下载文件，然后重新选择。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a conectar la unidad o abre el proveedor en Archivos, descarga el archivo y selecciónalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnectez le disque ou ouvrez le fournisseur dans Fichiers, téléchargez le fichier puis resélectionnez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe das Laufwerk wieder an oder öffne den Anbieter in „Dateien“, lade die Datei und wähle sie erneut aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドライブを再接続するか、「ファイル」でプロバイダを開いてファイルをダウンロードし、選び直してください。"
+          }
         }
       }
     },
@@ -503,6 +1583,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已重新连接待处理的传输。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha restablecido la conexión con una transferencia pendiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un transfert en attente a été reconnecté."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung mit einer ausstehenden Übertragung wiederhergestellt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留中の転送に再接続しました。"
           }
         }
       }
@@ -515,6 +1619,30 @@
             "state": "translated",
             "value": "恢复"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprise"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellung"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復旧"
+          }
         }
       }
     },
@@ -525,6 +1653,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新导入原始文件，不要使用预览副本安装。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a importar el archivo original. No uses una copia de previsualización para instalar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réimportez le fichier d’origine. N’utilisez pas une copie d’aperçu pour l’installation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere die Originaldatei erneut. Verwende zum Installieren keine Vorschaukopie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のファイルを再度読み込んでください。プレビュー用コピーをインストールには使用しないでください。"
           }
         }
       }
@@ -537,6 +1689,30 @@
             "state": "translated",
             "value": "相对路径"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta relativa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin relatif"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relativer Pfad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相対パス"
+          }
         }
       }
     },
@@ -547,6 +1723,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "为此应用和设备选择自己的有效证书和匹配的描述文件。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un certificado válido y un perfil de aprovisionamiento correspondiente a esta aplicación y a este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un certificat valide et le profil d’approvisionnement correspondant à cette app et à cet appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle dein gültiges Zertifikat und ein passendes Bereitstellungsprofil für diese App und dieses Gerät."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリと端末に適合する有効な証明書とプロビジョニングプロファイルを選択してください。"
           }
         }
       }
@@ -559,6 +1759,30 @@
             "state": "translated",
             "value": "在“文件”中登录提供方，然后重新选择源文件。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión con el proveedor en Archivos y vuelve a seleccionar el origen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous auprès du fournisseur dans Fichiers, puis resélectionnez la source."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich in „Dateien“ beim Anbieter an und wähle die Quelle erneut aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ファイル」でプロバイダにサインインしてから、読み込み元を選び直してください。"
+          }
         }
       }
     },
@@ -569,6 +1793,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "阶段"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phase"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "段階"
           }
         }
       }
@@ -581,6 +1829,30 @@
             "state": "translated",
             "value": "阶段变更"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio de fase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changement d’étape"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phasenwechsel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "段階が変わりました"
+          }
         }
       }
     },
@@ -591,6 +1863,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "阶段未知"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape indisponible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phase nicht verfügbar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "段階を取得できません"
           }
         }
       }
@@ -603,6 +1899,30 @@
             "state": "translated",
             "value": "任务期间存储空间已满。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se agotó el espacio durante la tarea."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’espace de stockage a été épuisé pendant la tâche."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Speicher wurde während der Aufgabe voll."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクの実行中に空き容量がなくなりました。"
+          }
         }
       }
     },
@@ -613,6 +1933,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "系统错误"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error del sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur système"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemfehler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムエラー"
           }
         }
       }
@@ -625,6 +1969,30 @@
             "state": "translated",
             "value": "任务 ID"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID de la tarea"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant de tâche"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgaben-ID"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクID"
+          }
         }
       }
     },
@@ -635,6 +2003,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务已取消。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea cancelada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâche annulée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabe abgebrochen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクをキャンセルしました。"
           }
         }
       }
@@ -647,6 +2039,30 @@
             "state": "translated",
             "value": "任务已完成。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea completada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâche terminée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabe abgeschlossen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクが完了しました。"
+          }
         }
       }
     },
@@ -657,6 +2073,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务信息"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contexto de la tarea"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contexte de la tâche"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabenkontext"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクの状況"
           }
         }
       }
@@ -669,6 +2109,30 @@
             "state": "translated",
             "value": "任务结束"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea terminada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de la tâche"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabe beendet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスク終了"
+          }
         }
       }
     },
@@ -679,6 +2143,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务记录不可用。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El historial de tareas no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique des tâches est indisponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Aufgabenverlauf ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスク履歴を利用できません。"
           }
         }
       }
@@ -691,6 +2179,30 @@
             "state": "translated",
             "value": "任务已中断。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea interrumpida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâche interrompue."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabe unterbrochen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクが中断されました。"
+          }
         }
       }
     },
@@ -701,6 +2213,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务开始"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea iniciada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Début de la tâche"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgabe gestartet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスク開始"
           }
         }
       }
@@ -713,6 +2249,30 @@
             "state": "translated",
             "value": "“文件”提供方需要授权。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proveedor de Archivos requiere autorización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fournisseur de Fichiers exige une autorisation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Anbieter in „Dateien“ benötigt eine Autorisierung."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ファイル」のプロバイダで認証が必要です。"
+          }
         }
       }
     },
@@ -723,6 +2283,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP 目录无效或不完整。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El directorio del ZIP no es válido o está incompleto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le répertoire du ZIP est invalide ou incomplet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ZIP-Verzeichnis ist ungültig oder unvollständig."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIPのディレクトリが無効または不完全です。"
           }
         }
       }
@@ -735,6 +2319,30 @@
             "state": "translated",
             "value": "应用在完成前已停止。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La aplicación se detuvo antes de terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app s’est arrêtée avant la fin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App wurde vor Abschluss beendet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了する前にアプリが停止しました。"
+          }
         }
       }
     },
@@ -745,6 +2353,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "压缩包内含不安全或冲突的路径。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo contiene una ruta no segura o incompatible con otra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’archive contient un chemin non sûr ou en conflit avec un autre."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Archiv enthält einen unsicheren oder widersprüchlichen Pfad."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アーカイブに安全でないパスまたは競合するパスが含まれています。"
           }
         }
       }
@@ -757,6 +2389,30 @@
             "state": "translated",
             "value": "压缩包超出支持的限制。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo supera un límite admitido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’archive dépasse une limite prise en charge."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Archiv überschreitet ein unterstütztes Limit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アーカイブが対応できる上限を超えています。"
+          }
         }
       }
     },
@@ -767,6 +2423,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "目标位置不可写入。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede escribir en el destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La destination n’est pas accessible en écriture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel ist nicht beschreibbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存先に書き込めません。"
           }
         }
       }
@@ -779,6 +2459,30 @@
             "state": "translated",
             "value": "本地传输身份不可用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La identidad de transferencia local no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité de transfert local est indisponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Identität für die lokale Übertragung ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカル転送用のIDを利用できません。"
+          }
         }
       }
     },
@@ -789,6 +2493,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "主应用缺少 Info.plist。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La aplicación principal no tiene Info.plist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’application principale ne contient pas d’Info.plist."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Haupt-App enthält keine Info.plist."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインアプリにInfo.plistがありません。"
           }
         }
       }
@@ -801,6 +2529,30 @@
             "state": "translated",
             "value": "主应用元数据不可读或无效。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los metadatos de la aplicación principal no se pueden leer o no son válidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les métadonnées de l’application principale sont illisibles ou invalides."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Metadaten der Haupt-App sind unlesbar oder ungültig."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインアプリのメタデータを読み取れないか、内容が無効です。"
+          }
         }
       }
     },
@@ -811,6 +2563,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "不支持此安装包目录结构。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La estructura del paquete no es compatible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La structure du paquet n’est pas prise en charge."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Paketstruktur wird nicht unterstützt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応していないパッケージ構成です。"
           }
         }
       }
@@ -823,6 +2599,30 @@
             "state": "translated",
             "value": "所选文件不可用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo seleccionado no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier sélectionné est indisponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Datei ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したファイルを利用できません。"
+          }
         }
       }
     },
@@ -833,6 +2633,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "签名未完成。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar la firma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La signature n’a pas pu aboutir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Signierung konnte nicht abgeschlossen werden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名を完了できませんでした。"
           }
         }
       }
@@ -845,6 +2669,30 @@
             "state": "translated",
             "value": "签名凭据不可用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La credencial de firma no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les identifiants de signature sont indisponibles."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldedaten für die Signierung sind nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名用の認証情報を利用できません。"
+          }
         }
       }
     },
@@ -855,6 +2703,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "读取期间源文件发生变化。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El origen cambió durante la lectura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La source a été modifiée pendant sa lecture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quelle wurde beim Lesen verändert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り中に読み込み元が変更されました。"
           }
         }
       }
@@ -867,6 +2739,30 @@
             "state": "translated",
             "value": "源设备或“文件”提供方不可用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dispositivo de origen o el proveedor de Archivos no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le périphérique source ou le fournisseur de Fichiers est indisponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Quellgerät oder der Anbieter in „Dateien“ ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み元の端末または「ファイル」のプロバイダを利用できません。"
+          }
         }
       }
     },
@@ -877,6 +2773,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "资料库中的版本不可用。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión guardada en la biblioteca no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version enregistrée dans la bibliothèque est indisponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Mediatheksversion ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリに保存されたバージョンを利用できません。"
           }
         }
       }
@@ -889,6 +2809,30 @@
             "state": "translated",
             "value": "系统未接受安装请求。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sistema no aceptó la solicitud de instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le système n’a pas accepté la demande d’installation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das System hat die Installationsanfrage nicht angenommen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムがインストール要求を受け付けませんでした。"
+          }
         }
       }
     },
@@ -899,6 +2843,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务未完成。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tarea no pudo terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tâche n’a pas pu aboutir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aufgabe konnte nicht abgeschlossen werden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクを完了できませんでした。"
           }
         }
       }
@@ -911,6 +2879,30 @@
             "state": "translated",
             "value": "传输未完成。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La transferencia no se completó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le transfert n’a pas abouti."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Übertragung wurde nicht abgeschlossen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送を完了できませんでした。"
+          }
         }
       }
     },
@@ -921,6 +2913,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "传输已结束，但未确认交付。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La transferencia terminó sin que se confirmara la entrega."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le transfert s’est terminé sans confirmation de la remise."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Übertragung endete ohne bestätigte Zustellung."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配信が確認される前に転送が終了しました。"
           }
         }
       }
@@ -933,6 +2949,30 @@
             "state": "translated",
             "value": "不支持此压缩包格式。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este formato de archivo no es compatible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce format d’archive n’est pas pris en charge."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Archivformat wird nicht unterstützt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応していないアーカイブ形式です。"
+          }
         }
       }
     },
@@ -943,6 +2983,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "解锁设备并检查可用空间。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo y comprueba el espacio disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil et vérifiez l’espace disponible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und prüfe den verfügbaren Speicher."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除し、空き容量を確認してください。"
           }
         }
       }
@@ -955,6 +3019,30 @@
             "state": "translated",
             "value": "解锁设备，在设置中检查自己导入的签名身份。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo y comprueba la identidad de firma importada en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil et vérifiez l’identité de signature importée dans les réglages."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und prüfe die importierte Signieridentität in den Einstellungen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除し、設定で読み込み済みの署名用IDを確認してください。"
+          }
         }
       }
     },
@@ -965,6 +3053,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "解锁设备，在“文件”中重新选择源文件。源文件只需要读取权限。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo y vuelve a seleccionar el origen en Archivos. Solo necesita acceso de lectura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil et resélectionnez la source dans Fichiers. Un accès en lecture suffit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und wähle die Quelle in „Dateien“ erneut aus. Lesezugriff reicht aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除し、「ファイル」で読み込み元を選び直してください。読み取り権限だけで十分です。"
           }
         }
       }
@@ -977,6 +3089,30 @@
             "state": "translated",
             "value": "重新获取完整原件，不要安装本次输出。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa una copia nueva y completa del original. No instales este resultado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez une nouvelle copie complète de l’original. N’installez pas ce résultat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende eine neue, vollständige Kopie des Originals. Installiere dieses Ergebnis nicht."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のファイルの新しい完全なコピーを使用してください。この出力はインストールしないでください。"
+          }
         }
       }
     },
@@ -987,6 +3123,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待复制或同步结束后，重新选择不再变化的文件。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que finalice la copia o sincronización y vuelve a seleccionar el archivo cuando deje de cambiar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez la fin de la copie ou de la synchronisation, puis resélectionnez le fichier une fois stabilisé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte, bis Kopieren oder Synchronisieren abgeschlossen ist. Wähle dann die unveränderte Datei erneut aus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピーまたは同期が終わったら、変更が完了したファイルを選び直してください。"
           }
         }
       }
@@ -999,6 +3159,30 @@
             "state": "translated",
             "value": "访问被拒绝。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se denegó el acceso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès refusé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff verweigert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスが拒否されました。"
+          }
         }
       }
     },
@@ -1009,6 +3193,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "解锁设备，在“文件”中重新选择输入，并确认目标位置可写。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo, vuelve a seleccionar la entrada en Archivos y comprueba que se pueda escribir en el destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil, resélectionnez l’entrée dans Fichiers et vérifiez que la destination est accessible en écriture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät, wähle die Eingabedatei in „Dateien“ erneut aus und prüfe, ob das Ziel beschreibbar ist."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除し、「ファイル」で入力を選び直して、保存先が書き込み可能か確認してください。"
           }
         }
       }
@@ -1021,6 +3229,30 @@
             "state": "translated",
             "value": "主可执行文件缺失或不可读。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ejecutable principal falta o no se puede leer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’exécutable principal est absent ou illisible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausführbare Hauptdatei fehlt oder ist nicht lesbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインの実行ファイルがないか、読み取れません。"
+          }
         }
       }
     },
@@ -1031,6 +3263,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新构建应用，并确认 Info.plist 指定的可执行文件位于主应用包中。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a compilar la aplicación y asegúrate de que el ejecutable indicado en Info.plist esté en el paquete principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recompilez l’app et vérifiez que l’exécutable nommé dans Info.plist figure dans le paquet principal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle die App neu. Die in Info.plist benannte ausführbare Datei muss im Haupt-Bundle vorhanden sein."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリをビルドし直し、Info.plistで指定した実行ファイルがメインバンドル内にあることを確認してください。"
           }
         }
       }
@@ -1043,6 +3299,30 @@
             "state": "translated",
             "value": "下载收件箱已达到上限。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bandeja de descargas ha alcanzado su límite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La boîte de réception des téléchargements est pleine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download-Eingang hat sein Limit erreicht."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロード受信箱が上限に達しました。"
+          }
         }
       }
     },
@@ -1053,6 +3333,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "先完成待处理的导入，或选择较小的安装包后重新下载。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completa las importaciones pendientes o elige un paquete más pequeño antes de volver a descargar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminez les importations en attente ou utilisez un paquet plus petit avant de relancer le téléchargement."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe ausstehende Importe ab oder verwende vor dem erneuten Download ein kleineres Paket."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再度ダウンロードする前に、保留中の読み込みを完了するか、より小さいパッケージを使用してください。"
           }
         }
       }
@@ -1065,6 +3369,30 @@
             "state": "translated",
             "value": "临时下载的安装包已过期。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El paquete descargado temporal ha caducado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paquet téléchargé temporaire a expiré."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das temporär gespeicherte Download-Paket ist abgelaufen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時保存されたダウンロードパッケージの有効期限が切れました。"
+          }
         }
       }
     },
@@ -1075,6 +3403,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "请重新下载原始安装包。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a descargar el paquete original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargez à nouveau le paquet d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade das Originalpaket erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のパッケージを再度ダウンロードしてください。"
           }
         }
       }
@@ -1087,6 +3439,30 @@
             "state": "translated",
             "value": "已下载的安装包暂时无法导入。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El paquete descargado no está disponible para su importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paquet téléchargé n’est pas disponible pour l’importation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das geladene Paket steht nicht für den Import bereit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードしたパッケージを読み込めません。"
+          }
         }
       }
     },
@@ -1097,6 +3473,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "解锁设备后返回 Feather。再次下载前，先检查是否已有待导入项目。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo y vuelve a Feather. Comprueba si hay una importación pendiente antes de volver a descargar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil et revenez dans Feather. Vérifiez les importations en attente avant de télécharger à nouveau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und kehre zu Feather zurück. Prüfe vor dem erneuten Download, ob ein Import aussteht."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除してFeatherに戻ってください。再度ダウンロードする前に保留中の読み込みがないか確認してください。"
           }
         }
       }
@@ -1109,6 +3509,30 @@
             "state": "translated",
             "value": "服务器未交付完整安装包。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no entregó el paquete completo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur n’a pas livré de paquet complet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat kein vollständiges Paket geliefert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバから完全なパッケージを受信できませんでした。"
+          }
         }
       }
     },
@@ -1119,6 +3543,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "核对连接和下载来源，重新下载完整安装包。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la conexión y el origen y vuelve a descargar el paquete completo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la connexion et la source, puis téléchargez à nouveau le paquet complet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe Verbindung und Quelle und lade das vollständige Paket erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続と配信元を確認し、完全なパッケージを再度ダウンロードしてください。"
           }
         }
       }
@@ -1131,6 +3579,30 @@
             "state": "translated",
             "value": "设备安装会话未完成。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión de instalación en el dispositivo no se completó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La session d’installation sur l’appareil n’a pas abouti."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Installationssitzung auf dem Gerät wurde nicht abgeschlossen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末でのインストールセッションが完了しませんでした。"
+          }
         }
       }
     },
@@ -1141,6 +3613,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "重试前先检查连接、配对以及设备上的系统提示。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la conexión, el emparejamiento y los mensajes del dispositivo antes de reintentar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la connexion, le jumelage et les éventuels messages sur l’appareil avant de réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe vor einem neuen Versuch die Verbindung, die Kopplung und alle Meldungen auf dem Gerät."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行する前に、接続とペアリング、端末上のメッセージを確認してください。"
           }
         }
       }
@@ -1153,6 +3649,30 @@
             "state": "translated",
             "value": "未检测到可用于安装的开发者签名和描述文件。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se detectaron una firma de desarrollador y un perfil para la instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune combinaison de signature de développeur et de profil n’a été détectée pour l’installation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die Installation wurden Entwicklersignatur und Profil nicht gemeinsam erkannt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール用の開発者署名とプロファイルの組み合わせは検出されませんでした。"
+          }
         }
       }
     },
@@ -1163,6 +3683,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "此安装包的签名授权已过期。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La autorización de firma del paquete ha caducado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorisation de signature du paquet a expiré."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Signierberechtigung des Pakets ist abgelaufen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージの署名許可の有効期限が切れています。"
           }
         }
       }
@@ -1175,6 +3719,30 @@
             "state": "translated",
             "value": "已确认此安装包的签名授权被撤销。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se sabe que la autorización de firma del paquete está revocada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La révocation de l’autorisation de signature du paquet est connue."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Signierberechtigung des Pakets wurde nachweislich widerrufen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージの署名許可は失効が確認されています。"
+          }
         }
       }
     },
@@ -1185,6 +3753,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "尚未向系统提交安装请求。请使用自己的有效签名身份和匹配的描述文件签名，或仅导出安装包而不安装。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se envió nada al sistema. Firma con tu propia identidad válida y su perfil correspondiente, o exporta el paquete sin instalarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’a été soumis au système. Signez avec votre propre identité valide et un profil correspondant, ou exportez sans installer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde nichts an das System übergeben. Signiere mit deiner eigenen gültigen Identität und einem passenden Profil oder exportiere das Paket ohne Installation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムには何も送信していません。ご自身の有効なIDと対応するプロファイルで署名するか、インストールせずにパッケージを書き出してください。"
           }
         }
       }
@@ -1197,6 +3789,30 @@
             "state": "translated",
             "value": "签名候选 · 未经 iOS 验证"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posible firma · no verificada por iOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature possible · non vérifiée par iOS"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mögliche Signatur · nicht von iOS geprüft"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名候補 · iOSによる検証前"
+          }
         }
       }
     },
@@ -1207,6 +3823,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "无嵌入描述文件"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin perfil de aprovisionamiento integrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun profil d’approvisionnement intégré"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein eingebettetes Bereitstellungsprofil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "埋め込みプロビジョニングプロファイルなし"
           }
         }
       }
@@ -1219,6 +3859,30 @@
             "state": "translated",
             "value": "未检测到开发者签名候选"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se detectó una posible firma de desarrollador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune signature de développeur potentielle détectée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine mögliche Entwicklersignatur erkannt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者署名の候補は未検出"
+          }
         }
       }
     },
@@ -1229,6 +3893,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "签名元数据不完整"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadatos de firma incompletos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Métadonnées de signature incomplètes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Signaturmetadaten"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名メタデータが不完全"
           }
         }
       }
@@ -1241,6 +3929,30 @@
             "state": "translated",
             "value": "签名状态未知"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de firma desconocido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État de la signature inconnu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaturstatus unbekannt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名状態は不明"
+          }
         }
       }
     },
@@ -1251,6 +3963,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装包包含签名结构、描述文件和签名资源。只有 iOS 能决定本次安装是否获准。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El paquete contiene estructuras de firma, un perfil y recursos de firma. Solo iOS puede decidir si se permite esta instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paquet contient des structures de signature, un profil et des ressources de signature. Seul iOS peut décider si cette installation est autorisée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Paket enthält Signaturstrukturen, ein Profil und Signaturressourcen. Nur iOS entscheidet, ob diese Installation erlaubt ist."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージには署名構造、プロファイル、署名リソースがあります。インストールの可否を判定できるのはiOSだけです。"
           }
         }
       }
@@ -1263,6 +3999,30 @@
             "state": "translated",
             "value": "此版本未找到嵌入描述文件。仅凭这一点无法证明可执行文件未签名。请使用自己的匹配描述文件签名，或仅导出。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró un perfil de aprovisionamiento integrado en esta versión. Esto por sí solo no demuestra que el ejecutable esté sin firmar. Firma con tu propio perfil correspondiente o exporta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun profil d’approvisionnement intégré n’a été trouvé dans cette version. Cela ne prouve pas à lui seul que l’exécutable n’est pas signé. Signez avec votre propre profil correspondant ou exportez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Version wurde kein eingebettetes Bereitstellungsprofil gefunden. Das allein beweist nicht, dass die ausführbare Datei unsigniert ist. Signiere mit deinem eigenen passenden Profil oder exportiere das Paket."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバージョンには埋め込みプロビジョニングプロファイルが見つかりません。これだけで実行ファイルが未署名とは断定できません。ご自身の対応するプロファイルで署名するか、書き出してください。"
+          }
         }
       }
     },
@@ -1273,6 +4033,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查未发现开发者签名候选。此结果无法区分完全未签名与临时（ad hoc）签名。请使用自己的签名身份签名，或仅导出。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La inspección no identificó una firma de desarrollador. Este resultado no distingue un ejecutable sin firmar de una firma ad hoc. Firma con tu propia identidad o exporta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’inspection n’a pas identifié de signature de développeur. Ce résultat ne distingue pas un exécutable non signé d’une signature ad hoc. Signez avec votre propre identité ou exportez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei der Prüfung wurde keine Entwicklersignatur erkannt. Das Ergebnis unterscheidet eine unsignierte Datei nicht von einer Ad-hoc-Signatur. Signiere mit deiner eigenen Identität oder exportiere das Paket."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検査では開発者署名を特定できませんでした。この結果だけでは未署名の実行ファイルとアドホック署名を区別できません。ご自身のIDで署名するか、書き出してください。"
           }
         }
       }
@@ -1285,6 +4069,30 @@
             "state": "translated",
             "value": "签名资源或嵌入描述文件不完整。请重新导入完整安装包，使用自己的身份签名，或仅导出。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los recursos de firma o el perfil integrado están incompletos. Vuelve a importar un paquete completo, fírmalo con tu propia identidad o expórtalo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les ressources de signature ou le profil intégré sont incomplets. Réimportez un paquet complet, signez-le avec votre propre identité ou exportez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Signaturressourcen oder das eingebettete Profil sind unvollständig. Importiere ein vollständiges Paket erneut, signiere es mit deiner eigenen Identität oder exportiere es."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名リソースまたは埋め込みプロファイルが不完全です。完全なパッケージを再度読み込むか、ご自身のIDで署名するか、書き出してください。"
+          }
         }
       }
     },
@@ -1295,6 +4103,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "此版本没有确切的检查记录。请重新导入原件检查，使用自己的身份签名，或仅导出。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una inspección concluyente de esta versión. Vuelve a importar el original para inspeccionarlo, fírmalo con tu propia identidad o expórtalo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette version ne dispose pas d’un résultat d’inspection concluant. Réimportez l’original pour l’inspecter, signez avec votre propre identité ou exportez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Version liegt kein eindeutiger Prüfbefund vor. Importiere das Original zur Prüfung erneut, signiere mit deiner eigenen Identität oder exportiere es."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバージョンの検査記録では判定できません。元のファイルを再度読み込んで検査するか、ご自身のIDで署名するか、書き出してください。"
           }
         }
       }
@@ -1307,6 +4139,30 @@
             "state": "translated",
             "value": "未检测到具备完整开发者签名线索的安装包。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se detectaron indicios completos de una firma de desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun ensemble complet d’indices de signature de développeur n’a été détecté."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurden keine vollständigen Hinweise auf eine Entwicklersignatur gefunden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者署名の候補として必要な構造がすべて揃っていることを確認できませんでした。"
+          }
         }
       }
     },
@@ -1316,6 +4172,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务队列已满。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cola de tareas está llena."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La file des tâches est pleine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aufgabenwarteschlange ist voll."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクキューがいっぱいです。"
           }
         }
       }
@@ -1327,6 +4207,30 @@
             "state": "translated",
             "value": "请等待队列中任务完成，或取消不需要的任务后再试。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja que terminen las tareas en cola o cancela una que no necesites antes de reintentar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez la fin des tâches en file ou annulez une tâche inutile avant de réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf den Abschluss der Aufgaben oder brich eine nicht benötigte Aufgabe ab, bevor du es erneut versuchst."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キュー内の作業が終わるのを待つか、不要なタスクをキャンセルしてから再試行してください。"
+          }
         }
       }
     },
@@ -1336,6 +4240,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "处理能力"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacidad de procesamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacité de traitement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verarbeitungskapazität"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理能力"
           }
         }
       }
@@ -1347,6 +4275,30 @@
             "state": "translated",
             "value": "本地处理"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procesamiento local"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traitement local"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale Verarbeitung"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカル処理"
+          }
         }
       }
     },
@@ -1356,6 +4308,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "签名（已计入本地处理）"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma (incluida arriba)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature (incluse ci-dessus)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signierung (oben enthalten)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名（上記に含む）"
           }
         }
       }
@@ -1367,6 +4343,30 @@
             "state": "translated",
             "value": "应用管理的网络传输"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red gestionada por la aplicación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réseau géré par l’app"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von der App verwaltete Netzwerkvorgänge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ管理のネットワーク処理"
+          }
         }
       }
     },
@@ -1376,6 +4376,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "系统安装提交"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operación final en el dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opération finale sur l’appareil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abschließender Gerätevorgang"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末での最終処理"
           }
         }
       }
@@ -1387,6 +4411,30 @@
             "state": "translated",
             "value": "等待资源"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando capacidad disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de ressources"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf Kapazität"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理枠の空き待ち"
+          }
         }
       }
     },
@@ -1396,6 +4444,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已取得资源"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recurso concedido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ressource accordée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ressource zugeteilt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リソース割り当て済み"
           }
         }
       }
@@ -1413,6 +4485,30 @@
             "state": "translated",
             "value": "普通前台预算。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Límites normales en primer plano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limites normales au premier plan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normale Grenzen für den Vordergrundbetrieb."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常のフォアグラウンド制限です。"
+          }
         }
       }
     },
@@ -1428,6 +4524,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "后台：减少新获准的任务。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En segundo plano: se admiten menos tareas nuevas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière-plan : moins de nouvelles tâches admises."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrund: Es werden weniger neue Aufgaben zugelassen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンドのため、新たに開始できるタスクが少なくなっています。"
           }
         }
       }
@@ -1445,6 +4565,30 @@
             "state": "translated",
             "value": "低电量模式：降低并发。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de bajo consumo: se reduce la concurrencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode économie d’énergie : parallélisme réduit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stromsparmodus: weniger parallele Aufgaben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低電力モードのため並列数を減らしています。"
+          }
         }
       }
     },
@@ -1460,6 +4604,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "温度压力：降低并发。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión térmica: se reduce la concurrencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrainte thermique : parallélisme réduit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermische Belastung: weniger parallele Aufgaben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温度上昇のため並列数を減らしています。"
           }
         }
       }
@@ -1477,6 +4645,30 @@
             "state": "translated",
             "value": "内存压力：降低并发。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión de memoria: se reduce la concurrencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression mémoire : parallélisme réduit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherdruck: weniger parallele Aufgaben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモリ不足のため並列数を減らしています。"
+          }
         }
       }
     },
@@ -1492,6 +4684,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂存空间不足：降低并发。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poco espacio temporal: se reduce la concurrencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peu d’espace temporaire : parallélisme réduit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenig temporärer Speicher: weniger parallele Aufgaben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時作業領域の空き不足のため並列数を減らしています。"
           }
         }
       }
@@ -1509,6 +4725,30 @@
             "state": "translated",
             "value": "暂无可靠资源测量：采用保守预算。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden medir los recursos: se aplican límites conservadores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure des ressources indisponible : limites prudentes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ressourcenmessung nicht verfügbar: vorsichtige Grenzen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リソースを測定できないため、安全側の制限を使用しています。"
+          }
         }
       }
     },
@@ -1525,6 +4765,30 @@
             "state": "translated",
             "value": "可用处理器核心较少：降低并发。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos núcleos activos: se reduce la concurrencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de cœurs actifs : parallélisme réduit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger aktive Prozessorkerne: weniger parallele Aufgaben."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用可能なプロセッサコアが少ないため並列数を減らしています。"
+          }
         }
       }
     },
@@ -1535,6 +4799,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装包已导出到“文件”。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El paquete se ha exportado a Archivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paquet a été exporté dans Fichiers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Paket wurde nach „Dateien“ exportiert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージを「ファイル」に書き出しました。"
           }
         }
       }
@@ -1547,6 +4835,30 @@
             "state": "translated",
             "value": "配对设备已报告本次安装成功。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dispositivo emparejado indicó que este intento de instalación tuvo éxito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’appareil jumelé a signalé la réussite de cette tentative d’installation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das gekoppelte Gerät hat diesen Installationsversuch als erfolgreich gemeldet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリング済み端末が今回のインストールの成功を報告しました。"
+          }
         }
       }
     },
@@ -1558,6 +4870,30 @@
             "state": "translated",
             "value": "安装包已交给 iOS；尚未确认最终安装结果。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El paquete se entregó a iOS. El resultado final de la instalación no está confirmado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paquet a été remis à iOS. Le résultat final de l’installation n’est pas confirmé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Paket wurde an iOS übergeben. Das endgültige Installationsergebnis ist nicht bestätigt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パッケージをiOSに引き渡しました。最終的なインストール結果は確認されていません。"
+          }
         }
       }
     },
@@ -1567,6 +4903,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已用完自动下载重试次数或已超时。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se agotaron los reintentos automáticos de descarga."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tentatives automatiques de téléchargement sont épuisées."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die automatischen Download-Wiederholungen sind beendet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードの自動再試行は終了しました。"
           }
         }
       }
@@ -1578,6 +4938,30 @@
             "state": "translated",
             "value": "尚无匹配的系统传输重新连接。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha restablecido ninguna transferencia del sistema que coincida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun transfert système correspondant n’a été reconnecté."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine passende Systemübertragung wurde wieder verbunden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致するシステム転送の再接続は確認できませんでした。"
+          }
         }
       }
     },
@@ -1587,6 +4971,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "下载服务器拒绝了此请求。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor de descargas rechazó la solicitud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur de téléchargement a refusé la demande."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download-Server hat die Anfrage abgelehnt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードサーバが要求を拒否しました。"
           }
         }
       }
@@ -1598,6 +5006,30 @@
             "state": "translated",
             "value": "请检查网络并重新选择原始来源。任务历史不会保存源地址。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba el acceso a la red y vuelve a seleccionar el origen original. No se ha guardado ninguna dirección de origen en el historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l’accès au réseau et resélectionnez la source d’origine. Aucune adresse source n’a été conservée dans l’historique des tâches."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe den Netzwerkzugriff und wähle die ursprüngliche Quelle erneut aus. Im Aufgabenverlauf wurde keine Quelladresse gespeichert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ネットワーク接続を確認し、元の配信元を選び直してください。タスク履歴には配信元アドレスは保存されていません。"
+          }
         }
       }
     },
@@ -1607,6 +5039,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已用下载重试次数"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentos de descarga utilizados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentatives de téléchargement utilisées"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzte Download-Wiederholungen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用済みのダウンロード再試行回数"
           }
         }
       }
@@ -1618,6 +5074,30 @@
             "state": "translated",
             "value": "下次传输最早时间"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima transferencia, como mínimo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain transfert au plus tôt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Übertragung frühestens"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次回転送の最短開始時刻"
+          }
         }
       }
     },
@@ -1627,6 +5107,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "系统可能继续等待网络连接。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sistema puede esperar más tiempo para obtener conexión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le système peut attendre la connexion plus longtemps."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das System wartet gegebenenfalls länger auf eine Verbindung."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムが接続をさらに長く待機する場合があります。"
           }
         }
       }
@@ -1639,6 +5143,30 @@
             "state": "translated",
             "value": "已审核的签名身份或描述文件已变更，或目前不可用。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La identidad de firma o el perfil revisados han cambiado o no están disponibles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité de signature ou le profil examinés ont changé ou sont indisponibles."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die geprüfte Signieridentität oder das Profil hat sich geändert oder ist nicht verfügbar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認済みの署名用IDまたはプロファイルが変更されたか、利用できなくなりました。"
+          }
         }
       }
     },
@@ -1649,6 +5177,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "请使用当前身份和描述文件重新打开签名审核。本次未保存新的已签名版本。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a abrir la revisión de firma con la identidad y el perfil de aprovisionamiento actuales. No se ha guardado ninguna versión firmada nueva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrez l’examen de la signature avec l’identité et le profil d’approvisionnement actuels. Aucune nouvelle version signée n’a été enregistrée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne die Signaturprüfung mit der aktuellen Identität und dem aktuellen Bereitstellungsprofil erneut. Es wurde keine neue signierte Version gespeichert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のIDとプロビジョニングプロファイルで署名内容を確認し直してください。新しい署名済みバージョンは保存されていません。"
           }
         }
       }
@@ -1661,6 +5213,30 @@
             "state": "translated",
             "value": "操作系统"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema operativo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système d’exploitation"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betriebssystem"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オペレーティングシステム"
+          }
         }
       }
     },
@@ -1670,6 +5246,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "剩余自动重试次数"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentos automáticos restantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelles tentatives automatiques restantes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbleibende automatische Versuche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残りの自動再試行回数"
           }
         }
       }
@@ -1681,6 +5281,30 @@
             "state": "translated",
             "value": "归档入库计数"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de publicación del archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informations sur la publication de l’archive"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angaben zur Archivbereitstellung"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アーカイブ確定時の情報"
+          }
         }
       }
     },
@@ -1690,6 +5314,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "本次实际新解包字节"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytes recién descomprimidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Octets nouvellement décompressés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu entpackte Bytes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新たに展開したバイト数"
           }
         }
       }
@@ -1701,6 +5349,30 @@
             "state": "translated",
             "value": "经完整核验复用的字节"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytes reutilizados y verificados íntegramente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Octets réutilisés intégralement vérifiés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständig geprüfte, wiederverwendete Bytes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全に検証して再利用したバイト数"
+          }
         }
       }
     },
@@ -1710,6 +5382,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "完整恢复的成员数"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entradas completas restauradas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrées complètes restaurées"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständig wiederhergestellte Einträge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元した完全なエントリ数"
           }
         }
       }
@@ -1722,6 +5418,30 @@
             "state": "translated",
             "value": "继续导入已接收的文件"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar la importación recibida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre l’importation du fichier reçu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import der empfangenen Datei fortsetzen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受信済みファイルの読み込みを再開"
+          }
         }
       }
     },
@@ -1732,6 +5452,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已接收。正在等待系统分配处理时间或重新打开 Feather。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibido. A la espera de tiempo de procesamiento del sistema o de que se abra Feather."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier reçu. En attente de temps système ou de l’ouverture de Feather."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfangen. Warten auf Systemzeit oder das Öffnen von Feather."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受信済みです。システムの処理時間の割り当て、またはFeatherが開かれるのを待っています。"
           }
         }
       }
@@ -1744,6 +5488,30 @@
             "state": "translated",
             "value": "系统负责网络传输，导入由 Feather 处理。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sistema gestiona la transferencia por red, no la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le système gère le transfert réseau, pas l’importation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das System verwaltet die Netzwerkübertragung, nicht den Import."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムが管理するのはネットワーク転送で、読み込み処理ではありません。"
+          }
         }
       }
     },
@@ -1754,6 +5522,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已申请持续处理，尚未获准。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha solicitado continuar el procesamiento; aún no se ha concedido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poursuite du traitement demandée, pas encore accordée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortgesetzte Verarbeitung angefragt, noch nicht genehmigt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理の継続を要求しましたが、まだ許可されていません。"
           }
         }
       }
@@ -1766,6 +5558,30 @@
             "state": "translated",
             "value": "已获准持续处理，系统仍可将其停止。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha concedido la continuación del procesamiento. El sistema puede detener esta tarea."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poursuite du traitement accordée. Le système peut interrompre le travail."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortgesetzte Verarbeitung genehmigt. Das System kann die Arbeit anhalten."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "処理の継続が許可されました。システムがこの作業を停止することがあります。"
+          }
         }
       }
     },
@@ -1776,6 +5592,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在系统分配的时间内导入已接收的文件。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se está usando el tiempo asignado por el sistema para importar el archivo recibido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps accordé par le système est utilisé pour importer le fichier reçu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die empfangene Datei wird in der vom System zugeteilten Zeit importiert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムが割り当てた実行時間で受信済みファイルを読み込んでいます。"
           }
         }
       }
@@ -1788,6 +5628,30 @@
             "state": "translated",
             "value": "仅可使用有限的后台时间。"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo queda un tiempo limitado de ejecución en segundo plano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps d’exécution en arrière-plan est limité."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es steht nur begrenzte Hintergrundzeit zur Verfügung."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用できるバックグラウンド実行時間は限られています。"
+          }
         }
       }
     },
@@ -1798,6 +5662,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "由应用处理，未确认后台执行时间。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La aplicación está procesando. No hay tiempo de ejecución en segundo plano confirmado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traitement par l’app. Aucun temps d’arrière-plan n’est confirmé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verarbeitung durch die App. Es wurde keine Hintergrundzeit bestätigt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリで処理中です。バックグラウンド実行時間は確約されていません。"
           }
         }
       }
