@@ -28,7 +28,7 @@ struct Multi {
 };
 static void *same_process(void *arg) {
     struct Multi *m = arg;
-    m->result = FARExtractIPAWithOptions(m->source,m->dest,0,0,2,&m->stats,observe,&m->probe);
+    m->result = FARExtractIPAWithOptions(m->source,m->dest,0,0,FAR_MAX_WORKERS,&m->stats,observe,&m->probe);
     return NULL;
 }
 static int concurrent(int argc, char **argv) {
@@ -44,7 +44,7 @@ static int concurrent(int argc, char **argv) {
     }
     for (unsigned i=0;i<launched;i++) {
         pthread_join(threads[i],NULL);
-        if (jobs[i].probe.bad || jobs[i].stats.workerCount>2) return 1;
+        if (jobs[i].probe.bad || jobs[i].stats.workerCount>FAR_MAX_WORKERS) return 1;
         if (i==2 && jobs[i].result==FAR_CANCELLED) ++cancelled;
         if (i!=2 && jobs[i].result==FAR_OK && jobs[i].probe.done==jobs[i].probe.total) ++complete;
     }

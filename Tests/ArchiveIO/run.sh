@@ -24,6 +24,12 @@ done
 cc -std=gnu11 -O2 -I"$root/Feather/Utilities/ArchiveIO" \
   "$root/Tests/ArchiveIO/runner.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/runner"
 cc -std=gnu11 -Wall -Wextra -Werror -O2 -I"$root/Feather/Utilities/ArchiveIO" \
+  "$root/Tests/ArchiveIO/gate.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/gate"
+"$work/gate"
+cc -std=gnu11 -Wall -Wextra -Werror -O2 -I"$root/Feather/Utilities/ArchiveIO" \
+  "$root/Tests/ArchiveIO/runner.c" "$root/Tests/ArchiveIO/partial_launch.c" \
+  "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/limited-runner"
+cc -std=gnu11 -Wall -Wextra -Werror -O2 -I"$root/Feather/Utilities/ArchiveIO" \
   "$root/Tests/Memory/roundtrip.c" "$work/feather.o" "$work/ioapi.o" "$work/unzip.o" "$work/zip.o" -pthread -lz -o "$work/roundtrip"
 mkdir "$work/roundtrip-files"
 "$work/roundtrip" "$work/roundtrip-files"

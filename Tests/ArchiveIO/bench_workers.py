@@ -47,15 +47,17 @@ with tempfile.TemporaryDirectory(dir=scratch) as t:
                     env={**os.environ,"FEATHER_TEST_WORKERS":str(width)})
                 wall=time.monotonic()-tic; r=json.loads(raw)
                 assert r["progress_valid"] and r["result"]==0 and r["done"]==r["total"]==profile["logical_bytes"]
-                assert r["workers"]==width and sum(r["worker_bytes"])==r["done"] and all(r["worker_bytes"])
+                actual = min(width,4) if sum(n>=256<<10 for n in sizes)*4<len(expected) else width
+                assert r["workers"]==actual and sum(r["worker_bytes"])==r["done"] and all(r["worker_bytes"])
                 space=verify(target,expected);shutil.rmtree(target)
-                profile["repeat"].append({"width":width, "wall_s":round(wall,6), "cpu_s":r["cpu_seconds"],
+                profile["repeat"].append({"requested":width, "width":actual, "wall_s":round(wall,6), "cpu_s":r["cpu_seconds"],
                     "rss_image_kib":r["image_peak_kib"], "output_allocated_bytes":space, "worker_bytes":r["worker_bytes"]})
         assert sha(ipa)==source_hash
         for width in widths:
-            samples=[s for s in profile["repeat"] if s["width"]==width]
+            samples=[s for s in profile["repeat"] if s["requested"]==width]
             row={k:round(statistics.median(s[k] for s in samples),6) for k in
                  ("wall_s","cpu_s","rss_image_kib","output_allocated_bytes")}
+            row["actual_workers"]=samples[0]["width"]
             row["logical_mib_s"]=round(profile["logical_bytes"]/(1<<20)/row["wall_s"],2)
             profile["median"][width]=row
         out["profiles"][name]=profile

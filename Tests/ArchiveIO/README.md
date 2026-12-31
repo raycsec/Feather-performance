@@ -13,24 +13,77 @@ failure is discarded by the owning job's private-staging cleanup.
 The C reader and writer use the existing locked MiniZip/zlib implementation
 and its ZIP64 interfaces. No custom deflate, key handling or third-party
 binary is introduced. Central-directory sizes/offsets, byte budgets and
-progress counters are checked at 64-bit width. Workers use 256 KiB output
+progress counters are checked at 64-bit width. Workers use 64 or 256 KiB output
 buffers. Large all-zero regular-file blocks can become sparse holes with
 their logical content/size unchanged. No arbitrary shell or external file
 reference from the archive is executed.
 
-For imports of at least 16 MiB with at least 4 MiB of independent member data
-on *each* side, two independently opened ZIP handles decode disjoint members
-on separate CPU threads. A single DEFLATE stream cannot be split this way.
-The process shares two native codec slots across imports and exports. Jobs
-can cancel while waiting. Small/single-heavy-member inputs stay serial; on
-Apple platforms low-power mode, serious/critical thermals or a single active
-CPU also select one lane at operation start. Each reader walks the central
-directory in source order and chooses a deterministic byte-balanced lane,
-rather than retaining a large pointer table. This trades a second metadata
-pass for bounded RAM. Export is serial per ZIP (independent exports can run
-together within the cap). System zlib, CRC, filesystem I/O and hardware-
-assisted paths provided by the OS are used **as available**; no GPU codec or
-measured iPhone hardware acceleration is claimed.
+The normal simple-IPA import streams to the transactional snapshot sink; it
+does not run this staging extractor. On a supported staging/fallback import,
+the pinned-fd reader preflights once, retaining at most 2,048 ZIP64 offsets
+(32 KiB, no names). Each lane claims disjoint central-directory ranges in
+source order using its own MiniZip handle, descriptor and buffered pread
+cursor. No lane rereads the whole central directory just to skip its peers’
+members. A DEFLATE member is still decoded by **one** lane. Checkpoint memory,
+additional buffer/FD or thread allocation failure can reduce the width before
+assigning that work; no retry or serial downgrade hides CRC or parser failure.
+
+At admission, width depends on [process headroom, available cores, low power,
+thermal state and warnings](../../Docs/Memory.md); it is not chosen by device
+name. At least 16 MiB of logical payload and 4 MiB outside the single largest
+member per additional lane are needed. Fewer than six substantial members
+(>=256 KiB), or fewer than one quarter substantial, caps width at four.
+Less than 64 MiB spare *after* reserving estimated payload and the app limit
+forces serial operation. Space is rechecked before the first write and during
+transfer. Fresh inputs may still encounter ENOSPC. No single-member inflation
+is divided into arbitrary byte ranges.
+
+Staging extraction, ordinary process-local ZIP writing, and the app’s snapshot
+IPA writer acquire the same FIFO codec budget; callers can cancel while
+waiting. Never more than six codec slots; smaller active limits take precedence.
+An extracting lane can yield its slot after its current range for a queueing
+peer. Staging re-samples OS pressure during transfer; any reduction is sticky
+for that operation. Extra lanes finish the range they already own before
+retiring. Snapshot encoding takes its ceiling at admission; it does not promise
+instantaneous preemption on pressure. Standalone C benchmark callers supplying
+a snapshot width directly are responsible for admission. Job/signer/CAS gates
+remain separate; six slots is not a global thread-count or CPU utilization bound.
+
+### Phase 2 width evidence
+
+[Calibration runs](phase2-width-calibration.json) at explicit 1/2/4/6 lanes on
+Linux x86_64/ext4, nine schedulable CPUs, warm overlapping filesystem caches;
+48 freshly launched native processes, four rotated rounds of each fixture and
+width. Source and all output files were SHA-256 checked outside the timer.
+Times are medians in seconds; **not A19 Pro, Apple-device, or cold-storage
+results**. Six lanes lost to four on the small and mixed metadata-heavy inputs,
+while more than two helped on some balanced inputs. This motivated the
+substantial-member gate; it is not a promise that adding workers always helps.
+
+| Calibration shape | 1 lane | 2 lanes | 4 lanes | 6 lanes |
+| --- | ---: | ---: | ---: | ---: |
+| 3,073 files, ~48 MiB | .186 | .127 | .070 | .089 |
+| 9 files, ~96 MiB | .088 | .045 | .053 | .043 |
+| 385 files, ~106 MiB | .126 | .075 | .051 | .054 |
+
+[Final-policy runs](phase2-effective-widths.json) report requested **and
+admitted** widths, per-run wall, CPU, process-image peak RSS, worker bytes,
+throughput and allocated output blocks. E.g. asking for six on the small/mixed
+layouts now admits four, not six. Space is the physically allocated final
+staging tree (including directories); it is not device write traffic or a
+claim about signing/export footprint. The input is never copied by this
+extractor. To reproduce on a writable filesystem with the locked MiniZip:
+
+```sh
+MINIZIP_DIR=/path/to/Zip/Zip/minizip FEATHER_EXTRACTOR_OUT=/tmp/feather-reader Tests/ArchiveIO/run.sh
+python3 Tests/ArchiveIO/bench_workers.py /tmp/feather-reader /path/to/scratch > widths.json
+```
+
+Default ArchiveIO tests also exercise FIFO order, queued cancellation and
+slot recovery, partial thread-start failures, live pressure reduction, four-
+lane CRC/cancel failures and simulated disk pressure after admission and
+during writes. Extraction may leave a partial **private** job workspace on
+failure; only its owner cleans it up. It never publishes the staging tree.
 
 ### Boundaries
 

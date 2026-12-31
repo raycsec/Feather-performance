@@ -146,7 +146,7 @@ print(json.dumps({'fixture':'mixed-synthetic-members','member_count':n+1,'zip_by
                   'platform':platform.system()+' '+platform.machine(),'serial':samples[1],'parallel':samples[2],
                   'median_wall_ratio_serial_over_parallel':round(statistics.median(s['wall_seconds'] for s in samples[1])/statistics.median(s['wall_seconds'] for s in samples[2]),3)},sort_keys=True))
 
-# Four concurrent API callers in one process share the two-slot native gate.
+# Four concurrent API callers in one process share the bounded native gate.
 # Three finish with verified data; one cancels without poisoning the others.
 if os.getenv('FEATHER_BENCHMARK')!='1':
     outputs=[within('multi-'+str(i)) for i in range(4)]
@@ -156,3 +156,48 @@ if os.getenv('FEATHER_BENCHMARK')!='1':
         if i!=2:
             for name,h in exp.items(): assert digest(d/name)==h
     print('PASS: four same-process import callers, three complete and one cancelled')
+
+# Actual pinned-fd native path: partial optional thread creation must never
+# lose a claimed range or restart past an integrity error. 18 x ~1 MiB is
+# enough independent work for up to five lanes under the 4 MiB/lane policy.
+limited = work/'limited-runner'
+for fail in (0,1):
+    dest=within(f'fallback-{fail}')
+    record=json.loads(subprocess.check_output([limited,'extract-pinned',mixed,dest],text=True,
+        env={**os.environ,'FEATHER_FAIL_CREATE':str(fail),'FEATHER_TEST_WORKERS':'4'}))
+    assert record['workers']==1+fail and record['progress_valid'] and record['done']==record['total']
+    for name,h in exp.items(): assert digest(dest/name)==h
+dest=within('live-pressure')
+record=run('extract-pinned',mixed,dest,env={'FEATHER_TEST_WORKERS':'4','FEATHER_TEST_DROP_BUDGET':'1'})
+assert record['ceiling_samples']>=2 and sum(record['worker_bytes'])==record['done']
+# A worker already holding a range can finish exactly that range before retiring.
+assert sum(record['worker_bytes'][1:]) <= (record['workers']-1)*(1<<20)
+for name,h in exp.items(): assert digest(dest/name)==h
+cancel=run('extract-pinned',mixed,within('four-cancel'),expected=8,
+           env={'FEATHER_TEST_WORKERS':'4','FEATHER_CANCEL_AFTER_BYTES':'3000000'})
+assert cancel['workers']==4 and 0<cancel['done']<cancel['total']
+
+# A four-lane stored payload with one corrupted byte: CRC remains required;
+# only disposable private staging is touched. Source never renamed/deleted.
+bad=work/'four-crc.ipa'
+with zipfile.ZipFile(bad,'w',compression=zipfile.ZIP_STORED) as z:
+    z.writestr(root+'Info.plist',info)
+    for i in range(8): z.writestr(root+str(i),bytes([i])* (3<<20))
+with zipfile.ZipFile(bad) as z, bad.open('r+b') as f:
+    item=z.getinfo(root+'4'); f.seek(item.header_offset)
+    header=f.read(30);nameLen,extraLen=struct.unpack_from('<HH',header,26)
+    f.seek(item.header_offset+30+nameLen+extraLen+500);f.write(b'x')
+before=digest(bad)
+assert run('extract-pinned',bad,within('four-crc'),expected=7,env={'FEATHER_TEST_WORKERS':'4'})['workers']==4
+assert digest(bad)==before
+print('PASS: pinned active pressure drop, fallback after 0/1 extra thread, four-lane cancellation and CRC refusal')
+
+for after,expected in [(1,13),(3,5)]:  # lost while queued; lost during transfer
+    dest=within(f'low-space-{after}')
+    failed=subprocess.run([limited,'extract-pinned',mixed,dest],capture_output=True,text=True,
+        env={**os.environ,'FEATHER_TEST_WORKERS':'4','FEATHER_FAIL_SPACE_AFTER':str(after),
+             'FEATHER_TEST_RESERVE_BYTES':'1'})
+    r=json.loads(failed.stdout);assert failed.returncode==1 and r['result']==expected
+    if after==1: assert not list(dest.iterdir())
+    else: assert r['workers']==4 and r['done']>0
+print('PASS: reserve recheck after admission and active four-lane disk refusal')

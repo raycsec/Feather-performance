@@ -366,9 +366,8 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
     unz_global_info64 global;
     if (unzGetGlobalInfo64(zip,&global) != UNZ_OK || !global.number_entry || global.number_disk_with_CD) goto cleanup;
     if (global.number_entry > FAR_ENTRIES) {result=FAR_LIMIT;goto cleanup;}
-    uint64_t total=0, entries=0, diskEstimate=0, largest=0, members=0;
+    uint64_t total=0, entries=0, diskEstimate=0, largest=0, members=0, substantial=0;
     unsigned cap=maxWorkers?clamp_workers(maxWorkers):2;
-    if (chunkBytes==(64u<<10)) cap=1;
     pool.count=global.number_entry; pool.ceiling=ceiling;
     if (cap>1) {
         pool.stride=(unsigned)((pool.count+FAR_RANGE_MAX-1)/FAR_RANGE_MAX);
@@ -403,6 +402,7 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
         if (maxBytes && total>maxBytes) {result=FAR_LIMIT;goto cleanup;}
         if (largest<m.uncompressed_size) largest=m.uncompressed_size;
         if (kind!=S_IFDIR) ++members;
+        if (m.uncompressed_size>=(256u<<10)) ++substantial;
     }
     if (rc!=UNZ_END_OF_LIST_OF_FILE || entries!=global.number_entry) {result=FAR_INVALID_ARCHIVE;goto cleanup;}
     result=finish_layout(&layout);if(result!=FAR_OK)goto cleanup;
@@ -419,12 +419,23 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
         uint64_t independent=total-largest;
         uint64_t useful=1+independent/(4u<<20);
         desired=useful<cap?(unsigned)useful:cap;
+        // Metadata-heavy workloads paid extra CPU at six lanes in the
+        // calibration. Reserve that tier for substantial independent work.
+        if (desired>4 && (substantial<6 || substantial*4<members)) desired=4;
         if (desired>members) desired=(unsigned)members;
         if (!desired) desired=1;
     }
     if (extra<(64u<<20)) cap=1;
     unsigned granted=acquire_workers(&pool.lease,desired,cap,ceiling,progress,context,total);
     if (!granted) {result=FAR_CANCELLED;goto cleanup;}
+    // A FIFO wait is not a space reservation. Revalidate before touching the
+    // workspace (other providers/jobs can still consume blocks during writes).
+    if (!remaining_space(root,&freeBytes)) result=FAR_IO;
+    else if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) result=FAR_PREFLIGHT_SPACE;
+    if (result!=FAR_OK) {release_workers(&pool.lease,granted);goto cleanup;}
+    if (granted>1 && freeBytes-reserveBytes-diskEstimate<(64u<<20)) {
+        reduce_ceiling(&pool.lease,1);release_workers(&pool.lease,granted-1);granted=1;
+    }
     if (granted==1) { free(pool.positions); pool.positions=NULL; pool.ranges=1; }
     struct FARLane lanes[FAR_MAX_WORKERS]={{&pool,zip,0,-1,NULL}};
     pthread_t threads[FAR_MAX_WORKERS-1];

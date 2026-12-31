@@ -35,7 +35,14 @@ authoritative. If signing fails, correct the provisioning, not the signatures.
 public per-process available memory. It does not infer memory from a plist.
 Unknown or less than 512 MiB of headroom, fewer than two active cores, Low Power
 Mode, non-nominal thermal state or a memory warning within the previous 120 s:
-one lane, 64 KiB stream buffer. Otherwise: at most two lanes at 256 KiB each.
+one lane, 64 KiB stream buffer. Otherwise, keep 256 KiB archive stream buffers.
+Ordinary single-stream hashing, direct capture and explicit serial encoding are
+not split. For staging extraction / adaptive snapshot encoding the codec ceiling
+is 2; with at least 6 active cores and 1 GiB process headroom it is 4; with at
+least 8 cores and 2 GiB it is 6. These are conservative policy thresholds, **not**
+hardware model detection or guaranteed grants. A process-wide FIFO lease,
+archive shape and storage checks can reduce actual staging lanes; see the
+[calibration, tests and limitations](../Tests/ArchiveIO/README.md#phase-2-width-evidence).
 These are buffer/parallelism ceilings, not total RSS targets. No single DEFLATE
 stream is split; no full-file memory mapping or assumption of VA-as-RAM.
 
