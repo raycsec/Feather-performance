@@ -6,7 +6,8 @@ import NimbleViews
 /// Separate single-selection route; the multi-archive picker and its generic data
 /// sniffing never gain directory authority. Nothing starts on sheet presentation.
 struct ExternalAppFolderView: View {
-    var initialURL: URL? = nil
+    let initialURL: URL?
+    init(initialURL: URL? = nil) { self.initialURL = initialURL }
     @State private var consumedInitial = false
     @Environment(\.dismiss) private var dismiss
     @FetchRequest(entity:CertificatePair.entity(),sortDescriptors:[NSSortDescriptor(keyPath:\CertificatePair.date,ascending:false)])
