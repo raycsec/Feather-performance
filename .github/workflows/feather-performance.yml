@@ -96,6 +96,11 @@ jobs:
           bash Tests/SnapshotIPA/run.sh
           bash Tests/ArchiveIdentity/run.sh
           bash Tests/ArchiveDirect/run.sh
+          bash Tests/ExternalAppTree/run.sh
+          python3 -B Tests/ExternalAppWords/test_catalog.py
+          python3 -B Tests/ExternalAppPicker/test_program.py
+          (cd Tests/P3DirectoryReview && python3 -B -m unittest -v)
+          (cd Tests/Snapshots && python3 -B -m unittest -v test_external_app_capture)
           bash Tests/ExternalDocuments/run.sh
       - name: Production archive reader including sparse multi-GiB ZIP64
         timeout-minutes: 8
@@ -163,7 +168,13 @@ jobs:
           bash Tests/ArchiveIO/run.sh
           bash Tests/ArchiveIdentity/run.sh
           bash Tests/ArchiveDirect/run.sh
+          bash Tests/ExternalAppTree/run.sh
+          python3 -B Tests/ExternalAppWords/test_catalog.py
+          python3 -B Tests/ExternalAppPicker/test_program.py
+          (cd Tests/P3DirectoryReview && python3 -B -m unittest -v)
+          (cd Tests/Snapshots && python3 -B -m unittest -v test_external_app_capture)
           bash Tests/SnapshotIPA/run.sh
+          bash Tests/ExternalAppPicker/test_macos.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
       - name: Verify independent ad-hoc test copy AND genuine unsigned device archive
         shell: bash

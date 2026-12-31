@@ -41,3 +41,5 @@ MINIZIP_DIR=/path/to/Zip/minizip python3 -B Tests/DirectoryMetrics/measure.py
 3. 对仅一次已签/自有重签路径分别测不同卷、有/无完整复制授权，记录实际 cloned/copy counters、Mach-O 与资源改动、成品尺寸、清理和设备安装接受/拒绝；单独确认应用启动、功能完整性。复核活动、0.1% 字节阶段、16 语种与辅助功能。无真机不宣称这些通过。
 
 Apple 的 [Files 目录授权/书签说明](https://developer.apple.com/documentation/uikit/providing-access-to-directories) 与 [applicationBundle 类型](https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/applicationbundle) 是系统接口依据，不等于本候选的真机验证。
+
+本次新增需求编号另见[独立 P3 矩阵](REQUIREMENTS-P3.zh-CN.md)，不修改已冻结的历史基线。

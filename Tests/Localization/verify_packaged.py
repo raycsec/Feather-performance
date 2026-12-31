@@ -28,6 +28,7 @@ def scan_compiled(z,scope):
                 tail=part[-overlap:]
 def verify(product,r=ROOT):
     tables={Path(rel).stem:json.loads((r/rel).read_text())['strings'] for rel in CATALOGS}
+    tables['ExternalApp']=json.loads((r/'Feather/Resources/ExternalApp.xcstrings').read_text())['strings']
     full=json.loads((r/'Feather/Resources/Localizable.xcstrings').read_text())['strings']
     tables['Localizable']={k:full[k] for k in json.loads((r/'Tests/Localization/main-feature-keys.json').read_text())}
     count=0
