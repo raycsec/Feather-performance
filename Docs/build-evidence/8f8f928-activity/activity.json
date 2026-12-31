@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "active-or-stale-only-liveness-policy",
+    "observed-request-25-of-200",
+    "one-custom-activity-two-jobs",
+    "phase-without-fabricated-fraction",
+    "same-activity-switched-to-unknown-total",
+    "os-ended-with-interrupted-snapshot"
+  ],
+  "lastStage": "end",
+  "mode": "instrumented-release-simulator",
+  "realBackgroundGrantObserved": false,
+  "result": "passed",
+  "visualLayoutObserved": false,
+  "machine": "x86_64",
+  "case": "ordinary",
+  "source": "8f8f928215dffd57a600ae167dd0e471c8f35a96",
+  "testOnly": true,
+  "physicalDevice": false,
+  "systemVisualsInspected": false
+}
