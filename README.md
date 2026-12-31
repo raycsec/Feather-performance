@@ -8,6 +8,8 @@ Feather manages iOS apps you own or are authorized to sign. This fork adds a sha
 
 ## Get the unsigned test IPA
 
+Verified P6 example: [run 52966695397, commit `8f8f928`](https://github.com/raycsec/Feather-performance/actions/runs/52966695397), **15,693,233 bytes**, [SHA-256 and bundle contents](Docs/build-evidence/8f8f928-unsigned.json). It includes the host and widget. Its [Apple fixture report](Docs/build-evidence/8f8f928-apple-signing-inputs.json) concerns identification and signing review, not device installation.
+
 1. Open **Test builds** above. Select the commit you want on `work/performance-background`; verify that the **ios** job succeeded. A source update, a portable test pass or a successful compile alone does not mean an IPA was produced.
 2. Under **Artifacts**, download **Feather-unsigned**. Extract the outer archive. In that directory run `shasum -a 256 -c Feather-unsigned.ipa.sha256`. The enclosed `Feather-unsigned.verification.json` identifies the source commit; compare it with the run.
 3. GitHub may require sign-in, and artifacts expire. For an example of what was verified, see the [P4 device run](https://github.com/raycsec/Feather-performance/actions/runs/52947638417) and [its immutable digest and bundle report](Docs/build-evidence/e5654d2-unsigned.json). An expired artifact is not a download. This file is **unsigned**, not a tap-to-install release for an ordinary iPhone. Installation still requires Apple-authorized signing, provisioning and device eligibility.

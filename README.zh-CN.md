@@ -8,6 +8,8 @@ Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点�
 
 ## 哪里下载未签名 IPA？
 
+已核验的 P6：[第 52966695397 次构建，提交 `8f8f928`](https://github.com/raycsec/Feather-performance/actions/runs/52966695397)，**15,693,233 字节**，[SHA-256 与包体记录](Docs/build-evidence/8f8f928-unsigned.json)。主 App 与 Widget 完整保留。[Apple 对照报告](Docs/build-evidence/8f8f928-apple-signing-inputs.json)证明输入识别和签前判断，不证明实际设备已签名或安装。
+
 1. 打开上面的**下载测试构建**，选择 `work/performance-background` 分支和所需提交。确认 **ios** 作业成功。只有源码更新、Linux 测试通过或设备编译成功，都不等于已出包。
 2. 在该次运行的 **Artifacts** 区下载 **Feather-unsigned**，解开外层归档。在解出的目录执行 `shasum -a 256 -c Feather-unsigned.ipa.sha256`，并对照 `Feather-unsigned.verification.json` 内的提交与本次运行一致。
 3. 下载可能需要登录 GitHub，制品有保留期限。可参考 [P4 实际设备构建记录](https://github.com/raycsec/Feather-performance/actions/runs/52947638417)及[对应摘要和包体检查](Docs/build-evidence/e5654d2-unsigned.json)。记录仍在不代表过期制品仍能下载。这是**未签名**测试包，不能在普通 iPhone 上点开即装；安装仍取决于有效签名、描述文件和设备资格。
