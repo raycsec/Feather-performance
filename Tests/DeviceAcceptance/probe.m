@@ -27,8 +27,9 @@
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0),^{
         NSURL *m=[bundle URLByAppendingPathComponent:@"FixtureManifest.json"];
         NSData *json=[NSData dataWithContentsOfURL:m];NSDictionary *dict=json?[NSJSONSerialization JSONObjectWithData:json options:0 error:nil]:nil;
-        NSArray *files=[dict isKindOfClass:NSDictionary.class]?dict[@"resources"]:nil;
-        BOOL ok=[files isKindOfClass:NSArray.class] && files.count>0 && files.count<=512;
+        id listed=[dict isKindOfClass:NSDictionary.class]?dict[@"resources"]:nil;
+        NSArray *files=[listed isKindOfClass:NSArray.class]?listed:@[];
+        BOOL ok=files.count>0 && files.count<=512;
         uint64_t total=0;NSUInteger index=0;
         for(id raw in files) { @autoreleasepool {
             if(!ok||![raw isKindOfClass:NSDictionary.class]){ok=NO;break;}
