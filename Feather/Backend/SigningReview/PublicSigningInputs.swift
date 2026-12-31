@@ -124,12 +124,18 @@ enum PublicSigningInputs {
     /// and paired private key/leaf with the same parser used for signing review.
     /// Expiration, authorization and all final-policy conditions are still
     /// independently checked when an actual signing attempt is reviewed.
-    @discardableResult static func validateImport(_ profile:URL,key:URL,password:String)throws -> [String:Any] {
+    @discardableResult static func validateImport(_ profile:URL,key:URL,password:String,privateRegistration:Bool = false)throws -> [String:Any] {
         let inputs=inspect(profile,key:key,credential:.available(password))
         if let problem=inputs.identityProblem { throw problem }
         guard let identity=inputs.identity else { throw SigningIdentityProblem.unreadableLeaf }
-        if let issue=inputs.profileProblem {throw issue}
-        guard let dict=inputs.profile,inputs.envelopeSHA256?.count==32 else { throw SigningIdentityProblem.profileUnreadable }
+        if let issue=inputs.profileProblem {
+            if privateRegistration && issue == .profileUnreadable { throw SigningIdentityProblem.profileImportRead(.privateCopy) }
+            throw issue
+        }
+        guard let dict=inputs.profile else {throw SigningIdentityProblem.profileUnreadable}
+        guard inputs.envelopeSHA256?.count==32 else {
+            throw privateRegistration ? SigningIdentityProblem.profileImportRead(.envelopeDigest) : .profileUnreadable
+        }
         guard let members=inputs.allowed else {throw SigningIdentityProblem.profileField(.certificates)}
         guard members.contains(identity.sha256) else {throw SigningIdentityProblem.certificateNotListed}
         return dict

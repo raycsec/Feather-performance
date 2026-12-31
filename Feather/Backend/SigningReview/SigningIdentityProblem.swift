@@ -23,13 +23,17 @@ enum ProvisionField:String,Sendable {
     case ppq="PPQCheck", der="DER-Encoded-Profile", debug="Entitlements.get-task-allow", keychain="Entitlements.keychain-access-groups"
 }
 
+enum ProfileImportReadStep:String,Sendable {
+    case selected = "PROFILE-SOURCE-READ", privateCopy = "PROFILE-STAGED-READ", envelopeDigest = "PROFILE-ENVELOPE-DIGEST"
+}
+
 enum SigningIdentityProblem: Error, Equatable, Sendable {
     case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
     case alreadyPresent, selectionChanged, certificateNotListed, certificateDate, profileDate
     case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
     case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, missingIntegrity, pbmac1Unavailable, incompleteIdentity, unreadableLeaf
 
-    case profileCMS, profilePlist, profileField(ProvisionField)
+    case profileCMS, profilePlist, profileField(ProvisionField), profileImportRead(ProfileImportReadStep)
     case unsupportedProtection(P12FailureStage,[P12HeaderLabel])
 
     var explanation: String {
@@ -45,6 +49,7 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
         case .keychainDenied: return "Keychain access was denied. Check the app’s signing identity and access permissions."
         case .savedCredentialUnreadable, .keychainUnavailable: return "The saved credential could not be read. Check the selected entry again."
         case .legacyConflict: return "The saved and legacy credentials disagree. Neither was replaced."
+        case .profileImportRead: return "Feather could not finish reading or verifying this provisioning profile. Select the downloaded file again."
         case .profileCMS: return "The selected file is not a complete CMS provisioning profile."
         case .profilePlist: return "The provisioning profile’s signed contents are not a readable property-list dictionary."
         case .profileField: return "A required provisioning profile field is missing or has an unsupported value."
@@ -69,6 +74,7 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
     }
     var safeDetail: String? {
         switch self {
+        case let .profileImportRead(step): return step.rawValue
         case let .profileField(field): return field.rawValue
         case let .unsupportedProtection(_,labels) where !labels.isEmpty:
             return NSLocalizedString("Declared protection",tableName:"SigningReview",comment:"") + ": " + labels.map(\.rawValue).joined(separator:", ")

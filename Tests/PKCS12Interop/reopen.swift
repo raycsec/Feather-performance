@@ -92,6 +92,15 @@ import Foundation
         // This object deliberately contains no identity and no legitimate MAC.
         let unknown=PublicSigningInputs.inspect(profile,key:root.appendingPathComponent("unknown-scheme.p12"),password:password)
         precondition(!unknown.summary().permitsConfirmation && ReviewedSigningMaterial(unknown)==nil && unknown.identityProblem == .unsupportedProtection(.integrityUnavailable,[]))
+        do {
+            _=try PublicSigningInputs.validateImport(root.appendingPathComponent("no-such-input.cms"),
+                key:root.appendingPathComponent("modern.p12"),password:password,privateRegistration:true)
+            preconditionFailure("missing private profile was accepted")
+        } catch let issue as SigningIdentityProblem {
+            precondition(issue == .profileImportRead(.privateCopy))
+            precondition(issue.safeDetail == "PROFILE-STAGED-READ")
+            precondition(SigningIdentityProblem.profileImportRead(.selected).safeDetail == "PROFILE-SOURCE-READ")
+        }
         print("PASS original durable bytes and profile, exact leaf, restored normal review, mismatched profile and authenticated refusals")
     }
     static func rejected(_ profile:URL,_ key:URL,_ pwd:String,_ reason:SigningIdentityProblem)throws {

@@ -35,6 +35,6 @@ extension CertificateReader {
         let identity=privateDirectory.appendingPathComponent("identity.p12")
         // Reuse the very same snapshot that supplied the checked member and envelope
         // digest. No race or second stricter decoder between admission and registration.
-        return try Certificate(profile:PublicSigningInputs.validateImport(profile,key:identity,password:password))
+        return try Certificate(profile:PublicSigningInputs.validateImport(profile,key:identity,password:password,privateRegistration:true))
     }
 }
