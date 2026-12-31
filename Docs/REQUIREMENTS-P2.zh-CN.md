@@ -17,7 +17,7 @@
 | R12 分类与释放量 | 已验证（分类/统计函数）。`StorageFootprint.swift` 和 `Tests/SpaceSurvey`；按对象类型/归属与租约，不重复数同一 inode。 | APFS 实际可释放不等于数字估算。 |
 | R13 多线程多任务 | 已验证（原生工作分配）。`FARWorkerGate.h`、`FARDeflatePool.h` 共享 FIFO 配额，按资源/成员形态限 1–6。`Tests/ArchiveIO` 与 `Tests/Performance2` 检 1/2/4/6、失败降级/取消、顺序/完整性。 | 不等于每个阶段都六线程；pinned 直接 CAS 不用旧双线程抽取。真实 A19 Pro 尚未测。 |
 | R14 硬件/温控与背压 | 已实现未真机验收。Swift 用实时可用内存/温度/核数/电源；保留系统 SHA，`FARCRCBackend.h` 对支持的 ARMv8 指令做标准向量+同数据多次时间对照，未匹配或未胜出回退 libz。 | x86 不执行 ARM 路径；没有 GPU/ANE/NPU 或 A19 带宽提升的证据。 |
-| R15 整体提升 50% | 部分实现。[固定八对](../Tests/Performance2/README.zh-CN.md)：本地 4 路原生指纹/入库/导出/独立校验最终实时限幅入口吞吐 +65.0%、耗时 −39.4%；冷入库慢约16%，导出 RSS 增约65%，并非真实签名安装。 | 全应用 A19 Pro 指标、所有负载统一达标与“业内最好”没有实证。 |
+| R15 整体提升 50% | 部分实现。[固定八对](../Tests/Performance2/README.zh-CN.md)：本地 4 路原生指纹/入库/导出/独立校验最终实时限幅入口吞吐 +65.0%、耗时 −39.4%；冷入库慢约16%，导出 RSS 增约65%，并非真实签名安装。 | 全应用 A19 Pro 指标、所有负载统一达标与“业内最好”没有实证。[真机材料/操作单](../Tests/DeviceAcceptance/README.zh-CN.md)支持自行生成合法非稀疏 20/30 GiB fixture，不把生成能力算作已经测过。 |
 | R16 下载/传输/安装速率 | 部分实现。字节确认后的速度与 ETA；OTA 64–512 KiB 有界反馈；16 MiB 真实 loopback 同 SHA，写调用 128→36，但中位墙钟 **27.834→28.732 ms**，没有证明发送更快。独立 HTTP/1.1 并发上限可至4，单下载不盲切。`Tests/OTATransport/adaptive-loopback.json`。 | 公网下载限速、锁屏续传和最终系统 install 不能用云端归档数据推断。 |
 | R17 各阶段后台 | 部分实现。详见[逐阶段责任矩阵](BACKGROUND_EXECUTION.md)：系统下载、完整 receipt 后有限 BGProcessing、iOS 26 继续处理的实际 grant、前台恢复。 | iOS 可不给预算、收回许可、锁定数据；没有无限保活。 |
 | R18 多安装 | 部分实现。独立准备/发送允许有界并发，系统最终操作明确串行及确认；不盲目重装。 | 无多台/实机测试，不保证多个系统安装器同时提交。 |
