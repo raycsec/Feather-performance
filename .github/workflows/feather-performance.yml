@@ -162,6 +162,24 @@ jobs:
       - name: Report all independent native macOS suites (never suppress a failing check)
         if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
         run: bash Scripts/check-macos-native.sh
+      - name: Exercise and report each native signing-input, failure and profile-sealing suite
+        if: ${{ !cancelled() && steps.adapters.outcome == 'success' && steps.sdk.outcome == 'success' }}
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          export OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export PATH="$OPENSSL_PREFIX/bin:$PATH"
+          failed=0
+          for suite in SigningReview ReviewedSignerDiagnostics ReviewedProfilePackaging; do
+            if bash "Tests/$suite/run.sh"; then
+              echo "PASS native signing suite: $suite"
+            else
+              code=$?
+              echo "::error::Native signing suite $suite exited $code."
+              failed=1
+            fi
+          done
+          exit "$failed"
       - name: Archive reader plus unsigned and ad-hoc import round trips
         if: ${{ !cancelled() && steps.resolve.outcome == 'success' && steps.sdk.outcome == 'success' }}
         shell: bash
@@ -171,9 +189,6 @@ jobs:
           export MINIZIP_DIR="${dirs[0]}"
           OPENSSL_PREFIX="$(brew --prefix openssl@3)"
           export OPENSSL_PREFIX PATH="$OPENSSL_PREFIX/bin:$PATH"
-          bash Tests/SigningReview/run.sh
-          bash Tests/ReviewedSignerDiagnostics/run.sh
-          bash Tests/ReviewedProfilePackaging/run.sh
           bash Tests/ExternalDocuments/run.sh
           export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
           bash Tests/ArchiveIO/run.sh
