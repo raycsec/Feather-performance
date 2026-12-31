@@ -3,7 +3,7 @@
 import argparse, datetime, hashlib, json, os, pathlib, platform, plistlib, re, shutil, subprocess, sys, tempfile, time, uuid
 from project import APP_ID, TEST, SWIFT, KIT, project
 P=pathlib.Path
-ROOT=P(__file__).resolve().parents[2]; METHOD="testUnresolvedRecheckAndReselectionRequireFreshConsent"
+ROOT=P(__file__).resolve().parents[2]; METHOD="testUnresolvedRecheckAndReselectionRequireFreshConsent"; REPAIR="testMissingCredentialRepairRequiresValidatedInputAndExplicitNewConsent"
 RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-26-2"; DEVICE="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
 REV="623c84da314e85363236507ca38a4bde65df21c3"
 class Failure(Exception): pass
@@ -53,18 +53,23 @@ def resolve(spm,arch):
     return fw,"DYLIB" in header
 
 COUNTS={"starts":4,"completions":4,"accepted":1,"rejected":3,"lastAcceptedGeneration":4,"selected":1}
-def verify_receipts(summary,tree,counters):
-    for key,value in [("passedTests",1),("failedTests",0),("skippedTests",0)]:
+REPAIR_COUNTS={"starts":2,"completions":2,"accepted":1,"rejected":1,"lastAcceptedGeneration":2,"selected":0,"writes":1,"rejectedWrongCredential":1}
+def verify_receipts(summary,tree,counters,repair):
+    for key,value in [("passedTests",2),("failedTests",0),("skippedTests",0)]:
         need(type(summary.get(key))==int and summary[key]==value,"unexpected-test-count")
     def walk(rows):
         for node in rows:
             if node.get("nodeType")=="Test Case":yield node
             else:yield from walk(node.get("children",[]))
     allcases=list(walk(tree.get("testNodes",[])))
-    need(len(allcases)==1,"unexpected-test-cases")
-    m=allcases[0];name=m.get("nodeIdentifier") or m.get("name","")
-    need(re.search(r"(?:^|[/ .])"+METHOD+r"(?:\(\))?$",name) and str(m.get("result","")).lower()=="passed","missing-exact-passed-test")
-    need(isinstance(counters,dict) and set(counters)==set(COUNTS) and all(type(counters[k])==int and counters[k]==v for k,v in COUNTS.items()),"missing-permitted-final-attempt")
+    seen=[]
+    for m in allcases:
+        name=m.get("nodeIdentifier") or m.get("name","")
+        case=re.search(r"(?:^|[/ .])(test[A-Za-z0-9_]+)(?:\(\))?$",name)
+        need(case is not None and str(m.get("result","")).lower()=="passed","missing-exact-passed-test");seen.append(case.group(1))
+    need(sorted(seen)==sorted([METHOD,REPAIR]),"unexpected-test-cases")
+    for observed,expected in [(counters,COUNTS),(repair,REPAIR_COUNTS)]:
+        need(isinstance(observed,dict) and set(observed)==set(expected) and all(type(observed[k])==int and observed[k]==v for k,v in expected.items()),"missing-permitted-final-attempt")
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--spm",required=True,type=P);ap.add_argument("--result",required=True,type=P);a=ap.parse_args()
@@ -72,7 +77,7 @@ def main():
     if dest.exists() or dest.is_relative_to(ROOT) or not dest.parent.is_dir():raise SystemExit("Fresh result outside the checkout required")
     sha=command(["git","-C",ROOT,"rev-parse","HEAD"],"git-head",read=True)
     need(re.fullmatch(r"[0-9a-f]{40}",sha) and os.getenv("GITHUB_SHA",sha)==sha,"candidate-mismatch")
-    fields={"source":sha,"testMethod":METHOD,"schema":1,"outcome":"not-run","physicalDevice":False,"actualUserIdentityUsed":False,
+    fields={"source":sha,"testMethods":[METHOD,REPAIR],"schema":1,"outcome":"not-run","physicalDevice":False,"actualUserIdentityUsed":False,
         "installedOnPhysicalDevice":False,"authorizationOrSigningVerified":False,"scope":"Production review component, gate and metadata reader; synthetic presenter and credential-input files. Not the full Feather library, Keychain path, signer or device trust."}
     device=None;booted=False;success=False;stage="prerequisites";began=time.monotonic()
     try:
@@ -99,19 +104,24 @@ def main():
             stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(480))
             stage="simulator-ready";command(["xcrun","simctl","bootstatus",device,"-b"],stage,timeout=remaining(450))
             stage="interact-with-production-review"
-            command(xc+["test-without-building","-only-testing:"+TEST+"/RecoveryUI/"+METHOD,"-test-timeouts-enabled","YES",
-                    "-maximum-test-execution-time-allowance","180","-resultBundlePath",bundle],stage,timeout=remaining(245))
+            command(xc+["test-without-building","-only-testing:"+TEST+"/RecoveryUI","-test-timeouts-enabled","YES",
+                    "-maximum-test-execution-time-allowance","180","-resultBundlePath",bundle],stage,timeout=remaining(300))
             stage="independent-readback"
             get=lambda action:json.loads(command(["xcrun","xcresulttool","get","test-results",action,"--path",bundle],stage,read=True,timeout=remaining(30)))
             container=P(command(["xcrun","simctl","get_app_container",device,APP_ID,"data"],"fixture-container",read=True))
-            receipt=container/"Documents/recovery-evidence.json"
-            need(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size<=2048,"missing-fixture-receipt")
-            counts=json.loads(receipt.read_bytes());verify_receipts(get("summary"),get("tests"),counts)
-            fields.update(outcome="passed",fixtureJobCounts=counts,sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"SDK-version",read=True),
+            def observed(filename):
+                receipt=container/"Documents"/filename
+                need(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size<=2048,"missing-fixture-receipt")
+                return json.loads(receipt.read_bytes())
+            counts=observed("recovery-evidence.json");repair=observed("credential-evidence.json")
+            verify_receipts(get("summary"),get("tests"),counts,repair)
+            fields.update(outcome="passed",fixtureJobCounts=counts,missingCredentialCounts=repair,sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"SDK-version",read=True),
                 simulator="iPhone 17 / iOS 26.2 / "+arch,
                 observations=["missing-PKCS12-disables-confirm-not-a-device-lock","same-identity-fresh-recheck-still-missing",
                     "select-another-after-old-worker-and-sheet-ended-does-not-start-signing","repaired-file-not-retroactive",
-                    "new-report-read-real-CMS-and-leaf","only-last-explicit-confirm-accepted"]);success=True
+                    "new-report-read-real-CMS-and-leaf","only-last-explicit-confirm-accepted",
+                    "only-proven-missing-credential-offered-form","blank-without-explicit-empty-disabled","incorrect-fixture-input-rejected",
+                    "one-validated-add-to-ephemeral-memory","subsequent-review-requires-explicit-consent"]);success=True
     except Exception as e:
         fields.update(outcome="failed",stage=stage,reason=str(e) if isinstance(e,Failure) else type(e).__name__)
     finally:

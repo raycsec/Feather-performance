@@ -3,15 +3,18 @@ import project,run
 P=pathlib.Path
 class GateTests(unittest.TestCase):
     def test_reject_skips_wrong_method_wrong_counts(self):
-        summary=dict(passedTests=1,failedTests=0,skippedTests=0)
+        summary=dict(passedTests=2,failedTests=0,skippedTests=0)
         node={"nodeType":"Test Case","nodeIdentifier":"RecoveryUI/"+run.METHOD+"()","result":"Passed"}
-        tree={"testNodes":[{"children":[node]}]}
-        run.verify_receipts(summary,tree,run.COUNTS)
+        repairnode={**node,"nodeIdentifier":"RecoveryUI/"+run.REPAIR+"()"}
+        tree={"testNodes":[{"children":[node,repairnode]}]}
+        run.verify_receipts(summary,tree,run.COUNTS,run.REPAIR_COUNTS)
         for mismatch in [("accepted",2),("rejected",2),("lastAcceptedGeneration",3),("selected",False)]:
-            with self.assertRaises(run.Failure):run.verify_receipts(summary,tree,{**run.COUNTS,mismatch[0]:mismatch[1]})
-        with self.assertRaises(run.Failure):run.verify_receipts({**summary,"skippedTests":1},tree,run.COUNTS)
-        with self.assertRaises(run.Failure):run.verify_receipts(summary,{"testNodes":[node,node]},run.COUNTS)
-        with self.assertRaises(run.Failure):run.verify_receipts(summary,{"testNodes":[{**node,"nodeIdentifier":"RecoveryUI/testOther"}]},run.COUNTS)
+            with self.assertRaises(run.Failure):run.verify_receipts(summary,tree,{**run.COUNTS,mismatch[0]:mismatch[1]},run.REPAIR_COUNTS)
+        with self.assertRaises(run.Failure):run.verify_receipts({**summary,"skippedTests":1},tree,run.COUNTS,run.REPAIR_COUNTS)
+        with self.assertRaises(run.Failure):run.verify_receipts(summary,{"testNodes":[node,node ]},run.COUNTS,run.REPAIR_COUNTS)
+        with self.assertRaises(run.Failure):run.verify_receipts(summary,{"testNodes":[{**node,"nodeIdentifier":"RecoveryUI/testOther"} ]},run.COUNTS,run.REPAIR_COUNTS)
+        with self.assertRaises(run.Failure):run.verify_receipts(summary,tree,run.COUNTS,{**run.REPAIR_COUNTS,"writes":2})
+        with self.assertRaises(run.Failure):run.verify_receipts(summary,tree,run.COUNTS,{**run.REPAIR_COUNTS,"rejectedWrongCredential":0})
     def test_fixture_provenance(self):
         with tempfile.TemporaryDirectory() as d:
             out=P(d);run.fixture(out,shutil.which("openssl"))

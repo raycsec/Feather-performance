@@ -15,6 +15,9 @@ SWIFT = [
     "Feather/Backend/SigningReview/PublicSigningInputs.swift",
     "Feather/Backend/SigningReview/SigningIdentityProblem.swift",
     "Feather/Backend/SigningReview/SigningConsent.swift",
+    "Feather/Backend/SigningReview/CredentialRecovery.swift",
+    "Feather/Backend/SigningReview/SigningJobPhases.swift",
+    "Feather/Views/Signing/SigningCredentialRepairForm.swift",
     "Feather/Views/Signing/SignatureReviewView.swift",
 ]
 KIT = "SigningReviewKit/Sources/PublicSigningMetadata"

@@ -21,7 +21,14 @@ extension View { func showingJobProgress() -> some View { self } }
     @State private var lastAcceptedGeneration=0
     @State private var picking=false
     @State private var failure=false
-    private var folder:URL { FileManager.default.temporaryDirectory.appendingPathComponent("ReviewInputs",isDirectory:true) }
+    @State private var repairing=false
+    @State private var reviewAfterRepair=false
+    @State private var saved:Data?
+    @State private var commits=0
+    @State private var rejectedEntry=0
+    private var repairMode:Bool { ProcessInfo.processInfo.arguments.contains("--missing-credential-fixture") }
+
+    private var folder:URL { FileManager.default.temporaryDirectory.appendingPathComponent(repairMode ? "MissingCredentialFixture":"ReviewInputs",isDirectory:true) }
     var body:some View {
         NavigationStack {
             VStack {
@@ -42,6 +49,33 @@ extension View { func showingJobProgress() -> some View { self } }
                     Text("review=\(starts)").accessibilityIdentifier("fixture.generation")
                 }
         }
+        .sheet(isPresented:$repairing,onDismiss:{
+            if reviewAfterRepair {
+                reviewAfterRepair=false
+                Task { @MainActor in begin() }
+            }
+        }) {
+            NavigationStack {
+                SigningCredentialRepairForm(save:{ supplied,explicitEmpty in
+                    guard let profile=Bundle.main.url(forResource:"allow",withExtension:"mobileprovision"),
+                          let key=Bundle.main.url(forResource:"supplied",withExtension:"p12") else { throw FixtureError.missing }
+                    do {
+                        let recovery=try CredentialRecovery.prepare(profile:profile,key:key,password:supplied,confirmEmpty:explicitEmpty)
+                        try recovery.commit(profile:profile,key:key,requireLiveMissing:{
+                            guard saved==nil else { throw SigningIdentityProblem.alreadyPresent }
+                        },addIfAbsent:{ bytes in
+                            guard saved==nil else { throw SigningIdentityProblem.alreadyPresent }
+                            saved=bytes; commits += 1 // Test-only process memory; never write a plaintext credential to disk.
+                        })
+                    } catch {
+                        if let problem=error as? SigningIdentityProblem,problem == .passwordOrIntegrity {rejectedEntry += 1}
+                        throw error
+                    }
+                },didSave:{
+                    reviewAfterRepair=true; repairing=false
+                })
+            }
+        }
         .sheet(isPresented:$picking) {
             Button("Select fixture B") { slot=1; picking=false }.accessibilityIdentifier("fixture.selectB")
         }
@@ -52,7 +86,7 @@ extension View { func showingJobProgress() -> some View { self } }
                 switch next {
                 case .checkAgain: begin()
                 case .chooseAnotherIdentity: picking=true
-                case .restoreCredential: failure=true // this fixture has an available credential, not a lost Keychain item
+                case .restoreCredential: if repairMode { repairing=true } else { failure=true }
                 }
             }
         }
@@ -67,7 +101,11 @@ extension View { func showingJobProgress() -> some View { self } }
             let key=folder.appendingPathComponent(slot == 0 ? "a.p12":"b.p12")
             guard let profile=Bundle.main.url(forResource:"allow",withExtension:"mobileprovision"),
                   let sample=Bundle.main.url(forResource:"supplied",withExtension:"p12") else {throw FixtureError.missing}
-            let inputs=PublicSigningInputs.inspect(profile,key:key,credential:.available("ui-fixture"))
+            let credential:ReviewCredential
+            if repairMode {
+                credential=saved.flatMap { String(data:$0,encoding:.utf8) }.map(ReviewCredential.available) ?? .unavailable(.secretMissing)
+            } else { credential = .available("ui-fixture") }
+            let inputs=PublicSigningInputs.inspect(profile,key:repairMode ? sample:key,credential:credential)
             let report=inputs.summary()
             if n==3 && slot==1 {
                 // Model the owner supplying their valid input AFTER the current read.
@@ -80,12 +118,13 @@ extension View { func showingJobProgress() -> some View { self } }
                 if ok { accepted += 1; lastAcceptedGeneration=n } else { rejected += 1 }
                 completions += 1
                 gate.ended(attempt,cancelled:!ok)
-                if ok && n == 4 {
-                    let out:[String:Any]=["starts":starts,"completions":completions,"accepted":accepted,
+                if ok && n == (repairMode ? 2:4) {
+                    var out:[String:Any]=["starts":starts,"completions":completions,"accepted":accepted,
                          "rejected":rejected,"lastAcceptedGeneration":lastAcceptedGeneration,"selected":slot]
+                    if repairMode {out["writes"]=commits;out["rejectedWrongCredential"]=rejectedEntry}
                     do {
                         let docs=try fm.url(for:.documentDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
-                        try JSONSerialization.data(withJSONObject:out).write(to:docs.appendingPathComponent("recovery-evidence.json"),options:.atomic)
+                        try JSONSerialization.data(withJSONObject:out).write(to:docs.appendingPathComponent(repairMode ? "credential-evidence.json":"recovery-evidence.json"),options:.atomic)
                     } catch { failure=true }
                 }
             }

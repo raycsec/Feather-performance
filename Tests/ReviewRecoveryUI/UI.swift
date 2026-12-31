@@ -7,7 +7,7 @@ final class RecoveryUI:XCTestCase {
         let predicate=NSPredicate { _,_ in condition() }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:predicate,object:nil)],timeout:timeout),.completed,message)
     }
-    private func sheet(_ n:Int, enabled:Bool) {
+    private func sheet(_ n:Int, enabled:Bool, requireFileReason:Bool=true) {
         until({ self.node("fixture.generation").exists && self.node("fixture.generation").label=="review=\(n)" },"fresh report missing")
         let confirm=node("signingReview.confirm")
         until({ confirm.exists && confirm.isEnabled==enabled },"eligibility mismatch")
@@ -15,7 +15,10 @@ final class RecoveryUI:XCTestCase {
             let why=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "Why signing is unavailable")).firstMatch
             XCTAssertTrue(why.waitForExistence(timeout:4),"no blocker summary")
             let blocker = app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "PKCS#12 file")).firstMatch
-            XCTAssertTrue(blocker.waitForExistence(timeout:4),"specific file blocker missing")
+            if requireFileReason {
+                XCTAssertTrue(blocker.waitForExistence(timeout:4),"specific file blocker missing")
+                XCTAssertFalse(node("signingReview.restoreCredential").exists,"missing key file incorrectly offered password repair")
+            }
             let blanket=app.staticTexts["Unlock the device and check the selected identity."]
             XCTAssertFalse(blanket.exists,"unsubstantiated lock diagnosis")
         }
@@ -26,6 +29,26 @@ final class RecoveryUI:XCTestCase {
         XCTAssertTrue(b.exists && b.isEnabled && b.isHittable,"expected actionable control: \(id)")
         b.tap()
     }
+    func testMissingCredentialRepairRequiresValidatedInputAndExplicitNewConsent() {
+        continueAfterFailure=false; executionTimeAllowance=180
+        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US","--missing-credential-fixture"];app.launch()
+        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
+        sheet(1,enabled:false,requireFileReason:false); tap("signingReview.restoreCredential")
+        let field=node("signingReview.password"), save=node("signingReview.saveCredential")
+        until({field.exists && save.exists && !save.isEnabled},"an untouched blank field was accepted")
+        field.tap();field.typeText("wrong-fixture")
+        tap("signingReview.saveCredential")
+        let failure=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "did not open this PKCS#12")).firstMatch
+        XCTAssertTrue(failure.waitForExistence(timeout:10),"wrong explicit input was not rejected by the actual form and parser")
+        until({save.exists && !save.isEnabled},"failed secure input was not cleared")
+        field.tap();field.typeText("ui-fixture");tap("signingReview.saveCredential")
+        sheet(2,enabled:true,requireFileReason:false)
+        XCTAssertFalse(node("signingReview.restoreCredential").exists,"already restored")
+        tap("signingReview.confirm")
+        until({self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=2;ended=2;accepted=1;rejected=1;last=2"},"restoration mistaken for automatic signing approval")
+        XCTAssertFalse(node("fixture.failed").exists)
+    }
+
     func testUnresolvedRecheckAndReselectionRequireFreshConsent() {
         continueAfterFailure=false; executionTimeAllowance=180
         app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"];app.launch()
