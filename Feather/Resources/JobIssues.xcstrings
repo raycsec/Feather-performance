@@ -33,6 +33,24 @@
             "state": "translated",
             "value": "有効な署名用IDが必要です。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È necessaria un’identità di firma valida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется действительное удостоверение для подписи."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas penandatanganan yang valid diperlukan."
+          }
         }
       }
     },
@@ -67,6 +85,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "バックグラウンド実行時間が終了しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tempo di esecuzione in background è terminato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время фонового выполнения истекло."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu eksekusi di latar belakang telah habis."
           }
         }
       }
@@ -103,6 +139,24 @@
             "state": "translated",
             "value": "バンドル識別子"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificatore del bundle"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идентификатор пакета"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengenal bundel"
+          }
         }
       }
     },
@@ -137,6 +191,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末での確認、信頼設定、プロファイルの適用対象を確認してください。この端末向けに正しく署名されたビルドを使用してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la conferma sul dispositivo, l’attendibilità e la compatibilità del profilo. Usa una build valida firmata per questo dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте подтверждение на устройстве, настройки доверия и применимость профиля. Используйте действительную сборку, подписанную для этого устройства."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa konfirmasi di perangkat, status kepercayaan, dan kesesuaian profil. Gunakan build valid yang ditandatangani untuk perangkat ini."
           }
         }
       }
@@ -173,6 +245,24 @@
             "state": "translated",
             "value": "ファイルが存在し、ダウンロード済みであることを確認して、もう一度選択してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica che il file esista ancora e sia stato scaricato, quindi selezionalo di nuovo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убедитесь, что файл существует и загружен, затем выберите его снова."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pastikan file masih ada dan sudah diunduh, lalu pilih lagi."
+          }
         }
       }
     },
@@ -207,6 +297,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "接続と読み込み元の状態を確認してから再試行してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la connessione e la disponibilità della sorgente, quindi riprova."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте соединение и доступность источника, затем повторите попытку."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa koneksi dan ketersediaan sumber, lalu coba lagi."
           }
         }
       }
@@ -243,6 +351,24 @@
             "state": "translated",
             "value": "再試行する前に端末を確認してください。インストールは確認されていません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla il dispositivo prima di riprovare: l’installazione non è confermata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте устройство перед повторной попыткой: установка не подтверждена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa perangkat sebelum mencoba lagi; instalasi belum dikonfirmasi."
+          }
         }
       }
     },
@@ -277,6 +403,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "エントリ数と展開後のサイズを確認し、可能なら小さいパッケージを書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica il numero di voci e la dimensione dopo l’estrazione. Se possibile, esporta un pacchetto più piccolo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте число записей и размер после распаковки. По возможности экспортируйте пакет меньшего размера."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa jumlah entri dan ukuran setelah diekstrak. Jika memungkinkan, ekspor paket yang lebih kecil."
           }
         }
       }
@@ -313,6 +457,24 @@
             "state": "translated",
             "value": "結果を確認してから、元の画面で再試行してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla il risultato prima di riprovare dalla schermata originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте результат перед повторной попыткой на исходном экране."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa hasilnya sebelum mencoba lagi dari layar semula."
+          }
         }
       }
     },
@@ -347,6 +509,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "選択したプロファイル、証明書の有効性、元のバンドルを確認してから再試行してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla il profilo selezionato, la validità del certificato e il bundle originale, quindi riprova."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте выбранный профиль, срок действия сертификата и исходный пакет приложения, затем повторите попытку."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa profil yang dipilih, masa berlaku sertifikat, dan bundel asli, lalu coba lagi."
           }
         }
       }
@@ -383,6 +563,24 @@
             "state": "translated",
             "value": "読み込み元への接続と端末の空き容量を確認して、パッケージを選び直してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la connessione alla sorgente e lo spazio disponibile sul dispositivo, quindi seleziona nuovamente il pacchetto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте подключение к источнику и свободное место на устройстве, затем выберите пакет снова."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa koneksi ke sumber dan ruang kosong di perangkat, lalu pilih paket lagi."
+          }
         }
       }
     },
@@ -417,6 +615,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "以下の段階を確認して、元の画面で再試行してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la fase indicata sotto e riprova dalla schermata originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте указанный ниже этап и повторите попытку на исходном экране."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa tahap di bawah ini, lalu coba lagi dari layar semula."
           }
         }
       }
@@ -453,6 +669,24 @@
             "state": "translated",
             "value": "期限切れの作業領域を確認しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllate le aree di lavoro scadute."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполнена проверка рабочих областей с истёкшим сроком действия."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruang kerja yang kedaluwarsa telah diperiksa."
+          }
         }
       }
     },
@@ -487,6 +721,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "書き込み可能な保存先を選択してください。読み取り専用の読み込み元の権限は変更しないでください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una destinazione scrivibile. Non cambiare i permessi di una sorgente di sola lettura."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите место назначения с правом записи. Не меняйте разрешения источника, доступного только для чтения."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih tujuan yang dapat ditulisi. Jangan ubah izin sumber yang hanya dapat dibaca."
           }
         }
       }
@@ -523,6 +775,24 @@
             "state": "translated",
             "value": "クリーンアップ"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulizia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистка"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembersihan"
+          }
         }
       }
     },
@@ -557,6 +827,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "パッケージを読み取れないか、一時データを書き込めませんでした。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere il pacchetto o scrivere i dati temporanei."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать пакет или записать временные данные."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket tidak dapat dibaca atau data sementara tidak dapat ditulis."
           }
         }
       }
@@ -593,6 +881,24 @@
             "state": "translated",
             "value": "データのサイズまたは整合性の検証に失敗しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dati non hanno superato la verifica della dimensione o dell’integrità."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Данные не прошли проверку размера или целостности."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data tidak lolos pemeriksaan ukuran atau integritas."
+          }
         }
       }
     },
@@ -627,6 +933,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "詳細"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dettagli"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подробнее"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail"
           }
         }
       }
@@ -663,6 +987,24 @@
             "state": "translated",
             "value": "元のパッケージを再ダウンロードするか、ビルドから新しいIPAを書き出してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica di nuovo il pacchetto originale o esporta un nuovo IPA dalla build."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите исходный пакет заново или экспортируйте новый IPA из сборки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh paket asli lagi atau ekspor IPA baru dari build."
+          }
         }
       }
     },
@@ -697,6 +1039,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "重複パス、リンク、親ディレクトリへの参照を含まないIPAを書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta un IPA pulito, senza percorsi duplicati, collegamenti o riferimenti alla cartella superiore."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте IPA без повторяющихся путей, ссылок и обращений к родительскому каталогу."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor IPA bersih tanpa jalur duplikat, tautan, atau rujukan ke direktori induk."
           }
         }
       }
@@ -733,6 +1093,24 @@
             "state": "translated",
             "value": "Payload直下にメインの.appを1つだけ含むIPAを書き出してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta un IPA con una sola .app principale direttamente in Payload."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте IPA с единственным основным приложением .app непосредственно в Payload."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor IPA dengan satu .app utama langsung di dalam Payload."
+          }
         }
       }
     },
@@ -767,6 +1145,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "外側のフォルダをZIP化するのではなく、IPAを書き出してください。メインの.appはPayload直下に置いてください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta un IPA, non lo ZIP di una cartella contenitore. Inserisci la .app principale direttamente in Payload."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте IPA, а не ZIP с внешней папкой. Поместите основное приложение .app непосредственно в Payload."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor IPA, bukan ZIP dari folder pembungkus. Tempatkan .app utama langsung di Payload."
           }
         }
       }
@@ -803,6 +1199,24 @@
             "state": "translated",
             "value": "各アプリを個別のIPAとして書き出し、それぞれのPayload直下にメインの.appを1つだけ置いてください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta ogni app nel proprio IPA con una sola .app principale in Payload."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте каждое приложение в отдельный IPA с одним основным приложением .app в Payload."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor setiap aplikasi sebagai IPA tersendiri dengan satu .app utama di Payload."
+          }
         }
       }
     },
@@ -837,6 +1251,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "StoreまたはDeflate方式で、暗号化も分割もされていない1つのIPAを書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta un solo IPA non cifrato e non suddiviso, usando Store o Deflate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте один незашифрованный IPA без разбиения на части, используя Store или Deflate."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor satu IPA yang tidak dienkripsi atau dibagi, menggunakan metode Store atau Deflate."
           }
         }
       }
@@ -873,6 +1305,24 @@
             "state": "translated",
             "value": "パッケージを書き出し、別の正規のインストールツールを使用してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta il pacchetto e usa uno strumento di installazione autorizzato separato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортируйте пакет и используйте отдельный авторизованный инструмент установки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor paket dan gunakan alat instalasi lain yang berwenang."
+          }
         }
       }
     },
@@ -907,6 +1357,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "このセッションではFeather自身を置き換えられません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather non può sostituire se stessa in questa sessione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather не может заменить себя в этом сеансе."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather tidak dapat menggantikan dirinya sendiri dalam sesi ini."
           }
         }
       }
@@ -943,6 +1411,24 @@
             "state": "translated",
             "value": "保存先ボリュームの空き容量を増やして再試行してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libera spazio sul volume di destinazione, quindi riprova."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освободите место на целевом томе и повторите попытку."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan ruang di volume tujuan, lalu coba lagi."
+          }
         }
       }
     },
@@ -977,6 +1463,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "一時作業用ボリュームの空き容量を増やしてください。圧縮サイズと展開に必要な容量は異なります。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libera spazio sul volume temporaneo: la dimensione compressa non corrisponde allo spazio necessario per l’estrazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освободите место на томе для временных файлов. Размер сжатого пакета не равен пространству, необходимому для распаковки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan ruang di volume sementara. Ukuran terkompresi bukan ukuran ruang yang diperlukan untuk mengekstrak."
           }
         }
       }
@@ -1013,6 +1517,24 @@
             "state": "translated",
             "value": "インストール設定で、システムから信頼されている有効なlocalhost用TLS IDを選択してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelle impostazioni di installazione seleziona un’identità TLS valida per localhost, considerata attendibile dal sistema."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В настройках установки выберите действительное удостоверение TLS для localhost, которому доверяет система."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di pengaturan instalasi, pilih identitas TLS localhost yang valid dan dipercaya sistem."
+          }
         }
       }
     },
@@ -1047,6 +1569,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "書き出しにローカルの詳細情報を含める"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includi i dettagli locali nell’esportazione"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить локальные сведения в экспорт"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertakan detail lokal saat mengekspor"
           }
         }
       }
@@ -1083,6 +1623,24 @@
             "state": "translated",
             "value": "ローカルの詳細情報"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dettagli locali"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальные сведения"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail lokal"
+          }
         }
       }
     },
@@ -1117,6 +1675,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "メインアプリが複数見つかりました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È stata trovata più di un’app principale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найдено несколько основных приложений."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditemukan lebih dari satu aplikasi utama."
           }
         }
       }
@@ -1153,6 +1729,24 @@
             "state": "translated",
             "value": "書き出しに含めない限り、名前、バンドル識別子、システムコードはこの端末内にとどまります。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomi, identificatori dei bundle e codici di sistema rimangono su questo dispositivo, salvo inclusione nell’esportazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имена, идентификаторы пакетов и системные коды остаются на этом устройстве, если вы не включите их в экспорт."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama, pengenal bundel, dan kode sistem tetap di perangkat ini kecuali Anda menyertakannya dalam ekspor."
+          }
         }
       }
     },
@@ -1187,6 +1781,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "次の手順"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaggio successivo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следующий шаг"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langkah berikutnya"
           }
         }
       }
@@ -1223,6 +1835,24 @@
             "state": "translated",
             "value": "メインアプリが見つかりませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna app principale trovata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основное приложение не найдено."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi utama tidak ditemukan."
+          }
         }
       }
     },
@@ -1257,6 +1887,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "この段階を開始する空き容量が足りません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio insufficiente per iniziare questa fase."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно места для начала этого этапа."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruang tidak cukup untuk memulai tahap ini."
           }
         }
       }
@@ -1293,6 +1941,24 @@
             "state": "translated",
             "value": "パッケージ"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket"
+          }
         }
       }
     },
@@ -1327,6 +1993,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "パッケージをシステムに引き渡しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetto affidato al sistema."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет передан системе."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket telah diserahkan ke sistem."
           }
         }
       }
@@ -1363,6 +2047,24 @@
             "state": "translated",
             "value": "進捗の測定値"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misura dell’avanzamento"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замер хода выполнения"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sampel kemajuan"
+          }
         }
       }
     },
@@ -1397,6 +2099,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "読み取りアクセスが拒否されました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso in lettura negato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В доступе на чтение отказано."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses baca ditolak."
           }
         }
       }
@@ -1433,6 +2153,24 @@
             "state": "translated",
             "value": "原因コード"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice motivo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код причины"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode alasan"
+          }
         }
       }
     },
@@ -1467,6 +2205,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "再接続済み"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricollegato"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключено повторно"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terhubung kembali"
           }
         }
       }
@@ -1503,6 +2259,24 @@
             "state": "translated",
             "value": "アプリをビルドし直し、メインの.app直下にInfo.plistを含めてください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricompila l’app e inserisci Info.plist nella radice della .app principale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересоберите приложение и поместите Info.plist в корень основного приложения .app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build ulang aplikasi dan sertakan Info.plist di akar .app utama."
+          }
         }
       }
     },
@@ -1537,6 +2311,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "バンドル識別子と実行ファイル名を含む正しい通常ファイルのInfo.plistを用意して、ビルドし直してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricompila con un file Info.plist valido e regolare che contenga l’identificatore del bundle e il nome dell’eseguibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересоберите приложение с корректным обычным файлом Info.plist, содержащим идентификатор пакета и имя исполняемого файла."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build ulang dengan file Info.plist biasa yang valid, berisi pengenal bundel dan nama berkas eksekusi."
           }
         }
       }
@@ -1573,6 +2365,24 @@
             "state": "translated",
             "value": "ドライブを再接続するか、「ファイル」でプロバイダを開いてファイルをダウンロードし、選び直してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricollega l’unità o apri il provider in File, scarica il file e selezionalo di nuovo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключите накопитель снова либо откройте поставщика в приложении «Файлы», загрузите файл и выберите его ещё раз."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungkan kembali drive atau buka penyedia di File, unduh file, lalu pilih kembali."
+          }
         }
       }
     },
@@ -1607,6 +2417,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "保留中の転送に再接続しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ristabilito il collegamento a un trasferimento in attesa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключение к ожидающей передаче восстановлено."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terhubung kembali ke transfer yang tertunda."
           }
         }
       }
@@ -1643,6 +2471,24 @@
             "state": "translated",
             "value": "復旧"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristino"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановление"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemulihan"
+          }
         }
       }
     },
@@ -1677,6 +2523,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "元のファイルを再度読み込んでください。プレビュー用コピーをインストールには使用しないでください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa di nuovo il file originale. Non usare una copia di anteprima per installare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте исходный файл заново. Не используйте копию для предпросмотра при установке."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor kembali file asli. Jangan gunakan salinan pratinjau untuk instalasi."
           }
         }
       }
@@ -1713,6 +2577,24 @@
             "state": "translated",
             "value": "相対パス"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percorso relativo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Относительный путь"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jalur relatif"
+          }
         }
       }
     },
@@ -1747,6 +2629,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "このアプリと端末に適合する有効な証明書とプロビジョニングプロファイルを選択してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona il certificato valido e il profilo di provisioning corrispondente per questa app e questo dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите действительный сертификат и соответствующий профиль подготовки для этого приложения и устройства."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih sertifikat Anda yang valid dan profil penyediaan yang sesuai untuk aplikasi dan perangkat ini."
           }
         }
       }
@@ -1783,6 +2683,24 @@
             "state": "translated",
             "value": "「ファイル」でプロバイダにサインインしてから、読み込み元を選び直してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi al provider in File, quindi seleziona di nuovo la sorgente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите в учётную запись поставщика в «Файлах» и выберите источник снова."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk melalui penyedia di File, lalu pilih lagi sumbernya."
+          }
         }
       }
     },
@@ -1817,6 +2735,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "段階"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этап"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahap"
           }
         }
       }
@@ -1853,6 +2789,24 @@
             "state": "translated",
             "value": "段階が変わりました"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase cambiata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этап изменён"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahap berubah"
+          }
         }
       }
     },
@@ -1887,6 +2841,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "段階を取得できません"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase non disponibile"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этап недоступен"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahap tidak tersedia"
           }
         }
       }
@@ -1923,6 +2895,24 @@
             "state": "translated",
             "value": "タスクの実行中に空き容量がなくなりました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo spazio di archiviazione si è esaurito durante l’attività."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во время выполнения задачи закончилось свободное место."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyimpanan penuh saat tugas berjalan."
+          }
         }
       }
     },
@@ -1957,6 +2947,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムエラー"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errore di sistema"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системная ошибка"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kesalahan sistem"
           }
         }
       }
@@ -1993,6 +3001,24 @@
             "state": "translated",
             "value": "タスクID"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID attività"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идентификатор задачи"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID tugas"
+          }
         }
       }
     },
@@ -2027,6 +3053,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスクをキャンセルしました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività annullata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задача отменена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas dibatalkan."
           }
         }
       }
@@ -2063,6 +3107,24 @@
             "state": "translated",
             "value": "タスクが完了しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività completata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задача выполнена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas selesai."
+          }
         }
       }
     },
@@ -2097,6 +3159,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスクの状況"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contesto dell’attività"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контекст задачи"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konteks tugas"
           }
         }
       }
@@ -2133,6 +3213,24 @@
             "state": "translated",
             "value": "タスク終了"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività terminata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задача завершена"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas berakhir"
+          }
         }
       }
     },
@@ -2167,6 +3265,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスク履歴を利用できません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cronologia delle attività non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История задач недоступна."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat tugas tidak tersedia."
           }
         }
       }
@@ -2203,6 +3319,24 @@
             "state": "translated",
             "value": "タスクが中断されました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività interrotta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задача прервана."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas terputus."
+          }
         }
       }
     },
@@ -2237,6 +3371,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスク開始"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività avviata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задача начата"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas dimulai"
           }
         }
       }
@@ -2273,6 +3425,24 @@
             "state": "translated",
             "value": "「ファイル」のプロバイダで認証が必要です。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il provider di File richiede l’autorizzazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поставщику в «Файлах» требуется авторизация."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia di File memerlukan otorisasi."
+          }
         }
       }
     },
@@ -2307,6 +3477,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIPのディレクトリが無効または不完全です。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La directory dello ZIP non è valida o è incompleta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каталог ZIP повреждён или неполон."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direktori ZIP tidak valid atau tidak lengkap."
           }
         }
       }
@@ -2343,6 +3531,24 @@
             "state": "translated",
             "value": "完了する前にアプリが停止しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app si è arrestata prima del completamento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение остановилось до завершения операции."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi berhenti sebelum selesai."
+          }
         }
       }
     },
@@ -2377,6 +3583,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーカイブに安全でないパスまたは競合するパスが含まれています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’archivio contiene un percorso non sicuro o in conflitto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Архив содержит небезопасный или конфликтующий путь."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arsip berisi jalur yang tidak aman atau saling bertentangan."
           }
         }
       }
@@ -2413,6 +3637,24 @@
             "state": "translated",
             "value": "アーカイブが対応できる上限を超えています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’archivio supera un limite supportato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Архив превышает поддерживаемый предел."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arsip melampaui batas yang didukung."
+          }
         }
       }
     },
@@ -2447,6 +3689,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "保存先に書き込めません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è possibile scrivere nella destinazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись в место назначения невозможна."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan tidak dapat ditulisi."
           }
         }
       }
@@ -2483,6 +3743,24 @@
             "state": "translated",
             "value": "ローカル転送用のIDを利用できません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identità di trasferimento locale non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удостоверение для локальной передачи недоступно."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas transfer lokal tidak tersedia."
+          }
         }
       }
     },
@@ -2517,6 +3795,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "メインアプリにInfo.plistがありません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app principale non contiene Info.plist."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В основном приложении нет Info.plist."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi utama tidak memiliki Info.plist."
           }
         }
       }
@@ -2553,6 +3849,24 @@
             "state": "translated",
             "value": "メインアプリのメタデータを読み取れないか、内容が無効です。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I metadati dell’app principale sono illeggibili o non validi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метаданные основного приложения недоступны для чтения или некорректны."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata aplikasi utama tidak dapat dibaca atau tidak valid."
+          }
         }
       }
     },
@@ -2587,6 +3901,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "対応していないパッケージ構成です。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La struttura del pacchetto non è supportata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Структура пакета не поддерживается."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Susunan paket tidak didukung."
           }
         }
       }
@@ -2623,6 +3955,24 @@
             "state": "translated",
             "value": "選択したファイルを利用できません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file selezionato non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный файл недоступен."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File yang dipilih tidak tersedia."
+          }
         }
       }
     },
@@ -2657,6 +4007,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "署名を完了できませんでした。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma non è stata completata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось завершить подписание."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proses penandatanganan tidak dapat diselesaikan."
           }
         }
       }
@@ -2693,6 +4061,24 @@
             "state": "translated",
             "value": "署名用の認証情報を利用できません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La credenziale di firma non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учётные данные для подписи недоступны."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredensial penandatanganan tidak tersedia."
+          }
         }
       }
     },
@@ -2727,6 +4113,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "読み取り中に読み込み元が変更されました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sorgente è cambiata durante la lettura."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Источник изменился во время чтения."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumber berubah saat sedang dibaca."
           }
         }
       }
@@ -2763,6 +4167,24 @@
             "state": "translated",
             "value": "読み込み元の端末または「ファイル」のプロバイダを利用できません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo sorgente o il provider di File non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходное устройство или поставщик в «Файлах» недоступен."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat sumber atau penyedia di File tidak tersedia."
+          }
         }
       }
     },
@@ -2797,6 +4219,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリに保存されたバージョンを利用できません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versione salvata nella libreria non è disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённая версия в библиотеке недоступна."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi yang disimpan di perpustakaan tidak tersedia."
           }
         }
       }
@@ -2833,6 +4273,24 @@
             "state": "translated",
             "value": "システムがインストール要求を受け付けませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sistema non ha accettato la richiesta di installazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система не приняла запрос на установку."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem tidak menerima permintaan instalasi."
+          }
         }
       }
     },
@@ -2867,6 +4325,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスクを完了できませんでした。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’attività non ha potuto concludersi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось завершить задачу."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas tidak dapat diselesaikan."
           }
         }
       }
@@ -2903,6 +4379,24 @@
             "state": "translated",
             "value": "転送を完了できませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il trasferimento non è stato completato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Передача не завершена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer tidak selesai."
+          }
         }
       }
     },
@@ -2937,6 +4431,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "配信が確認される前に転送が終了しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il trasferimento è terminato senza conferma della consegna."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Передача завершилась без подтверждения доставки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer berakhir sebelum pengiriman dikonfirmasi."
           }
         }
       }
@@ -2973,6 +4485,24 @@
             "state": "translated",
             "value": "対応していないアーカイブ形式です。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo formato di archivio non è supportato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот формат архива не поддерживается."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format arsip ini tidak didukung."
+          }
         }
       }
     },
@@ -3007,6 +4537,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末のロックを解除し、空き容量を確認してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e verifica lo spazio disponibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и проверьте свободное место."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat dan periksa ruang penyimpanan yang tersedia."
           }
         }
       }
@@ -3043,6 +4591,24 @@
             "state": "translated",
             "value": "端末のロックを解除し、設定で読み込み済みの署名用IDを確認してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e controlla l’identità di firma importata nelle impostazioni."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и проверьте импортированное удостоверение для подписи в настройках."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat dan periksa identitas penandatanganan yang diimpor di Pengaturan."
+          }
         }
       }
     },
@@ -3077,6 +4643,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末のロックを解除し、「ファイル」で読み込み元を選び直してください。読み取り権限だけで十分です。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e seleziona di nuovo la sorgente in File. È sufficiente l’accesso in lettura."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и повторно выберите источник в «Файлах». Достаточно доступа на чтение."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat dan pilih kembali sumber di File. Sumber hanya memerlukan akses baca."
           }
         }
       }
@@ -3113,6 +4697,24 @@
             "state": "translated",
             "value": "元のファイルの新しい完全なコピーを使用してください。この出力はインストールしないでください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa una nuova copia completa dell’originale. Non installare questo risultato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте новую полную копию оригинала. Не устанавливайте этот результат."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan salinan baru dan lengkap dari sumber asli. Jangan instal hasil ini."
+          }
         }
       }
     },
@@ -3147,6 +4749,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "コピーまたは同期が終わったら、変更が完了したファイルを選び直してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendi il completamento della copia o sincronizzazione e seleziona di nuovo il file quando non cambia più."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дождитесь окончания копирования или синхронизации и снова выберите файл, когда он перестанет изменяться."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunggu penyalinan atau sinkronisasi selesai, lalu pilih kembali file setelah tidak berubah lagi."
           }
         }
       }
@@ -3183,6 +4803,24 @@
             "state": "translated",
             "value": "アクセスが拒否されました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso negato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В доступе отказано."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses ditolak."
+          }
         }
       }
     },
@@ -3217,6 +4855,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末のロックを解除し、「ファイル」で入力を選び直して、保存先が書き込み可能か確認してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo, seleziona di nuovo il file in File e verifica che la destinazione sia scrivibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство, повторно выберите исходный файл в «Файлах» и проверьте, доступно ли место назначения для записи."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat, pilih kembali file masukan di File, dan pastikan tujuan dapat ditulisi."
           }
         }
       }
@@ -3253,6 +4909,24 @@
             "state": "translated",
             "value": "メインの実行ファイルがないか、読み取れません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’eseguibile principale è assente o illeggibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основной исполняемый файл отсутствует или не читается."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas eksekusi utama hilang atau tidak dapat dibaca."
+          }
         }
       }
     },
@@ -3287,6 +4961,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリをビルドし直し、Info.plistで指定した実行ファイルがメインバンドル内にあることを確認してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricompila l’app e verifica che l’eseguibile indicato in Info.plist sia presente nel bundle principale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересоберите приложение и убедитесь, что исполняемый файл, указанный в Info.plist, есть в основном пакете приложения."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build ulang aplikasi dan pastikan berkas eksekusi yang disebut di Info.plist tersedia dalam bundel utama."
           }
         }
       }
@@ -3323,6 +5015,24 @@
             "state": "translated",
             "value": "ダウンロード受信箱が上限に達しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’area di ricezione dei download ha raggiunto il limite."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка входящих загрузок заполнена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotak masuk unduhan telah mencapai batasnya."
+          }
         }
       }
     },
@@ -3357,6 +5067,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "再度ダウンロードする前に、保留中の読み込みを完了するか、より小さいパッケージを使用してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completa le importazioni in attesa o usa un pacchetto più piccolo prima di scaricarlo di nuovo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершите ожидающий импорт или выберите пакет меньшего размера перед новой загрузкой."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesaikan impor yang tertunda atau gunakan paket yang lebih kecil sebelum mengunduh lagi."
           }
         }
       }
@@ -3393,6 +5121,24 @@
             "state": "translated",
             "value": "一時保存されたダウンロードパッケージの有効期限が切れました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pacchetto scaricato temporaneo è scaduto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок хранения временно загруженного пакета истёк."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket unduhan sementara telah kedaluwarsa."
+          }
         }
       }
     },
@@ -3427,6 +5173,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "元のパッケージを再度ダウンロードしてください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica di nuovo il pacchetto originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите исходный пакет ещё раз."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh kembali paket asli."
           }
         }
       }
@@ -3463,6 +5227,24 @@
             "state": "translated",
             "value": "ダウンロードしたパッケージを読み込めません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pacchetto scaricato non è disponibile per l’importazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загруженный пакет недоступен для импорта."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket yang diunduh tidak tersedia untuk diimpor."
+          }
         }
       }
     },
@@ -3497,6 +5279,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末のロックを解除してFeatherに戻ってください。再度ダウンロードする前に保留中の読み込みがないか確認してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e torna a Feather. Controlla se c’è un’importazione in attesa prima di scaricare di nuovo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и вернитесь в Feather. Проверьте, нет ли ожидающего импорта, прежде чем загружать пакет ещё раз."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat dan kembali ke Feather. Periksa apakah ada impor tertunda sebelum mengunduh lagi."
           }
         }
       }
@@ -3533,6 +5333,24 @@
             "state": "translated",
             "value": "サーバから完全なパッケージを受信できませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non ha fornito un pacchetto completo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер не передал полный пакет."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server tidak mengirimkan paket yang lengkap."
+          }
         }
       }
     },
@@ -3567,6 +5385,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "接続と配信元を確認し、完全なパッケージを再度ダウンロードしてください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la connessione e la sorgente, quindi scarica di nuovo l’intero pacchetto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте соединение и источник, затем заново загрузите полный пакет."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa koneksi dan sumbernya, lalu unduh lagi paket lengkap."
           }
         }
       }
@@ -3603,6 +5439,24 @@
             "state": "translated",
             "value": "端末でのインストールセッションが完了しませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sessione di installazione sul dispositivo non è terminata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеанс установки на устройстве не завершён."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi instalasi pada perangkat tidak selesai."
+          }
         }
       }
     },
@@ -3637,6 +5491,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "再試行する前に、接続とペアリング、端末上のメッセージを確認してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla connessione, abbinamento e messaggi sul dispositivo prima di riprovare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте соединение, сопряжение и сообщения на устройстве перед повторной попыткой."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa koneksi, pemasangan perangkat, dan pesan di perangkat sebelum mencoba lagi."
           }
         }
       }
@@ -3673,6 +5545,24 @@
             "state": "translated",
             "value": "インストール用の開発者署名とプロファイルの組み合わせは検出されませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sono stati rilevati insieme una firma sviluppatore e un profilo per l’installazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не обнаружено сочетания подписи разработчика и профиля для установки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kombinasi tanda tangan pengembang dan profil untuk instalasi tidak terdeteksi."
+          }
         }
       }
     },
@@ -3707,6 +5597,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "パッケージの署名許可の有効期限が切れています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorizzazione di firma del pacchetto è scaduta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия разрешения на подпись пакета истёк."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi penandatanganan paket telah kedaluwarsa."
           }
         }
       }
@@ -3743,6 +5651,24 @@
             "state": "translated",
             "value": "パッケージの署名許可は失効が確認されています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È nota la revoca dell’autorizzazione di firma del pacchetto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известно, что разрешение на подпись пакета отозвано."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otorisasi penandatanganan paket diketahui telah dicabut."
+          }
         }
       }
     },
@@ -3777,6 +5703,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムには何も送信していません。ご自身の有効なIDと対応するプロファイルで署名するか、インストールせずにパッケージを書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato inviato nulla al sistema. Firma con una tua identità valida e il relativo profilo, oppure esporta il pacchetto senza installarlo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не отправлено в систему. Подпишите пакет своим действительным удостоверением и соответствующим профилем или экспортируйте его без установки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang dikirim ke sistem. Tandatangani dengan identitas Anda sendiri yang valid dan profil yang sesuai, atau ekspor paket tanpa menginstalnya."
           }
         }
       }
@@ -3813,6 +5757,24 @@
             "state": "translated",
             "value": "署名候補 · iOSによる検証前"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possibile firma · non verificata da iOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возможная подпись · не проверена iOS"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kemungkinan tanda tangan · belum diverifikasi oleh iOS"
+          }
         }
       }
     },
@@ -3847,6 +5809,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "埋め込みプロビジョニングプロファイルなし"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun profilo di provisioning incorporato"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенный профиль подготовки отсутствует"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada profil penyediaan tertanam"
           }
         }
       }
@@ -3883,6 +5863,24 @@
             "state": "translated",
             "value": "開発者署名の候補は未検出"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna possibile firma sviluppatore rilevata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Признаки подписи разработчика не обнаружены"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada calon tanda tangan pengembang yang terdeteksi"
+          }
         }
       }
     },
@@ -3917,6 +5915,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "署名メタデータが不完全"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadati di firma incompleti"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неполные метаданные подписи"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata tanda tangan tidak lengkap"
           }
         }
       }
@@ -3953,6 +5969,24 @@
             "state": "translated",
             "value": "署名状態は不明"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato della firma sconosciuto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Состояние подписи неизвестно"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status tanda tangan tidak diketahui"
+          }
         }
       }
     },
@@ -3987,6 +6021,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "パッケージには署名構造、プロファイル、署名リソースがあります。インストールの可否を判定できるのはiOSだけです。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pacchetto contiene strutture di firma, un profilo e risorse di firma. Solo iOS può stabilire se l’installazione è consentita."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В пакете есть структуры подписи, профиль и ресурсы подписи. Только iOS решает, разрешена ли эта установка."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket berisi struktur tanda tangan, profil, dan sumber daya penandatanganan. Hanya iOS yang dapat memutuskan apakah instalasi ini diizinkan."
           }
         }
       }
@@ -4023,6 +6075,24 @@
             "state": "translated",
             "value": "このバージョンには埋め込みプロビジョニングプロファイルが見つかりません。これだけで実行ファイルが未署名とは断定できません。ご自身の対応するプロファイルで署名するか、書き出してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In questa versione non è stato trovato un profilo di provisioning incorporato. Questo da solo non dimostra che l’eseguibile sia privo di firma. Firma con il tuo profilo corrispondente o esporta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенный профиль подготовки для этой версии не найден. Само по себе это не доказывает, что исполняемый файл не подписан. Подпишите своим соответствующим профилем или экспортируйте пакет."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ditemukan profil penyediaan tertanam pada versi ini. Ini saja tidak membuktikan bahwa berkas eksekusi tidak ditandatangani. Tandatangani dengan profil Anda sendiri yang sesuai atau ekspor."
+          }
         }
       }
     },
@@ -4057,6 +6127,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "検査では開発者署名を特定できませんでした。この結果だけでは未署名の実行ファイルとアドホック署名を区別できません。ご自身のIDで署名するか、書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ispezione non ha identificato una firma sviluppatore. Il risultato non distingue un eseguibile non firmato da una firma ad hoc. Firma con la tua identità o esporta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка не выявила подпись разработчика. Этот результат не позволяет отличить неподписанный файл от файла с подписью ad hoc. Подпишите своим удостоверением или экспортируйте пакет."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan tidak mengidentifikasi tanda tangan pengembang. Hasil ini tidak membedakan berkas eksekusi tanpa tanda tangan dari tanda tangan ad hoc. Tandatangani dengan identitas Anda sendiri atau ekspor."
           }
         }
       }
@@ -4093,6 +6181,24 @@
             "state": "translated",
             "value": "署名リソースまたは埋め込みプロファイルが不完全です。完全なパッケージを再度読み込むか、ご自身のIDで署名するか、書き出してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le risorse di firma o il profilo incorporato sono incompleti. Importa di nuovo un pacchetto completo, firmalo con la tua identità oppure esportalo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ресурсы подписи или встроенный профиль неполны. Заново импортируйте полный пакет, подпишите его своим удостоверением или экспортируйте."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumber daya penandatanganan atau profil tertanam tidak lengkap. Impor kembali paket lengkap, tandatangani dengan identitas Anda sendiri, atau ekspor."
+          }
         }
       }
     },
@@ -4127,6 +6233,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "このバージョンの検査記録では判定できません。元のファイルを再度読み込んで検査するか、ご自身のIDで署名するか、書き出してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non c’è un esito conclusivo dell’ispezione per questa versione. Importa di nuovo l’originale per ispezionarlo, firma con la tua identità o esporta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этой версии нет однозначного результата проверки. Импортируйте оригинал заново для проверки, подпишите своим удостоверением или экспортируйте."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada catatan pemeriksaan yang meyakinkan untuk versi ini. Impor kembali sumber asli untuk memeriksanya, tandatangani dengan identitas Anda sendiri, atau ekspor."
           }
         }
       }
@@ -4163,6 +6287,24 @@
             "state": "translated",
             "value": "開発者署名の候補として必要な構造がすべて揃っていることを確認できませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato rilevato un insieme completo di indizi di firma sviluppatore."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полный набор признаков подписи разработчика не обнаружен."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indikasi lengkap adanya tanda tangan pengembang tidak terdeteksi."
+          }
         }
       }
     },
@@ -4196,6 +6338,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "タスクキューがいっぱいです。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La coda delle attività è piena."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очередь задач заполнена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrean tugas penuh."
           }
         }
       }
@@ -4231,6 +6391,24 @@
             "state": "translated",
             "value": "キュー内の作業が終わるのを待つか、不要なタスクをキャンセルしてから再試行してください。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendi che le attività in coda terminino o annulla un’attività non necessaria prima di riprovare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дождитесь завершения задач в очереди или отмените ненужную задачу, затем повторите попытку."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan tugas dalam antrean selesai atau batalkan tugas yang tidak diperlukan sebelum mencoba lagi."
+          }
         }
       }
     },
@@ -4264,6 +6442,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "処理能力"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacità di elaborazione"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ресурсы обработки"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapasitas pemrosesan"
           }
         }
       }
@@ -4299,6 +6495,24 @@
             "state": "translated",
             "value": "ローカル処理"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elaborazione locale"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальная обработка"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemrosesan lokal"
+          }
         }
       }
     },
@@ -4332,6 +6546,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "署名（上記に含む）"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma (inclusa sopra)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписание (включено выше)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penandatanganan (termasuk di atas)"
           }
         }
       }
@@ -4367,6 +6599,24 @@
             "state": "translated",
             "value": "アプリ管理のネットワーク処理"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rete gestita dall’app"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть под управлением приложения"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaringan yang dikelola aplikasi"
+          }
         }
       }
     },
@@ -4400,6 +6650,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末での最終処理"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazione finale sul dispositivo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершающая операция на устройстве"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operasi akhir pada perangkat"
           }
         }
       }
@@ -4435,6 +6703,24 @@
             "state": "translated",
             "value": "処理枠の空き待ち"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa di capacità"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание ресурсов"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu kapasitas"
+          }
         }
       }
     },
@@ -4468,6 +6754,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "リソース割り当て済み"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risorsa concessa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ресурс выделен"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumber daya diberikan"
           }
         }
       }
@@ -4509,6 +6813,24 @@
             "state": "translated",
             "value": "通常のフォアグラウンド制限です。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiti normali in primo piano."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычные ограничения для работы на экране."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas normal saat aplikasi di depan."
+          }
         }
       }
     },
@@ -4548,6 +6870,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "バックグラウンドのため、新たに開始できるタスクが少なくなっています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In background vengono ammesse meno attività nuove."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В фоновом режиме запускается меньше новых задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di latar belakang: lebih sedikit tugas baru yang diizinkan."
           }
         }
       }
@@ -4589,6 +6929,24 @@
             "state": "translated",
             "value": "低電力モードのため並列数を減らしています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risparmio energetico: meno attività simultanee."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим энергосбережения: меньше параллельных задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Daya Rendah: jumlah tugas paralel dikurangi."
+          }
         }
       }
     },
@@ -4628,6 +6986,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "温度上昇のため並列数を減らしています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione termica: meno attività simultanee."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ограничения по температуре: меньше параллельных задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suhu tinggi: jumlah tugas paralel dikurangi."
           }
         }
       }
@@ -4669,6 +7045,24 @@
             "state": "translated",
             "value": "メモリ不足のため並列数を減らしています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione sulla memoria: meno attività simultanee."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нехватка оперативной памяти: меньше параллельных задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekanan memori: jumlah tugas paralel dikurangi."
+          }
         }
       }
     },
@@ -4708,6 +7102,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "一時作業領域の空き不足のため並列数を減らしています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poco spazio temporaneo: meno attività simultanee."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мало места для временных данных: меньше параллельных задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruang sementara menipis: jumlah tugas paralel dikurangi."
           }
         }
       }
@@ -4749,6 +7161,24 @@
             "state": "translated",
             "value": "リソースを測定できないため、安全側の制限を使用しています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misura delle risorse non disponibile: limiti prudenti."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка ресурсов недоступна: используются консервативные ограничения."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumber daya tidak dapat diukur: batas konservatif digunakan."
+          }
         }
       }
     },
@@ -4789,6 +7219,24 @@
             "state": "translated",
             "value": "使用可能なプロセッサコアが少ないため並列数を減らしています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meno core del processore attivi: meno attività simultanee."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Меньше активных ядер процессора: меньше параллельных задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih sedikit inti prosesor aktif: jumlah tugas paralel dikurangi."
+          }
         }
       }
     },
@@ -4823,6 +7271,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "パッケージを「ファイル」に書き出しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pacchetto è stato esportato in File."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет экспортирован в «Файлы»."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket telah diekspor ke File."
           }
         }
       }
@@ -4859,6 +7325,24 @@
             "state": "translated",
             "value": "ペアリング済み端末が今回のインストールの成功を報告しました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo abbinato ha segnalato il successo di questo tentativo di installazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжённое устройство сообщило об успехе этой попытки установки."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat yang dipasangkan melaporkan bahwa percobaan instalasi ini berhasil."
+          }
         }
       }
     },
@@ -4894,6 +7378,24 @@
             "state": "translated",
             "value": "パッケージをiOSに引き渡しました。最終的なインストール結果は確認されていません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pacchetto è stato consegnato a iOS. L’esito finale dell’installazione non è confermato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет доставлен в iOS. Итог установки не подтверждён."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket telah dikirim ke iOS. Hasil akhir instalasi belum dikonfirmasi."
+          }
         }
       }
     },
@@ -4927,6 +7429,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "ダウンロードの自動再試行は終了しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tentativi automatici di download sono terminati."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматические повторные попытки загрузки исчерпаны."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percobaan ulang unduhan otomatis telah berakhir."
           }
         }
       }
@@ -4962,6 +7482,24 @@
             "state": "translated",
             "value": "一致するシステム転送の再接続は確認できませんでした。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun trasferimento di sistema corrispondente si è ricollegato."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подходящая системная передача не подключилась повторно."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada transfer sistem yang cocok yang terhubung kembali."
+          }
         }
       }
     },
@@ -4995,6 +7533,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "ダウンロードサーバが要求を拒否しました。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server di download ha rifiutato la richiesta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер загрузки отклонил запрос."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server unduhan menolak permintaan."
           }
         }
       }
@@ -5030,6 +7586,24 @@
             "state": "translated",
             "value": "ネットワーク接続を確認し、元の配信元を選び直してください。タスク履歴には配信元アドレスは保存されていません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla l’accesso alla rete e seleziona di nuovo la sorgente originale. Nella cronologia non è stato salvato alcun indirizzo sorgente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте доступ к сети и снова выберите исходный источник. Адрес источника не сохранялся в истории задач."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa akses jaringan dan pilih kembali sumber asli. Alamat sumber tidak disimpan dalam riwayat tugas."
+          }
         }
       }
     },
@@ -5063,6 +7637,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用済みのダウンロード再試行回数"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentativi di download utilizzati"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовано повторных попыток загрузки"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percobaan ulang unduhan yang telah digunakan"
           }
         }
       }
@@ -5098,6 +7690,24 @@
             "state": "translated",
             "value": "次回転送の最短開始時刻"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primo momento utile per il prossimo trasferimento"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ближайшее возможное время передачи"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu transfer berikutnya paling awal"
+          }
         }
       }
     },
@@ -5131,6 +7741,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムが接続をさらに長く待機する場合があります。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sistema potrebbe attendere la connessione più a lungo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система может дольше ждать подключения к сети."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem mungkin menunggu koneksi lebih lama."
           }
         }
       }
@@ -5167,6 +7795,24 @@
             "state": "translated",
             "value": "確認済みの署名用IDまたはプロファイルが変更されたか、利用できなくなりました。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identità di firma o il profilo esaminati sono cambiati o non sono disponibili."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверенное удостоверение для подписи или профиль изменились либо недоступны."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas penandatanganan atau profil yang ditinjau berubah atau tidak tersedia."
+          }
         }
       }
     },
@@ -5201,6 +7847,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在のIDとプロビジョニングプロファイルで署名内容を確認し直してください。新しい署名済みバージョンは保存されていません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riapri la verifica della firma con l’identità e il profilo di provisioning attuali. Non è stata salvata una nuova versione firmata."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте проверку подписи заново с текущим удостоверением и профилем подготовки. Новая подписанная версия не была сохранена."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kembali tinjauan tanda tangan dengan identitas dan profil penyediaan saat ini. Tidak ada versi bertanda tangan baru yang disimpan."
           }
         }
       }
@@ -5237,6 +7901,24 @@
             "state": "translated",
             "value": "オペレーティングシステム"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema operativo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Операционная система"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem operasi"
+          }
         }
       }
     },
@@ -5270,6 +7952,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "残りの自動再試行回数"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentativi automatici rimanenti"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось автоматических попыток"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa percobaan ulang otomatis"
           }
         }
       }
@@ -5305,6 +8005,24 @@
             "state": "translated",
             "value": "アーカイブ確定時の情報"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati sulla pubblicazione dell’archivio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сведения о публикации архива"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rincian publikasi arsip"
+          }
         }
       }
     },
@@ -5338,6 +8056,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "新たに展開したバイト数"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte appena decompressi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вновь распакованные байты"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte yang baru didekompresi"
           }
         }
       }
@@ -5373,6 +8109,24 @@
             "state": "translated",
             "value": "完全に検証して再利用したバイト数"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte riutilizzati e verificati integralmente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полностью проверенные повторно использованные байты"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte yang digunakan kembali setelah verifikasi penuh"
+          }
         }
       }
     },
@@ -5406,6 +8160,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "復元した完全なエントリ数"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voci complete ripristinate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановленные целые записи"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entri lengkap yang dipulihkan"
           }
         }
       }
@@ -5442,6 +8214,24 @@
             "state": "translated",
             "value": "受信済みファイルの読み込みを再開"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi l’importazione ricevuta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить импорт полученного файла"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan impor file yang diterima"
+          }
         }
       }
     },
@@ -5476,6 +8266,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "受信済みです。システムの処理時間の割り当て、またはFeatherが開かれるのを待っています。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricevuto. In attesa del tempo di elaborazione del sistema o dell’apertura di Feather."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл получен. Ожидание времени на обработку от системы или открытия Feather."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File diterima. Menunggu jatah waktu pemrosesan dari sistem atau Feather dibuka."
           }
         }
       }
@@ -5512,6 +8320,24 @@
             "state": "translated",
             "value": "システムが管理するのはネットワーク転送で、読み込み処理ではありません。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sistema gestisce il trasferimento di rete, non l’importazione."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система управляет передачей по сети, но не импортом."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem mengelola transfer jaringan, bukan proses impor."
+          }
         }
       }
     },
@@ -5546,6 +8372,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "処理の継続を要求しましたが、まだ許可されていません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prosecuzione dell’elaborazione richiesta, non ancora concessa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрошено продолжение обработки, разрешение ещё не получено."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelanjutan pemrosesan telah diminta, tetapi belum disetujui."
           }
         }
       }
@@ -5582,6 +8426,24 @@
             "state": "translated",
             "value": "処理の継続が許可されました。システムがこの作業を停止することがあります。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prosecuzione dell’elaborazione concessa. Il sistema può interrompere il lavoro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжение обработки разрешено. Система может остановить работу."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelanjutan pemrosesan disetujui. Sistem dapat menghentikan pekerjaan ini."
+          }
         }
       }
     },
@@ -5616,6 +8478,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムが割り当てた実行時間で受信済みファイルを読み込んでいます。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilizzo del tempo assegnato dal sistema per importare il file ricevuto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полученный файл импортируется в выделенное системой время."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menggunakan waktu yang dijadwalkan sistem untuk mengimpor file yang diterima."
           }
         }
       }
@@ -5652,6 +8532,24 @@
             "state": "translated",
             "value": "利用できるバックグラウンド実行時間は限られています。"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È disponibile solo un tempo limitato in background."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступное время работы в фоне ограничено."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu eksekusi di latar belakang terbatas."
+          }
         }
       }
     },
@@ -5686,6 +8584,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリで処理中です。バックグラウンド実行時間は確約されていません。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elaborazione nell’app. Non è confermato alcun tempo in background."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идёт обработка в приложении. Время работы в фоне не подтверждено."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi sedang memproses. Belum ada waktu latar belakang yang dikonfirmasi."
           }
         }
       }
