@@ -136,8 +136,11 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 		try check(detail.archive == "My Demo.ipa" && detail.relativePath == "Builds/My Demo.ipa" &&
 			detail.bundleID == "org.example.MyDemo" && detail.domain == .cocoa && detail.code == CocoaError.fileWriteOutOfSpace.rawValue,
 			"normal local details retained")
+		let zipDetail = DiagnosticLocal(archive: root.appendingPathComponent("Builds/Unsigned.ZIP"))
+		try check(zipDetail.archive == "Unsigned.ZIP" && zipDetail.relativePath == "Builds/Unsigned.ZIP",
+			"bare ZIP picker input retains safe diagnostic context")
 		for url in [URL(string: "https://example.invalid/app.ipa?token=raw")!, URL(string: "file:///tmp/app.ipa?token=raw")!,
-			URL(fileURLWithPath: "/tmp/Bearer SECRET.ipa"), URL(fileURLWithPath: "/tmp/identity.p12")] {
+			URL(fileURLWithPath: "/tmp/Bearer SECRET.ipa"), URL(fileURLWithPath: "/tmp/secret.zip"), URL(fileURLWithPath: "/tmp/identity.p12")] {
 			try check(DiagnosticLocal(archive: url).isEmpty, "reject URLs, credentials and non-package files")
 		}
 		let rich = JobDiagnostics(root: root.appendingPathComponent("rich"), limit: 1_000_000, defaults: nil)

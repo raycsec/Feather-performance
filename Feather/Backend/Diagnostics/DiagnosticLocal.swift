@@ -40,7 +40,7 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		return !sensitive.contains(where: lower.contains) && !s.split(whereSeparator: { ".-_ ".contains($0) }).contains(where: { $0.utf8.count > 28 })
 	}
 	private static func package(_ s: String?) -> String? {
-		guard let s, allowed(s), s.lowercased().hasSuffix(".ipa") || s.lowercased().hasSuffix(".tipa") else { return nil }
+		guard let s, allowed(s), ["ipa", "tipa", "zip"].contains((s as NSString).pathExtension.lowercased()) else { return nil }
 		return s
 	}
 	private static func identifier(_ s: String?) -> String? {

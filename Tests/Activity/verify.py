@@ -43,3 +43,5 @@ for file in ["Feather/Views/Jobs/JobProgressViews.swift","Feather/Views/Library/
 assert "error.localizedDescription" not in (root / "Feather/Backend/Installer/InstallSession.swift").read_text()
 print("PASS: localized failure disclosure boundaries and complete Simplified Chinese issue table")
 print("PASS: static extension metadata, platform filters, target membership and UI modes")
+
+assert ".showingJobProgress()" in (root / "Feather/Views/Signing/SignatureReviewView.swift").read_text().split("struct SignatureReviewSheet",1)[1]

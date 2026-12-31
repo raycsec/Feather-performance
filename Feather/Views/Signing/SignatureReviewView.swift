@@ -89,5 +89,6 @@ struct SignatureReviewSheet: View {
                     .padding().background(.regularMaterial)
             }
         }
+        .showingJobProgress()
     }
 }
