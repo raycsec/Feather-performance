@@ -1,0 +1,57 @@
+{
+  "apple_signature_display": "not signed at all",
+  "build": "2.10.0",
+  "device_install": "not tested; re-signing required",
+  "embedded_openssl_arm64": true,
+  "host": "com.raysec.feather",
+  "host_min_os": "16.0",
+  "images": {
+    "Payload/Feather.app/Feather": [
+      16777228
+    ],
+    "Payload/Feather.app/Frameworks/OpenSSL.framework/OpenSSL": [
+      16777228
+    ],
+    "Payload/Feather.app/PlugIns/FeatherActivity.appex/FeatherActivity": [
+      16777228
+    ]
+  },
+  "ipa_bytes": 15107238,
+  "live_activities": true,
+  "load_command_signatures": 0,
+  "openssl_clients": [
+    "Feather"
+  ],
+  "profiles": 0,
+  "removed_load_command_signatures": [
+    "Frameworks/OpenSSL.framework/OpenSSL"
+  ],
+  "sdk": "26.2",
+  "sha256": "a23068b0cbfe8e4afef0f65cd1d2cea4c0aab9280069d68bb0187dcb000bd5b2",
+  "signature_envelopes": 0,
+  "signed_entitlements_present": false,
+  "signing": "unsigned",
+  "source_commit": "cfa3fc10336332c81ca4975099cb34dc234d1d0f",
+  "verified_resource_and_section_inventory": true,
+  "version": "2.10.0",
+  "widget": "com.raysec.feather.activity",
+  "widget_min_os": "16.1",
+  "widgetkit": true,
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "github": {
+    "run_id": 52927212122,
+    "device_job_id": 163862049242,
+    "device_job_conclusion": "success",
+    "artifact_id": 18317095015,
+    "artifact_url": "https://github.com/raycsec/Feather-performance/actions/runs/52927212122/artifacts/18317095015",
+    "arm_simulator_at_device_delivery": "queued, no simulator pass claimed"
+  },
+  "independent_archive_review": {
+    "entries": 128,
+    "zip_crc": "pass",
+    "mach_o_arm64": 3,
+    "background_task": "com.raysec.feather.userTask.*",
+    "real_device_install": "not tested",
+    "existing_app_group": "none; no new entitlement requested"
+  }
+}

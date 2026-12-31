@@ -2,6 +2,9 @@
 
 **P2 接手入口：** 先核当前分支和精确源码、产物。读 [P2 逐项矩阵](Docs/REQUIREMENTS-P2.zh-CN.md)、[冻结对照协议及原始八对](Tests/Performance2/README.zh-CN.md)及[后台所有权](Docs/BACKGROUND_EXECUTION.md)。仅对受控 4-worker Linux 密集样本的本地数据流水作性能结论；不要把身份版本 cfa3fc1 的 IPA、模拟器或便携测试当作 P2 真实设备验收。签名意外中断后只消费受核验既有产物，平台写入保持租约和有限并发。
 
+身份迁移阶段 `cfa3fc1` 已经有独立核验的 [未签设备包与哈希证据](Docs/build-evidence/cfa3fc1-unsigned.json)，实际 [设备 job](https://github.com/raycsec/Feather-performance/actions/runs/52927212122/job/163862049242) 成功、三份 arm64 无签名；**不是**上方 P2 的 CI 编译结果。`42e3fb3` [新候选另行构建](https://github.com/raycsec/Feather-performance/actions/runs/52931882628)，只按它自己的包体/回归证据签发。
+
+
 ## Raysec 包名迁移
 
 新的设备 Release 目标为 `com.raysec.feather`；唯一自有扩展为 `com.raysec.feather.activity`。后台任务、下载会话、UTI、URL 类型名称和图像缓存随宿主身份解析。保留原 `feather://` 链接兼容；两版并装时请从目标应用的“文件”入口导入。当前实现不使用 App Group；没有为此次更名增加共享容器权限。

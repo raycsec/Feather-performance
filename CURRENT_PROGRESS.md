@@ -7,9 +7,11 @@
 - 资源宽裕时大成员导出采用有界分片/有序组装，和复杂包 staged 解包共享 1–6 路 FIFO；普通直接 ZIP→CAS、系统下载和安装服务不是同一套工作线程。活跃内存、温度、吞吐与存储权衡见 [平台内存策略](Docs/Memory.md)。
 - [后台矩阵](Docs/BACKGROUND_EXECUTION.md)：系统下载完成先保存受保护收据；前台或获准的后台处理只消费可验证的已授权项，停止后保留可明确恢复的来源。签名精确 generation/已提交产物可找回，系统模糊结果不会触发二次签名或重装。
 - 删除 Release 捐助卡、远程赞助图和应用源 Patreon 推广按钮，以及“添加源”页会自动读取 15 个外部网址的内置推荐；保留合法署名、许可证及用户添加的源。进一步公开可安全清理的匿名来源缩略图，不公开鉴权 URL/恢复凭据。新功能 5 张表与主目录 204 个功能键共 577 项，已齐 15 个非英语种（含简中）的 8,655 格译文，原有英文为源语；不冒称所有历史上游文案都已翻译或完成母语/RTL 真机验收。
-- 当前 P2 源码和本地基准不代表新设备包已成功编译、也不替代 A19 Pro 真机验收；历史身份迁移与旧性能包证据见下。
+- [P2 正式候选 42e3fb3 的 CI](https://github.com/raycsec/Feather-performance/actions/runs/52931882628) 与身份版构建独立；本地基准不代表新设备包已成功编译、也不替代 A19 Pro 真机验收；历史身份迁移与旧性能包证据见下。
 
-## Raysec 包名迁移
+## Raysec 包名迁移（已单独交付，非 P2 产物）
+
+`cfa3fc1` 的 [同次设备构建](https://github.com/raycsec/Feather-performance/actions/runs/52927212122/job/163862049242) 成功。[未签名设备制品](https://github.com/raycsec/Feather-performance/actions/runs/52927212122/artifacts/18317095015)中 IPA 自身 15,107,238 B，SHA-256 `a23068b0cbfe8e4afef0f65cd1d2cea4c0aab9280069d68bb0187dcb000bd5b2`。实际包内主/扩展标识为 `com.raysec.feather` / `com.raysec.feather.activity`，128 项 CRC 通过、三份 arm64 Mach-O 均无签名 load command 和 profile。[设备包证据](Docs/build-evidence/cfa3fc1-unsigned.json)。交付时模拟器门尚未通过，真机安装未测。
 
 新的设备 Release 目标为 `com.raysec.feather`；唯一自有扩展为 `com.raysec.feather.activity`。后台任务、下载会话、UTI、URL 类型名称和图像缓存随宿主身份解析。保留原 `feather://` 链接兼容；两版并装时请从目标应用的“文件”入口导入。当前实现不使用 App Group；没有为此次更名增加共享容器权限。
 
