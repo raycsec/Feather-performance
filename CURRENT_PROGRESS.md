@@ -1,5 +1,9 @@
 # Feather Performance · 当前进度
 
+**P4 性能版真实设备制品：** [e5654d2 构建](https://github.com/raycsec/Feather-performance/actions/runs/52947638417/job/163930739918)成功，[制品](https://github.com/raycsec/Feather-performance/actions/runs/52947638417/artifacts/18323209250)中 IPA 本体 15,611,224 B，SHA-256 `f0e58c5b863d1f906a5180cc4450068d5521b4c4a374852dfc1feb767c28ff33`。[独立验包](Docs/build-evidence/e5654d2-unsigned.json)：222 项 CRC、三个 arm64 都无签、0 个 profile、宿主/扩展身份、就地打开与 10,350 个编译多语言值；不再随附已退役的可选 DEB 或旧 SWCompression 资源。相对 P3 IPA 小 268,404 B，不等于同幅运行时提升。P4 不含后面 P5 的活动改动，持久层暂列隔离实验。
+
+[P5 后台/进度专项与实证边界](Docs/REQUIREMENTS-P5.zh-CN.md)。证据分设备包、系统对象、模拟器 UI 和物理锁屏四层。
+
 **P3 目录版真实制品：** [8af7229 设备 job](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/job/163912532352) 已通过；[实际未签名 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/artifacts/18322756714)内 IPA 本体 15,879,628 B，SHA-256 `f5f348a3ec43406ea849aaa967b1b13a0d12aecda911d9f2cf387f3b72a3c2ed`。独立实际复核 229 项 ZIP CRC、三份 arm64 无签、0 个 profile；宿主 `com.raysec.feather` 和扩展 `.activity`，系统 application-bundle 备选查看器与就地打开声明，编译词表/Activity 中 10,335 个值。[证据](Docs/build-evidence/8af7229-unsigned.json)。这是 P3，不是以后 P4 的 Unicode/性能工作或真机安装验收；同次模拟器另验。
 
 [第四阶段性能与可靠性验收：R35–42](Docs/REQUIREMENTS-P4.zh-CN.md)。[两组独立8对与32个便携门](Tests/Performance4/README.zh-CN.md)：同一合成数据流程，较身份基准耗时−55.7%，较已发布 P2 **首轮耗时+8.1%**、导出 RSS −18.3%（同二进制另一组相反；[全部增量轮次含后续窄修和P95风险](Tests/Performance4/Isolation/README.zh-CN.md)），不能合并或外推到真机。逐项比较相同工作量、保留成绩不佳的候选和未实机项目；不同阶段的改善不可相加。

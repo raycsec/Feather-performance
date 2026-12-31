@@ -31,7 +31,7 @@ import UIKit
                     for i in 0..<reps {let d=Data(repeating:UInt8(i),count:block);try h.write(contentsOf:d);hash.update(data:d)}
                     try h.synchronize();return Data(hash.finalize())
                 }.value
-                let k=jobs.start(.importApp,title:"",stage:TaskPhase.reading.rawValue,presentationPurpose:.folderInspection){stop.cancel()}
+                let k=jobs.start(.importApp,title:"",stage:TaskPhase.reading.rawValue){stop.cancel()}
                 id=k
                 let read=try await Task.detached(priority:.utility) {
                     let h=try FileHandle(forReadingFrom:source);defer{try? h.close()}
@@ -57,7 +57,7 @@ import UIKit
                                native.0==current,native.1==expected,current==total {
                                 matched=true
                                 customDuplicate=Live.activities.contains { ($0.activityState == .active || $0.activityState == .stale) &&
-                                    $0.content.state.startedAt==row.startedAt && $0.content.state.operation == .inspectFolder }
+                                    $0.content.state.startedAt==row.startedAt && $0.content.state.operation == .importApp }
                                 if !customDuplicate {break}
                             }
                         case .requested:mode="requested-not-delivered"
