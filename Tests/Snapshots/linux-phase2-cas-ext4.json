@@ -1,0 +1,707 @@
+{
+  "revisions": {
+    "baseline": "cfa3fc10336332c81ca4975099cb34dc234d1d0f",
+    "candidate": "0c009c7fffbf76d904ace8e1d643f33bb4d069f9"
+  },
+  "snapshot_trees": {
+    "baseline": "e4a0510b99b82ee4adf7d372144ca3e9d76970e0",
+    "candidate": "087b3900bf6fd63bf23de5ab64b1476fad2d2326"
+  },
+  "pinned_export_writer": "cfa3fc10336332c81ca4975099cb34dc234d1d0f",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "trials": 5,
+  "logical_bytes": 25166092,
+  "method": "Alternating, same source dirs, empty stores, warm/uncontrolled OS cache. Stream includes independent Python SHA per member; IPA phases include native ZIP write not independent readback. rchar/wchar are Linux process IO characters, not physical disk IO.",
+  "fixture": "12 MiB alternating raw/encoded logical blocks; 8 changed literal bytes per MiB; 24 unchanged 512 KiB high-entropy assets.",
+  "generated_member_sha_map_digest": {
+    "original": "3c2b77d625c8cdee9e9ebf1d3f285d4e1f58f049b68418fe84cf8f475f712406",
+    "updated": "793d31203331b681830f94811c7abff0fbfe28fb5a37e1288b2b2d44c3ea8d66"
+  },
+  "identical_manifests_and_storage": {
+    "base": "08b1a1a224f942d5e24c84c7056d5c5a3b308b54c23c145935c77b2c322cf200",
+    "delta": "43e7174ac3074b6b68b6df4128cf33b32ebfefbb24eb00c5f9498fd0fe0671e7",
+    "base_stored": 18915073,
+    "delta_stored": 96
+  },
+  "medians": {
+    "baseline": {
+      "capture_base": {
+        "wall_s": 0.301951,
+        "cpu_s": 0.093498,
+        "rchar": 25170356,
+        "wchar": 18924646
+      },
+      "capture_delta": {
+        "wall_s": 0.159703,
+        "cpu_s": 0.095471,
+        "rchar": 44085429,
+        "wchar": 18885
+      },
+      "validate_base": {
+        "wall_s": 0.051814,
+        "cpu_s": 0.051817,
+        "rchar": 18920562,
+        "wchar": 0
+      },
+      "validate_delta": {
+        "wall_s": 0.226191,
+        "cpu_s": 0.224518,
+        "rchar": 69585690,
+        "wchar": 0
+      },
+      "stream_base": {
+        "wall_s": 0.075193,
+        "cpu_s": 0.075135,
+        "rchar": 18920563,
+        "wchar": 0
+      },
+      "stream_delta": {
+        "wall_s": 0.154234,
+        "cpu_s": 0.154187,
+        "rchar": 69585690,
+        "wchar": 0
+      },
+      "restore_delta": {
+        "wall_s": 0.178923,
+        "cpu_s": 0.178914,
+        "rchar": 69585802,
+        "wchar": 25166092
+      },
+      "ipa_delta_store": {
+        "wall_s": 0.239514,
+        "cpu_s": 0.214348,
+        "rchar": 69715379,
+        "wchar": 25170312
+      },
+      "ipa_delta_adaptive": {
+        "wall_s": 0.735428,
+        "cpu_s": 0.706173,
+        "rchar": 69736075,
+        "wchar": 18932464
+      }
+    },
+    "candidate": {
+      "capture_base": {
+        "wall_s": 0.172129,
+        "cpu_s": 0.066972,
+        "rchar": 25170356,
+        "wchar": 18924646
+      },
+      "capture_delta": {
+        "wall_s": 0.112441,
+        "cpu_s": 0.064404,
+        "rchar": 44085429,
+        "wchar": 18885
+      },
+      "validate_base": {
+        "wall_s": 0.035077,
+        "cpu_s": 0.035066,
+        "rchar": 18920562,
+        "wchar": 0
+      },
+      "validate_delta": {
+        "wall_s": 0.035048,
+        "cpu_s": 0.035051,
+        "rchar": 18929874,
+        "wchar": 0
+      },
+      "stream_base": {
+        "wall_s": 0.063802,
+        "cpu_s": 0.063793,
+        "rchar": 18920562,
+        "wchar": 0
+      },
+      "stream_delta": {
+        "wall_s": 0.052645,
+        "cpu_s": 0.052608,
+        "rchar": 18929874,
+        "wchar": 0
+      },
+      "restore_delta": {
+        "wall_s": 0.046934,
+        "cpu_s": 0.046937,
+        "rchar": 18929986,
+        "wchar": 25166092
+      },
+      "ipa_delta_store": {
+        "wall_s": 0.098136,
+        "cpu_s": 0.085269,
+        "rchar": 19059563,
+        "wchar": 25170312
+      },
+      "ipa_delta_adaptive": {
+        "wall_s": 0.525682,
+        "cpu_s": 0.513267,
+        "rchar": 19080259,
+        "wchar": 18932464
+      }
+    }
+  },
+  "raw": {
+    "baseline": [
+      {
+        "capture_base": {
+          "wall_s": 0.411667,
+          "cpu_s": 0.20895,
+          "rchar": 25170342,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.178429,
+          "cpu_s": 0.107807,
+          "rchar": 44085419,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.058928,
+          "cpu_s": 0.05893,
+          "rchar": 18920553,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.226191,
+          "cpu_s": 0.224518,
+          "rchar": 69585681,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.078291,
+          "cpu_s": 0.078292,
+          "rchar": 18942057,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.186621,
+          "cpu_s": 0.186607,
+          "rchar": 69585681,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.225156,
+          "cpu_s": 0.225144,
+          "rchar": 69585793,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.271728,
+          "cpu_s": 0.251688,
+          "rchar": 69715370,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.660181,
+          "cpu_s": 0.645363,
+          "rchar": 69736069,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.230667,
+          "cpu_s": 0.093498,
+          "rchar": 25170354,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.141739,
+          "cpu_s": 0.077487,
+          "rchar": 44085427,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.03782,
+          "cpu_s": 0.037812,
+          "rchar": 18920560,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.14493,
+          "cpu_s": 0.144706,
+          "rchar": 69585688,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.059272,
+          "cpu_s": 0.059274,
+          "rchar": 18920560,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.154822,
+          "cpu_s": 0.154581,
+          "rchar": 69585688,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.151046,
+          "cpu_s": 0.150726,
+          "rchar": 69585800,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.239514,
+          "cpu_s": 0.178841,
+          "rchar": 69715378,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.766854,
+          "cpu_s": 0.706173,
+          "rchar": 69736074,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.235314,
+          "cpu_s": 0.082955,
+          "rchar": 25170356,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.159703,
+          "cpu_s": 0.095471,
+          "rchar": 44085429,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.045713,
+          "cpu_s": 0.045717,
+          "rchar": 18920562,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.242553,
+          "cpu_s": 0.24254,
+          "rchar": 69585690,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.103442,
+          "cpu_s": 0.103443,
+          "rchar": 18920562,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.154234,
+          "cpu_s": 0.154187,
+          "rchar": 69585690,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.178923,
+          "cpu_s": 0.178914,
+          "rchar": 69585802,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.249083,
+          "cpu_s": 0.233121,
+          "rchar": 69715379,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.693684,
+          "cpu_s": 0.686124,
+          "rchar": 69736075,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.301951,
+          "cpu_s": 0.100912,
+          "rchar": 25170357,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.393228,
+          "cpu_s": 0.210292,
+          "rchar": 44085430,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.128798,
+          "cpu_s": 0.126543,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.321409,
+          "cpu_s": 0.32138,
+          "rchar": 69585691,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.075193,
+          "cpu_s": 0.075135,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.148057,
+          "cpu_s": 0.148055,
+          "rchar": 69585691,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.213902,
+          "cpu_s": 0.213871,
+          "rchar": 69585803,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.235879,
+          "cpu_s": 0.211504,
+          "rchar": 69715380,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.735428,
+          "cpu_s": 0.712778,
+          "rchar": 69736076,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.359368,
+          "cpu_s": 0.086224,
+          "rchar": 25170357,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.139548,
+          "cpu_s": 0.088348,
+          "rchar": 44085430,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.051814,
+          "cpu_s": 0.051817,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.127095,
+          "cpu_s": 0.127077,
+          "rchar": 69585691,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.052196,
+          "cpu_s": 0.052198,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.140135,
+          "cpu_s": 0.140075,
+          "rchar": 69585691,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.138461,
+          "cpu_s": 0.138452,
+          "rchar": 69585803,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.22468,
+          "cpu_s": 0.214348,
+          "rchar": 69715380,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.737495,
+          "cpu_s": 0.717519,
+          "rchar": 69736076,
+          "wchar": 18932464
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "capture_base": {
+          "wall_s": 0.162862,
+          "cpu_s": 0.061759,
+          "rchar": 25170353,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.156183,
+          "cpu_s": 0.079445,
+          "rchar": 44085426,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.06867,
+          "cpu_s": 0.068671,
+          "rchar": 18920559,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.076682,
+          "cpu_s": 0.076674,
+          "rchar": 18929871,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.099186,
+          "cpu_s": 0.099171,
+          "rchar": 18920559,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.076803,
+          "cpu_s": 0.076805,
+          "rchar": 18929871,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.082701,
+          "cpu_s": 0.082703,
+          "rchar": 18929983,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.107488,
+          "cpu_s": 0.099658,
+          "rchar": 19059560,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.531487,
+          "cpu_s": 0.510341,
+          "rchar": 19080256,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.183325,
+          "cpu_s": 0.073458,
+          "rchar": 25170354,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.101916,
+          "cpu_s": 0.064404,
+          "rchar": 44085427,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.03168,
+          "cpu_s": 0.031669,
+          "rchar": 18920560,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.032309,
+          "cpu_s": 0.0323,
+          "rchar": 18929872,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.09392,
+          "cpu_s": 0.093909,
+          "rchar": 18920560,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.101633,
+          "cpu_s": 0.101633,
+          "rchar": 18929872,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.09047,
+          "cpu_s": 0.090461,
+          "rchar": 18929984,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.231212,
+          "cpu_s": 0.213928,
+          "rchar": 19059561,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.58723,
+          "cpu_s": 0.577843,
+          "rchar": 19080257,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.172129,
+          "cpu_s": 0.068856,
+          "rchar": 25170356,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.233297,
+          "cpu_s": 0.13303,
+          "rchar": 44085429,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.042942,
+          "cpu_s": 0.042904,
+          "rchar": 18920562,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.035048,
+          "cpu_s": 0.035051,
+          "rchar": 18929874,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.058989,
+          "cpu_s": 0.058946,
+          "rchar": 18920562,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.052645,
+          "cpu_s": 0.052608,
+          "rchar": 18929874,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.046934,
+          "cpu_s": 0.046937,
+          "rchar": 18929986,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.085251,
+          "cpu_s": 0.070679,
+          "rchar": 19059563,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.525682,
+          "cpu_s": 0.513502,
+          "rchar": 19080259,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.201909,
+          "cpu_s": 0.066972,
+          "rchar": 25170357,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.112441,
+          "cpu_s": 0.060711,
+          "rchar": 44085430,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.030647,
+          "cpu_s": 0.030649,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.029829,
+          "cpu_s": 0.029832,
+          "rchar": 18929875,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.063802,
+          "cpu_s": 0.063793,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.04617,
+          "cpu_s": 0.046146,
+          "rchar": 18929875,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.040468,
+          "cpu_s": 0.040471,
+          "rchar": 18929987,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.098136,
+          "cpu_s": 0.085269,
+          "rchar": 19059564,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.521525,
+          "cpu_s": 0.513267,
+          "rchar": 19080260,
+          "wchar": 18932464
+        }
+      },
+      {
+        "capture_base": {
+          "wall_s": 0.138504,
+          "cpu_s": 0.057458,
+          "rchar": 25170357,
+          "wchar": 18924646
+        },
+        "capture_delta": {
+          "wall_s": 0.103132,
+          "cpu_s": 0.064367,
+          "rchar": 44085430,
+          "wchar": 18885
+        },
+        "validate_base": {
+          "wall_s": 0.035077,
+          "cpu_s": 0.035066,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "validate_delta": {
+          "wall_s": 0.037081,
+          "cpu_s": 0.037084,
+          "rchar": 18929875,
+          "wchar": 0
+        },
+        "stream_base": {
+          "wall_s": 0.055389,
+          "cpu_s": 0.055322,
+          "rchar": 18920563,
+          "wchar": 0
+        },
+        "stream_delta": {
+          "wall_s": 0.046342,
+          "cpu_s": 0.046334,
+          "rchar": 18929875,
+          "wchar": 0
+        },
+        "restore_delta": {
+          "wall_s": 0.034071,
+          "cpu_s": 0.034074,
+          "rchar": 18929987,
+          "wchar": 25166092
+        },
+        "ipa_delta_store": {
+          "wall_s": 0.082458,
+          "cpu_s": 0.074843,
+          "rchar": 19059564,
+          "wchar": 25170312
+        },
+        "ipa_delta_adaptive": {
+          "wall_s": 0.50506,
+          "cpu_s": 0.49668,
+          "rchar": 19080260,
+          "wchar": 18932464
+        }
+      }
+    ]
+  }
+}

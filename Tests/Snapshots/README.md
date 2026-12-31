@@ -75,3 +75,29 @@ A direct import with a **complete SHA-256 fingerprint of the same pinned origina
 After a real process termination, the user can reselect the same IPA. A new process/UUID fingerprints the **entire** source again and preflights the complete current ZIP layout. Only the matching source size/hash, schema, DFS ordinal, path, mode, mtime, planned totals, member length and CRC can consume a receipt. It confirms each pin’s canonical identity, decodes and verifies every used extent, recomputes the entire file SHA-256 **and CRC**, writes normal recipes and pins into a fresh unpublished version. Only then can the ZIP producer skip inflation of this one member. This is **not** arbitrary DEFLATE-offset recovery, a multi-file prefix, an unchecked filename/mtime cache, or reuse of partially signed data. All other members are still decoded; no work is automatically restarted. A transaction holds the ordinary writer lease during active ingest; no lock survives pause-by-process-death. Explicit cancellation/error abort and successful commit both retire their own checkpoint.
 
 The nonce-bound generation prevents an old Settings confirmation from clearing a replacement slot. Normal writers enforce 24-hour expiry and low-space retirement when next run; explicit maintenance also enforces both. No app code can run a clock while iOS has terminated it. Cleanup refuses unknown names and validates live version pins before reclaiming newly single-link payloads from the retired receipt. A corrupt pool/receipt can require explicit inspection rather than destructive cleanup. Abrupt cleanup errors can leave bounded staging metadata or ordinary garbage for later recovery. The size shown is logical coverage, not peak allocation, physical duplication, or guaranteed free space. Tests: `test_import_sink.py` for storage/lease/retention/negative cases, `Tests/ArchiveDirect/run.sh` and `checkpoint-evidence.json` for actual MiniZip/provenance/kill/restart behavior.
+
+### Phase 2: measured verified CAS paths
+
+The format and standard platform SHA implementations are unchanged. Capture compares long equal runs using bulk **exact** comparisons. For a nonempty single-block source the block SHA is already the file SHA (including when an overlay is emitted). The reader reuses the verified logical object SHA only for a one-object file that consumes that entire object at offset zero; a single partial span still needs its own full-file digest. Every file's recorded digest is checked. Empty files, dense recipes, larger files and imports resumed from checkpoints retain full digest semantics.
+
+For alternating extents the reader now keeps the first object in its existing base buffer and the other in existing patch scratch. Each use checks the version reference and canonical inode marker; no pathname-only trust. The extra marker lives only for that block, and the cache does not grow with objects/files/extents. There is no new data file, payload buffer, background prefetch, size increase of the codec scratch, or new dependency.
+
+[Five paired native trials, raw values and medians](linux-phase2-cas-ext4.json), same 25,166,092-byte generated source trees, Linux x86-64/ext4 on shared infrastructure. Full-path STORE and Adaptive use **the same baseline production ZIP writer and pinned MiniZip**. The two builds emitted identical sealed manifests/representation sizes; both independently streamed bytes from the other's store. Python verified hashes of restored files, and read every produced ZIP member to EOF (CRC, path set and source SHA). The synthetic multi-span version changes 96 widely spaced bytes across a 12 MiB mixed raw/encoded file, retains 24 unchanged 512 KiB assets and an Info.plist. Not an estimated mix of signed apps.
+
+| Phase (median seconds) | cfa3fc1 | phase 2 CAS |
+|---|---:|---:|
+| Base capture / changed capture | 0.302 / 0.160 | 0.172 / 0.112 |
+| Validate unchanged / changed | 0.052 / 0.226 | 0.035 / 0.035 |
+| Stream changed + independent per-member SHA | 0.154 | 0.053 |
+| Materialize changed | 0.179 | 0.047 |
+| Actual changed IPA, STORE / Adaptive | 0.240 / 0.735 | 0.098 / 0.526 |
+
+Changed restore read characters were 69,585,802 → 18,929,986; write characters were 25,166,092 in both. These are process counters, **not device I/O**. Timings include native capture/replay/publication; IPA timings exclude the independent readback performed after every run. The OS page cache was not flushed. The host is shared; variation (particularly fsync) is visible in the raw trials. Disk writes, a unique multi-block file hash, a large materialization and ZIP encoding still cost work. No device/thermal or universal performance claim.
+
+```sh
+python3 -B Tests/Snapshots/bench_hotpaths.py --baseline cfa3fc10336332c81ca4975099cb34dc234d1d0f \
+  --candidate 0c009c7fffbf76d904ace8e1d643f33bb4d069f9 --trials 5 \
+  --minizip /path/to/Zip/minizip --work-parent /private/ext4/temporary-folder
+```
+
+Omit `--minizip` for pure snapshot phases. Each side is compiled from the specified local Git revision. The measured CAS subtree is `087b3900bf6fd63bf23de5ab64b1476fad2d2326`; a later integration with the same subtree contains the same native CAS sources. The script generates all inputs and removes the temporary stores after each trial; requires 200 MiB free, with only one bounded trial in flight.
