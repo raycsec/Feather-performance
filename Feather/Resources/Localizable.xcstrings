@@ -45,6 +45,12 @@
             "state" : "translated",
             "value" : "إصدار المكتبة غير متاح أو أن بياناته غير متسقة. أعد استيراد الحزمة الأصلية."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản trong thư viện không khả dụng hoặc có dữ liệu không nhất quán. Hãy nhập lại gói gốc."
+          }
         }
       }
     },
@@ -91,6 +97,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب أن يحتوي مجلد Payload في الحزمة على تطبيق واحد فقط قابل للقراءة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục Payload của gói phải chứa đúng một ứng dụng có thể đọc được."
           }
         }
       }
@@ -139,6 +151,12 @@
             "state" : "translated",
             "value" : "محتويات الحزمة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nội dung gói"
+          }
         }
       }
     },
@@ -185,6 +203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الكائنات المشتركة المفكوكة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đối tượng dùng chung đã giải nén"
           }
         }
       }
@@ -233,6 +257,12 @@
             "state" : "translated",
             "value" : "استخدم «تصدير» لإنشاء ملف IPA. لا تحتفظ المكتبة بنسخة إضافية من أرشيف الحزمة."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng chức năng Xuất để tạo tệp IPA. Thư viện không lưu thêm một bản đóng gói trùng lặp."
+          }
         }
       }
     },
@@ -279,6 +309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح في فايندر"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở trong Finder"
           }
         }
       }
@@ -327,6 +363,12 @@
             "state" : "translated",
             "value" : "السابق"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trước"
+          }
         }
       }
     },
@@ -373,6 +415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الصفحة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang"
           }
         }
       }
@@ -421,6 +469,12 @@
             "state" : "translated",
             "value" : "التالي"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau"
+          }
         }
       }
     },
@@ -467,6 +521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تُقرأ أسماء الملفات وأحجامها صفحةً بصفحة. ولا يُفتح محتوى الملفات إلا عند الطلب."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc tên và kích thước tệp theo từng trang. Chỉ mở nội dung tệp khi có yêu cầu."
           }
         }
       }
@@ -515,6 +575,12 @@
             "state" : "translated",
             "value" : "البايتات"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số byte"
+          }
         }
       }
     },
@@ -561,6 +627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النمط"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ"
           }
         }
       }
@@ -609,6 +681,12 @@
             "state" : "translated",
             "value" : "تاريخ التعديل"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày sửa đổi"
+          }
         }
       }
     },
@@ -655,6 +733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "وجهة الرابط"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đích liên kết"
           }
         }
       }
@@ -703,6 +787,12 @@
             "state" : "translated",
             "value" : "التحقق من الملف الصغير وفحصه"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác minh và xem tệp nhỏ"
+          }
         }
       }
     },
@@ -749,6 +839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يُقرأ هذا الملف وحده ويُتحقق منه، من دون تتبّع الروابط أو تشغيل أي كود في الحزمة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ đọc và xác minh tệp này; không đi theo liên kết hoặc chạy mã trong gói ứng dụng."
           }
         }
       }
@@ -797,6 +893,12 @@
             "state" : "translated",
             "value" : "تفاصيل العنصر"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi tiết mục"
+          }
         }
       }
     },
@@ -844,6 +946,12 @@
             "state" : "translated",
             "value" : "متابعة التثبيت"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp tục cài đặt"
+          }
         }
       }
     },
@@ -890,6 +998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر الاستيراد. افتح قفل الجهاز وتحقق من الشهادة وملف التعريف وكلمة السر التي حددتها."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nhập được. Hãy mở khóa thiết bị rồi kiểm tra chứng chỉ, hồ sơ và mật khẩu đã chọn."
           }
         }
       }
@@ -1033,6 +1147,12 @@
             "state" : "translated",
             "value" : "تعذر نقل بعض بيانات الاعتماد القديمة. افتح قفل الجهاز وأعد فتح Feather. تُحفظ الأصول المتعارضة ولا تُستبدل."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể di chuyển một số thông tin xác thực cũ. Hãy mở khóa thiết bị và mở lại Feather. Nếu có xung đột, bản gốc được giữ nguyên, không bị ghi đè."
+          }
         }
       }
     },
@@ -1079,6 +1199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مستندات المكتبة متاحة في تطبيق «الملفات». وتُحفظ بيانات الاعتماد المستوردة في مساحة خاصة على هذا الجهاز."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể mở tài liệu của thư viện trong ứng dụng Tệp. Thông tin xác thực đã nhập được lưu riêng tư trên thiết bị này."
           }
         }
       }
@@ -1127,6 +1253,12 @@
             "state" : "translated",
             "value" : "تم التحقق من %@ بايت."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã xác minh %@ byte."
+          }
         }
       }
     },
@@ -1173,6 +1305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الانخفاض المقاس في المساحة المخصصة لمجمّع الكائنات"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mức giảm đo được của dung lượng cấp phát cho kho đối tượng"
           }
         }
       }
@@ -1221,6 +1359,12 @@
             "state" : "translated",
             "value" : "نقطة استئناف الاستيراد المنقطع"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điểm khôi phục của lượt nhập bị gián đoạn"
+          }
         }
       }
     },
@@ -1267,6 +1411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مراجعة نقطة الاستئناف لإعادة المحاولة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại điểm khôi phục để thử lại"
           }
         }
       }
@@ -1315,6 +1465,12 @@
             "state" : "translated",
             "value" : "الحجم المنطقي الذي تغطيه نقطة الاستئناف"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng logic mà điểm khôi phục bao quát"
+          }
         }
       }
     },
@@ -1361,6 +1517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكن لنقطة استئناف خاصة واحدة الاحتفاظ بالبيانات المتحقق منها من عناصر الحزمة لإعادة المحاولة باستخدام الأصل نفسه. ولا تشكل المراجع نسخة إضافية من المحتوى. أثناء الصيانة تنتهي صلاحية النقطة تلقائيًا إذا تجاوز عمرها 24 ساعة أو انخفضت مساحة القرص المتاحة. التخلص منها لا يحذف أي إصدار من المكتبة، وقد لا يحرر أي كتل على القرص."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một điểm khôi phục riêng tư có thể giữ dữ liệu đã xác minh của các mục để thử lại với cùng bản gốc. Các tham chiếu không phải là bản sao nội dung. Khi bảo trì, điểm khôi phục sẽ tự hết hạn nếu đã quá 24 giờ hoặc ổ đĩa sắp hết chỗ. Việc loại bỏ điểm này không xóa phiên bản nào khỏi thư viện và có thể không giải phóng được khối đĩa nào."
           }
         }
       }
@@ -1409,6 +1571,12 @@
             "state" : "translated",
             "value" : "هل تريد التخلص من نقطة الاستئناف التي راجعتها فقط؟ قد تسرّع إعادة المحاولة بالملف الأصلي نفسه. وحجم البيانات المنطقي الذي تغطيه لا يضمن استرداد مساحة مساوية له."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ loại bỏ điểm khôi phục vừa xem lại? Điểm này có thể giúp bạn thử lại nhanh hơn với cùng tệp gốc. Dung lượng logic mà nó bao quát không phải là dung lượng chắc chắn thu hồi được."
+          }
         }
       }
     },
@@ -1455,6 +1623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تتوفر نقطة استئناف لإعادة المحاولة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có điểm khôi phục để thử lại."
           }
         }
       }
@@ -1503,6 +1677,12 @@
             "state" : "translated",
             "value" : "فتح الإصدار المحتفَظ به في «الملفات»"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở phiên bản được giữ lại trong Tệp"
+          }
         }
       }
     },
@@ -1549,6 +1729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر فتح هذا المجلد في تطبيق «الملفات»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không mở được thư mục này trong Tệp."
           }
         }
       }
@@ -1597,6 +1783,12 @@
             "state" : "translated",
             "value" : "الملفات المُصدَّرة المحفوظة هي مستنداتك، وتجدها في «الملفات» ← Feather ← Archives. ولا تُحذف تلقائيًا."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các bản xuất đã lưu là tài liệu của bạn trong Tệp → Feather → Archives. Chúng không bị tự động xóa."
+          }
         }
       }
     },
@@ -1643,6 +1835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ذاكرتا التخزين المؤقت الخاصتان للصور والشبكة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ đệm riêng tư cho hình ảnh và mạng"
           }
         }
       }
@@ -1691,6 +1889,12 @@
             "state" : "translated",
             "value" : "ذاكرة الصور المؤقتة الخاصة (بحسب المزوّد)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ đệm ảnh riêng tư (theo nhà cung cấp)"
+          }
         }
       }
     },
@@ -1737,6 +1941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حد مساحة القرص لذاكرة الصور المؤقتة الخاصة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới hạn dung lượng đĩa cho bộ nhớ đệm ảnh riêng tư"
           }
         }
       }
@@ -1785,6 +1995,12 @@
             "state" : "translated",
             "value" : "مراجعة تنظيف ذاكرة الصور المؤقتة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại việc dọn bộ nhớ đệm ảnh"
+          }
         }
       }
     },
@@ -1831,6 +2047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدام ذاكرة HTTP المشتركة للقرص (بحسب النظام)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng đĩa HTTP dùng chung đang dùng (theo hệ thống)"
           }
         }
       }
@@ -1879,6 +2101,12 @@
             "state" : "translated",
             "value" : "سعة ذاكرة HTTP المؤقتة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng bộ nhớ đệm HTTP"
+          }
         }
       }
     },
@@ -1925,6 +2153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مراجعة تنظيف ذاكرة استجابات HTTP المؤقتة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại việc dọn bộ nhớ đệm phản hồi HTTP"
           }
         }
       }
@@ -1973,6 +2207,12 @@
             "state" : "translated",
             "value" : "قد تحتوي الاستجابات التي يديرها المزوّد على عناوين URL خاصة. لا تُعرض أي مدخلات ولا تُنسخ إلى «الملفات». إفراغ أيٍّ من الذاكرتين لا يحذف ملفات تعريف الارتباط أو بيانات الاعتماد أو تنزيلات المستخدم."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phản hồi do nhà cung cấp quản lý có thể chứa URL riêng tư. Không có mục nào được hiển thị hay sao chép sang Tệp. Dọn một trong hai bộ nhớ đệm sẽ không xóa cookie, thông tin xác thực hoặc tệp người dùng đã tải về."
+          }
         }
       }
     },
@@ -2019,6 +2259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مساحات العمل المؤقتة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gian làm việc tạm thời"
           }
         }
       }
@@ -2067,6 +2313,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة المقدّرة لما تجاوز مدة الاحتفاظ"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát ước tính cho các mục đã quá hạn lưu"
+          }
         }
       }
     },
@@ -2113,6 +2365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مراجعة تنظيف مساحات العمل القديمة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại việc dọn không gian làm việc cũ"
           }
         }
       }
@@ -2161,6 +2419,12 @@
             "state" : "translated",
             "value" : "لا تُرشَّح للتنظيف إلا مساحات العمل الخاصة القديمة المعروفة. ويُستثنى العمل الحديث والمساحات ذات الحجوزات السارية وصندوق التنزيلات الخاص. تنتهي صلاحية ملفات IPA المؤقتة المشتركة بعد آخر حجز أو أثناء عملية تنظيف لاحقة عند بدء التطبيق من جديد."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ xét các không gian làm việc riêng tư đã cũ và được nhận diện. Không xét nơi còn quyền sử dụng tạm thời, công việc gần đây hoặc hộp thư tải về riêng tư. Các IPA tạm dùng để chia sẻ sẽ hết hạn sau khi quyền sử dụng cuối cùng kết thúc hoặc trong đợt dọn khi ứng dụng khởi động mới sau đó."
+          }
         }
       }
     },
@@ -2207,6 +2471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كائنات المكتبة التي لا تشير إليها مراجع"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đối tượng thư viện không còn được tham chiếu"
           }
         }
       }
@@ -2255,6 +2525,12 @@
             "state" : "translated",
             "value" : "التحقق من الكائنات المرشحة لعدم وجود مراجع"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác minh các đối tượng có thể không còn tham chiếu"
+          }
         }
       }
     },
@@ -2301,6 +2577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يفحص هذا الإجراء صراحةً ملفات البيان الخاصة وملكية الكائنات. لا يمكن حذف إلا الكائنات المتحقق من عدم إشارة أي إصدار إليها. يتوقف التنظيف إذا كانت المكتبة تالفة أو كانت هناك معاملة غير مكتملة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác này kiểm tra trực tiếp các bản kê riêng tư và quyền sở hữu đối tượng. Chỉ có thể xóa đối tượng sau khi xác minh rằng không có phiên bản nào tham chiếu đến nó. Việc dọn dẹp sẽ dừng nếu thư viện hỏng hoặc còn giao dịch chưa hoàn tất."
           }
         }
       }
@@ -2349,6 +2631,12 @@
             "state" : "translated",
             "value" : "القياسات بعد التنظيف"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số đo sau khi dọn dẹp"
+          }
         }
       }
     },
@@ -2395,6 +2683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الانخفاض في استخدام الفئة للمساحة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mức giảm dung lượng sử dụng của danh mục"
           }
         }
       }
@@ -2443,6 +2737,12 @@
             "state" : "translated",
             "value" : "قد يزيل المزوّدون العناصر من الذاكرة المؤقتة بصورة غير متزامنة. وقد تختلف هذه القياسات عن التقدير وعن المساحة المستردة فعليًا على مستوى الجهاز."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà cung cấp có thể loại bỏ dữ liệu khỏi bộ nhớ đệm theo cách không đồng bộ. Các số đo này có thể khác với ước tính và với dung lượng thực tế tiết kiệm được trên toàn thiết bị."
+          }
         }
       }
     },
@@ -2489,6 +2789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إجراءات آمنة لإدارة التخزين"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác quản lý dung lượng an toàn"
           }
         }
       }
@@ -2537,6 +2843,12 @@
             "state" : "translated",
             "value" : "هل تريد إفراغ هذه الفئة فقط؟"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ dọn danh mục này?"
+          }
         }
       }
     },
@@ -2583,6 +2895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تأكيد التنظيف"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác nhận dọn dẹp"
           }
         }
       }
@@ -2631,6 +2949,12 @@
             "state" : "translated",
             "value" : "الاستخدام المقدّر المؤهل للتنظيف:"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng ước tính đủ điều kiện dọn dẹp:"
+          }
         }
       }
     },
@@ -2677,6 +3001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يكن في هذه الفئة ما يستوفي شروط التنظيف عند الفحص."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tại thời điểm kiểm tra, danh mục này không có mục nào đủ điều kiện dọn dẹp."
           }
         }
       }
@@ -2725,6 +3055,12 @@
             "state" : "translated",
             "value" : "لم يُؤذن بالتنظيف. قد تكون مساحة التخزين مشغولة أو غير متاحة أو تالفة."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không được phép dọn dẹp. Bộ nhớ có thể đang bận, không khả dụng hoặc bị hỏng."
+          }
         }
       }
     },
@@ -2771,6 +3107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اكتمل التنظيف. لا تُعرض إلا التغييرات المقاسة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã dọn xong. Chỉ hiển thị những thay đổi đo được."
           }
         }
       }
@@ -2819,6 +3161,12 @@
             "state" : "translated",
             "value" : "لا يمكن ضمّ سوى الإصدارات المسجّلة في قاعدة البيانات والموجودة في مجلد Signed أو Unsigned الخاص بهذا التطبيق. ولا تتغير التوقيعات الحالية أو محتويات الملفات."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ có thể tiếp nhận các phiên bản đã được ghi vào cơ sở dữ liệu và nằm trong thư mục Signed hoặc Unsigned của ứng dụng này. Chữ ký hiện có và nội dung tệp không thay đổi."
+          }
         }
       }
     },
@@ -2865,6 +3213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تملك الإصدارات القديمة سجلًا خاصًا يثبت ملكية مجلدها في «الملفات». ولأن هذه الملفات قابلة للتعديل من الخارج، لا يستطيع Feather إثبات أن حذفها آمن. تبقى في «الملفات» بعد الترحيل، لذا فإن المساحة الممكن استردادها تلقائيًا تساوي صفرًا."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phiên bản cũ không có bản ghi riêng tư chứng minh quyền sở hữu thư mục của chúng trong Tệp. Vì có thể chỉnh sửa những tệp này từ bên ngoài, Feather không thể chứng minh việc xóa chúng là an toàn. Các tệp vẫn ở trong Tệp sau khi di chuyển; dung lượng có thể tự động thu hồi bằng không."
           }
         }
       }
@@ -2913,6 +3267,12 @@
             "state" : "translated",
             "value" : "الإصدار القديم المحدد"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản cũ đã chọn"
+          }
         }
       }
     },
@@ -2959,6 +3319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحجم المنطقي للإصدار القديم"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước logic của phiên bản cũ"
           }
         }
       }
@@ -3007,6 +3373,12 @@
             "state" : "translated",
             "value" : "الحجم المخصص للإصدار القديم"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho phiên bản cũ"
+          }
         }
       }
     },
@@ -3053,6 +3425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المساحة الممكن استردادها بأمان هنا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng có thể thu hồi an toàn tại đây"
           }
         }
       }
@@ -3101,6 +3479,12 @@
             "state" : "translated",
             "value" : "لهذا الإصدار لقطة خاصة بالفعل. يبقى الأصل في «الملفات»."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản này đã có bản chụp riêng tư. Bản gốc vẫn ở trong Tệp."
+          }
         }
       }
     },
@@ -3147,6 +3531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ترحيل مع الاحتفاظ بالأصل"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di chuyển và giữ bản gốc"
           }
         }
       }
@@ -3195,6 +3585,12 @@
             "state" : "translated",
             "value" : "جارٍ فحص الإصدار…"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang kiểm tra phiên bản…"
+          }
         }
       }
     },
@@ -3241,6 +3637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإصدارات القديمة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phiên bản cũ"
           }
         }
       }
@@ -3289,6 +3691,12 @@
             "state" : "translated",
             "value" : "لم يُعثر على إصدارات قديمة مستوفية للشروط."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy phiên bản cũ nào đủ điều kiện."
+          }
         }
       }
     },
@@ -3335,6 +3743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ترحيل المكتبة القديمة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di chuyển thư viện cũ"
           }
         }
       }
@@ -3383,6 +3797,12 @@
             "state" : "translated",
             "value" : "مساحة التخزين القديمة أو قاعدة البيانات غير متاحة."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ cũ hoặc cơ sở dữ liệu không khả dụng."
+          }
         }
       }
     },
@@ -3429,6 +3849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هل تريد ترحيل هذا الإصدار إلى المكتبة الخاصة؟"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di chuyển phiên bản này vào thư viện riêng tư?"
           }
         }
       }
@@ -3477,6 +3903,12 @@
             "state" : "translated",
             "value" : "لا يُضاف إلى مساحة التخزين المشتركة سوى الإصدار المحدد. ولا يُحذف المجلد الأصلي في «الملفات» مطلقًا."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ phiên bản đã chọn được thêm vào bộ nhớ dùng chung. Thư mục gốc trong Tệp không bao giờ bị xóa."
+          }
         }
       }
     },
@@ -3523,6 +3955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتعذر التحقق من هذا الإصدار. تم الاحتفاظ بملفاته."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh phiên bản này. Các tệp của phiên bản đã được giữ lại."
           }
         }
       }
@@ -3571,6 +4009,12 @@
             "state" : "translated",
             "value" : "اللقطة الخاصة المتحقق منها جاهزة. تم الاحتفاظ بالملفات الأصلية."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản chụp riêng tư đã được xác minh và sẵn sàng. Các tệp gốc được giữ lại."
+          }
         }
       }
     },
@@ -3617,6 +4061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هناك مهمة تحتفظ بهذا الإصدار أو مهمة قيد التشغيل. أعد المحاولة بعد انتهاء المهام."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một tác vụ đang giữ phiên bản này hoặc có tác vụ đang chạy. Hãy thử lại sau khi các tác vụ kết thúc."
           }
         }
       }
@@ -3665,6 +4115,12 @@
             "state" : "translated",
             "value" : "توقف الترحيل مؤقتًا. لا يزال الأصل متاحًا؛ حدد الإصدار لاستئناف الترحيل."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tạm dừng di chuyển. Bản gốc vẫn dùng được; hãy chọn phiên bản để tiếp tục."
+          }
         }
       }
     },
@@ -3711,6 +4167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بيانات إقران الجهاز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu ghép đôi thiết bị"
           }
         }
       }
@@ -3759,6 +4221,12 @@
             "state" : "translated",
             "value" : "ملفات الاسترداد المحمية والملفات مجهولة الهوية"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp khôi phục được bảo vệ và tệp chưa nhận diện"
+          }
         }
       }
     },
@@ -3805,6 +4273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مساحة تخزين غير معروفة في المكتبة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vùng lưu trữ thư viện chưa nhận diện"
           }
         }
       }
@@ -3853,6 +4327,12 @@
             "state" : "translated",
             "value" : "الواردات المفكوكة مؤقتًا"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu nhập được giải nén tạm thời"
+          }
         }
       }
     },
@@ -3899,6 +4379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نسخ العمل المُنشأة للتوقيع"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản làm việc được tạo để ký"
           }
         }
       }
@@ -3947,6 +4433,12 @@
             "state" : "translated",
             "value" : "ملفات IPA المؤقتة للتثبيت والتصدير"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA tạm dùng để cài đặt và xuất"
+          }
         }
       }
     },
@@ -3993,6 +4485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مساحات عمل النقل الخاصة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gian làm việc riêng tư để truyền tệp"
           }
         }
       }
@@ -4041,6 +4539,12 @@
             "state" : "translated",
             "value" : "مراجعة ترحيل المكتبة القديمة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại việc di chuyển thư viện cũ"
+          }
         }
       }
     },
@@ -4087,6 +4591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إدارة الاحتفاظ ببيانات التشخيص والسجلات"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quản lý nhật ký và thời gian lưu dữ liệu chẩn đoán"
           }
         }
       }
@@ -4135,6 +4645,12 @@
             "state" : "translated",
             "value" : "مراجعة تنظيف الذاكرة المؤقتة والكائنات غير المُشار إليها"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại việc dọn bộ nhớ đệm và đối tượng không còn tham chiếu"
+          }
         }
       }
     },
@@ -4181,6 +4697,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صندوق التنزيلات الخاص"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hộp thư tải về riêng tư"
           }
         }
       }
@@ -4229,6 +4751,12 @@
             "state" : "translated",
             "value" : "مساحة تخزين عمليات النقل المكتملة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ của các lượt truyền đã hoàn tất"
+          }
         }
       }
     },
@@ -4275,6 +4803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مجلدات التسليم"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục bàn giao"
           }
         }
       }
@@ -4323,6 +4857,12 @@
             "state" : "translated",
             "value" : "مجلدات المسودات الواردة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục bản nháp đang tiếp nhận"
+          }
         }
       }
     },
@@ -4369,6 +4909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تتولى خدمة التنزيل إدارة هذه الملفات الخاصة. تحتفظ عمليات الاستيراد الجارية بحجز، وقد تُستأنف عمليات التسليم المنقطعة. وتتولى الجهة المسؤولة عن النقل معالجة الإكمال والإلغاء وانتهاء الصلاحية. يقتصر عمل هذه الشاشة على القياس."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ tải về quản lý các tệp riêng tư này. Lượt nhập đang hoạt động vẫn giữ quyền sử dụng tạm thời; việc bàn giao bị gián đoạn có thể tiếp tục. Thành phần quản lý lượt truyền xử lý việc hoàn tất, hủy và hết hạn. Màn hình này chỉ đo dung lượng của các tệp."
           }
         }
       }
@@ -4417,6 +4963,12 @@
             "state" : "translated",
             "value" : "تكيّفي (حسب المحتوى)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thích ứng (theo nội dung)"
+          }
         }
       }
     },
@@ -4463,6 +5015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ينطبق هذا الإعداد على ملفات IPA المُصدَّرة، لا على المكتبة الموجودة على هذا الجهاز."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt này áp dụng cho các tệp IPA xuất ra, không áp dụng cho thư viện trên thiết bị này."
           }
         }
       }
@@ -4511,6 +5069,12 @@
             "state" : "translated",
             "value" : "الكتابة بأقصى سرعة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi nhanh nhất"
+          }
         }
       }
     },
@@ -4557,6 +5121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "توازن بين السرعة والمساحة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cân bằng tốc độ và dung lượng"
           }
         }
       }
@@ -4605,6 +5175,12 @@
             "state" : "translated",
             "value" : "تفضيل حجم تخزين أصغر"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ưu tiên tiết kiệm dung lượng"
+          }
         }
       }
     },
@@ -4651,6 +5227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بيانات المكتبة الجديدة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu mới trong thư viện"
           }
         }
       }
@@ -4699,6 +5281,12 @@
             "state" : "translated",
             "value" : "تُعاد الاستفادة من البيانات المتطابقة في كل الأوضاع. يحفظ وضع الكتابة بأقصى سرعة البيانات الجديدة من دون ضغط. يضغط الوضع المتوازن البيانات ذات التكرار الواضح، ويختبر وضع الحجم الأصغر أيضًا بيانات أخرى يُرجّح أن تستفيد من الضغط. لا تؤدي تغييرات الإعداد إلى إعادة كتابة مكتبتك. لقيود الطاقة والذاكرة الأولوية."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi chế độ đều tái sử dụng dữ liệu giống hệt nhau. Chế độ ghi nhanh nhất lưu dữ liệu mới mà không nén. Chế độ cân bằng nén dữ liệu có phần lặp rõ rệt; chế độ tiết kiệm dung lượng còn thử nén các dữ liệu khác có triển vọng. Thay đổi cài đặt không ghi lại thư viện hiện có. Giới hạn về năng lượng và bộ nhớ được ưu tiên."
+          }
         }
       }
     },
@@ -4745,6 +5333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إدارة مساحة التخزين"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quản lý dung lượng"
           }
         }
       }
@@ -4793,6 +5387,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة للملفات حسب القياس"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho tệp theo số đo"
+          }
         }
       }
     },
@@ -4839,6 +5439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الكائنات المشتركة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đối tượng dùng chung"
           }
         }
       }
@@ -4887,6 +5493,12 @@
             "state" : "translated",
             "value" : "بيانات المكتبة الوصفية"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siêu dữ liệu thư viện"
+          }
         }
       }
     },
@@ -4933,6 +5545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحِزم القديمة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói ứng dụng kiểu cũ"
           }
         }
       }
@@ -4981,6 +5599,12 @@
             "state" : "translated",
             "value" : "أرشيفات IPA المحفوظة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kho lưu trữ IPA đã lưu"
+          }
         }
       }
     },
@@ -5028,6 +5652,12 @@
             "state" : "translated",
             "value" : "مساحات العمل"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gian làm việc"
+          }
         }
       }
     },
@@ -5074,6 +5704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الرسومات والعناصر المحتفَظ بها في «الملفات»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hình minh họa và các mục giữ lại trong Tệp"
           }
         }
       }
@@ -5217,6 +5853,12 @@
             "state" : "translated",
             "value" : "ملفات بيانات الاعتماد المحمية"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp thông tin xác thực được bảo vệ"
+          }
         }
       }
     },
@@ -5263,6 +5905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ قياس المساحة المخصصة للملفات…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang đo dung lượng cấp phát cho tệp…"
           }
         }
       }
@@ -5311,6 +5959,12 @@
             "state" : "translated",
             "value" : "فحص جزئي: لم تُحتسب العناصر غير المتاحة أو التي كانت تتغير."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ quét được một phần: chưa tính các mục không khả dụng hoặc đang thay đổi."
+          }
         }
       }
     },
@@ -5357,6 +6011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر فحص"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần quét gần nhất"
           }
         }
       }
@@ -5405,6 +6065,12 @@
             "state" : "translated",
             "value" : "المساحة المتاحة حاليًا على وحدة التخزين"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng hiện còn trống trên ổ"
+          }
         }
       }
     },
@@ -5451,6 +6117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سعة وحدة التخزين"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng của ổ"
           }
         }
       }
@@ -5499,6 +6171,12 @@
             "state" : "translated",
             "value" : "إعادة فحص مساحة التخزين"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quét lại bộ nhớ"
+          }
         }
       }
     },
@@ -5545,6 +6223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "القيم تمثّل كتل القرص المخصصة للملفات في الفئات التي قِيست، ولا تمثّل استخدام الجهاز بأكمله ولا مساحة فارغة مضمونة. لا تُحتسب مراجع الكائنات المشتركة والروابط الصلبة مرتين. وقد تتداخل المساحات المخصصة لنُسخ APFS المستنسخة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các số liệu cho biết số khối đĩa cấp phát cho tệp trong những danh mục đã đo, không phải mức sử dụng của toàn thiết bị hay dung lượng trống được bảo đảm. Các tham chiếu đối tượng dùng chung và liên kết cứng không bị tính hai lần. Phần cấp phát cho các bản sao APFS có thể chồng lấn."
           }
         }
       }
@@ -5593,6 +6277,12 @@
             "state" : "translated",
             "value" : "إصدارات المكتبة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phiên bản trong thư viện"
+          }
         }
       }
     },
@@ -5639,6 +6329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإصدارات المخزنة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản đã lưu"
           }
         }
       }
@@ -5687,6 +6383,12 @@
             "state" : "translated",
             "value" : "الحجم المنطقي لمحتوى جميع الإصدارات"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước logic của nội dung trong tất cả phiên bản"
+          }
         }
       }
     },
@@ -5733,6 +6435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حجم الكائنات الفريدة بصيغتها المخزنة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước các đối tượng duy nhất ở dạng lưu trữ"
           }
         }
       }
@@ -5781,6 +6489,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة لمجمّع الكائنات"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho kho đối tượng"
+          }
         }
       }
     },
@@ -5827,6 +6541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر توقيع: الحجم المنطقي للمحتوى الجديد"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần ký gần nhất: kích thước logic của nội dung mới"
           }
         }
       }
@@ -5875,6 +6595,12 @@
             "state" : "translated",
             "value" : "آخر توقيع: حجم البيانات الجديدة بصيغتها المخزنة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần ký gần nhất: kích thước dữ liệu mới ở dạng lưu trữ"
+          }
         }
       }
     },
@@ -5921,6 +6647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إضافات التوقيع التي تتوفر لها قياسات"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần bổ sung khi ký đã có số đo"
           }
         }
       }
@@ -5969,6 +6701,12 @@
             "state" : "translated",
             "value" : "الإصدارات الموقّعة التي قِيست"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phiên bản đã ký có số đo"
+          }
         }
       }
     },
@@ -6015,6 +6753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تُحتسب إضافات التوقيع بعدد بايتات الكائنات الجديدة غير المضغوطة عند تثبيت التغييرات، لا بعدد البايتات الفعلية التي يحررها حذف إصدار موقّع. وتظل الإصدارات الأقدم التي لا سجلّ لها من دون قياس."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần bổ sung khi ký được tính theo số byte chưa nén của các đối tượng mới tại thời điểm ghi nhận thay đổi, không phải số byte vật lý được giải phóng khi xóa một phiên bản đã ký. Các phiên bản cũ không có bản ghi vẫn chưa được đo."
           }
         }
       }
@@ -6063,6 +6807,12 @@
             "state" : "translated",
             "value" : "مساحات العمل والحجوزات"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gian làm việc và quyền sử dụng tạm thời"
+          }
         }
       }
     },
@@ -6109,6 +6859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المساحة المخصصة لمساحات العمل المحجوزة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho không gian có quyền sử dụng tạm thời"
           }
         }
       }
@@ -6157,6 +6913,12 @@
             "state" : "translated",
             "value" : "المجلدات المحجوزة التي رُصدت"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục có quyền sử dụng tạm thời đã ghi nhận"
+          }
         }
       }
     },
@@ -6203,6 +6965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مساحات العمل الحالية الأخرى"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gian làm việc hiện tại khác"
           }
         }
       }
@@ -6251,6 +7019,12 @@
             "state" : "translated",
             "value" : "تجاوز مدة الاحتفاظ بالعمل القديم"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quá thời hạn lưu công việc cũ"
+          }
         }
       }
     },
@@ -6297,6 +7071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المهام الجارية"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tác vụ đang chạy"
           }
         }
       }
@@ -6345,6 +7125,12 @@
             "state" : "translated",
             "value" : "تتولى كل مهمة إدارة نسخ العمل المؤقتة التي تُنشئها للتوقيع وأرشيفات التثبيت التي تُقدّمها. قِدم المجلد يجعله مرشحًا للتنظيف فقط، أما الحجوزات السارية فمحمية. لا يمكن حذف هذه العناصر من هذه الشاشة."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản làm việc tạm để ký và các gói cài đặt được cung cấp đều do tác vụ tương ứng quản lý. Thư mục cũ chỉ là đối tượng được xét để dọn; quyền sử dụng tạm thời còn hiệu lực được bảo vệ. Bạn không thể xóa chúng tại màn hình này."
+          }
         }
       }
     },
@@ -6391,6 +7177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تفاصيل التخزين"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi tiết dung lượng"
           }
         }
       }
@@ -6439,6 +7231,12 @@
             "state" : "translated",
             "value" : "الحِزم المستوردة القديمة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói ứng dụng đã nhập theo kiểu cũ"
+          }
         }
       }
     },
@@ -6485,6 +7283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحِزم الموقّعة القديمة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói ứng dụng đã ký theo kiểu cũ"
           }
         }
       }
@@ -6533,6 +7337,12 @@
             "state" : "translated",
             "value" : "البيانات الوصفية الخاصة وتمثيلات المكتبة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siêu dữ liệu riêng tư và các dạng biểu diễn thư viện"
+          }
         }
       }
     },
@@ -6579,6 +7389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مقاطع السجلات المثبَّتة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các đoạn nhật ký đã ghi nhận"
           }
         }
       }
@@ -6627,6 +7443,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة للسجلات الخاصة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho nhật ký riêng tư"
+          }
         }
       }
     },
@@ -6673,6 +7495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ذاكرة الشبكة المؤقتة الخاصة (الحجم المُبلَّغ عنه)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ đệm mạng riêng tư (kích thước được báo cáo)"
           }
         }
       }
@@ -6721,6 +7549,12 @@
             "state" : "translated",
             "value" : "تعرض الفئات الخاصة الإجماليات فقط. لا تُفحص محتويات سلسلة المفاتيح أو المصادر الخارجية أو ذاكرات النظام المؤقتة. لا يتوفر هنا إجراء لتنظيف إصدارات المكتبة الدائمة أو الصادرات أو بيانات الاعتماد أو الفهارس الخاصة."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các danh mục riêng tư chỉ hiển thị số liệu tổng. Nội dung Chuỗi khóa, các nguồn bên ngoài và bộ nhớ đệm của chính hệ thống không được quét. Màn hình này không có thao tác dọn các phiên bản thư viện lưu lâu dài, bản xuất, thông tin xác thực hay chỉ mục riêng tư."
+          }
         }
       }
     },
@@ -6767,6 +7601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "معاينات يمكن إنشاؤها من جديد"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản xem trước có thể tạo lại"
           }
         }
       }
@@ -6815,6 +7655,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة للمعاينات المُدارة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho bản xem trước được quản lý"
+          }
         }
       }
     },
@@ -6861,6 +7707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المساحة المخصصة لعناصر أخرى في «الملفات»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát cho mục khác trong Tệp"
           }
         }
       }
@@ -6909,6 +7761,12 @@
             "state" : "translated",
             "value" : "مراجعة المعاينات المحددة ومسحها"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại và xóa các bản xem trước đã chọn"
+          }
         }
       }
     },
@@ -6955,6 +7813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُقَس"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa đo"
           }
         }
       }
@@ -7003,6 +7867,12 @@
             "state" : "translated",
             "value" : "الحجم المنطقي:"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước logic:"
+          }
         }
       }
     },
@@ -7049,6 +7919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحجم المخصص:"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát:"
           }
         }
       }
@@ -7097,6 +7973,12 @@
             "state" : "translated",
             "value" : "قيد الاستخدام"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang sử dụng"
+          }
         }
       }
     },
@@ -7143,6 +8025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر عملية تنظيف"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần dọn gần nhất"
           }
         }
       }
@@ -7191,6 +8079,12 @@
             "state" : "translated",
             "value" : "المساحة المخصصة للملفات المتحقق منها التي أزيلت روابطها"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát của tệp đã xác minh và gỡ liên kết"
+          }
         }
       }
     },
@@ -7237,6 +8131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التغير المقاس في المساحة الفارغة لوحدة التخزين"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mức thay đổi dung lượng trống đo được trên ổ"
           }
         }
       }
@@ -7285,6 +8185,12 @@
             "state" : "translated",
             "value" : "تعكس تغيرات المساحة الفارغة أيضًا الأنشطة الأخرى على الجهاز."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thay đổi dung lượng trống còn phản ánh các hoạt động khác trên thiết bị."
+          }
         }
       }
     },
@@ -7331,6 +8237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تقدير المساحة المخصصة للملفات القابلة للإزالة: %@. يُحتفظ بالملفات المشتركة والمعدّلة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát ước tính của các tệp có thể xóa: %@. Các tệp dùng chung và tệp đã sửa được giữ lại."
           }
         }
       }
@@ -7379,6 +8291,12 @@
             "state" : "translated",
             "value" : "ذاكرة المعاينات المؤقتة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ đệm bản xem trước"
+          }
         }
       }
     },
@@ -7425,6 +8343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "معاينات أيقونات المكتبة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản xem trước biểu tượng thư viện"
           }
         }
       }
@@ -7473,6 +8397,12 @@
             "state" : "translated",
             "value" : "معاينات رسومات Feather"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản xem trước hình minh họa Feather"
+          }
         }
       }
     },
@@ -7519,6 +8449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح ذاكرة Feather المؤقتة في «الملفات»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở bộ nhớ đệm Feather trong Tệp"
           }
         }
       }
@@ -7567,6 +8503,12 @@
             "state" : "translated",
             "value" : "الحجم المنطقي للعناصر المُدارة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước logic được quản lý"
+          }
         }
       }
     },
@@ -7613,6 +8555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المساحة المخصصة للعناصر المُدارة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát được quản lý"
           }
         }
       }
@@ -7661,6 +8609,12 @@
             "state" : "translated",
             "value" : "الملفات المُدارة الفريدة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số tệp được quản lý, không tính trùng"
+          }
         }
       }
     },
@@ -7707,6 +8661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تُشارك في «الملفات» إلا المعاينات التي يمكن إنشاؤها من جديد. قد تكون صور الشبكة خاصة، وتبقى في ذاكرة الشبكة المؤقتة المنفصلة. لا تُمسح هنا بيانات الاعتماد أو الحِزم المثبّتة أو سجل العمليات مطلقًا."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ các bản xem trước có thể tạo lại mới được chia sẻ trong Tệp. Ảnh từ mạng có thể mang tính riêng tư và vẫn ở trong bộ nhớ đệm mạng riêng biệt. Thông tin xác thực, các gói đã cài đặt và lịch sử thao tác không bao giờ bị xóa ở đây."
           }
         }
       }
@@ -7755,6 +8715,12 @@
             "state" : "translated",
             "value" : "الحجم المنطقي"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước logic"
+          }
         }
       }
     },
@@ -7801,6 +8767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحجم المخصص"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp phát"
           }
         }
       }
@@ -7849,6 +8821,12 @@
             "state" : "translated",
             "value" : "مفقود أو غير متاح"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bị thiếu hoặc không khả dụng"
+          }
         }
       }
     },
@@ -7895,6 +8873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إفراغ هذه الفئة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dọn danh mục này"
           }
         }
       }
@@ -7943,6 +8927,12 @@
             "state" : "translated",
             "value" : "الملفات العادية الأخرى"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các tệp thông thường khác"
+          }
         }
       }
     },
@@ -7989,6 +8979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الملفات الأخرى في Previews وRecovered Items تخصّك ويمكنك مراجعتها في «الملفات». لا يحذف التنظيف المجلدات غير المعروفة ومحتوياتها بشكل متكرر عبر مستوياتها."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những tệp khác trong Previews và Recovered Items là của bạn và bạn có thể xem lại chúng trong Tệp. Thao tác dọn dẹp không bao giờ xóa cả cây thư mục khi không nhận diện được thư mục đó."
           }
         }
       }
@@ -8037,6 +9033,12 @@
             "state" : "translated",
             "value" : "إعادة محاولة استرداد المساحة المعلّقة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại việc thu hồi dung lượng đang chờ"
+          }
         }
       }
     },
@@ -8083,6 +9085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تشترك المعاينات المتطابقة في ملف واحد عبر الفئات. عند إفراغ فئة، تبقى الملفات المستخدمة في أماكن أخرى. يُحتفظ بالملفات المعدّلة وتُنشأ المعاينات المفقودة من جديد عند الحاجة. عدد البايتات المخصصة هو قياس من نظام الملفات، وليس ضمانًا لمساحة ستصبح فارغة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các bản xem trước giống hệt nhau dùng chung một tệp giữa nhiều danh mục. Khi dọn một danh mục, những tệp vẫn được dùng ở nơi khác sẽ được giữ lại. Tệp đã sửa được bảo toàn; bản xem trước bị thiếu sẽ được tạo lại khi cần. Số byte được cấp phát là số đo của hệ thống tệp, không bảo đảm sẽ có thêm từng ấy dung lượng trống."
           }
         }
       }
@@ -8131,6 +9139,12 @@
             "state" : "translated",
             "value" : "هل تريد مسح المعاينات المحددة؟"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa các bản xem trước đã chọn?"
+          }
         }
       }
     },
@@ -8177,6 +9191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هذه الفئة قيد الاستخدام. أعد المحاولة بعد انتهاء المعاينة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danh mục này đang được sử dụng. Hãy thử lại sau khi xem trước xong."
           }
         }
       }
@@ -8225,6 +9245,12 @@
             "state" : "translated",
             "value" : "مجلد الذاكرة المؤقتة غير متاح. لم تُمسّ الملفات الأخرى."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục bộ nhớ đệm không khả dụng. Các tệp khác không bị thay đổi."
+          }
         }
       }
     },
@@ -8271,6 +9297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذرت قراءة فهرس الذاكرة المؤقتة الخاص. تم الاحتفاظ بالملفات الموجودة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được danh mục bộ nhớ đệm riêng tư. Các tệp hiện có đã được giữ lại."
           }
         }
       }
@@ -8319,6 +9351,12 @@
             "state" : "translated",
             "value" : "اختر أرشيفًا من «الملفات» أو من محرك أقراص خارجي. يقرأ Feather الأصل في مكانه ويجري فك الضغط والتوقيع في مساحة مؤقتة خاصة على هذا الجهاز. ولا يُعدَّل الأصل مطلقًا."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một tệp lưu trữ từ ứng dụng Tệp hoặc ổ đĩa ngoài. Feather đọc bản gốc ngay tại vị trí hiện có; việc giải nén và ký sử dụng vùng tạm riêng tư trên thiết bị này. Bản gốc không bao giờ bị sửa đổi."
+          }
         }
       }
     },
@@ -8365,6 +9403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اختيار هوية توقيع أو استيرادها"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn hoặc nhập danh tính dùng để ký"
           }
         }
       }
@@ -8413,6 +9457,12 @@
             "state" : "translated",
             "value" : "المتابعة في المكتبة"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp tục trong Thư viện"
+          }
         }
       }
     },
@@ -8459,6 +9509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر الاستيراد. تحقق من إمكانية الوصول إلى الملفات، ومن أن حجم كل ملف PEM لا يتجاوز 256 KiB وأن المفتاح يطابق شهادة موثوقًا بها لـ localhost. لم تتغير أي هوية سابقة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nhập được. Hãy kiểm tra quyền truy cập tệp, đảm bảo mỗi tệp PEM không vượt quá 256 KiB và khóa khớp với một chứng chỉ localhost đáng tin cậy. Mọi danh tính có từ trước đều không thay đổi."
           }
         }
       }
@@ -8507,6 +9563,12 @@
             "state" : "translated",
             "value" : "استيراد هوية TLS لـ localhost"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập danh tính TLS cho localhost"
+          }
         }
       }
     },
@@ -8553,6 +9615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ الاستيراد من «الملفات»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang nhập từ Tệp"
           }
         }
       }
@@ -8601,6 +9669,12 @@
             "state" : "translated",
             "value" : "تثبيت باستخدام التوقيع الحالي"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt bằng chữ ký hiện có"
+          }
         }
       }
     },
@@ -8647,6 +9721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عنصر المكتبة غير متاح"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mục trong thư viện không khả dụng"
           }
         }
       }
@@ -8695,6 +9775,12 @@
             "state" : "translated",
             "value" : "HTTPS محلي"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS cục bộ"
+          }
         }
       }
     },
@@ -8741,6 +9827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يسلّم HTTPS المحلي الحزمة إلى iOS عبر واجهة الاسترجاع المحلية. ويستخدم التثبيت بالإقران سجل إقران مصرّحًا به لجهازك. يتحقق iOS من التطبيق في كلتا الحالتين."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS cục bộ chuyển gói cho iOS qua giao diện vòng lặp của thiết bị. Cài đặt qua ghép đôi dùng bản ghi ghép đôi đã được cấp phép cho chính thiết bị của bạn. Trong cả hai trường hợp, iOS đều xác minh ứng dụng."
           }
         }
       }
@@ -8789,6 +9881,12 @@
             "state" : "translated",
             "value" : "هوية HTTPS المحلية"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danh tính HTTPS cục bộ"
+          }
         }
       }
     },
@@ -8835,6 +9933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُتحقق من أي توقيع بعد. ثبّت التطبيق من دون تغييره، أو اختر صراحةً إعادة توقيعه بهويتك الخاصة. يتولى iOS التحقق النهائي."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có chữ ký nào được xác minh. Bạn có thể cài đặt mà không thay đổi ứng dụng, hoặc chủ động ký lại bằng danh tính của mình. iOS thực hiện bước xác minh cuối cùng."
           }
         }
       }
@@ -8883,6 +9987,12 @@
             "state" : "translated",
             "value" : "الجهاز المُقترن"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết bị đã ghép đôi"
+          }
         }
       }
     },
@@ -8929,6 +10039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حفظ هوية TLS"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu danh tính TLS"
           }
         }
       }
@@ -8977,6 +10093,12 @@
             "state" : "translated",
             "value" : "اختر سلسلة الشهادات (الشهادة الطرفية أولًا) ومفتاحها الخاص المطابِق بصيغة PEM كلًا على حدة. لا تختر إلا ملفات تتحكم فيها. تُقرأ الملفات الأصلية ولا تُعدَّل مطلقًا."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy chọn riêng chuỗi chứng chỉ (chứng chỉ lá đứng đầu) và khóa riêng PEM tương ứng. Chỉ chọn các tệp mà bạn kiểm soát. Các bản gốc chỉ được đọc, không bao giờ bị sửa đổi."
+          }
         }
       }
     },
@@ -9023,6 +10145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "توقيع من «الملفات»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ký từ Tệp"
           }
         }
       }
@@ -9071,6 +10199,12 @@
             "state" : "translated",
             "value" : "اكتُشف توقيع"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã phát hiện chữ ký"
+          }
         }
       }
     },
@@ -9117,6 +10251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حُفظت هوية TLS في مساحة خاصة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã lưu danh tính TLS vào vùng riêng tư."
           }
         }
       }
@@ -9165,6 +10305,12 @@
             "state" : "translated",
             "value" : "يمكن إكمال الاستيراد من دون فتح خيارات التوقيع. ستجد التطبيق المستورَد في مكتبتك."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể hoàn tất việc nhập mà không cần mở tùy chọn ký. Ứng dụng đã nhập nằm trong Thư viện."
+          }
         }
       }
     },
@@ -9211,6 +10357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر فتح الملف المحدد."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không mở được tệp đã chọn."
           }
         }
       }
@@ -9259,6 +10411,12 @@
             "state" : "translated",
             "value" : "لم يعد هذا العنصر متاحًا. لم يُحدَّد أي تطبيق آخر."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mục này không còn khả dụng. Không có ứng dụng nào khác được chọn."
+          }
         }
       }
     },
@@ -9305,6 +10463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدم هوية TLS تخصّك وصالحة لـ localhost وموثوقًا بها مسبقًا على هذا الجهاز. لا تظهر نسختها الخاصة في «الملفات». لا ينزّل Feather المفاتيح ولا يغيّر إعدادات الثقة بالجهاز مطلقًا. إذا لم تتوفر هذه الهوية، فاستخدم التثبيت بالإقران المصرّح به."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy dùng danh tính TLS của chính bạn, hợp lệ cho localhost và đã được thiết bị này tin cậy. Bản sao riêng tư của danh tính không xuất hiện trong Tệp. Feather không bao giờ tải khóa về hoặc thay đổi cài đặt tin cậy của thiết bị. Nếu không có danh tính này, hãy dùng phương thức cài đặt qua ghép đôi đã được cấp phép."
           }
         }
       }
@@ -32121,6 +33285,12 @@
             "state" : "translated",
             "value" : "اختيار ملف IPA أو TIPA أو ZIP"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn IPA, TIPA hoặc ZIP"
+          }
         }
       }
     },
@@ -32167,6 +33337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أيقونات المصادر العامة"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biểu tượng nguồn công khai"
           }
         }
       }
@@ -32215,6 +33391,12 @@
             "state" : "translated",
             "value" : "الحد الإجمالي لمساحة الصور على القرص"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng giới hạn dung lượng đĩa cho ảnh"
+          }
         }
       }
     },
@@ -32261,6 +33443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تُشارك في «الملفات» إلا المعاينات التي يمكن إنشاؤها من جديد. تُحفظ أيقونات المصادر العامة التي تستوفي الشروط ويمكن جلبها دون تعريف الهوية كصور مصغّرة منقّاة. وتبقى صور الشبكة الأخرى خاصة. لا تُمسح هنا بيانات الاعتماد أو الحِزم أو السجل مطلقًا."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ các bản xem trước có thể tạo lại mới được chia sẻ trong Tệp. Những biểu tượng nguồn công khai đủ điều kiện và có thể tải ẩn danh được lưu dưới dạng ảnh thu nhỏ đã làm sạch. Các ảnh mạng khác vẫn được giữ riêng tư. Thông tin xác thực, gói và lịch sử không bao giờ bị xóa ở đây."
           }
         }
       }
