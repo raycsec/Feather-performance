@@ -37,6 +37,8 @@ def bind(so):
         'fe_vzip_validate':(i,[p]),
         'fe_vzip_cancel':(None,[p]),
         'fe_vzip_close':(None,[p]),
+        'vtest_fault':(None,[i]),
+        'vtest_flips':(i,[]),
     }
     for name,(restype,args) in specs.items():
         f=getattr(lib,name); f.restype=restype; f.argtypes=args
@@ -192,6 +194,23 @@ def small(lib,tmp):
             else:f.unlink();f.symlink_to(p/'Resources'/'data')
             rc,failed=a.raw(data_offset,128);assert rc and failed==bytes(128),mode
             assert a.raw(0,10)[0] and a.lib.fe_vzip_validate(a.zip),mode
+    # Fault-inject a returned I/O byte after successful manifest creation while
+    # file/mtime/ctime/inode remain unchanged. The uncached block must fail SHA.
+    with Archive(lib,p) as a:
+        assert a.rc==0
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            info=z.getinfo('Payload/Test.app/Resources/data')
+            offset=info.header_offset+30+len(info.filename.encode())+len(info.extra)+300000
+        identity=(p/'Resources'/'data').stat()
+        lib.vtest_fault(1)
+        try:
+            rc,failed=a.raw(offset,128)
+            assert lib.vtest_flips()>0, 'fault wrapper not called'
+            assert rc and failed==bytes(128)
+        finally:lib.vtest_fault(0)
+        after=(p/'Resources'/'data').stat()
+        assert (after.st_ino,after.st_mtime_ns,after.st_ctime_ns)==(identity.st_ino,identity.st_mtime_ns,identity.st_ctime_ns)
+        assert a.raw(offset,128)[0] and a.lib.fe_vzip_validate(a.zip)
     # A finished private signing stage uses original source mode, not its temporary
     # writable staging permissions. Newly introduced files keep stage mode.
     stage=tmp/'stage';stage.mkdir();staged=stage/p.name;shutil.copytree(p,staged)
@@ -246,7 +265,7 @@ def large(lib,tmp,gib):
 def main():
     with tempfile.TemporaryDirectory() as d:
         tmp=Path(d);so=tmp/'libvirtual.so'
-        subprocess.run(['cc','-Wall','-Wextra','-Werror','-O2','-shared','-fPIC',str(BASE/'Feather/Backend/Server/VirtualStore.c'),str(BASE/'Feather/Utilities/ExternalAppTree/FeatherExternalAppTree.c'),'-lz','-lcrypto','-pthread','-o',str(so)],check=True)
+        subprocess.run(['cc','-Wall','-Wextra','-Werror','-O2','-shared','-fPIC',str(BASE/'Feather/Backend/Server/VirtualStore.c'),str(BASE/'Feather/Utilities/ExternalAppTree/FeatherExternalAppTree.c'),str(BASE/'Tests/VirtualOTA/pread_fault.c'),'-Wl,--wrap=pread','-Wl,--wrap=pread64','-lz','-lcrypto','-pthread','-o',str(so)],check=True)
         lib=bind(so);small(lib,tmp)
         large(lib,tmp,int(os.environ.get('VZIP_GIB','4')))
         print('PASS: production C source via host HTTP; no iOS or Vapor verification')

@@ -53,3 +53,9 @@ space if materialized as a normal non-sparse STORE file. No such file was made.
 The two measured Python+C process peak RSS values were 31388 and 33260 KiB.
 The small archive SHA-256 was
 f3b09d6485d00b9fc6fec65b717a208f98b4aaae5c6d4d11885208ab22fbb506.
+
+A test-only linker wrapper independently verifies the per-block SHA rejection
+path. It flips a returned byte from pread/pread64 only after creating a
+valid index, and confirms that the wrapper ran, the original inode and times
+are unchanged, no corrupted bytes are delivered, and subsequent reads remain
+failed. The wrapper is compiled solely in this test command, not in Feather.
