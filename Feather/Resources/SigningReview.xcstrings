@@ -8989,6 +8989,107 @@
           }
         }
       }
+    },
+    "This signature format or architecture does not expose readable original entitlements. No capability is assumed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن قراءة الاستحقاقات الأصلية مع تنسيق التوقيع هذا أو هذه المعمارية. لا تُفترض أي صلاحية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U tohoto formátu podpisu nebo architektury nelze přečíst původní oprávnění. Žádná oprávnění se nepředpokládají."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei diesem Signaturformat oder dieser Architektur lassen sich die ursprünglichen Berechtigungen nicht lesen. Es werden keine Fähigkeiten vorausgesetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This signature format or architecture does not expose readable original entitlements. No capability is assumed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este formato de firma o esta arquitectura no permite leer los derechos originales. No se da por supuesta ninguna capacidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce format de signature ou cette architecture ne permet pas de lire les droits d’origine. Aucune capacité n’est présumée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format tanda tangan atau arsitektur ini tidak memungkinkan pembacaan hak asli. Tidak ada kemampuan yang diasumsikan tersedia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo formato di firma o questa architettura non consente di leggere le autorizzazioni originali. Non si presume che sia disponibile alcuna funzionalità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この署名形式またはアーキテクチャでは元のエンタイトルメントを読み取れません。どの機能も利用できるとはみなしません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서명 형식이나 아키텍처에서는 원래의 권한 정보를 읽을 수 없습니다. 따라서 어떤 기능도 사용할 수 있다고 간주하지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šis parašo formatas arba architektūra neleidžia perskaityti pradinių teisių. Nelaikoma, kad kuri nors funkcija leidžiama."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten format podpisu lub ta architektura nie pozwala odczytać pierwotnych uprawnień. Nie zakłada się dostępności żadnej funkcji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При таком формате подписи или такой архитектуре не удаётся прочитать исходные права. Ни одна возможность не считается разрешённой по умолчанию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu imza biçiminde veya mimaride özgün yetkiler okunamıyor. Hiçbir yeteneğin kullanılabilir olduğu varsayılmaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đọc được các quyền ban đầu với định dạng chữ ký hoặc kiến trúc này. Vì vậy, không mặc định rằng bất kỳ tính năng nào được cấp phép."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此签名格式或架构下，无法读取原始签名权限。不会据此推定已获准使用任何能力。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -16703,6 +16703,208 @@
           }
         }
       }
+    },
+    "The signer cannot produce the required entitlements for this target.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تستطيع أداة التوقيع إنشاء الاستحقاقات المطلوبة لهذا الهدف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisovací nástroj nedokáže vytvořit oprávnění potřebná pro tento cíl."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierwerkzeug kann die für dieses Ziel erforderlichen Berechtigungen nicht erzeugen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signer cannot produce the required entitlements for this target."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La herramienta de firma no puede generar los derechos necesarios para este destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil de signature ne peut pas générer les droits requis pour cette cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alat penandatanganan tidak dapat menghasilkan hak yang diperlukan untuk target ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo strumento di firma non può generare le autorizzazioni necessarie per questo target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名ツールでは、このターゲットに必要なエンタイトルメントを生成できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 도구가 이 대상에 필요한 권한 정보를 생성할 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašymo įrankis negali suformuoti šiam taikiniui reikalingų teisių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narzędzie do podpisywania nie może wygenerować uprawnień wymaganych przez ten cel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средство подписи не может сформировать права, необходимые для этой цели сборки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama aracı bu hedef için gerekli yetkileri oluşturamıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ký không thể tạo các quyền cần thiết cho đích này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名器无法为此目标生成所需的权限声明。"
+          }
+        }
+      }
+    },
+    "Sign each target in Xcode or select a matching explicit provisioning profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقّع كل هدف في Xcode أو اختر ملف تعريف تزويد يطابق الهدف ويستخدم معرّف تطبيق صريحًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepište každý cíl v Xcode nebo vyberte odpovídající profil s explicitním identifikátorem aplikace."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signiere jedes Ziel in Xcode oder wähle ein passendes Bereitstellungsprofil mit expliziter App-ID."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign each target in Xcode or select a matching explicit provisioning profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma cada destino en Xcode o elige un perfil de aprovisionamiento compatible con un App ID explícito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signez chaque cible dans Xcode ou choisissez un profil d’approvisionnement correspondant, avec un identifiant d’app explicite."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandatangani setiap target di Xcode atau pilih profil penyediaan yang cocok dengan App ID eksplisit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma ogni target in Xcode oppure scegli un profilo di provisioning corrispondente con un App ID esplicito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各ターゲットを Xcode で署名するか、明示的な App ID がターゲットに一致するプロビジョニングプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 대상을 Xcode에서 서명하거나 명시적 App ID가 대상과 일치하는 프로비저닝 프로파일을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašykite kiekvieną taikinį naudodami „Xcode“ arba pasirinkite atitinkantį parengimo profilį su konkrečiu programos identifikatoriumi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpisz każdy cel w Xcode albo wybierz pasujący profil aprowizacji z jawnym identyfikatorem aplikacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишите каждую цель сборки в Xcode либо выберите соответствующий профиль подготовки с явным идентификатором приложения."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her hedefi Xcode ile imzalayın veya açık bir App ID içeren, hedefle eşleşen bir hazırlama profili seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký từng đích trong Xcode hoặc chọn hồ sơ cấp phép có App ID tường minh phù hợp với đích."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 Xcode 中分别为各目标签名，或选择 App ID 明确匹配该目标的描述文件（不使用通配符）。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
