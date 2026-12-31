@@ -6,6 +6,7 @@
 #define _FILE_OFFSET_BITS 64
 #endif
 #include "FARStreamWriter.h"
+#include "FARCodecLeaseImpl.h"
 #include "FARCompressionPolicy.h"
 #include "FARDeflatePool.h"
 #include "../../Backend/Snapshots/FeatherSnapshot.h"
@@ -42,6 +43,8 @@ struct Stream {
     unsigned extraLen;
     int awaitingPrefix, raw;
     unsigned workers;
+    struct FARLease *lease;
+    uint64_t pollBytes, nextPoll;
     FDPool *pool;
     zipFile zip;
     int (*stop)(void *);
@@ -137,10 +140,40 @@ static int open_member(struct Stream *s,int level,uint64_t size) {
         level?Z_DEFLATED:0,level,s->raw,-MAX_WBITS,DEF_MEM_LEVEL,Z_DEFAULT_STRATEGY,NULL,0,(3u<<8)|45,1u<<11,large)
         ==ZIP_OK?0:zip_error(s);
 }
+static int raw_bytes(void *ctx,const unsigned char *data,size_t n);
+/* Poll only at sink boundaries, never inside MiniZip or a codec thread.
+   In a long member the store delivers bounded verified chunks; both time
+   and byte quanta bound how long a progressing writer overlooks a waiter.
+   Explicit-width clients do no polling. Width never grows mid-operation. */
+static int adjust_width(struct Stream *s,size_t incoming) {
+    if (!s->lease || s->workers<=1) return 0;
+    struct timespec t;
+    uint64_t now=0;
+    if (clock_gettime(CLOCK_MONOTONIC,&t)==0)
+        now=(uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
+    s->pollBytes+=incoming;
+    if (now && now<s->nextPoll && s->pollBytes<(4u<<20)) return 0;
+    s->nextPoll=now+250000000;s->pollBytes=0;
+    unsigned keep=s->lease->target(s->lease);
+    if (!keep || keep>=s->workers) return 0;
+    if (s->pool && s->pool->count>keep) {
+        if (s->raw) {
+            int err=fdp_shrink(s->pool,keep,raw_bytes,s);
+            if (err) return err;
+        } else {
+            /* Previous member finished: no partially emitted ZIP payload. */
+            fdp_retire_suffix(s->pool,keep==1?0:keep);
+        }
+    }
+    s->workers=keep;
+    s->lease->retire(s->lease,keep);
+    return 0;
+}
 static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp,uint64_t size,const char *target) {
     struct Stream *s=ctx;
     if(stopped(s))return ECANCELED;
     if(s->regular||!valid_path(path))return EBADMSG;
+    int adjust=adjust_width(s,0);if(adjust)return adjust;
     const char *slash=strchr(path,'/');
     size_t rootlen=slash?(size_t)(slash-path):strlen(path);
     if(!*s->root){
@@ -194,6 +227,7 @@ static int raw_bytes(void *ctx,const unsigned char *data,size_t n) {
 static int bytes(void *ctx,const void *data,size_t count) {
     struct Stream *s=ctx;
     if(!s->regular||count>s->remaining)return EBADMSG;
+    int adjust=adjust_width(s,count);if(adjust)return adjust;
     const unsigned char *p=data;
     if(count&&s->awaitingPrefix){
         if(stopped(s))return ECANCELED;
@@ -224,7 +258,9 @@ static int end(void *ctx) {
     if(s->raw){
         int e=fdp_finish(s->pool,raw_bytes,s);s->raw=0;
         if(e)return e;
-        return zipCloseFileInZipRaw64(s->zip,s->pool->size,s->pool->crc)==ZIP_OK?0:zip_error(s);
+        int rc=zipCloseFileInZipRaw64(s->zip,s->pool->size,s->pool->crc)==ZIP_OK?0:zip_error(s);
+        if (s->workers==1) {fdp_destroy(s->pool);free(s->pool);s->pool=NULL;}
+        return rc;
     }
     return zipCloseFileInZip(s->zip)==ZIP_OK?0:zip_error(s);
 }
@@ -243,14 +279,14 @@ static int outside_store(int d,const char *store) {
     }
     close(cur);return ok;
 }
-int FARWriteSnapshotIPAWithWorkers(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,unsigned workers,
+static int write_snapshot(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,unsigned workers,struct FARLease *lease,
                         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context) {
     if(!store||!uuid||!dest||compression< -2||compression>9||strlen(dest)>=SZIP_PATH)return EINVAL;
     const char *slash=strrchr(dest,'/');
     if(!slash||slash==dest||!valid_component(slash+1,strlen(slash+1)))return EINVAL;
     char parent[SZIP_PATH];
     size_t plen=(size_t)(slash-dest);memcpy(parent,dest,plen);parent[plen]=0;
-    struct Stream s={.dir=-1,.fd=-1,.level=compression,.reserve=reserve,.workers=workers,.stop=cancelled,.notify=progress,.user=context};
+    struct Stream s={.dir=-1,.fd=-1,.level=compression,.reserve=reserve,.workers=workers,.lease=lease,.stop=cancelled,.notify=progress,.user=context};
     if(stopped(&s))return ECANCELED;
     s.dir=open(parent,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if(s.dir<0)return errno;
@@ -296,6 +332,15 @@ done:
     close(s.dir);return err;
 }
 
+int FARWriteSnapshotIPAWithWorkers(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,unsigned workers,
+                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx) {
+    return write_snapshot(store,uuid,generation,dest,compression,reserve,workers,NULL,cancelled,progress,ctx);
+}
+int FARWriteSnapshotIPAWithLease(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,struct FARLease *lease,
+                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx) {
+    if (!lease || !lease->slots || !lease->target || !lease->retire) return EINVAL;
+    return write_snapshot(store,uuid,generation,dest,compression,reserve,lease->slots,lease,cancelled,progress,ctx);
+}
 int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,
                         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context){
     return FARWriteSnapshotIPAWithWorkers(store,uuid,generation,dest,compression,reserve,1,cancelled,progress,context);

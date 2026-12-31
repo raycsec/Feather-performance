@@ -25,9 +25,12 @@ cc -std=gnu11 -fPIC -O2 -Wall -Wextra -Werror -c "$w/FARStreamWriter.c" -o "$wor
 cc -std=gnu11 -fPIC -O2 -c "$c/FeatherSnapshot.c" -o "$work/store.o"
 cc "$libflag" "$work/writer.o" "$work/store.o" "$work/ioapi.o" "$work/zip.o" -lz $crypto -o "$work/exportlib"
 python3 -B "$root/Tests/SnapshotIPA/verify.py" "$work/exportlib" "$work"
+cc -std=gnu11 -fPIC -O2 -Wall -Wextra -Werror -c "$w/FeatherArchiveIO.c" -o "$work/archive.o"
+cc -std=gnu11 -fPIC -O2 -Wall -Wextra -Werror -c "$root/Tests/SnapshotIPA/observed_writer.c" -o "$work/observed.o"
+cc "$libflag" "$work/observed.o" "$work/archive.o" "$work/store.o" "$work/ioapi.o" "$work/zip.o" "$work/unzip.o" -pthread -lz $crypto -o "$work/yieldlib"
+python3 -B "$root/Tests/SnapshotIPA/yield.py" "$work/yieldlib" "$work/live-yield"
 if command -v "${SWIFTC:-swiftc}" >/dev/null 2>&1; then
   # Import only our small C declarations, exactly as the app does.
-  cc -std=gnu11 -O2 -Wall -Wextra -Werror -c "$w/FeatherArchiveIO.c" -o "$work/archive.o"
   printf '#include "%s"\n#include "%s"\n#include "%s"\n' "$w/FARStreamWriter.h" "$c/FeatherSnapshot.h" "$w/FeatherArchiveIO.h" > "$work/api.h"
   target=""
   if [ "$(uname -s)" = Darwin ]; then target="-target $(uname -m)-apple-macosx13.0"; fi

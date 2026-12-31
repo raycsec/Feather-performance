@@ -10,6 +10,33 @@ Compression values `0/1/-1/9` retain store/fast/default/best semantics. Adaptive
 
 Set `FEATHER_LARGE_SNAPSHOT_TEST=1` to capture a sparse synthetic file of **4,295,032,833 bytes** and export it after removing the source. The independent ZIP reader must report a ZIP64 member and consume all decoded bytes, checking both CRC and full SHA against the known stream. Repeated zero blocks keep disk use small but do not model throughput or savings on real apps. This suite does not establish Apple codesigning or installation success.
 
+## Live encoder yield
+
+The app uses `FARWriteSnapshotIPAWithLease` under its already-admitted codec
+lease. When replay is progressing, member/chunk callbacks recheck admission at
+approximately 250 ms **or** 4 MiB intervals. A waiting peer asks a wide writer
+to retain only one slot; thermal/memory ceilings can also shrink in steps.
+Slots are not returned until ordered in-flight fragments have reached the same
+private ZIP and the surplus workers have joined and freed their per-lane
+buffers. Any unsubmitted partial block, byte order, continuation dictionary,
+CRC and logical size are retained. One worker can finish a large current raw
+member; later members use the serial path. Width never grows again for that
+lease. Cancellation/emit failure aborts instead of restarting the member.
+
+This does not preempt blocked filesystem calls or grant extra time while iOS
+suspends the process. Admission remains subject to the **aggregate** safety
+ceiling (a pressure ceiling of one can legitimately keep a peer waiting).
+Returned slots and freed allocations do not prove an immediate RSS drop.
+The explicit-width standalone `WithWorkers` API still has no such governor.
+
+The small `yield.py` fixture exercises the real leased writer with the native
+FIFO and a single multi-MiB member. Test-only counters observe the real
+pthread joins and slot-buffer frees before a peer gets five released slots;
+a second run reduces 6→3→1 using an injected pressure signal. Both independently
+inflate the ZIP, check CRC, SHA-256, permissions and timestamp. Cancellation
+during drain must leave no IPA/partial file and all six slots reusable.
+The raw-fragment tests also force reductions at unaligned chunk boundaries.
+
 ## Transient shared delivery
 
 A producer key includes the published version UUID, expected manifest generation,

@@ -162,6 +162,25 @@ static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len
 #include <time.h>
 static int unchanged(struct stat a, struct stat b);
 #include "FARWorkerGate.h"
+/* Called only by the owner of an export lease. First reduce new admission
+   capacity on pressure, but keep OCCUPIED unchanged until actual retirement. */
+static unsigned export_target(struct FARLease *lease) {
+    unsigned live=lease->live?clamp_workers(lease->live()):FAR_MAX_WORKERS;
+    pthread_mutex_lock(&workersLock);
+    if (live<lease->ceiling) lease->ceiling=live;
+    unsigned cap=lease->ceiling;
+    for (struct FARLease *a=activeLeases;a;a=a->next) if (a->ceiling<cap) cap=a->ceiling;
+    unsigned others=occupied-lease->slots;
+    unsigned target=firstWait || cap<=others ? 1u : cap-others;
+    if (target>lease->slots) target=lease->slots;
+    pthread_mutex_unlock(&workersLock);
+    return target;
+}
+static void export_retire(struct FARLease *lease,unsigned keep) {
+    // This lease is exclusively owned, never freed here. A waiting peer may
+    // wake immediately, so call ONLY after joins and buffer deallocation.
+    if (keep && keep<lease->slots) release_workers(lease,lease->slots-keep);
+}
 int FARAcquireCodecBudget(unsigned wanted,unsigned capacity,FARWorkerCeiling live,FARProgress stop,
                           void *ctx,FARCodecLease **out,unsigned *granted) {
     if (!out || *out || !granted) return EINVAL;
@@ -170,6 +189,7 @@ int FARAcquireCodecBudget(unsigned wanted,unsigned capacity,FARWorkerCeiling liv
     if (!lease) return ENOMEM;
     *granted=acquire_workers(lease,clamp_workers(wanted),clamp_workers(capacity),live,stop,ctx,0);
     if (!*granted) { free(lease);return ECANCELED; }
+    lease->live=live;lease->target=export_target;lease->retire=export_retire;
     *out=lease;return 0;
 }
 void FARReleaseCodecBudget(FARCodecLease *lease) {

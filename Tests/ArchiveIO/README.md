@@ -44,8 +44,11 @@ waiting. Never more than six codec slots; smaller active limits take precedence.
 An extracting lane can yield its slot after its current range for a queueing
 peer. Staging re-samples OS pressure during transfer; any reduction is sticky
 for that operation. Extra lanes finish the range they already own before
-retiring. Snapshot encoding takes its ceiling at admission; it does not promise
-instantaneous preemption on pressure. Standalone C benchmark callers supplying
+retiring. A leased snapshot encoder also rechecks the OS ceiling and waiting
+peers at replay callbacks, including inside a large raw-DEFLATE member. It
+drains completed fragments, joins/releases surplus helpers and their buffers,
+then returns slots. Both paths are cooperative, not instant OS preemption;
+see the [export handoff and limits](../SnapshotIPA/README.md#live-encoder-yield). Standalone C benchmark callers supplying
 a snapshot width directly are responsible for admission. Job/signer/CAS gates
 remain separate; six slots is not a global thread-count or CPU utilization bound.
 

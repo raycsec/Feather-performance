@@ -13,14 +13,17 @@ static int output(void *ctx,const unsigned char *p,size_t n){
 }
 int pack(const unsigned char *src,size_t len,unsigned lanes,size_t feed,
          size_t fail,unsigned char *dst,size_t cap,size_t *written,unsigned long *crc,
-         unsigned *actual,unsigned cycles){
+         unsigned *actual,unsigned cycles,size_t shrinkAt,unsigned keep){
     FDPool *p=calloc(1,sizeof(*p));if(!p)return ENOMEM;
     int e=0;
     for(unsigned j=0;j<cycles;j++){
         Output o={dst,cap,0,fail};if(!fdp_open(p,lanes)){e=EAGAIN;break;}
         *actual=p->count;
         for(size_t off=0;off<len&&!e;){size_t take=len-off;if(take>feed)take=feed;
-            e=fdp_feed(p,src+off,take,output,&o);off+=take;}
+            e=fdp_feed(p,src+off,take,output,&o);off+=take;
+            if(!e && keep && off>=shrinkAt && p->count>keep) {
+                e=fdp_shrink(p,keep,output,&o);*actual=p->count;
+            }}
         if(!e)e=fdp_finish(p,output,&o);
         if(!e&&p->size!=len)e=EIO;
         *written=o.used;*crc=p->crc;
@@ -36,12 +39,12 @@ class Fragments(unittest.TestCase):
         (p/'probe.c').write_text(SRC);name=p/'probe.so'
         subprocess.run([os.environ.get('CC','cc'),'-std=gnu11','-shared','-fPIC','-O2','-Wall','-Wextra','-Werror','-I',ROOT/'Feather/Utilities/ArchiveIO',p/'probe.c','-pthread','-lz','-o',name],check=True)
         cls.lib=C.CDLL(str(name));cls.fn=cls.lib.pack
-        cls.fn.argtypes=[C.c_void_p,C.c_size_t,C.c_uint,C.c_size_t,C.c_size_t,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t),C.POINTER(C.c_ulong),C.POINTER(C.c_uint),C.c_uint]
+        cls.fn.argtypes=[C.c_void_p,C.c_size_t,C.c_uint,C.c_size_t,C.c_size_t,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t),C.POINTER(C.c_ulong),C.POINTER(C.c_uint),C.c_uint,C.c_size_t,C.c_uint]
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
-    def run_case(self,src,l=4,feed=8191,fail=None,cycles=1):
+    def run_case(self,src,l=4,feed=8191,fail=None,cycles=1,shrinkAt=0,keep=0):
         out=C.create_string_buffer(len(src)+len(src)//12+256);written=C.c_size_t();crc=C.c_ulong();actual=C.c_uint()
-        status=self.fn(src,len(src),l,feed,fail if fail is not None else C.c_size_t(-1),out,len(out),C.byref(written),C.byref(crc),C.byref(actual),cycles)
+        status=self.fn(src,len(src),l,feed,fail if fail is not None else C.c_size_t(-1),out,len(out),C.byref(written),C.byref(crc),C.byref(actual),cycles,shrinkAt,keep)
         return status,out.raw[:written.value],crc.value,actual.value
     def good(self,data,**kw):
         rc,encoded,crc,lanes=self.run_case(data,**kw);self.assertEqual(rc,0)
@@ -67,6 +70,15 @@ class Fragments(unittest.TestCase):
     def test_writer_cancellation_with_live_workers(self):
         import errno
         self.assertEqual(self.run_case(random.Random(461).randbytes(3*1024**2),fail=0)[0],errno.ECANCELED)
+    def test_shrink_partial_ring(self):
+        # Full pending fragments + live, not-yet-submitted tail at a nonzero
+        # write index. Preserve ordered raw stream/CRC for each cut.
+        data=(random.Random(23).randbytes(21503)*108)+b"tail"
+        for at in [1001,262144+37,3*262144+3,5*262144+65531]:
+            with self.subTest(at=at):
+                self.good(data,feed=13711,l=6,shrinkAt=at,keep=1)
+        import errno
+        self.assertEqual(self.run_case(data,l=6,feed=13711,shrinkAt=3*262144,keep=1,fail=0)[0],errno.ECANCELED)
     def test_pressure_budget(self):
         self.assertNotEqual(self.run_case(b'abc',l=1)[0],0)
 if __name__=='__main__':unittest.main()

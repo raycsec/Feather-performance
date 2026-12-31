@@ -1,7 +1,7 @@
 /* Private process-wide codec admission for staging extraction and ZIP export.
    Caller-owned FIFO nodes and a hard aggregate ceiling; no dispatch thread
    or detached worker is created by the gate. Never invoke observers locked. */
-struct FARLease { unsigned slots, ceiling; struct FARLease *next; };
+#include "FARCodecLeaseImpl.h"
 struct FARWait { struct FARWait *next; };
 static pthread_mutex_t workersLock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t workersAvailable = PTHREAD_COND_INITIALIZER;

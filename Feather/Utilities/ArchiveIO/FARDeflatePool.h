@@ -20,9 +20,8 @@ typedef struct {
     pthread_t thread;
     pthread_mutex_t lock;
     pthread_cond_t change;
-    unsigned char *data, *out;
+    unsigned char *data, *out, *dictionary;
     uint64_t *seen;
-    unsigned char dictionary[FDP_DICT];
     size_t len, dict, written;
     uLong crc;
     int pending, ready, quit, error;
@@ -82,18 +81,20 @@ static void *fdp_worker(void *arg) {
     pthread_mutex_unlock(&s->lock);
     return NULL;
 }
-static void fdp_destroy(FDPool *p) {
-    for (unsigned i=0;i<p->count;i++) {
+static void fdp_retire_suffix(FDPool *p,unsigned keep) {
+    for (unsigned i=keep;i<p->count;i++) {
         FDPSlot *s=&p->slots[i];pthread_mutex_lock(&s->lock);
         s->quit=1;pthread_cond_signal(&s->change);pthread_mutex_unlock(&s->lock);
     }
-    for(unsigned i=0;i<p->count;i++){
+    for(unsigned i=keep;i<p->count;i++){
         FDPSlot *s=&p->slots[i];pthread_join(s->thread,NULL);
         pthread_cond_destroy(&s->change);pthread_mutex_destroy(&s->lock);
-        free(s->data);free(s->out);free(s->seen);
+        free(s->data);free(s->out);free(s->dictionary);free(s->seen);
+        memset(s,0,sizeof(*s));
     }
-    p->count=0;
+    p->count=keep;
 }
+static void fdp_destroy(FDPool *p) { fdp_retire_suffix(p,0); }
 /* Called before opening the raw ZIP member. Partial allocation/thread failure
    therefore falls back to the serial writer without affecting output. */
 static int fdp_open(FDPool *p,unsigned n) {
@@ -102,15 +103,15 @@ static int fdp_open(FDPool *p,unsigned n) {
         if(n>FDP_MAX)n=FDP_MAX;
         for(unsigned i=0;i<n;i++){
             FDPSlot *s=&p->slots[i];
-            s->data=malloc(FDP_BLOCK);s->out=malloc(FDP_OUT);s->seen=calloc(FBP_BUCKETS,sizeof(*s->seen));
-            if(s->data&&s->out&&pthread_mutex_init(&s->lock,NULL)==0){
+            s->data=malloc(FDP_BLOCK);s->out=malloc(FDP_OUT);s->dictionary=malloc(FDP_DICT);s->seen=calloc(FBP_BUCKETS,sizeof(*s->seen));
+            if(s->data&&s->out&&s->dictionary&&pthread_mutex_init(&s->lock,NULL)==0){
                 if(pthread_cond_init(&s->change,NULL)==0){
                     if(pthread_create(&s->thread,NULL,fdp_worker,s)==0){p->count++;continue;}
                     pthread_cond_destroy(&s->change);
                 }
                 pthread_mutex_destroy(&s->lock);
             }
-            free(s->data);free(s->out);free(s->seen);fdp_destroy(p);p->disabled=1;return 0;
+            free(s->data);free(s->out);free(s->dictionary);free(s->seen);fdp_destroy(p);p->disabled=1;return 0;
         }
     }
     p->read=p->write=p->queued=0;p->tailLen=0;p->size=0;p->crc=0;
@@ -124,6 +125,23 @@ static int fdp_drain(FDPool *p,FDPWrite emit,void *ctx){
     if(e)return e;
     p->crc=crc32_combine(p->crc,s->crc,(z_off_t)s->len);
     p->size+=s->len;s->len=0;p->read=(p->read+1)%p->count;p->queued--;return 0;
+}
+/* Only the writer owns the ring. Drain COMPLETE queued fragments in order;
+   a non-submitted suffix, if present, lives at write. Move just that suffix,
+   not the history/CRC/size. No final block is emitted and no bytes replayed.
+   On emit/codec error leave cleanup to fdp_destroy; never return capacity
+   early or retry output which might have already reached MiniZip. */
+static inline int fdp_shrink(FDPool *p,unsigned keep,FDPWrite emit,void *ctx) {
+    if (!keep || keep>=p->count) return 0;
+    while (p->queued) {int e=fdp_drain(p,emit,ctx);if (e) return e;}
+    if (p->write!=0) {
+        FDPSlot *tail=&p->slots[p->write],*first=&p->slots[0];
+        if (tail->len) memcpy(first->data,tail->data,tail->len);
+        first->len=tail->len;tail->len=0;
+    }
+    p->read=p->write=0;
+    fdp_retire_suffix(p,keep);
+    return 0;
 }
 static void fdp_submit(FDPool *p){
     FDPSlot *s=&p->slots[p->write];

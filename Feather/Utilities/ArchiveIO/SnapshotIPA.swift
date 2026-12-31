@@ -79,7 +79,7 @@ enum SnapshotIPA {
 					defer { FARReleaseCodecBudget(lease) }
 					return store.withUnsafeFileSystemRepresentation { source in
 						output.withUnsafeFileSystemRepresentation { dest in
-							FARWriteSnapshotIPAWithWorkers(source, id, generation, dest, Int32(compression), 64 << 20, granted, { raw in
+							FARWriteSnapshotIPAWithLease(source, id, generation, dest, Int32(compression), 64 << 20, lease, { raw in
 								guard let raw else { return 1 }
 								return Unmanaged<Transfer>.fromOpaque(raw).takeUnretainedValue().shouldStop() ? 1 : 0
 							}, { raw, done, total in

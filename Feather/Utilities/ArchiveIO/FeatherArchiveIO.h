@@ -60,7 +60,8 @@ FARResult FARExtractPinnedIPA(int fd, const char *workspace, uint64_t reserve, u
 typedef unsigned (*FARWorkerCeiling)(void);
 /* The snapshot writer lives in a separate translation unit. Its wrapper
    acquires capacity here before starting codec work, releases after join.
-   An explicit opaque lease owns exactly one grant. Nonzero POSIX error on
+   The live ceiling callback must remain valid until release: a leased writer
+   can resample it and retire part of its grant. Nonzero POSIX error on
    cancellation/allocation failure; never publishes output itself. */
 typedef struct FARLease FARCodecLease;
 int FARAcquireCodecBudget(unsigned wanted,unsigned capacity,FARWorkerCeiling live,FARProgress stop,
