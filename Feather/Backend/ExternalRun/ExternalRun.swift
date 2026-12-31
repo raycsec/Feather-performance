@@ -296,7 +296,7 @@ enum ExternalRun {
                     try await jobs.acquire(id,resource:.io,inputBytes:source.logicalBytes);lane=true
                 } else {
                     staged=nil
-                    guard source.inspection.signatureCandidate else {throw NSError(domain:"Feather.InstallEligibility",code:1)}
+                    guard source.inspection.signatureCandidate else {throw ExternalAppError.directSigningMaterials}
                     // The virtual factory runs the stricter whole-tree native
                     // candidate + encryption gate before building its index.
                     if !stream {try await Task.detached(priority:.utility) {try checkSource(source,signal:signal)}.value}
@@ -322,7 +322,14 @@ enum ExternalRun {
                 jobs.finish(id,detail:ExternalAppWords.t(stream ? "Streaming package ready (installation not confirmed)" : "Temporary IPA ready"))
                 completion(.success(()))
             } catch {
-                completion(.failure(jobs.stopWithError(id,error)))
+                // Keep the Jobs reason (including an earlier cancellation/expiry), but let the
+                // picker show the specific, path-free inspection message instead of workerFailed.
+                if let folderError=error as? ExternalAppError {
+                    let reason: DiagnosticReason = folderError == .directSigningMaterials ? .signatureNotDetected : .workerFailed
+                    let issue=jobs.stopWithError(id,JobIssue(reason:reason))
+                    if issue.reason == reason { completion(.failure(folderError)) }
+                    else { completion(.failure(issue)) }
+                } else { completion(.failure(jobs.stopWithError(id,error))) }
             }
         }
     }

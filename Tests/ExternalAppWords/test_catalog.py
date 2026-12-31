@@ -11,7 +11,13 @@ new = json.loads((resources / "ExternalApp.xcstrings").read_text(encoding="utf-8
 baseline = json.loads((resources / "ExternalDocuments.xcstrings").read_text(encoding="utf-8"))
 locales = set().union(*(entry["localizations"] for entry in baseline["strings"].values()))
 assert locales == {"ar", "cs", "de", "en", "es", "fr", "id", "it", "ja", "ko", "lt", "pl", "ru", "tr", "vi", "zh-Hans"}
-expected = {
+diagnostics = {
+    "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier.",
+    "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build.",
+    "Feather found signs of protected or store-distributed content. Ask the developer for a development build.",
+    "Direct installation needs a signed build with its provisioning profile. Choose a signed build or sign your own app.",
+}
+expected = diagnostics | {
     "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space.",
     "Experimental: stream without a temporary IPA (local OTA only)",
     "Streaming package ready (installation not confirmed)",
@@ -44,6 +50,12 @@ assert new["sourceLanguage"] == "en"
 assert new["version"] == "1.0"
 assert set(new["strings"]) == expected
 
+inspection = (root / "Feather/Utilities/ExternalApp/ExternalAppInspection.swift").read_text()
+for diagnostic in diagnostics:
+    assert f'ExternalAppWords.t("{diagnostic}")' in inspection, diagnostic
+for locale in locales:
+    assert len({new["strings"][key]["localizations"][locale]["stringUnit"]["value"] for key in diagnostics}) == 4, locale
+
 for key, entry in new["strings"].items():
     assert set(entry["localizations"]) == locales, key
     for locale, localized in entry["localizations"].items():
@@ -53,6 +65,8 @@ for key, entry in new["strings"].items():
         assert value.strip() == value and value, (key, locale)
         assert value.count(".app") == key.count(".app"), (key, locale)
         assert value.count("IPA") == key.count("IPA"), (key, locale)
+        for literal in ("arm64","iOS","Info.plist"):
+            assert value.count(literal) == key.count(literal), (key, locale)
         # None of these strings currently contain interpolation arguments.
         assert not re.search(r"%[a-zA-Z@]|%\d+\$", value), (key, locale)
         assert not any(unicodedata.category(c) in {"So", "Cc"} for c in value), (key, locale)

@@ -105,7 +105,9 @@ struct ExternalAppFolderView: View {
         busy=false
         if error is CancellationError {return}
         if let local=error as? ExternalAppError {
-            selection=nil; allowCopy=false; virtualOTA=false; message=local.errorDescription; return
+            // A direct-install eligibility failure does not invalidate the selected developer build.
+            if local != .directSigningMaterials { selection=nil; allowCopy=false; virtualOTA=false }
+            message=local.errorDescription; return
         }
         let classified=JobIssue.safe(error)
         if [.sourceChanged,.accessDenied,.fileMissing,.notReadable,.providerUnavailable,.providerAuthentication].contains(classified.reason) {
