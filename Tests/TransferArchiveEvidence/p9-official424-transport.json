@@ -1,0 +1,399 @@
+{
+  "syntheticOrExplicitlySuppliedTestFilesOnly": true,
+  "physicalDevice": false,
+  "iOSFilesPickerOrBackgroundDaemonTested": false,
+  "hostTransport": "Foundation URLSession ephemeral download delegate -> production DownloadInbox.receive/claim -> independent hash and production FARCaptureOriginal",
+  "packages": [
+    {
+      "file": "IMUNavigator_Feather_STORE.ipa",
+      "bytes": 36883655,
+      "originalDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "sourceUnchanged": true,
+      "localFileNative": {
+        "r": 15,
+        "sink": 0,
+        "commit": 0,
+        "hashed": 36883655,
+        "done": 0,
+        "total": 0,
+        "entries": 0,
+        "app": "",
+        "seal": "",
+        "stagingFallbackResult": 0,
+        "stagedFilesCompared": 31
+      },
+      "realLoopback": {
+        "archive": {
+          "http": 200,
+          "receiptBytes": 36883655,
+          "declared": 36883655,
+          "redirects": 0,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "redirect": {
+          "declared": 36883655,
+          "http": 200,
+          "receiptBytes": 36883655,
+          "redirects": 1,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "redirect307": {
+          "http": 200,
+          "declared": 36883655,
+          "redirects": 1,
+          "receiptBytes": 36883655,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "unknown": {
+          "http": 200,
+          "declared": -1,
+          "redirects": 0,
+          "receiptBytes": 36883655,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "chunked": {
+          "declared": -1,
+          "http": 200,
+          "redirects": 0,
+          "receiptBytes": 36883655,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "range": {
+          "http": 206,
+          "declared": 36883655,
+          "redirects": 0,
+          "receiptBytes": 36883655,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "mislabeled-zip": {
+          "http": 200,
+          "redirects": 0,
+          "declared": 36883655,
+          "receiptBytes": 36883655,
+          "bodyDigest": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883655,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "html": {
+          "rejectedByInbox": true,
+          "observedHTML": true,
+          "http": 200,
+          "declared": 89,
+          "redirects": 0
+        },
+        "mislabeled-text": {
+          "rejectedByInbox": true,
+          "observedHTML": false,
+          "http": 200,
+          "declared": 42,
+          "redirects": 0
+        },
+        "bad-tail": {
+          "http": 200,
+          "redirects": 0,
+          "receiptBytes": 36883633,
+          "declared": 36883633,
+          "bodyDigest": "e81ed346b135500cfa64a8e5e89b84f828205cc53790b582822412798601d696",
+          "native": {
+            "r": 1,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 36883633,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "IMUNavigator_Unsigned.ipa",
+      "bytes": 25397096,
+      "originalDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "sourceUnchanged": true,
+      "localFileNative": {
+        "r": 15,
+        "sink": 0,
+        "commit": 0,
+        "hashed": 25397096,
+        "done": 0,
+        "total": 0,
+        "entries": 0,
+        "app": "",
+        "seal": "",
+        "stagingFallbackResult": 0,
+        "stagedFilesCompared": 31
+      },
+      "realLoopback": {
+        "archive": {
+          "receiptBytes": 25397096,
+          "http": 200,
+          "declared": 25397096,
+          "redirects": 0,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "redirect": {
+          "http": 200,
+          "receiptBytes": 25397096,
+          "redirects": 1,
+          "declared": 25397096,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "redirect307": {
+          "http": 200,
+          "receiptBytes": 25397096,
+          "redirects": 1,
+          "declared": 25397096,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "unknown": {
+          "redirects": 0,
+          "declared": -1,
+          "receiptBytes": 25397096,
+          "http": 200,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "chunked": {
+          "declared": -1,
+          "http": 200,
+          "receiptBytes": 25397096,
+          "redirects": 0,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "range": {
+          "receiptBytes": 25397096,
+          "declared": 25397096,
+          "redirects": 0,
+          "http": 206,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "mislabeled-zip": {
+          "declared": 25397096,
+          "redirects": 0,
+          "http": 200,
+          "receiptBytes": 25397096,
+          "bodyDigest": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+          "native": {
+            "r": 15,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397096,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": "",
+            "stagingFallbackResult": 0,
+            "stagedFilesCompared": 31
+          }
+        },
+        "html": {
+          "rejectedByInbox": true,
+          "observedHTML": true,
+          "http": 200,
+          "declared": 89,
+          "redirects": 0
+        },
+        "mislabeled-text": {
+          "rejectedByInbox": true,
+          "observedHTML": false,
+          "http": 200,
+          "declared": 42,
+          "redirects": 0
+        },
+        "bad-tail": {
+          "declared": 25397074,
+          "redirects": 0,
+          "receiptBytes": 25397074,
+          "http": 200,
+          "bodyDigest": "32e90368f7a5d8c8bf37cf31a7ed33d1832a58a8654e8f1eecfeec0549ea0169",
+          "native": {
+            "r": 1,
+            "sink": 0,
+            "commit": 0,
+            "hashed": 25397074,
+            "done": 0,
+            "total": 0,
+            "entries": 0,
+            "app": "",
+            "seal": ""
+          }
+        }
+      }
+    }
+  ],
+  "nativeSource": "2bb88108d2aba43ed5f696f1fadaba0d54cbf200",
+  "transferSource": "90bdf67223db67c796f7630d10750a41e4eb2524",
+  "host": "Linux Swift 6.0.3, FoundationNetworking, numeric loopback HTTP/1.1",
+  "publicFixtureBuild": "IMUNavigator 4.2.4 build 424, v4.2.4-b424-beta.1",
+  "zipEntriesIncludingDirectories": 47
+}
