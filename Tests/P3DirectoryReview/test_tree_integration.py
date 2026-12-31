@@ -88,6 +88,21 @@ class TreeReview(unittest.TestCase):
             self.assertEqual(self.lib.fe_app_tree_open(os.fsencode(self.app),c.byref(t),NULL,NULL),errno.EILSEQ)
             self.assertFalse(t.value)
 
+    def test_job_cancellation_during_folder_generation_validation(self):
+        for i in range(40): (self.app/f"sample-{i}").write_bytes(b"original")
+        self.open(); ticks=[]
+        @Cancel
+        def stop(_):
+            ticks.append(1); return int(len(ticks)>=12)
+        self.assertEqual(self.lib.fe_app_tree_validate(self.tree,stop,NULL),errno.ECANCELED)
+        self.assertEqual(len(ticks),12)
+        self.assertEqual(self.lib.fe_app_tree_validate(self.tree,NULL,NULL),0)
+        source=(root/'Feather/Utilities/ExternalApp/ExternalAppSource.swift').read_text()
+        run=(root/'Feather/Backend/ExternalRun/ExternalRun.swift').read_text()
+        self.assertIn('if rc == ECANCELED { throw CancellationError() }',source)
+        self.assertNotIn('try source.validate()',run)
+        self.assertGreaterEqual(run.count('try source.validate(signal:signal)'),4)
+
     def test_source_changed_after_pin(self):
         self.open()
         (self.app / "Resources/Repeat-1.bin").write_bytes(b"changed")

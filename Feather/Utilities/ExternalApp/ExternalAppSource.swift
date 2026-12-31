@@ -29,8 +29,19 @@ final class ExternalAppSource: @unchecked Sendable {
     }
     deinit { fe_app_tree_close(tree); release.signal() }
 
-    func validate() throws {
-        guard fe_app_tree_validate(tree,nil,nil) == 0 else { throw ExternalAppError.changed }
+    /// Selection and generation validation can cross many files. Propagate
+    /// the actual job signal rather than holding a provider lease after cancel.
+    func validate(signal: TransferCancellation) throws {
+        try signal.check()
+        let rc = withExtendedLifetime(signal) {
+            fe_app_tree_validate(tree, { raw in
+                guard let raw else { return 1 }
+                return Unmanaged<TransferCancellation>.fromOpaque(raw).takeUnretainedValue().isCancelled ? 1 : 0
+            }, Unmanaged.passUnretained(signal).toOpaque())
+        }
+        if rc == ECANCELED { throw CancellationError() }
+        guard rc == 0 else { throw ExternalAppError.changed }
+        try signal.check()
     }
 
     fileprivate static func open(url:URL, expected:ExternalAppSelection? = nil) async throws -> ExternalAppSource {

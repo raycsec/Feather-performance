@@ -118,7 +118,7 @@ enum ExternalRun {
     private static func stage(source:ExternalAppSource,package:ExternalRunPackage,
                               allowCopyFallback:Bool,signal:TransferCancellation,
                               sample:@escaping @Sendable(Int64,Int64)->Void) throws -> FEAppTreeStageStats {
-        try source.validate()
+        try source.validate(signal:signal)
         let probe=Probe(signal,sample)
         let context=Unmanaged.passUnretained(probe).toOpaque()
         var code:UInt64=0, stats=FEAppTreeStageStats()
@@ -164,7 +164,7 @@ enum ExternalRun {
     }
     private static func makeIPA(source:ExternalAppSource,staged:URL?,package:ExternalRunPackage,
                                 signal:TransferCancellation,sample:@escaping @Sendable(Int64,Int64)->Void) throws {
-        try source.validate()
+        try source.validate(signal:signal)
         let probe=Probe(signal,sample),context=Unmanaged.passUnretained(probe).toOpaque()
         try withExtendedLifetime(probe) {
             if let staged {
@@ -179,7 +179,7 @@ enum ExternalRun {
                 try check(fe_run_package(source.tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
             }
         }
-        try source.validate();try signal.check()
+        try source.validate(signal:signal);try signal.check()
     }
 
     private static func signed(staged:URL,profile:URL,key:URL,password:String,binding:ReviewedSigningMaterial,
@@ -274,7 +274,7 @@ enum ExternalRun {
                         throw JobIssue(reason:.signingReviewChanged)
                     }
                     try await Task.detached(priority:.utility) {
-                        try source.validate()
+                        try source.validate(signal:signal)
                         let current=PublicSigningInputs.inspect(profile,key:key,password:currentPassword)
                         guard ReviewedSigningMaterial(current)==binding,current.summary().permitsConfirmation else {
                             throw JobIssue(reason:.signingReviewChanged)
