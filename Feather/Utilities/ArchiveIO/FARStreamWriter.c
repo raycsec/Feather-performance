@@ -7,6 +7,7 @@
 #endif
 #include "FARStreamWriter.h"
 #include "FARCompressionPolicy.h"
+#include "FARDeflatePool.h"
 #include "../../Backend/Snapshots/FeatherSnapshot.h"
 #include "../../../ThirdPartyNotices/ArchiveIOMiniZip/zip.h"
 #include <errno.h>
@@ -39,7 +40,9 @@ struct Stream {
     zip_fileinfo meta;
     unsigned char extra[9];
     unsigned extraLen;
-    int awaitingPrefix;
+    int awaitingPrefix, raw;
+    unsigned workers;
+    FDPool *pool;
     zipFile zip;
     int (*stop)(void *);
     void (*notify)(void *,int64_t,int64_t);
@@ -131,7 +134,7 @@ static int zip_error(struct Stream *s) { return s->err?s->err:EIO; }
 static int open_member(struct Stream *s,int level,uint64_t size) {
     int large=size>=UINT32_MAX || (level!=0 && size>=UINT32_MAX-(8u<<20));
     return zipOpenNewFileInZip4_64(s->zip,s->member,&s->meta,s->extra,s->extraLen,s->extra,s->extraLen,NULL,
-        level?Z_DEFLATED:0,level,0,-MAX_WBITS,DEF_MEM_LEVEL,Z_DEFAULT_STRATEGY,NULL,0,(3u<<8)|45,1u<<11,large)
+        level?Z_DEFLATED:0,level,s->raw,-MAX_WBITS,DEF_MEM_LEVEL,Z_DEFAULT_STRATEGY,NULL,0,(3u<<8)|45,1u<<11,large)
         ==ZIP_OK?0:zip_error(s);
 }
 static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp,uint64_t size,const char *target) {
@@ -183,6 +186,11 @@ static int begin(void *ctx,const char *path,int type,uint32_t mode,int64_t stamp
     if(type=='L'&&zipWriteInFileInZip(s->zip,target,(unsigned)size)!=ZIP_OK)return zip_error(s);
     return zipCloseFileInZip(s->zip)==ZIP_OK?0:zip_error(s);
 }
+static int raw_bytes(void *ctx,const unsigned char *data,size_t n) {
+    struct Stream *s=ctx;
+    if(stopped(s))return ECANCELED;
+    return zipWriteInFileInZip(s->zip,data,(unsigned)n)==ZIP_OK?0:zip_error(s);
+}
 static int bytes(void *ctx,const void *data,size_t count) {
     struct Stream *s=ctx;
     if(!s->regular||count>s->remaining)return EBADMSG;
@@ -190,8 +198,16 @@ static int bytes(void *ctx,const void *data,size_t count) {
     if(count&&s->awaitingPrefix){
         if(stopped(s))return ECANCELED;
         int level=far_adaptive_level(p,count<64?count:64);
+        if(level==1 && s->workers>1 && s->remaining>=2u*FDP_BLOCK){
+            if(!s->pool)s->pool=calloc(1,sizeof(*s->pool));
+            if(s->pool)s->raw=fdp_open(s->pool,s->workers);
+        }
         int rc=open_member(s,level,s->remaining);if(rc)return rc;
         s->awaitingPrefix=0;
+    }
+    if(s->raw){
+        int e=fdp_feed(s->pool,p,count,raw_bytes,s);if(e)return e;
+        s->remaining-=count;return 0;
     }
     while(count){
         if(stopped(s))return ECANCELED;
@@ -205,6 +221,11 @@ static int end(void *ctx) {
     struct Stream *s=ctx;
     if(!s->regular||s->remaining)return EBADMSG;
     s->regular=0;
+    if(s->raw){
+        int e=fdp_finish(s->pool,raw_bytes,s);s->raw=0;
+        if(e)return e;
+        return zipCloseFileInZipRaw64(s->zip,s->pool->size,s->pool->crc)==ZIP_OK?0:zip_error(s);
+    }
     return zipCloseFileInZip(s->zip)==ZIP_OK?0:zip_error(s);
 }
 static int outside_store(int d,const char *store) {
@@ -222,14 +243,14 @@ static int outside_store(int d,const char *store) {
     }
     close(cur);return ok;
 }
-int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,
+int FARWriteSnapshotIPAWithWorkers(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,unsigned workers,
                         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context) {
     if(!store||!uuid||!dest||compression< -2||compression>9||strlen(dest)>=SZIP_PATH)return EINVAL;
     const char *slash=strrchr(dest,'/');
     if(!slash||slash==dest||!valid_component(slash+1,strlen(slash+1)))return EINVAL;
     char parent[SZIP_PATH];
     size_t plen=(size_t)(slash-dest);memcpy(parent,dest,plen);parent[plen]=0;
-    struct Stream s={.dir=-1,.fd=-1,.level=compression,.reserve=reserve,.stop=cancelled,.notify=progress,.user=context};
+    struct Stream s={.dir=-1,.fd=-1,.level=compression,.reserve=reserve,.workers=workers,.stop=cancelled,.notify=progress,.user=context};
     if(stopped(&s))return ECANCELED;
     s.dir=open(parent,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if(s.dir<0)return errno;
@@ -269,11 +290,16 @@ int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const ch
     if(!err&&stopped(&s))err=ECANCELED;
     if(!err&&linkat(s.dir,part,s.dir,slash+1,0))err=errno; /* no-clobber publication */
 done:
+    if(s.pool){fdp_destroy(s.pool);free(s.pool);}
     if(s.fd>=0)close(s.fd);
     if(created)unlinkat(s.dir,part,0);
     close(s.dir);return err;
 }
 
+int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *dest,int compression,uint64_t reserve,
+                        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context){
+    return FARWriteSnapshotIPAWithWorkers(store,uuid,generation,dest,compression,reserve,1,cancelled,progress,context);
+}
 int FARWriteSnapshotIPA(const char *store,const char *uuid,const char *dest,int compression,uint64_t reserve,
                         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context){
     return FARWriteSnapshotIPAForGeneration(store,uuid,NULL,dest,compression,reserve,cancelled,progress,context);

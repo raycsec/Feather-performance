@@ -19,6 +19,11 @@ int FARWriteSnapshotIPA(const char *store, const char *uuid, const char *destina
 int FARWriteSnapshotIPAForGeneration(const char *store,const char *uuid,const char *generation,const char *destination,
                         int compression,uint64_t reserve,int (*cancelled)(void *),
                         void (*progress)(void *,int64_t,int64_t),void *context);
+/* Adaptive ZIP only. Worker count is provided by the shared admission policy,
+   and clamped at six; existing APIs remain serial. */
+int FARWriteSnapshotIPAWithWorkers(const char *store,const char *uuid,const char *generation,const char *destination,
+                        int compression,uint64_t reserve,unsigned workers,int (*cancelled)(void *),
+                        void (*progress)(void *,int64_t,int64_t),void *context);
 /* Source MUST be the private Package.ipa workspace. Only Documents/Archives
    is an export target. No Files URL is ever accepted as a source or cleaned. */
 int FARExportPrivateIPA(const char *workspace,const char *documents,const char *name,int exclusive,
