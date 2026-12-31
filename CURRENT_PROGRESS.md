@@ -1,5 +1,10 @@
 # Feather Performance · 当前进度
 
+## P7：已发布的 P6 与后续生产候选严格分开
+
+P6 正式 iPhoneOS 工作流 [52966695397](https://github.com/raycsec/Feather-performance/actions/runs/52966695397) 生成了新的未签名 IPA：15,693,233 字节，SHA-256 `9454f37d008a3478507c2923696793f7de8b141e2608b1c67882b090ccc4e44b`。[出件证据](Docs/build-evidence/8f8f928-unsigned.json)和[实际未签名目标 + 授权范围只读验收](Docs/build-evidence/8f8f928-apple-signing-inputs.json)；不证明物理签安，也不将已有签名未知权益视为已保留。下一版的[产品安全/状态矩阵](Docs/REQUIREMENTS-P7.zh-CN.md)须另跑 Apple 上的实际生产文件、真实 SQLite 与随包模型和未签/含旧签对照。
+
+
 ## P6：签名兼容性与 P5 活动编译修复（正式候选）
 
 后续候选：第二轮苹果主机已经验证标准 SDK 链接、正常错误分类与 8 项 profile 封装，但综合签前测试抛出 [Foundation 259](Docs/build-evidence/73483f7-apple-signing-review.json)，没有发布 IPA。下一轮先执行全部签名前置小门，再编译正式设备包。签名前从同一打开的文件句柄验证大小/代次，避免把替换前的 URL 缓存与替换后的字节混用；之前日志不能证明这是用户截图的原因。
