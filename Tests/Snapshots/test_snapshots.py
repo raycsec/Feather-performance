@@ -93,6 +93,29 @@ class Snapshots(unittest.TestCase):
         self.runop(DELETE,v2)
         self.assertFalse(list((self.db/'objects').glob('*/*')))
         self.assertFalse(list((self.db/'hints').iterdir()))
+    def test_readonly_root_same_parent_publication_and_abort(self):
+        sub=self.app/'Nested';sub.mkdir();(sub/'asset').write_bytes(b'owned read-only fixture')
+        (sub/'asset').chmod(0o444);sub.chmod(0o555);self.app.chmod(0o555)
+        source_ino=self.app.stat().st_ino
+        snap=self.capture()
+        result=self.runop(RESTORE,self.v,self.out)
+        saved=self.out/self.app.name
+        self.assertEqual(result.seal,snap.seal); self.assertEqual(saved.stat().st_mode & 0o777,0o555)
+        self.assertEqual((saved/'Nested').stat().st_mode & 0o777,0o555)
+        self.assertEqual((saved/'Nested/asset').read_bytes(),b'owned read-only fixture')
+        # A pre-existing destination is never replaced; the private restored
+        # tree (already 0555 at late publication) can still be cleaned.
+        ino=saved.stat().st_ino
+        with self.assertRaises(OSError) as refused:self.runop(RESTORE,self.v,self.out)
+        self.assertEqual(refused.exception.errno,errno.EEXIST)
+        self.assertEqual(saved.stat().st_ino,ino)
+        self.assertFalse(list(self.out.glob('.fs-restore-*')))
+        self.assertEqual(self.app.stat().st_ino,source_ino)
+        self.assertEqual(self.app.stat().st_mode&0o777,0o555)
+        # Tear down only the copies owned by this test.
+        saved.chmod(0o700);(saved/'Nested').chmod(0o700)
+        self.app.chmod(0o700);sub.chmod(0o700)
+
     def test_mixed_codec_and_legacy_raw_need_no_rewrites(self):
         base=(b'captured original resource bytes.'*BLOCK)[:BLOCK]
         p=self.app/'Text';p.write_bytes(base)

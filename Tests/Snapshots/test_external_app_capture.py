@@ -41,6 +41,25 @@ class ExternalCapture(unittest.TestCase):
         stats=Stats()
         rc=self.lib.fs_snapshot_capture_external(bytes(self.store),v.encode(),t,0,cancel,progress,None,C.byref(stats))
         return rc,stats
+    def test_fully_readonly_external_capture_can_be_restored_without_mutating_source(self):
+        for f in self.app.rglob('*'):f.chmod(0o555 if f.is_dir() or f.name=='Binary' else 0o444)
+        self.app.chmod(0o555)
+        try:
+            v=new();rc,stats=self.capture(self.pin(),v);self.assertEqual(rc,0)
+            out=self.root/'out';out.mkdir();restored=call(self.lib,RESTORE,self.store,v,out)
+            saved=out/self.app.name
+            try:
+                self.assertEqual(restored.seal,stats.seal)
+                self.assertEqual(saved.stat().st_mode & 0o777,0o555)
+                self.assertEqual((saved/'Nested').stat().st_mode & 0o777,0o555)
+                self.assertEqual((saved/'Info.plist').stat().st_mode & 0o777,0o444)
+                self.assertEqual((saved/'Info.plist').read_bytes(),self.info)
+                self.assertFalse(list(out.glob('.fs-restore-*')))
+                self.assertEqual(self.app.stat().st_mode & 0o777,0o555)
+            finally:
+                if saved.exists():saved.chmod(0o700);(saved/'Nested').chmod(0o700)
+        finally:
+            self.app.chmod(0o700);(self.app/'Nested').chmod(0o700)
     def test_metadata_restore_and_reuse(self):
         payload=self.app/"Natural.dat";payload.write_bytes(os.urandom(1024*1024+17))
         os.utime(payload,ns=(1700000000123456789,1700000000123456789))

@@ -174,7 +174,14 @@ static int replay_node(Job *j,int parent,char type,int depth){
     if(type=='D'){
         if(!emit(j,type,&m,0,NULL))return 0;
         if(depth&&j->catalog_add){int e=j->catalog_add(j->catalog_ctx,j->path,type,m.mode,(int64_t)m.sec,0,NULL,0,NULL);if(e)return fail(j,e);}
-        if(restore&&(mkdirat(parent,name,0700)||(fd=openat(parent,name,DF))<0))return fail(j,errno);
+        if(restore){
+            /* one_version created and pinned a private provisional top-level
+               directory in the final parent. Restore the ROOT into that fd;
+               its recorded manifest name/mode never change. Nested paths
+               still use ordinary checked mkdir/open relative to their parent. */
+            if(!depth){if((fd=dup(parent))<0)return fail(j,errno);}
+            else if(mkdirat(parent,name,0700)||(fd=openat(parent,name,DF))<0)return fail(j,errno);
+        }
         while(ok){char sub;if(!raw(j,&sub,1)){ok=0;break;}if(sub=='E')break;ok=replay_node(j,fd,sub,depth+1);}
     }else if(type=='F'){
         if(restore&&(fd=openat(parent,name,WF,0600))<0)return fail(j,errno);
@@ -187,7 +194,7 @@ static int replay_node(Job *j,int parent,char type,int depth){
         if(ok&&restore&&(fd=openat(parent,name,O_SYMLINK|O_CLOEXEC))<0)ok=fail(j,errno);
 #endif
     }
-    if(ok&&restore)ok=set_meta(j,fd,parent,name,type,&m);
+    if(ok&&restore)ok=set_meta(j,fd,parent,depth?name:".",type,&m);
     if(fd>=0&&close(fd)&&ok)ok=fail(j,errno);
     j->path_len=old;j->path[old]=0;return ok;
 }

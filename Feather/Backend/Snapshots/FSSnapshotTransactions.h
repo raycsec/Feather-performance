@@ -129,16 +129,51 @@ static int capture(Job *j,const char *path,const char *uuid){
 }
 static int one_version(Job *j,const char *uuid,const char *path){
     int v=openat(j->root,uuid,DF);if(v<0)return fail(j,errno);
+    struct stat reserved={0};int recorded=0;
     int dst=-1,tmp=-1,created=0,ok=1;char name[64];snprintf(name,sizeof(name),".fs-restore-%s",uuid);
     if(j->op==FS_RESTORE){
         if(!path||(dst=open(path,DF))<0)ok=fail(j,errno);
         else if(mkdirat(dst,name,0700))ok=fail(j,errno);
-        else{created=1;if((tmp=openat(dst,name,DF))<0)ok=fail(j,errno);}}
+        else{
+            created=1;
+            if(fstatat(dst,name,&reserved,AT_SYMLINK_NOFOLLOW)||!S_ISDIR(reserved.st_mode))ok=fail(j,ESTALE);
+            else{recorded=1;if((tmp=openat(dst,name,DF))<0)ok=fail(j,errno);}
+        }}
+    if(ok&&created){
+        struct stat held;
+        if(fstat(tmp,&held)||held.st_dev!=reserved.st_dev||held.st_ino!=reserved.st_ino)ok=fail(j,ESTALE);
+    }
     if(ok)ok=replay(j,v,tmp,uuid);
     close_stream(j);close(v);
-    if(ok&&j->op==FS_RESTORE)ok=running(j)&&(!rename_excl(tmp,j->s->app_name,dst,j->s->app_name)||fail(j,errno));
+    int named=0;
+    if(created&&tmp>=0){
+        struct stat pinned,current;
+        named=!fstat(tmp,&pinned)&&!fstatat(dst,name,&current,AT_SYMLINK_NOFOLLOW)&&
+              S_ISDIR(current.st_mode)&&recorded&&pinned.st_dev==reserved.st_dev&&pinned.st_ino==reserved.st_ino&&
+              pinned.st_dev==current.st_dev&&pinned.st_ino==current.st_ino;
+        if(!named&&ok)ok=fail(j,ESTALE);
+    }
+    if(ok&&j->op==FS_RESTORE){
+        /* Rename WITHIN one parent. Moving an already read-only 0555 app
+           between directories can require write permission on the app's '..'
+           entry. Never chmod the original or publish with the wrong mode. */
+        ok=running(j)&&(!rename_excl(dst,name,dst,j->s->app_name)||fail(j,errno));
+        if(ok)created=0; /* A new sibling appearing under 'name' is not ours. */
+    }
+    if(created&&named){
+        /* Discard only our adopted temporary root. Its saved final mode may
+           already be read-only if a seal, cancellation or no-clobber failed. */
+        int clean=!fchmod(tmp,0700)&&erase(dst,name,0);
+        if(!clean&&ok)ok=fail(j,errno?errno:EIO);
+    }
+    if(created&&tmp<0&&recorded){
+        /* No payload was written if opening our new directory failed. Remove
+           only that recorded empty directory, never recurse without a pin. */
+        struct stat current;
+        if(!fstatat(dst,name,&current,AT_SYMLINK_NOFOLLOW)&&S_ISDIR(current.st_mode)&&
+           current.st_dev==reserved.st_dev&&current.st_ino==reserved.st_ino)(void)unlinkat(dst,name,AT_REMOVEDIR);
+    }
     if(tmp>=0)close(tmp);
-    if(created&&!erase(dst,name,0)&&ok)ok=fail(j,errno);
     if(dst>=0)close(dst);
     return ok;
 }
