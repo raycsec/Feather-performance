@@ -17,6 +17,7 @@ import OSLog
 	// Only an unaccepted link preview, in memory. No OS task or network request
 	// exists until its own alert is confirmed after an authoritative store opened.
 	@State private var packageLinkOffer: URL?
+	@State private var archiveOffer: LaunchFileLease?
 	@State private var folderLease: LaunchFileLease?
 	@State private var reselectNotice = false
 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -66,9 +67,15 @@ import OSLog
 				} else if case .unavailable = phase, launchFile != nil {
 					launchFile = nil; reselectNotice = true
 				}
+				if case .unavailable = phase, archiveOffer != nil {
+					archiveOffer = nil; reselectNotice = true
+				}
 				if case .unavailable = phase, packageLinkOffer != nil {
 					packageLinkOffer = nil; reselectNotice = true
 				}
+			}
+			.sheet(item: $archiveOffer) { file in
+				SystemArchiveReview(file: file)
 			}
 			.alert(.localized("Import from URL"), isPresented: Binding(get:{ library.ready && packageLinkOffer != nil },set:{ if !$0 { packageLinkOffer=nil } }),
 				   presenting:packageLinkOffer) { address in
@@ -83,7 +90,7 @@ import OSLog
 				Text(verbatim:address.host ?? "")
 			}
 			.alert(NSLocalizedString("Library unavailable",tableName:"StoreStartup",comment:""),
-				isPresented: Binding(get:{ library.ready && reselectNotice },set:{ if !$0 { reselectNotice = false } })) {
+				isPresented: Binding(get:{ library.ready && !reviewingDocumentOrLink && reselectNotice },set:{ if !$0 { reselectNotice = false } })) {
 				Button(.localized("OK")) { reselectNotice = false }
 			} message: {
 				Text(verbatim:NSLocalizedString("After the library opens, select the original file or link again.",tableName:"StoreStartup",comment:""))
@@ -98,10 +105,7 @@ import OSLog
 		// No file is copied and no action is taken while the store is unavailable.
 		switch library.gate.phase {
 		case .closed, .opening:
-			let ext = url.pathExtension.lowercased()
-			if launchFile == nil, packageLinkOffer == nil, url.isFileURL, (url.host?.isEmpty != false || url.host == "localhost"),
-				url.user == nil, url.password == nil, ["app","ipa","tipa","zip"].contains(ext),
-				url.query == nil, url.fragment == nil {
+			if launchFile == nil, packageLinkOffer == nil, SystemDocumentIntent(url) != nil {
 				launchFile = LaunchFileLease(url); return
 			}
 			if launchFile == nil, packageLinkOffer == nil, let permitted = try? PackageDownloadAddress.external(url) {
@@ -139,7 +143,7 @@ import OSLog
 			if url.host?.lowercased() == "install" {
 				do {
 					let offer=try PackageDownloadAddress.external(url)
-					if packageLinkOffer == nil { packageLinkOffer=offer }
+					if !reviewingDocumentOrLink { packageLinkOffer=offer }
 				} catch {
 					let message = (error as? PackageDownloadAddress.InputError) == .releasePage
 						? issueText("Paste a direct HTTP or HTTPS download link. A release page is not an app package.")
@@ -147,23 +151,92 @@ import OSLog
 					UIAlertController.showAlertWithOk(title:.localized("Import from URL"),message:message)
 				}
 			}
-        } else if let request = ExternalFolderOpen(url) {
-            // Don't replace an already-open review or start an import/sign/install.
-            if incomingFolder == nil { folderLease = lease; incomingFolder = request }
-        } else if url.isFileURL {
-            ExternalDocumentRouter.route([url], accepted: { selected in
-                FR.handlePackageFile(selected) { _ in withExtendedLifetime(lease) {} }
-            })
-        }
+		} else if url.isFileURL {
+			// Never replace the source underneath an outstanding review.
+			guard !reviewingDocumentOrLink else { return }
+			if let request = ExternalFolderOpen(url) {
+				folderLease = lease ?? LaunchFileLease(url)
+				incomingFolder = request // read-only review, never auto-save/sign/install
+			} else if SystemDocumentIntent(url) == .archive {
+				archiveOffer = lease ?? LaunchFileLease(url)
+			} else {
+				ExternalDocumentRouter.showReason(String.localized("Library") + " → " + String.localized("Import"))
+			}
+		}
+	}
+
+	private var reviewingDocumentOrLink: Bool {
+		incomingFolder != nil || archiveOffer != nil || packageLinkOffer != nil
 	}
 }
 
 /// Holds only an outstanding Files handoff; never encoded or put in the log.
-private final class LaunchFileLease: @unchecked Sendable {
+private final class LaunchFileLease: Identifiable, @unchecked Sendable {
+	let id = UUID()
 	let url: URL
 	private let scoped: Bool
+	var archiveSource: URL? {
+		if scoped { return url }
+		guard let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
+		return SystemDocumentIntent.ownLandingFile(url, documents: docs)
+	}
 	init(_ url: URL) { self.url = url; self.scoped = url.startAccessingSecurityScopedResource() }
 	deinit { if scoped { url.stopAccessingSecurityScopedResource() } }
+}
+
+/// No probe, library job or staging on appearance. Even an already-local Inbox
+/// file requires a positive foreground choice. Keep provider failures in this
+/// same review rather than trying to present a second alert while one dismisses.
+@MainActor private struct SystemArchiveReview: View {
+	let file: LaunchFileLease
+	@Environment(\.dismiss) private var dismiss
+	@State private var probe: Task<Void, Never>?
+	@State private var issue: String?
+
+	var body: some View {
+		NavigationStack {
+			Form {
+				Section {
+					Text(verbatim: fileName)
+					if let issue { Text(verbatim: issue).accessibilityIdentifier("document.open.issue") }
+					if probe != nil && issue == nil { ProgressView() }
+				}
+				Button(ExternalAppWords.t("Import to library"), action: confirm)
+					.accessibilityIdentifier("document.open.import")
+					.disabled(probe != nil || issue != nil)
+			}
+			.navigationTitle(ExternalAppWords.t("Import to library"))
+			.toolbar {
+				ToolbarItem(placement: .cancellationAction) {
+					Button(.localized("Close")) { probe?.cancel(); dismiss() }
+						.accessibilityIdentifier("document.open.close")
+				}
+			}
+		}
+		.interactiveDismissDisabled(probe != nil && issue == nil)
+		.onDisappear { probe?.cancel() }
+	}
+
+	private var fileName: String {
+		// Only the leaf; strip bidi/control characters and never reflect a path.
+		let clean = file.url.lastPathComponent.components(separatedBy: .controlCharacters).joined()
+		return String(clean.prefix(255))
+	}
+
+	private func confirm() {
+		guard probe == nil, issue == nil else { return }
+		guard LibraryAccess.shared.ready, let url = file.archiveSource else {
+			issue = ExternalDocumentKind.unavailable.guidance; return
+		}
+		let source = file
+		probe = ExternalDocumentRouter.route([url], accepted: { selected in
+			guard LibraryAccess.shared.ready else { issue = ExternalDocumentKind.unavailable.guidance; return }
+			// Recognition isn't publication. FR verifies again; the normal job history
+			// reports its actual committed receipt or terminal failure.
+			FR.handlePackageFile(selected) { _ in withExtendedLifetime(source) {} }
+			dismiss()
+		}, rejected: { issue = $0 })
+	}
 }
 
 class AppDelegate: NSObject, UIApplicationDelegate {

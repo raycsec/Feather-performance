@@ -66,6 +66,16 @@ final class FeatherSmoke: XCTestCase {
         let back = app.navigationBars["Archive & Compression"].buttons.firstMatch
         XCTAssertTrue(back.isHittable); back.tap()
     }
+    // XCTest submits a document to the app; it does not prove a Files/provider menu lists Feather.
+    private func reviewArchive(_ file: URL, cancel: Bool = false) {
+        app.open(file)
+        let accept = app.buttons["document.open.import"]
+        XCTAssertTrue(accept.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts[file.lastPathComponent].exists, "The displayed offer must name this source")
+        let action = cancel ? app.buttons["document.open.close"] : accept
+        XCTAssertTrue(action.isHittable && action.isEnabled)
+        action.tap()
+    }
     func testRealLibraryDocumentExportAndHistory() throws {
         let path = try XCTUnwrap(ProcessInfo.processInfo.environment["FEATHER_SMOKE_DOCUMENT"])
         // This is a test-runner input, NOT a launch argument understood by the app.
@@ -78,7 +88,12 @@ final class FeatherSmoke: XCTestCase {
         XCTAssertTrue(importMenu.waitForExistence(timeout:10))
         shot("01-library")
         // Public LaunchServices document-open entry (same production onOpenURL as Files).
-        app.open(document)
+        reviewArchive(document, cancel: true)
+        tapTab("Library")
+        XCTAssertEqual(app.descendants(matching:.any).matching(identifier:"library.item.summary").count, 0,
+                       "Unconfirmed Open In must not create a library item")
+        app.terminate()
+        reviewArchive(document) // Cold open; do not launch the host separately first.
         tapTab("Library")
         let fixture = app.descendants(matching: .any).matching(NSPredicate(format:"identifier == %@ AND label CONTAINS %@", "library.item.summary", "CI Local Fixture")).firstMatch
         XCTAssertTrue(fixture.waitForExistence(timeout:45), "Synthetic document was not imported")
@@ -147,7 +162,7 @@ final class FeatherSmoke: XCTestCase {
         let summary = app.descendants(matching: .any).matching(NSPredicate(
             format:"identifier == %@ AND label CONTAINS %@ AND label CONTAINS %@", "library.item.summary", bundle, name)).firstMatch
         XCTAssertFalse(summary.exists, "Each scenario must start in a fresh app container")
-        app.open(archive)
+        reviewArchive(archive)
         tapTab("资源库")
         XCTAssertTrue(summary.waitForExistence(timeout: 135), "Frozen device artifact never became the expected library row")
         summary.press(forDuration: 1.1)
@@ -182,12 +197,13 @@ final class FeatherSmoke: XCTestCase {
 
         // Process relaunch confirms a published import, not an in-memory placeholder.
         app.terminate(); launchChinese(); tapTab("资源库"); XCTAssertTrue(summary.waitForExistence(timeout: 20))
-        app.open(try document(env,"FEATHER_SMOKE_MULTI"))
-        let alert = app.alerts.firstMatch
-        XCTAssertTrue(alert.waitForExistence(timeout: 20))
-        XCTAssertTrue(alert.descendants(matching:.staticText).matching(NSPredicate(format:"label CONTAINS %@", "请选择仅包含一个应用的归档")).firstMatch.exists,
+        reviewArchive(try document(env,"FEATHER_SMOKE_MULTI"))
+        let issue = element("document.open.issue")
+        XCTAssertTrue(issue.waitForExistence(timeout: 20))
+        XCTAssertTrue(issue.label.contains("请选择仅包含一个应用的归档"),
                       "Multiple main apps must not be presented as a successful import")
-        XCTAssertEqual(alert.buttons.count, 1); alert.buttons.firstMatch.tap()
+        XCTAssertFalse(app.buttons["document.open.import"].isEnabled)
+        app.buttons["document.open.close"].tap()
         // The malformed CRC is in a non-metadata resource: the document probe accepts the
         // layout; actual extraction/integrity must fail before publishing a second DB row.
         tapTab("设置")
@@ -195,7 +211,7 @@ final class FeatherSmoke: XCTestCase {
         let allocation = element("storage.measuredAllocation")
         XCTAssertTrue(allocation.waitForExistence(timeout: 25), "Storage measurements must actually finish")
         app.terminate(); launchChinese(); tapTab("资源库")
-        app.open(try document(env,"FEATHER_SMOKE_BAD")); tapTab("设置")
+        reviewArchive(try document(env,"FEATHER_SMOKE_BAD")); tapTab("设置")
         let history = element("settings.jobs"); reveal(history); history.tap()
         let terminal = element("job.issue.integrityMismatch")
         XCTAssertTrue(terminal.waitForExistence(timeout: 45), "Wait for actual terminal failure, not a guessed delay")
