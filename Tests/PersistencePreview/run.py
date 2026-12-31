@@ -19,7 +19,7 @@ def main():
             for item in manifest['patches']:
                 f=root/'Tests/PersistencePreview'/item['file']
                 if hashlib.sha256(f.read_bytes()).hexdigest()!=item['sha256']:raise ValueError('patch checksum mismatch')
-                subprocess.run(['git','apply','--check',str(f)],cwd=w,check=True)
+                subprocess.run(['git','apply','--whitespace=error','--check',str(f)],cwd=w,check=True)
                 subprocess.run(['git','apply',str(f)],cwd=w,check=True)
             cmds=[('preset-startup', [sys.executable,'-B','Tests/Storage/test_store_startup.py']),
                   ('retirement-contract',[sys.executable,'-B','Tests/CertificateRetirement/test_contract.py']),
