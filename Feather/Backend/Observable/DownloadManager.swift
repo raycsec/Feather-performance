@@ -31,6 +31,9 @@ final class DownloadManager: NSObject, ObservableObject {
     static let shared = DownloadManager()
     static let sessionIdentifier = (Bundle.main.bundleIdentifier ?? "Feather") + ".transfers.v1"
     @Published var downloads: [Download] = []
+    // Nil until the first real background URLSession inventory completes.
+    // Presentation evidence only, never persisted, never starts a transfer.
+    @Published private(set) var activityTransferInventory: [UUID:Int]?
     var manualDownloads: [Download] { downloads.filter { $0.manual || isManualDownload($0.id) } }
     private var systemSession: URLSession!
     private var completionGate = DownloadEventGate()
@@ -91,7 +94,18 @@ final class DownloadManager: NSObject, ObservableObject {
         systemSession = URLSession(configuration:config,delegate:self,delegateQueue:q)
         systemSession.getAllTasks { tasks in
             DispatchQueue.main.async {
-                for case let task as URLSessionDownloadTask in tasks { _ = self.reconnect(task) }
+                var matched: [UUID:Int] = [:], ambiguous=Set<UUID>()
+                for case let task as URLSessionDownloadTask in tasks {
+                    guard let download=self.reconnect(task), task.state == .running,
+                          let token=Self.token(task), download.jobID == token.identity.jobID,
+                          JobCenter.shared.priorSystemTransferIDs.contains(token.identity.jobID)
+                    else { continue }
+                    let id=token.identity.jobID
+                    if matched[id] != nil { ambiguous.insert(id) }
+                    matched[id] = token.generation
+                }
+                for id in ambiguous { matched.removeValue(forKey:id) }
+                self.activityTransferInventory = matched
             }
         }
         cancellationObserver = JobCenter.shared.$jobs.sink { [weak self] rows in

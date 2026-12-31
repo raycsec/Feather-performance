@@ -16,11 +16,12 @@ struct JobActivitySelection {
     static let handoffGrace: TimeInterval = 1
 
     mutating func select(_ jobs: [JobRecord], modes: [UUID: JobExecutionMode], primary: UUID?,
-                         ownsActivity: Bool, now: TimeInterval) -> Choice {
+                         ownsActivity: Bool, now: TimeInterval, canOwn: (JobRecord) -> Bool = { _ in true }) -> Choice {
         var oldest: JobRecord?, current: JobRecord?
         var active = 0
         for job in jobs where job.status == .running && modes[job.id] != .continued {
             active += 1
+            guard canOwn(job) else { continue }
             oldest = job  // ledger order: newest first
             if job.id == primary { current = job }
         }

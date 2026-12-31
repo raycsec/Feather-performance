@@ -139,22 +139,22 @@ precondition(unknown.terminalActivitySnapshot()==nil)
 print("PASS: real selection policy, pending/granted ownership, concurrent primary changes and five truthful final snapshots")
 
 // Staleness is tied to the last measured change, never to another job's re-render.
-let epoch=Date(timeIntervalSince1970:1000), tracked=UUID()
+let staleEpoch=Date(timeIntervalSince1970:1000), tracked=UUID()
 var observations=JobLedger()
-precondition(observations.start(.download,title:"",stage:TaskPhase.downloading.rawValue,id:tracked,now:epoch))
-precondition(observations.progress(tracked,stage:TaskPhase.downloading.rawValue,current:64,total:256,unit:.bytes,now:epoch))
+precondition(observations.start(.download,title:"",stage:TaskPhase.downloading.rawValue,id:tracked,now:staleEpoch))
+precondition(observations.progress(tracked,stage:TaskPhase.downloading.rawValue,current:64,total:256,unit:.bytes,now:staleEpoch))
 let liveRow=observations.records[0], original=liveRow.publicState(activeCount:1)
 let rerendered=liveRow.publicState(activeCount:9)
-precondition(original.staleDeadline==epoch.addingTimeInterval(15) && rerendered.staleDeadline==original.staleDeadline)
-precondition(original.displaySnapshot(at:epoch.addingTimeInterval(14)).fraction==0.25)
-let waitingSnapshot=original.displaySnapshot(at:epoch.addingTimeInterval(15))
+precondition(original.staleDeadline==staleEpoch.addingTimeInterval(15) && rerendered.staleDeadline==original.staleDeadline)
+precondition(original.displaySnapshot(at:staleEpoch.addingTimeInterval(14)).fraction==0.25)
+let waitingSnapshot=original.displaySnapshot(at:staleEpoch.addingTimeInterval(15))
 precondition(waitingSnapshot.phase == .awaitingUpdate && waitingSnapshot.percent==nil && waitingSnapshot.sampleSpeed==nil)
 precondition(observations.records[0].status == .running && observations.records[0].current==64)
-precondition(observations.progress(tracked,stage:TaskPhase.downloading.rawValue,current:65,total:256,unit:.bytes,now:epoch.addingTimeInterval(20)))
-precondition(observations.records[0].publicState(activeCount:1).displaySnapshot(at:epoch.addingTimeInterval(21)).current==65)
-precondition(observations.progress(tracked,stage:TaskPhase.waitingNetwork.rawValue,current:nil,total:nil,unit:.items,now:epoch.addingTimeInterval(22)))
+precondition(observations.progress(tracked,stage:TaskPhase.downloading.rawValue,current:65,total:256,unit:.bytes,now:staleEpoch.addingTimeInterval(20)))
+precondition(observations.records[0].publicState(activeCount:1).displaySnapshot(at:staleEpoch.addingTimeInterval(21)).current==65)
+precondition(observations.progress(tracked,stage:TaskPhase.waitingNetwork.rawValue,current:nil,total:nil,unit:.items,now:staleEpoch.addingTimeInterval(22)))
 let explicitWait=observations.records[0].publicState(activeCount:1)
-precondition(explicitWait.displaySnapshot(at:epoch.addingTimeInterval(500)).phase == .waitingNetwork)
+precondition(explicitWait.displaySnapshot(at:staleEpoch.addingTimeInterval(500)).phase == .waitingNetwork)
 precondition(observations.end(tracked,status:.interrupted,detail:nil))
 precondition(observations.records[0].publicState(activeCount:0).staleDeadline==nil)
 print("PASS: multi-job re-render does not renew stale data, stale projection is not an operation failure, real samples restore freshness, waiting and terminal stay truthful")
@@ -163,3 +163,64 @@ var unfamiliar=originalObject
 unfamiliar["presentationPurpose"]="unknown-future-display-label"
 let futureJob=try JSONDecoder().decode(JobRecord.self,from:JSONSerialization.data(withJSONObject:unfamiliar))
 precondition(JobJournal.redacted(futureJob).presentationPurpose==nil && futureJob.publicState(activeCount:0).operation == .importApp)
+
+// Cross-launch association: the ONLY reusable input is the matching active,
+// same-generation OS transfer, after the real job ledger has accepted it.
+let transferID=UUID(), epoch=Date(timeIntervalSinceReferenceDate:600)
+var original=JobLedger()
+precondition(original.start(.download,title:"private/user.ipa",stage:"Downloading",id:transferID,systemTransfer:true,now:epoch))
+let link=JobActivityLink(activity:"opaque-system-presentation.1",job:JobActivityKey(original.records[0]))
+var newSession=JobLedger()
+newSession.recover(original.records,message:"interrupted",now:epoch.addingTimeInterval(1))
+func decide(_ row:JobRecord?,_ proof:[UUID:Int]?,live:Bool=true,permitted:Bool=true,grant:Bool=false,wait:Bool=true)->JobActivityRecovery.Decision {
+    JobActivityRecovery.decide(link:link,job:row,live:live,permitted:permitted,systemOwns:grant,matched:proof,mayWait:wait)
+}
+precondition(decide(newSession.records[0],nil) == .waitForInventory)
+precondition(decide(newSession.records[0],nil,wait:false) == .suppressSameAttempt)
+precondition(decide(newSession.records[0],[transferID:0]) == .suppressSameAttempt) // interrupted row is not live
+precondition(newSession.restoreTransfer(transferID,now:epoch.addingTimeInterval(2)))
+let proven = newSession.records[0]
+precondition(decide(proven,[transferID:0]) == .adopt)
+precondition(decide(proven,[transferID:1]) == .suppressSameAttempt)
+precondition(decide(proven,[UUID():0]) == .suppressSameAttempt)
+precondition(decide(proven,[transferID:0],live:false) == .suppressSameAttempt)
+precondition(decide(proven,[transferID:0],permitted:false) == .suppressSameAttempt)
+precondition(decide(proven,[transferID:0],grant:true) == .endSilently)
+precondition(decide(nil,[transferID:0]) == .endSilently)
+var altered = proven; altered.downloadRetryCount=1
+precondition(decide(altered,[transferID:1]) == .suppressSameAttempt)
+precondition(decide(record("Reading",1,2),[transferID:0]) == .endSilently)
+for outcome:JobStatus in [.succeeded,.cancelled,.failed,.handedOff] {
+    var row=proven;row.status=outcome
+    precondition(decide(row,[transferID:0]) == .endFinal)
+}
+var cpu=proven;cpu.awaitingSystemTransfer=nil
+precondition(decide(cpu,[transferID:0]) == .suppressSameAttempt)
+var silenced=JobActivityBindings();silenced.avoidRestart(transferID)
+silenced.prune([proven]);precondition(!silenced.permits(transferID))
+for _ in 0..<20{silenced.avoidRestart(UUID())}
+precondition(silenced.silentUntilIdle && silenced.silent.count<=16)
+silenced.prune([proven]);precondition(!silenced.permits(UUID()))
+silenced.prune([]);precondition(silenced.permits(transferID))
+
+let scratch=FileManager.default.temporaryDirectory.appendingPathComponent("feather-activity-bind-"+UUID().uuidString)
+defer {try? FileManager.default.removeItem(at:scratch)}
+let path=scratch.appendingPathComponent("link.json")
+let disk=JobActivityBindingStore(path)
+let empty=try await disk.read();precondition(empty.current==nil)
+var saved=JobActivityBindings();saved.current=link;try await disk.save(saved)
+let read=try await disk.read();precondition(read==saved)
+let body=String(decoding:try Data(contentsOf:path),as:UTF8.self)
+precondition(!body.contains("private/") && !body.contains("Downloading"))
+let publicBytes=String(decoding:try JSONEncoder().encode(proven.publicState(activeCount:1)),as:UTF8.self)
+precondition(!publicBytes.contains(transferID.uuidString) && !publicBytes.contains(link.activity))
+var detached=saved;detached.current=nil;try await disk.save(detached)
+let switching=try await disk.read();precondition(switching.current==nil) // crash between public owner changes
+try Data(repeating:7,count:9000).write(to:path)
+do {_ = try await disk.read(); fatalError("oversized private binding accepted")}catch {}
+let preservedSize=try Data(contentsOf:path).count;precondition(preservedSize==9000)
+let other=scratch.appendingPathComponent("other");try Data(body.utf8).write(to:other)
+try FileManager.default.removeItem(at:path)
+try FileManager.default.createSymbolicLink(at:path,withDestinationURL:other)
+do { _ = try await disk.read();fatalError("symlink binding accepted") }catch {}
+print("PASS: bounded private binding storage, no IDs in widget data, actual ledger recovery plus exact OS transfer evidence, missing/dismissal/denial/mismatched generation and no automatic re-creation")

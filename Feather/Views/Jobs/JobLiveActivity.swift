@@ -15,7 +15,12 @@ final class JobLiveActivity {
 	private var primaryID: UUID?
 	private var lastState: PublicTaskState?
 	private var lastSent: TimeInterval = 0
-	private var suppressed = false
+	private var bindings=JobActivityBindings()
+    private var loadedBindings=false, hasReadFailed=false, writesUnavailable=false
+    private var eligibleRecovered: UUID?
+    private var startupDeadline: TimeInterval?
+    private let bindingStore=JobActivityBindingStore(FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+        .appendingPathComponent("FeatherActivityPresentation",isDirectory:true).appendingPathComponent("link-v1.json"))
 	private var deniedID: UUID?
 	private var pending = false
 	private var syncing = false
@@ -28,12 +33,12 @@ final class JobLiveActivity {
 
 		// The ledger reclassifies incomplete previous-session work on launch.
 		// Reconcile any surviving lock-screen activity against that ledger.
-		Publishers.CombineLatest(JobCenter.shared.$jobs, JobCenter.shared.$executionModes)
+		Publishers.CombineLatest3(JobCenter.shared.$jobs, JobCenter.shared.$executionModes, DownloadManager.shared.$activityTransferInventory)
 			.sink { [weak self] _ in self?.schedule() }
 			.store(in: &observers)
 		NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
 			.receive(on: DispatchQueue.main)
-			.sink { [weak self] _ in self?.deniedID = nil; self?.schedule() }
+			.sink { [weak self] _ in self?.deniedID = nil; self?.hasReadFailed = false; self?.schedule() }
 			.store(in: &observers)
 	}
 
@@ -52,20 +57,74 @@ final class JobLiveActivity {
 		}
 	}
 
-	private var restored = false
-	private func synchronize() async {
-		if !restored {
-			restored = true
-			for previous in Live.activities {
-				// This process never replays an operation from stale Live Activity data.
-				await end(previous, state: nil)
-			}
-		}
+    /// Save only on owner/suppression changes; ordinary byte updates never write a sidecar.
+    private func save(_ next:JobActivityBindings) async -> Bool {
+        if next==bindings { return true }
+        do { try await bindingStore.save(next);bindings=next;return true }
+        catch { writesUnavailable=true; return false } // Fail closed for this presentation session; do not touch workers.
+    }
 
-		let center = JobCenter.shared
+    private var restored = false
+    private func reconcile(_ center:JobCenter) async -> Bool {
+        guard !center.persistenceUnavailable, !hasReadFailed else{return false}
+        if !loadedBindings {
+            do { bindings=try await bindingStore.read(); loadedBindings=true }
+            catch { hasReadFailed=true;return false } // Do not overwrite a protected or newer sidecar.
+        }
+        var next=bindings
+        let live=Live.activities
+        let link=bindings.current
+        let tracked=link.flatMap { item in live.first(where: { $0.id == item.activity }) }
+        for stray in live where stray.id != tracked?.id { await end(stray,state:nil) }
+        if let link {
+            let row=center.jobs.first(where:{$0.id==link.job.id})
+            let present=tracked.map{$0.activityState == .active || $0.activityState == .stale} ?? false
+            let now=ProcessInfo.processInfo.systemUptime
+            let deadline=startupDeadline ?? now+4
+            startupDeadline=deadline
+            let decision=JobActivityRecovery.decide(link:link,job:row,live:present,
+                permitted:next.permits(link.job.id) && ActivityAuthorizationInfo().areActivitiesEnabled,
+                systemOwns:center.executionModes[link.job.id] == .continued,
+                matched:DownloadManager.shared.activityTransferInventory,mayWait:now<deadline)
+            switch decision {
+            case .waitForInventory:
+                wakeIfNeeded(after:max(0.001,deadline-now));return false
+            case .adopt:
+                activity=tracked; primaryID=link.job.id; eligibleRecovered=link.job.id
+                // Force a fresh projection; never copy counters/estimates from the OS card.
+                lastState=nil;lastSent=0
+            case .endFinal:
+                if let tracked { await end(tracked,state:row?.publicState(activeCount:0).terminalActivitySnapshot()) }
+                next.current=nil
+            case .endSilently,.suppressSameAttempt:
+                if let tracked { await end(tracked,state:nil) }
+                if decision == .suppressSameAttempt { next.avoidRestart(link.job.id) }
+                next.current=nil
+            }
+        }
+        next.prune(center.jobs)
+        if !(await save(next)) {hasReadFailed=true;return false}
+        restored=true;startupDeadline=nil
+        return true
+    }
+
+    private func synchronize() async {
+        let center=JobCenter.shared
+        guard !writesUnavailable else{return}
+        if !restored { guard await reconcile(center) else{return} }
+        var next=bindings;next.prune(center.jobs)
+        if let previous=activity, previous.activityState == .dismissed || previous.activityState == .ended {
+            // No resurrection of the same operation, and no claim about why it disappeared.
+            if let primaryID { next.avoidRestart(primaryID) }
+            next.current=nil;activity=nil;primaryID=nil;lastState=nil;eligibleRecovered=nil
+        }
+        if !(await save(next)) {return}
+        let displayJobs=center.jobs.filter { bindings.permits($0.id) }
         let job: JobRecord, activeCount: Int
-        switch selector.select(center.jobs, modes: center.executionModes, primary: primaryID,
-                               ownsActivity: activity != nil, now: ProcessInfo.processInfo.systemUptime) {
+        switch selector.select(displayJobs, modes:center.executionModes, primary:primaryID,
+                               ownsActivity:activity != nil, now:ProcessInfo.processInfo.systemUptime,canOwn:{
+            !center.priorSystemTransferIDs.contains($0.id) || $0.id == self.eligibleRecovered
+        }) {
         case .idle:
             stopWake()
             if let activity {
@@ -73,7 +132,8 @@ final class JobLiveActivity {
                     .publicState(activeCount: 0).terminalActivitySnapshot()
                 await end(activity, state: final)
             }
-            activity = nil; lastState = nil; primaryID = nil; suppressed = false; deniedID = nil
+            activity = nil; lastState = nil; primaryID = nil; deniedID = nil; eligibleRecovered=nil
+            var cleared=bindings;cleared.current=nil;_ = await save(cleared)
             return
         case .wait(let seconds):
             wakeIfNeeded(after: seconds); return
@@ -81,16 +141,16 @@ final class JobLiveActivity {
             job = selected; activeCount = count
         }
 
-		if let activity, activity.activityState == .dismissed || activity.activityState == .ended {
-			self.activity = nil
-			suppressed = true // Never resurrect an activity dismissed by the user.
-		}
-		guard !suppressed, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+            if let activity { await end(activity,state:nil);self.activity=nil;primaryID=nil;lastState=nil }
+            return
+        }
 
 		let state = JobPaceStore.shared.publicSnapshot(for: job, activeCount: activeCount)
 		let now = ProcessInfo.processInfo.systemUptime
 		if let activity {
-			guard lastState != state || primaryID != job.id else { return }
+			let key=JobActivityKey(job)
+            guard lastState != state || primaryID != job.id || bindings.current?.job != key else { return }
 			// Coalesce bytes/entry ticks into at most one update every two seconds.
 			// Switching tasks or stages and ending an activity bypass this delay.
 			let wait = 2 - (now - lastSent)
@@ -99,7 +159,19 @@ final class JobLiveActivity {
 				return
 			}
 			stopWake()
-			if #available(iOS 16.2, *) {
+            // Invalidate the previous owner BEFORE publishing another job into
+            // the same OS activity. A crash between these steps leaves no
+            // ambiguous binding to adopt. On storage failure, never switch it.
+            if let bound=bindings.current,bound.job != key {
+                var detached=bindings;detached.current=nil
+                guard await save(detached) else {
+                    await end(activity,state:nil);self.activity=nil;primaryID=nil;lastState=nil
+                    return
+                }
+            }
+            guard center.jobs.contains(where:{ $0.id==job.id && $0.startedAt==job.startedAt && $0.status == .running }),
+                  center.executionModes[job.id] != .continued else { pending=true;return }
+            if #available(iOS 16.2, *) {
 				await activity.update(ActivityContent(state: state, staleDate: state.staleDeadline))
 			} else {
 				await activity.update(using: state)
@@ -120,6 +192,15 @@ final class JobLiveActivity {
 			}
 		}
 		primaryID = job.id; lastState = state; lastSent = now
+        if let activity {
+            var rebound=bindings; rebound.current=JobActivityLink(activity:activity.id,job:JobActivityKey(job))
+            if !(await save(rebound)) {
+                // The running worker remains untouched. Never associate a different job
+                // with a durable old binding when persistence is unavailable.
+                await end(activity,state:nil);self.activity=nil;primaryID=nil;lastState=nil
+                deniedID=job.id
+            }
+        }
 	}
 
     private func stopWake() { wake?.cancel(); wake = nil; wakeAt = nil }

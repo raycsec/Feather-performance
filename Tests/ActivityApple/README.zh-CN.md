@@ -24,3 +24,10 @@
 3. 成功、失败、取消、中断、仅交系统五类终止；失败后应能在 App 找到原因与下一步。未知总量有真实字节就显示计数；未取得四次稳定样本时不报速率，未知总量始终不报 ETA/百分比。多语言含一门 RTL；实测 VoiceOver 状态、标题截断，以及恰当的阶段结束时间。只提交去标识的小型测试记录，不公开设备ID、个人app、密钥、路径或凭据。
 
 Apple 系统边界：[长任务](https://developer.apple.com/documentation/backgroundtasks/performing-long-running-tasks-on-ios-and-ipados)、[BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)、[Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)。这些 API 说明不能代替该版本的设备验收。
+
+
+### 跨进程关联与数据边界（仅新候选）
+
+从未签入私人映射的旧 P3/P4 升级，不会猜测哪个系统卡片属于哪个旧任务。新候选把 **ActivityKit 的活动 ID → 账本 UUID、原始创建时刻、当时下载代次** 放在应用私有 Application Support 的独立小型原子文件，不进 Files、备份、日志、任务名、Widget attributes/content 或任何网络请求；限一条当前关联，另外最多16个仅供抑制重复展示的 UUID，超限保守抑制至空闲。仅在主任务/代次/抑制状态变化时异步写入，正常字节通报不写盘。OS 卡的 ID 和任务 UUID 不是同一标识，不能互换或用文件名猜。
+
+重启后只有旧卡仍活跃（或已标过期）、账本匹配同一 UUID+原始时刻，真实 background URLSession 枚举并重新连接唯一运行中的同代下载任务时，才复用同一张旧卡，再从原任务记录投影进度；原卡的数据不参与恢复作业或补造字节。OS 枚举最多等待约4秒执行时间，超时/不能确认/权限不明不复用旧卡，不声称系统已停止传输。旧卡消失可能因用户或系统，不据此编造“用户强退/取消”。其他旧 CPU/签名/安装不会因为活动映射而重放；已有明确终态可结束展示。私有文件锁住、损坏、版本不懂时保留文件，退回 App 内显示。真实重启/锁屏/权限撤销仍需上一节的实机验收；Linux 通过正式策略＋真实临时文件＋真实账本的恢复测试，**不是** iOS 后台守护进程已恢复的证据。

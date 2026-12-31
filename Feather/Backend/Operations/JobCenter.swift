@@ -20,6 +20,15 @@ final class JobCenter: ObservableObject {
 	private var ledger = JobLedger()
 	private var onCancel: [UUID: () -> Void] = [:]
 	private var bootstrapped = false
+    // A receipt/ActivityKit entry is not proof of a live network task. This
+    // private in-process set only identifies attempts known to predate launch.
+    private(set) var priorSystemTransferIDs: Set<UUID> = []
+    private func notePriorSystemTransfers(_ records: [JobRecord]) {
+        priorSystemTransferIDs.formUnion(records.lazy.filter {
+            $0.kind == .download && $0.awaitingSystemTransfer == true && $0.hasStagedArchive != true &&
+            ($0.status == .running || $0.status == .interrupted)
+        }.map(\.id))
+    }
 	private var mayWrite = true
 	private var pendingPublish = false
 	private var lastPublish = -Double.infinity
@@ -44,6 +53,7 @@ final class JobCenter: ObservableObject {
 		bootstrapped = true
 		do {
 			let restored = try journal.read()
+			notePriorSystemTransfers(restored)
 			ledger.recover(restored, message: DiagnosticReason.relaunch.summaryAndNextStep)
 			jobs = ledger.records
 			let previous = Set(restored.filter { $0.status == .running }.map(\.id))
@@ -118,7 +128,10 @@ final class JobCenter: ObservableObject {
 		guard UIApplication.shared.isProtectedDataAvailable else { return false }
 		do {
 			if !mayWrite {
-				ledger.mergeRecovered(try journal.read(),message:"Previous session was interrupted.")
+				let restored = try journal.read()
+				let currentIDs = Set(ledger.records.map(\.id))
+				notePriorSystemTransfers(restored.filter { !currentIDs.contains($0.id) })
+				ledger.mergeRecovered(restored,message:"Previous session was interrupted.")
 				mayWrite=true
 			}
 			let current=ledger.records, store=journal
