@@ -18,6 +18,10 @@ def command(cmd,label,*,read=False,timeout=60):
             # line suffice to distinguish a toolchain error from an assertion failure.
             notes=re.findall(r"([_A-Za-z0-9]+\.(?:swift|c|h)):(\d+):(?:\d+:)?\s*(?:fatal )?error:",(r.stdout+r.stderr).decode(errors="replace"))
             for f,n in sorted(set(notes))[:8]:print("P8_COMPILE_ERROR",f,n,flush=True)
+        if label=="interact-with-production-review":
+            # Extract only fixed, non-secret labels emitted by the test itself.
+            tags=re.findall(rb"P8_REVIEW_UI (repair-blocked|secure-form|reject-wrong|repaired-fresh-review|initial-blocked|still-blocked|choose-B|changed-material-still-blocked|fresh-file-review)\b",r.stdout+r.stderr)
+            if tags:raise Failure(label+"-exit-"+str(r.returncode)+"-last-"+tags[-1].decode())
         raise Failure(label+"-exit-"+str(r.returncode))
     return r.stdout.decode(errors="strict").strip() if read else None
 
@@ -104,7 +108,7 @@ def main():
             stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(480))
             stage="simulator-ready";command(["xcrun","simctl","bootstatus",device,"-b"],stage,timeout=remaining(450))
             stage="interact-with-production-review"
-            command(xc+["test-without-building","-only-testing:"+TEST+"/RecoveryUI","-test-timeouts-enabled","YES",
+            command([v for v in xc if v!="-quiet"]+["test-without-building","-only-testing:"+TEST+"/RecoveryUI","-test-timeouts-enabled","YES",
                     "-maximum-test-execution-time-allowance","180","-resultBundlePath",bundle],stage,timeout=remaining(300))
             stage="independent-readback"
             get=lambda action:json.loads(command(["xcrun","xcresulttool","get","test-results",action,"--path",bundle],stage,read=True,timeout=remaining(30)))

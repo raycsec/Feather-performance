@@ -1,7 +1,9 @@
 import XCTest
+import Darwin
 
 final class RecoveryUI:XCTestCase {
     private let app=XCUIApplication()
+    private func stage(_ name:String) { print("P8_REVIEW_UI "+name); fflush(stdout) }
     private func node(_ id:String)->XCUIElement { app.descendants(matching:.any).matching(identifier:id).firstMatch }
     private func until(_ condition:@escaping ()->Bool, _ message:String, _ timeout:TimeInterval=12) {
         let predicate=NSPredicate { _,_ in condition() }
@@ -33,16 +35,16 @@ final class RecoveryUI:XCTestCase {
         continueAfterFailure=false; executionTimeAllowance=180
         app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US","--missing-credential-fixture"];app.launch()
         XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
-        sheet(1,enabled:false,requireFileReason:false); tap("signingReview.restoreCredential")
+        stage("repair-blocked");sheet(1,enabled:false,requireFileReason:false); tap("signingReview.restoreCredential")
         let field=node("signingReview.password"), save=node("signingReview.saveCredential")
-        until({field.exists && save.exists && !save.isEnabled},"an untouched blank field was accepted")
+        stage("secure-form");until({field.exists && save.exists && !save.isEnabled},"an untouched blank field was accepted")
         field.tap();field.typeText("wrong-fixture")
         tap("signingReview.saveCredential")
         let failure=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "did not open this PKCS#12")).firstMatch
-        XCTAssertTrue(failure.waitForExistence(timeout:10),"wrong explicit input was not rejected by the actual form and parser")
+        stage("reject-wrong");XCTAssertTrue(failure.waitForExistence(timeout:10),"wrong explicit input was not rejected by the actual form and parser")
         until({save.exists && !save.isEnabled},"failed secure input was not cleared")
         field.tap();field.typeText("ui-fixture");tap("signingReview.saveCredential")
-        sheet(2,enabled:true,requireFileReason:false)
+        stage("repaired-fresh-review");sheet(2,enabled:true,requireFileReason:false)
         XCTAssertFalse(node("signingReview.restoreCredential").exists,"already restored")
         tap("signingReview.confirm")
         until({self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=2;ended=2;accepted=1;rejected=1;last=2"},"restoration mistaken for automatic signing approval")
@@ -53,13 +55,13 @@ final class RecoveryUI:XCTestCase {
         continueAfterFailure=false; executionTimeAllowance=180
         app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"];app.launch()
         XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
-        sheet(1,enabled:false);tap("signingReview.checkAgain")
-        sheet(2,enabled:false);tap("signingReview.chooseIdentity")
-        XCTAssertTrue(node("fixture.selectB").waitForExistence(timeout:12));tap("fixture.selectB")
+        stage("initial-blocked");sheet(1,enabled:false);tap("signingReview.checkAgain")
+        stage("still-blocked");sheet(2,enabled:false);tap("signingReview.chooseIdentity")
+        stage("choose-B");XCTAssertTrue(node("fixture.selectB").waitForExistence(timeout:12));tap("fixture.selectB")
         until({ self.node("fixture.selected").exists && self.node("fixture.selected").label=="selected=1" },"fixture row B not selected")
         until({ self.node("fixture.counts").label=="started=2;ended=2;accepted=0;rejected=2;last=0" },"reselection implicitly approved or launched")
-        tap("fixture.begin");sheet(3,enabled:false);tap("signingReview.checkAgain")
-        sheet(4,enabled:true);XCTAssertFalse(node("signingReview.checkAgain").exists,"not an eligible fresh review")
+        stage("changed-material-still-blocked");tap("fixture.begin");sheet(3,enabled:false);tap("signingReview.checkAgain")
+        stage("fresh-file-review");sheet(4,enabled:true);XCTAssertFalse(node("signingReview.checkAgain").exists,"not an eligible fresh review")
         tap("signingReview.confirm")
         until({ self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=4;ended=4;accepted=1;rejected=3;last=4" },"incorrect final consent or unfinished work")
         XCTAssertFalse(node("fixture.failed").exists)
