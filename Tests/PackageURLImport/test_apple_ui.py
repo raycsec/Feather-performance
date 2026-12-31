@@ -4,6 +4,14 @@ import apple_ui as ui
 from unittest.mock import patch
 
 class Checks(unittest.TestCase):
+ def test_expired_case_never_starts_another_tool(self):
+  token=ui.CASE_DEADLINE.set(ui.time.monotonic()-1)
+  try:
+   with patch.object(ui.subprocess,'run') as run:
+    with self.assertRaisesRegex(ui.StageError,'^installSimulatorProduct-case-deadline$'):
+     ui.call(['simctl'],240,'installSimulatorProduct')
+    run.assert_not_called()
+  finally:ui.CASE_DEADLINE.reset(token)
  def test_timeout_preserves_exact_stage_and_only_fixed_public_marker(self):
   with patch.object(ui.subprocess,'run',side_effect=subprocess.TimeoutExpired('xcodebuild',330,output=b'PRIVATE\nP9_URL submit\nP9_URL row')):
    with self.assertRaisesRegex(ui.StageError,'^release-ui-execution-timeout-last-row$'):

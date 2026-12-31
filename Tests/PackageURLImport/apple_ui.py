@@ -1,14 +1,20 @@
 """Two independent public-asset tests through the real Release app on a new simulator.
 Same derived product as the P2 release UI build. No private input/credential and no signing."""
-import argparse,contextlib,hashlib,importlib.util,json,os,pathlib,plistlib,platform,re,sqlite3,subprocess,sys,tempfile,time,uuid
+import argparse,contextlib,contextvars,hashlib,importlib.util,json,os,pathlib,plistlib,platform,re,sqlite3,subprocess,sys,tempfile,time,uuid
 from public_witness import ASSETS
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[2];BID='com.raysec.IMUNavigator'
 TREE='6dae5ef30ec7d2bc007a3d2ad5dbc1f0cd09f405f00664ef5c04e67a62459938'
 METHODS={'store':'testP9ManualStoreAsset','ordinary':'testP9ManualOrdinaryAsset'}
 class StageError(Exception):pass
+CASE_DEADLINE=contextvars.ContextVar('url_case_deadline',default=None)
 def need(x,msg):
  if not x:raise StageError(msg)
 def call(args,timeout=80,stage='host-tool'):
+ deadline=CASE_DEADLINE.get()
+ if deadline is not None:
+  left=deadline-time.monotonic()
+  if left<=0:raise StageError(stage+'-case-deadline')
+  timeout=min(timeout,left)
  # A timeout still identifies the exact operation. Preserve only fixed public test labels.
  try:
   p=subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)
@@ -92,6 +98,8 @@ def main():
    need(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']=='com.raysec.feather','wrongProduct')
    for tag,file,size,sha in ASSETS:
     case={'result':'failed'}
+    # Leave independent time for the other case and exact-device deletion.
+    token=CASE_DEADLINE.set(time.monotonic()+25*60)
     try:
      # Independent fresh simulator for each public package. A failed installation
      # in the first case must not prevent the second via an uninstall failure.
@@ -120,6 +128,7 @@ def main():
       case['originalDownloadJob']=observed_job(observed)
      except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError): pass
     finally:
+     CASE_DEADLINE.reset(token)
      if device and re.fullmatch('[a-fA-F0-9-]{36}',device):
       try:call(['xcrun','simctl','shutdown',device],55,'shutdownSimulator')
       except (StageError,OSError):pass # Deletion itself is the mandatory cleanup.
