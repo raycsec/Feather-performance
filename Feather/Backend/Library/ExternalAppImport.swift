@@ -20,15 +20,20 @@ enum ExternalAppImport {
         let callbacks = Progress(cancelled, progress)
         var stats = FSSnapshotStats()
         let rc = withExtendedLifetime(callbacks) {
-            fs_snapshot_capture_external(root.path,version.uuidString.lowercased(),source.tree,
-                Int32(BundleSnapshotEncodingPolicy.effectiveValue),
-                { ctx in
-                    guard let ctx else { return 1 }
-                    return Unmanaged<Progress>.fromOpaque(ctx).takeUnretainedValue().stopped() ? 1 : 0
-                }, { ctx,done,total in
+            let ctx = Unmanaged.passUnretained(callbacks).toOpaque()
+            let stop: @convention(c) (UnsafeMutableRawPointer?) -> Int32 = { raw in
+                guard let raw else { return 1 }
+                return Unmanaged<Progress>.fromOpaque(raw).takeUnretainedValue().stopped() ? 1 : 0
+            }
+            // Review every admitted regular member for undeclared encrypted
+            // Mach-O, not merely CFBundleExecutable paths. No decryption.
+            let admission=fe_run_check_unencrypted(source.tree,stop,ctx)
+            if admission != 0 { return admission }
+            return fs_snapshot_capture_external(root.path,version.uuidString.lowercased(),source.tree,
+                Int32(BundleSnapshotEncodingPolicy.effectiveValue),stop, { ctx,done,total in
                     guard let ctx else { return }
                     Unmanaged<Progress>.fromOpaque(ctx).takeUnretainedValue().sample(done,total)
-                }, Unmanaged.passUnretained(callbacks).toOpaque(),&stats)
+                },ctx,&stats)
         }
         if rc == ECANCELED { throw CancellationError() }
         if rc == ESTALE { throw JobIssue(reason:.sourceChanged) }
