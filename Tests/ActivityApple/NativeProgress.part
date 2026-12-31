@@ -1,0 +1,11 @@
+
+#if targetEnvironment(simulator) && !targetEnvironment(macCatalyst)
+@available(iOS 26.0, *)
+extension BackgroundTaskManager {
+    /// App-private test file extension: reads a genuinely delivered BGTask, never manufactures one.
+    func featherProbeProgress(_ job:UUID)->(Int64,Int64)? {
+        guard let task=nativeTasks[job] as? BGContinuedProcessingTask else { return nil }
+        return(task.progress.completedUnitCount, task.progress.totalUnitCount)
+    }
+}
+#endif
