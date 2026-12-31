@@ -66,6 +66,7 @@ final class ExternalAppSource: @unchecked Sendable {
                             guard rc != ECANCELED else { throw CancellationError() }
                             guard rc == 0, let handle=tree else {
                                 if expected != nil || [ESTALE,EACCES,EPERM,ENODEV,EIO].contains(rc) { throw ExternalAppError.changed }
+                                if rc == EILSEQ { throw ExternalAppError.filename }
                                 if [ENOENT,ENOTDIR,EEXIST].contains(rc) { throw ExternalAppError.select }
                                 throw ExternalAppError.unsupported
                             }

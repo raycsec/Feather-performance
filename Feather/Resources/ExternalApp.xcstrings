@@ -101,6 +101,106 @@
         }
       }
     },
+    "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحد الملفات التنفيذية أو إحدى المكتبات مفقود أو غير مدعوم. اختر إصدارًا كاملًا مخصصًا لأجهزة iOS بمعمارية arm64."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustitelný soubor nebo knihovna chybí nebo nejsou podporovány. Vyberte úplné sestavení pro zařízení s iOS a architekturou arm64."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine ausführbare Datei oder Bibliothek fehlt oder wird nicht unterstützt. Wähle einen vollständigen Build für iOS-Geräte mit arm64."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta un ejecutable o una biblioteca, o el formato no es compatible. Elige una compilación completa para dispositivos iOS con arquitectura arm64."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un exécutable ou une bibliothèque manque ou n’est pas pris en charge. Choisissez une version complète pour appareils iOS arm64."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas executable atau pustaka tidak ditemukan atau tidak didukung. Pilih build lengkap untuk perangkat iOS arm64."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un eseguibile o una libreria manca o non è supportato. Scegli una build completa per dispositivi iOS arm64."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行ファイルまたはライブラリが見つからないか、対応していない形式です。arm64 の iOS 実機向けの完全なビルドを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행 파일이나 라이브러리가 없거나 지원되지 않습니다. arm64 iOS 기기용으로 빌드된 완전한 앱을 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trūksta vykdomojo failo ar bibliotekos arba jų formatas nepalaikomas. Pasirinkite visą versiją, skirtą arm64 architektūros iOS įrenginiams."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak pliku wykonywalnego lub biblioteki albo ich format nie jest obsługiwany. Wybierz kompletną kompilację dla urządzeń iOS z architekturą arm64."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исполняемый файл или библиотека отсутствует либо имеет неподдерживаемый формат. Выберите полную сборку для устройств iOS с архитектурой arm64."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yürütülebilir dosya veya kitaplık eksik ya da desteklenmiyor. arm64 iOS aygıtları için hazırlanmış eksiksiz bir derleme seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiếu tệp thực thi hoặc thư viện, hoặc định dạng không được hỗ trợ. Hãy chọn bản dựng đầy đủ dành cho thiết bị iOS arm64."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少可执行文件或库，或其格式不受支持。请选择适用于 arm64 iOS 真机的完整构建。"
+          }
+        }
+      }
+    },
     "App folder in Files": {
       "localizations": {
         "ar": {
@@ -801,6 +901,306 @@
         }
       }
     },
+    "Direct installation needs a signed build with its provisioning profile. Choose a signed build or sign your own app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب التثبيت المباشر إصدارًا موقّعًا مع ملف تعريف التزويد الخاص به. اختر إصدارًا موقّعًا أو وقّع تطبيقك الخاص."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přímá instalace vyžaduje podepsané sestavení s příslušným zřizovacím profilem. Vyberte podepsané sestavení nebo podepište svou aplikaci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die direkte Installation ist ein signierter Build mit zugehörigem Bereitstellungsprofil erforderlich. Wähle einen signierten Build oder signiere deine eigene App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct installation needs a signed build with its provisioning profile. Choose a signed build or sign your own app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La instalación directa requiere una compilación firmada con su perfil de aprovisionamiento. Elige una compilación firmada o firma tu propia app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’installation directe nécessite une version signée avec son profil d’approvisionnement. Choisissez une version signée ou signez votre propre app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalasi langsung memerlukan build bertanda tangan beserta profil penyediaannya. Pilih build bertanda tangan atau tanda tangani aplikasi Anda sendiri."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per l’installazione diretta serve una build firmata con il relativo profilo di provisioning. Scegli una build firmata o firma la tua app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接インストールには、対応するプロビジョニングプロファイルを含む署名済みビルドが必要です。署名済みビルドを選ぶか、ご自身のアプリに署名してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 설치하려면 해당 프로비저닝 프로파일을 포함한 서명된 빌드가 필요합니다. 서명된 빌드를 선택하거나 본인의 앱에 서명하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norint įdiegti tiesiogiai, reikia pasirašytos versijos su jai skirtu parengimo profiliu. Pasirinkite pasirašytą versiją arba pasirašykite savo programą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalacja bezpośrednia wymaga podpisanej kompilacji z odpowiednim profilem aprowizacji. Wybierz podpisaną kompilację lub podpisz własną aplikację."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для прямой установки нужна подписанная сборка с соответствующим профилем подготовки. Выберите подписанную сборку или подпишите своё приложение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan yükleme için imzalı bir derleme ve buna ait yetkilendirme profili gerekir. İmzalı bir derleme seçin veya kendi uygulamanızı imzalayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt trực tiếp yêu cầu bản dựng đã ký kèm hồ sơ cấp phép tương ứng. Hãy chọn bản dựng đã ký hoặc ký ứng dụng của chính bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接安装需要已签名的构建及其配套的描述文件。请选择已签名的构建，或为自己的 App 签名。"
+          }
+        }
+      }
+    },
+    "Experimental: stream without a temporary IPA (local OTA only)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجريبي: البث دون ملف IPA مؤقت (OTA المحلي فقط)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentální: přenášet bez dočasného souboru IPA (pouze místní OTA)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell: ohne temporäre IPA-Datei streamen (nur lokales OTA)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental: stream without a temporary IPA (local OTA only)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental: transmitir sin un archivo IPA temporal (solo OTA local)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental : transmettre sans fichier IPA temporaire (OTA locale uniquement)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperimental: alirkan tanpa IPA sementara (khusus OTA lokal)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperimentale: trasmetti senza un IPA temporaneo (solo OTA locale)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実験的機能：一時 IPA を作成せずに転送（ローカル OTA のみ）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험적 기능: 임시 IPA 없이 스트리밍(로컬 OTA 전용)"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperimentinė funkcija: siųsti be laikino IPA failo (tik vietinis OTA)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperymentalne: przesyłaj bez tymczasowego pliku IPA (tylko lokalne OTA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментально: передача без временного IPA (только локальная OTA)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneysel: geçici IPA oluşturmadan aktar (yalnızca yerel OTA)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm: truyền trực tiếp mà không tạo IPA tạm (chỉ OTA cục bộ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验：不创建临时 IPA，直接传输（仅限本地 OTA）"
+          }
+        }
+      }
+    },
+    "Feather found signs of protected or store-distributed content. Ask the developer for a development build.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عثر Feather على مؤشرات لوجود محتوى محمي أو موزّع عبر متجر. اطلب من المطوّر إصدارًا مخصصًا للتطوير."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather našel známky chráněného obsahu nebo obsahu distribuovaného přes obchod. Požádejte vývojáře o vývojové sestavení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather hat Hinweise auf geschützte oder über einen Store vertriebene Inhalte gefunden. Bitte den Entwickler um einen Entwicklungsbuild."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather found signs of protected or store-distributed content. Ask the developer for a development build."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather ha encontrado indicios de contenido protegido o distribuido a través de una tienda. Pide al desarrollador una compilación de desarrollo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather a détecté des indices de contenu protégé ou distribué via une boutique. Demandez une version de développement au développeur."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather menemukan indikasi konten yang dilindungi atau didistribusikan lewat toko aplikasi. Mintalah build pengembangan kepada pengembang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather ha rilevato indizi di contenuti protetti o distribuiti tramite uno store. Chiedi allo sviluppatore una build di sviluppo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護されたコンテンツまたはストア配信用コンテンツの形跡が見つかりました。開発者に開発用ビルドを依頼してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보호된 콘텐츠 또는 스토어에서 배포한 콘텐츠의 흔적이 발견되었습니다. 개발자에게 개발용 빌드를 요청하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Feather“ aptiko apsaugoto arba per parduotuvę platinamo turinio požymių. Paprašykite kūrėjo versijos, skirtos kūrimui."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather wykrył oznaki zawartości chronionej lub dystrybuowanej za pośrednictwem sklepu. Poproś dewelopera o kompilację deweloperską."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather обнаружил признаки защищённого содержимого или распространения через магазин. Попросите разработчика предоставить сборку для разработки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather, korunan veya mağaza üzerinden dağıtılan içeriğe işaret eden öğeler buldu. Geliştiriciden bir geliştirme derlemesi isteyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather đã phát hiện dấu hiệu của nội dung được bảo vệ hoặc được phân phối qua cửa hàng. Hãy yêu cầu nhà phát triển cung cấp bản dựng dành cho phát triển."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather 检测到了内容受保护或经商店分发的迹象。请向开发者索取开发构建。"
+          }
+        }
+      }
+    },
     "Forget selection": {
       "localizations": {
         "ar": {
@@ -1197,6 +1597,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "保留现有签名"
+          }
+        }
+      }
+    },
+    "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبقِ المصدر متصلاً. إذا لم يكن البث مدعومًا، فأوقفه لإنشاء ملف IPA مؤقت. لا يزال iOS بحاجة إلى مساحة للتثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdroj ponechte připojený. Pokud není přenos podporován, vypněte jej a vytvořte dočasný soubor IPA. iOS stále potřebuje místo k instalaci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quelle muss verbunden bleiben. Falls Streaming nicht unterstützt wird, schalte es aus, um eine temporäre IPA-Datei zu erstellen. iOS benötigt weiterhin Speicherplatz für die Installation."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el origen conectado. Si la transmisión no es compatible, desactívala para crear un IPA temporal. iOS sigue necesitando espacio para la instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez la source connectée. Si la transmission en continu n’est pas prise en charge, désactivez-la pour créer un IPA temporaire. iOS a toujours besoin d’espace pour l’installation."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan sumber tetap terhubung. Jika streaming tidak didukung, nonaktifkan opsi ini untuk membuat IPA sementara. iOS tetap memerlukan ruang untuk instalasi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia collegata la sorgente. Se la trasmissione non è supportata, disattivala per creare un IPA temporaneo. iOS richiede comunque spazio per l’installazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送元を接続したままにしてください。ストリーミングに対応していない場合は、この機能をオフにして一時 IPA を作成してください。iOS によるインストールには引き続き空き容量が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본을 계속 연결해 두세요. 스트리밍이 지원되지 않으면 이 기능을 끄고 임시 IPA를 생성하세요. iOS 설치에는 여전히 여유 공간이 필요합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šaltinį palikite prijungtą. Jei srautinis perdavimas nepalaikomas, išjunkite jį ir sukurkite laikiną IPA failą. „iOS“ vis tiek reikia vietos diegimui."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie odłączaj źródła. Jeśli przesyłanie strumieniowe nie jest obsługiwane, wyłącz je, aby utworzyć tymczasowy plik IPA. System iOS nadal potrzebuje miejsca na instalację."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не отключайте источник. Если потоковая передача не поддерживается, отключите её, чтобы создать временный IPA. Для установки в iOS по-прежнему требуется свободное место."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynağı bağlı tutun. Akış desteklenmiyorsa geçici IPA oluşturmak için bu seçeneği kapatın. iOS yükleme için yine de boş alana ihtiyaç duyar."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ nguồn được kết nối. Nếu không hỗ trợ truyền trực tiếp, hãy tắt tùy chọn này để tạo IPA tạm. iOS vẫn cần dung lượng để cài đặt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保持来源连接。如果不支持直接传输，请关闭该选项以创建临时 IPA。iOS 安装仍需要可用空间。"
           }
         }
       }
@@ -1701,6 +2201,106 @@
         }
       }
     },
+    "Streaming package ready (installation not confirmed)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزمة جاهزة للبث (لم يتم تأكيد التثبيت)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček je připraven k přenosu (instalace nebyla potvrzena)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket zum Streamen bereit (Installation nicht bestätigt)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streaming package ready (installation not confirmed)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete listo para transmitir (instalación sin confirmar)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet prêt à être transmis (installation non confirmée)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket siap dialirkan (instalasi belum dikonfirmasi)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetto pronto per la trasmissione (installazione non confermata)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送用パッケージの準備ができました（インストールは未確認）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스트리밍용 패키지 준비 완료(설치 확인 안 됨)"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas paruoštas siųsti (diegimas nepatvirtintas)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet gotowy do przesłania (instalacja niepotwierdzona)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет готов к передаче (установка не подтверждена)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket aktarıma hazır (yükleme onaylanmadı)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói đã sẵn sàng để truyền (chưa xác nhận cài đặt)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待传输的包已就绪（尚未确认安装）"
+          }
+        }
+      }
+    },
     "Temporary IPA ready": {
       "localizations": {
         "ar": {
@@ -2101,6 +2701,106 @@
         }
       }
     },
+    "This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي التطبيق على اسم ملف غير مدعوم أو اسمين يختلفان فقط في حالة الأحرف. يدعم هذا الإصدار أسماء ASCII القابلة للنقل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace obsahuje nepodporovaný název souboru nebo dva názvy lišící se jen velikostí písmen. Tato verze přijímá přenositelné názvy v ASCII."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App enthält einen nicht unterstützten Dateinamen oder zwei Namen, die sich nur durch Groß- und Kleinschreibung unterscheiden. Diese Version akzeptiert portable ASCII-Namen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app contiene un nombre de archivo no compatible o dos nombres que solo difieren en mayúsculas y minúsculas. Esta versión admite nombres ASCII portables."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app contient un nom de fichier non pris en charge ou deux noms qui ne diffèrent que par la casse. Cette version accepte les noms ASCII portables."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ini berisi nama berkas yang tidak didukung atau dua nama yang hanya berbeda huruf besar dan kecil. Versi ini menerima nama ASCII portabel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app contiene un nome file non supportato o due nomi che differiscono solo per le maiuscole. Questa versione accetta nomi ASCII portabili."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非対応のファイル名、または大文字と小文字だけが異なる名前が含まれています。このバージョンでは互換性のある ASCII の名前を使用できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원하지 않는 파일 이름이 있거나 대소문자만 다른 두 이름이 있습니다. 이 버전은 여러 시스템에서 호환되는 ASCII 이름을 지원합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programoje yra nepalaikomas failo vardas arba du vardai skiriasi tik raidžių dydžiu. Ši versija priima skirtingose sistemose tinkamus ASCII vardus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja zawiera nieobsługiwaną nazwę pliku lub dwie nazwy różniące się tylko wielkością liter. Ta wersja obsługuje przenośne nazwy ASCII."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В приложении есть неподдерживаемое имя файла или два имени, различающиеся только регистром. Эта версия принимает переносимые имена в кодировке ASCII."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama, desteklenmeyen bir dosya adı veya yalnızca büyük ve küçük harf kullanımıyla birbirinden ayrılan iki ad içeriyor. Bu sürüm taşınabilir ASCII adlarını kabul eder."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng có tên tệp không được hỗ trợ hoặc hai tên chỉ khác nhau ở chữ hoa và chữ thường. Phiên bản này chấp nhận tên ASCII tương thích giữa các hệ thống."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个 App 含有不支持的文件名，或两个名称仅大小写不同的项目。此版本接受跨平台兼容的 ASCII 名称。"
+          }
+        }
+      }
+    },
     "Unsupported app folder": {
       "localizations": {
         "ar": {
@@ -2197,6 +2897,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "不支持的应用文件夹"
+          }
+        }
+      }
+    },
+    "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنية الحزمة أو بياناتها الوصفية غير مدعومة. اختر إصدارًا كاملًا يحتوي على ملف Info.plist قابل للقراءة ومعرّف للحزمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodporovaná struktura nebo metadata balíčku. Vyberte úplné sestavení s čitelným souborem Info.plist a identifikátorem balíčku."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketstruktur oder Metadaten werden nicht unterstützt. Wähle einen vollständigen Build mit lesbarer Info.plist und Bundle-ID."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La estructura o los metadatos del paquete no son compatibles. Elige una compilación completa con un archivo Info.plist legible y un identificador de paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La structure ou les métadonnées du paquet ne sont pas prises en charge. Choisissez une version complète avec un fichier Info.plist lisible et un identifiant de paquet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Struktur atau metadata bundel tidak didukung. Pilih build lengkap dengan Info.plist yang dapat dibaca dan pengenal bundel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Struttura o metadati del bundle non supportati. Scegli una build completa con un file Info.plist leggibile e un identificatore del bundle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドルの構造またはメタデータに対応していません。読み取り可能な Info.plist とバンドル識別子を含む完全なビルドを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원하지 않는 번들 구조 또는 메타데이터입니다. 읽을 수 있는 Info.plist와 번들 식별자가 포함된 완전한 빌드를 선택하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepalaikoma paketo struktūra arba metaduomenys. Pasirinkite visą versiją su perskaitomu Info.plist failu ir paketo identifikatoriumi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieobsługiwana struktura lub metadane pakietu. Wybierz kompletną kompilację z czytelnym plikiem Info.plist i identyfikatorem pakietu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Структура или метаданные пакета не поддерживаются. Выберите полную сборку с доступным для чтения файлом Info.plist и идентификатором пакета."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket yapısı veya üst verileri desteklenmiyor. Okunabilir bir Info.plist dosyası ve paket tanımlayıcısı içeren eksiksiz bir derleme seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cấu trúc hoặc siêu dữ liệu của gói không được hỗ trợ. Hãy chọn bản dựng đầy đủ có tệp Info.plist đọc được và mã định danh gói."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此软件包结构或元数据。请选择包含可读 Info.plist 和软件包标识符的完整构建。"
           }
         }
       }
@@ -2397,706 +3197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "请仅使用您拥有或获准签名的应用。"
-          }
-        }
-      }
-    },
-    "Experimental: stream without a temporary IPA (local OTA only)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تجريبي: البث دون ملف IPA مؤقت (OTA المحلي فقط)"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experimentální: přenášet bez dočasného souboru IPA (pouze místní OTA)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experimentell: ohne temporäre IPA-Datei streamen (nur lokales OTA)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experimental: stream without a temporary IPA (local OTA only)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experimental: transmitir sin un archivo IPA temporal (solo OTA local)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expérimental : transmettre sans fichier IPA temporaire (OTA locale uniquement)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eksperimental: alirkan tanpa IPA sementara (khusus OTA lokal)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sperimentale: trasmetti senza un IPA temporaneo (solo OTA locale)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "実験的機能：一時 IPA を作成せずに転送（ローカル OTA のみ）"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "실험적 기능: 임시 IPA 없이 스트리밍(로컬 OTA 전용)"
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eksperimentinė funkcija: siųsti be laikino IPA failo (tik vietinis OTA)"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eksperymentalne: przesyłaj bez tymczasowego pliku IPA (tylko lokalne OTA)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Экспериментально: передача без временного IPA (только локальная OTA)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deneysel: geçici IPA oluşturmadan aktar (yalnızca yerel OTA)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thử nghiệm: truyền trực tiếp mà không tạo IPA tạm (chỉ OTA cục bộ)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "实验：不创建临时 IPA，直接传输（仅限本地 OTA）"
-          }
-        }
-      }
-    },
-    "Streaming package ready (installation not confirmed)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الحزمة جاهزة للبث (لم يتم تأكيد التثبيت)"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Balíček je připraven k přenosu (instalace nebyla potvrzena)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paket zum Streamen bereit (Installation nicht bestätigt)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streaming package ready (installation not confirmed)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paquete listo para transmitir (instalación sin confirmar)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paquet prêt à être transmis (installation non confirmée)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paket siap dialirkan (instalasi belum dikonfirmasi)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pacchetto pronto per la trasmissione (installazione non confermata)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "転送用パッケージの準備ができました（インストールは未確認）"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스트리밍용 패키지 준비 완료(설치 확인 안 됨)"
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paketas paruoštas siųsti (diegimas nepatvirtintas)"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pakiet gotowy do przesłania (instalacja niepotwierdzona)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пакет готов к передаче (установка не подтверждена)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paket aktarıma hazır (yükleme onaylanmadı)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói đã sẵn sàng để truyền (chưa xác nhận cài đặt)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待传输的包已就绪（尚未确认安装）"
-          }
-        }
-      }
-    },
-    "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أبقِ المصدر متصلاً. إذا لم يكن البث مدعومًا، فأوقفه لإنشاء ملف IPA مؤقت. لا يزال iOS بحاجة إلى مساحة للتثبيت."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zdroj ponechte připojený. Pokud není přenos podporován, vypněte jej a vytvořte dočasný soubor IPA. iOS stále potřebuje místo k instalaci."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Quelle muss verbunden bleiben. Falls Streaming nicht unterstützt wird, schalte es aus, um eine temporäre IPA-Datei zu erstellen. iOS benötigt weiterhin Speicherplatz für die Installation."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantén el origen conectado. Si la transmisión no es compatible, desactívala para crear un IPA temporal. iOS sigue necesitando espacio para la instalación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gardez la source connectée. Si la transmission en continu n’est pas prise en charge, désactivez-la pour créer un IPA temporaire. iOS a toujours besoin d’espace pour l’installation."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biarkan sumber tetap terhubung. Jika streaming tidak didukung, nonaktifkan opsi ini untuk membuat IPA sementara. iOS tetap memerlukan ruang untuk instalasi."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lascia collegata la sorgente. Se la trasmissione non è supportata, disattivala per creare un IPA temporaneo. iOS richiede comunque spazio per l’installazione."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "転送元を接続したままにしてください。ストリーミングに対応していない場合は、この機能をオフにして一時 IPA を作成してください。iOS によるインストールには引き続き空き容量が必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "원본을 계속 연결해 두세요. 스트리밍이 지원되지 않으면 이 기능을 끄고 임시 IPA를 생성하세요. iOS 설치에는 여전히 여유 공간이 필요합니다."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Šaltinį palikite prijungtą. Jei srautinis perdavimas nepalaikomas, išjunkite jį ir sukurkite laikiną IPA failą. „iOS“ vis tiek reikia vietos diegimui."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie odłączaj źródła. Jeśli przesyłanie strumieniowe nie jest obsługiwane, wyłącz je, aby utworzyć tymczasowy plik IPA. System iOS nadal potrzebuje miejsca na instalację."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не отключайте источник. Если потоковая передача не поддерживается, отключите её, чтобы создать временный IPA. Для установки в iOS по-прежнему требуется свободное место."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaynağı bağlı tutun. Akış desteklenmiyorsa geçici IPA oluşturmak için bu seçeneği kapatın. iOS yükleme için yine de boş alana ihtiyaç duyar."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giữ nguồn được kết nối. Nếu không hỗ trợ truyền trực tiếp, hãy tắt tùy chọn này để tạo IPA tạm. iOS vẫn cần dung lượng để cài đặt."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请保持来源连接。如果不支持直接传输，请关闭该选项以创建临时 IPA。iOS 安装仍需要可用空间。"
-          }
-        }
-      }
-    },
-    "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أحد الملفات التنفيذية أو إحدى المكتبات مفقود أو غير مدعوم. اختر إصدارًا كاملًا مخصصًا لأجهزة iOS بمعمارية arm64."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spustitelný soubor nebo knihovna chybí nebo nejsou podporovány. Vyberte úplné sestavení pro zařízení s iOS a architekturou arm64."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine ausführbare Datei oder Bibliothek fehlt oder wird nicht unterstützt. Wähle einen vollständigen Build für iOS-Geräte mit arm64."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Falta un ejecutable o una biblioteca, o el formato no es compatible. Elige una compilación completa para dispositivos iOS con arquitectura arm64."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un exécutable ou une bibliothèque manque ou n’est pas pris en charge. Choisissez une version complète pour appareils iOS arm64."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berkas executable atau pustaka tidak ditemukan atau tidak didukung. Pilih build lengkap untuk perangkat iOS arm64."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un eseguibile o una libreria manca o non è supportato. Scegli una build completa per dispositivi iOS arm64."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "実行ファイルまたはライブラリが見つからないか、対応していない形式です。arm64 の iOS 実機向けの完全なビルドを選んでください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "실행 파일이나 라이브러리가 없거나 지원되지 않습니다. arm64 iOS 기기용으로 빌드된 완전한 앱을 선택하세요."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trūksta vykdomojo failo ar bibliotekos arba jų formatas nepalaikomas. Pasirinkite visą versiją, skirtą arm64 architektūros iOS įrenginiams."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak pliku wykonywalnego lub biblioteki albo ich format nie jest obsługiwany. Wybierz kompletną kompilację dla urządzeń iOS z architekturą arm64."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Исполняемый файл или библиотека отсутствует либо имеет неподдерживаемый формат. Выберите полную сборку для устройств iOS с архитектурой arm64."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir yürütülebilir dosya veya kitaplık eksik ya da desteklenmiyor. arm64 iOS aygıtları için hazırlanmış eksiksiz bir derleme seçin."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiếu tệp thực thi hoặc thư viện, hoặc định dạng không được hỗ trợ. Hãy chọn bản dựng đầy đủ dành cho thiết bị iOS arm64."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缺少可执行文件或库，或其格式不受支持。请选择适用于 arm64 iOS 真机的完整构建。"
-          }
-        }
-      }
-    },
-    "Direct installation needs a signed build with its provisioning profile. Choose a signed build or sign your own app.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتطلب التثبيت المباشر إصدارًا موقّعًا مع ملف تعريف التزويد الخاص به. اختر إصدارًا موقّعًا أو وقّع تطبيقك الخاص."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Přímá instalace vyžaduje podepsané sestavení s příslušným zřizovacím profilem. Vyberte podepsané sestavení nebo podepište svou aplikaci."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für die direkte Installation ist ein signierter Build mit zugehörigem Bereitstellungsprofil erforderlich. Wähle einen signierten Build oder signiere deine eigene App."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direct installation needs a signed build with its provisioning profile. Choose a signed build or sign your own app."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La instalación directa requiere una compilación firmada con su perfil de aprovisionamiento. Elige una compilación firmada o firma tu propia app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’installation directe nécessite une version signée avec son profil d’approvisionnement. Choisissez une version signée ou signez votre propre app."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalasi langsung memerlukan build bertanda tangan beserta profil penyediaannya. Pilih build bertanda tangan atau tanda tangani aplikasi Anda sendiri."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per l’installazione diretta serve una build firmata con il relativo profilo di provisioning. Scegli una build firmata o firma la tua app."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "直接インストールには、対応するプロビジョニングプロファイルを含む署名済みビルドが必要です。署名済みビルドを選ぶか、ご自身のアプリに署名してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "직접 설치하려면 해당 프로비저닝 프로파일을 포함한 서명된 빌드가 필요합니다. 서명된 빌드를 선택하거나 본인의 앱에 서명하세요."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Norint įdiegti tiesiogiai, reikia pasirašytos versijos su jai skirtu parengimo profiliu. Pasirinkite pasirašytą versiją arba pasirašykite savo programą."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalacja bezpośrednia wymaga podpisanej kompilacji z odpowiednim profilem aprowizacji. Wybierz podpisaną kompilację lub podpisz własną aplikację."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для прямой установки нужна подписанная сборка с соответствующим профилем подготовки. Выберите подписанную сборку или подпишите своё приложение."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Doğrudan yükleme için imzalı bir derleme ve buna ait yetkilendirme profili gerekir. İmzalı bir derleme seçin veya kendi uygulamanızı imzalayın."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cài đặt trực tiếp yêu cầu bản dựng đã ký kèm hồ sơ cấp phép tương ứng. Hãy chọn bản dựng đã ký hoặc ký ứng dụng của chính bạn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "直接安装需要已签名的构建及其配套的描述文件。请选择已签名的构建，或为自己的 App 签名。"
-          }
-        }
-      }
-    },
-    "Feather found signs of protected or store-distributed content. Ask the developer for a development build.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عثر Feather على مؤشرات لوجود محتوى محمي أو موزّع عبر متجر. اطلب من المطوّر إصدارًا مخصصًا للتطوير."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather našel známky chráněného obsahu nebo obsahu distribuovaného přes obchod. Požádejte vývojáře o vývojové sestavení."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather hat Hinweise auf geschützte oder über einen Store vertriebene Inhalte gefunden. Bitte den Entwickler um einen Entwicklungsbuild."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather found signs of protected or store-distributed content. Ask the developer for a development build."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather ha encontrado indicios de contenido protegido o distribuido a través de una tienda. Pide al desarrollador una compilación de desarrollo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather a détecté des indices de contenu protégé ou distribué via une boutique. Demandez une version de développement au développeur."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather menemukan indikasi konten yang dilindungi atau didistribusikan lewat toko aplikasi. Mintalah build pengembangan kepada pengembang."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather ha rilevato indizi di contenuti protetti o distribuiti tramite uno store. Chiedi allo sviluppatore una build di sviluppo."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保護されたコンテンツまたはストア配信用コンテンツの形跡が見つかりました。開発者に開発用ビルドを依頼してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "보호된 콘텐츠 또는 스토어에서 배포한 콘텐츠의 흔적이 발견되었습니다. 개발자에게 개발용 빌드를 요청하세요."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Feather“ aptiko apsaugoto arba per parduotuvę platinamo turinio požymių. Paprašykite kūrėjo versijos, skirtos kūrimui."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather wykrył oznaki zawartości chronionej lub dystrybuowanej za pośrednictwem sklepu. Poproś dewelopera o kompilację deweloperską."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather обнаружил признаки защищённого содержимого или распространения через магазин. Попросите разработчика предоставить сборку для разработки."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather, korunan veya mağaza üzerinden dağıtılan içeriğe işaret eden öğeler buldu. Geliştiriciden bir geliştirme derlemesi isteyin."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather đã phát hiện dấu hiệu của nội dung được bảo vệ hoặc được phân phối qua cửa hàng. Hãy yêu cầu nhà phát triển cung cấp bản dựng dành cho phát triển."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feather 检测到了内容受保护或经商店分发的迹象。请向开发者索取开发构建。"
-          }
-        }
-      }
-    },
-    "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بنية الحزمة أو بياناتها الوصفية غير مدعومة. اختر إصدارًا كاملًا يحتوي على ملف Info.plist قابل للقراءة ومعرّف للحزمة."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nepodporovaná struktura nebo metadata balíčku. Vyberte úplné sestavení s čitelným souborem Info.plist a identifikátorem balíčku."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paketstruktur oder Metadaten werden nicht unterstützt. Wähle einen vollständigen Build mit lesbarer Info.plist und Bundle-ID."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La estructura o los metadatos del paquete no son compatibles. Elige una compilación completa con un archivo Info.plist legible y un identificador de paquete."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La structure ou les métadonnées du paquet ne sont pas prises en charge. Choisissez une version complète avec un fichier Info.plist lisible et un identifiant de paquet."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Struktur atau metadata bundel tidak didukung. Pilih build lengkap dengan Info.plist yang dapat dibaca dan pengenal bundel."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Struttura o metadati del bundle non supportati. Scegli una build completa con un file Info.plist leggibile e un identificatore del bundle."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "バンドルの構造またはメタデータに対応していません。読み取り可能な Info.plist とバンドル識別子を含む完全なビルドを選んでください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지원하지 않는 번들 구조 또는 메타데이터입니다. 읽을 수 있는 Info.plist와 번들 식별자가 포함된 완전한 빌드를 선택하세요."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nepalaikoma paketo struktūra arba metaduomenys. Pasirinkite visą versiją su perskaitomu Info.plist failu ir paketo identifikatoriumi."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nieobsługiwana struktura lub metadane pakietu. Wybierz kompletną kompilację z czytelnym plikiem Info.plist i identyfikatorem pakietu."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Структура или метаданные пакета не поддерживаются. Выберите полную сборку с доступным для чтения файлом Info.plist и идентификатором пакета."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paket yapısı veya üst verileri desteklenmiyor. Okunabilir bir Info.plist dosyası ve paket tanımlayıcısı içeren eksiksiz bir derleme seçin."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cấu trúc hoặc siêu dữ liệu của gói không được hỗ trợ. Hãy chọn bản dựng đầy đủ có tệp Info.plist đọc được và mã định danh gói."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不支持此软件包结构或元数据。请选择包含可读 Info.plist 和软件包标识符的完整构建。"
           }
         }
       }

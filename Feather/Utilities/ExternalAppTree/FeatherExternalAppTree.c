@@ -97,14 +97,14 @@ static int scan(FEAppTree *t,int fd,size_t index,unsigned depth,fe_app_cancel_cb
         if(cancelled(cb,ctx)){e=ECANCELED;break;}
         errno=0;de=readdir(dir);if(!de){e=errno;break;}
         if(!strcmp(de->d_name,".")||!strcmp(de->d_name,".."))continue;
-        if(!component(de->d_name)){e=ENOTSUP;break;}
+        if(!component(de->d_name)){e=EILSEQ;break;}
         size_t nameBytes=strlen(de->d_name)+1;
         if(t->pending_count>=MAX_ENTRIES-t->n||nameBytes>MAX_NAMES-t->pending_names){e=E2BIG;break;}
         if(n==cap){size_t nc=cap?cap*2:32;char **p=realloc(names,nc*sizeof(*p));if(!p){e=ENOMEM;break;}names=p;cap=nc;}
         names[n]=strdup(de->d_name);if(!names[n]){e=ENOMEM;break;}n++;t->pending_count++;t->pending_names+=nameBytes;
     }
     closedir(dir);
-    if(!e&&n>1){qsort(names,n,sizeof(*names),namecmp);for(size_t i=1;i<n;i++)if(!namecmp(&names[i-1],&names[i])){e=EEXIST;break;}}
+    if(!e&&n>1){qsort(names,n,sizeof(*names),namecmp);for(size_t i=1;i<n;i++)if(!namecmp(&names[i-1],&names[i])){e=EILSEQ;break;}}
     for(size_t i=0;!e&&i<n;i++){
         if(cancelled(cb,ctx)){e=ECANCELED;break;}
         struct stat st;if(fstatat(fd,names[i],&st,AT_SYMLINK_NOFOLLOW)){e=errno;break;}
@@ -156,7 +156,7 @@ int fe_app_tree_open(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void *
     if(!path||!out)return EINVAL;
     *out=NULL;
     const char *name=basename_of(path);
-    if(!component(name))return EINVAL;
+    if(!component(name))return EILSEQ;
     FEAppTree *t=new_tree(path);if(!t)return ENOMEM;
     t->name=strdup(name);if(!t->name){fe_app_tree_close(t);return ENOMEM;}
     t->root=open(path,DF);if(t->root<0){int e=errno;fe_app_tree_close(t);return e;}
@@ -182,7 +182,7 @@ int fe_app_tree_select(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void
         if(++count>MAX_ENTRIES){e=E2BIG;break;}
         if(!app_name(de->d_name))continue;
         if(t->name){e=EEXIST;break;}
-        if(!component(de->d_name)){e=ENOTSUP;break;}
+        if(!component(de->d_name)){e=EILSEQ;break;}
         if(fstatat(t->grant,de->d_name,&candidate,AT_SYMLINK_NOFOLLOW)){e=errno;break;}
         if(!S_ISDIR(candidate.st_mode)){e=ENOTSUP;break;}
         if((e=acceptable(&candidate,t->grant_st.st_dev)))break;

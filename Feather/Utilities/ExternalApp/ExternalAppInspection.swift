@@ -4,11 +4,12 @@ import CryptoKit
 import Darwin
 
 enum ExternalAppError: Error, LocalizedError, Equatable {
-    case select, changed, unsupported
+    case select, changed, unsupported, filename
     case bundleMetadata, executable, protectedContent, directSigningMaterials
 
     var errorDescription: String? {
         switch self {
+        case .filename: return ExternalAppWords.t("This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names.")
         case .select: return ExternalAppWords.t("The selected folder must be an .app or contain exactly one .app.")
         case .changed: return ExternalAppWords.t("The folder changed or access expired. Choose it again.")
         case .unsupported: return ExternalAppWords.t("Unsupported app folder")

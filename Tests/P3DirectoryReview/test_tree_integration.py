@@ -74,6 +74,20 @@ class TreeReview(unittest.TestCase):
         finally:
             for d, _, _ in os.walk(self.app):
                 Path(d).chmod(0o700)
+    def test_unrepresentable_member_names_are_distinct_from_bad_app_selection(self):
+        for leaf in ("场景.txt", "音声.txt", "école.txt", "alias:resource", "trailing."):
+            with self.subTest(leaf=leaf):
+                f=self.app/leaf;f.write_text("owned");t=c.c_void_p()
+                try:
+                    self.assertEqual(self.lib.fe_app_tree_open(os.fsencode(self.app),c.byref(t),NULL,NULL),errno.EILSEQ)
+                    self.assertFalse(t.value)
+                finally: f.unlink()
+        p=self.app/"Resources"/"REPEAT-1.BIN"
+        if not p.exists(): # case-sensitive fixture filesystem
+            p.write_bytes(b"conflicting spelling");t=c.c_void_p()
+            self.assertEqual(self.lib.fe_app_tree_open(os.fsencode(self.app),c.byref(t),NULL,NULL),errno.EILSEQ)
+            self.assertFalse(t.value)
+
     def test_source_changed_after_pin(self):
         self.open()
         (self.app / "Resources/Repeat-1.bin").write_bytes(b"changed")
