@@ -45,7 +45,7 @@ test)
     xcodebuild test-without-building -xctestrun "${specs[0]}" -destination "platform=iOS Simulator,id=$id" \
         -only-testing:FeatherSmoke/FeatherSmoke/testP3DirectoryPreflightAndPersistentImport -parallel-testing-enabled NO \
         -test-timeouts-enabled YES -maximum-test-execution-time-allowance 660 -resultBundlePath "$work/P3.xcresult" 2>&1 |
-        awk 'match($0,/P3_ROUTE (preflight|persistent|directoryReopened)/) || match($0,/P3_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH);fflush()}'
+        awk 'match($0,/P3_ROUTE (preflight|persistent|directoryReopened|parentAddressed|parentAndLandmarkConfirmed|confirmedParentSelected|exactPackageSelected|exactPackageInspected)/) || match($0,/P3_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH);fflush()}'
     ;;
 verify)
     read_id "$work/device"; shelf="$(xcrun simctl get_app_container "$id" org.example.feather.ui.shelf data)"

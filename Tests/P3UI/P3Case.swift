@@ -17,13 +17,21 @@ extension FeatherSmoke {
         pick.tap()
     }
 
-    private func folderChoice(_ parent: String, _ package: String, _ bid: String) throws {
+    private func folderChoice(_ parent: String, _ landmark: String, _ package: String, _ bid: String) throws {
         let selected = app.staticTexts[bid].firstMatch
         let shelf = named("Feather Test Shelf"), local = named("On My iPhone")
         let other = parent == "P3 Keep" ? "P3 Once" : "P3 Keep"
         let destination = named(parent), browse = app.buttons["Browse"].firstMatch
         let item = named(package), hiddenExtension = named(String(package.dropLast(4)))
-        let inside = app.navigationBars[parent].firstMatch
+        let marker = named(landmark)
+        // Some Files configurations expose the current title as an AX child of
+        // the navigation bar rather than as that bar's identifier.
+        var inside: XCUIElement {
+            let direct = app.navigationBars[parent].firstMatch
+            if direct.exists { return direct }
+            return app.navigationBars.containing(NSPredicate(format: "elementType == %d AND label ==[c] %@",
+                XCUIElement.ElementType.staticText.rawValue, parent)).firstMatch
+        }
         // Files can reopen in the last visited folder. Ascend only from our named folder.
         if app.navigationBars[other].exists && !inside.exists {
             let namedBack = app.navigationBars[other].buttons.matching(NSPredicate(format:
@@ -47,20 +55,55 @@ extension FeatherSmoke {
             guard visible(destination, 8) else { throw Stop("sourceParentUnavailable") }
             destination.tap()
         }
-        if selected.waitForExistence(timeout: 2) { return }
-        // Depending on Files, select the parent currently on screen, or its one named
-        // .app package. Never choose an arbitrary folder/document or global Open.
-        guard inside.waitForExistence(timeout: 6), visible(item) || visible(hiddenExtension) else {
-            throw Stop("folderContentsNotConfirmed")
+        print("P3_ROUTE parentAddressed")
+        // Direct delivery can win the race with navigation. Exact ID AND expected
+        // package name are required in the app's detail sheet, in either path.
+        func confirmDelivery() throws {
+            if !selected.waitForExistence(timeout: 30) {
+                if app.staticTexts["Unsupported app folder"].exists { throw Stop("unsupportedFolderShown") }
+                if app.staticTexts["The folder changed or access expired. Choose it again."].exists {
+                    throw Stop("folderAccessErrorShown")
+                }
+                throw Stop("folderInspectionNotObserved")
+            }
+            guard app.staticTexts[package].exists else { throw Stop("inspectedPackageNameMismatch") }
+            print("P3_ROUTE exactPackageInspected")
         }
-        let open = app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Open","Choose","Select Folder"])).firstMatch
-        if visible(open), open.isEnabled { open.tap() }
-        else {
+        let preparing = app.staticTexts["Preparing app folder"].firstMatch
+        if selected.exists || visible(preparing) { try confirmDelivery(); return }
+        // No dependency on Files displaying or enabling a .app as a browsable
+        // child. Prove the *current* location with BOTH its breadcrumb and a
+        // visible, distinct, ordinary directory from that exact generated parent.
+        // Never select the landmark; Open must belong to that same navigation bar.
+        let deadline = ProcessInfo.processInfo.systemUptime + 10
+        while ProcessInfo.processInfo.systemUptime < deadline {
+            if selected.exists || visible(preparing) { try confirmDelivery(); return }
+            if inside.exists && visible(marker) { break }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        if app.staticTexts["Unsupported app folder"].exists { throw Stop("unsupportedFolderShown") }
+        if app.staticTexts["The folder changed or access expired. Choose it again."].exists { throw Stop("folderAccessErrorShown") }
+        guard inside.exists else { throw Stop("parentBreadcrumbMissing") }
+        guard visible(marker) else { throw Stop("parentLandmarkMissing") }
+        print("P3_ROUTE parentAndLandmarkConfirmed")
+        let actions = inside.buttons.matching(NSPredicate(format: "label IN %@", ["Open","Choose","Select Folder"]))
+        guard actions.count <= 1 else { throw Stop("ambiguousParentActions") }
+        if actions.count == 1 && visible(actions.firstMatch) && actions.firstMatch.isEnabled {
+            actions.firstMatch.tap()
+            print("P3_ROUTE confirmedParentSelected")
+        } else {
             let child = visible(item) ? item : hiddenExtension
+            guard visible(child), child.isEnabled else { throw Stop("namedPackageOrParentActionMissing") }
             child.tap()
-            if !selected.waitForExistence(timeout: 2), visible(open), open.isEnabled { open.tap() }
+            // Some providers leave a selected item highlighted for confirmation.
+            // No global Open or navigation to any unverified location.
+            if !selected.exists && !visible(preparing) && inside.exists && visible(marker) &&
+                actions.count == 1 && visible(actions.firstMatch) && actions.firstMatch.isEnabled {
+                actions.firstMatch.tap()
+            }
+            print("P3_ROUTE exactPackageSelected")
         }
-        guard selected.waitForExistence(timeout: 30) else { throw Stop("folderInspectionNotObserved") }
+        try confirmDelivery()
     }
 
     private func onScreen(_ e: XCUIElement, up: Bool) throws {
@@ -80,7 +123,7 @@ extension FeatherSmoke {
             guard !row(once).exists, !row(saved).exists else { throw Stop("notFresh") }
             print("P3_ROUTE preflight")
             try folderRoute()
-            try folderChoice("P3 Once", "Once Probe.app", once)
+            try folderChoice("P3 Once", "Once Location 4C71", "Once Probe.app", once)
             let toggle = app.switches["Allow a temporary full copy if cloning is unavailable"].firstMatch
             let sign = app.buttons["Sign with my identity"].firstMatch
             try onScreen(toggle, up: true)
@@ -99,7 +142,7 @@ extension FeatherSmoke {
             guard !row(once).exists, !row(saved).exists else { throw Stop("preflightCreatedRow") }
             print("P3_ROUTE persistent")
             try folderRoute()
-            try folderChoice("P3 Keep", "Keep Probe.app", saved)
+            try folderChoice("P3 Keep", "Keep Location 8E52", "Keep Probe.app", saved)
             let save = app.buttons["Import to library"].firstMatch
             guard visible(save, 8) else { throw Stop("folderSaveUnavailable") }; save.tap()
             guard app.staticTexts["App imported"].waitForExistence(timeout: 40) else { throw Stop("folderSaveDidNotFinish") }

@@ -29,6 +29,8 @@ need = p2.need
 SHELF = 'org.example.feather.ui.shelf'
 CASES = [('P3 Once', 'Once Probe', 'org.example.feather.directory.once'), ('P3 Keep', 'Keep Probe', 'org.example.feather.directory.keep')]
 METHOD = 'testP3DirectoryPreflightAndPersistentImport'
+# An ordinary visible sibling, not a second app or part of the capture input.
+LANDMARKS = {'P3 Once':'Once Location 4C71', 'P3 Keep':'Keep Location 8E52'}
 
 
 def path_guard(p):
@@ -66,6 +68,7 @@ def seed(root, work):
     doc = path_guard(p2.native.safe(root, root/'Documents'))
     for parent, name, bid in CASES:
         folder = doc/parent; folder.mkdir()
+        (folder/LANDMARKS[parent]).mkdir()
         a = folder/(name+'.app'); a.mkdir()
         plist(a, name, 'Probe', bid, CFBundleSupportedPlatforms=['iPhoneOS'], LSRequiresIPhoneOS=True,
               UIDeviceFamily=[1,2], UILaunchScreen={})
@@ -99,7 +102,17 @@ def inventory(folder):
 
 def baseline(root):
     doc = p2.native.safe(root,root/'Documents')
-    return {parent:inventory(path_guard(doc/parent)) for parent,_,_ in CASES}
+    measured = {}
+    for parent,name,bid in CASES:
+        base=path_guard(doc/parent)
+        need({p.name for p in base.iterdir()}=={name+'.app',LANDMARKS[parent]}, 'wrong directory fixture children')
+        measured[parent]=inventory(base)  # rejects symlinks before any descendant-file read
+        landmark=path_guard(base/LANDMARKS[parent])
+        need(not any(landmark.iterdir()),'nonempty fixture landmark')
+        info=base/(name+'.app')/'Info.plist'
+        need(info.is_file() and 0<info.stat().st_size<=65536 and
+             plistlib.loads(info.read_bytes()).get('CFBundleIdentifier')==bid, 'wrong directory fixture identifier')
+    return measured
 
 
 def audit_rows(aut):

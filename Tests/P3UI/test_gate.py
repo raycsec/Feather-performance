@@ -43,9 +43,13 @@ class Observer(unittest.TestCase):
         lib=g.snap.build(self.work/'writer.so',[str(dirs/'Backend/Snapshots/FSExternalAppCapture.c'),
                                                 str(dirs/'Utilities/ExternalAppTree/FeatherExternalAppTree.c')])
         p=C.c_void_p()
-        lib.fe_app_tree_open.argtypes=[C.c_char_p,C.POINTER(C.c_void_p),C.c_void_p,C.c_void_p]
+        lib.fe_app_tree_select.argtypes=[C.c_char_p,C.POINTER(C.c_void_p),C.c_void_p,C.c_void_p]
+        lib.fe_app_tree_name.argtypes=[C.c_void_p]; lib.fe_app_tree_name.restype=C.c_char_p
         lib.fe_app_tree_close.argtypes=[C.c_void_p]
-        self.assertEqual(lib.fe_app_tree_open(os.fsencode(self.keep),C.byref(p),None,None),0)
+        # The same native picker admission routine the app uses; the sole .app,
+        # never its ordinary sibling, is the root admitted to CAS.
+        self.assertEqual(lib.fe_app_tree_select(os.fsencode(self.keep.parent),C.byref(p),None,None),0)
+        self.assertEqual(lib.fe_app_tree_name(p),os.fsencode(self.keep.name))
         try:
             lib.fs_snapshot_capture_external.argtypes=[C.c_char_p,C.c_char_p,C.c_void_p,C.c_int,C.c_void_p,C.c_void_p,C.c_void_p,C.POINTER(g.snap.Stats)]
             s=g.snap.Stats()
@@ -67,6 +71,32 @@ class Observer(unittest.TestCase):
             d=self.t/'corruption';d.mkdir()
             with self.assertRaises(OSError):g.readback_and_compare(self.store,self.v,self.keep,d)
         finally:db.close()
+    def test_landmark_alone_wrong_marker_or_two_apps_cannot_qualify(self):
+        import errno, subprocess, sys
+        cdir=g.ROOT/'Feather/Utilities/ExternalAppTree'
+        so=self.work/'tree.so'
+        subprocess.run(['cc','-O2','-fPIC','-dynamiclib' if sys.platform=='darwin' else '-shared',
+                        str(cdir/'FeatherExternalAppTree.c'),'-o',so],check=True)
+        lib=C.CDLL(str(so)); ptr=C.c_void_p()
+        lib.fe_app_tree_select.argtypes=[C.c_char_p,C.POINTER(C.c_void_p),C.c_void_p,C.c_void_p]
+        lib.fe_app_tree_name.argtypes=[C.c_void_p];lib.fe_app_tree_name.restype=C.c_char_p
+        lib.fe_app_tree_close.argtypes=[C.c_void_p]
+        def select(path): return lib.fe_app_tree_select(os.fsencode(path),C.byref(ptr),None,None)
+        before=g.baseline(self.shelf)
+        for parent,name,_ in g.CASES:
+            d=self.shelf/'Documents'/parent
+            self.assertEqual(select(d),0)
+            try:self.assertEqual(lib.fe_app_tree_name(ptr),os.fsencode(name+'.app'))
+            finally:lib.fe_app_tree_close(ptr)
+            self.assertEqual(select(d/g.LANDMARKS[parent]),errno.ENOENT)
+        self.assertEqual(before,g.baseline(self.shelf))
+        d=self.keep.parent; d.chmod(0o755)
+        (d/g.LANDMARKS['P3 Keep']).rename(d/g.LANDMARKS['P3 Once'])
+        d.chmod(0o555)
+        with self.assertRaisesRegex(ValueError,'wrong directory fixture children'):g.baseline(self.shelf)
+        d.chmod(0o755);(d/'Unexpected.app').mkdir();d.chmod(0o555)
+        self.assertEqual(select(d),errno.EEXIST)
+
     def test_scan_receipt_rejects_guessed_total_wrong_count_or_placeholder_history(self):
         import json
         folder=self.support/'FeatherOperations';folder.mkdir()

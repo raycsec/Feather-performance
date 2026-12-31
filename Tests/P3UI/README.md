@@ -25,8 +25,12 @@ runner. The original ZIP picker, other suite and artifacts are not replaced.
   The AUT gets no input path, test switch, bookmark, service or fake delegate.
 * Library → **App folder in Files** → **Choose an app folder** presents the
   native folder picker. On My iPhone → Feather Test Shelf → a named parent
-  containing just one .app; select that parent, or the exact package inside if
-  Files exposes package selection instead. Inspect the resulting bundle ID.
+  containing exactly one .app and a distinct, ordinary read-only location
+  landmark. The test never selects the landmark. A parent Open requires both
+  its actual navigation breadcrumb and that parent's visible landmark; there is
+  no global Open. A directly selected package or parent must return the
+  expected .app name and bundle ID in Feather. Separate fixed diagnostics report
+  which landmark, control or delivery observation was unavailable.
   First require no usable identity, no existing-signature action, and the
   full-copy switch visibly OFF. Forget the selection without authorizing any
   work, close, terminate/relaunch, and verify no row. Repeat on a different

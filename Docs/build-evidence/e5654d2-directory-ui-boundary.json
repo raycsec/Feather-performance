@@ -1,0 +1,18 @@
+{
+  "source": "e5654d2b1e1e546bccd9120a3f69048118041e32",
+  "run": "52947638417",
+  "job": "163942256069",
+  "jobUrl": "https://github.com/raycsec/Feather-performance/actions/runs/52947638417/job/163942256069",
+  "evidence": "Complete job log as rendered by gh run view --job --log, not an xcresult or raw accessibility tree.",
+  "renderedLogSHA256": "64afffb191c11aaaf379c4bd96630bbc8a0d2541eb93f629803eb0fd1e43d226",
+  "renderedLogBytes": 534432,
+  "prerequisites": "The Release app and P3 incremental test bundle, same-app bytes check, fresh simulator, separate shelf and read-only synthetic folders were prepared successfully.",
+  "observed": [
+    "12:06:46Z P3_ROUTE preflight",
+    "12:09:50Z P3_UI_FAILURE folderContentsNotConfirmed",
+    "12:11:55Z xcodebuild exit 65, not a step timeout"
+  ],
+  "boundary": "On this source the failure is inside folderChoice for P3 Once, after the Library/specialized sheet and native Files navigation, before confirmation or exact inspected app ID. The compound guard could not prove BOTH parent navbar existence and hittability of the named .app (with or without displayed extension); the log does not distinguish them. It does not prove which AX element or Files behavior caused the failure, or whether a picker callback occurred.",
+  "notProved": ["completed once preflight", "folder import", "same-generation CAS/SQLite check", "relaunch persistence for a directory", "product defect"],
+  "independentPassedEvidence": "The legacy small ZIP picker case and separate persistence-prototype probes passed on this source; neither substitutes for the failed directory test."
+}
