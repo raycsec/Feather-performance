@@ -58,6 +58,13 @@ class StoreStartupPolicy(unittest.TestCase):
         self.assertIn("token.generation",inventory)
         self.assertNotIn("LibraryAccess.shared.ready",inventory)
 
+    def test_unmounted_library_shows_only_read_only_transfer_state(self):
+        view=source("Feather/Views/Library/LibraryUnavailableView.swift").split("private struct LibraryTransferStatus: View")[1]
+        for token in ("JobCenter.shared", "JobPaceStore.shared.publicSnapshot(for:job", "JobDisplayView(state:", "JobBar(state:state)"):
+            self.assertIn(token,view)
+        for forbidden in ("Storage.shared","@FetchRequest","Button(",".onTapGesture","DownloadManager.shared.start"):
+            self.assertNotIn(forbidden,view)
+
     def test_committed_inbox_publication_is_not_discarded_on_missing_or_inaccessible_views(self):
         body=source("Feather/Backend/Observable/DownloadManager.swift").split("if let publication=receipt.publication",1)[1].split("let claim=try await",1)[0]
         self.assertNotIn("hasVersion(",body)

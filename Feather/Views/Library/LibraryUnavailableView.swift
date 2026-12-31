@@ -26,5 +26,28 @@ import SwiftUI
 			if deferredOpen { Text(verbatim:words("After the library opens, select the original file or link again.")) }
 		}
 		.multilineTextAlignment(.center).padding()
+        .safeAreaInset(edge:.top,spacing:0) { LibraryTransferStatus() }
 	}
+}
+
+/// The independent system transfer may remain live while Core Data is waiting.
+/// Use the same job/sample/expiry as ordinary screens, without mounting the
+/// library's @FetchRequest views or starting any new operation.
+@MainActor private struct LibraryTransferStatus: View {
+    @ObservedObject private var center = JobCenter.shared
+    var body: some View {
+        let transfers=center.jobs.filter { $0.kind == .download && $0.status == .running }
+        if let job=transfers.last {
+            JobDisplayView(state:JobPaceStore.shared.publicSnapshot(for:job,activeCount:transfers.count)) { state in
+                VStack(alignment:.leading,spacing:4) {
+                    Label { Text(verbatim:state.heading) } icon: { Image(systemName:state.operation.symbol) }
+                    JobBar(state:state)
+                    let details=[state.percent,state.measurement,state.sampleSpeed,state.sampleETA].compactMap { $0 }
+                    if !details.isEmpty { Text(verbatim:details.joined(separator:" · ")).font(.caption).monospacedDigit() }
+                }
+                .frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal)
+                .accessibilityElement(children:.combine)
+            }
+        }
+    }
 }
