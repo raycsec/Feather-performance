@@ -71,15 +71,19 @@ test)
     [[ "${#specs[@]}" == 1 && -f "${specs[0]}" ]]
     # Do not relay an entire framework log, xcresult attachment or an app container.
     # pipefail preserves test-without-building errors even with a filtered log.
+    # Keep bounded, fixed-label breadcrumbs on the runner for an anonymous failure receipt.
     xcodebuild test-without-building -xctestrun "${specs[0]}" -destination "platform=iOS Simulator,id=$device" \
         -only-testing:FeatherSmoke/FeatherSmoke/testReleaseStorageAttributionAndPicker -parallel-testing-enabled NO \
         -test-timeouts-enabled YES -maximum-test-execution-time-allowance 540 -resultBundlePath "$work/P2.xcresult" 2>&1 |
-        awk 'match($0, /P2_ROUTE (storage|attribution|picker|sourcesFirstFour|sourcesAfterRestart|reopenedActionsObserved|reopened)/) || match($0, /P2_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH); fflush()}'
+        awk 'match($0, /P2_ROUTE (storage|attribution|picker|sourcesFirstFour|sourcesAfterRestart|reopenedActionsObserved|reopened)/) || match($0, /P2_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH); fflush()}' | tee "$work/markers"
     ;;
 inspect)
     read_device
     active="$(xcrun simctl get_app_container "$device" com.raysec.feather data)"
-    "${gate[@]}" inspect "$device" "$active"
+    "${gate[@]}" inspect "$device" "$active" 2>&1 | tee "$work/audit"
+    ;;
+failure-report)
+    "${gate[@]}" failure-report "$work" "$RUNNER_TEMP/P2-failure.json"
     ;;
 verify)
     read_device

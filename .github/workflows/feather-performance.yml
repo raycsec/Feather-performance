@@ -557,6 +557,20 @@ jobs:
         if: failure() && steps.picker.outcome == 'failure'
         timeout-minutes: 2
         run: bash Tests/P2UI/run.sh inspect
+      - name: Preserve anonymous failed UI breadcrumbs (never satisfies the gate)
+        id: picker_failure_report
+        if: ${{ !cancelled() && steps.picker.outcome == 'failure' }}
+        timeout-minutes: 1
+        run: bash Tests/P2UI/run.sh failure-report
+      - name: Keep the separate failure receipt
+        if: ${{ !cancelled() && steps.picker_failure_report.outcome == 'success' }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P2-failure-observation
+          path: ${{ runner.temp }}/P2-failure.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Verify the exact XCTest result, read-only source, receipt, sealed generation and SQLite row
         id: picker_verified
         if: ${{ !cancelled() && steps.picker.outcome == 'success' }}

@@ -125,6 +125,36 @@ def verify(device, path, xcresult, archfile, dest):
         f.write('\n')
 
 
+
+# Only fixed markers; paths, raw logs, raw XCResults and app data are never included.
+def failure_observation(markers, audit):
+    routes=set("storage attribution picker sourcesFirstFour sourcesAfterRestart reopenedActionsObserved reopened".split())
+    failures=set("controlUnreachable exactFilenameUnavailable featherLocationUnavailable importFromFilesUnavailable importMenuUnavailable launchUnavailable libraryRootUnavailable libraryRowMissing libraryUnavailable notFresh obsoleteSettingsAction offlineLicenseUnavailable onMyIPhoneUnavailable pickerDidNotDeliver pickerNotPresented promotionVisible qaFolderUnavailable reopenedActionsUnavailable rowNotPersistent settingsTabUnavailable signActionUnavailable sourcesDidNotRemainInteractive sourcesRootUnavailable sourcesTabUnavailable sourcesUnexpectedAlert staticAttributionMissing storageBackUnavailable storageScanUnavailable storageValueUnavailable unexpectedInstallAction upstreamNotIdentified wrongFinalRows wrongReopenedRow unclassified preflightRejected.notReadable preflightRejected.damaged preflightRejected.notAppArchive preflightRejected.ambiguous preflightRejected.limited preflightRejected.unknown preflightRejected.other".split())
+    audit_reasons=set("unexpectedSymlink notBoundedRegular sourceMismatch sourceUnavailable receiptUnavailable receiptMismatch invalidSeal receiptChecksum manifestMismatch manifestVersionMismatch libraryIndexUnavailable libraryRecordMismatch wrongSimulator".split())
+    result={'outcome':'failed','uiRoutes':[],'failureLabels':[],'importAudit':'unavailable'}
+    for line in markers.splitlines():
+        prefix,_,value=line.partition(' ')
+        if prefix=='P2_ROUTE' and value in routes:result['uiRoutes'].append(value)
+        if prefix=='P2_UI_FAILURE' and value in failures:result['failureLabels'].append(value)
+    for line in audit.splitlines():
+        if line == 'P2_UI_AUDIT source, receipt, generation and row matched; XCTest still failed':
+            result['importAudit']='sourceReceiptGenerationAndRowMatchButUIFailed'
+        elif line.startswith('P2_UI_AUDIT failed: ') and line[20:] in audit_reasons:
+            result['importAudit']=line[20:]
+    # Bounded even if the runner emitted duplicate breadcrumbs.
+    result['uiRoutes']=result['uiRoutes'][-32:]
+    result['failureLabels']=result['failureLabels'][-8:]
+    return result
+
+def failure_report(work,dest):
+    def read(file):
+        p=work/file
+        return p.read_text() if p.is_file() and not p.is_symlink() and p.stat().st_size<=65536 else ''
+    result=failure_observation(read('markers'),read('audit'))
+    result.update(schema=1,source=os.environ['GITHUB_SHA'],run=os.environ['GITHUB_RUN_ID'],method=METHOD,physicalDevice=False)
+    with dest.open('x') as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\n')
+
+
 def main():
     op, *args = sys.argv[1:]
     if op == 'input':
@@ -147,6 +177,8 @@ def main():
         except (OSError, ValueError, KeyError):
             raise SystemExit('P2_UI_AUDIT source, receipt or generation unavailable')
         print('P2_UI_AUDIT source, receipt, generation and row matched; XCTest still failed')
+    elif op == 'failure-report':
+        failure_report(*map(Path,args))
     elif op == 'verify':
         verify(args[0], *map(Path, args[1:]))
     else:

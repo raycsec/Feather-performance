@@ -52,6 +52,14 @@ class GateTests(unittest.TestCase):
                 self.assertIn(f'build.exit rc={status}', log.getvalue())
                 self.assertNotIn('private-name', log.getvalue())
 
+    def test_failed_markers_do_not_reveal_raw_data_or_satisfy_gate(self):
+        facts=gate.failure_observation("P2_ROUTE storage\nP2_UI_FAILURE storageValueUnavailable\nP2_UI_FAILURE PRIVATE\n",
+                                      "P2_UI_AUDIT failed: receiptUnavailable\n/private/secret")
+        self.assertEqual(facts['uiRoutes'],['storage'])
+        self.assertEqual(facts['failureLabels'],['storageValueUnavailable'])
+        self.assertEqual(facts['importAudit'],'receiptUnavailable')
+        self.assertEqual(facts['outcome'],'failed')
+        self.assertNotIn('PRIVATE',str(facts))
     def test_exact_case_and_counts(self):
         row = dict(nodeType='Test Case', nodeIdentifier='FeatherSmoke/' + gate.METHOD + '()', result='Passed')
         tests = dict(testNodes=[dict(children=[row])])
