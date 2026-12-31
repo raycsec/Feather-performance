@@ -117,6 +117,25 @@ class DirectPackage(unittest.TestCase):
                       f"producer elapsed={stream_elapsed:.3f}s; logical MiB/s={expected/(1<<20)/stream_elapsed:.1f}",
                       flush=True)
 
+    def test_writable_stage_modes_do_not_leak_into_zip(self):
+        # Different owned tree stands in for private signing output. No real key or signer.
+        self.open()
+        private = generate(Path(self.tmp.name) / "new")
+        rel = "Resources/Repeat-1.bin"
+        (private / rel).chmod(0o600)
+        (private / rel).write_bytes(b"new staged payload")
+        changed = c.c_void_p()
+        self.assertEqual(self.lib.fe_app_tree_open(os.fsencode(private),c.byref(changed),None,None),0)
+        self.addCleanup(self.lib.fe_app_tree_close,changed)
+        run = self.lib.fe_run_package_staged
+        run.argtypes = [c.c_void_p, c.c_void_p, c.c_char_p, c.c_char_p, c.c_uint64,
+                        c.c_int, c.c_void_p, c.c_void_p, c.c_void_p]
+        self.assertEqual(run(changed,self.tree,os.fsencode(self.app.name),os.fsencode(self.out),0,1,None,None,None),0)
+        with zipfile.ZipFile(self.out / "Package.ipa") as z:
+            name = "Payload/" + self.app.name + "/" + rel
+            self.assertEqual(z.read(name),b"new staged payload")
+            self.assertEqual(z.getinfo(name).external_attr >> 16, (self.app / rel).stat().st_mode)
+
     def test_cancel_no_partial_archive(self):
         before = evidence(self.app)
         self.open()

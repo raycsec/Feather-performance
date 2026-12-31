@@ -218,6 +218,13 @@ uint64_t fe_app_tree_bytes(const FEAppTree *t){return t?t->bytes:0;}
 const char *fe_app_tree_path(const FEAppTree *t,uint64_t i){return t&&i<t->n?t->entries[i].path:NULL;}
 uint64_t fe_app_tree_size(const FEAppTree *t,uint64_t i){return t&&i<t->n&&S_ISREG(t->entries[i].st.st_mode)?(uint64_t)t->entries[i].st.st_size:0;}
 uint32_t fe_app_tree_mode(const FEAppTree *t,uint64_t i){return t&&i<t->n?(uint32_t)t->entries[i].st.st_mode:0;}
+uint32_t fe_app_tree_output_mode(const FEAppTree *active,uint64_t i,const FEAppTree *original){
+    uint32_t current=fe_app_tree_mode(active,i);uint64_t matched;
+    const char *name=fe_app_tree_path(active,i);
+    if(!current||!original||!name||fe_app_tree_find(original,name,&matched))return current;
+    uint32_t old=fe_app_tree_mode(original,matched);
+    return (old&S_IFMT)==(current&S_IFMT)?old:current;
+}
 static int open_entry(const FEAppTree *t,size_t i,int *result){
     size_t stack[MAX_DEPTH+1],n=0,k=i;
     while(k){if(n>=MAX_DEPTH)return ELOOP;stack[n++]=k;k=t->entries[k].parent;}

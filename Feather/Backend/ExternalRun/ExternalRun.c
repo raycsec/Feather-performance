@@ -195,7 +195,7 @@ static int outside_source(const FEAppTree *tree,int dir){
     }
     close(current);return ok;
 }
-int fe_run_package(const FEAppTree *tree,const char *name,const char *workspace,uint64_t reserve,int compression,
+int fe_run_package_staged(const FEAppTree *tree,const FEAppTree *original,const char *name,const char *workspace,uint64_t reserve,int compression,
                    fe_app_cancel_cb stop,fe_app_progress_cb progress,void *ctx){
     if(!tree||!name_ok(name)||!workspace||compression<0||compression>9)return EINVAL;
     int rc=fe_app_tree_validate_portable_metadata(tree,stop,ctx);if(rc)return rc;
@@ -228,7 +228,7 @@ int fe_run_package(const FEAppTree *tree,const char *name,const char *workspace,
     for(uint64_t i=0;i<count;i++){
         if(stop&&stop(ctx)){rc=ECANCELED;break;}
         const char *relative=fe_app_tree_path(tree,i);
-        uint32_t mode=fe_app_tree_mode(tree,i);
+        uint32_t mode=fe_app_tree_output_mode(tree,i,original);
         int d=S_ISDIR(mode);
         if(!d&&!S_ISREG(mode)){rc=EBADMSG;break;}
         char member[4096];int len=snprintf(member,sizeof(member),"Payload/%s%s%s%s",name,*relative?"/":"",relative,d?"/":"");
@@ -271,4 +271,9 @@ cleanup:
     free(buffer);if(o.fd>=0)close(o.fd);
     if(created)unlinkat(dir,".package.partial",0);
     close(dir);return rc;
+}
+
+int fe_run_package(const FEAppTree *tree,const char *name,const char *workspace,uint64_t reserve,
+                   int compression,fe_app_cancel_cb stop,fe_app_progress_cb progress,void *ctx) {
+    return fe_run_package_staged(tree,NULL,name,workspace,reserve,compression,stop,progress,ctx);
 }

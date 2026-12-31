@@ -29,6 +29,8 @@ uint64_t fe_app_tree_bytes(const FEAppTree *);
 const char *fe_app_tree_path(const FEAppTree *, uint64_t);
 uint64_t fe_app_tree_size(const FEAppTree *, uint64_t);
 uint32_t fe_app_tree_mode(const FEAppTree *, uint64_t);
+// Never export writable-stage scratch permissions for an original bundle member.
+uint32_t fe_app_tree_output_mode(const FEAppTree *active, uint64_t index, const FEAppTree *original);
 // Caller owns returned file descriptor. Read exactly the reported length,
 // check_file before closing, then validate the entire read generation.
 int fe_app_tree_open_file(const FEAppTree *, uint64_t, int *);

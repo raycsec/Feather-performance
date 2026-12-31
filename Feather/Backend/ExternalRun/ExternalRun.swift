@@ -121,7 +121,7 @@ enum ExternalRun {
                 try check(fe_app_tree_open(staged.path,&tree,stop,context))
                 guard let tree else { throw ExternalAppError.unsupported }
                 defer {fe_app_tree_close(tree)}
-                try check(fe_run_package(tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
+                try check(fe_run_package_staged(tree,source.tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
             } else {
                 try check(fe_run_package(source.tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
             }
