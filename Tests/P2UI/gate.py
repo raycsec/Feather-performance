@@ -135,6 +135,15 @@ def main():
             json.dump(controller.intel_slices(Path(args[0])), f)
     elif op == 'seed':
         prepare(native.checked(Path(args[1]), args[0]))
+    elif op == 'inspect':
+        root = native.checked(Path(args[1]), args[0])
+        try:
+            native.record(root, SMALL)
+        except native.Stop as exc:
+            raise SystemExit('P2_UI_AUDIT failed: ' + str(exc))
+        except (OSError, ValueError, KeyError):
+            raise SystemExit('P2_UI_AUDIT source, receipt or generation unavailable')
+        print('P2_UI_AUDIT source, receipt, generation and row matched; XCTest still failed')
     elif op == 'verify':
         verify(args[0], *map(Path, args[1:]))
     else:

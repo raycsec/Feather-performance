@@ -11,7 +11,7 @@ read_device() {
     [[ "$device" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]
 }
 project_file() { printf '%s/FeatherUISmoke-%s.xcodeproj' "$PWD" "$device"; }
-case "${1:?expected prepare, build, test, verify, or cleanup}" in
+case "${1:?expected prepare, build, test, inspect, verify, or cleanup}" in
 prepare)
     [[ "$(uname -sm)" == "Darwin x86_64" && "$RUNNER_ARCH" == X64 ]]
     [[ "$(xcodebuild -version)" == $'Xcode 26.3\nBuild version 17C529' && "$(xcrun --sdk iphonesimulator --show-sdk-version)" == 26.2 ]]
@@ -60,6 +60,11 @@ test)
         -test-timeouts-enabled YES -maximum-test-execution-time-allowance 540 -resultBundlePath "$work/P2.xcresult" 2>&1 |
         awk 'match($0, /P2_ROUTE (storage|credits|picker|reopenedActionsObserved|reopened)/) || match($0, /P2_UI_FAILURE [[:alpha:].]+/) {print substr($0,RSTART,RLENGTH); fflush()}'
     ;;
+inspect)
+    read_device
+    active="$(xcrun simctl get_app_container "$device" com.raysec.feather data)"
+    "${gate[@]}" inspect "$device" "$active"
+    ;;
 verify)
     read_device
     # Installation by XCTest can relocate the container. Query simctl afresh.
@@ -71,6 +76,8 @@ cleanup)
     # Only the simulator ID from our own create on the disposable host, never "all"/"booted".
     if [[ -s "$work/device" ]]; then
         read_device
+        state="$(xcrun simctl list devices --json | python3 -c 'import json,sys; print(next(d["state"] for devs in json.load(sys.stdin)["devices"].values() for d in devs if d["udid"] == sys.argv[1]))' "$device")"
+        if [[ "$state" == Booted ]]; then xcrun simctl shutdown "$device"; fi
         xcrun simctl delete "$device"
     fi
     # All other private products remain on the ephemeral runner until its disposal.
