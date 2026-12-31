@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "FARBlockPolicy.h"
+#include "FARCRCBackend.h"
 
 enum { FDP_BLOCK=256*1024, FDP_DICT=32768, FDP_MAX=6,
        FDP_OUT=FDP_BLOCK+FDP_BLOCK/16+256 };
@@ -61,7 +62,7 @@ static void *fdp_worker(void *arg) {
                from deflateEnd on that state is normal); release all zlib state. */
             deflateEnd(&z);
         }
-        s->crc=crc32(0,s->data,(uInt)s->len);
+        s->crc=far_crc32_block(s->data,(unsigned)s->len);
         pthread_mutex_lock(&s->lock);
         s->error=error;s->pending=0;s->ready=1;pthread_cond_signal(&s->change);
     }
