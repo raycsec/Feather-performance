@@ -14,7 +14,10 @@ extension View { func showingJobProgress() -> some View { self } }
     @StateObject private var gate=SignatureReviewGate()
     @State private var slot=0
     private let ids = (0...1).map { SigningReviewIdentity(recordURI:URL(fileURLWithPath:"/fixture/row-\($0)"),material:"fixture-\($0)") }
-    @State private var starts=0, completions=0, accepted=0, rejected=0
+    @State private var starts=0
+    @State private var completions=0
+    @State private var accepted=0
+    @State private var rejected=0
     @State private var lastAcceptedGeneration=0
     @State private var picking=false
     @State private var failure=false
