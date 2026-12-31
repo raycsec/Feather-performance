@@ -42,8 +42,7 @@ private func writeReport(_ r:[String:Any],_ phase:String)throws {
     let bytes=try JSONSerialization.data(withJSONObject:r,options:[.sortedKeys])
     try bytes.write(to:document(phase+".json"),options:.atomic)
 }
-@MainActor
-private func probe(_ phase:String)throws->[String:Any] {
+@MainActor private func probe(_ phase:String)throws->[String:Any] {
     _=try service()
     let fm=FileManager.default, state=document("private-state.json"), input=fixtures()
     let secret=try String(contentsOf:input.appendingPathComponent("password"),encoding:.utf8)
@@ -102,7 +101,7 @@ private func probe(_ phase:String)throws->[String:Any] {
     return receipt
 }
 @main
-final class ProbeApp:UIResponder,UIApplicationDelegate {
+@MainActor final class ProbeApp:UIResponder,UIApplicationDelegate {
     var window:UIWindow?
     private var ran=false
     func application(_ app:UIApplication,didFinishLaunchingWithOptions:[UIApplication.LaunchOptionsKey:Any]?=nil)->Bool {
