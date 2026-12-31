@@ -1,5 +1,7 @@
 # Feather Performance · 当前进度
 
+[第四阶段性能与可靠性验收：R35–42](Docs/REQUIREMENTS-P4.zh-CN.md)。逐项比较相同工作量、保留成绩不佳的候选和未实机项目；不同阶段的改善不可相加。
+
 **P2 真实设备目标制品（不包含 P3/P4）：** [e2c061d 设备作业](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163883193555) 已成功，[原始未签 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/artifacts/18316799846) 内 IPA 本体 15,700,413 B、SHA-256 `010cdb91d1fda05b1044ee15892d6734a9c75fb5765125771d389121c1a9c428`。下载后复核 213 个成员 CRC、3 个 arm64 镜像均无 LC 签名、主/扩展标识正确及 9,825 个编译词表值（含扩展复用项）；[结果](Docs/build-evidence/e2c061d-unsigned.json)。当前未验物理设备签安、启动或后台；两个 P2 模拟器作业另列，不能算为已通过。
 
 [全流程 P4 独立深审、8 阶段基准与6项发现](Docs/P4-audit/FLOW-AUDIT.zh-CN.md)已建立。F1 与 F5 已通过独立小样，F2 目前只改善诊断；不把已列出的问题标成全部修复。
