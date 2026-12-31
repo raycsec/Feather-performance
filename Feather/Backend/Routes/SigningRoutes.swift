@@ -47,7 +47,9 @@ final class SigningRoutes: ObservableObject {
         live.insert(r.id)
         let transfer=Download(id:r.id.uuidString,jobID:a.jobID,url:file,onlyArchiving:true)
         transfer.inboxVersionID=a.publicationID
-        FR.importForSigning(file,download:transfer) { result in
+        FR.importForSigning(file,download:transfer,stored:{ generation in
+            try? self.update { try $0.checkpointInput(r.id,job:a.jobID,generation:generation) }
+        }) { result in
             Task { @MainActor in
                 let version=(try? result.get()).flatMap(UUID.init(uuidString:))
                 self.live.remove(r.id)
@@ -66,6 +68,11 @@ final class SigningRoutes: ObservableObject {
         guard try hasExact(.imported,imported) else { throw RouteProblem.unexpected }
         let a=try update { try $0.confirmSigning(id,imported:imported) }
         live.insert(id); return a
+    }
+    func preparedOutput(_ id: UUID, attempt:RouteAttempt, generation:RouteGeneration) {
+        // A journal write failure cannot grant publication rights or delete a valid result.
+        // The exact publication UUID was already reserved before the explicit attempt.
+        try? update { try $0.checkpointOutput(id,job:attempt.jobID,generation:generation) }
     }
     func returned(_ id:UUID,attempt a:RouteAttempt,result:Result<String,Error>) {
         live.remove(id)

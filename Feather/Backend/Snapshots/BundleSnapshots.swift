@@ -66,9 +66,14 @@ struct BundleSnapshots: Sendable {
                  progress: @escaping Progress = { _, _ in }) async throws -> BundleSnapshotStats {
         try await run(Int32(FS_CAPTURE), version, app, cancelled, progress)
     }
-    func materialize(version: UUID, into directory: URL, cancelled: @escaping Cancel = { false },
+    func materialize(version: UUID, into directory: URL, expectedManifest: String? = nil, cancelled: @escaping Cancel = { false },
                      progress: @escaping Progress = { _, _ in }) async throws -> URL {
         let result = try await run(Int32(FS_RESTORE), version, directory, cancelled, progress)
+        // The restoring stream already verified/reconstructed the object bytes. Bind this
+        // particular route to its exact immutable manifest without reading the whole app twice.
+        if let expectedManifest, expectedManifest != result.manifestSHA256 {
+            throw NSError(domain:NSPOSIXErrorDomain, code:Int(EBADMSG))
+        }
         return directory.appendingPathComponent(result.appName, isDirectory: true)
     }
     func validate(version: UUID, cancelled: @escaping Cancel = { false },

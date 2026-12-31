@@ -257,6 +257,10 @@ extension SigningView {
 			using: _temporaryOptions,
 			icon: appIcon,
 			certificate: _selectedCert(), jobID:attempt.jobID, publicationID:attempt.publicationID,
+            inputGeneration:routeID.flatMap { SigningRoutes.shared.record($0)?.storedInput },
+            sealed:{ generation in
+                if let routeID { SigningRoutes.shared.preparedOutput(routeID,attempt:attempt,generation:generation) }
+            },
             review:{ report, cancelled in await reviewGate.ask(report,cancelled:cancelled) }
 		) { result in
 			if let routeID { SigningRoutes.shared.returned(routeID,attempt:attempt,result:result) }

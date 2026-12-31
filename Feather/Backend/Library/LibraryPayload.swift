@@ -108,14 +108,16 @@ enum LibraryPayload {
         if signatureHint { try Data([1]).write(to:draft.appendingPathComponent(ImportInspection.markerName)) }
         try fm.moveItem(at:draft,to:target)
     }
-    static func stage(id: UUID, legacy: URL, into dest: URL, forSigning: Bool = true, cancelled: @escaping @Sendable ()->Bool,
+    static func stage(id: UUID, legacy: URL, into dest: URL, forSigning: Bool = true, expected: RouteGeneration? = nil, cancelled: @escaping @Sendable ()->Bool,
                       progress: @escaping @Sendable (Int64,Int64)->Void) async throws -> URL {
         let result: URL
         let migrating=try LibraryWriteMarker.exists(directory("migration",id))
         let snap=try BundleSnapshots.shared.versionExistsForWrite(id)
+        if let expected, !expected.valid || expected.version != id { throw JobIssue(reason:.sourceChanged) }
         if !migrating && snap {
-            result = try await BundleSnapshots.shared.materialize(version:id,into:dest,cancelled:cancelled,progress:progress)
+            result = try await BundleSnapshots.shared.materialize(version:id,into:dest,expectedManifest:expected?.manifest,cancelled:cancelled,progress:progress)
         } else {
+            guard expected == nil else { throw JobIssue(reason:.sourceChanged) } // No legacy fallback for a sealed route.
             let reading=try LegacyVersionLease.acquire([id]); defer {reading.release()}
             guard !cancelled() else {throw CancellationError()}
             if !migrating, try LibraryWriteMarker.exists(projection(id)) {throw Problem.unavailable}

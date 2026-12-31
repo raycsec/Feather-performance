@@ -22,13 +22,14 @@ enum FR {
         }
     }
 
-    static func importForSigning(_ url: URL, download: Download? = nil, completion: @escaping (Result<String, Error>) -> Void) {
-        runImport(url, download: download, sourceProvenance: nil, completion: completion)
+    static func importForSigning(_ url: URL, download: Download? = nil,
+                                 stored: @escaping @MainActor (RouteGeneration) -> Void, completion: @escaping (Result<String, Error>) -> Void) {
+        runImport(url, download: download, sourceProvenance: nil, stored:stored, completion: completion)
     }
 
     private static func runImport(
         _ ipa: URL, download: Download?, sourceProvenance: SourceAppProvenance?,
-        completion: @escaping (Result<String, Error>) -> Void
+        stored: (@MainActor (RouteGeneration) -> Void)? = nil, completion: @escaping (Result<String, Error>) -> Void
     ) {
         Task.detached(priority: .utility) {
             let jobs = await JobCenter.shared
@@ -82,7 +83,10 @@ enum FR {
                     }
                 })
                 switch decision {
-                case .reused(let receipt): returnedID = receipt.versionID.uuidString
+                case .reused(let receipt):
+                    try await jobs.checkRunning(id)
+                    returnedID = receipt.versionID.uuidString
+                    await stored?(RouteGeneration(version:receipt.versionID,manifest:receipt.manifestSHA256))
                 case .extracted(let locked):
                     reservation = locked
                     try await jobs.checkRunning(id)
@@ -104,6 +108,7 @@ enum FR {
                         // The durable DB is already committed; an index error is a later
                         // cache miss, not a reason to delete the user's saved application.
                         try? locked.publish(versionID:uuid,manifestSHA256:seal)
+                        await stored?(RouteGeneration(version:uuid,manifest:seal))
                     }
                 }
             } catch { failure = error }
@@ -122,7 +127,8 @@ enum FR {
 
     static func signPackageFile(
         _ app: AppInfoPresentable, using options: Options, icon: UIImage?, certificate: CertificatePair?,
-        jobID: UUID = UUID(), publicationID: UUID = UUID(),
+        jobID: UUID = UUID(), publicationID: UUID = UUID(), inputGeneration: RouteGeneration? = nil,
+        sealed: (@MainActor (RouteGeneration) -> Void)? = nil,
         review: @escaping @MainActor (SignatureReview, @escaping @Sendable () -> Bool) async -> Bool,
         completion: @escaping (Result<String, Error>) -> Void
     ) {
@@ -141,6 +147,9 @@ enum FR {
                   !options.removeProvisioning, options.appEntitlementsFile == nil, !options.mergeEntitlements,
                   options.removeFiles.isEmpty else {
                 completion(.failure(jobs.stopWithError(id, SigningFileHandlerError.standardSigningRequired))); return
+            }
+            if let expected=inputGeneration, !expected.valid || expected.version != sourceID {
+                completion(.failure(jobs.stopWithError(id, JobIssue(reason:.sourceChanged)))); return
             }
             let storedFlag = identity.revoked, storedExpired = identity.expiration.map { $0 <= Date() } ?? false
             let selectedID = identity.uuid
@@ -178,7 +187,7 @@ enum FR {
                             return PreparedSignatureReview(report:preliminary,binding:nil)
                         }
                         try await jobs.measuringBytes(id, stage: .copying) { samples in
-                            try await handler.makeWritableCopy(id:sourceID,legacy:legacy,cancelled:{ cancel.isCancelled },
+                            try await handler.makeWritableCopy(id:sourceID,legacy:legacy,expected:inputGeneration,cancelled:{ cancel.isCancelled },
                                                                progress:{ samples.offer($0,$1) })
                         }
                         try await jobs.checkRunning(id)
@@ -211,9 +220,10 @@ enum FR {
                             else { await jobs.progress(id,stage:TaskPhase.readingMainResources.rawValue,current:read,total:total,unit:.bytes) }
                         }
                         try await jobs.checkRunning(id)
-                        try await jobs.measuringBytes(id,stage:.optimizing) { samples in
+                        let manifest = try await jobs.measuringBytes(id,stage:.optimizing) { samples in
                             try await handler.publishSnapshot(isCancelled:{ cancel.isCancelled },progress:{ samples.offer($0,$1) })
                         }
+                        await sealed?(RouteGeneration(version:publicationID,manifest:manifest))
                         try await jobs.checkRunning(id)
                         try checkCurrent(try await livePassword())
                         await jobs.progress(id,stage:"Saving")

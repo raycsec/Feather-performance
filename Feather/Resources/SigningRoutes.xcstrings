@@ -260,6 +260,50 @@
           }
         }
       }
+    },
+    "A local snapshot was prepared, but no signed Library entry was confirmed. The draft is not installable from this history. Check the Library before reviewing a new attempt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已准备本地快照，但尚未确认签名版本已存入资料库。不能从此记录安装草稿。请先检查资料库，再决定是否重新审核。"
+          }
+        }
+      }
+    },
+    "Inspect saved signed copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看已保存的签名副本"
+          }
+        }
+      }
+    },
+    "This is the exact saved Library version, not confirmation of installation. No signing or device action was restarted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是该次保存的资料库版本，并不表示已安装。不会重新签名或触发设备操作。"
+          }
+        }
+      }
+    },
+    "Saved input generation": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的输入版本指纹"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

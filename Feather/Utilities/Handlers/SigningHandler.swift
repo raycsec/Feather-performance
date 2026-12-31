@@ -44,9 +44,9 @@ final class SigningHandler: NSObject {
 	
     private var captured = false
     private var saved = false
-    func makeWritableCopy(id:UUID, legacy:URL, cancelled:@escaping @Sendable ()->Bool, progress:@escaping @Sendable (Int64,Int64)->Void) async throws {
+    func makeWritableCopy(id:UUID, legacy:URL, expected:RouteGeneration? = nil, cancelled:@escaping @Sendable ()->Bool, progress:@escaping @Sendable (Int64,Int64)->Void) async throws {
         try _fileManager.createDirectoryIfNeeded(at:_uniqueWorkDir)
-        _movedAppPath = try await LibraryPayload.stage(id:id,legacy:legacy,into:_uniqueWorkDir,cancelled:cancelled,progress:progress)
+        _movedAppPath = try await LibraryPayload.stage(id:id,legacy:legacy,into:_uniqueWorkDir,expected:expected,cancelled:cancelled,progress:progress)
     }
     // Sign the user's own bundle without injection, custom entitlements or policy-bypass modes.
     // Do not publish a result until the signer reports successful completion.
@@ -87,10 +87,10 @@ final class SigningHandler: NSObject {
         guard result == 0, ImportInspection.candidate(app) else { throw SigningFileHandlerError.signFailed }
     }
 
-    func publishSnapshot(isCancelled:@escaping @Sendable ()->Bool,progress:@escaping @Sendable (Int64,Int64)->Void) async throws {
+    func publishSnapshot(isCancelled:@escaping @Sendable ()->Bool,progress:@escaping @Sendable (Int64,Int64)->Void) async throws -> String {
         guard let u=_movedAppPath, let id=UUID(uuidString:_uuid) else { throw SigningFileHandlerError.appNotFound }
-        _ = try await LibraryPayload.capture(u,id:id,signatureHint:true,cancelled:isCancelled,progress:progress)
-        captured = true
+        let seal = try await LibraryPayload.capture(u,id:id,signatureHint:true,cancelled:isCancelled,progress:progress)
+        captured = true; return seal
     }
     func addToDatabase(validateIdentity: @escaping @MainActor () throws -> Void) async throws {
         guard let url=_movedAppPath, let id=UUID(uuidString:_uuid),captured else { throw SigningFileHandlerError.appNotFound }

@@ -10,7 +10,16 @@ enum RoutePhase: String, Codable, Sendable {
     case needsFile, importing, chooseIdentity, signing, reviewAndConfirm, signed, keptExisting
     var complete: Bool { self == .signed || self == .keptExisting }
 }
-enum RouteNote: String, Codable, Sendable { case reselectFile, importFailed, signingInterrupted, signingFailed, libraryItemMissing, signedItemMissing }
+enum RouteNote: String, Codable, Sendable { case reselectFile, importFailed, signingInterrupted, signingFailed, libraryItemMissing, signedItemMissing, unconfirmedSnapshot }
+/// Immutable local storage identity, not a signature, credential or permission to run a job.
+struct RouteGeneration: Codable, Equatable, Sendable {
+    let version: UUID
+    let manifest: String
+    var valid: Bool {
+        manifest.utf8.count == 64 && manifest.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+    }
+    func matches(version: UUID, manifest: String) -> Bool { valid && self.version == version && self.manifest == manifest }
+}
 struct RouteAttempt: Codable, Equatable, Sendable {
     let jobID: UUID
     let publicationID: UUID
@@ -31,6 +40,8 @@ struct SigningRoute: Codable, Identifiable, Equatable, Sendable {
     var signAttempt:RouteAttempt?
     var importedID:UUID?
     var signedID:UUID?
+    var storedInput:RouteGeneration?
+    var preparedOutput:RouteGeneration?
     var priorChildren:[PriorRouteChild]?
     mutating func archive(_ job:UUID?,as kind:PriorRouteChild.Kind) {
         guard let job else{return}
@@ -50,6 +61,7 @@ struct RouteBook: Codable {
         if let id { return try change(id,[.needsFile],now:now) {
             $0.archive($0.importAttempt?.jobID,as:.imported)
             $0.archive($0.signAttempt?.jobID,as:.signed)
+            $0.storedInput=nil; $0.preparedOutput=nil
             $0.phase = .importing; $0.note=nil; $0.importAttempt=new; $0.signAttempt=nil
         } }
         if routes.count>=Self.limit, let done=routes.lastIndex(where:{$0.phase.complete}) { routes.remove(at:done) }
@@ -67,10 +79,27 @@ struct RouteBook: Codable {
         let r=SigningRoute(id:UUID(),created:now,updated:now,phase:.chooseIdentity,importedID:imported)
         routes.insert(r,at:0);return r
     }
+    /// Especially important on a verified dedup hit: this ID need not equal the reserved
+    /// new publication ID. Persist the positive link before the final worker/UI callback.
+    mutating func checkpointInput(_ id:UUID, job:UUID, generation:RouteGeneration) throws {
+        _=try change(id,[.importing]) { r in
+            guard r.importAttempt?.jobID==job, generation.valid, r.storedInput?.matches(version:generation.version,manifest:generation.manifest) != false else { throw RouteProblem.unexpected }
+            r.storedInput=generation
+        }
+    }
+    /// A sealed snapshot alone is NOT a signed-library commit. Never publish it on recovery;
+    /// pre-publication still requires the live identity checks in the normal signing path.
+    mutating func checkpointOutput(_ id:UUID, job:UUID, generation:RouteGeneration) throws {
+        _=try change(id,[.signing]) { r in
+            guard r.signAttempt?.jobID==job, r.signAttempt?.publicationID==generation.version,
+                  generation.valid, r.preparedOutput == nil || r.preparedOutput == generation else { throw RouteProblem.unexpected }
+            r.preparedOutput=generation
+        }
+    }
     // A nil result is a factual worker failure, never permission to sign anyway.
     mutating func imported(_ id:UUID, job:UUID, result:UUID?) throws {
         _=try change(id,[.importing]) { r in
-            guard r.importAttempt?.jobID==job else { throw RouteProblem.unexpected }
+            guard r.importAttempt?.jobID==job, r.storedInput == nil || r.storedInput?.version == result else { throw RouteProblem.unexpected }
             r.importedID=result; r.phase=result==nil ? .needsFile : .chooseIdentity
             r.note=result==nil ? .importFailed : nil
         }
@@ -81,7 +110,7 @@ struct RouteBook: Codable {
         _=try change(id,[.chooseIdentity,.reviewAndConfirm]) { r in
             guard r.importedID==imported else { throw RouteProblem.unexpected }
             r.archive(r.signAttempt?.jobID,as:.signed)
-            r.phase = .signing; r.signAttempt=a; r.note=nil
+            r.preparedOutput=nil; r.phase = .signing; r.signAttempt=a; r.note=nil
         }
         return a
     }
@@ -89,7 +118,7 @@ struct RouteBook: Codable {
         _=try change(id,[.signing]) { r in
             guard let a=r.signAttempt,a.jobID==job, result==nil || a.publicationID==result else { throw RouteProblem.unexpected }
             r.phase = result==nil ? .reviewAndConfirm : .signed; r.signedID=result
-            r.note = result==nil ? .signingFailed : nil
+            r.note = result==nil ? (r.preparedOutput == nil ? .signingFailed : .unconfirmedSnapshot) : nil
         }
     }
     mutating func keepExisting(_ id:UUID, imported:UUID) throws {
@@ -110,17 +139,24 @@ struct RouteBook: Codable {
             switch r.phase {
             case .importing:
                 guard let a=r.importAttempt else { throw RouteProblem.unreadable }
-                if try has(.imported,a.publicationID) {
-                    r.importedID=a.publicationID; r.phase = .chooseIdentity; r.note=nil
-                } else { r.phase = .needsFile; r.note = .reselectFile }
+                let actual = r.storedInput?.version ?? a.publicationID
+                if try has(.imported,actual) {
+                    r.importedID=actual; r.phase = .chooseIdentity; r.note=nil
+                } else { r.phase = .needsFile; r.note = .reselectFile; r.storedInput=nil }
             case .signing:
                 guard let a=r.signAttempt else { throw RouteProblem.unreadable }
                 if try has(.signed,a.publicationID) {
                     r.signedID=a.publicationID; r.phase = .signed; r.note=nil
-                } else { r.phase = .reviewAndConfirm; r.note = .signingInterrupted }
+                } else { r.phase = .reviewAndConfirm; r.note = r.preparedOutput == nil ? .signingInterrupted : .unconfirmedSnapshot }
             case .chooseIdentity,.reviewAndConfirm:
                 guard let input=r.importedID else { throw RouteProblem.unreadable }
-                if try !has(.imported,input) { r.phase = .needsFile; r.note = .libraryItemMissing; r.importedID=nil }
+                // A post-commit interruption or a late worker error must not suggest signing
+                // again if the exact prior output was in fact committed. Never pick a sibling.
+                if r.phase == .reviewAndConfirm, let out=r.signAttempt?.publicationID, try has(.signed,out) {
+                    r.phase = .signed; r.signedID=out; r.note=nil
+                } else if try !has(.imported,input) {
+                    r.phase = .needsFile; r.note = .libraryItemMissing; r.importedID=nil; r.storedInput=nil
+                }
             case .signed:
                 guard let id=r.signedID else {throw RouteProblem.unreadable}
                 r.note = try has(.signed,id) ? nil : .signedItemMissing
@@ -136,6 +172,8 @@ struct RouteBook: Codable {
         guard routes.allSatisfy({($0.priorChildren?.count ?? 0)<=8}),Set(attempts+prior).count==attempts.count+prior.count else {return false}
         return routes.allSatisfy { r in
             if r.phase != .signed && r.signedID != nil { return false }
+            if let g=r.storedInput, !g.valid || (r.phase != .importing && r.importedID != g.version) { return false }
+            if let g=r.preparedOutput, !g.valid || r.signAttempt?.publicationID != g.version { return false }
             switch r.phase {
             case .needsFile: return r.importedID==nil
             case .importing: return r.importAttempt != nil && r.importedID==nil

@@ -24,6 +24,7 @@ enum RouteWords {
     }
     static func detail(_ n:RouteNote)->String {
         switch n {
+        case .unconfirmedSnapshot: return text("A local snapshot was prepared, but no signed Library entry was confirmed. The draft is not installable from this history. Check the Library before reviewing a new attempt.")
         case .reselectFile: return text("Files access ended before a library result was confirmed. Select the intended archive again. No bookmark was saved.")
         case .signedItemMissing: return text("The previously signed library item is no longer available.")
         case .importFailed: return text("Import did not finish. Check the file and available storage, then choose a file to retry.")
@@ -72,6 +73,19 @@ struct SignFromFilesView: View {
                                 if candidate { Text(.localized("Re-sign")) }
                                 else { Text(verbatim:RouteWords.text("Review signing options")) }
                             }
+                        }
+                        if r.phase == .signed, r.note != .signedItemMissing, let signed=r.signedID {
+                            // Read-only. Opening a recovered route must not create an InstallSession.
+                            LibraryEvidenceView(uuid:signed.uuidString)
+                            NavigationLink { SnapshotContentsView(version:signed) } label: {
+                                Label(RouteWords.text("Inspect saved signed copy"),systemImage:"folder")
+                            }
+                            Text(verbatim:RouteWords.text("This is the exact saved Library version, not confirmation of installation. No signing or device action was restarted."))
+                                .foregroundStyle(.secondary).font(.footnote)
+                        }
+                        if let input=r.storedInput, [.chooseIdentity,.reviewAndConfirm].contains(r.phase) {
+                            Text(verbatim:RouteWords.text("Saved input generation") + ": " + String(input.manifest.prefix(12)))
+                                .font(.footnote.monospaced()).foregroundStyle(.secondary)
                         }
                         if !r.phase.complete {
                             Text(verbatim:RouteWords.text("You can close this screen. Continue the route from Library; signing requires a valid identity and your confirmation."))

@@ -12,6 +12,19 @@
 | Send — `InstallSession`, `InstallationProxy`, `ServerInstaller` | Paired transfer and the local TLS/OTA server run in Feather, **not** the download daemon. Pre-existing app grants can support the transfer; loss of CPU, network or pairing can interrupt it. | Byte counts are transport facts. OTA confirmation is opened only while active. After full OTA delivery the transfer is “Handed to system”; this is **not** installed. |
 | Final install — device service / iOS confirmation | User/system trust decisions remain external. A paired install reports confirmed success only after the actual device call returns without error. No foreground picker, confirmation, progress display or background grant overrides those decisions. | After termination, status is interrupted/unknown; inspect the device first. No unattended reinstall or blind replay from delegate, grant delivery, relaunch, or UI history. |
 
+## Signing checkpoints: what can be used again?
+
+| Last positive evidence | What reopening the route actually does |
+|---|---|
+| Selected a Files URL, but no validated input was linked | Ask for the file again; no bookmark, URL, path or password is saved. Archive-member checkpoints alone are not signing results. |
+| Saved imported library row, or the original exactly matched a validated existing library version | Restore **that** version UUID (including a dedup hit different from the proposed UUID) and the saved manifest generation when available. No new archive import or signature is required just to reopen options. On explicit signing the existing verified restore also checks that generation before allowing edits; no full extra hashing pass. |
+| Prepared/reviewed a writable tree, or entered the signer | Keep the immutable source link and child job ID, not the writable tree as trusted input or a replayable approval. New signing requires identity review and confirmation again. Partial native output cannot safely resume at a byte offset. |
+| Native signing succeeded and the local snapshot was sealed, but final identity validation or the signed DB commit did not finish | The private journal can distinguish this prepared generation (UUID + manifest digest) from a confirmed signed library entry. Never adopt a draft by path or publish it using stale identity approval. Pending unpublished data can roll back; check the Library, then explicitly review a new attempt if necessary. |
+| Exact signed library row committed, but the completion callback was lost or reported failure | Recognize that attempt's publication UUID even from “review again.” Open its read-only signed-copy contents; do **not** sign again or start a device action. Metadata presence is not cryptographic trust, not OS installation status. |
+| OTA handed off, or native install was submitted and its result was lost | Stop at the last observed handoff/call. Check the target device first. A signing checkpoint is not an install receipt. |
+
+Older route records without a generation remain readable. Receipts contain neither secrets, approval to install, arbitrary signing options nor a saved platform trust decision. See the [route fixture and device checklist](../Tests/SigningRoute).
+
 ## Grants, not promises
 
 - The deployment minimum is iOS 16. A `BGProcessingTask` with a single static, bundle-scoped identifier is registered once before end of launch. The receipt and journal are independent, both are checked, and no grant contains a path, credential, bookmark, URL, or install instruction. Checking the inbox on a grant is bounded (8 entries) and subject to the same protection, space and I/O limits as ordinary work. Receipt lifetime is normally 48 hours; deletion is opportunistic when the inbox can be inspected. A locked/unreadable store is not evidence that the source is absent. This conservative handler requires protected data to be available; a device left locked is not promised to import.

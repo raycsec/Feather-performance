@@ -83,9 +83,9 @@ class Snapshots(unittest.TestCase):
         self.assertEqual((d.new_payload_bytes,d.logical_bytes),(36,2*BLOCK))
         self.assertEqual(self.runop(VALIDATE,v2).seal,d.seal)
         shutil.rmtree(b); shutil.rmtree(self.app)
-        self.runop(RESTORE,self.v,self.out); self.assertEqual(files(self.out/self.app.name),first)
+        self.assertEqual(self.runop(RESTORE,self.v,self.out).seal,s.seal); self.assertEqual(files(self.out/self.app.name),first)
         self.runop(DELETE,self.v)
-        self.runop(RESTORE,v2,self.out); self.assertEqual(files(self.out/b.name),second)
+        self.assertEqual(self.runop(RESTORE,v2,self.out).seal,d.seal); self.assertEqual(files(self.out/b.name),second)
         # Materialization is not a writable hardlink into authoritative storage.
         (self.out/b.name/q.name).write_bytes(b'local mutation')
         self.assertEqual(self.runop(VALIDATE,v2).seal,d.seal)
