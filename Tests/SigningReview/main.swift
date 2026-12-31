@@ -1,4 +1,11 @@
 import Foundation
+
+/// Only caller-owned fixture stages; do not log localizedDescription, URLs or input bytes.
+func reviewTrace(_ stage:String) {
+    FileHandle.standardError.write(Data(("SIGNING_REVIEW "+stage+"\n").utf8))
+}
+@MainActor func runReviewSuite() async throws {
+reviewTrace("input-inspection")
 let t=URL(fileURLWithPath:CommandLine.arguments[1]), key=t.appendingPathComponent("local.p12")
 func input(_ n:String) -> ReviewInputs {
     PublicSigningInputs.inspect(t.appendingPathComponent(n+".mobileprovision"),key:key,password:"")
@@ -31,10 +38,12 @@ precondition(!simulatedSummary().permitsConfirmation)
 precondition(!ReviewInputs(profile:a.profile,identity:a.identity,allowed:nil).summary().permitsConfirmation)
 var noDates=a.profile!;noDates.removeValue(forKey:"ExpirationDate")
 precondition(!ReviewInputs(profile:noDates,identity:a.identity,allowed:a.allowed).summary().permitsConfirmation)
+reviewTrace("container-negative-cases")
 let short=Data([1,2,3]), bad=t.appendingPathComponent("bad");try short.write(to:bad)
 precondition(PublicSigningInputs.profilePayload(bad)==nil && PublicSigningInputs.profilePayload(t.appendingPathComponent("live.plist"))==nil)
 let cms=t.appendingPathComponent("live.mobileprovision"); try (Data(contentsOf:cms)+short).write(to:bad)
 precondition(PublicSigningInputs.profilePayload(bad)==nil)
+reviewTrace("signed-fixture-inventory")
 let root=t.appendingPathComponent("Own.app")
 let report=try ReviewTargets.review(app:root,inputs:a,cancelled:{false})
 precondition(report.targets.count==2 && report.blocked)
@@ -70,7 +79,18 @@ print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong prof
     let denied=await gate.ask(good,cancelled:{false}) { _ in preconditionFailure("orphan review") }
     precondition(!denied)
 }
+try freshFileFixtures(t)
+reviewTrace("profile-matrix")
 try await runProfileMatrix(t, consent:testConsent)
 await testConsent(summary, report)
 print("PASS: only explicit confirmation of an eligible report proceeds; incompatible, declined, cancelled and abandoned work does not.")
+reviewTrace("concurrent-confirmations")
 try await concurrentReviewFixture(t, summary)
+}
+do { try await runReviewSuite() }
+catch {
+    let e=error as NSError
+    let domain = [NSCocoaErrorDomain,NSPOSIXErrorDomain].contains(e.domain) ? e.domain : "other"
+    reviewTrace("failed domain=\(domain) code=\(e.code); see preceding fixture stage")
+    exit(1)
+}

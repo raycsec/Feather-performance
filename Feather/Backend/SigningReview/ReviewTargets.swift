@@ -5,9 +5,12 @@ enum ReviewTargets {
     /// Read-only, bounded inspection. Do not derive app requests from a profile's grants.
     /// Deliberately declines fat binaries and DER-only claims; never treats absence as an empty entitlement set.
     static func originalSignature(_ url: URL) -> Evidence {
-        guard let v = try? url.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey,.fileSizeKey]), v.isRegularFile == true,
-              v.isSymbolicLink == false, let size = v.fileSize, size >= 32, let f = try? FileHandle(forReadingFrom:url) else { return .invalid }
-        defer { try? f.close() }
+        PublicSigningInputs.withStableFile(url,max:Int.max) { fd,size in
+            guard size>=32 else { return Evidence.invalid }
+            return inspectOriginal(FileHandle(fileDescriptor:fd,closeOnDealloc:false),size:size)
+        } ?? .invalid
+    }
+    private static func inspectOriginal(_ f:FileHandle,size:Int) -> Evidence {
         func read(_ at: Int, _ n: Int) -> Data? {
             guard at >= 0, n >= 0, at <= size, n <= size-at, n <= 4<<20 else { return nil }
             do { try f.seek(toOffset:UInt64(at)); let d = try f.read(upToCount:n); return d?.count == n ? d : nil } catch { return nil }
