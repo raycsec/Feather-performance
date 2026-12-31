@@ -33,6 +33,8 @@ uint32_t fe_app_tree_mode(const FEAppTree *, uint64_t);
 // check_file before closing, then validate the entire read generation.
 int fe_app_tree_open_file(const FEAppTree *, uint64_t, int *);
 int fe_app_tree_check_file(const FEAppTree *, uint64_t, int);
+int fe_app_tree_check_root(const FEAppTree *);
+int fe_app_tree_check_selection(const FEAppTree *); // recheck scoped locator and pinned root identity
 int fe_app_tree_validate(const FEAppTree *, fe_app_cancel_cb, void *);
 // Strictly reject flags/xattrs/extended ACLs that our direct ZIP or writable
 // staging representation cannot guarantee to preserve.
