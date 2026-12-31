@@ -51,6 +51,10 @@ upper=run('capture',upcase,str(uuid.uuid4()));assert upper['r']==0 and upper['ap
 for label,prefix in [('dot','./Payload/'),('bare',''),('dotbare','./')]:
  v=[(p.replace('Payload/',prefix,1),d,m) for p,d,m in items]
  capture(create(label,[('./',b'',D)]+v if label.startswith('dot') else v))
+# App-level identity is not rewritten when its own name contains CJK.
+root_u='日本語.app'
+vraw=create('unicode-app',[(p.replace('Test.app',root_u,1),d,m) for p,d,m in items])
+rapp=run('capture',vraw,str(uuid.uuid4()));assert rapp['r']==0 and rapp['app']==root_u,rapp
 # Real ZIP64 local-header and central-directory offsets > 32 GiB, no huge output.
 wide=create('wide',items,(32<<30)+1234);_,wr=capture(wide);assert wide.stat().st_size>32<<30 and wr['done']==r['done']
 def neg(label,data,reason):return capture(create(label,data),reason)
@@ -70,7 +74,28 @@ with warnings.catch_warnings():
 neg('unsafe-link',items+[(head+'alias',b'../escape',L)],2)
 neg('readonly-dir-fallback',items+[(head+'legacydir/',b'',0o40555)],15)
 neg('links-fallback',items+[(head+'alias',b'a/b/c',L)],15)
-neg('unicode-fallback',items+[(head+'合法资源',b'x',F)],15)
+unicode_items=[(head+'合法资源/音声/e\u0301cole.txt',b'original-byte-content',F),
+               (head+'Café/日本語.txt',b'another fixture',F),(head+'Straße',b'fold',F)]
+uv,ur=capture(create('unicode-direct',items+unicode_items))
+ud=work/'unicode-restored';ud.mkdir();assert run('restore',ud,uv)['errno']==0
+for p,data,_ in unicode_items:
+ assert (ud/p.removeprefix('Payload/')).read_bytes()==data
+for alias in ['CAFE\u0301/別.txt','STRASSE','合法资源/音声/École.TXT']:
+ neg('confusable-'+str(len(alias)),items+unicode_items+[(head+alias,b'overlap',F)],2)
+# A non-ASCII spelling without ZIP's UTF-8 flag is ambiguous. Never
+# reinterpret it as UTF-8 just because this particular byte string parses.
+legacy=create('legacy-unicode-bits',items+[(head+'音声',b'own',F)])
+with zipfile.ZipFile(legacy) as zz:
+ off=zz.getinfo(head+'音声').header_offset; cd=zz.start_dir
+b=bytearray(legacy.read_bytes())
+struct.pack_into('<H',b,off+6,struct.unpack_from('<H',b,off+6)[0]&~0x800)
+while b[cd:cd+4]==b'PK\x01\x02':
+ name,extra,comment=struct.unpack_from('<HHH',b,cd+28)
+ if b[cd+46:cd+46+name]==(head+'音声').encode():
+  struct.pack_into('<H',b,cd+8,struct.unpack_from('<H',b,cd+8)[0]&~0x800);break
+ cd+=46+name+extra+comment
+else:raise AssertionError("fixture central name not found")
+legacy.write_bytes(b);capture(legacy,2)
 neg('foreign-extra-fallback',items+[(head+'extra',b'x',F,struct.pack('<HHB',0xcafe,1,1))],15)
 neg('supported-extended-mtime',items+[(head+'extra',b'x',F,struct.pack('<HHBI',0x5455,5,1,1780000000))],0)
 capture(original,15,{'FAR_BUDGET':'1'})

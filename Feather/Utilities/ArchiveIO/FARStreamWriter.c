@@ -6,6 +6,7 @@
 #define _FILE_OFFSET_BITS 64
 #endif
 #include "FARStreamWriter.h"
+#include "../PortablePath/FPPathKey.h"
 #include "FARCodecLeaseImpl.h"
 #include "FARCompressionPolicy.h"
 #include "FARDeflatePool.h"
@@ -117,9 +118,7 @@ static int ZCALLBACK io_close(voidpf ctx,voidpf f) {
 static int ZCALLBACK io_error(voidpf ctx,voidpf f) { return ((struct Stream*)ctx)->err||ferror(f); }
 
 static int valid_component(const char *p,size_t n) {
-    if(!n||n>255||(n==1&&p[0]=='.')||(n==2&&!memcmp(p,"..",2)))return 0;
-    for(size_t i=0;i<n;i++)if((unsigned char)p[i]<32||p[i]=='\\'||p[i]==':')return 0;
-    return 1;
+    char key[FP_KEY_MAX];return fp_key(p,n,key);
 }
 /* Deliberately keep the same conservative symlink profile as the IPA reader:
    relative components within this directory, no ".."/absolute/path tricks. */

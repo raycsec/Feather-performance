@@ -30,6 +30,13 @@ base=[(root+'Info.plist',info),(root+'Test',b'not an executable: local fixture',
 def reject(name,extra,reason):
     f=fixture(name,base+extra)
     run('extract',f,within('out-'+name),expected=reason)
+# Staged import (including an implicit Unicode directory and a legal legacy
+# symlink), retaining original names. Independent alias proof precedes writes.
+unicode_items=[(root+'合法/音声/e\u0301.txt',b'voice-test'),(root+'Café/資材.txt',b'scene'),(root+'link',b'Test',0o120777)]
+uf=fixture('utf8-staged',base+unicode_items);ud=within('utf8-staged-tree');run('extract',uf,ud)
+assert (ud/root/'合法/音声/e\u0301.txt').read_bytes()==b'voice-test' and (ud/root/'Café/資材.txt').read_bytes()==b'scene'
+reject('folded-parent-in-staging',unicode_items+[(root+'CAFE\u0301/other',b'only-here')],2)
+assert not list((work/'out-folded-parent-in-staging').iterdir())
 # End-to-end, including signed byte preservation (no signature trust assertion).
 blob=b'abc123'*200000
 f=fixture('source',base+[(root+'Resources/data',blob),(root+'ContentsAlias',b'Resources/data',0o120777),

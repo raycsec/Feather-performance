@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "FeatherExternalAppTree.h"
+#include "../PortablePath/FPPathKey.h"
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <sys/types.h>
@@ -54,13 +55,9 @@ static int same(const struct stat *a,const struct stat *b){
            a->st_uid==b->st_uid&&a->st_gid==b->st_gid&&a->st_nlink==b->st_nlink&&
            a->st_size==b->st_size&&time_equal(MT(*a),MT(*b))&&time_equal(CT(*a),CT(*b));
 }
-// Conservative portable profile: reject all non-ASCII names (including
-// potentially normalization-equivalent Unicode aliases), control characters,
-// Windows separators and trailing dots/spaces. Do not silently rename bytes.
+// Original spellings are always used for filesystem access and export.
 static int component(const char *s){
-    size_t n=strlen(s);if(!n||n>255||!strcmp(s,".")||!strcmp(s,"..")||s[n-1]=='.'||s[n-1]==' ')return 0;
-    for(size_t i=0;i<n;i++){unsigned char c=s[i];if(c<32||c>=127||c=='/'||c=='\\'||c==':')return 0;}
-    return 1;
+    char key[FP_KEY_MAX];return fp_key(s,strlen(s),key);
 }
 static int acceptable(const struct stat *s,dev_t dev){
     if(s->st_dev!=dev)return EXDEV;
@@ -84,9 +81,11 @@ static int append(FEAppTree *t,size_t parent,const char *name,struct stat st,siz
     if(S_ISREG(st.st_mode))t->bytes+=(uint64_t)st.st_size;
     return 0;
 }
+// One allocation per sibling: raw name followed by its precomputed comparison key.
+static const char *key_storage(const char *s){return s+strlen(s)+1;}
+static const char *key_after(const char *s){const char *k=key_storage(s);return *k?k:s;}
 static int namecmp(const void *a,const void *b){
-    const unsigned char *x=(const unsigned char *)*(const char *const*)a,*y=(const unsigned char *)*(const char *const*)b;
-    for(;;++x,++y){int u=*x,v=*y;if(u>='A'&&u<='Z')u+=32;if(v>='A'&&v<='Z')v+=32;if(u!=v||!u)return u-v;}
+    return strcmp(key_after(*(const char *const*)a),key_after(*(const char *const*)b));
 }
 static int scan(FEAppTree *t,int fd,size_t index,unsigned depth,fe_app_cancel_cb cb,void *ctx){
     if(depth>=MAX_DEPTH)return ELOOP;
@@ -97,11 +96,14 @@ static int scan(FEAppTree *t,int fd,size_t index,unsigned depth,fe_app_cancel_cb
         if(cancelled(cb,ctx)){e=ECANCELED;break;}
         errno=0;de=readdir(dir);if(!de){e=errno;break;}
         if(!strcmp(de->d_name,".")||!strcmp(de->d_name,".."))continue;
-        if(!component(de->d_name)){e=EILSEQ;break;}
-        size_t nameBytes=strlen(de->d_name)+1;
+        char key[FP_KEY_MAX];size_t rawBytes=strlen(de->d_name)+1;
+        if(!fp_key(de->d_name,rawBytes-1,key)){e=EILSEQ;break;}
+        const char *stored=strcmp(key,de->d_name)?key:""; // reuse identical original bytes
+        size_t keyBytes=strlen(stored)+1,nameBytes=rawBytes+keyBytes;
         if(t->pending_count>=MAX_ENTRIES-t->n||nameBytes>MAX_NAMES-t->pending_names){e=E2BIG;break;}
         if(n==cap){size_t nc=cap?cap*2:32;char **p=realloc(names,nc*sizeof(*p));if(!p){e=ENOMEM;break;}names=p;cap=nc;}
-        names[n]=strdup(de->d_name);if(!names[n]){e=ENOMEM;break;}n++;t->pending_count++;t->pending_names+=nameBytes;
+        names[n]=malloc(nameBytes);if(!names[n]){e=ENOMEM;break;}
+        memcpy(names[n],de->d_name,rawBytes);memcpy(names[n]+rawBytes,stored,keyBytes);n++;t->pending_count++;t->pending_names+=nameBytes;
     }
     closedir(dir);
     if(!e&&n>1){qsort(names,n,sizeof(*names),namecmp);for(size_t i=1;i<n;i++)if(!namecmp(&names[i-1],&names[i])){e=EILSEQ;break;}}
@@ -117,7 +119,7 @@ static int scan(FEAppTree *t,int fd,size_t index,unsigned depth,fe_app_cancel_cb
         if(!e)e=statcheck(sub,&st);
         close(sub);
     }
-    for(size_t i=0;i<n;i++){t->pending_names-=strlen(names[i])+1;t->pending_count--;free(names[i]);}
+    for(size_t i=0;i<n;i++){t->pending_names-=strlen(names[i])+strlen(key_storage(names[i]))+2;t->pending_count--;free(names[i]);}
     free(names);
     if(!e)e=statcheck(fd,&t->entries[index].st);
     return e;

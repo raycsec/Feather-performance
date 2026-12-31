@@ -3,6 +3,7 @@
 #define _FILE_OFFSET_BITS 64
 #endif
 #include "ExternalRun.h"
+#include "../../Utilities/PortablePath/FPPathKey.h"
 #include "../../Utilities/SignaturePresence/FPSignaturePresence.h"
 #include "../../../ThirdPartyNotices/ArchiveIOMiniZip/zip.h"
 #include <sys/stat.h>
@@ -181,8 +182,7 @@ static int ZCALLBACK io_error(voidpf p,voidpf f){return ((Output*)p)->err||ferro
 static int name_ok(const char *s){
     size_t n=s?strlen(s):0;
     if(n<=4||n>255||strcasecmp(s+n-4,".app"))return 0;
-    for(size_t i=0;i<n;i++)if((unsigned char)s[i]<32||s[i]=='/'||s[i]=='\\'||s[i]==':')return 0;
-    return 1;
+    char key[FP_KEY_MAX];return fp_key(s,n,key);
 }
 static int outside_source(const FEAppTree *tree,int dir){
     int root=-1;if(fe_app_tree_open_entry(tree,0,&root))return 0;

@@ -2,6 +2,7 @@
 // format/CRC verification; this consumer independently enforces tree shape,
 // entry counts, exact logical lengths, chunk integrity and atomic publication.
 #include "FSSnapshotImport.h"
+#include "../../Utilities/PortablePath/FPPathKey.h"
 enum { FI_MAX_ENTRIES=1000000, FI_PATH=4096 };
 typedef struct {size_t plen;char last[256];} FIFrame;
 typedef struct FIResume FIResume;
@@ -34,16 +35,6 @@ static int fi_drop_templates(FSSnapshotImport *t){
         if(unlinkat(t->j->stage,prototype_name[i],i?AT_REMOVEDIR:0)&&!e)e=errno;}
     return e;
 }
-static int fi_component(const char *p){
-    if(!component(p))return 0;
-    for(const unsigned char *s=(const unsigned char*)p;*s;s++)if(*s<32||*s>126||*s==92||*s==':')return 0;
-    return 1;
-}
-static int fi_fold(unsigned char c){return c>='A'&&c<='Z'?c+32:c;}
-static int fi_cmp(const char *a,const char *b){
-    for(;*a&&*b;a++,b++){int x=fi_fold((unsigned char)*a),y=fi_fold((unsigned char)*b);if(x!=y)return x-y;}
-    return (unsigned char)*a-(unsigned char)*b;
-}
 static int fi_close_dir(FSSnapshotImport *t){
     char end='E';if(!t->depth)return import_errno(t->j,EBADMSG);
     if(!raw(t->j,&end,1))return t->j->err;
@@ -56,7 +47,8 @@ static int fi_entry_meta(void *ctx,const char *path,int type,uint32_t mode,int64
     if((type!='D'&&type!='F')||link||mode>0777||(type=='D'&&(mode&0500)!=0500))return import_errno(j,ENOTSUP);
     if((type=='D'&&size)||(type=='F'&&size>j->total-t->stats.logical_bytes))return import_errno(j,EBADMSG);
     const char *slash=strrchr(path,'/'),*leaf=slash?slash+1:path;
-    if(!fi_component(leaf))return import_errno(j,EINVAL);
+    char key[FP_KEY_MAX];
+    if(!fp_key(leaf,strlen(leaf),key))return import_errno(j,EINVAL);
     if(!t->stats.entries){
         if(slash||type!='D'||!app_name(leaf))return import_errno(j,EBADMSG);
         strcpy(t->app,leaf);
@@ -66,7 +58,12 @@ static int fi_entry_meta(void *ctx,const char *path,int type,uint32_t mode,int64
         while(t->depth&&t->dirs[t->depth-1].plen>parent)if(fi_close_dir(t))return j->err;
         if(!t->depth||t->dirs[t->depth-1].plen!=parent||memcmp(t->active_path,path,parent))return import_errno(j,EINVAL);
         FIFrame *d=&t->dirs[t->depth-1];
-        if(d->last[0]&&fi_cmp(d->last,leaf)>=0)return import_errno(j,EEXIST);
+        if(d->last[0]){
+            // Keep only the previous raw component in each stack frame, not
+            // 1 KiB of scratch per nesting level, even for ASCII-only apps.
+            char previous[FP_KEY_MAX];
+            if(!fp_key(d->last,strlen(d->last),previous)||strcmp(previous,key)>=0)return import_errno(j,EEXIST);
+        }
         strcpy(d->last,leaf);
     }
     if(t->depth>DEPTH)return import_errno(j,ELOOP);

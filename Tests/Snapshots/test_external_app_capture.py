@@ -75,6 +75,20 @@ class ExternalCapture(unittest.TestCase):
             self.assertEqual(p.stat().st_mtime_ns,q.stat().st_mtime_ns)
             self.assertEqual(stat.S_IMODE(p.stat().st_mode),stat.S_IMODE(q.stat().st_mode))
             if p.is_file():self.assertEqual(p.read_bytes(),q.read_bytes())
+    def test_original_unicode_directory_and_resource_bytes(self):
+        self.app=self.app.rename(self.root/'星光.app')
+        folder=self.app/'日本語';folder.mkdir()
+        for name in ('苹果.txt','e\u0301.txt','가.txt','Straße.txt'):
+            (folder/name).write_bytes(name.encode())
+        before=sorted(os.listdir(bytes(folder)));v=new()
+        rc,stats=self.capture(self.pin(),v);self.assertEqual(rc,0)
+        self.assertEqual(call(self.lib,VALIDATE,self.store,v).seal,stats.seal)
+        out=self.root/'out';out.mkdir();call(self.lib,RESTORE,self.store,v,out)
+        copy=out/self.app.name/folder.name
+        self.assertEqual(sorted(os.listdir(bytes(copy))),before)
+        for name in before:
+            self.assertEqual((copy/os.fsdecode(name)).read_bytes(),(folder/os.fsdecode(name)).read_bytes())
+        self.assertEqual(sorted(os.listdir(bytes(folder))),before)
     def test_mutation_rollback(self):
         p=self.app/"Big";p.write_bytes(os.urandom(3*1024*1024));tree=self.pin();v=new()
         changed=[]

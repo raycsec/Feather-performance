@@ -75,7 +75,7 @@ class TreeReview(unittest.TestCase):
             for d, _, _ in os.walk(self.app):
                 Path(d).chmod(0o700)
     def test_unrepresentable_member_names_are_distinct_from_bad_app_selection(self):
-        for leaf in ("场景.txt", "音声.txt", "école.txt", "alias:resource", "trailing."):
+        for leaf in ("alias:resource", "trailing.", "zero\u200dwidth", "line\u0085end"):
             with self.subTest(leaf=leaf):
                 f=self.app/leaf;f.write_text("owned");t=c.c_void_p()
                 try:
@@ -102,6 +102,21 @@ class TreeReview(unittest.TestCase):
         self.assertIn('if rc == ECANCELED { throw CancellationError() }',source)
         self.assertNotIn('try source.validate()',run)
         self.assertGreaterEqual(run.count('try source.validate(signal:signal)'),4)
+
+    def test_original_unicode_names_and_canonical_sibling_collisions(self):
+        for name in ("场景.txt", "音声.txt", "école.txt", "Straße", "가", "A\u0315\u0300", "𠀀.txt"):
+            (self.app/name).write_text("original")
+        self.open()
+        rc,_=self.stage(self.lib.fe_app_tree_bytes(self.tree));self.assertEqual(rc,0)
+        self.assertEqual(set(os.listdir(os.fsencode(self.app))),set(os.listdir(os.fsencode(self.out/"Isolated.app"))))
+        for alias in ("E\u0301COLE.TXT", "STRASSE", "가", "à\u0315"):
+            f=self.app/alias
+            if f.exists(): continue  # APFS may not permit constructing this pair.
+            f.write_text("collision"); t=c.c_void_p()
+            try:
+                self.assertEqual(self.lib.fe_app_tree_open(os.fsencode(self.app),c.byref(t),NULL,NULL),errno.EILSEQ)
+                self.assertFalse(t.value)
+            finally: f.unlink()
 
     def test_source_changed_after_pin(self):
         self.open()

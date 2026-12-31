@@ -11,3 +11,5 @@ cc -std=c11 -Wall -Wextra -Werror -O2 -IFeather/Utilities/ExternalAppTree \
 if [[ $(uname -s) == Linux ]]; then
     python3 -B Tests/VirtualOTA/verify_range_cost.py --regress-only
 fi
+
+python3 -B Tests/PortablePath/test_keys.py

@@ -1,6 +1,106 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "A filename is unsafe or unsupported, or two names conflict after Unicode normalization and case folding.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم ملف غير آمن أو غير مدعوم، أو يوجد تعارض بين اسمين بعد توحيد Unicode وطي حالة الأحرف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Název souboru není bezpečný nebo podporovaný, případně po normalizaci Unicode a sjednocení velikosti písmen splývají dva názvy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Dateiname ist unsicher oder wird nicht unterstützt, oder zwei Namen stimmen nach Unicode-Normalisierung und Faltung der Groß- und Kleinschreibung überein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A filename is unsafe or unsupported, or two names conflict after Unicode normalization and case folding."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay un nombre de archivo inseguro o no compatible, o dos nombres coinciden tras normalizar Unicode e ignorar las diferencias de mayúsculas y minúsculas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nom de fichier est dangereux ou non pris en charge, ou deux noms deviennent identiques après normalisation Unicode et repli de casse."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama berkas tidak aman atau tidak didukung, atau dua nama bertabrakan setelah normalisasi Unicode dan penyamaan huruf besar-kecil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nome di file non è sicuro o supportato, oppure due nomi coincidono dopo la normalizzazione Unicode e la conversione senza distinzione tra maiuscole e minuscole."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全でない、または未対応のファイル名があるか、Unicode 正規化と大文字・小文字の同一視によって二つの名前が重複しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안전하지 않거나 지원하지 않는 파일 이름이 있거나, 유니코드 정규화와 대소문자 구분 제거 후 두 이름이 겹칩니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failo vardas nesaugus ar nepalaikomas arba du vardai sutampa normalizavus „Unicode“ ir suvienodinus raidžių registrą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa pliku jest niebezpieczna lub nieobsługiwana albo dwie nazwy pokrywają się po normalizacji Unicode i ujednoliceniu wielkości liter."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя файла небезопасно или не поддерживается, либо два имени совпадают после нормализации Unicode и приведения регистра."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya adı güvenli değil veya desteklenmiyor ya da Unicode normalleştirmesi ve harf büyüklüğünün eşitlenmesi sonucunda iki ad çakışıyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên tệp không an toàn hoặc không được hỗ trợ, hoặc hai tên trùng nhau sau khi chuẩn hóa Unicode và không phân biệt chữ hoa, chữ thường."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件名不安全或不受支持，或两个名称在 Unicode 规范化并忽略大小写后发生冲突。"
+          }
+        }
+      }
+    },
     "Allow a temporary full copy if cloning is unavailable": {
       "localizations": {
         "ar": {
@@ -2697,106 +2797,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "所选文件夹必须是 .app 文件夹，或仅包含一个 .app 文件夹。"
-          }
-        }
-      }
-    },
-    "This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يحتوي التطبيق على اسم ملف غير مدعوم أو اسمين يختلفان فقط في حالة الأحرف. يدعم هذا الإصدار أسماء ASCII القابلة للنقل."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikace obsahuje nepodporovaný název souboru nebo dva názvy lišící se jen velikostí písmen. Tato verze přijímá přenositelné názvy v ASCII."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die App enthält einen nicht unterstützten Dateinamen oder zwei Namen, die sich nur durch Groß- und Kleinschreibung unterscheiden. Diese Version akzeptiert portable ASCII-Namen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La app contiene un nombre de archivo no compatible o dos nombres que solo difieren en mayúsculas y minúsculas. Esta versión admite nombres ASCII portables."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette app contient un nom de fichier non pris en charge ou deux noms qui ne diffèrent que par la casse. Cette version accepte les noms ASCII portables."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App ini berisi nama berkas yang tidak didukung atau dua nama yang hanya berbeda huruf besar dan kecil. Versi ini menerima nama ASCII portabel."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’app contiene un nome file non supportato o due nomi che differiscono solo per le maiuscole. Questa versione accetta nomi ASCII portabili."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "非対応のファイル名、または大文字と小文字だけが異なる名前が含まれています。このバージョンでは互換性のある ASCII の名前を使用できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지원하지 않는 파일 이름이 있거나 대소문자만 다른 두 이름이 있습니다. 이 버전은 여러 시스템에서 호환되는 ASCII 이름을 지원합니다."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Programoje yra nepalaikomas failo vardas arba du vardai skiriasi tik raidžių dydžiu. Ši versija priima skirtingose sistemose tinkamus ASCII vardus."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikacja zawiera nieobsługiwaną nazwę pliku lub dwie nazwy różniące się tylko wielkością liter. Ta wersja obsługuje przenośne nazwy ASCII."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В приложении есть неподдерживаемое имя файла или два имени, различающиеся только регистром. Эта версия принимает переносимые имена в кодировке ASCII."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulama, desteklenmeyen bir dosya adı veya yalnızca büyük ve küçük harf kullanımıyla birbirinden ayrılan iki ad içeriyor. Bu sürüm taşınabilir ASCII adlarını kabul eder."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng có tên tệp không được hỗ trợ hoặc hai tên chỉ khác nhau ở chữ hoa và chữ thường. Phiên bản này chấp nhận tên ASCII tương thích giữa các hệ thống."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这个 App 含有不支持的文件名，或两个名称仅大小写不同的项目。此版本接受跨平台兼容的 ASCII 名称。"
           }
         }
       }

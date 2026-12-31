@@ -138,7 +138,7 @@ class Remote(io.RawIOBase):
 
 def small(lib,tmp):
     p=tmp/'Test.app';p.mkdir();(p/'Resources').mkdir();(p/'Resources'/'empty').mkdir()
-    inputs={'Info.plist':b'<?xml version="1.0"?><plist><dict/></plist>', 'Test':b'\x01\x02\x03\x04', 'Resources/data':random.Random(42).randbytes(800003), 'Resources/zero': b''}
+    inputs={'Info.plist':b'<?xml version="1.0"?><plist><dict/></plist>', 'Test':b'\x01\x02\x03\x04', 'Resources/data':random.Random(42).randbytes(800003), 'Resources/zero': b'', 'Resources/图像-e\u0301.bin': b'original-key'}
     for n,data in inputs.items():(p/n).write_bytes(data)
     (p/'Test').chmod(0o555)
     listing=set(tmp.rglob('*'));before={x:x.stat().st_mtime_ns for x in listing}
@@ -161,6 +161,7 @@ def small(lib,tmp):
                     info=z.getinfo(member)
                     assert info.compress_type==zipfile.ZIP_STORED
                     assert info.CRC==zlib.crc32(b)
+                    if not n.isascii():assert info.flag_bits & (1<<11)
                     assert hashlib.sha256(z.read(member)).digest()==hashlib.sha256(b).digest()
                 assert stat.S_IMODE(z.getinfo('Payload/Test.app/Test').external_attr>>16)==0o555
                 assert z.getinfo('Payload/Test.app/Resources/empty/').is_dir()

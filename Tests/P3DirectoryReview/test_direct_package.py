@@ -58,6 +58,8 @@ class DirectPackage(unittest.TestCase):
         return self.lib.fe_run_package(self.tree, os.fsencode(self.app.name), os.fsencode(self.out),
                                        reserve, compression, stop, progress, None)
     def test_exact_nested_archive_no_source_change(self):
+        (self.app / "Resources/场景.音声").write_bytes(b"own-content")
+        (self.app / "Resources/e\u0301.txt").write_bytes(b"decomposed-name")
         before = evidence(self.app)
         self.open()
         self.assertEqual(self.package(), 0)
@@ -70,6 +72,7 @@ class DirectPackage(unittest.TestCase):
             for n in expected:
                 path = n.removeprefix(prefix)
                 self.assertEqual(hashlib.sha256(z.read(n)).hexdigest(), before[path]["sha256"])
+                if not n.isascii(): self.assertTrue(z.getinfo(n).flag_bits & 0x800)
         self.assertEqual(before, evidence(self.app))
     @unittest.skipUnless(os.environ.get("FEATHER_P3_FULL_SPARSE") == "1",
                          "opt-in: actually stream 50 GiB logical data")

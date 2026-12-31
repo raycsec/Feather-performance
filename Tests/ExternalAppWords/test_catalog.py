@@ -12,7 +12,7 @@ baseline = json.loads((resources / "ExternalDocuments.xcstrings").read_text(enco
 locales = set().union(*(entry["localizations"] for entry in baseline["strings"].values()))
 assert locales == {"ar", "cs", "de", "en", "es", "fr", "id", "it", "ja", "ko", "lt", "pl", "ru", "tr", "vi", "zh-Hans"}
 diagnostics = {
-    "This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names.",
+    "A filename is unsafe or unsupported, or two names conflict after Unicode normalization and case folding.",
     "Unsupported bundle structure or metadata. Choose a complete build with a readable Info.plist and bundle identifier.",
     "An executable or library is missing or unsupported. Choose a complete arm64 iOS device build.",
     "Feather found signs of protected or store-distributed content. Ask the developer for a development build.",

@@ -11,7 +11,7 @@ int fs_snapshot_capture_at(const char *store,const char *uuid,int parent_fd,cons
                            void *context,FSSnapshotStats *stats);
 typedef struct FSSnapshotImport FSSnapshotImport;
 /* Trusted pinned-archive producer: plan ALL members before begin. Submit its
- * directory/file entries in component-wise ASCII-folded sibling order, DFS.
+ * directory/file entries in component-wise Unicode canonical-caseless sibling order (ASCII order unchanged), DFS.
  * Root is the actual .app; include every implicit parent directory explicitly.
  * entry_count includes root/D; logical_bytes counts F only. No link/special
  * nodes, traversal, case aliases, extra security metadata or lossy conversion.

@@ -8,6 +8,7 @@ struct FARNode {
     uint32_t crc, mode;
     int64_t mtime;
     unsigned char type;
+    uint16_t key_offset; /* fits existing node padding; paths are < FAR_PATH */
 };
 struct FARStreamPlan {
     int fd;
@@ -27,11 +28,28 @@ static int path_order(const char *a,const char *b){
         if(!x)return 0;
     }
 }
+// Raw bytes remain the identity. Only non-ASCII names need a separately
+// pooled key; path_order folds ASCII in place for all other nodes.
+static const char *node_key(const struct FARNode *n){return n->path+n->key_offset;}
+static int comparison_path(const char *raw,char *out,size_t cap,size_t *bytes){
+    *bytes=0;
+    int nonascii=0;for(const unsigned char *t=(const unsigned char*)raw;*t;t++)if(*t>=127){nonascii=1;break;}
+    if(!nonascii)return 1;
+    const char *p=raw;size_t used=0;
+    for(;;){
+        const char *next=strchr(p,'/');size_t n=next?(size_t)(next-p):strlen(p);
+        char key[FP_KEY_MAX];if(!fp_key(p,n,key))return 0;
+        size_t k=strlen(key);
+        if(out){if(used>=cap || k>=cap-used)return 0;memcpy(out+used,key,k);out[used+k]=next?'/':0;}
+        used+=k+1;if(!next)break;p=next+1;
+    }
+    *bytes=used;return 1;
+}
 static void nswitch(struct FARNode *a,struct FARNode *b){struct FARNode t=*a;*a=*b;*b=t;}
 static void plan_sift(struct FARNode *nodes,size_t base,size_t n){
     for(;;){size_t i=2*base+1;if(i>=n)return;
-        if(i+1<n && path_order(nodes[i].path,nodes[i+1].path)<0)++i;
-        if(path_order(nodes[base].path,nodes[i].path)>=0)return;
+        if(i+1<n && path_order(node_key(&nodes[i]),node_key(&nodes[i+1]))<0)++i;
+        if(path_order(node_key(&nodes[base]),node_key(&nodes[i]))>=0)return;
         nswitch(&nodes[base],&nodes[i]);base=i;
     }
 }
@@ -50,14 +68,16 @@ static int same_component(const char *a,const char *b,size_t n){
 static int conflict(const struct FARNode *previous,const struct FARNode *current){
     if(!previous)return 0;
     const char *a=previous->path,*b=current->path;
+    const char *ka=node_key(previous),*kb=node_key(current);
     for(;;){
-        const char *aa=strchr(a,'/'),*bb=strchr(b,'/');
+        const char *aa=strchr(a,'/'),*bb=strchr(b,'/'),*ak=strchr(ka,'/'),*bk=strchr(kb,'/');
         size_t an=aa?(size_t)(aa-a):strlen(a),bn=bb?(size_t)(bb-b):strlen(b);
-        if(an!=bn || !same_component(a,b,an))return 0;
-        if(memcmp(a,b,an))return 1; /* Case alias at any shared level. */
-        if(!aa)return !bb || previous->type!='D'; /* duplicate or file as parent */
+        size_t ank=ak?(size_t)(ak-ka):strlen(ka),bnk=bk?(size_t)(bk-kb):strlen(kb);
+        if(ank!=bnk || !same_component(ka,kb,ank))return 0;
+        if(an!=bn || memcmp(a,b,an))return 1; /* independently spelled alias */
+        if(!aa)return !bb || previous->type!='D';
         if(!bb)return 1;
-        a=aa+1;b=bb+1;
+        a=aa+1;b=bb+1;ka=ak+1;kb=bk+1;
     }
 }
 static unsigned le16(const unsigned char *p){return (unsigned)p[0]|((unsigned)p[1]<<8);}
@@ -155,7 +175,7 @@ void FARFreeStream(FARStreamPlan *plan){
     if(plan){free(plan->names);free(plan->nodes);free(plan);}
 }
 
-FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info){
+static FARResult prepare_plan(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info,int namesOnly){
     if(fd<0 || !out || *out || !info)return FAR_IO;
     memset(info,0,sizeof(*info));if(budget>(64u<<20))budget=64u<<20;
     FARStreamPlan *p=calloc(1,sizeof(*p));if(!p)return FAR_IO;
@@ -184,23 +204,35 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
             r=inspect_layout(&layout,path,n,kind,&m,shape);if(r)goto end;
             if(strncmp(path,"Payload/",8)||n==8)continue;
             char *relative=path+8;size_t len=n-8;if(relative[len-1]=='/')relative[--len]=0;
+            size_t keyBytes=0;
+            if(!comparison_path(relative,NULL,0,&keyBytes)){r=FAR_INVALID_PATH;goto end;}
             if(!pass){
-                if(used==SIZE_MAX || names>SIZE_MAX-len-1){r=FAR_LIMIT;goto end;}
+                if(used==SIZE_MAX || names>SIZE_MAX-len-1-keyBytes){r=FAR_LIMIT;goto end;}
                 if(m.uncompressed_size>(uint64_t)INT64_MAX-total){r=FAR_LIMIT;goto end;}
                 if(kind==S_IFREG)total+=m.uncompressed_size;
-                ++used;names+=len+1;
+                ++used;names+=len+1+keyBytes;
                 unsigned depth=1;for(size_t i=0;i<len;++i){
-                    unsigned c=(unsigned char)relative[i];if(c<32 || c>126)fallback=1;
+                    unsigned c=(unsigned char)relative[i];
                     if(c=='/')++depth;
                 }
-                if(kind==S_IFLNK){r=preflight_link(z,m.uncompressed_size);if(r)goto end;}
+                if(!namesOnly && kind==S_IFLNK){r=preflight_link(z,m.uncompressed_size);if(r)goto end;}
                 if(depth>96 || kind==S_IFLNK || ((m.external_fa>>16)&07000u) || (m.flag&~(2u|4u|8u|2048u)))fallback=1;
                 continue;
             }
-            if(used>=p->count||len+1>p->namesSize-names){r=FAR_INTEGRITY;goto end;}
+            if(used>=p->count||len+1+keyBytes>p->namesSize-names){r=FAR_INTEGRITY;goto end;}
             struct FARNode *node=&p->nodes[used++];
             node->path=p->names+names;memcpy(node->path,relative,len+1);names+=len+1;
+            if(keyBytes){
+                node->key_offset=(uint16_t)(len+1);
+                if(!comparison_path(relative,p->names+names,keyBytes,&keyBytes)){r=FAR_INTEGRITY;goto end;}
+                names+=keyBytes;
+            }
             node->type=kind==S_IFDIR?'D':'F';node->size=m.uncompressed_size;node->crc=(uint32_t)m.crc;
+            if(namesOnly){
+                int ignored=0;r=local_fields(fd,z,&m,raw,&node->mtime,&ignored);
+                if(r)goto end;
+                continue;
+            }
             node->mode=(uint32_t)(m.external_fa>>16)&0777;
             if(node->mode<0400)node->mode=node->type=='D'?0755:0644;
             if(node->type=='D' && (node->mode & 0700u)!=0700u)fallback=1;
@@ -215,7 +247,7 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
         r=finish_layout(&layout);if(r)goto end;
         if(!pass){
             if(used>SIZE_MAX/sizeof(*p->nodes) || used>budget/sizeof(*p->nodes) ||
-               names>budget-used*sizeof(*p->nodes) || fallback){r=FAR_STREAM_FALLBACK;goto end;}
+               names>budget-used*sizeof(*p->nodes) || (!namesOnly&&fallback)){r=FAR_STREAM_FALLBACK;goto end;}
             p->count=used;p->namesSize=names;p->logical=total;
             p->nodes=calloc(used,sizeof(*p->nodes));p->names=malloc(names);
             if(!p->nodes||!p->names){r=FAR_IO;goto end;}
@@ -231,11 +263,21 @@ FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARS
             if(needs_parent(prev?prev->path:NULL,node->path,(size_t)(s-node->path)))++p->entries;
         if(++p->entries>FAR_ENTRIES){r=FAR_LIMIT;goto end;}
     }
-    if(fallback){r=FAR_STREAM_FALLBACK;goto end;}
+    if(!namesOnly&&fallback){r=FAR_STREAM_FALLBACK;goto end;}
     struct stat last;if(fstat(fd,&last)||!unchanged(p->stamp,last)){r=FAR_INTEGRITY;goto end;}
     info->regular_bytes=p->logical;info->entry_count=p->entries;*out=p;p=NULL;r=FAR_OK;
 end:
     unzClose(z);FARFreeStream(p);return r;
+}
+
+FARResult FARPrepareStream(int fd,uint64_t budget,FARProgress cb,void *user,FARStreamPlan **out,FARStreamPlanInfo *info){
+    return prepare_plan(fd,budget,cb,user,out,info,0);
+}
+static FARResult unicode_spelling_proof(int fd,FARProgress cb,void *user){
+    FARStreamPlan *tmp=NULL;FARStreamPlanInfo info;
+    FARResult r=prepare_plan(fd,32u<<20,cb,user,&tmp,&info,1);
+    FARFreeStream(tmp);
+    return r==FAR_STREAM_FALLBACK?FAR_LIMIT:r;
 }
 
 FARResult FARReplayStreamWithResume(FARStreamPlan *p,unsigned chunk,const FSSnapshotSink *sink,void *sinkContext,

@@ -9,7 +9,7 @@ enum ExternalAppError: Error, LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .filename: return ExternalAppWords.t("This app contains an unsupported filename or two names that differ only in case. This version accepts portable ASCII names.")
+        case .filename: return ExternalAppWords.t("A filename is unsafe or unsupported, or two names conflict after Unicode normalization and case folding.")
         case .select: return ExternalAppWords.t("The selected folder must be an .app or contain exactly one .app.")
         case .changed: return ExternalAppWords.t("The folder changed or access expired. Choose it again.")
         case .unsupported: return ExternalAppWords.t("Unsupported app folder")

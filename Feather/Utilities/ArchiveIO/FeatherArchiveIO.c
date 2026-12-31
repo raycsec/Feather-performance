@@ -6,6 +6,7 @@
 #define _GNU_SOURCE
 #endif
 #include "FeatherArchiveIO.h"
+#include "../PortablePath/FPPathKey.h"
 #include "../../../ThirdPartyNotices/ArchiveIOMiniZip/unzip.h"
 #include <dirent.h>
 #include <errno.h>
@@ -29,24 +30,28 @@
 /* Constant zero page used to avoid physically writing large all-zero runs. */
 static const unsigned char zeros[FAR_BLOCK];
 
-static int safe_name(const char *s, size_t len, int trailingSlash) {
-    if (len == 0 || len >= FAR_PATH || s[0] == '/' || memchr(s, '\0', len)) return 0;
-    size_t start = 0;
-    unsigned depth = 0;
-    for (size_t i = 0; i <= len; ++i) {
-        if (i != len && s[i] != '/') {
-            if ((unsigned char)s[i] < 32 || s[i] == '\\' || s[i] == ':') return 0;
+// ZIP bit 11 distinguishes UTF-8 from legacy encodings. Do not guess or
+// transcode byte-ambiguous names. Only comparison keys are normalized.
+static int checked_name(const char *s,size_t len,int trailingSlash,int allowUTF8) {
+    if(!len || len>=FAR_PATH || s[0]=='/')return 0;
+    size_t start=0;unsigned depth=0;int unicode=0;
+    for(size_t i=0;i<=len;i++){
+        if(i!=len && s[i]!='/') {
+            unsigned c=(unsigned char)s[i];
+            if(c>=128){if(!allowUTF8)return 0;unicode=1;}
+            else if(!fp_ascii_ok(c))return 0;
             continue;
         }
-        size_t n = i - start;
-        if (n == 0) return i == len && trailingSlash && i != 0;
-        if (++depth > FAR_DEPTH || n > NAME_MAX || (n == 1 && s[start] == '.') ||
-            (n == 2 && s[start] == '.' && s[start + 1] == '.')) return 0;
-        start = i + 1;
+        size_t n=i-start;if(!n)return i==len && trailingSlash && i!=0;
+        if(++depth>FAR_DEPTH || n>NAME_MAX || !fp_shape(s+start,n))return 0;
+        if(unicode){char key[FP_KEY_MAX];if(!fp_key(s+start,n,key))return 0;}
+        start=i+1;unicode=0;
     }
     return 1;
 }
-
+static int safe_name(const char *s,size_t len,int trailingSlash) {
+    return checked_name(s,len,trailingSlash,1);
+}
 static FARResult sys_error(void) {
     return (errno == ENOSPC || errno == EDQUOT) ? FAR_DISK_SPACE : FAR_IO;
 }
@@ -140,7 +145,7 @@ static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len
         name[0]=0;*len=0;*kind=S_IFDIR;return FAR_OK;
     }
     if(skip){*len-=skip;memmove(name,name+skip,*len);}
-    if (!safe_name(name, *len, 1)) return FAR_INVALID_PATH;
+    if (!checked_name(name,*len,1,(m->flag&(1u<<11))!=0)) return FAR_INVALID_PATH;
     name[*len] = '\0';
     if (m->disk_num_start != 0 || (m->flag & (1u | 64u)) ||
         (m->compression_method != 0 && m->compression_method != Z_DEFLATED))
@@ -367,6 +372,7 @@ FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, ui
                                    FARProgress progress, void *context) {
     return FARExtractIPAWithBudget(source,workspace,maxBytes,reserveBytes,maxWorkers,FAR_BLOCK,stats,progress,context);
 }
+static FARResult unicode_spelling_proof(int fd,FARProgress cb,void *user);
 static FARResult extract_source(int fd,const char *source, const char *workspace, uint64_t maxBytes,
                                   uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
                                   FARWorkerCeiling ceiling, FARExtractionStats *stats, FARProgress progress, void *context) {
@@ -394,7 +400,7 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
         pool.ranges=(unsigned)((pool.count+pool.stride-1)/pool.stride);
         pool.positions=calloc(pool.ranges,sizeof(*pool.positions));
     }
-    char name[FAR_PATH]; struct FARLayout layout={0};
+    char name[FAR_PATH]; struct FARLayout layout={0};int has_unicode=0;
     unz_file_info64 m;
     int rc=unzGoToFirstFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0);
     for (; rc == UNZ_OK; rc=unzGoToNextFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
@@ -410,6 +416,7 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
         if(result==FAR_OK)result=inspect_layout(&layout,name,len,kind,&m,shape);
         if(result!=FAR_OK)goto cleanup;
         if(strncmp(name,"Payload/",8)||len==8)continue;
+        if(!has_unicode)for(size_t k=8;k<len;k++)if((unsigned char)name[k]>=128){has_unicode=1;break;}
         if (m.uncompressed_size>(uint64_t)INT64_MAX-total) {result=FAR_LIMIT;goto cleanup;}
         total+=m.uncompressed_size;
         /* Tiny entries can consume a block plus directory metadata even when
@@ -426,6 +433,10 @@ static FARResult extract_source(int fd,const char *source, const char *workspace
     }
     if (rc!=UNZ_END_OF_LIST_OF_FILE || entries!=global.number_entry) {result=FAR_INVALID_ARCHIVE;goto cleanup;}
     result=finish_layout(&layout);if(result!=FAR_OK)goto cleanup;
+    // Complex metadata, symlinks or a low direct-import budget can select
+    // staged extraction. Prove Unicode directory spellings even on that path,
+    // before workers can merge sibling aliases on a normalizing filesystem.
+    if(has_unicode){result=unicode_spelling_proof(fd,progress,context);if(result!=FAR_OK)goto cleanup;}
     uint64_t freeBytes;
     if (!remaining_space(root,&freeBytes)) {result=FAR_IO;goto cleanup;}
     if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) {result=FAR_PREFLIGHT_SPACE;goto cleanup;}

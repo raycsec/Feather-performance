@@ -7,7 +7,7 @@ member=block*9; other=b'other fixture bytes'*80000
 def make(path,tag):
  with zipfile.ZipFile(path,'w') as z:
   z.comment=tag
-  for name,data in [('Info.plist',info),('A-large',member),('B-next',other)]:
+  for name,data in [('Info.plist',info),('A-大きい',member),('B-恢复',other)]:
    i=zipfile.ZipInfo('Payload/Test.app/'+name,(2025,1,2,3,4,6));i.external_attr=0o100644<<16
    i.compress_type=zipfile.ZIP_DEFLATED;z.writestr(i,data)
 make(A,b'variant A');make(B,b'variant B')
@@ -24,7 +24,7 @@ def resume(store,src,with_hash=True):
  verified=run('validate',src,store,v);assert verified['errno']==0 and verified['seal']==r['seal']
  dst=store.parent/(store.name+v);dst.mkdir()
  assert not run('restore',dst,store,v)['errno']
- restored=dst/'Test.app';assert (restored/'A-large').read_bytes()==member and (restored/'B-next').read_bytes()==other
+ restored=dst/'Test.app';assert (restored/'A-大きい').read_bytes()==member and (restored/'B-恢复').read_bytes()==other
  return r
 def kill(store,after):
  v=V();run('capture',A,store,v,{'FAR_HASH':'1','FAR_KILL':str(after)},True)
