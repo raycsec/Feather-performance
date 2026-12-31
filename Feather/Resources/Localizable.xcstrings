@@ -27,6 +27,12 @@
             "state" : "translated",
             "value" : "La version de la bibliothèque est indisponible ou incohérente. Réimportez le paquet d’origine."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 버전을 사용할 수 없거나 기록이 일치하지 않습니다. 원본 패키지를 다시 가져오세요."
+          }
         }
       }
     },
@@ -55,6 +61,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Payload doit contenir une seule application lisible."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패키지의 Payload에는 읽을 수 있는 앱이 정확히 하나 있어야 합니다."
           }
         }
       }
@@ -85,6 +97,12 @@
             "state" : "translated",
             "value" : "Contenu du paquet"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패키지 내용"
+          }
         }
       }
     },
@@ -113,6 +131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objets décompressés partagés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축을 푼 공유 객체"
           }
         }
       }
@@ -143,6 +167,12 @@
             "state" : "translated",
             "value" : "Utilisez Exporter pour créer un IPA. La bibliothèque ne conserve pas de seconde archive du paquet."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA를 만들려면 내보내기를 사용하세요. 라이브러리는 패키지 아카이브의 복사본을 별도로 보관하지 않습니다."
+          }
         }
       }
     },
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir dans le Finder"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder에서 열기"
           }
         }
       }
@@ -201,6 +237,12 @@
             "state" : "translated",
             "value" : "Précédent"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전"
+          }
         }
       }
     },
@@ -229,6 +271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Page"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "페이지"
           }
         }
       }
@@ -259,6 +307,12 @@
             "state" : "translated",
             "value" : "Suivant"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음"
+          }
         }
       }
     },
@@ -287,6 +341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lit une page de noms et de tailles de fichiers. Les données ne sont ouvertes que sur demande."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 이름과 크기를 한 페이지씩 읽습니다. 페이로드의 실제 내용은 요청할 때만 엽니다."
           }
         }
       }
@@ -317,6 +377,12 @@
             "state" : "translated",
             "value" : "Octets"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바이트 수"
+          }
         }
       }
     },
@@ -345,6 +411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permissions"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모드"
           }
         }
       }
@@ -375,6 +447,12 @@
             "state" : "translated",
             "value" : "Modifié"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수정 일시"
+          }
         }
       }
     },
@@ -403,6 +481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cible du lien"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크 대상"
           }
         }
       }
@@ -433,6 +517,12 @@
             "state" : "translated",
             "value" : "Vérifier et examiner le petit fichier"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작은 파일 검증 및 확인"
+          }
         }
       }
     },
@@ -461,6 +551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lit et vérifie uniquement ce fichier, sans suivre les liens ni exécuter le code du paquet."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 파일만 읽고 검증합니다. 링크를 따라가거나 번들 안의 코드를 실행하지 않습니다."
           }
         }
       }
@@ -491,6 +587,12 @@
             "state" : "translated",
             "value" : "Détails de l’élément"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항목 세부사항"
+          }
         }
       }
     },
@@ -520,6 +622,12 @@
             "state" : "translated",
             "value" : "Poursuivre l’installation"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 계속하기"
+          }
         }
       }
     },
@@ -548,6 +656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de l’importation. Déverrouillez l’appareil et vérifiez le certificat sélectionné, le profil et le mot de passe."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오지 못했습니다. 기기의 잠금을 해제하고 선택한 인증서, 프로파일 및 암호를 확인하세요."
           }
         }
       }
@@ -673,6 +787,12 @@
             "state" : "translated",
             "value" : "Certaines anciennes informations d’identification n’ont pas pu être déplacées. Déverrouillez l’appareil et rouvrez Feather. Les originaux en conflit sont conservés sans être écrasés."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 이전 자격 증명을 옮기지 못했습니다. 기기의 잠금을 해제하고 Feather를 다시 여세요. 충돌하는 원본은 덮어쓰지 않고 보존합니다."
+          }
         }
       }
     },
@@ -701,6 +821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les documents de la bibliothèque sont disponibles dans Fichiers. Les informations d’identification importées restent privées sur cet appareil."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 문서는 파일 앱에서 열 수 있습니다. 가져온 자격 증명은 이 기기의 비공개 영역에 저장됩니다."
           }
         }
       }
@@ -731,6 +857,12 @@
             "state" : "translated",
             "value" : "%@ octets vérifiés."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@바이트를 검증했습니다."
+          }
         }
       }
     },
@@ -759,6 +891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baisse observée de l’espace alloué au réservoir d’objets"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "객체 풀 할당량 감소분(측정값)"
           }
         }
       }
@@ -789,6 +927,12 @@
             "state" : "translated",
             "value" : "Point de reprise de l’importation interrompue"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중단된 가져오기의 체크포인트"
+          }
         }
       }
     },
@@ -817,6 +961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Examiner le point de reprise"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재시도용 체크포인트 검토"
           }
         }
       }
@@ -847,6 +997,12 @@
             "state" : "translated",
             "value" : "Couverture logique du point de reprise"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체크포인트가 포함하는 논리적 크기"
+          }
         }
       }
     },
@@ -875,6 +1031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un point de reprise privé peut conserver les données vérifiées des entrées pour réessayer avec le même original. Les références ne sont pas une autre copie des données. Lors de la maintenance, il expire automatiquement après 24 heures ou si l’espace disque est insuffisant. Le supprimer ne retire aucune version de la bibliothèque et peut ne libérer aucun bloc."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 체크포인트 하나에 검증된 항목 데이터를 보관해 같은 원본으로 재시도할 때 사용할 수 있습니다. 참조가 있다고 해서 페이로드 사본이 하나 더 생기는 것은 아닙니다. 유지 관리 시 체크포인트가 24시간을 넘겼거나 디스크 공간이 부족하면 자동으로 만료됩니다. 체크포인트를 버려도 라이브러리 버전은 삭제되지 않으며, 디스크 블록이 하나도 반환되지 않을 수 있습니다."
           }
         }
       }
@@ -905,6 +1067,12 @@
             "state" : "translated",
             "value" : "Supprimer uniquement ce point de reprise vérifié ? Il peut accélérer une nouvelle tentative avec le même fichier. Sa couverture logique ne garantit pas autant d’espace récupérable."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검토한 체크포인트만 버릴까요? 이 체크포인트가 있으면 같은 원본 파일로 더 빠르게 재시도할 수 있습니다. 포함된 데이터의 논리적 크기만큼 공간을 확보할 수 있다는 보장은 없습니다."
+          }
         }
       }
     },
@@ -933,6 +1101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun point de reprise disponible."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재시도에 사용할 체크포인트가 없습니다."
           }
         }
       }
@@ -963,6 +1137,12 @@
             "state" : "translated",
             "value" : "Ouvrir la version conservée dans Fichiers"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보존된 버전을 파일 앱에서 열기"
+          }
         }
       }
     },
@@ -991,6 +1171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’ouvrir ce dossier dans Fichiers."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에서 이 폴더를 열지 못했습니다."
           }
         }
       }
@@ -1021,6 +1207,12 @@
             "state" : "translated",
             "value" : "Les exportations enregistrées sont vos documents dans Fichiers → Feather → Archives. Elles ne sont pas effacées automatiquement."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장한 내보내기 파일은 파일 앱 → Feather → Archives에 있는 사용자의 문서입니다. 자동으로 삭제되지 않습니다."
+          }
         }
       }
     },
@@ -1049,6 +1241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caches privés d’images et de réseau"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 이미지 및 네트워크 캐시"
           }
         }
       }
@@ -1079,6 +1277,12 @@
             "state" : "translated",
             "value" : "Cache privé d’images (selon le fournisseur)"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 이미지 캐시(제공자가 보고한 값)"
+          }
         }
       }
     },
@@ -1107,6 +1311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espace disque réservé aux images privées"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 이미지 캐시의 디스크 용량 한도"
           }
         }
       }
@@ -1137,6 +1347,12 @@
             "state" : "translated",
             "value" : "Examiner le nettoyage du cache d’images"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 캐시 정리 대상 검토"
+          }
         }
       }
     },
@@ -1165,6 +1381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation disque du cache HTTP partagé (selon le système)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 HTTP 캐시의 디스크 사용량(시스템 보고값)"
           }
         }
       }
@@ -1195,6 +1417,12 @@
             "state" : "translated",
             "value" : "Capacité du cache HTTP"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 캐시 용량"
+          }
         }
       }
     },
@@ -1223,6 +1451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Examiner le nettoyage du cache des réponses HTTP"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 응답 캐시 정리 대상 검토"
           }
         }
       }
@@ -1253,6 +1487,12 @@
             "state" : "translated",
             "value" : "Ces réponses gérées par le fournisseur peuvent contenir des URL privées. Aucune entrée n’est affichée ni copiée dans Fichiers. Vider l’un de ces caches ne supprime ni cookies, ni identifiants, ni téléchargements de l’utilisateur."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공자가 관리하는 응답에는 비공개 URL이 포함될 수 있습니다. 항목을 표시하거나 파일 앱에 복사하지 않습니다. 어느 캐시를 비우더라도 쿠키, 자격 증명 및 사용자가 다운로드한 파일은 삭제되지 않습니다."
+          }
         }
       }
     },
@@ -1281,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaces de travail temporaires"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "임시 작업 공간"
           }
         }
       }
@@ -1311,6 +1557,12 @@
             "state" : "translated",
             "value" : "Allocation estimée au-delà du délai de conservation"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보존 기한이 지난 영역의 예상 할당량"
+          }
         }
       }
     },
@@ -1339,6 +1591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Examiner le nettoyage des espaces obsolètes"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오래된 작업 공간의 정리 대상 검토"
           }
         }
       }
@@ -1369,6 +1627,12 @@
             "state" : "translated",
             "value" : "Seuls les anciens espaces privés reconnus sont candidats. Les espaces utilisés, les travaux récents et la boîte privée des téléchargements sont exclus. Les IPA temporaires partagés expirent à la fin de leur dernière utilisation ou lors d’un nettoyage à un démarrage ultérieur."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "식별된 오래된 비공개 작업 공간만 대상입니다. 유효한 임대가 있는 공간, 최근 작업 및 비공개 다운로드 수신함은 제외합니다. 공유용 임시 IPA는 마지막 임대가 끝난 뒤 또는 이후 앱을 새로 시작할 때 이루어지는 정리 과정에서 만료됩니다."
+          }
         }
       }
     },
@@ -1397,6 +1661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objets de bibliothèque non référencés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참조되지 않는 라이브러리 객체"
           }
         }
       }
@@ -1427,6 +1697,12 @@
             "state" : "translated",
             "value" : "Vérifier les objets potentiellement orphelins"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미참조 후보 검증"
+          }
         }
       }
     },
@@ -1455,6 +1731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les manifestes privés et les propriétaires des objets sont vérifiés. Seuls les objets vérifiés qu’aucune version ne référence peuvent être supprimés. Une bibliothèque endommagée ou une transaction inachevée arrête le nettoyage."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 매니페스트와 객체 소유권을 명시적으로 확인합니다. 어떤 버전에서도 참조하지 않는 것으로 검증된 객체만 삭제할 수 있습니다. 라이브러리가 손상되었거나 완료되지 않은 트랜잭션이 있으면 정리를 중단합니다."
           }
         }
       }
@@ -1485,6 +1767,12 @@
             "state" : "translated",
             "value" : "Observation après nettoyage"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리 후 측정값"
+          }
         }
       }
     },
@@ -1513,6 +1801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réduction de l’espace utilisé par la catégorie"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카테고리 사용량 감소분"
           }
         }
       }
@@ -1543,6 +1837,12 @@
             "state" : "translated",
             "value" : "Les fournisseurs peuvent purger les données de manière asynchrone. Ces mesures peuvent différer de l’estimation et du gain réel sur l’appareil."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공자는 캐시를 비동기적으로 비울 수 있습니다. 측정값은 추정치 및 기기 전체에서 실제로 확보한 공간과 다를 수 있습니다."
+          }
         }
       }
     },
@@ -1571,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opérations de stockage sécurisées"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안전한 저장 공간 관리 작업"
           }
         }
       }
@@ -1601,6 +1907,12 @@
             "state" : "translated",
             "value" : "Vider uniquement cette catégorie ?"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카테고리만 비울까요?"
+          }
         }
       }
     },
@@ -1629,6 +1941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmer le nettoyage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리 확인"
           }
         }
       }
@@ -1659,6 +1977,12 @@
             "state" : "translated",
             "value" : "Estimation de l’espace pouvant être nettoyé :"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리 대상의 예상 사용량:"
+          }
         }
       }
     },
@@ -1687,6 +2011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun élément de cette catégorie ne pouvait être nettoyé lors de la vérification."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인 시점에 이 카테고리에는 정리할 항목이 없었습니다."
           }
         }
       }
@@ -1717,6 +2047,12 @@
             "state" : "translated",
             "value" : "Nettoyage non autorisé. Le stockage est peut-être occupé, indisponible ou endommagé."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리가 승인되지 않았습니다. 저장 공간이 사용 중이거나 사용할 수 없거나 손상되었을 수 있습니다."
+          }
         }
       }
     },
@@ -1745,6 +2081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nettoyage terminé. Seules les variations mesurées sont indiquées."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정리가 끝났습니다. 측정된 변화만 표시합니다."
           }
         }
       }
@@ -1775,6 +2117,12 @@
             "state" : "translated",
             "value" : "Seules les versions enregistrées en base dans le dossier des apps signées ou non signées de cette app peuvent être reprises. Les signatures et fichiers existants ne sont pas modifiés."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 앱의 Signed 또는 Unsigned 폴더에 있고 데이터베이스에 등록된 버전만 가져올 수 있습니다. 기존 서명과 파일 내용은 변경하지 않습니다."
+          }
         }
       }
     },
@@ -1803,6 +2151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les anciennes versions n’ont pas de reçu privé attestant la propriété de leur dossier dans Fichiers. Feather ne peut pas garantir que ces fichiers modifiables de l’extérieur peuvent être supprimés sans risque. Ils sont conservés après migration ; aucun espace n’est récupéré automatiquement."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전에는 파일 앱에 있는 폴더의 소유권을 증명하는 비공개 기록이 없습니다. 외부에서 편집할 수 있는 이 파일들을 안전하게 삭제할 수 있는지 Feather가 확인할 수 없습니다. 마이그레이션 후에도 파일 앱에 남으므로 자동으로 확보할 수 있는 공간은 0입니다."
           }
         }
       }
@@ -1833,6 +2187,12 @@
             "state" : "translated",
             "value" : "Ancienne version sélectionnée"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 이전 버전"
+          }
         }
       }
     },
@@ -1861,6 +2221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille logique de l’ancienne version"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전의 논리적 크기"
           }
         }
       }
@@ -1891,6 +2257,12 @@
             "state" : "translated",
             "value" : "Espace alloué à l’ancienne version"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전의 할당 크기"
+          }
         }
       }
     },
@@ -1919,6 +2291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espace récupérable ici sans risque"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기서 안전하게 확보할 수 있는 공간"
           }
         }
       }
@@ -1949,6 +2327,12 @@
             "state" : "translated",
             "value" : "Cette version possède déjà un instantané privé. L’original reste dans Fichiers."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전에는 이미 비공개 스냅샷이 있습니다. 원본은 파일 앱에 남습니다."
+          }
         }
       }
     },
@@ -1977,6 +2361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrer et conserver l’original"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본을 보존하고 마이그레이션"
           }
         }
       }
@@ -2007,6 +2397,12 @@
             "state" : "translated",
             "value" : "Vérification de la version…"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전 확인 중…"
+          }
         }
       }
     },
@@ -2035,6 +2431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anciennes versions"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전"
           }
         }
       }
@@ -2065,6 +2467,12 @@
             "state" : "translated",
             "value" : "Aucune ancienne version admissible."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건에 맞는 이전 버전이 없습니다."
+          }
         }
       }
     },
@@ -2093,6 +2501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migration de l’ancienne bibliothèque"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 라이브러리 마이그레이션"
           }
         }
       }
@@ -2123,6 +2537,12 @@
             "state" : "translated",
             "value" : "L’ancien stockage ou la base de données est indisponible."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 저장 공간 또는 데이터베이스를 사용할 수 없습니다."
+          }
         }
       }
     },
@@ -2151,6 +2571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrer cette version dans la bibliothèque privée ?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전을 비공개 라이브러리로 옮길까요?"
           }
         }
       }
@@ -2181,6 +2607,12 @@
             "state" : "translated",
             "value" : "Seule la version sélectionnée est ajoutée au stockage partagé. Le dossier d’origine dans Fichiers n’est jamais supprimé."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 버전만 공유 저장 공간에 추가합니다. 파일 앱에 있는 원본 폴더는 삭제하지 않습니다."
+          }
         }
       }
     },
@@ -2209,6 +2641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de vérifier cette version. Ses fichiers ont été conservés."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전을 검증할 수 없습니다. 파일은 보존했습니다."
           }
         }
       }
@@ -2239,6 +2677,12 @@
             "state" : "translated",
             "value" : "Instantané privé vérifié prêt. Les fichiers d’origine ont été conservés."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검증된 비공개 스냅샷이 준비되었습니다. 원본 파일은 보존했습니다."
+          }
         }
       }
     },
@@ -2267,6 +2711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une tâche possède cette version ou est en cours. Réessayez lorsque les tâches seront terminées."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업이 이 버전을 점유하고 있거나 실행 중인 작업이 있습니다. 작업이 끝나면 다시 시도하세요."
           }
         }
       }
@@ -2297,6 +2747,12 @@
             "state" : "translated",
             "value" : "Migration en pause. L’original reste disponible ; sélectionnez la version pour reprendre."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마이그레이션을 일시 정지했습니다. 원본은 계속 사용할 수 있습니다. 재개하려면 버전을 선택하세요."
+          }
         }
       }
     },
@@ -2325,6 +2781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de jumelage de l’appareil"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 페어링 데이터"
           }
         }
       }
@@ -2355,6 +2817,12 @@
             "state" : "translated",
             "value" : "Données de récupération protégées et fichiers non identifiés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보호된 복구 파일 및 식별되지 않은 파일"
+          }
         }
       }
     },
@@ -2383,6 +2851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stockage de bibliothèque non reconnu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "식별되지 않은 라이브러리 저장 영역"
           }
         }
       }
@@ -2413,6 +2887,12 @@
             "state" : "translated",
             "value" : "Importations décompressées temporaires"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오려고 임시로 압축을 푼 항목"
+          }
         }
       }
     },
@@ -2441,6 +2921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copies de travail pour signature"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명용으로 생성한 작업 복사본"
           }
         }
       }
@@ -2471,6 +2957,12 @@
             "state" : "translated",
             "value" : "IPA temporaires d’installation et d’exportation"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 및 내보내기용 임시 IPA"
+          }
         }
       }
     },
@@ -2499,6 +2991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaces privés de transfert"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 전송 작업 공간"
           }
         }
       }
@@ -2529,6 +3027,12 @@
             "state" : "translated",
             "value" : "Examiner la migration de l’ancienne bibliothèque"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 라이브러리 마이그레이션 검토"
+          }
         }
       }
     },
@@ -2557,6 +3061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gérer les journaux et leur conservation"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진단 데이터 보존 및 로그 관리"
           }
         }
       }
@@ -2587,6 +3097,12 @@
             "state" : "translated",
             "value" : "Examiner le nettoyage du cache et des objets orphelins"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캐시 및 미참조 객체 정리 대상 검토"
+          }
         }
       }
     },
@@ -2615,6 +3131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boîte privée des téléchargements"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 다운로드 수신함"
           }
         }
       }
@@ -2645,6 +3167,12 @@
             "state" : "translated",
             "value" : "Stockage des transferts terminés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료된 전송의 저장 공간"
+          }
         }
       }
     },
@@ -2673,6 +3201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dossiers de remise"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인계용 디렉터리"
           }
         }
       }
@@ -2703,6 +3237,12 @@
             "state" : "translated",
             "value" : "Dossiers des brouillons entrants"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 중인 초안 디렉터리"
+          }
         }
       }
     },
@@ -2731,6 +3271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le service de téléchargement gère ces fichiers privés. Les importations actives en réservent l’usage ; les remises interrompues peuvent encore reprendre. La fin, l’annulation et l’expiration relèvent du responsable du transfert. Cet écran se limite à les mesurer."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 비공개 파일은 다운로드 서비스가 관리합니다. 가져오기가 진행되는 동안 임대가 유지되며, 중단된 인계도 재개될 수 있습니다. 완료, 취소 및 만료는 전송을 관리하는 서비스가 처리합니다. 이 화면에서는 사용량만 측정합니다."
           }
         }
       }
@@ -2761,6 +3307,12 @@
             "state" : "translated",
             "value" : "Adaptatif (selon le contenu)"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 조정(콘텐츠에 따라 선택)"
+          }
         }
       }
     },
@@ -2789,6 +3341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce réglage concerne les IPA exportés, pas la bibliothèque sur cet appareil."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 설정은 내보내는 IPA 파일에 적용되며, 이 기기의 라이브러리에는 영향을 주지 않습니다."
           }
         }
       }
@@ -2819,6 +3377,12 @@
             "state" : "translated",
             "value" : "Écriture la plus rapide"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쓰기 속도 우선"
+          }
         }
       }
     },
@@ -2847,6 +3411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stockage équilibré"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "속도와 용량의 균형"
           }
         }
       }
@@ -2877,6 +3447,12 @@
             "state" : "translated",
             "value" : "Privilégier l’économie d’espace"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 공간 절약 우선"
+          }
         }
       }
     },
@@ -2905,6 +3481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelles données de la bibliothèque"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 라이브러리 데이터"
           }
         }
       }
@@ -2935,6 +3517,12 @@
             "state" : "translated",
             "value" : "Tous les modes réutilisent les données identiques. L’écriture la plus rapide stocke les nouvelles données sans compression. Le mode équilibré compresse les répétitions évidentes ; le mode économe teste aussi d’autres données prometteuses. Un changement ne réécrit pas la bibliothèque. Les limites d’énergie et de mémoire sont prioritaires."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 모드에서 동일한 데이터를 재사용합니다. 쓰기 속도 우선 모드는 새 데이터를 압축하지 않고 저장합니다. 균형 모드는 반복이 뚜렷한 데이터를 압축하며, 공간 절약 모드는 압축 효과가 기대되는 다른 데이터도 시험합니다. 설정을 바꿔도 기존 라이브러리를 다시 쓰지 않습니다. 전력 및 메모리 제한이 우선합니다."
+          }
         }
       }
     },
@@ -2963,6 +3551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestion du stockage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 공간 관리"
           }
         }
       }
@@ -2993,6 +3587,12 @@
             "state" : "translated",
             "value" : "Allocation de fichiers mesurée"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 할당량 측정값"
+          }
         }
       }
     },
@@ -3021,6 +3621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objets partagés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 객체"
           }
         }
       }
@@ -3051,6 +3657,12 @@
             "state" : "translated",
             "value" : "Métadonnées de la bibliothèque"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 메타데이터"
+          }
         }
       }
     },
@@ -3079,6 +3691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anciens paquets"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 형식의 번들"
           }
         }
       }
@@ -3109,6 +3727,12 @@
             "state" : "translated",
             "value" : "Archives IPA enregistrées"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 IPA 아카이브"
+          }
         }
       }
     },
@@ -3138,6 +3762,12 @@
             "state" : "translated",
             "value" : "Espaces de travail"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업 공간"
+          }
         }
       }
     },
@@ -3166,6 +3796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Illustrations et éléments conservés dans Fichiers"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아트워크 및 파일 앱에 보존된 항목"
           }
         }
       }
@@ -3291,6 +3927,12 @@
             "state" : "translated",
             "value" : "Fichiers d’identification protégés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보호된 자격 증명 파일"
+          }
         }
       }
     },
@@ -3319,6 +3961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mesure de l’allocation des fichiers…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 할당량 측정 중…"
           }
         }
       }
@@ -3349,6 +3997,12 @@
             "state" : "translated",
             "value" : "Analyse partielle : les entrées indisponibles ou en cours de modification n’ont pas été comptées."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부만 스캔했습니다. 사용할 수 없거나 변경 중인 항목은 집계하지 않았습니다."
+          }
         }
       }
     },
@@ -3377,6 +4031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière analyse"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 스캔"
           }
         }
       }
@@ -3407,6 +4067,12 @@
             "state" : "translated",
             "value" : "Espace actuellement disponible sur le volume"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "볼륨의 현재 사용 가능 공간"
+          }
         }
       }
     },
@@ -3435,6 +4101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Capacité du volume"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "볼륨 용량"
           }
         }
       }
@@ -3465,6 +4137,12 @@
             "state" : "translated",
             "value" : "Réanalyser le stockage"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 공간 다시 스캔"
+          }
         }
       }
     },
@@ -3493,6 +4171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces valeurs sont les blocs alloués aux fichiers dans les catégories mesurées, pas l’utilisation totale de l’appareil ni l’espace libre garanti. Les références partagées et liens physiques ne sont pas comptés deux fois. Les allocations des clones APFS peuvent se chevaucher."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정한 카테고리의 파일에 할당된 블록을 나타냅니다. 기기 전체의 사용량이나 확보가 보장되는 공간이 아닙니다. 공유 객체 참조와 하드 링크는 중복 집계하지 않습니다. APFS 복제본의 할당 영역은 겹칠 수 있습니다."
           }
         }
       }
@@ -3523,6 +4207,12 @@
             "state" : "translated",
             "value" : "Versions de la bibliothèque"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 버전"
+          }
         }
       }
     },
@@ -3551,6 +4241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versions stockées"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 버전"
           }
         }
       }
@@ -3581,6 +4277,12 @@
             "state" : "translated",
             "value" : "Contenu logique de toutes les versions"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 버전 페이로드의 논리적 크기"
+          }
         }
       }
     },
@@ -3609,6 +4311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Représentation stockée des objets uniques"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고유 객체의 저장 형식 기준 크기"
           }
         }
       }
@@ -3639,6 +4347,12 @@
             "state" : "translated",
             "value" : "Allocation du réservoir d’objets"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "객체 풀 할당량"
+          }
         }
       }
     },
@@ -3667,6 +4381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière signature : nouvelles données logiques"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 서명: 새 페이로드의 논리적 크기"
           }
         }
       }
@@ -3697,6 +4417,12 @@
             "state" : "translated",
             "value" : "Dernière signature : nouvelle représentation stockée"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 서명: 새 데이터의 저장 형식 기준 크기"
+          }
         }
       }
     },
@@ -3725,6 +4451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouts mesurés lors de la signature"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정된 서명 추가분"
           }
         }
       }
@@ -3755,6 +4487,12 @@
             "state" : "translated",
             "value" : "Versions signées mesurées"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정된 서명 버전 수"
+          }
         }
       }
     },
@@ -3783,6 +4521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les ajouts de signature comptent les octets non compressés des nouveaux objets lors de la validation des modifications, et non l’espace physique libéré par la suppression de la version signée. Les anciennes versions sans reçu ne sont pas mesurées."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 추가분은 커밋 시점에 새로 추가된 객체의 비압축 바이트 수입니다. 서명된 버전을 삭제했을 때 실제로 확보되는 바이트 수가 아닙니다. 기록이 없는 이전 버전은 측정하지 않은 상태로 남습니다."
           }
         }
       }
@@ -3813,6 +4557,12 @@
             "state" : "translated",
             "value" : "Espaces de travail et réservations"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업 공간 및 임대"
+          }
         }
       }
     },
@@ -3841,6 +4591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocation des espaces de travail réservés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "임대된 작업 공간 할당량"
           }
         }
       }
@@ -3871,6 +4627,12 @@
             "state" : "translated",
             "value" : "Dossiers réservés observés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인된 임대 디렉터리"
+          }
         }
       }
     },
@@ -3899,6 +4661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres espaces de travail actuels"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기타 현재 작업 공간"
           }
         }
       }
@@ -3929,6 +4697,12 @@
             "state" : "translated",
             "value" : "Au-delà du délai de conservation"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오래된 작업의 보존 기한 초과"
+          }
         }
       }
     },
@@ -3957,6 +4731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tâches en cours"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 중인 작업"
           }
         }
       }
@@ -3987,6 +4767,12 @@
             "state" : "translated",
             "value" : "Les tâches possèdent leurs copies temporaires de signature et les archives servies pour l’installation. Un ancien dossier n’est qu’un candidat au nettoyage. Les réservations actives sont protégées ; cet écran ne permet pas de les supprimer."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명용 임시 작업 복사본과 설치를 위해 제공되는 아카이브는 각 작업이 관리합니다. 오래된 디렉터리는 정리 후보일 뿐이며 유효한 임대는 보호됩니다. 이 화면에서는 삭제할 수 없습니다."
+          }
         }
       }
     },
@@ -4015,6 +4801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails du stockage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 공간 세부사항"
           }
         }
       }
@@ -4045,6 +4837,12 @@
             "state" : "translated",
             "value" : "Anciens paquets importés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 형식으로 가져온 번들"
+          }
         }
       }
     },
@@ -4073,6 +4871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anciens paquets signés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 형식의 서명된 번들"
           }
         }
       }
@@ -4103,6 +4907,12 @@
             "state" : "translated",
             "value" : "Métadonnées privées et vues de la bibliothèque"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 메타데이터 및 라이브러리 표시용 데이터"
+          }
         }
       }
     },
@@ -4131,6 +4941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segments de journal validés"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커밋된 로그 세그먼트"
           }
         }
       }
@@ -4161,6 +4977,12 @@
             "state" : "translated",
             "value" : "Allocation des journaux privés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 로그 할당량"
+          }
         }
       }
     },
@@ -4189,6 +5011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache réseau privé (taille déclarée)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 네트워크 캐시(보고된 크기)"
           }
         }
       }
@@ -4219,6 +5047,12 @@
             "state" : "translated",
             "value" : "Les catégories privées n’affichent que des totaux. Le trousseau, les sources externes et les caches du système ne sont pas analysés. Les versions persistantes, exportations, informations d’identification et index privés ne peuvent pas être nettoyés ici."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 카테고리는 합계만 표시합니다. 키체인 내용, 외부 소스 및 시스템 자체 캐시는 스캔하지 않습니다. 영구 보관되는 라이브러리 버전, 내보낸 파일, 자격 증명 및 비공개 인덱스는 여기서 정리할 수 없습니다."
+          }
         }
       }
     },
@@ -4247,6 +5081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aperçus régénérables"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 생성할 수 있는 미리보기"
           }
         }
       }
@@ -4277,6 +5117,12 @@
             "state" : "translated",
             "value" : "Allocation des aperçus gérés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관리 대상 미리보기 할당량"
+          }
         }
       }
     },
@@ -4305,6 +5151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autre allocation dans Fichiers"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱 내 기타 항목의 할당량"
           }
         }
       }
@@ -4335,6 +5187,12 @@
             "state" : "translated",
             "value" : "Examiner et effacer les aperçus sélectionnés"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 미리보기 검토 및 지우기"
+          }
         }
       }
     },
@@ -4363,6 +5221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non mesuré"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정되지 않음"
           }
         }
       }
@@ -4393,6 +5257,12 @@
             "state" : "translated",
             "value" : "Logique :"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "논리적 크기:"
+          }
         }
       }
     },
@@ -4421,6 +5291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alloué :"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "할당 크기:"
           }
         }
       }
@@ -4451,6 +5327,12 @@
             "state" : "translated",
             "value" : "En cours d’utilisation"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용 중"
+          }
         }
       }
     },
@@ -4479,6 +5361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernier nettoyage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 정리"
           }
         }
       }
@@ -4509,6 +5397,12 @@
             "state" : "translated",
             "value" : "Allocation vérifiée après suppression des liens"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크 해제된 검증 파일의 할당량"
+          }
         }
       }
     },
@@ -4537,6 +5431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variation observée de l’espace libre du volume"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "볼륨 여유 공간 변화(측정값)"
           }
         }
       }
@@ -4567,6 +5467,12 @@
             "state" : "translated",
             "value" : "Les variations d’espace libre reflètent aussi les autres activités de l’appareil."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여유 공간 변화에는 기기에서 수행된 다른 작업의 영향도 반영됩니다."
+          }
         }
       }
     },
@@ -4595,6 +5501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocation estimée pouvant être supprimée : %@. Les fichiers partagés et modifiés sont conservés."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제 가능한 파일의 예상 할당량: %@. 공유 중이거나 수정된 파일은 보존합니다."
           }
         }
       }
@@ -4625,6 +5537,12 @@
             "state" : "translated",
             "value" : "Cache des aperçus"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리보기 캐시"
+          }
         }
       }
     },
@@ -4653,6 +5571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aperçus des icônes de la bibliothèque"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 아이콘 미리보기"
           }
         }
       }
@@ -4683,6 +5607,12 @@
             "state" : "translated",
             "value" : "Aperçus des illustrations de Feather"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather 아트워크 미리보기"
+          }
         }
       }
     },
@@ -4711,6 +5641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir le cache de Feather dans Fichiers"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에서 Feather 캐시 열기"
           }
         }
       }
@@ -4741,6 +5677,12 @@
             "state" : "translated",
             "value" : "Taille logique gérée"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관리 대상의 논리적 크기"
+          }
         }
       }
     },
@@ -4769,6 +5711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espace alloué géré"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관리 대상 할당량"
           }
         }
       }
@@ -4799,6 +5747,12 @@
             "state" : "translated",
             "value" : "Fichiers gérés uniques"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중복을 제외한 관리 대상 파일 수"
+          }
         }
       }
     },
@@ -4827,6 +5781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les aperçus régénérables sont partagés dans Fichiers. Les images réseau peuvent être privées et restent dans le cache réseau séparé. Les informations d’identification, les paquets installés et l’historique des opérations ne sont jamais effacés ici."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에는 다시 생성할 수 있는 미리보기만 공유됩니다. 네트워크 이미지는 비공개일 수 있어 별도 네트워크 캐시에 남습니다. 여기서는 자격 증명, 설치된 패키지 또는 작업 기록을 지우지 않습니다."
           }
         }
       }
@@ -4857,6 +5817,12 @@
             "state" : "translated",
             "value" : "Taille logique"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "논리적 크기"
+          }
         }
       }
     },
@@ -4885,6 +5851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille allouée"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "할당 크기"
           }
         }
       }
@@ -4915,6 +5887,12 @@
             "state" : "translated",
             "value" : "Manquant ou indisponible"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "없거나 사용할 수 없음"
+          }
         }
       }
     },
@@ -4943,6 +5921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vider cette catégorie"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카테고리 비우기"
           }
         }
       }
@@ -4973,6 +5957,12 @@
             "state" : "translated",
             "value" : "Autres fichiers ordinaires"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기타 일반 파일"
+          }
         }
       }
     },
@@ -5001,6 +5991,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les autres fichiers des aperçus et des éléments récupérés vous appartiennent ; examinez-les dans Fichiers. Le nettoyage n’efface jamais récursivement un dossier inconnu."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previews 및 Recovered Items의 다른 파일은 사용자의 파일입니다. 파일 앱에서 검토하세요. 정리할 때 알 수 없는 폴더의 하위 항목까지 일괄 삭제하지 않습니다."
           }
         }
       }
@@ -5031,6 +6027,12 @@
             "state" : "translated",
             "value" : "Réessayer la récupération d’espace en attente"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보류 중인 공간 회수 재시도"
+          }
         }
       }
     },
@@ -5059,6 +6061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les aperçus identiques partagent un même fichier entre catégories. Vider une catégorie conserve les fichiers utilisés ailleurs. Les fichiers modifiés sont préservés ; les aperçus manquants sont recréés au besoin. Les octets alloués sont des mesures du système de fichiers et non une garantie d’espace libre."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동일한 미리보기는 여러 카테고리에서 파일 하나를 공유합니다. 한 카테고리를 비워도 다른 곳에서 사용하는 파일은 남습니다. 수정된 파일은 보존하고, 누락된 미리보기는 필요할 때 다시 생성합니다. 할당 바이트 수는 파일 시스템 측정값으로, 그만큼의 여유 공간을 보장하지 않습니다."
           }
         }
       }
@@ -5089,6 +6097,12 @@
             "state" : "translated",
             "value" : "Effacer les aperçus sélectionnés ?"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 미리보기를 지울까요?"
+          }
         }
       }
     },
@@ -5117,6 +6131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette catégorie est en cours d’utilisation. Réessayez une fois l’aperçu terminé."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카테고리는 사용 중입니다. 미리보기가 끝나면 다시 시도하세요."
           }
         }
       }
@@ -5147,6 +6167,12 @@
             "state" : "translated",
             "value" : "Le dossier du cache est indisponible. Les autres fichiers sont restés intacts."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캐시 폴더를 사용할 수 없습니다. 다른 파일은 변경하지 않았습니다."
+          }
         }
       }
     },
@@ -5175,6 +6201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le catalogue privé du cache est illisible. Les fichiers existants ont été conservés."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비공개 캐시 카탈로그를 읽을 수 없습니다. 기존 파일은 보존했습니다."
           }
         }
       }
@@ -5205,6 +6237,12 @@
             "state" : "translated",
             "value" : "Choisissez une archive dans Fichiers ou sur un disque externe. Feather lit l’original sur place et utilise un espace privé de cet appareil pour l’extraction et la signature. La source n’est jamais modifiée."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱 또는 외장 드라이브에서 아카이브를 선택하세요. Feather는 원본을 현재 위치에서 읽고 이 기기의 비공개 임시 영역에서 압축 해제 및 서명을 진행합니다. 원본은 변경하지 않습니다."
+          }
         }
       }
     },
@@ -5233,6 +6271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisir ou importer une identité de signature"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 ID 선택 또는 가져오기"
           }
         }
       }
@@ -5263,6 +6307,12 @@
             "state" : "translated",
             "value" : "Continuer dans la bibliothèque"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리에서 계속"
+          }
         }
       }
     },
@@ -5291,6 +6341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de l’importation. Vérifiez l’accès aux fichiers, la limite de 256 Kio par PEM et la correspondance entre la clé et un certificat localhost de confiance. L’identité précédente n’a pas été modifiée."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오지 못했습니다. 파일 접근 권한, 각 PEM의 크기가 256 KiB 이하인지 여부, 키가 신뢰된 localhost 인증서와 일치하는지 확인하세요. 기존 ID는 변경되지 않았습니다."
           }
         }
       }
@@ -5321,6 +6377,12 @@
             "state" : "translated",
             "value" : "Importer une identité TLS pour localhost"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "localhost TLS ID 가져오기"
+          }
         }
       }
     },
@@ -5349,6 +6411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importation depuis Fichiers"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에서 가져오는 중"
           }
         }
       }
@@ -5379,6 +6447,12 @@
             "state" : "translated",
             "value" : "Installer avec la signature existante"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 서명으로 설치"
+          }
         }
       }
     },
@@ -5407,6 +6481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Élément de bibliothèque indisponible"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 항목을 사용할 수 없음"
           }
         }
       }
@@ -5437,6 +6517,12 @@
             "state" : "translated",
             "value" : "HTTPS local"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS"
+          }
         }
       }
     },
@@ -5465,6 +6551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’HTTPS local remet le paquet à iOS par l’interface de bouclage. L’installation jumelée utilise un enregistrement de jumelage autorisé pour votre propre appareil. Dans les deux cas, iOS vérifie l’application."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS는 루프백을 통해 패키지를 iOS에 전달합니다. 페어링 설치는 사용자의 기기에 대해 승인된 페어링 기록을 사용합니다. 어느 경우든 앱 검증은 iOS가 수행합니다."
           }
         }
       }
@@ -5495,6 +6587,12 @@
             "state" : "translated",
             "value" : "Identité HTTPS locale"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS ID"
+          }
         }
       }
     },
@@ -5523,6 +6621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune signature n’a encore été vérifiée. Installez l’app sans la modifier ou demandez explicitement une nouvelle signature avec votre identité. iOS effectue la vérification finale."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 검증된 서명이 없습니다. 앱을 변경하지 않고 설치하거나 자신의 ID로 직접 다시 서명하세요. 최종 검증은 iOS가 수행합니다."
           }
         }
       }
@@ -5553,6 +6657,12 @@
             "state" : "translated",
             "value" : "Appareil jumelé"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "페어링된 기기"
+          }
         }
       }
     },
@@ -5581,6 +6691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer l’identité TLS"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS ID 저장"
           }
         }
       }
@@ -5611,6 +6727,12 @@
             "state" : "translated",
             "value" : "Sélectionnez séparément la chaîne de certificats (certificat final en premier) et la clé privée PEM correspondante. Ne choisissez que des fichiers que vous contrôlez. Les originaux sont lus sans être modifiés."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인증서 체인(리프 인증서가 먼저)과 그에 맞는 PEM 개인 키를 각각 선택하세요. 직접 관리하는 파일만 선택하세요. 원본은 읽기만 하고 수정하지 않습니다."
+          }
         }
       }
     },
@@ -5639,6 +6761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signer depuis Fichiers"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에서 서명"
           }
         }
       }
@@ -5669,6 +6797,12 @@
             "state" : "translated",
             "value" : "Signature détectée"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 감지됨"
+          }
         }
       }
     },
@@ -5697,6 +6831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identité TLS enregistrée en privé."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS ID를 비공개 영역에 저장했습니다."
           }
         }
       }
@@ -5727,6 +6867,12 @@
             "state" : "translated",
             "value" : "L’importation peut se terminer sans ouvrir les options de signature. Retrouvez l’app importée dans votre bibliothèque."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 옵션을 열지 않아도 가져오기를 완료할 수 있습니다. 가져온 앱은 라이브러리에서 찾을 수 있습니다."
+          }
         }
       }
     },
@@ -5755,6 +6901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’ouvrir le fichier sélectionné."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 파일을 열 수 없습니다."
           }
         }
       }
@@ -5785,6 +6937,12 @@
             "state" : "translated",
             "value" : "Cet élément n’est plus disponible. Aucune autre app n’a été sélectionnée."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 항목은 더 이상 사용할 수 없습니다. 다른 앱을 대신 선택하지 않았습니다."
+          }
         }
       }
     },
@@ -5813,6 +6971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisez votre propre identité TLS valide pour localhost, déjà approuvée par cet appareil. Sa copie privée n’est pas visible dans Fichiers. Feather ne télécharge jamais de clés et ne change pas les réglages de confiance. Sans cette identité, utilisez une installation jumelée autorisée."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 이미 신뢰하며 localhost에 유효한 본인의 TLS ID를 사용하세요. 비공개 복사본은 파일 앱에 표시되지 않습니다. Feather는 키를 다운로드하거나 기기의 신뢰 설정을 변경하지 않습니다. 이 ID가 없으면 승인된 페어링 설치를 사용하세요."
           }
         }
       }
@@ -28611,6 +29775,12 @@
             "state" : "translated",
             "value" : "Choisir un fichier IPA, TIPA ou ZIP"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA, TIPA 또는 ZIP 선택"
+          }
         }
       }
     },
@@ -28639,6 +29809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Icônes de sources publiques"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공개 소스 아이콘"
           }
         }
       }
@@ -28669,6 +29845,12 @@
             "state" : "translated",
             "value" : "Budget disque total des images"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지용 디스크 용량 총한도"
+          }
         }
       }
     },
@@ -28697,6 +29879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les aperçus régénérables sont partagés dans Fichiers. Les icônes publiques admissibles obtenues anonymement sont stockées sous forme de vignettes nettoyées. Les autres images réseau restent privées. Les identifiants, les paquets et l’historique ne sont jamais effacés ici."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에는 다시 생성할 수 있는 미리보기만 공유됩니다. 조건에 맞으며 익명으로 가져올 수 있는 공개 소스 아이콘은 불필요한 데이터를 제거한 축소판으로 저장됩니다. 다른 네트워크 이미지는 비공개로 유지됩니다. 여기서는 자격 증명, 패키지 또는 기록을 지우지 않습니다."
           }
         }
       }
