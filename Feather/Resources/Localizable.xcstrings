@@ -87,6 +87,12 @@
             "state" : "translated",
             "value" : "Bibliotekos versija nepasiekiama arba jos duomenys nesutampa. Iš naujo importuokite pradinį paketą."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık sürümü kullanılamıyor veya tutarsız. Asıl paketi yeniden içe aktarın."
+          }
         }
       }
     },
@@ -175,6 +181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paketo aplanke „Payload“ turi būti lygiai viena programa, kurią galima nuskaityti."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket, Payload içinde tam olarak bir okunabilir uygulama içermelidir."
           }
         }
       }
@@ -265,6 +277,12 @@
             "state" : "translated",
             "value" : "Paketo turinys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket İçeriği"
+          }
         }
       }
     },
@@ -353,6 +371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bendrinami išpakuoti objektai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaşılan açılmış nesneler"
           }
         }
       }
@@ -443,6 +467,12 @@
             "state" : "translated",
             "value" : "IPA failą sukurkite naudodami eksporto funkciją. Bibliotekoje nelaikoma antra paketo archyvo kopija."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA oluşturmak için Dışa Aktar’ı kullanın. Kitaplık, paket arşivinin ikinci bir kopyasını saklamaz."
+          }
         }
       }
     },
@@ -531,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atidaryti programoje „Finder“"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder’da aç"
           }
         }
       }
@@ -621,6 +657,12 @@
             "state" : "translated",
             "value" : "Ankstesnis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki"
+          }
         }
       }
     },
@@ -709,6 +751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puslapis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfa"
           }
         }
       }
@@ -799,6 +847,12 @@
             "state" : "translated",
             "value" : "Kitas"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki"
+          }
         }
       }
     },
@@ -887,6 +941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failų pavadinimai ir dydžiai nuskaitomi po vieną puslapį. Pats turinys atveriamas tik paprašius."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya adları ve boyutları sayfa sayfa okunur. Payload içeriği yalnızca istek üzerine açılır."
           }
         }
       }
@@ -977,6 +1037,12 @@
             "state" : "translated",
             "value" : "Baitai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bayt"
+          }
         }
       }
     },
@@ -1065,6 +1131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veiksena"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya kipi"
           }
         }
       }
@@ -1155,6 +1227,12 @@
             "state" : "translated",
             "value" : "Pakeista"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirilme tarihi"
+          }
         }
       }
     },
@@ -1243,6 +1321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuorodos paskirtis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantı hedefi"
           }
         }
       }
@@ -1333,6 +1417,12 @@
             "state" : "translated",
             "value" : "Patikrinti ir peržiūrėti nedidelį failą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Küçük dosyayı doğrula ve incele"
+          }
         }
       }
     },
@@ -1421,6 +1511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuskaitomas ir patikrinamas tik šis failas. Pagal nuorodas nepereinama ir paketo kodas nevykdomas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu dosyayı okur ve doğrular; bağlantıları izlemez, paketteki kodu çalıştırmaz."
           }
         }
       }
@@ -1511,6 +1607,12 @@
             "state" : "translated",
             "value" : "Elemento informacija"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğe Ayrıntıları"
+          }
         }
       }
     },
@@ -1600,6 +1702,12 @@
             "state" : "translated",
             "value" : "Tęsti diegimą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklemeye devam et"
+          }
         }
       }
     },
@@ -1688,6 +1796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepavyko importuoti. Atrakinkite įrenginį ir patikrinkite pasirinktą sertifikatą, profilį bei slaptažodį."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarma başarısız. Aygıtın kilidini açın ve seçili sertifikayı, profili ve parolayı kontrol edin."
           }
         }
       }
@@ -1873,6 +1987,12 @@
             "state" : "translated",
             "value" : "Kai kurių senųjų kredencialų perkelti nepavyko. Atrakinkite įrenginį ir vėl atidarykite „Feather“. Jei duomenys nesutampa, originalai išsaugomi ir neperrašomi."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazı eski kimlik bilgileri taşınamadı. Aygıtın kilidini açıp Feather’ı yeniden açın. Çakışan özgün dosyalar korunur, üzerlerine yazılmaz."
+          }
         }
       }
     },
@@ -1961,6 +2081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bibliotekos dokumentai pasiekiami programoje „Failai“. Importuoti kredencialai privačiai saugomi šiame įrenginyje."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık belgelerine Dosyalar’dan erişebilirsiniz. İçe aktarılan kimlik bilgileri bu aygıtta özel olarak saklanır."
           }
         }
       }
@@ -2051,6 +2177,12 @@
             "state" : "translated",
             "value" : "Patikrintų baitų skaičius: %@."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bayt doğrulandı."
+          }
         }
       }
     },
@@ -2139,6 +2271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išmatuotas objektų saugyklai skirtos vietos sumažėjimas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesne havuzuna ayrılan alanda gözlenen azalma"
           }
         }
       }
@@ -2229,6 +2367,12 @@
             "state" : "translated",
             "value" : "Nutrūkusio importo kontrolinis taškas"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kesintiye uğrayan içe aktarmanın kontrol noktası"
+          }
         }
       }
     },
@@ -2317,6 +2461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peržiūrėti kartojimui skirtą kontrolinį tašką"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden deneme kontrol noktasını incele"
           }
         }
       }
@@ -2407,6 +2557,12 @@
             "state" : "translated",
             "value" : "Kontrolinio taško aprėpiamų duomenų loginis dydis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrol noktasının kapsadığı mantıksal boyut"
+          }
         }
       }
     },
@@ -2495,6 +2651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viename privačiame kontroliniame taške galima išsaugoti patikrintus archyvo įrašų duomenis ir panaudoti juos kartojant importą iš to paties originalo. Nuorodos nėra antra turinio kopija. Atliekant priežiūrą, kontrolinis taškas automatiškai nustoja galioti, jei jis senesnis nei 24 valandos arba diske trūksta vietos. Jį atmetus nepašalinama nė viena bibliotekos versija, o diske gali neatsilaisvinti nė vienas blokas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel bir kontrol noktası, aynı kaynak dosyayla yeniden denemek için doğrulanmış arşiv girdilerini saklayabilir. Başvurular, paket içeriğinin bir kopyası daha değildir. Bakım sırasında, kontrol noktası 24 saatten eskiyse veya boş disk alanı azsa otomatik olarak silinir. Kontrol noktasını atmak hiçbir kitaplık sürümünü silmez ve diskte hiç blok boşaltmayabilir."
           }
         }
       }
@@ -2585,6 +2747,12 @@
             "state" : "translated",
             "value" : "Atmesti tik peržiūrėtą kontrolinį tašką? Jis gali paspartinti pakartotinį bandymą su tuo pačiu pradiniu failu. Aprėpiamų duomenų loginis dydis negarantuoja, kad bus atlaisvinta tiek pat vietos."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca incelediğiniz kontrol noktası atılsın mı? Aynı kaynak dosyayla yeniden denemeyi hızlandırabilir. Kapsadığı mantıksal boyut, geri kazanılacağı garanti edilen alan değildir."
+          }
         }
       }
     },
@@ -2673,6 +2841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nėra kontrolinio taško, iš kurio būtų galima bandyti dar kartą."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden deneme için bir kontrol noktası yok."
           }
         }
       }
@@ -2763,6 +2937,12 @@
             "state" : "translated",
             "value" : "Atidaryti išsaugotą versiją programoje „Failai“"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korunan sürümü Dosyalar’da aç"
+          }
         }
       }
     },
@@ -2851,6 +3031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepavyko atidaryti šio aplanko programoje „Failai“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Dosyalar klasörü açılamadı."
           }
         }
       }
@@ -2941,6 +3127,12 @@
             "state" : "translated",
             "value" : "Išsaugoti eksporto failai yra jūsų dokumentai, esantys „Failai“ → „Feather“ → „Archives“. Jie automatiškai neištrinami."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilen dışa aktarımlar size ait belgelerdir ve Dosyalar → Feather → Archives konumunda bulunur. Otomatik olarak temizlenmezler."
+          }
         }
       }
     },
@@ -3029,6 +3221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privačios vaizdų ir tinklo podėlio saugyklos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel görüntü ve ağ önbellekleri"
           }
         }
       }
@@ -3119,6 +3317,12 @@
             "state" : "translated",
             "value" : "Privatus vaizdų podėlis (teikėjo duomenimis)"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel görüntü önbelleği (sağlayıcının bildirdiği)"
+          }
         }
       }
     },
@@ -3207,6 +3411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privačiam vaizdų podėliui skirtos vietos diske riba"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel görüntüler için disk sınırı"
           }
         }
       }
@@ -3297,6 +3507,12 @@
             "state" : "translated",
             "value" : "Peržiūrėti vaizdų podėlio valymą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görüntü önbelleğini temizlemeyi gözden geçir"
+          }
         }
       }
     },
@@ -3385,6 +3601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bendrojo HTTP podėlio vieta diske (sistemos duomenimis)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaşılan HTTP disk kullanımı (sistemin bildirdiği)"
           }
         }
       }
@@ -3475,6 +3697,12 @@
             "state" : "translated",
             "value" : "HTTP podėlio talpa"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP önbellek kapasitesi"
+          }
         }
       }
     },
@@ -3563,6 +3791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peržiūrėti HTTP atsakymų podėlio valymą"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP yanıt önbelleğini temizlemeyi gözden geçir"
           }
         }
       }
@@ -3653,6 +3887,12 @@
             "state" : "translated",
             "value" : "Šiuose teikėjo tvarkomuose atsakymuose gali būti privačių URL adresų. Įrašai nerodomi ir nekopijuojami į programą „Failai“. Išvalius bet kurį podėlį nei slapukai, nei kredencialai, nei naudotojo atsisiųsti failai nepašalinami."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yanıtlar sağlayıcı tarafından yönetilir ve özel URL’ler içerebilir. Hiçbir kayıt gösterilmez veya Dosyalar’a kopyalanmaz. Bu önbelleklerden birini temizlemek çerezleri, kimlik bilgilerini ya da kullanıcının indirdiği dosyaları silmez."
+          }
         }
       }
     },
@@ -3741,6 +3981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laikinosios darbo sritys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçici çalışma alanları"
           }
         }
       }
@@ -3831,6 +4077,12 @@
             "state" : "translated",
             "value" : "Apytikslė skirta vieta pasibaigus saugojimo terminui"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklama süresi aşılmış alanlar için tahmini disk kullanımı"
+          }
         }
       }
     },
@@ -3919,6 +4171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peržiūrėti senų darbo sričių valymą"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski çalışma alanlarının temizliğini gözden geçir"
           }
         }
       }
@@ -4009,6 +4267,12 @@
             "state" : "translated",
             "value" : "Svarstomos tik senos atpažintos privačios darbo sritys. Neįtraukiamos teberezervuotos sritys, neseniai vykdyti darbai ir privatus gautų atsisiuntimų aplankas. Laikinų bendrinamų IPA failų galiojimas baigiasi po paskutinės rezervacijos arba per vėlesnį valymą paleidžiant programą iš naujo."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca tanınan eski özel çalışma alanları değerlendirilir. Kullanım hakkı hâlâ etkin olanlar, yakın tarihli işler ve özel indirme kutusu kapsam dışıdır. Geçici paylaşılan IPA’lar son kullanım hakkı sona erdiğinde veya sonraki soğuk başlatma temizliğinde kaldırılır."
+          }
         }
       }
     },
@@ -4097,6 +4361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bibliotekos objektai be nuorodų"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbir sürümün kullanmadığı kitaplık nesneleri"
           }
         }
       }
@@ -4187,6 +4457,12 @@
             "state" : "translated",
             "value" : "Patikrinti objektus, į kuriuos galbūt nėra nuorodų"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sahipsiz olabilecek nesneleri doğrula"
+          }
         }
       }
     },
@@ -4275,6 +4551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Patikrinami privatūs manifestai ir objektų priklausomybė. Pašalinti galima tik objektus, dėl kurių patikrinta, kad į juos nenurodo nė viena versija. Jei biblioteka pažeista arba operacija nebaigta, valymas sustabdomas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu işlem özel bildirim dosyalarını ve nesnelerin sahipliğini denetler. Yalnızca doğrulanmış ve hiçbir sürümün başvurmadığı nesneler kaldırılabilir. Hasarlı kitaplık veya tamamlanmamış bir işlem temizliği durdurur."
           }
         }
       }
@@ -4365,6 +4647,12 @@
             "state" : "translated",
             "value" : "Rodmenys po valymo"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizlikten sonra gözlenen"
+          }
         }
       }
     },
@@ -4453,6 +4741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kategorijos užimamos vietos sumažėjimas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategori kullanımındaki azalma"
           }
         }
       }
@@ -4543,6 +4837,12 @@
             "state" : "translated",
             "value" : "Teikėjai gali šalinti duomenis iš podėlio asinchroniškai. Šie matavimai gali skirtis nuo įverčio ir nuo vietos, kuri iš tiesų atlaisvinta visame įrenginyje."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcılar verileri daha sonra boşaltabilir. Bu ölçümler hem tahminden hem de aygıt genelinde gerçekten kazanılan alandan farklı olabilir."
+          }
         }
       }
     },
@@ -4631,6 +4931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saugūs saugyklos tvarkymo veiksmai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenli depolama işlemleri"
           }
         }
       }
@@ -4721,6 +5027,12 @@
             "state" : "translated",
             "value" : "Išvalyti tik šią kategoriją?"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu kategori temizlensin mi?"
+          }
         }
       }
     },
@@ -4809,6 +5121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Patvirtinti valymą"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizliği onayla"
           }
         }
       }
@@ -4899,6 +5217,12 @@
             "state" : "translated",
             "value" : "Apytikslė valyti tinkamų duomenų užimama vieta:"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizlenebileceği tahmin edilen alan:"
+          }
         }
       }
     },
@@ -4987,6 +5311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Patikros metu šioje kategorijoje nebuvo valyti tinkamų elementų."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denetim sırasında bu kategoride temizlenmeye uygun bir öğe yoktu."
           }
         }
       }
@@ -5077,6 +5407,12 @@
             "state" : "translated",
             "value" : "Valyti neleista. Saugykla gali būti užimta, nepasiekiama arba pažeista."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizliğe izin verilmedi. Depolama meşgul, kullanılamıyor veya hasarlı olabilir."
+          }
         }
       }
     },
@@ -5165,6 +5501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valymas baigtas. Rodomi tik išmatuoti pokyčiai."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizlik tamamlandı. Yalnızca ölçülen değişiklikler gösteriliyor."
           }
         }
       }
@@ -5255,6 +5597,12 @@
             "state" : "translated",
             "value" : "Galima perimti tik duomenų bazėje įregistruotas versijas, esančias šios programos aplanke „Signed“ arba „Unsigned“. Esami parašai ir failų turinys nekeičiami."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu uygulamanın Signed veya Unsigned klasöründe bulunan ve veritabanında kayıtlı sürümler aktarılabilir. Mevcut imzalar ve dosya içerikleri değiştirilmez."
+          }
         }
       }
     },
@@ -5343,6 +5691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senosios versijos neturi privataus įrašo, patvirtinančio jų aplanko nuosavybę programoje „Failai“. Šiuos failus galima keisti kitomis priemonėmis, todėl „Feather“ negali patvirtinti, kad saugu juos pašalinti. Po perkėlimo jie lieka programoje „Failai“; automatiškai atlaisvinti vietos negalima."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski sürümlerin Dosyalar’daki klasörleri için özel bir sahiplik kaydı yoktur. Feather, dışarıdan düzenlenebilen bu dosyaların güvenle silinebileceğini doğrulayamaz. Geçişten sonra Dosyalar’da kalırlar; otomatik olarak geri kazanılabilecek alan sıfırdır."
           }
         }
       }
@@ -5433,6 +5787,12 @@
             "state" : "translated",
             "value" : "Pasirinkta senoji versija"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen eski sürüm"
+          }
         }
       }
     },
@@ -5521,6 +5881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senosios versijos loginis dydis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski sürümün mantıksal boyutu"
           }
         }
       }
@@ -5611,6 +5977,12 @@
             "state" : "translated",
             "value" : "Senajai versijai skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski sürüme ayrılan alan"
+          }
         }
       }
     },
@@ -5699,6 +6071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Čia saugiai atlaisvinama vieta"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Burada güvenle geri kazanılabilecek alan"
           }
         }
       }
@@ -5789,6 +6167,12 @@
             "state" : "translated",
             "value" : "Ši versija jau turi privačią momentinę kopiją. Originalas lieka programoje „Failai“."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürümün zaten özel bir anlık görüntüsü var. Asıl dosyalar Dosyalar’da kalır."
+          }
         }
       }
     },
@@ -5877,6 +6261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perkelti ir išsaugoti originalą"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aslını koruyarak taşı"
           }
         }
       }
@@ -5967,6 +6357,12 @@
             "state" : "translated",
             "value" : "Tikrinama versija…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm denetleniyor…"
+          }
         }
       }
     },
@@ -6055,6 +6451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senosios versijos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski sürümler"
           }
         }
       }
@@ -6145,6 +6547,12 @@
             "state" : "translated",
             "value" : "Nerasta tinkamų senųjų versijų."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktarılmaya uygun eski sürüm bulunamadı."
+          }
         }
       }
     },
@@ -6233,6 +6641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senosios bibliotekos perkėlimas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski kitaplığı taşıma"
           }
         }
       }
@@ -6323,6 +6737,12 @@
             "state" : "translated",
             "value" : "Senoji saugykla arba duomenų bazė nepasiekiama."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski depolama alanı veya veritabanı kullanılamıyor."
+          }
         }
       }
     },
@@ -6411,6 +6831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perkelti šią versiją į privačią biblioteką?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürüm özel kitaplığa taşınsın mı?"
           }
         }
       }
@@ -6501,6 +6927,12 @@
             "state" : "translated",
             "value" : "Į bendrąją saugyklą pridedama tik pasirinkta versija. Pradinis aplankas programoje „Failai“ niekada nepašalinamas."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca seçili sürüm paylaşılan depolamaya eklenir. Dosyalar’daki asıl klasör hiçbir zaman kaldırılmaz."
+          }
         }
       }
     },
@@ -6589,6 +7021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Šios versijos patikrinti nepavyksta. Jos failai išsaugoti."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sürüm doğrulanamadı. Dosyaları korundu."
           }
         }
       }
@@ -6679,6 +7117,12 @@
             "state" : "translated",
             "value" : "Patikrinta privati momentinė kopija parengta. Pradiniai failai išsaugoti."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrulanmış özel anlık görüntü hazır. Asıl dosyalar korundu."
+          }
         }
       }
     },
@@ -6767,6 +7211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ši versija rezervuota užduočiai arba šiuo metu vykdoma užduotis. Bandykite dar kartą, kai užduotys bus baigtos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir görev bu sürümü kullanıyor veya bir görev çalışıyor. Görevler bitince yeniden deneyin."
           }
         }
       }
@@ -6857,6 +7307,12 @@
             "state" : "translated",
             "value" : "Perkėlimas pristabdytas. Originalas tebėra pasiekiamas; norėdami tęsti pasirinkite versiją."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşıma duraklatıldı. Asıl dosyalara erişebilirsiniz; devam etmek için sürümü seçin."
+          }
         }
       }
     },
@@ -6945,6 +7401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Įrenginio susiejimo duomenys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıt eşleme verileri"
           }
         }
       }
@@ -7035,6 +7497,12 @@
             "state" : "translated",
             "value" : "Apsaugoti atkūrimo failai ir neatpažinti failai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korunan kurtarma verileri ve tanımlanamayan dosyalar"
+          }
         }
       }
     },
@@ -7123,6 +7591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neatpažinta bibliotekos saugykla"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanınmayan kitaplık depolama alanı"
           }
         }
       }
@@ -7213,6 +7687,12 @@
             "state" : "translated",
             "value" : "Laikinai išpakuoti importuojami duomenys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçici olarak açılmış içe aktarımlar"
+          }
         }
       }
     },
@@ -7301,6 +7781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasirašymui sukurtos darbinės kopijos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalama için oluşturulan geçici kopyalar"
           }
         }
       }
@@ -7391,6 +7877,12 @@
             "state" : "translated",
             "value" : "Laikini diegimo ir eksporto IPA failai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçici yükleme ve dışa aktarma IPA’ları"
+          }
         }
       }
     },
@@ -7479,6 +7971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privačios siuntimo darbo sritys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel aktarım çalışma alanları"
           }
         }
       }
@@ -7569,6 +8067,12 @@
             "state" : "translated",
             "value" : "Peržiūrėti senosios bibliotekos perkėlimą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski kitaplığın taşınmasını gözden geçir"
+          }
         }
       }
     },
@@ -7657,6 +8161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tvarkyti diagnostikos duomenų saugojimą ir žurnalus"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanılama kayıtlarını ve saklama süresini yönet"
           }
         }
       }
@@ -7747,6 +8257,12 @@
             "state" : "translated",
             "value" : "Peržiūrėti podėlio ir objektų be nuorodų valymą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbellek ve sahipsiz nesne temizliğini gözden geçir"
+          }
         }
       }
     },
@@ -7835,6 +8351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privatus gautų atsisiuntimų aplankas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel indirme kutusu"
           }
         }
       }
@@ -7925,6 +8447,12 @@
             "state" : "translated",
             "value" : "Baigtų siuntimų saugykla"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamlanan aktarımların kapladığı alan"
+          }
         }
       }
     },
@@ -8013,6 +8541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perdavimo aplankai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devir klasörleri"
           }
         }
       }
@@ -8103,6 +8637,12 @@
             "state" : "translated",
             "value" : "Gaunamų juodraščių aplankai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen taslak klasörleri"
+          }
         }
       }
     },
@@ -8191,6 +8731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Šiuos privačius failus valdo atsisiuntimo tarnyba. Vykstant importui išlaikoma rezervacija; nutrūkusį perdavimą dar gali būti įmanoma pratęsti. Už siuntimą atsakingas komponentas tvarko užbaigimą, atšaukimą ir galiojimo pabaigą. Šiame ekrane tik matuojama failų užimama vieta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu özel dosyaları indirme hizmeti yönetir. Etkin içe aktarmalar kullanım hakkını korur; kesintiye uğrayan devir işlemleri devam edebilir. Tamamlanma, iptal ve süre sonunu aktarımı yöneten hizmet işler. Bu ekran yalnızca alan kullanımını ölçer."
           }
         }
       }
@@ -8281,6 +8827,12 @@
             "state" : "translated",
             "value" : "Prisitaikantis (pagal turinį)"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarlanabilir (içeriğe göre)"
+          }
         }
       }
     },
@@ -8369,6 +8921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Šis nustatymas taikomas eksportuojamiems IPA failams, o ne šio įrenginio bibliotekai."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ayar aygıttaki kitaplığı değil, dışa aktarılan IPA dosyalarını etkiler."
           }
         }
       }
@@ -8459,6 +9017,12 @@
             "state" : "translated",
             "value" : "Sparčiausias įrašymas"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En hızlı yazma"
+          }
         }
       }
     },
@@ -8547,6 +9111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Greitos veiksenos ir dydžio pusiausvyra"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengeli depolama"
           }
         }
       }
@@ -8637,6 +9207,12 @@
             "state" : "translated",
             "value" : "Pirmenybė mažesniam dydžiui"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha az alan kullan"
+          }
         }
       }
     },
@@ -8725,6 +9301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nauji bibliotekos duomenys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni kitaplık verileri"
           }
         }
       }
@@ -8815,6 +9397,12 @@
             "state" : "translated",
             "value" : "Visais režimais tapatūs duomenys panaudojami pakartotinai. Sparčiausio įrašymo režimu nauji duomenys neglaudinami. Subalansuotu režimu glaudinami aiškiai pasikartojantys duomenys; renkantis mažesnį dydį bandoma glaudinti ir kitus tikėtinai tinkamus duomenis. Pakeitus nustatymą esama biblioteka neperrašoma. Pirmenybė teikiama energijos ir atminties apribojimams."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aynı veriler her kipte yeniden kullanılır. En hızlı yazma kipinde yeni veriler sıkıştırılmaz. Dengeli kip belirgin tekrarları sıkıştırır; daha az alan kullanan kip, sıkıştırılmaya uygun görünen diğer verileri de dener. Ayar değişiklikleri kitaplığınızı yeniden yazmaz. Güç ve bellek sınırları önceliklidir."
+          }
         }
       }
     },
@@ -8903,6 +9491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saugyklos tvarkymas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depolama yönetimi"
           }
         }
       }
@@ -8993,6 +9587,12 @@
             "state" : "translated",
             "value" : "Išmatuota failams skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülen dosya alanı"
+          }
         }
       }
     },
@@ -9081,6 +9681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bendrinami objektai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaşılan nesneler"
           }
         }
       }
@@ -9171,6 +9777,12 @@
             "state" : "translated",
             "value" : "Bibliotekos metaduomenys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık üst verileri"
+          }
         }
       }
     },
@@ -9259,6 +9871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senojo formato programų paketai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski paketler"
           }
         }
       }
@@ -9349,6 +9967,12 @@
             "state" : "translated",
             "value" : "Išsaugoti IPA archyvai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilen IPA arşivleri"
+          }
         }
       }
     },
@@ -9438,6 +10062,12 @@
             "state" : "translated",
             "value" : "Darbo sritys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışma alanları"
+          }
         }
       }
     },
@@ -9526,6 +10156,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iliustracijos ir programoje „Failai“ išsaugoti elementai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görseller ve Dosyalar’da korunan öğeler"
           }
         }
       }
@@ -9711,6 +10347,12 @@
             "state" : "translated",
             "value" : "Apsaugoti kredencialų failai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korunan kimlik bilgisi dosyaları"
+          }
         }
       }
     },
@@ -9799,6 +10441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matuojama failams skirta vieta…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalara ayrılan alan ölçülüyor…"
           }
         }
       }
@@ -9889,6 +10537,12 @@
             "state" : "translated",
             "value" : "Dalinė patikra: nepasiekiami arba kintantys įrašai neįskaičiuoti."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kısmi tarama: erişilemeyen veya değişmekte olan öğeler sayılmadı."
+          }
         }
       }
     },
@@ -9977,6 +10631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paskutinė patikra"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tarama"
           }
         }
       }
@@ -10067,6 +10727,12 @@
             "state" : "translated",
             "value" : "Šiuo metu laisva vieta tome"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diskteki güncel boş alan"
+          }
         }
       }
     },
@@ -10155,6 +10821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tomo talpa"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk kapasitesi"
           }
         }
       }
@@ -10245,6 +10917,12 @@
             "state" : "translated",
             "value" : "Dar kartą patikrinti saugyklą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depolamayı yeniden tara"
+          }
         }
       }
     },
@@ -10333,6 +11011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tai matuojamų kategorijų failams skirti disko blokai, o ne viso įrenginio užimama ar garantuotai atlaisvinama vieta. Nuorodos į bendrinamus objektus ir standžiosios nuorodos neskaičiuojamos dukart. APFS klonams skirta vieta gali persidengti."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunlar ölçülen kategorilerde dosyalara ayrılmış bloklardır; aygıt genelindeki kullanımı veya açılacağı garanti edilen alanı göstermez. Paylaşılan nesne başvuruları ve sabit bağlantılar iki kez sayılmaz. APFS klonlarına ayrılan bloklar örtüşebilir."
           }
         }
       }
@@ -10423,6 +11107,12 @@
             "state" : "translated",
             "value" : "Bibliotekos versijos"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık sürümleri"
+          }
         }
       }
     },
@@ -10511,6 +11201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išsaugotos versijos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklanan sürümler"
           }
         }
       }
@@ -10601,6 +11297,12 @@
             "state" : "translated",
             "value" : "Visų versijų turinio loginis dydis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm sürümlerin mantıksal içerik boyutu"
+          }
         }
       }
     },
@@ -10689,6 +11391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unikalių objektų dydis saugomu pavidalu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzersiz nesnelerin depolanan biçimi"
           }
         }
       }
@@ -10779,6 +11487,12 @@
             "state" : "translated",
             "value" : "Objektų saugyklai skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesne havuzuna ayrılan alan"
+          }
         }
       }
     },
@@ -10867,6 +11581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paskutinis pasirašymas: naujo turinio loginis dydis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son imzalama: eklenen mantıksal içerik"
           }
         }
       }
@@ -10957,6 +11677,12 @@
             "state" : "translated",
             "value" : "Paskutinis pasirašymas: saugomų naujų duomenų dydis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son imzalama: depolanan biçime eklenen veri"
+          }
         }
       }
     },
@@ -11045,6 +11771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išmatuotas prieaugis pasirašant"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülen imzalama eklemeleri"
           }
         }
       }
@@ -11135,6 +11867,12 @@
             "state" : "translated",
             "value" : "Išmatuotos pasirašytos versijos"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülen imzalı sürümler"
+          }
         }
       }
     },
@@ -11223,6 +11961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prieaugis pasirašant rodo naujų nesuglaudintų objektų baitų skaičių pakeitimų fiksavimo metu, o ne fiziškai atlaisvinamų baitų skaičių pašalinus pasirašytą versiją. Senesnės versijos be patvirtinančio įrašo lieka neišmatuotos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalama eklemeleri, kayıt anında eklenen nesnelerin sıkıştırılmamış baytlarını sayar; imzalı bir sürümü silerek boşaltılan fiziksel baytları değil. Kaydı olmayan eski sürümler ölçülmemiştir."
           }
         }
       }
@@ -11313,6 +12057,12 @@
             "state" : "translated",
             "value" : "Darbo sritys ir jų rezervacijos"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışma alanları ve kullanım hakları"
+          }
         }
       }
     },
@@ -11401,6 +12151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rezervuotoms darbo sritims skirta vieta"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım hakkı tutulan çalışma alanlarının kapladığı yer"
           }
         }
       }
@@ -11491,6 +12247,12 @@
             "state" : "translated",
             "value" : "Aptikti rezervuoti aplankai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım hakkı tutulan dizinler"
+          }
         }
       }
     },
@@ -11579,6 +12341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kitos dabartinės darbo sritys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer güncel çalışma alanları"
           }
         }
       }
@@ -11669,6 +12437,12 @@
             "state" : "translated",
             "value" : "Pasibaigęs senų darbo duomenų saugojimo terminas"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski çalışma alanı eşiğini aşanlar"
+          }
         }
       }
     },
@@ -11757,6 +12531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vykdomos užduotys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışan görevler"
           }
         }
       }
@@ -11847,6 +12627,12 @@
             "state" : "translated",
             "value" : "Laikinąsias pasirašymo kopijas ir diegti pateikiamus archyvus valdo atitinkamos užduotys. Senas aplankas tik svarstomas kaip galimas valymo objektas; galiojančios rezervacijos apsaugomos. Šiame ekrane jų pašalinti negalima."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalama için oluşturulan geçici kopyalar ve sunulan yükleme arşivleri ilgili görevlerin denetimindedir. Eski bir dizin yalnızca temizlik için adaydır; etkin kullanım hakları korunur. Bunlar bu ekrandan kaldırılamaz."
+          }
         }
       }
     },
@@ -11935,6 +12721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išsami saugyklos informacija"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depolama ayrıntıları"
           }
         }
       }
@@ -12025,6 +12817,12 @@
             "state" : "translated",
             "value" : "Senieji importuoti paketai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski içe aktarılmış paketler"
+          }
         }
       }
     },
@@ -12113,6 +12911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senieji pasirašyti paketai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski imzalı paketler"
           }
         }
       }
@@ -12203,6 +13007,12 @@
             "state" : "translated",
             "value" : "Privatūs metaduomenys ir išvestiniai bibliotekos rodiniai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel üst veriler ve kitaplık görünümleri"
+          }
         }
       }
     },
@@ -12291,6 +13101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Užfiksuotos žurnalo dalys"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmiş günlük bölümleri"
           }
         }
       }
@@ -12381,6 +13197,12 @@
             "state" : "translated",
             "value" : "Privatiems žurnalams skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel günlükler için ayrılan alan"
+          }
         }
       }
     },
@@ -12469,6 +13291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privatus tinklo podėlis (nurodytas dydis)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel ağ önbelleği (bildirilen boyut)"
           }
         }
       }
@@ -12559,6 +13387,12 @@
             "state" : "translated",
             "value" : "Privačiose kategorijose rodomos tik bendros sumos. Raktinės turinys, išoriniai šaltiniai ir pačios sistemos podėliai netikrinami. Nuolat saugomų bibliotekos versijų, eksportuotų failų, kredencialų ar privačių indeksų čia išvalyti negalima."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel kategorilerde yalnızca toplamlar gösterilir. Anahtar Zinciri içeriği, harici kaynaklar ve sistemin kendi önbellekleri taranmaz. Kalıcı kitaplık sürümleri, dışa aktarımlar, kimlik bilgileri ve özel dizinler buradan temizlenemez."
+          }
         }
       }
     },
@@ -12647,6 +13481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iš naujo sukuriamos peržiūros"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden oluşturulabilir önizlemeler"
           }
         }
       }
@@ -12737,6 +13577,12 @@
             "state" : "translated",
             "value" : "Tvarkomoms peržiūroms skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönetilen önizlemelere ayrılan alan"
+          }
         }
       }
     },
@@ -12825,6 +13671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kitiems programos „Failai“ elementams skirta vieta"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’daki diğer öğelere ayrılan alan"
           }
         }
       }
@@ -12915,6 +13767,12 @@
             "state" : "translated",
             "value" : "Peržiūrėti ir išvalyti pasirinktas peržiūras"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili önizlemeleri gözden geçir ve temizle"
+          }
         }
       }
     },
@@ -13003,6 +13861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neišmatuota"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülmedi"
           }
         }
       }
@@ -13093,6 +13957,12 @@
             "state" : "translated",
             "value" : "Loginis dydis:"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantıksal:"
+          }
         }
       }
     },
@@ -13181,6 +14051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skirta vietos:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrılan:"
           }
         }
       }
@@ -13271,6 +14147,12 @@
             "state" : "translated",
             "value" : "Naudojama"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanımda"
+          }
         }
       }
     },
@@ -13359,6 +14241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paskutinis valymas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son temizlik"
           }
         }
       }
@@ -13449,6 +14337,12 @@
             "state" : "translated",
             "value" : "Patikrintiems failams, kurių nuorodos pašalintos, skirta vieta"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantısı kaldırılan doğrulanmış alan"
+          }
         }
       }
     },
@@ -13537,6 +14431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išmatuotas laisvos vietos tome pokytis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diskteki boş alanda gözlenen değişim"
           }
         }
       }
@@ -13627,6 +14527,12 @@
             "state" : "translated",
             "value" : "Laisvos vietos pokyčiams įtakos turi ir kita veikla įrenginyje."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boş alandaki değişiklikler aygıttaki diğer etkinliklerden de etkilenir."
+          }
         }
       }
     },
@@ -13715,6 +14621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apytikslė pašalinamiems failams skirta vieta: %@. Bendrinami ir pakeisti failai išsaugomi."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldırılabileceği tahmin edilen alan: %@. Paylaşılan veya değiştirilmiş dosyalar korunur."
           }
         }
       }
@@ -13805,6 +14717,12 @@
             "state" : "translated",
             "value" : "Peržiūrų podėlis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önizleme önbelleği"
+          }
         }
       }
     },
@@ -13893,6 +14811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bibliotekos piktogramų peržiūros"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık simgesi önizlemeleri"
           }
         }
       }
@@ -13983,6 +14907,12 @@
             "state" : "translated",
             "value" : "„Feather“ iliustracijų peržiūros"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather görsel önizlemeleri"
+          }
         }
       }
     },
@@ -14071,6 +15001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atidaryti „Feather“ podėlį programoje „Failai“"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather önbelleğini Dosyalar’da aç"
           }
         }
       }
@@ -14161,6 +15097,12 @@
             "state" : "translated",
             "value" : "Tvarkomų duomenų loginis dydis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönetilen mantıksal boyut"
+          }
         }
       }
     },
@@ -14249,6 +15191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tvarkomiems duomenims skirta vieta"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönetilen dosyalara ayrılan alan"
           }
         }
       }
@@ -14339,6 +15287,12 @@
             "state" : "translated",
             "value" : "Unikalūs tvarkomi failai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzersiz yönetilen dosyalar"
+          }
         }
       }
     },
@@ -14427,6 +15381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Programoje „Failai“ bendrinamos tik iš naujo sukuriamos peržiūros. Tinklo vaizdai gali būti privatūs ir lieka atskirame tinklo podėlyje. Kredencialai, įdiegti paketai ir veiksmų istorija čia niekada nevalomi."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’da yalnızca yeniden oluşturulabilir önizlemeler paylaşılır. Ağdan alınan görüntüler özel olabilir ve ayrı ağ önbelleğinde kalır. Kimlik bilgileri, yüklenmiş paketler ve işlem geçmişi buradan asla temizlenmez."
           }
         }
       }
@@ -14517,6 +15477,12 @@
             "state" : "translated",
             "value" : "Loginis dydis"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantıksal boyut"
+          }
         }
       }
     },
@@ -14605,6 +15571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skirta vietos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrılan alan"
           }
         }
       }
@@ -14695,6 +15667,12 @@
             "state" : "translated",
             "value" : "Trūksta arba nepasiekiama"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksik veya kullanılamıyor"
+          }
         }
       }
     },
@@ -14783,6 +15761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išvalyti šią kategoriją"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kategoriyi temizle"
           }
         }
       }
@@ -14873,6 +15857,12 @@
             "state" : "translated",
             "value" : "Kiti įprastieji failai"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer normal dosyalar"
+          }
         }
       }
     },
@@ -14961,6 +15951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kiti aplankų „Previews“ ir „Recovered Items“ failai priklauso jums ir juos galite patikrinti programoje „Failai“. Valant neatpažinti aplankai niekada netrinami kartu su visu jų turiniu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previews ve Recovered Items içindeki diğer dosyalar size aittir; bunları Dosyalar’da gözden geçirebilirsiniz. Temizlik işlemi tanınmayan klasörleri alt dizinleriyle birlikte hiçbir zaman silmez."
           }
         }
       }
@@ -15051,6 +16047,12 @@
             "state" : "translated",
             "value" : "Pakartoti atidėtą vietos atlaisvinimą"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekleyen alan geri kazanımını yeniden dene"
+          }
         }
       }
     },
@@ -15139,6 +16141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tapačios peržiūros keliose kategorijose naudoja vieną failą. Išvalius kategoriją kitur naudojami failai išlieka. Pakeisti failai išsaugomi, o trūkstamos peržiūros prireikus sukuriamos iš naujo. Skirtų baitų skaičius yra failų sistemos matmuo, o ne laisvos vietos garantija."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aynı önizlemeler kategoriler arasında tek bir dosyayı paylaşır. Bir kategoriyi temizlemek başka yerde kullanılan dosyaları etkilemez. Değiştirilmiş dosyalar korunur; eksik önizlemeler gerektiğinde yeniden oluşturulur. Ayrılan baytlar dosya sistemi ölçümüdür; o kadar alanın boşalacağı garanti edilmez."
           }
         }
       }
@@ -15229,6 +16237,12 @@
             "state" : "translated",
             "value" : "Išvalyti pasirinktas peržiūras?"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili önizlemeler temizlensin mi?"
+          }
         }
       }
     },
@@ -15317,6 +16331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ši kategorija šiuo metu naudojama. Bandykite dar kartą pasibaigus peržiūrai."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kategori kullanımda. Önizleme tamamlandıktan sonra yeniden deneyin."
           }
         }
       }
@@ -15407,6 +16427,12 @@
             "state" : "translated",
             "value" : "Podėlio aplankas nepasiekiamas. Kiti failai nepakeisti."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbellek klasörü kullanılamıyor. Diğer dosyalara dokunulmadı."
+          }
         }
       }
     },
@@ -15495,6 +16521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepavyksta nuskaityti privataus podėlio katalogo. Esami failai išsaugoti."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel önbellek kataloğu okunamıyor. Mevcut dosyalar korundu."
           }
         }
       }
@@ -15585,6 +16617,12 @@
             "state" : "translated",
             "value" : "Pasirinkite archyvą programoje „Failai“ arba išoriniame diske. „Feather“ nuskaito originalą jo vietoje, o išpakuoja ir pasirašo privačioje laikinoje šio įrenginio srityje. Pradinis failas niekada nekeičiamas."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’dan veya harici bir sürücüden bir arşiv seçin. Feather, asıl dosyayı yerinde okur; arşivi açma ve imzalama işlemleri bu aygıttaki özel geçici alanda yapılır. Kaynak hiçbir zaman değiştirilmez."
+          }
         }
       }
     },
@@ -15673,6 +16711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasirinkti arba importuoti pasirašymo tapatybę"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmzalama kimliği seç veya içe aktar"
           }
         }
       }
@@ -15763,6 +16807,12 @@
             "state" : "translated",
             "value" : "Tęsti bibliotekoje"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplıkta devam et"
+          }
         }
       }
     },
@@ -15851,6 +16901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importuoti nepavyko. Patikrinkite, ar galima pasiekti failus, ar kiekvienas PEM failas neviršija 256 KiB ir ar raktas atitinka patikimą „localhost“ sertifikatą. Ankstesnės tapatybės nepakeistos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarılamadı. Dosya erişimini, her PEM dosyasının en fazla 256 KiB olduğunu ve anahtarın güvenilen bir localhost sertifikasıyla eşleştiğini kontrol edin. Önceki kimlik değiştirilmedi."
           }
         }
       }
@@ -15941,6 +16997,12 @@
             "state" : "translated",
             "value" : "Importuoti „localhost“ TLS tapatybę"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "localhost TLS kimliğini içe aktar"
+          }
         }
       }
     },
@@ -16029,6 +17091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importuojama iš programos „Failai“"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’dan içe aktarılıyor"
           }
         }
       }
@@ -16119,6 +17187,12 @@
             "state" : "translated",
             "value" : "Įdiegti su esamu parašu"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut imzayla yükle"
+          }
         }
       }
     },
@@ -16207,6 +17281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bibliotekos elementas nepasiekiamas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık öğesi kullanılamıyor"
           }
         }
       }
@@ -16297,6 +17377,12 @@
             "state" : "translated",
             "value" : "Vietinis HTTPS"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel HTTPS"
+          }
         }
       }
     },
@@ -16385,6 +17471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vietinis HTTPS perduoda paketą sistemai „iOS“ per grįžtamojo ryšio sąsają. Diegiant per susietą įrenginį naudojamas jūsų įrenginiui patvirtintas susiejimo įrašas. Abiem atvejais programą tikrina „iOS“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel HTTPS, paketi geri döngü bağlantısı üzerinden iOS sistemine iletir. Eşlenmiş yükleme, kendi aygıtınız için yetkilendirilmiş bir eşleme kaydı kullanır. Her iki durumda da uygulamayı iOS doğrular."
           }
         }
       }
@@ -16475,6 +17567,12 @@
             "state" : "translated",
             "value" : "Vietinio HTTPS tapatybė"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel HTTPS kimliği"
+          }
         }
       }
     },
@@ -16563,6 +17661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dar nepatikrintas joks parašas. Įdiekite programą jos nekeisdami arba aiškiai pasirinkite ją iš naujo pasirašyti savo tapatybe. Galutinę patikrą atlieka „iOS“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz hiçbir imza doğrulanmadı. Uygulamayı değiştirmeden yükleyin veya kendi kimliğinizle yeniden imzalamayı açıkça seçin. Son doğrulamayı iOS yapar."
           }
         }
       }
@@ -16653,6 +17757,12 @@
             "state" : "translated",
             "value" : "Susietas įrenginys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşlenmiş aygıt"
+          }
         }
       }
     },
@@ -16741,6 +17851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Išsaugoti TLS tapatybę"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS kimliğini kaydet"
           }
         }
       }
@@ -16831,6 +17947,12 @@
             "state" : "translated",
             "value" : "Atskirai pasirinkite sertifikatų grandinę (pirmas turi būti galinis sertifikatas) ir ją atitinkantį PEM privatųjį raktą. Rinkitės tik savo valdomus failus. Originalai tik nuskaitomi ir niekada nekeičiami."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sertifika zincirini (önce uç sertifika) ve eşleşen PEM özel anahtarını ayrı ayrı seçin. Yalnızca sizin denetiminizdeki dosyaları seçin. Asıl dosyalar yalnızca okunur; hiçbir zaman değiştirilmez."
+          }
         }
       }
     },
@@ -16919,6 +18041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasirašyti iš programos „Failai“"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’dan imzala"
           }
         }
       }
@@ -17009,6 +18137,12 @@
             "state" : "translated",
             "value" : "Aptiktas parašas"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmza algılandı"
+          }
         }
       }
     },
@@ -17097,6 +18231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TLS tapatybė išsaugota privačiai."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS kimliği özel alana kaydedildi."
           }
         }
       }
@@ -17187,6 +18327,12 @@
             "state" : "translated",
             "value" : "Importą galite užbaigti neatverdami pasirašymo parinkčių. Importuotą programą rasite savo bibliotekoje."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarma, imzalama seçeneklerini açmadan tamamlanabilir. İçe aktarılan uygulamayı kitaplığınızda bulabilirsiniz."
+          }
         }
       }
     },
@@ -17275,6 +18421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepavyko atverti pasirinkto failo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen dosya açılamadı."
           }
         }
       }
@@ -17365,6 +18517,12 @@
             "state" : "translated",
             "value" : "Šis elementas nebepasiekiamas. Jokia kita programa nepasirinkta."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu öğe artık kullanılamıyor. Başka bir uygulama seçilmedi."
+          }
         }
       }
     },
@@ -17453,6 +18611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naudokite savo TLS tapatybę, kuri galioja „localhost“ ir kuria šis įrenginys jau pasitiki. Jos privati kopija programoje „Failai“ nematoma. „Feather“ niekada neatsisiunčia raktų ir nekeičia įrenginio pasitikėjimo nustatymų. Jei šios tapatybės neturite, naudokite leidžiamą diegimą per susietą įrenginį."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtın zaten güvendiği ve localhost için geçerli olan kendi TLS kimliğinizi kullanın. Özel kopyası Dosyalar’da görünmez. Feather hiçbir zaman anahtar indirmez veya aygıtın güven ayarlarını değiştirmez. Bu kimlik yoksa yetkili eşlenmiş yüklemeyi kullanın."
           }
         }
       }
@@ -40311,6 +41475,12 @@
             "state" : "translated",
             "value" : "Pasirinkti IPA, TIPA arba ZIP"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA, TIPA veya ZIP seç"
+          }
         }
       }
     },
@@ -40399,6 +41569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viešųjų šaltinių piktogramos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herkese açık kaynakların simgeleri"
           }
         }
       }
@@ -40489,6 +41665,12 @@
             "state" : "translated",
             "value" : "Bendra vaizdams skirtos vietos diske riba"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görüntüler için toplam disk sınırı"
+          }
         }
       }
     },
@@ -40577,6 +41759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Programoje „Failai“ bendrinamos tik iš naujo sukuriamos peržiūros. Tinkamos anonimiškai pasiekiamų viešųjų šaltinių piktogramos saugomos kaip išvalytos miniatiūros. Kiti tinklo vaizdai lieka privatūs. Kredencialai, paketai ir istorija čia niekada nevalomi."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar’da yalnızca yeniden oluşturulabilir önizlemeler paylaşılır. Uygun, herkese açık ve anonim erişilen kaynak simgeleri temiz küçük resimler olarak saklanır. Diğer ağ görüntüleri özel kalır. Kimlik bilgileri, paketler ve geçmiş buradan asla temizlenmez."
           }
         }
       }
