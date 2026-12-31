@@ -1,0 +1,25 @@
+{
+  "source": "7a86de7e229aad89856ffe8361891e64bb0ce527",
+  "mode": "portable-contract-only",
+  "checkout": "production source/model, no applied or extracted preview patches",
+  "prototype": false,
+  "sourceTree": "c5a80d84bc094f8fbb33834af176b9c67826f51f",
+  "physicalIOSVerified": false,
+  "usesRealCredentials": false,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": [
+    {
+      "case": "actual-launch-routes",
+      "exit": 0
+    },
+    {
+      "case": "retirement-contract",
+      "exit": 0
+    },
+    {
+      "case": "single-store-startup",
+      "exit": 0
+    }
+  ],
+  "utc": "2026-12-31T12:36:31.415626+00:00"
+}

@@ -10,3 +10,9 @@
 | 发布顺序 | 专用[Apple 原生对照](../Tests/SigningAppleConsent/README.zh-CN.md)先在已有标准 Mac job 上执行，必须有可核的同一次报告才编译产品。真实 macOS ad-hoc 控制只检验签名存在及原权益判定，不是 iOS 开发者证书或真机安装验收。 |
 
 不宣称支持任意资料或所有签名格式。同一配置能否用于实际安全签名，仍以 [P6 的引擎适用范围](../Tests/ReviewedProfilePackaging/README.zh-CN.md) 与平台检查为准。
+
+## 真实产品持久层、目录及运行边界
+
+- P4 的[5 项 Apple 隔离实验](build-evidence/e5654d2-apple-persistence-isolated.json)明确不代表 P4/P6 已含产品修复。P7 候选将相同原库启动和证书删除收据接入生产，包括冷启动后台授予、持久收件释放前的真实副本核验。详细见[产品持久层证据](P7/PRODUCT-PERSISTENCE.zh-CN.md)。真实收据、数据库行或文件代次不能证实时保留原件，不把“看不到”当作可删；受保护数据首次解锁前的真实 iOS 行为仍需物理验收。
+- 原生 Files 小 ZIP 已在 P4 模拟器通过；[P4 目录测试](build-evidence/e5654d2-directory-ui-boundary.json)没有证明第一次交付到 App。后续测试以自造父目录和该目录唯一标记确认当前位置，仍核同一具体目标、只读源/入库/重启和完整字节。
+- Linux 组件：[32/32 组](P7/linux-components-7a86de7.json)、[产品库启动/退休三组](P7/linux-product-storage-7a86de7.json)与[最终选择控制](P7/linux-consent-32fa59b.json)；后者是真实生产确认逻辑，但所用资料明确为非 Apple 平台对照。以上均不构成 iPhone 安装/锁屏或有效 Apple 开发者授权的验收。

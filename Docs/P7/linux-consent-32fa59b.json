@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "unsignedUniversal",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "unsignedUniversal",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": true
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "signedUniversal",
+      "host": "phone",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": false
+    },
+    {
+      "appIDsMatched": true,
+      "extension": "phone",
+      "host": "signedUniversal",
+      "negativeDecisionAdmitted": false,
+      "positiveDecisionAdmitted": false
+    }
+  ],
+  "fixtureProducer": "non-apple-controls",
+  "iOSInstallVerified": false,
+  "independentFixtureVerification": {
+    "appleVerifiedAllSignedSlices": false,
+    "platforms": [
+      "Linux: portable fixture/control objects only"
+    ]
+  },
+  "realAppleDeveloperAuthorizationVerified": false,
+  "rewroteAnyFixtureSignatureDuringReview": false,
+  "source": "32fa59b8365f6acdbf7f4705f59fe8033f5300b0",
+  "usedOwnerIdentity": false
+}
