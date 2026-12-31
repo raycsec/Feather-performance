@@ -219,65 +219,18 @@ extension SigningHandler {
 			$0.hasSuffix(".app") || $0.hasSuffix(".appex")
 		}
 		
-		for bundleURL in pluginBundles {
-			let infoPlistURL = bundleURL.appendingPathComponent("Info.plist")
-			
-			guard let infoDict = NSDictionary(contentsOf: infoPlistURL)?.mutableCopy() as? NSMutableDictionary else {
-				continue
-			}
-			
-			var didChange = false
-			
-			// CFBundleIdentifier
-			if let oldValue = infoDict["CFBundleIdentifier"] as? String {
-				let newValue = oldValue.replacingOccurrences(of: oldIdentifier, with: newIdentifier)
-				if oldValue != newValue {
-					infoDict["CFBundleIdentifier"] = newValue
-					didChange = true
-				}
-			}
-			
-			// WKCompanionAppBundleIdentifier
-			if let oldValue = infoDict["WKCompanionAppBundleIdentifier"] as? String {
-				let newValue = oldValue.replacingOccurrences(of: oldIdentifier, with: newIdentifier)
-				if oldValue != newValue {
-					infoDict["WKCompanionAppBundleIdentifier"] = newValue
-					didChange = true
-				}
-			}
-			if let extensionDict = (infoDict["NSExtension"] as? NSDictionary)?.mutableCopy() as? NSMutableDictionary {
-				// NSExtension → NSExtensionAttributes → WKAppBundleIdentifier
-				if
-					let attributes = extensionDict["NSExtensionAttributes"] as? NSMutableDictionary,
-					let oldValue = attributes["WKAppBundleIdentifier"] as? String
-				{
-					let newValue = oldValue.replacingOccurrences(of: oldIdentifier, with: newIdentifier)
-					if oldValue != newValue {
-						attributes["WKAppBundleIdentifier"] = newValue
-						didChange = true
-					}
-				}
-                
-				// NSExtension → NSExtensionFileProviderDocumentGroup
-				if
-					let oldValue = extensionDict["NSExtensionFileProviderDocumentGroup"] as? String
-				{
-					let newValue = oldValue.replacingOccurrences(of: oldIdentifier, with: newIdentifier)
-					if oldValue != newValue {
-						extensionDict["NSExtensionFileProviderDocumentGroup"] = newValue
-						didChange = true
-					}
-				}
-                
-				infoDict["NSExtension"] = extensionDict
-			}
-			
-			if didChange {
-				infoDict.write(to: infoPlistURL, atomically: true)
-			}
-		}
-	}
-	
+        for bundleURL in pluginBundles {
+            let url = bundleURL.appendingPathComponent("Info.plist")
+            guard let original = NSDictionary(contentsOf:url) as? [String:Any] else {
+                throw SigningFileHandlerError.infoPlistNotFound
+            }
+            if let updated = ReviewClaims.remapNestedPlist(original,from:oldIdentifier,to:newIdentifier) {
+                // This is the private staged tree that is reviewed and then passed to the real signer.
+                try NSDictionary(dictionary:updated).write(to:url)
+            }
+        }
+    }
+
 	private func _removePresetFiles(for app: URL) async throws {
 		var files = [
 			"_CodeSignature", // Fallbaccck for some reason the locate doesnt work

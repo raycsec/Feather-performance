@@ -20,13 +20,24 @@ openssl pkey -pubin -in "$tmp/pub.pem" -outform DER -out "$tmp/pub.der"
 openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/Selected.pem" -passout pass: -out "$tmp/local.p12"
 openssl pkcs12 -export -inkey "$tmp/Other.key" -in "$tmp/Other.pem" -passout pass: -out "$tmp/other.p12"
 python3 Tests/SigningReview/fixtures.py "$tmp"
-for f in live expired mismatch; do
+for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern; do
     openssl cms -sign -binary -nodetach -in "$tmp/$f.plist" -signer "$tmp/Other.pem" -inkey "$tmp/Other.key" -outform DER -out "$tmp/$f.mobileprovision"
 done
+# Independent production toolchain output, not an installed or downloaded package.
+printf 'int main(void){return 0;}\n' > "$tmp/own.c"
+if [[ "$(uname -s)" == Darwin ]]; then
+    xcrun --sdk iphoneos clang -target arm64-apple-ios16.0 -ffreestanding -fno-stack-protector -c "$tmp/own.c" -o "$tmp/own.o"
+    xcrun --sdk iphoneos clang -target arm64-apple-ios16.0 -nostdlib -Wl,-no_adhoc_codesign -Wl,-e,_main "$tmp/own.o" -o "$tmp/Linked"
+elif command -v clang >/dev/null && command -v ld64.lld >/dev/null; then
+    clang -target arm64-apple-ios16.0 -ffreestanding -fno-stack-protector -c "$tmp/own.c" -o "$tmp/own.o"
+    ld64.lld -arch arm64 -platform_version ios 16.0 16.0 -e _main -no_adhoc_codesign "$tmp/own.o" -o "$tmp/Linked"
+else
+    echo 'Linked arm64 specimen unavailable on this host. Darwin gate requires Xcode; header fixtures still run.'
+fi
 native=Zsign/src
 dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead_strip); fi
 "${CXX:-c++}" -std=c++17 -O1 -ffunction-sections -fdata-sections -I"$native" -I"$native/common" "${flags[@]}" \
     Tests/SigningReview/loaded_asset.cpp "$native/openssl.cpp" "$native"/common/{json,base64,fs,log,util}.cpp "${dead[@]}" "${link[@]}" -o "$tmp/asset"
 "$tmp/asset" "$tmp"
-swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
+swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,ProfileMatrix,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
 "$tmp/test" "$tmp"

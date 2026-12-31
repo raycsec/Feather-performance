@@ -20,7 +20,37 @@ def make_bundle(root,bid,claims):
     xml=plistlib.dumps(claims)
     sl=struct.pack(">II",0xfade7171,8+len(xml))+xml
     sb=struct.pack(">IIIII",0xfade0cc0,20+len(sl),1,5,20)+sl
-    mh=struct.pack("<IIIIIIII",0xfeedfacf,0,0,0,1,16,0,0)+struct.pack("<IIII",0x1d,16,48,len(sb))+sb
+    mh=struct.pack("<IIIIIIII",0xfeedfacf,0x0100000c,0,2,1,16,0,0)+struct.pack("<IIII",0x1d,16,48,len(sb))+sb
     (root/"Shape").write_bytes(mh)
 app=t/"Own.app";make_bundle(app,"org.fixture.main",{"keychain-access-groups":["PREFIX1234.my-own-keychain"],"aps-environment":"development"})
 make_bundle(app/"PlugIns"/"Widget.appex","org.alien.widget",{"com.apple.security.application-groups":["group.not-granted"],"test.unknown":"private-not-for-display"})
+
+# All specimens carry the same arbitrary display name. Only the actual grant may matter.
+for name,grant,prefixes in (
+    ("all","PREFIX1234.*",["PREFIX1234"]),
+    ("scoped","PREFIX1234.com.raysec.*",["OLDSEED000","PREFIX1234"]),
+    ("main-only","PREFIX1234.com.raysec.feather",["PREFIX1234"]),
+    ("scoped-other","PREFIX1234.com.example.*",["PREFIX1234"]),
+    ("bad-prefix","PREFIX1234.*",["TEAM123456"]),
+    ("bad-pattern","PREFIX1234.com.*.feather",["PREFIX1234"])):
+    ent=dict(g);ent["application-identifier"]=grant
+    obj=dict(p,Name="Fixture named Wildcard",ApplicationIdentifierPrefix=prefixes,Entitlements=ent)
+    (t/(name+".plist")).write_bytes(plistlib.dumps(obj))
+
+# Use a known bounded thin-header specimen on every host and an actual toolchain-linked,
+# never-run original program as an additional independent case whenever available.
+app=t/"Unsigned.app"; ext=app/"PlugIns"/"Live.appex"
+test_binary=struct.pack("<8I",0xfeedfacf,0x0100000c,0,2,1,72,0,0)+struct.pack("<II16sQQQQIIII",0x19,72,b"__TEXT",0x100000000,4096,0,104,5,5,0,0)
+for folder,name in ((app,"com.raysec.feather"),(ext,"com.raysec.feather.activity")):
+    folder.mkdir(parents=True)
+    (folder/"Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier":name,"CFBundleExecutable":"Own","CFBundleVersion":"1"}))
+    (folder/"Own").write_bytes(test_binary)
+
+# Metadata containers exercise classification, not execution or signature validation.
+index = struct.pack(">7I",0xcafebabe,1,0x0100000c,0,4096,len(test_binary),12)
+(t/"multi").write_bytes(index+b"\0"*(4096-len(index))+test_binary)
+(t/"broken-index").write_bytes(index+b"\0"*100)
+# A bounded signature container without classic XML is not established to be unsigned.
+der=struct.pack(">II",0xfade7172,10)+b"\x31\x00"
+sig=struct.pack(">IIIII",0xfade0cc0,20+len(der),1,7,20)+der
+(t/"no-xml").write_bytes(struct.pack("<12I",0xfeedfacf,0x0100000c,0,2,1,16,0,0,0x1d,16,48,len(sig))+sig)

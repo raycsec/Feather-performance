@@ -6,7 +6,7 @@ struct PublicLeaf: Sendable {
     let start, end: Date
 }
 
-enum ReviewVerdict: String, Sendable { case matches = "Matches inspected values", blocked = "Incompatible", unknown = "Needs verification" }
+enum ReviewVerdict: String, Sendable { case matches = "Matches inspected values", blocked = "Incompatible", unknown = "Needs verification", unsigned = "Unsigned input" }
 struct ReviewCheck: Sendable, Identifiable {
     let label: String
     let verdict: ReviewVerdict
@@ -72,7 +72,7 @@ struct ReviewInputs {
         let list = (grants ?? [:]).keys.sorted().map { key in ReviewCheck(key,.unknown,ReviewClaims.explanation(key),ReviewClaims.display(grants?[key], key:key)) }
         return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
                                grantID:grants?["application-identifier"] as? String,expiration:end,devices:devices,allDevices:all,
-                               checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && identity != nil && grants != nil)
+                               checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && grants != nil && start != nil && end != nil && identity.map { allowed?.contains($0.sha256) == true } == true)
     }
     func preliminary(savedFlag: Bool, storedExpired: Bool, now: Date = Date()) -> SignatureReview {
         var r = summary(now:now)
@@ -82,17 +82,30 @@ struct ReviewInputs {
         if storedExpired { r.checks.append(.init("Saved identity policy: dates",.blocked,"The stored identity record is expired. Reimport a current identity and profile.")) }
         return r
     }
-    func target(_ n: Int, id: String?, requested: [String:Any]?) -> ReviewTarget {
+    func target(_ n: Int, id: String?, evidence: ReviewTargets.Evidence) -> ReviewTarget {
         var checks = [ReviewCheck]()
         let v = ReviewClaims.bundleID(id, grant:grants?["application-identifier"] as? String, prefixes:profile?["ApplicationIdentifierPrefix"] as? [String])
-        checks.append(.init("Target App ID",v,v == .blocked ? "Use an App ID and profile covering this specific bundle." : "Compared against the selected profile, not another target."))
-        if let requested {
+        let invalidBundle = !ReviewClaims.validIdentifier(id)
+        let invalidInput = "The required bundle identifier, Info.plist or executable is missing or invalid. Restore the original files."
+        let note = invalidBundle ? invalidInput : v == .unknown
+            ? "The profile's App ID or prefix cannot be verified. Choose a complete compatible profile."
+            : v == .blocked ? "Use an App ID and profile covering this specific bundle." : "Compared against the selected profile, not another target."
+        // Absence of the OLD signature is fine. Inability to establish NEW authorization is not.
+        checks.append(.init("Target App ID", v == .matches ? .matches : .blocked, note))
+        switch evidence {
+        case let .xml(requested):
             for k in requested.keys.sorted() {
                 let v = ReviewClaims.compare(k, request:requested[k], grants:grants)
                 checks.append(.init(k,v,v == .blocked ? "Enable this capability for the target and regenerate its profile." : ReviewClaims.explanation(k),
                                     ReviewClaims.display(requested[k],key:k)))
             }
-        } else { checks.append(.init("Original entitlements",.unknown,"Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification.")) }
+        case .unsigned:
+            checks.append(.init("Original entitlements",.unsigned,"No original signature was found. Signing still requires a valid matching profile and certificate."))
+        case .invalid:
+            checks.append(.init("Original entitlements",.blocked,invalidInput))
+        case .notInspectable:
+            checks.append(.init("Original entitlements",.unknown,"Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification."))
+        }
         return .init(id:n,bundleID:id,main:n==0,checks:checks)
     }
 }
@@ -133,10 +146,64 @@ enum ReviewClaims {
         guard allowStar, expected == "*" || expected.hasSuffix(".*"), expected.filter({ $0 == "*" }).count == 1 else { return .unknown }
         return candidate.hasPrefix(expected.dropLast()) ? .matches : .blocked
     }
+    /// Bundle IDs are data, not glob expressions or regular expressions. Never fold case,
+    /// accept a trailing newline, or substitute the Team ID for a legacy App ID prefix.
+    static func validIdentifier(_ value: String?) -> Bool {
+        guard let s = value, !s.isEmpty, s.utf8.count <= 255 else { return false }
+        var needComponent = true
+        for c in s.utf8 {
+            if c == 46 { guard !needComponent else { return false }; needComponent = true; continue }
+            guard (65...90).contains(c) || (97...122).contains(c) || (48...57).contains(c) || c == 45 else { return false }
+            needComponent = false
+        }
+        return !needComponent
+    }
+    /// Rewrite only a concrete app identity and its dot-delimited descendants.
+    /// Profiles, keychain groups and app group containers are never retargeted here.
+    static func mappedBundleID(_ identifier: String, from original: String, to replacement: String) -> String {
+        guard validIdentifier(identifier), validIdentifier(original), validIdentifier(replacement),
+              original != replacement else { return identifier }
+        if identifier == original { return replacement }
+        guard identifier.utf8.starts(with:(original + ".").utf8) else { return identifier }
+        return replacement + identifier.dropFirst(original.count)
+    }
+
+    static func remapNestedPlist(_ originalPlist:[String:Any], from original:String, to replacement:String) -> [String:Any]? {
+        var plist = originalPlist, changed = false
+        for key in ["CFBundleIdentifier","WKCompanionAppBundleIdentifier"] {
+            if let id = plist[key] as? String {
+                let mapped = mappedBundleID(id,from:original,to:replacement)
+                if mapped != id { plist[key] = mapped; changed = true }
+            }
+        }
+        if var ext = plist["NSExtension"] as? [String:Any],
+           var attrs = ext["NSExtensionAttributes"] as? [String:Any], let id = attrs["WKAppBundleIdentifier"] as? String {
+            let mapped = mappedBundleID(id,from:original,to:replacement)
+            if mapped != id {
+                attrs["WKAppBundleIdentifier"] = mapped; ext["NSExtensionAttributes"] = attrs
+                plist["NSExtension"] = ext; changed = true
+            }
+        }
+        return changed ? plist : nil
+    }
     static func bundleID(_ id: String?, grant: String?, prefixes: [String]?) -> ReviewVerdict {
-        guard let id, !id.isEmpty, id.utf8.count <= 255, id.range(of: "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*$", options: .regularExpression) != nil, let grant, let dot = grant.firstIndex(of:".") else { return .unknown }
-        let prefix = String(grant[..<dot]); guard !prefix.isEmpty, prefixes?.contains(prefix) != false else { return .unknown }
-        return pattern(String(grant[grant.index(after:dot)...]),id,allowStar:true)
+        guard let id, validIdentifier(id), let grant, grant.utf8.count <= 512,
+              let dot = grant.firstIndex(of:"."), let prefixes, !prefixes.isEmpty else { return .unknown }
+        let prefix = String(grant[..<dot])
+        guard !prefix.isEmpty, prefix.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) }),
+              prefixes.contains(prefix) else { return .unknown }
+        let rule = String(grant[grant.index(after:dot)...])
+        if rule == "*" { return .matches }
+        if rule.hasSuffix("*") {
+            // Apple App ID matching: the single final star consumes at least one
+            // character; all preceding characters must match literally.
+            let literal = rule.dropLast()
+            let base = literal.last == "." ? String(literal.dropLast()) : String(literal)
+            guard validIdentifier(base) else { return .unknown }
+            return id.utf8.count > literal.utf8.count && id.utf8.starts(with:literal.utf8) ? .matches : .blocked
+        }
+        guard validIdentifier(rule) else { return .unknown }
+        return rule == id ? .matches : .blocked
     }
     static func compare(_ key: String, request: Any?, grants: [String:Any]?) -> ReviewVerdict {
         guard descriptions[key] != nil, let grants else { return .unknown }

@@ -28,6 +28,9 @@ simulated["ProvisionedDevices"]=["x","x","y"]
 precondition(simulatedSummary().kind=="Ad Hoc distribution (declared)" && simulatedSummary().devices==2)
 simulated.removeValue(forKey:"Entitlements")
 precondition(!simulatedSummary().permitsConfirmation)
+precondition(!ReviewInputs(profile:a.profile,identity:a.identity,allowed:nil).summary().permitsConfirmation)
+var noDates=a.profile!;noDates.removeValue(forKey:"ExpirationDate")
+precondition(!ReviewInputs(profile:noDates,identity:a.identity,allowed:a.allowed).summary().permitsConfirmation)
 let short=Data([1,2,3]), bad=t.appendingPathComponent("bad");try short.write(to:bad)
 precondition(PublicSigningInputs.profilePayload(bad)==nil && PublicSigningInputs.profilePayload(t.appendingPathComponent("live.plist"))==nil)
 let cms=t.appendingPathComponent("live.mobileprovision"); try (Data(contentsOf:cms)+short).write(to:bad)
@@ -46,7 +49,7 @@ precondition(ReviewClaims.pattern("P*X","PREFIX",allowStar:true) == .unknown)
 precondition(ReviewClaims.compare("keychain-access-groups",request:["PREFIX1234ok"],grants:a.grants) == .blocked)
 try short.write(to:root.appendingPathComponent("Shape"))
 let unsupported=try ReviewTargets.review(app:root,inputs:a,cancelled:{false})
-precondition(unsupported.targets[0].checks.contains {$0.label=="Original entitlements" && $0.verdict == .unknown})
+precondition(unsupported.targets[0].checks.contains {$0.label=="Original entitlements" && $0.verdict == .blocked})
 print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong profile, independent extension claims, wildcard/unknown/private and malformed inputs")
 
 @MainActor func testConsent(_ good:SignatureReview,_ bad:SignatureReview) async {
@@ -67,6 +70,7 @@ print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong prof
     let denied=await gate.ask(good,cancelled:{false}) { _ in preconditionFailure("orphan review") }
     precondition(!denied)
 }
+try await runProfileMatrix(t, consent:testConsent)
 await testConsent(summary, report)
 print("PASS: only explicit confirmation of an eligible report proceeds; incompatible, declined, cancelled and abandoned work does not.")
 try await concurrentReviewFixture(t, summary)

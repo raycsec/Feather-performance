@@ -55,13 +55,14 @@ struct SignatureReviewSections: View {
         ForEach(report.targets) { target in
             Section {
                 field("Bundle identifier",target.bundleID)
+                field("Authorized App ID",report.grantID)
                 ForEach(target.checks,content:row)
             } header: { Label(ReviewWords.t(target.main ? "Main app" : "Nested app or extension"),systemImage:target.main ? "app" : "puzzlepiece.extension") }
         }
     }
     private func row(_ c:ReviewCheck) -> some View {
         VStack(alignment:.leading,spacing:3) {
-            Label(ReviewWords.t(c.verdict.rawValue),systemImage: c.verdict == .blocked ? "xmark.octagon" : c.verdict == .matches ? "checkmark.circle" : "questionmark.circle")
+            Label(ReviewWords.t(c.verdict.rawValue),systemImage: c.verdict == .blocked ? "xmark.octagon" : c.verdict == .matches ? "checkmark.circle" : c.verdict == .unsigned ? "doc" : "questionmark.circle")
                 .font(.subheadline.weight(.semibold))
             Text(ReviewWords.t(c.label))
             if let description=ReviewClaims.descriptions[c.label],description != c.note { Text(ReviewWords.t(description)).font(.footnote) }
