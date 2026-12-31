@@ -40,6 +40,10 @@ final class JobLiveActivity {
 			.receive(on: DispatchQueue.main)
 			.sink { [weak self] _ in self?.deniedID = nil; self?.hasReadFailed = false; self?.schedule() }
 			.store(in: &observers)
+        NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.hasReadFailed=false;self?.schedule() }
+            .store(in:&observers)
 	}
 
 	private func schedule() {

@@ -94,18 +94,8 @@ final class DownloadManager: NSObject, ObservableObject {
         systemSession = URLSession(configuration:config,delegate:self,delegateQueue:q)
         systemSession.getAllTasks { tasks in
             DispatchQueue.main.async {
-                var matched: [UUID:Int] = [:], ambiguous=Set<UUID>()
-                for case let task as URLSessionDownloadTask in tasks {
-                    guard let download=self.reconnect(task), task.state == .running,
-                          let token=Self.token(task), download.jobID == token.identity.jobID,
-                          JobCenter.shared.priorSystemTransferIDs.contains(token.identity.jobID)
-                    else { continue }
-                    let id=token.identity.jobID
-                    if matched[id] != nil { ambiguous.insert(id) }
-                    matched[id] = token.generation
-                }
-                for id in ambiguous { matched.removeValue(forKey:id) }
-                self.activityTransferInventory = matched
+                for case let task as URLSessionDownloadTask in tasks { _ = self.reconnect(task) }
+                self.noteActivityInventory(tasks)
             }
         }
         cancellationObserver = JobCenter.shared.$jobs.sink { [weak self] rows in
@@ -122,6 +112,31 @@ final class DownloadManager: NSObject, ObservableObject {
             })
         }
         DispatchQueue.main.async { self.recoverForeground() }
+    }
+    /// Passive, non-authorizing evidence from an inventory the app already
+    /// requested. Never call resume/reconnect for the sake of the Activity.
+    private func noteActivityInventory(_ tasks: [URLSessionTask]) {
+        let center=JobCenter.shared
+        guard !center.persistenceUnavailable else {
+            if activityTransferInventory != nil {activityTransferInventory=nil}
+            return
+        }
+        var matched:[UUID:Int]=[:],ambiguous=Set<UUID>()
+        let connected=Dictionary(grouping:downloads.compactMap { dl -> (Int,UUID)? in
+            guard let task=dl.task else{return nil}
+            return (task.taskIdentifier,dl.jobID)
+        },by:{ $0.0 })
+        for case let task as URLSessionDownloadTask in tasks {
+            guard task.state == .running, let token=Self.token(task),
+                  center.priorSystemTransferIDs.contains(token.identity.jobID),
+                  let rows=connected[task.taskIdentifier],rows.count==1,rows[0].1==token.identity.jobID
+            else {continue}
+            let id=token.identity.jobID
+            if matched[id] != nil { ambiguous.insert(id) }
+            matched[id]=token.generation
+        }
+        for id in ambiguous { matched.removeValue(forKey:id) }
+        if activityTransferInventory != matched {activityTransferInventory=matched}
     }
     private func reconnect(_ task: URLSessionDownloadTask) -> Download? {
         guard let token=Self.token(task) else{return nil}
@@ -210,6 +225,7 @@ final class DownloadManager: NSObject, ObservableObject {
                     let ids=Set(tasks.compactMap{Self.token($0)?.identity.jobID})
                     DispatchQueue.main.async {
                         guard UIApplication.shared.applicationState == .active,UIApplication.shared.isProtectedDataAvailable else{return}
+                        self.noteActivityInventory(tasks) // reuse existing query after protected journal becomes readable.
                         for row in JobCenter.shared.jobs where !ids.contains(row.id) && !readyIDs.contains(row.id) &&
                             !self.processing.contains(row.id) && !self.fresh.values.contains(where:{$0.identity.jobID==row.id}) {
                             JobCenter.shared.noteDetachedRetry(row.id)
