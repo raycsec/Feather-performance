@@ -1,0 +1,46 @@
+{
+  "product_sha": "e5654d2b1e1e546bccd9120a3f69048118041e32",
+  "mode": "real-macos-coredata",
+  "product_not_patched": true,
+  "prototype_manifest": {
+    "original_base": "0d507df0d882983e5606eee0719223ebeb002ed7",
+    "patches": [
+      {
+        "file": "startup.patch",
+        "source_commit": "19eb339c5d25931418ed0867d15a9c3fd72e85ab",
+        "sha256": "18ed93d75d9bb155bee119ceec124243aa1ba79fb1715c1d3b44929b82d6642c"
+      },
+      {
+        "file": "retirement.patch",
+        "source_commit": "c503d63f0455380569e66ace1828a46a0adb4ff4",
+        "sha256": "5819a5c576a1817cc65ee125ed692772bbe3e22b0c0447f960a89e1d4799a0b6"
+      }
+    ],
+    "prototypes_only": true
+  },
+  "platform": "macOS-26.7.3-x86_64-i386-64bit-Mach-O",
+  "results": [
+    {
+      "case": "preset-startup",
+      "exit": 0
+    },
+    {
+      "case": "retirement-contract",
+      "exit": 0
+    },
+    {
+      "case": "startup",
+      "exit": 0
+    },
+    {
+      "case": "retirement-apple",
+      "exit": 0
+    },
+    {
+      "case": "combined-old-store-migration-outbox-restart",
+      "exit": 0
+    }
+  ],
+  "physical_ios": "not tested",
+  "contains_real_credentials": false
+}
