@@ -1,0 +1,92 @@
+#define _GNU_SOURCE
+#include "FeatherExternalAppTree.h"
+#include <assert.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+static char base[1024],grant[2048],app[2048],stage[2048],file[2048],nested[2048],other[2048],out[2048];
+static void path(char *p,size_t n,const char *a,const char *b){int k=snprintf(p,n,"%s/%s",a,b);assert(k>0&&(size_t)k<n);}
+static void dir(const char *p){assert(!mkdir(p,0700));}
+static void create(const char *p,const char *text,mode_t mode){
+    int fd=open(p,O_CREAT|O_EXCL|O_RDWR,0600);assert(fd>=0);
+    assert(write(fd,text,strlen(text))==(ssize_t)strlen(text));assert(!fchmod(fd,mode));assert(!close(fd));
+}
+static FEAppTree *select_tree(void){FEAppTree *t=NULL;assert(!fe_app_tree_select(grant,&t,NULL,NULL));assert(t);return t;}
+static uint64_t find(FEAppTree *t,const char *p){uint64_t i=UINT64_MAX;assert(!fe_app_tree_find(t,p,&i));return i;}
+static int always_cancel(void *p){(void)p;return 1;}
+typedef struct {int64_t previous,total;unsigned calls;int cancel;} Progress;
+static void progress(void *ctx,int64_t done,int64_t total){Progress *p=ctx;assert(done>=p->previous&&done<=total);p->previous=done;p->total=total;p->calls++;}
+static int cancel_when_started(void *ctx){return ((Progress*)ctx)->calls!=0;}
+static void expect_bad(void){FEAppTree *t=NULL;assert(fe_app_tree_select(grant,&t,NULL,NULL)!=0);assert(!t);}
+static void assert_data(const char *p,const char *want){char b[64]={0};int fd=open(p,O_RDONLY);assert(fd>=0);assert(read(fd,b,sizeof(b)-1)==(ssize_t)strlen(want));assert(!strcmp(b,want));close(fd);}
+int main(void){
+    strcpy(base,"/tmp/feather-external-tree.XXXXXX");assert(mkdtemp(base));
+    path(grant,sizeof(grant),base,"grant");dir(grant);
+    path(app,sizeof(app),grant,"Fixture.app");dir(app);
+    path(stage,sizeof(stage),base,"stage");dir(stage);
+    path(file,sizeof(file),app,"original");create(file,"fixture",0444);
+    path(nested,sizeof(nested),app,"PlugIns");dir(nested);
+    path(other,sizeof(other),nested,"example.appex");dir(other);
+    path(out,sizeof(out),other,"Info.plist");create(out,"fixture metadata",0600);
+    FEAppTree *t=select_tree(),*t2=NULL;
+    assert(fe_app_tree_count(t)==5&&fe_app_tree_bytes(t)==23);
+    assert(!strcmp(fe_app_tree_name(t),"Fixture.app"));assert(!strcmp(fe_app_tree_path(t,0),""));
+    assert(S_ISDIR(fe_app_tree_mode(t,0)));assert(S_ISREG(fe_app_tree_mode(t,find(t,"original"))));
+    assert(!fe_app_tree_open(app,&t2,NULL,NULL)&&fe_app_tree_same(t,t2));fe_app_tree_close(t2);
+    FEAppTreeIdentity id;assert(!fe_app_tree_identity(t,find(t,"original"),&id)&&id.size==7);
+    int fd=-1;assert(!fe_app_tree_open_entry(t,0,&fd));assert(!fe_app_tree_check_entry(t,0,fd));close(fd);
+    assert(!fe_app_tree_open_file(t,find(t,"original"),&fd));assert(!fe_app_tree_check_file(t,find(t,"original"),fd));close(fd);
+    FEAppTreeStageStats stats={0};Progress pr={0};
+    int rc=fe_app_tree_stage(t,stage,"Fixture.app",0,NULL,progress,&pr,&stats);
+    if(rc){assert(rc==ENOSPC);assert(stats.copied_bytes==0);assert(access("/nonexistent",F_OK));}
+    else {assert(stats.clone_bytes==23&&stats.copied_bytes==0&&pr.previous==23);char p[2048],f[2048],d[2048],n[2048];path(p,sizeof(p),stage,"Fixture.app");path(f,sizeof(f),p,"original");assert(!unlink(f));path(d,sizeof(d),p,"PlugIns");path(n,sizeof(n),d,"example.appex");path(f,sizeof(f),n,"Info.plist");assert(!unlink(f)&&!rmdir(n)&&!rmdir(d)&&!rmdir(p));}
+    pr=(Progress){0};assert(!fe_app_tree_stage(t,stage,"Fixture.app",23,NULL,progress,&pr,&stats));
+    assert(stats.clone_bytes+stats.copied_bytes==23&&pr.previous==23);
+    printf("small staging: cloned=%llu copied=%llu same-volume=%d\n",(unsigned long long)stats.clone_bytes,(unsigned long long)stats.copied_bytes,stats.same_volume);
+    char p[2048],f[2048],d[2048],n[2048];path(p,sizeof(p),stage,"Fixture.app");path(f,sizeof(f),p,"original");
+    fd=open(f,O_WRONLY|O_TRUNC);assert(fd>=0);assert(write(fd,"new",3)==3);close(fd);assert_data(file,"fixture");
+    assert_data(f,"new");assert(!unlink(f));path(d,sizeof(d),p,"PlugIns");path(n,sizeof(n),d,"example.appex");path(f,sizeof(f),n,"Info.plist");assert(!unlink(f)&&!rmdir(n)&&!rmdir(d)&&!rmdir(p));
+    pr=(Progress){0};assert(fe_app_tree_stage(t,stage,"Fixture.app",23,cancel_when_started,progress,&pr,&stats)==ECANCELED);
+    assert(access(p,F_OK)!=0);
+    // Explicitly reject private parent nested in source, including empty dirs.
+    path(p,sizeof(p),app,"Empty");dir(p);assert(fe_app_tree_validate(t,NULL,NULL)!=0);fe_app_tree_close(t);t=select_tree();
+    assert(fe_app_tree_stage(t,p,"Output.app",100,NULL,NULL,NULL,&stats)==EPERM);assert(!rmdir(p));fe_app_tree_close(t);
+    // Generation detects mutation and symlinks/hard links/ambiguous aliases.
+    t=select_tree();assert(!chmod(file,0600));assert(fe_app_tree_validate(t,NULL,NULL)!=0);fe_app_tree_close(t);
+    path(p,sizeof(p),app,"link");assert(!symlink("original",p));expect_bad();assert(!unlink(p));
+    assert(!link(file,p));expect_bad();assert(!unlink(p));
+    path(p,sizeof(p),app,"ORIGINAL");create(p,"duplicate",0600);expect_bad();assert(!unlink(p));
+    path(p,sizeof(p),app,"unsupported");assert(!mkfifo(p,0600));expect_bad();assert(!unlink(p));
+    path(p,sizeof(p),grant,"Other.app");dir(p);expect_bad();assert(!rmdir(p));
+    assert(!symlink(app,p));expect_bad();assert(!unlink(p));
+    assert(fe_app_tree_select(grant,&t,always_cancel,NULL)==ECANCELED&&!t);
+    // Sparse logical boundaries do not allocate the declared size. A clone
+    // can be proven by the successful clone operation and isolated writes,
+    // not by file sizes. No full-copy fallback permitted for these fixtures.
+    path(p,sizeof(p),app,"Sparse");fd=open(p,O_CREAT|O_RDWR|O_EXCL,0600);assert(fd>=0);
+    for(unsigned gib=20;gib<=30;gib+=10){
+        off_t len=(off_t)gib*1024*1024*1024;assert(!ftruncate(fd,len));
+        assert(pwrite(fd,"Q",1,len-1)==1);t=select_tree();
+        assert(fe_app_tree_bytes(t)==(uint64_t)len+23);
+        uint64_t i=find(t,"Sparse");int readfd=-1;assert(!fe_app_tree_open_file(t,i,&readfd));char c=0;assert(pread(readfd,&c,1,len-1)==1&&c=='Q');assert(!fe_app_tree_check_file(t,i,readfd));close(readfd);
+        struct stat before;assert(!fstat(fd,&before)&&before.st_blocks<1024*1024);
+        pr=(Progress){0};rc=fe_app_tree_stage(t,stage,"Fixture.app",0,NULL,progress,&pr,&stats);
+        printf("%u GiB boundary: logical=%llu clone=%llu copied=%llu rc=%d\n",gib,(unsigned long long)stats.logical_bytes,(unsigned long long)stats.clone_bytes,(unsigned long long)stats.copied_bytes,rc);
+        path(f,sizeof(f),stage,"Fixture.app");
+        if(rc){assert(rc==ENOSPC&&stats.copied_bytes==0&&access(f,F_OK)!=0);}
+        else {
+            assert(stats.clone_bytes==(uint64_t)len+23&&stats.copied_bytes==0);
+            char member[2048];path(member,sizeof(member),f,"Sparse");int dest=open(member,O_RDWR);assert(dest>=0);assert(pwrite(dest,"X",1,len-1)==1);close(dest);
+            assert(pread(fd,&c,1,len-1)==1&&c=='Q');assert(!unlink(member));
+            path(member,sizeof(member),f,"original");assert(!unlink(member));path(d,sizeof(d),f,"PlugIns");path(n,sizeof(n),d,"example.appex");path(member,sizeof(member),n,"Info.plist");assert(!unlink(member)&&!rmdir(n)&&!rmdir(d)&&!rmdir(f));
+        }
+        fe_app_tree_close(t);assert(!fstat(fd,&before)&&before.st_blocks<1024*1024);
+    }
+    close(fd);assert(!unlink(p));assert(!unlink(file));assert(!unlink(out)&&!rmdir(other)&&!rmdir(nested)&&!rmdir(app)&&!rmdir(grant)&&!rmdir(stage)&&!rmdir(base));
+    puts("external app tree tests passed");return 0;
+}
