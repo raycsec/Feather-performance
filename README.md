@@ -1,4 +1,4 @@
-# Feather — performance fork
+# Feather Performance
 
 P9 fork version: **2.11.0** (Release marketing/build, host and Live Activity widget). This is this fork’s version, not an upstream release. See the same-commit test and prerelease records for availability.
 
@@ -7,6 +7,8 @@ P9 fork version: **2.11.0** (Release marketing/build, host and Live Activity wid
 [简体中文](README.zh-CN.md) · [Test builds](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [Verification records](Docs/build-evidence/)
 
 Feather manages iOS apps you own or are authorized to sign. This fork adds a shared file store for large packages, Files import and export, and job progress that distinguishes measured work from a system handoff. The main app identifier is `com.raysec.feather`; its Live Activity extension is `com.raysec.feather.activity`. These are **not** the official [upstream Feather releases](https://github.com/claration/Feather/releases).
+
+**Maintenance.** [raycsec/Feather-performance](https://github.com/raycsec/Feather-performance/tree/work/performance-background) independently maintains its versions, fixes and prereleases. Upstream Feather is credited as the origin; it does not maintain this variant. GitHub currently retains the fork connection. Its public issue tracker is not enabled; do not file variant-specific defects against upstream.
 
 ## Get the unsigned test IPA
 

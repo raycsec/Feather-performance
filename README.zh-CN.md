@@ -1,4 +1,4 @@
-# Feather 性能分支
+# Feather Performance
 
 P9 分支版本：**2.11.0**（主 App 与实时活动扩展的 Release 显示版本、构建号一致）。这是本派生项目的版本，不是原项目官方发行；下载及验收状态以对应提交的测试预发布记录为准。
 
@@ -7,6 +7,8 @@ P9 分支版本：**2.11.0**（主 App 与实时活动扩展的 Release 显示�
 [English](README.md) · [下载测试构建](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [各版本验收记录](Docs/build-evidence/)
 
 Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点优化大包入库、不同版本共享存储和 Files 导入导出；任务状态会区分“正在处理”“已交给系统”和“已完成”。主程序标识是 `com.raysec.feather`，实时活动扩展是 `com.raysec.feather.activity`。本分支与[上游正式版](https://github.com/claration/Feather/releases)不是同一份安装包。
+
+**维护关系：**本项目由 [raycsec/Feather-performance](https://github.com/raycsec/Feather-performance/tree/work/performance-background) 独立维护版本、缺陷和预发布包。上游 Feather 作为原项目注明，并非此版本的维护方。GitHub 当前仍保留 fork 关联；本仓公开 Issues 尚未启用，请不要把此版本特有的问题提交给上游。
 
 ## 哪里下载未签名 IPA？
 
