@@ -25,7 +25,7 @@ enum FeatherArchiveIO {
 			lock.unlock()
 		}
 
-		// The transfer serializes callbacks, even with two reader threads. Cancellation can come
+		// The transfer serializes callbacks, across reader threads. Cancellation can come
 		// from a different one. Do not enqueue a main-queue update for every chunk.
 		func tick(_ done: UInt64, _ total: UInt64) -> Int32 {
 			lock.lock()
@@ -125,11 +125,12 @@ enum FeatherArchiveIO {
 		isCancelled: @escaping CancellationCheck = { false }
 	) async throws {
 		try await run(source, progress: progress, isCancelled: isCancelled) { readable, transfer in
-			let budget = FeatherMemoryBudget.current()
+			let budget = FeatherMemoryBudget.current(.stagingExtraction)
 			return readable.withUnsafeFileSystemRepresentation { input in
 				staging.withUnsafeFileSystemRepresentation { output in
-					FARExtractIPAWithBudget(input, output, 0, 64 * 1024 * 1024,
-											budget.workers, budget.chunkBytes, nil, callback, Unmanaged.passUnretained(transfer).toOpaque())
+					FARExtractAdaptive(input, output, 0, 64 * 1024 * 1024,
+											budget.workers, budget.chunkBytes, { FeatherMemoryBudget.current(.stagingExtraction).workers },
+											nil, callback, Unmanaged.passUnretained(transfer).toOpaque())
 				}
 			}
 		}

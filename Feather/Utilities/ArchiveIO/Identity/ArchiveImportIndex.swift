@@ -147,11 +147,11 @@ final class ArchivePinnedSource: @unchecked Sendable {
 			try await Task.detached(priority: .userInitiated) { [self] in
 				try borrow { file in
 					let observer = IdentityObserver(progress:progress,cancelled:{stop.isStopped})
-					let budget = FeatherMemoryBudget.current()
+					let budget = FeatherMemoryBudget.current(.stagingExtraction)
 					let r = withExtendedLifetime(observer) {
 						staging.withUnsafeFileSystemRepresentation { dst in
-							FARExtractPinnedIPA(FAIDescriptor(file),dst,64 * 1024 * 1024,budget.workers,budget.chunkBytes,
-											   identityTick,Unmanaged.passUnretained(observer).toOpaque())
+							FARExtractPinnedAdaptive(FAIDescriptor(file),dst,64 * 1024 * 1024,budget.workers,budget.chunkBytes,
+								{ FeatherMemoryBudget.current(.stagingExtraction).workers }, nil, identityTick,Unmanaged.passUnretained(observer).toOpaque())
 						}
 					}
 					try FeatherArchiveIO.check(r)

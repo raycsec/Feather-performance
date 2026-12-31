@@ -12,5 +12,13 @@ int main(void) {
     FMBLimits high=FMBSelect(threshold,6,0), huge=FMBSelect(UINT64_MAX,256,0);
     assert(high.workers==2 && high.chunkBytes==256u*1024u);
     assert(huge.workers==2 && huge.chunkBytes==high.chunkBytes);
+    assert(FMBIndependentCodecLimits(0,128,0).workers==1);
+    assert(FMBIndependentCodecLimits(UINT64_MAX,128,1).workers==1);
+    assert(FMBIndependentCodecLimits((1024u<<20)-1,6,0).workers==2);
+    assert(FMBIndependentCodecLimits(1024u<<20,6,0).workers==4);
+    assert(FMBIndependentCodecLimits(UINT64_MAX,5,0).workers==2);
+    assert(FMBIndependentCodecLimits((UINT64_C(2048)<<20)-1,8,0).workers==4);
+    assert(FMBIndependentCodecLimits(UINT64_C(2048)<<20,8,0).workers==6);
+    assert(FMBIndependentCodecLimits(UINT64_MAX,256,0).workers==FAR_MAX_WORKERS);
     puts("PASS: unknown/low/threshold/pressure/single-core/headroom cap");
 }

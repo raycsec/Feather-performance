@@ -39,9 +39,10 @@ FARResult FARProbeDocument(int fd,FARInfoProbe parse,void *context,FARProgress s
 FARResult FARExtractIPA(const char *source, const char *workspace, uint64_t maxBytes,
                         uint64_t reserveBytes, FARProgress progress, void *context);
 
-typedef struct { unsigned workerCount; uint64_t workerBytes[2]; } FARExtractionStats;
-/* maxWorkers=1 forces serial operation; otherwise cap at two concurrent
-   readers process-wide. No individual DEFLATE stream is split. */
+typedef struct { unsigned workerCount; uint64_t workerBytes[FAR_MAX_WORKERS]; } FARExtractionStats;
+/* 0 retains the legacy two-slot ceiling. Explicit widths are clamped to
+   FAR_MAX_WORKERS; capacity is shared with other staging readers/writers.
+   No individual DEFLATE stream is split. */
 FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
                                    uint64_t reserveBytes, unsigned maxWorkers, FARExtractionStats *stats,
                                    FARProgress progress, void *context);
@@ -53,6 +54,24 @@ FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uin
                                   FARExtractionStats *stats, FARProgress progress, void *context);
 FARResult FARExtractPinnedIPA(int fd, const char *workspace, uint64_t reserve, unsigned workers,
                               unsigned chunkBytes, FARProgress cb, void *context);
+/* Optional live ceiling, re-sampled while queued and periodically on active
+   work. Extra lanes retire between member ranges; they never abandon streams.
+   No increase after admission. NULL uses only the caller's initial budget. */
+typedef unsigned (*FARWorkerCeiling)(void);
+/* The snapshot writer lives in a separate translation unit. Its wrapper
+   acquires capacity here before starting codec work, releases after join.
+   An explicit opaque lease owns exactly one grant. Nonzero POSIX error on
+   cancellation/allocation failure; never publishes output itself. */
+typedef struct FARLease FARCodecLease;
+int FARAcquireCodecBudget(unsigned wanted,unsigned capacity,FARWorkerCeiling live,FARProgress stop,
+                          void *ctx,FARCodecLease **out,unsigned *granted);
+void FARReleaseCodecBudget(FARCodecLease *lease);
+FARResult FARExtractPinnedAdaptive(int fd, const char *workspace, uint64_t reserve, unsigned workers,
+                                  unsigned chunkBytes, FARWorkerCeiling ceiling, FARExtractionStats *stats,
+                                  FARProgress cb, void *context);
+FARResult FARExtractAdaptive(const char *source, const char *workspace, uint64_t maxBytes, uint64_t reserve,
+                             unsigned workers, unsigned chunkBytes, FARWorkerCeiling ceiling,
+                             FARExtractionStats *stats, FARProgress cb, void *context);
 FARResult FARWriteIPAWithBudget(const char *app, const char *destination, int32_t compression,
                                 uint64_t reserveBytes, unsigned chunkBytes, FARProgress progress, void *context);
 

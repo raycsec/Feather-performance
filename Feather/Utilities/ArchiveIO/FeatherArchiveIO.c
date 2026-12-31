@@ -161,39 +161,36 @@ static int classify(const unz_file_info64 *m, char *name, int *kind, size_t *len
 #include <pthread.h>
 #include <time.h>
 static int unchanged(struct stat a, struct stat b);
+#include "FARWorkerGate.h"
+int FARAcquireCodecBudget(unsigned wanted,unsigned capacity,FARWorkerCeiling live,FARProgress stop,
+                          void *ctx,FARCodecLease **out,unsigned *granted) {
+    if (!out || *out || !granted) return EINVAL;
+    *granted=0;
+    FARCodecLease *lease=calloc(1,sizeof(*lease));
+    if (!lease) return ENOMEM;
+    *granted=acquire_workers(lease,clamp_workers(wanted),clamp_workers(capacity),live,stop,ctx,0);
+    if (!*granted) { free(lease);return ECANCELED; }
+    *out=lease;return 0;
+}
+void FARReleaseCodecBudget(FARCodecLease *lease) {
+    if (lease) { release_workers(lease,lease->slots);free(lease); }
+}
+#define FAR_RANGE_MAX 2048u
 struct FARPool {
     int root;
-    uint64_t total, done, reserve, checkAt, ticks, bytes[2];
-    unsigned width, block;
+    uint64_t total, done, reserve, checkAt, ticks, bytes[FAR_MAX_WORKERS];
+    unsigned block, stride, nextRange, ranges;
+    uint64_t count;
+    unz64_file_pos *positions;
+    struct FARLease lease;
+    FARWorkerCeiling ceiling;
+    time_t lastSample;
     FARResult error;
     pthread_mutex_t lock;
     FARProgress progress;
     void *context;
 };
-struct FARLane { struct FARPool *pool; unzFile zip; unsigned id; uint64_t count; };
-static pthread_mutex_t workersLock = PTHREAD_MUTEX_INITIALIZER;
-static pthread_cond_t workersAvailable = PTHREAD_COND_INITIALIZER;
-static unsigned occupied;
-
-static unsigned acquire_workers(unsigned wanted, struct FARPool *p) {
-    pthread_mutex_lock(&workersLock);
-    while (occupied >= 2) {
-        pthread_mutex_unlock(&workersLock);
-        if (p->progress && p->progress(p->context, 0, p->total)) return 0;
-        struct timespec t;
-        if (clock_gettime(CLOCK_REALTIME, &t)) return 0;
-        t.tv_nsec += 200000000;
-        if (t.tv_nsec >= 1000000000) { ++t.tv_sec; t.tv_nsec -= 1000000000; }
-        pthread_mutex_lock(&workersLock);
-        if (occupied >= 2) pthread_cond_timedwait(&workersAvailable, &workersLock, &t);
-    }
-    unsigned n = wanted < 2-occupied ? wanted : 2-occupied;
-    occupied += n; pthread_mutex_unlock(&workersLock); return n;
-}
-static void release_workers(unsigned n) {
-    pthread_mutex_lock(&workersLock); occupied -= n;
-    pthread_cond_broadcast(&workersAvailable); pthread_mutex_unlock(&workersLock);
-}
+struct FARLane { struct FARPool *pool; unzFile zip; unsigned id; int fd; unsigned char *buffer; };
 #include "Identity/PinnedZipInput.h"
 static unzFile open_source(const char *source, int fd) {
     zlib_filefunc64_def funcs;
@@ -207,14 +204,20 @@ static unzFile open_source(const char *source, int fd) {
     fill_fopen64_filefunc(&funcs); funcs.zopendisk64_file=no_other_disk;
     return unzOpen2_64(source,&funcs);
 }
-static int source_stat(const char *source, int fd, struct stat *s) {
-    return fd >= 0 ? fstat(fd,s) : stat(source,s);
-}
 /* C progress callbacks from multiple readers are serialized. Never race
    Swift observers and never report a regression or an invented percentage. */
 static FARResult advance(struct FARLane *l, uint64_t n) {
     struct FARPool *p = l->pool;
     pthread_mutex_lock(&p->lock);
+    // Recheck OS conditions on a coarse clock, not through Swift for every
+    // small member or chunk. The lease may shrink, never grow, during work.
+    if (p->ceiling && (p->ticks % 16u)==0) {
+        struct timespec now;
+        if (clock_gettime(CLOCK_MONOTONIC,&now)==0 && now.tv_sec!=p->lastSample) {
+            p->lastSample=now.tv_sec;
+            reduce_ceiling(&p->lease,p->ceiling());
+        }
+    }
     if (p->error == FAR_OK) {
         if (n > p->total - p->done) p->error = FAR_INTEGRITY;
         else {
@@ -289,40 +292,54 @@ static FARResult extract_one(struct FARLane *lane, unz_file_info64 m, char *name
 }
 #include "Stream/FARLayout.h"
 #include "Stream/FARDocumentProbe.h"
-/* Readers walk the central directory independently. This avoids a per-entry
-   pointer table; decoding and writes only happen once, on the chosen lane.
-   Greedy byte balancing is deterministic even when lane speeds differ. */
-static unsigned assign(uint64_t bytes, uint64_t nth, uint64_t load[2]) {
-    unsigned lane = bytes ? (load[0] <= load[1] ? 0u : 1u) : (unsigned)(nth % 2);
-    load[lane] += bytes;
-    return lane;
-}
-static void *inflate_members(void *arg) {
-    struct FARLane *l = arg;
-    struct FARPool *p = l->pool;
-    uint64_t ordinal = 0, load[2] = {0};
+/* Checkpoints contain offsets only (at most 32 KiB). Dynamic claims walk
+   disjoint contiguous member ranges; N lanes do not rescan the directory N
+   times. A missing checkpoint allocation is a pre-write serial fallback. */
+static FARResult inflate_range(struct FARLane *l,unsigned range) {
+    struct FARPool *p=l->pool;
     unz_file_info64 m;
     char name[FAR_PATH];
-    unsigned char *buf = malloc(p->block);
-    FARResult result = buf ? FAR_OK : FAR_IO;
-    int rc = unzGoToFirstFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
-    for (; rc == UNZ_OK && result == FAR_OK; rc=unzGoToNextFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
-        if (++ordinal > l->count) { result = FAR_INVALID_ARCHIVE; break; }
-        result = advance(l,0);
-        if (result != FAR_OK) break;
-        int kind; size_t len;
-        result = (FARResult)classify(&m,name,&kind,&len);
-        int shape;
-        if(result==FAR_OK)result=map_layout(name,&len,kind,&shape);
-        if (result != FAR_OK || strncmp(name,"Payload/",8) || len == 8) continue;
-        if (p->width == 2 && assign(m.uncompressed_size,ordinal,load) != l->id) continue;
-        result = extract_one(l,m,name,len,kind,buf);
+    uint64_t count=p->count;
+    int rc;
+    if (p->positions) {
+        count-=(uint64_t)range*p->stride;
+        if (count>p->stride) count=p->stride;
+        if (unzGoToFilePos64(l->zip,&p->positions[range])!=UNZ_OK) return FAR_INVALID_ARCHIVE;
+        rc=unzGetCurrentFileInfo64(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
+    } else rc=unzGoToFirstFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
+    for (uint64_t i=0;i<count;++i) {
+        if (rc!=UNZ_OK) return FAR_INVALID_ARCHIVE;
+        FARResult r=advance(l,0);
+        int kind,shape; size_t len;
+        if (r==FAR_OK) r=(FARResult)classify(&m,name,&kind,&len);
+        if (r==FAR_OK) r=map_layout(name,&len,kind,&shape);
+        if (r==FAR_OK && len>8 && !strncmp(name,"Payload/",8)) r=extract_one(l,m,name,len,kind,l->buffer);
+        if (r!=FAR_OK) return r;
+        if (i+1<count) rc=unzGoToNextFile2(l->zip,&m,name,sizeof(name),NULL,0,NULL,0);
     }
-    if (result == FAR_OK && (rc != UNZ_END_OF_LIST_OF_FILE || ordinal != l->count)) result=FAR_INVALID_ARCHIVE;
-    pthread_mutex_lock(&p->lock);
-    if (p->error == FAR_OK) p->error = result;
-    pthread_mutex_unlock(&p->lock);
-    free(buf);
+    return FAR_OK;
+}
+static void *inflate_members(void *arg) {
+    struct FARLane *l=arg;
+    struct FARPool *p=l->pool;
+    FARResult r=FAR_OK;
+    while (!yield_extra(&p->lease,l->id)) {
+        pthread_mutex_lock(&p->lock);
+        unsigned range=p->nextRange;
+        if (p->error==FAR_OK && range<p->ranges) ++p->nextRange; else range=p->ranges;
+        pthread_mutex_unlock(&p->lock);
+        if (range==p->ranges) break;
+        r=inflate_range(l,range);
+        if (r!=FAR_OK) {
+            pthread_mutex_lock(&p->lock);
+            if (p->error==FAR_OK) p->error=r;
+            pthread_mutex_unlock(&p->lock);
+            break;
+        }
+    }
+    free(l->buffer);
+    if (l->id) { unzClose(l->zip); close(l->fd); }
+    release_workers(&p->lease,1);
     return NULL;
 }
 FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, uint64_t maxBytes,
@@ -330,18 +347,18 @@ FARResult FARExtractIPAWithOptions(const char *source, const char *workspace, ui
                                    FARProgress progress, void *context) {
     return FARExtractIPAWithBudget(source,workspace,maxBytes,reserveBytes,maxWorkers,FAR_BLOCK,stats,progress,context);
 }
-static FARResult extract_source(const char *source,int fd, const char *workspace, uint64_t maxBytes,
+static FARResult extract_source(int fd,const char *source, const char *workspace, uint64_t maxBytes,
                                   uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
-                                  FARExtractionStats *stats, FARProgress progress, void *context) {
+                                  FARWorkerCeiling ceiling, FARExtractionStats *stats, FARProgress progress, void *context) {
     if (chunkBytes != (64u << 10) && chunkBytes != FAR_BLOCK) return FAR_LIMIT;
     if (stats) memset(stats,0,sizeof(*stats));
-    if ((!source && fd < 0) || !workspace) return FAR_IO;
+    if (fd < 0 || !workspace) return FAR_IO;
     struct stat st;
-    if (source_stat(source,fd,&st) || !S_ISREG(st.st_mode)) return FAR_IO;
+    if (fstat(fd,&st) || !S_ISREG(st.st_mode)) return FAR_IO;
     int root=open(workspace,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if (root<0) return sys_error();
     if (!empty_dir(root)) { close(root); return FAR_IO; }
-    unzFile zip=open_source(source,fd);
+    unzFile zip=open_source(NULL,fd);
     if (!zip) { close(root); return FAR_INVALID_ARCHIVE; }
     struct FARPool pool={.block=chunkBytes,.root=root,.progress=progress,.context=context,.reserve=reserveBytes};
     if (pthread_mutex_init(&pool.lock,NULL)) { close(root);unzClose(zip);return FAR_IO; }
@@ -349,11 +366,21 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
     unz_global_info64 global;
     if (unzGetGlobalInfo64(zip,&global) != UNZ_OK || !global.number_entry || global.number_disk_with_CD) goto cleanup;
     if (global.number_entry > FAR_ENTRIES) {result=FAR_LIMIT;goto cleanup;}
-    uint64_t total=0, entries=0, diskEstimate=0, load[2]={0};
+    uint64_t total=0, entries=0, diskEstimate=0, largest=0, members=0;
+    unsigned cap=maxWorkers?clamp_workers(maxWorkers):2;
+    if (chunkBytes==(64u<<10)) cap=1;
+    pool.count=global.number_entry; pool.ceiling=ceiling;
+    if (cap>1) {
+        pool.stride=(unsigned)((pool.count+FAR_RANGE_MAX-1)/FAR_RANGE_MAX);
+        pool.ranges=(unsigned)((pool.count+pool.stride-1)/pool.stride);
+        pool.positions=calloc(pool.ranges,sizeof(*pool.positions));
+    }
     char name[FAR_PATH]; struct FARLayout layout={0};
     unz_file_info64 m;
     int rc=unzGoToFirstFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0);
     for (; rc == UNZ_OK; rc=unzGoToNextFile2(zip,&m,name,sizeof(name),NULL,0,NULL,0)) {
+        if (entries<global.number_entry && pool.positions && entries%pool.stride==0 &&
+            unzGetFilePos64(zip,&pool.positions[entries/pool.stride])!=UNZ_OK) { result=FAR_INVALID_ARCHIVE;goto cleanup; }
         if (++entries > global.number_entry) { result=FAR_INVALID_ARCHIVE; goto cleanup; }
         if (progress && progress(context,0,0)) { result=FAR_CANCELLED; goto cleanup; }
         int kind;size_t len;
@@ -374,7 +401,8 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
         if (diskEstimate > UINT64_MAX - memberEstimate) { result=FAR_LIMIT; goto cleanup; }
         diskEstimate += memberEstimate;
         if (maxBytes && total>maxBytes) {result=FAR_LIMIT;goto cleanup;}
-        assign(m.uncompressed_size,entries,load);
+        if (largest<m.uncompressed_size) largest=m.uncompressed_size;
+        if (kind!=S_IFDIR) ++members;
     }
     if (rc!=UNZ_END_OF_LIST_OF_FILE || entries!=global.number_entry) {result=FAR_INVALID_ARCHIVE;goto cleanup;}
     result=finish_layout(&layout);if(result!=FAR_OK)goto cleanup;
@@ -383,40 +411,71 @@ static FARResult extract_source(const char *source,int fd, const char *workspace
     if (freeBytes<reserveBytes || diskEstimate>freeBytes-reserveBytes) {result=FAR_PREFLIGHT_SPACE;goto cleanup;}
     pool.total=total;
     if (progress && progress(context,0,total)) {result=FAR_CANCELLED;goto cleanup;}
-    /* Single large DEFLATE streams are necessarily serial. Small imports and
-       archives with one dominant member avoid paying for a second reader. */
-    unsigned desired=(maxWorkers!=1 && total>=(16u<<20) && load[0]>=(4u<<20) && load[1]>=(4u<<20))?2u:1u;
-    unsigned granted=acquire_workers(desired,&pool);
-    if (!granted) {result=FAR_CANCELLED;goto cleanup;}
-    struct FARLane lanes[2]={{&pool,zip,0,entries},{&pool,NULL,1,entries}};
-    pthread_t thread;
-    int started=0;
-    pool.width=granted;
-    if(granted==2){
-        lanes[1].zip=open_source(source,fd);
-        if(lanes[1].zip) started=pthread_create(&thread,NULL,inflate_members,&lanes[1])==0;
-        if(!started) pool.width=1;
+    // Stay serial for one dominant stream, short jobs, or tight spare space
+    // AFTER accounting for all logical output, metadata and the reserve.
+    uint64_t extra=freeBytes-reserveBytes-diskEstimate;
+    unsigned desired=1;
+    if (pool.positions && extra>=(64u<<20) && total>=(16u<<20)) {
+        uint64_t independent=total-largest;
+        uint64_t useful=1+independent/(4u<<20);
+        desired=useful<cap?(unsigned)useful:cap;
+        if (desired>members) desired=(unsigned)members;
+        if (!desired) desired=1;
     }
+    if (extra<(64u<<20)) cap=1;
+    unsigned granted=acquire_workers(&pool.lease,desired,cap,ceiling,progress,context,total);
+    if (!granted) {result=FAR_CANCELLED;goto cleanup;}
+    if (granted==1) { free(pool.positions); pool.positions=NULL; pool.ranges=1; }
+    struct FARLane lanes[FAR_MAX_WORKERS]={{&pool,zip,0,-1,NULL}};
+    pthread_t threads[FAR_MAX_WORKERS-1];
+    unsigned started=1;
+    lanes[0].buffer=malloc(chunkBytes);
+    if (!lanes[0].buffer) {release_workers(&pool.lease,granted);result=FAR_IO;goto cleanup;}
+    for (;started<granted;++started) {
+        struct FARLane *l=&lanes[started];
+        l->pool=&pool;l->id=started;l->fd=fcntl(fd,F_DUPFD_CLOEXEC,0);
+        if (l->fd<0) break;
+        // Each fd uses buffered pread, not a seek offset shared by dup.
+        l->zip=open_source(NULL,l->fd);
+        l->buffer=malloc(chunkBytes);
+        if (l->zip && l->buffer && pthread_create(&threads[started-1],NULL,inflate_members,l)==0) continue;
+        if (l->zip) unzClose(l->zip);
+        close(l->fd); free(l->buffer); break;
+    }
+    if (started<granted) release_workers(&pool.lease,granted-started);
     inflate_members(&lanes[0]);
-    if(started) pthread_join(thread,NULL);
-    if(lanes[1].zip) unzClose(lanes[1].zip);
-    release_workers(granted);
+    for (unsigned i=1;i<started;++i) pthread_join(threads[i-1],NULL);
     result=pool.error;
     struct stat end;
-    if(result==FAR_OK && (pool.done!=total || source_stat(source,fd,&end) || !unchanged(st,end))) result=FAR_INTEGRITY;
-    if(stats){stats->workerCount=pool.width;stats->workerBytes[0]=pool.bytes[0];stats->workerBytes[1]=pool.bytes[1];}
+    if (result==FAR_OK && (pool.done!=total || fstat(fd,&end) || !unchanged(st,end) ||
+        (source && (stat(source,&end) || !unchanged(st,end))))) result=FAR_INTEGRITY;
+    if (stats) {stats->workerCount=started;memcpy(stats->workerBytes,pool.bytes,sizeof(pool.bytes));}
 cleanup:
-    pthread_mutex_destroy(&pool.lock);unzClose(zip);close(root);return result;
+    free(pool.positions);pthread_mutex_destroy(&pool.lock);unzClose(zip);close(root);return result;
+}
+FARResult FARExtractAdaptive(const char *source, const char *workspace, uint64_t maxBytes, uint64_t reserve,
+                             unsigned workers, unsigned chunkBytes, FARWorkerCeiling ceiling,
+                             FARExtractionStats *stats,FARProgress cb,void *ctx) {
+    if (stats) memset(stats,0,sizeof(*stats));
+    if (!source) return FAR_IO;
+    int fd=open(source,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
+    if (fd<0) return FAR_IO;
+    FARResult r=extract_source(fd,source,workspace,maxBytes,reserve,workers,chunkBytes,ceiling,stats,cb,ctx);
+    close(fd);return r;
 }
 FARResult FARExtractIPAWithBudget(const char *source, const char *workspace, uint64_t maxBytes,
                                   uint64_t reserveBytes, unsigned maxWorkers, unsigned chunkBytes,
                                   FARExtractionStats *stats, FARProgress progress, void *context) {
-    return extract_source(source,-1,workspace,maxBytes,reserveBytes,maxWorkers,chunkBytes,stats,progress,context);
+    return FARExtractAdaptive(source,workspace,maxBytes,reserveBytes,maxWorkers,chunkBytes,NULL,stats,progress,context);
 }
-FARResult FARExtractPinnedIPA(int fd, const char *workspace, uint64_t reserve, unsigned workers,
-                              unsigned chunkBytes, FARProgress cb, void *context) {
-    if(fd<0)return FAR_IO;
-    return extract_source(NULL,fd,workspace,0,reserve,workers,chunkBytes,NULL,cb,context);
+FARResult FARExtractPinnedAdaptive(int fd,const char *workspace,uint64_t reserve,unsigned workers,
+                                  unsigned chunkBytes,FARWorkerCeiling ceiling,FARExtractionStats *stats,
+                                  FARProgress cb,void *context) {
+    return extract_source(fd,NULL,workspace,0,reserve,workers,chunkBytes,ceiling,stats,cb,context);
+}
+FARResult FARExtractPinnedIPA(int fd,const char *workspace,uint64_t reserve,unsigned workers,
+                              unsigned chunkBytes,FARProgress cb,void *context) {
+    return FARExtractPinnedAdaptive(fd,workspace,reserve,workers,chunkBytes,NULL,NULL,cb,context);
 }
 FARResult FARExtractIPA(const char *source,const char *workspace,uint64_t maxBytes,uint64_t reserveBytes,
                         FARProgress progress,void *context){
@@ -642,6 +701,7 @@ FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compr
     FARResult r = FAR_IO;
     int created = 0;
     unsigned leased = 0;
+    struct FARLease lease={0};
     if (fstatat(w.outputDir, base+1, &info, AT_SYMLINK_NOFOLLOW) == 0 || errno != ENOENT) goto cleanup_write;
     if (!outside_bundle(w.outputDir, root, &st)) { r = FAR_INVALID_PATH; goto cleanup_write; }
     /* Use "." under the pinned app descriptor, never reopen an absolute app
@@ -654,8 +714,7 @@ FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compr
     r = room(&w, compression == 0 ? w.total + w.meta : 0);
     if (r != FAR_OK) goto cleanup_write;
     if (progress && progress(context, 0, w.total)) { r = FAR_CANCELLED; goto cleanup_write; }
-    struct FARPool gate = {.progress=progress,.context=context,.total=w.total};
-    leased = acquire_workers(1,&gate);
+    leased = acquire_workers(&lease,1,chunkBytes==FAR_BLOCK?2u:1u,NULL,progress,context,w.total);
     if (!leased) { r = FAR_CANCELLED; goto cleanup_write; }
     w.buffer = malloc(w.block);
     if (!w.buffer) { r = FAR_IO; goto cleanup_write; }
@@ -672,7 +731,7 @@ FARResult FARWriteIPAWithBudget(const char *app, const char *dest, int32_t compr
     if (r == FAR_OK && (w.total != w.done || w.scannedCount != w.entries)) r = FAR_INTEGRITY;
     if (r == FAR_OK && link(part,dest)) r = sys_error(); /* no-clobber publication */
 cleanup_write:
-    if (leased) release_workers(leased);
+    if (leased) release_workers(&lease,leased);
     if (created) unlink(part);
     free(w.buffer);
     close(w.outputDir);

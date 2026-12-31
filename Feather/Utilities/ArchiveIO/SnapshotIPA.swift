@@ -66,10 +66,20 @@ enum SnapshotIPA {
 		let id = version.uuidString.lowercased()
 		try await withTaskCancellationHandler {
 			try await Task.detached(priority: .userInitiated) {
-				let status = withExtendedLifetime(transfer) {
-					store.withUnsafeFileSystemRepresentation { source in
+				let status: Int32 = withExtendedLifetime(transfer) {
+					let cap = FeatherMemoryBudget.current(.snapshotEncoding).workers
+					let context = Unmanaged.passUnretained(transfer).toOpaque()
+					var lease: OpaquePointer?, granted: UInt32 = 0
+					let admission = FARAcquireCodecBudget(compression == -2 ? cap : 1, cap,
+						{ FeatherMemoryBudget.current(.snapshotEncoding).workers }, { raw, _, _ in
+							guard let raw else { return 1 }
+							return Unmanaged<Transfer>.fromOpaque(raw).takeUnretainedValue().shouldStop() ? 1 : 0
+						}, context, &lease, &granted)
+					guard admission == 0 else { return admission }
+					defer { FARReleaseCodecBudget(lease) }
+					return store.withUnsafeFileSystemRepresentation { source in
 						output.withUnsafeFileSystemRepresentation { dest in
-							FARWriteSnapshotIPAForGeneration(source, id, generation, dest, Int32(compression), 64 << 20, { raw in
+							FARWriteSnapshotIPAWithWorkers(source, id, generation, dest, Int32(compression), 64 << 20, granted, { raw in
 								guard let raw else { return 1 }
 								return Unmanaged<Transfer>.fromOpaque(raw).takeUnretainedValue().shouldStop() ? 1 : 0
 							}, { raw, done, total in

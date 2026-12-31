@@ -18,13 +18,20 @@ enum FeatherMemoryBudget {
 	static func noteMemoryWarning() { warnings.note(ProcessInfo.processInfo.systemUptime) }
 
 	// Call just before admission or allocating buffers. Never cache a byte count.
-	static func current() -> Limits {
+	enum Stage { case stream, stagingExtraction, snapshotEncoding }
+	static func current(_ stage: Stage = .stream) -> Limits {
 		let info = ProcessInfo.processInfo
 		var adverse = warnings.active(info.systemUptime)
 		#if canImport(Darwin)
 		adverse = adverse || info.isLowPowerModeEnabled || info.thermalState != .nominal
 		#endif
-		let limits = FMBSelect(FMBAvailableBytes(), UInt32(clamping: info.activeProcessorCount), adverse ? 1 : 0)
+		let available = FMBAvailableBytes(), cores = UInt32(clamping: info.activeProcessorCount)
+		let limits: FMBLimits
+		switch stage {
+		case .stream: limits = FMBSelect(available, cores, adverse ? 1 : 0)
+		case .stagingExtraction, .snapshotEncoding:
+			limits = FMBIndependentCodecLimits(available, cores, adverse ? 1 : 0)
+		}
 		return Limits(workers: limits.workers, chunkBytes: limits.chunkBytes)
 	}
 }
