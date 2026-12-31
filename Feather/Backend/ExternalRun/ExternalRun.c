@@ -109,7 +109,7 @@ static int inspect_code(const FEAppTree *tree,fe_app_cancel_cb stop,void *ctx,ui
             if(magic==0xfeedface||magic==0xfeedfacf||magic==0xcefaedfe||magic==0xcffaedfe||
                magic==0xcafebabe||magic==0xcafebabf||magic==0xbebafeca||magic==0xbfbafeca){
                 if(*bytes>UINT64_MAX-size)rc=EOVERFLOW;else *bytes+=size;
-                // Fail closed for a virtual install, including undeclared/nested native
+                // Fail closed for any direct install, including undeclared/nested native
                 // images. This detects missing/incomplete signature structures; only
                 // iOS can decide certificate trust, integrity, and install eligibility.
                 if(!rc && requireCandidate && fp_probe_signature(size,read_window,&fd)!=FP_SIG_CANDIDATE)rc=ENOTSUP;

@@ -183,6 +183,31 @@ class DirectPackage(unittest.TestCase):
         self.assertEqual(self.lib.fe_run_check_signed_candidate(self.tree, None, None), errno.ENOTSUP)
         self.assertFalse(list(self.out.iterdir()))
 
+    def test_structural_candidate_root_does_not_hide_unsigned_nested_code(self):
+        # Reuse the longstanding parser-only, non-trusting inert header fixture.
+        # It has no executable entry point or genuine signature; never install it.
+        import runpy
+        fake_header=runpy.run_path(str(root/'Tests/SignaturePresence/test_presence.py'))["example"]()
+        (self.app/"Fixture").write_bytes(fake_header)
+        before=evidence(self.app)
+        self.open()
+        self.assertEqual(self.lib.fe_run_check_unencrypted(self.tree,None,None),0)
+        self.assertEqual(self.lib.fe_run_check_signed_candidate(self.tree,None,None),errno.ENOTSUP)
+        self.assertEqual(list(self.out.iterdir()),[])
+        self.assertEqual(before,evidence(self.app))
+
+    def test_all_install_representations_check_candidate_before_creating_output(self):
+        # Wiring check complements the negative native fixture above. Ordinary
+        # import and the general archive writer still support unsigned content.
+        swift=(root/"Feather/Backend/ExternalRun/ExternalRun.swift").read_text()
+        virtual=(root/"Feather/Backend/Server/VirtualOTAByteSource.swift").read_text()
+        method=swift.split("private static func makeIPA(",1)[1].split("private static func signed(",1)[0]
+        for tree,writer in [("tree","fe_run_package_staged("),("source.tree","fe_run_package(")]:
+            self.assertLess(method.index(f"requireInstallCandidate({tree},"),method.index(writer))
+        self.assertLess(virtual.index("ExternalRun.requireInstallCandidate(active,"),virtual.index("fe_vzip_create_staged("))
+        gate=swift.split("static func requireInstallCandidate(",1)[1].split("private static func makeIPA(",1)[0]
+        self.assertIn("requireCandidate:true",gate); self.assertIn("fe_run_check_signed_candidate(tree,",gate)
+
     def test_space_reserve_refusal(self):
         self.open()
         self.assertEqual(self.package(reserve=(1 << 64) - 1), errno.ENOSPC)

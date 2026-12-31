@@ -148,11 +148,18 @@ enum ExternalRun {
         }
         return stats
     }
-    private static func checkSource(_ source:ExternalAppSource,signal:TransferCancellation) throws {
-        try signal.check();try source.validate()
+    /// Shared, read-only structural preflight. It must precede the first output
+    /// byte for both OTA representations, and is not an OS trust decision.
+    static func requireInstallCandidate(_ tree:OpaquePointer, expected:ExternalAppInspection,
+                                        signal:TransferCancellation) throws {
+        try signal.check()
+        let current=try ExternalAppInspection.inspect(tree,requireCandidate:true,cancelled:{signal.isCancelled})
+        guard current.identifier==expected.identifier,current.bundleVersion==expected.bundleVersion,
+              !current.bundleVersion.isEmpty else {throw ExternalAppError.bundleMetadata}
+        guard current.signatureCandidate else {throw ExternalAppError.directSigningMaterials}
         let p=Probe(signal)
         try withExtendedLifetime(p) {
-            try check(fe_run_check_unencrypted(source.tree,stop,Unmanaged.passUnretained(p).toOpaque()))
+            try check(fe_run_check_signed_candidate(tree,stop,Unmanaged.passUnretained(p).toOpaque()))
         }
     }
     private static func makeIPA(source:ExternalAppSource,staged:URL?,package:ExternalRunPackage,
@@ -165,8 +172,10 @@ enum ExternalRun {
                 try check(fe_app_tree_open(staged.path,&tree,stop,context))
                 guard let tree else { throw ExternalAppError.unsupported }
                 defer {fe_app_tree_close(tree)}
+                try requireInstallCandidate(tree,expected:source.inspection,signal:signal)
                 try check(fe_run_package_staged(tree,source.tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
             } else {
+                try requireInstallCandidate(source.tree,expected:source.inspection,signal:signal)
                 try check(fe_run_package(source.tree,source.name,package.workspace.path,reserve,1,stop,progress,context))
             }
         }
@@ -297,9 +306,6 @@ enum ExternalRun {
                 } else {
                     staged=nil
                     guard source.inspection.signatureCandidate else {throw ExternalAppError.directSigningMaterials}
-                    // The virtual factory runs the stricter whole-tree native
-                    // candidate + encryption gate before building its index.
-                    if !stream {try await Task.detached(priority:.utility) {try checkSource(source,signal:signal)}.value}
                 }
                 try jobs.checkRunning(id)
                 try await jobs.measuringBytes(id,stage:.packaging) { samples in

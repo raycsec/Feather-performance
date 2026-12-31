@@ -36,12 +36,7 @@ final class VirtualOTAByteSource: OTAByteSource, @unchecked Sendable {
             try Self.check(fe_app_tree_validate(source.tree,stop,ctx))
             if let staged { try Self.check(fe_app_tree_open(staged.path,&tree,stop,ctx)) }
             let active=tree ?? source.tree
-            let inspect=try ExternalAppInspection.inspect(active,requireCandidate:true,cancelled:{signal.isCancelled})
-            guard inspect.signatureCandidate, inspect.identifier==source.inspection.identifier,
-                  inspect.bundleVersion==source.inspection.bundleVersion, !inspect.bundleVersion.isEmpty else {
-                throw ExternalAppError.unsupported
-            }
-            try Self.check(fe_run_check_signed_candidate(active,stop,ctx))
+            try ExternalRun.requireInstallCandidate(active,expected:source.inspection,signal:signal)
             if let tree { try Self.check(fe_vzip_create_staged(tree,source.tree,stop,sample,ctx,&zip)) }
             else { try Self.check(fe_vzip_create(source.tree,stop,sample,ctx,&zip)) }
             // A staged stream borrows original modes only during index creation.
