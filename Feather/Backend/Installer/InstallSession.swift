@@ -230,7 +230,7 @@ final class InstallSession: ObservableObject {
             }
             // Time behind another real device operation is not a wait for
             // user confirmation. Charge only time spent awaiting foreground.
-            let now = DispatchTime.now().uptimeNanoseconds
+            let now = OTARetentionClock.now
             guard foregroundAllowance > 0 else { throw InstallSessionFailure.transferExpired }
             let deadline = now > UInt64.max - foregroundAllowance ? UInt64.max : now + foregroundAllowance
             try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
@@ -241,7 +241,7 @@ final class InstallSession: ObservableObject {
                     Task { @MainActor in self?.presentSystemConfirmation() }
                 }
                 foregroundTimeout = Task { [weak self] in
-                    do { try await Task.sleep(nanoseconds: deadline - now) } catch { return }
+                    do { try await ContinuousClock().sleep(for: .nanoseconds(Int64(deadline - now))) } catch { return }
                     self?.resolveForeground(.failure(InstallSessionFailure.transferExpired))
                 }
                 // Close the notification-registration race and process a cancel
@@ -249,7 +249,7 @@ final class InstallSession: ObservableObject {
                 if cancelSignal.isCancelled { resolveForeground(.failure(CancellationError())) }
                 else { presentSystemConfirmation() }
             }
-            let after = DispatchTime.now().uptimeNanoseconds
+            let after = OTARetentionClock.now
             foregroundAllowance -= min(foregroundAllowance, after >= now ? after - now : 0)
         }
     }
@@ -267,7 +267,7 @@ final class InstallSession: ObservableObject {
     // lane or the native installation confirmation.
     func presentSystemConfirmation() {
         guard foregroundWait != nil, !ended else { return }
-        if DispatchTime.now().uptimeNanoseconds >= foregroundDeadline {
+        if OTARetentionClock.now >= foregroundDeadline {
             resolveForeground(.failure(InstallSessionFailure.transferExpired))
         } else if UIApplication.shared.applicationState == .active {
             resolveForeground(.success(()))

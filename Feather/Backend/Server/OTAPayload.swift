@@ -7,6 +7,19 @@ import Darwin
 import Glibc
 #endif
 
+// ContinuousClock advances during device sleep; DispatchTime uptime is still
+// appropriate for measuring the latency of an actual socket write below.
+enum OTARetentionClock {
+    private static let origin = ContinuousClock.now
+    static var now: UInt64 {
+        let d = origin.duration(to: .now).components
+        guard d.seconds >= 0, d.attoseconds >= 0 else { return 0 }
+        let (whole, overflow) = UInt64(d.seconds).multipliedReportingOverflow(by: 1_000_000_000)
+        let (nanos, carry) = whole.addingReportingOverflow(UInt64(d.attoseconds) / 1_000_000_000)
+        return overflow || carry ? UInt64.max : nanos
+    }
+}
+
 enum OTATransportError: LocalizedError {
 	case identity, metadata, unavailable, invalidRange, busy, closed
 	var errorDescription: String? {
@@ -117,7 +130,7 @@ final class OTAPayload: @unchecked Sendable {
 	}
 
 	init(source file: any OTAByteSource, hasHeadroom: @escaping @Sendable () -> Bool = { false },
-	     clock: @escaping @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }) throws {
+	     clock: @escaping @Sendable () -> UInt64 = { OTARetentionClock.now }) throws {
 		guard file.size > 0 else { throw OTATransportError.unavailable }
 		self.hasHeadroom = hasHeadroom
 		self.file = file
