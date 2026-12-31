@@ -18,6 +18,21 @@ import uuid
 HERE = Path(__file__).resolve().parent
 PUBLIC_SHA = '5c347cba1665df551275dbde61a044ec138bed481040501ca49e6b6f5079f967'
 CASES = {'knownIdentity', 'wrongCredential', 'damagedMac', 'publicCertificateOnly'}
+# These two exact standardized test vectors contain only certificates. No
+# historical private identity, weak-key generation or password trial is used.
+PUBLIC_HISTORY = {
+    'v3-certs-RC2.p12':'256b253deda40a5b7fdc25516675879ecba95e0a60baebda65c3cf0e820d846e',
+    'v3-certs-TDES.p12':'0e8abdb7bb893639631bdde642b93036a51df8f754664664948223be9600cdcb',
+}
+HISTORY_CASES = {'historicalRC2CertOnly', 'historicalTDESCertOnly'}
+def copy_public_history(source, app):
+    for name, sha in PUBLIC_HISTORY.items():
+        p=source/'test'/'certs'/name
+        expect(p.is_file() and not p.is_symlink() and p.stat().st_size==1568, 'historical public test vector unavailable')
+        data=p.read_bytes()
+        expect(hashlib.sha256(data).hexdigest()==sha, 'unrecognized historical public test vector')
+        (app/name).write_bytes(data)
+
 
 
 def expect(value, reason):
@@ -63,16 +78,19 @@ def generate(private, app, command):
     return secret
 
 
-def validate(report, run):
+def validate(report, run, history=False):
     expect(report.get('schema')==1 and report.get('run')==run and isinstance(report.get('os'), str), 'wrong run')
     rows = report['observations']
-    expect(set(rows)==CASES, 'missing observation')
+    expect(set(rows)==(CASES | HISTORY_CASES if history else CASES), 'missing observation')
     for row in rows.values():
         expect(set(row)=={'osStatus','identityCount','matchingPublicLeafCount'} and
-               all(type(v) is int for v in row.values()), 'invalid observation')
+               all(type(v) is int for v in row.values()) and 0 <= row['matchingPublicLeafCount'] <= row['identityCount'], 'invalid observation')
     for key in ('wrongCredential','damagedMac'):
         expect(rows[key]['osStatus']!=0 and rows[key]['identityCount']==0, 'negative control not rejected')
     expect(rows['publicCertificateOnly']['identityCount']==0, 'certificate alone wrongly returned identity')
+    if history:
+        for key in HISTORY_CASES:
+            expect(rows[key]['identityCount']==0, 'public certificate-only history returned an identity')
     positive=rows['knownIdentity']
     expect(positive['osStatus']==0 and positive['identityCount']==positive['matchingPublicLeafCount']==1,
            'platform did not return the exact generated identity')
@@ -85,23 +103,26 @@ def tool(*args, limit=45):
     return p.stdout.strip()
 
 
-def observe(dst, binary, runtime, model):
+def observe(dst, binary, runtime, model, history=None):
     expect(not dst.exists() and not dst.is_symlink() and dst.parent.is_dir(), 'fresh result required')
-    report={'schema':1,'host':platform.system(),'outcome':'not-run','scope':'new iOS simulator only; no physical device, user material, policy change, private key export, signing or product integration'}
+    report={'schema':1,'host':platform.system(),'outcome':'not-run','historicalCertificateOnlyRequested':history is not None,'scope':'new iOS simulator only; no physical device, user material, policy change, private key export, signing or product integration'}
     if sys.platform!='darwin' or not shutil.which('xcrun'):
         report['reason']='Apple iOS Simulator host unavailable'
         with dst.open('x') as f: json.dump(report,f,indent=2);f.write('\n')
         return 77
     device=None;run=str(uuid.uuid4()); cleanup=True
     try:
+        report['sourceCommit']=tool('git','-C',HERE.parents[1],'rev-parse','HEAD')
+        expect(re.fullmatch(r'[0-9a-f]{40}',report['sourceCommit']), 'git source identity unavailable')
         arch=platform.machine();expect(arch in ('arm64','x86_64'),'unsupported host')
         bid='org.example.feather.observation.'+'r'+uuid.uuid4().hex
         with tempfile.TemporaryDirectory(prefix='feather-native-cert-') as tmp:
             private=Path(tmp);app=private/'Observation.app';app.mkdir(mode=0o700)
             secret=generate(private,app,binary)
+            if history is not None: copy_public_history(history,app)
             meta=dict(CFBundleIdentifier=bid,CFBundleInfoDictionaryVersion='6.0',CFBundleVersion='1',CFBundleShortVersionString='1.0',CFBundleExecutable='Observation',CFBundlePackageType='APPL',
                       CFBundleName='Observation',MinimumOSVersion='16.0',UIDeviceFamily=[1],LSRequiresIPhoneOS=True,CFBundleSupportedPlatforms=['iPhoneSimulator'],
-                      UILaunchScreen={}, SyntheticCredential=secret, RunNonce=run)
+                      UILaunchScreen={}, SyntheticCredential=secret, RunNonce=run, ExpectHistoricalCertificateOnly=history is not None)
             (app/'Info.plist').write_bytes(plistlib.dumps(meta))
             sdk=tool('xcrun','--sdk','iphonesimulator','--show-sdk-path')
             tool('xcrun','--sdk','iphonesimulator','clang','-target',arch+'-apple-ios16.0-simulator','-isysroot',sdk,'-fobjc-arc',
@@ -110,7 +131,7 @@ def observe(dst, binary, runtime, model):
             new=tool('xcrun','simctl','create','Feather-observation-'+run,model,runtime)
             expect(str(uuid.UUID(new)).lower()==new.lower(),'invalid created simulator id');device=new
             tool('xcrun','simctl','boot',device,limit=150);tool('xcrun','simctl','bootstatus',device,'-b',limit=420)
-            tool('xcrun','simctl','install',device,app,limit=90)
+            tool('xcrun','simctl','install',device,app,limit=150)
             data=Path(tool('xcrun','simctl','get_app_container',device,bid,'data'))
             dest=data/'Documents/observation.json'
             expect(data.is_absolute() and not dest.exists(),'stale/invalid result')
@@ -123,8 +144,10 @@ def observe(dst, binary, runtime, model):
             # Only fixed, nonsensitive integers leave the disposable sandbox, including failed controls.
             rows=raw.get('observations',{})
             report['observations']={k:{field:val for field,val in row.items() if field in ('osStatus','identityCount','matchingPublicLeafCount') and type(val) is int}
-                                    for k,row in rows.items() if k in CASES and isinstance(row,dict)}
-            report['runtime']=runtime; validate(raw,run);report['outcome']='passed'
+                                    for k,row in rows.items() if k in CASES | HISTORY_CASES and isinstance(row,dict)}
+            report['runtime']=runtime
+            if isinstance(raw.get('os'),str) and re.fullmatch(r'[0-9]+(?:[.][0-9]+){1,2}',raw['os']): report['os']=raw['os']
+            validate(raw,run,history is not None);report['outcome']='passed'
     except (RuntimeError,ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
         report.update(outcome='failed',reason=str(exc)[:180] if isinstance(exc,(RuntimeError,ValueError)) else type(exc).__name__)
     finally:
@@ -139,5 +162,6 @@ def observe(dst, binary, runtime, model):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--result',required=True,type=Path);p.add_argument('--openssl',default='openssl')
+    p.add_argument('--public-history-source',type=Path,default=None,help='optional local official OpenSSL tree, exact certificate-only samples checked by SHA256')
     a=p.parse_args();os.umask(0o077)
-    sys.exit(observe(a.result,a.openssl,'com.apple.CoreSimulator.SimRuntime.iOS-26-2','com.apple.CoreSimulator.SimDeviceType.iPhone-17'))
+    sys.exit(observe(a.result,a.openssl,'com.apple.CoreSimulator.SimRuntime.iOS-26-2','com.apple.CoreSimulator.SimDeviceType.iPhone-17',a.public_history_source))

@@ -37,12 +37,18 @@ static NSDictionary *observe(NSString *filename, NSString *password, NSData *exp
     NSString *secret = info[@"SyntheticCredential"];
     if (!cert.length || !secret.length) return NO;
     // Only the fixed locally generated inputs. No external URL, pasteboard, credentials or imports.
-    NSDictionary *rows = @{
+    NSMutableDictionary *rows = [@{
         @"wrongCredential":observe(@"generated", @"intentionally-incorrect-for-this-fixture", cert),
         @"damagedMac":observe(@"damaged-mac", secret, cert),
         @"publicCertificateOnly":observe(@"public-certificate-only", secret, nil),
         @"knownIdentity":observe(@"generated", secret, cert)
-    };
+    } mutableCopy];
+    // Optional immutable public certificate-only OpenSSL specimens use the
+    // one published test password. No identity migration or key import/export.
+    if ([info[@"ExpectHistoricalCertificateOnly"] boolValue]) {
+        rows[@"historicalRC2CertOnly"] = observe(@"v3-certs-RC2", @"published-v3-certs-test", nil);
+        rows[@"historicalTDESCertOnly"] = observe(@"v3-certs-TDES", @"published-v3-certs-test", nil);
+    }
     NSDictionary *result = @{@"schema":@1, @"run":info[@"RunNonce"],
       @"os":UIDevice.currentDevice.systemVersion, @"observations":rows};
     NSData *json = [NSJSONSerialization dataWithJSONObject:result options:0 error:NULL];

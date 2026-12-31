@@ -14,6 +14,21 @@ class Observations(unittest.TestCase):
         for name,bad in [('knownIdentity',row(0,1,0)),('damagedMac',row(0,0,0)),('wrongCredential',row(-1,1,0)),('publicCertificateOnly',row(0,1,0))]:
             with patch.dict(rows,{name:bad}),self.assertRaises(ValueError):run.validate(r,'one')
 
+    def test_historical_certificate_only_observations_are_separate(self):
+        def row(s,i,m):return dict(osStatus=s,identityCount=i,matchingPublicLeafCount=m)
+        rows=dict(knownIdentity=row(0,1,1),wrongCredential=row(-1,0,0),damagedMac=row(-9,0,0),
+                  publicCertificateOnly=row(0,0,0),historicalRC2CertOnly=row(-1,0,0),historicalTDESCertOnly=row(0,0,0))
+        r=dict(schema=1,os='fixture',run='one',observations=rows)
+        self.assertTrue(run.validate(r,'one',history=True))
+        with self.assertRaises(ValueError):run.validate(r,'one')
+        with patch.dict(rows,{'historicalRC2CertOnly':row(0,1,0)}),self.assertRaises(ValueError):run.validate(r,'one',history=True)
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t); app=root/'app';app.mkdir()
+            certs=root/'test'/'certs';certs.mkdir(parents=True)
+            (certs/'v3-certs-RC2.p12').write_bytes(b'x'*1568)
+            with self.assertRaises(ValueError):run.copy_public_history(root,app)
+            self.assertEqual(list(app.iterdir()),[])
+
     def test_modern_synthetic_input_and_bad_mac_in_host_library(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);app=root/'test.app';app.mkdir()
