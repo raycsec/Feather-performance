@@ -203,6 +203,21 @@ jobs:
             echo "::error::Compiled localization or promotion audit failed"; failed=1
           fi
           exit "$failed"
+      - name: Witness the actual unsigned host and extension against independent signing-scope controls
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          export OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          python3 -B Tests/SigningEvidence/witness.py "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa" \
+            --manifest "$RUNNER_TEMP/unsigned-output/Feather-unsigned.verification.json" \
+            --source "$GITHUB_SHA" --apple --output "$RUNNER_TEMP/P6-target-witness.json"
+      - name: Save signing input evidence separately from the untouched IPA
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P6-unsigned-input-evidence
+          path: ${{ runner.temp }}/P6-target-witness.json
+          retention-days: 1
+          if-no-files-found: error
       - name: Save verified unsigned IPA, SHA-256 and verification report only
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
