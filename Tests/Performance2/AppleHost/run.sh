@@ -18,7 +18,11 @@ trap cleanup EXIT
 git worktree add --detach "$w/before" "$base"
 git worktree add --detach "$w/after" "$candidate"
 mkdir "$w/jobs"
-export CC; CC="$(xcrun -f clang)"
+FEATHER_MACOS_CLANG="$(xcrun --sdk macosx --find clang)"
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+[[ -x "$FEATHER_MACOS_CLANG" && -d "$SDKROOT" ]] || { echo 'Missing selected macOS compiler or SDK' >&2; exit 1; }
+CC="$repo/Tests/Performance2/AppleHost/cc-macos.sh"
+export FEATHER_MACOS_CLANG SDKROOT CC
 "$CC" -std=c11 -Wall -Wextra -Werror -O2 Tests/Performance2/AppleHost/crc_probe.c -lz -pthread -o "$w/crc"
 "$w/crc" > "$w/strategy.json"
 python3 -B Tests/Performance2/measure.py --baseline "$w/before" --candidate "$w/after" --minizip "${deps[0]}" --work "$w/jobs" --out "$w/native.json" --pairs 8 --groups 16 --workers 4
