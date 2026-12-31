@@ -36,14 +36,16 @@ struct SettingsView: View {
 		return _certificates[_storedSelectedCert]
 	}
 
-    
-	private let _feedbackURL = "https://github.com/claration/Feather/issues/new/choose"
-    
 	// MARK: Body
 	var body: some View {
 		NBNavigationView(.localized("Settings")) {
 			Form {
-				_feedback()
+				Section {
+					NavigationLink(destination: ProjectAttributionView()) {
+						Label(AttributionWords.text("Project attribution"), systemImage: "info.circle")
+					}
+					.accessibilityIdentifier("settings.projectAttribution")
+				}
                 
 				Section {
 					NavigationLink(destination: AppearanceView()) {
@@ -110,23 +112,6 @@ struct SettingsView: View {
 
 // MARK: - View extension
 extension SettingsView {
-	@ViewBuilder
-	private func _feedback() -> some View {
-		Section {
-			NavigationLink(destination: AboutView()) {
-				Label {
-					Text(verbatim: .localized("About %@", arguments: Bundle.main.name))
-				} icon: {
-					FRAppIconView(size: 23)
-				}
-			}
-            
-			Button(.localized("Submit Feedback"), systemImage: "safari") {
-				UIApplication.open(_feedbackURL)
-			}
-		}
-	}
-    
 	@ViewBuilder
 	private func _directories() -> some View {
 		NBSection(.localized("Misc")) {

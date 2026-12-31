@@ -1,5 +1,5 @@
 import io,plistlib,tempfile,unittest,zipfile
-from verify_packaged import decode_table,scan_compiled,read_product_table,HOST
+from verify_packaged import decode_table,scan_compiled,read_product_table,verify_license,ROOT,HOST
 class Packaged(unittest.TestCase):
  def test_binary(self):
     val={'test':'已导入'};self.assertEqual(decode_table(plistlib.dumps(val,fmt=plistlib.FMT_BINARY)),val)
@@ -32,7 +32,13 @@ class RetiredSourcePrompts(unittest.TestCase):
  def test_even_one_localized_table_cannot_keep_a_dead_call_to_action(self):
     with self.archive("ja.lproj/Localizable.strings",plistlib.dumps({"Join Us on Discord":"旧文言"},fmt=plistlib.FMT_BINARY)) as z:
         with self.assertRaisesRegex(ValueError,"retired first-party label"):read_product_table(z,z.infolist()[0])
- def test_ordinary_bug_reports_credits_and_user_actions_remain_valid(self):
-    with self.archive("en.lproj/Localizable.strings",plistlib.dumps({"Submit Feedback":"Submit Feedback","Credits":"Credits","Add Source":"Add Source","Share":"Share"})) as z:
+ def test_neutral_attribution_and_user_actions_remain_valid(self):
+    with self.archive("en.lproj/Localizable.strings",plistlib.dumps({"Project attribution":"Project attribution","Original contributors":"Original contributors","Add Source":"Add Source","Share":"Share"})) as z:
         scan_compiled(z,HOST)
         self.assertEqual(len(read_product_table(z,z.infolist()[0])),4)
+ def test_only_verbatim_offline_license_is_accepted(self):
+    src=ROOT/'LICENSE'; canonical=src.read_bytes()
+    with self.archive("LICENSE",canonical) as z:verify_license(z,src)
+    for rel,contents in [("NotTheLicense",canonical),("LICENSE",canonical[:-30]),("LICENSE",b"?"+canonical[1:])]:
+        with self.subTest(rel=rel,size=len(contents)),self.archive(rel,contents) as z:
+            with self.assertRaisesRegex(ValueError,"packaged GPL license"):verify_license(z,src)

@@ -19,10 +19,15 @@ for root in app_roots:
         for marker in blocked:
             assert marker not in contents, f"first-party prompt guard: {p.relative_to(r)}: {marker}"
 settings=(views/'Settings/SettingsView.swift').read_text()
-assert 'Button(.localized("GitHub Repository")' not in settings
-assert 'Submit Feedback' in settings and '/issues/new/choose' in settings
-about=(views/'Settings/About/AboutView.swift').read_text()
-assert 'NBSection(.localized("Credits"))' in about and 'AsyncImage' not in about and 'UIApplication.open("https://github.com/' in about
+for token in ('Submit Feedback', 'GitHub Repository', 'About %@', 'Credits', '/issues/new/choose', '_feedbackURL'):
+    assert token not in settings, "retired settings action: " + token
+assert settings.count('NavigationLink(destination: ProjectAttributionView())') == 1
+detail=(views/'Settings/Attribution/ProjectAttributionView.swift').read_text()
+assert 'https://github.com/claration/Feather' in detail and all(n in detail for n in ('@claration', '@Nyasami', '@llsc12', 'GPL-3.0'))
+assert 'forResource: "LICENSE"' in detail and 'attribution.licenseText' in detail
+assert all(t not in detail for t in ('UIApplication.open','openURL','AsyncImage','Button {','Link(destination: URL','URLSession'))
+project=(r/'Feather.xcodeproj/project.pbxproj').read_text()
+assert 'LICENSE in Resources' in project and 'path = LICENSE; sourceTree = SOURCE_ROOT;' in project
 resolved=list((r/'Feather.xcworkspace').rglob('Package.resolved'))+list((r/'Feather.xcodeproj').rglob('Package.resolved'))
 assert resolved
 for p in resolved:
@@ -36,4 +41,4 @@ assert 'SourceBatch.load(urls)' in add and 'FR.handleSource(_sourceURL)' in add
 assert 'importSources(UIPasteboard.general.string)' in add and 'getSources()' in add
 assert '.task {' not in add, 'source dialog must not launch unsolicited source requests'
 
-print("PASS: known first-party promotion triggers and labels absent; source actions, credits and feedback retained; no listed ad SDK in resolved packages")
+print("PASS: known first-party promotion triggers and labels absent; source actions, neutral attribution and offline license retained; no listed ad SDK in resolved packages")

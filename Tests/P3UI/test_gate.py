@@ -113,7 +113,7 @@ class Observer(unittest.TestCase):
         n=dict(nodeType='Test Case',nodeIdentifier='FeatherSmoke/'+g.METHOD+'()',result='Passed')
         a=dict(testNodes=[n]);g.test_result(summ,a)
         with self.assertRaises(ValueError):g.test_result({**summ,'skippedTests':1},a)
-        n['nodeIdentifier']='FeatherSmoke/testP2ReleaseStorageCreditsAndPicker()'
+        n['nodeIdentifier']='FeatherSmoke/testReleaseStorageAttributionAndPicker()'
         with self.assertRaises(ValueError):g.test_result(summ,a)
         app=self.t/'Feather.app';app.mkdir();(app/'Feather').write_bytes(b'fake unit fixture')
         before=product.image(app);(app/'nested').write_bytes(b'changed')

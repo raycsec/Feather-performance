@@ -64,21 +64,34 @@ extension FeatherSmoke {
         bar.buttons.firstMatch.tap()
     }
 
-    private func aboutCredits() throws {
-        let about = app.buttons["About Feather"].firstMatch
-        try reach(about, upward: false); try noPromotion(); about.tap()
-        guard app.navigationBars["About"].waitForExistence(timeout: 8) else { throw Stop("aboutUnavailable") }
-        let credits = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "Credits")).firstMatch
-        guard credits.waitForExistence(timeout: 8) else { throw Stop("creditsUnavailable") }
-        // These are actual contributor buttons. Do not follow their external links.
-        for name in ["Asami", "Lakhan Lothiyi"] {
-            let button = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
-            try reach(button, upward: true); try noPromotion()
+    private func projectAttribution() throws {
+        let item = p2Element("settings.projectAttribution")
+        try reach(item, upward: true)
+        try noPromotion()
+        for obsolete in ["Submit Feedback", "GitHub Repository", "Credits", "About Feather"] {
+            guard !app.buttons[obsolete].exists else { throw Stop("obsoleteSettingsAction") }
         }
-        app.swipeUp(); try noPromotion()
+        item.tap()
+        let origin = p2Element("attribution.upstream")
+        guard origin.waitForExistence(timeout:8), [origin.label, origin.value as? String].compactMap({ $0 }).contains("https://github.com/claration/Feather") else {
+            throw Stop("upstreamNotIdentified")
+        }
+        let names = ["C (@claration)", "Asami (@Nyasami)", "Lakhan Lothiyi (@llsc12)"]
+        for name in names {
+            guard app.staticTexts[name].exists, !app.buttons[name].exists else { throw Stop("staticAttributionMissing") }
+        }
+        let licence = p2Element("attribution.readLicense")
+        try reach(licence, upward: false); licence.tap()
+        let text = p2Element("attribution.licenseText")
+        guard text.waitForExistence(timeout:8) else { throw Stop("offlineLicenseUnavailable") }
+        let body = [text.label, text.value as? String].compactMap { $0 }.joined(separator: " ")
+        guard body.contains("GNU GENERAL PUBLIC LICENSE"), body.contains("Version 3, 29 June 2007") else {
+            throw Stop("offlineLicenseUnavailable")
+        }
+        try noPromotion()
     }
 
-    @objc func testP2ReleaseStorageCreditsAndPicker() {
+    @objc func testReleaseStorageAttributionAndPicker() {
         continueAfterFailure = false
         executionTimeAllowance = 480
         do {
@@ -91,8 +104,8 @@ extension FeatherSmoke {
             print("P2_ROUTE sourcesAfterRestart")
             print("P2_ROUTE storage")
             try settingsStorage()
-            print("P2_ROUTE credits")
-            try aboutCredits()
+            print("P2_ROUTE attribution")
+            try projectAttribution()
             print("P2_ROUTE picker")
             try library()
             // Uses original UIKit Files route, unique filename, normal confirmation,

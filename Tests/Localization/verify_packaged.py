@@ -42,6 +42,13 @@ def scan_compiled(z,scope):
                 part=tail+chunk
                 if any(n in part for n in needles):raise ValueError('known first-party promotion marker in '+info.filename)
                 tail=part[-overlap:]
+def verify_license(z,source):
+    license_text=source.read_bytes()
+    try: info=z.getinfo(HOST+'/LICENSE')
+    except KeyError: raise ValueError("missing packaged GPL license") from None
+    if info.file_size != len(license_text) or z.read(info) != license_text:
+        raise ValueError("incomplete or different packaged GPL license")
+
 def verify(product,r=ROOT):
     tables={Path(rel).stem:json.loads((r/rel).read_text())['strings'] for rel in CATALOGS}
     tables['ExternalApp']=json.loads((r/'Feather/Resources/ExternalApp.xcstrings').read_text())['strings']
@@ -50,6 +57,8 @@ def verify(product,r=ROOT):
     count=0
     with zipfile.ZipFile(product) as z:
         scan_compiled(z,HOST)
+        # The application uses the canonical root license directly as a target resource.
+        verify_license(z,r/'LICENSE')
         checked_host_labels=set()
         for bundle,names in [(HOST,tables.keys()),(WIDGET,['TaskProgress'])]:
             for table in names:

@@ -500,7 +500,7 @@ jobs:
         if: ${{ !cancelled() && steps.picker_boot.outcome == 'success' }}
         timeout-minutes: 65
         run: bash Tests/P2UI/run.sh compile
-      - name: Check Settings storage, About credits and one real Files import across process restart
+      - name: Check Settings storage, neutral upstream and offline license, and one real Files import across process restart
         id: picker
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}
         timeout-minutes: 16
