@@ -1,0 +1,24 @@
+{
+  "source": "8f8f928215dffd57a600ae167dd0e471c8f35a96",
+  "run": 52966695397,
+  "job": 163994733619,
+  "platform": "actual Apple macOS Intel",
+  "authorizedFixture": true,
+  "cachedFoundationSizeNotCurrentOnLongerReplacementObservations": 2,
+  "testedReplacementFileModes": [
+    "0444",
+    "0600"
+  ],
+  "readOnlyOriginalIdentityAndBytesPreserved": true,
+  "sameURLDuplicateRemapWithoutChangesPassed": [
+    "xml",
+    "binary"
+  ],
+  "nativeSigningInputSuitesPassed": [
+    "SigningReview",
+    "ReviewedSignerDiagnostics",
+    "ReviewedProfilePackaging"
+  ],
+  "doesNotProveOwnerSpecificCause": true,
+  "notProofOfDeveloperSigningOrDeviceInstallation": true
+}
