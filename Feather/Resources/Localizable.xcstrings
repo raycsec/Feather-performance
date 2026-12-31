@@ -57,6 +57,18 @@
             "state" : "translated",
             "value" : "Versione della libreria non disponibile o incoerente. Importa di nuovo il pacchetto originale."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия в медиатеке недоступна или повреждена. Повторно импортируйте исходный пакет."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi di perpustakaan tidak tersedia atau datanya tidak konsisten. Impor ulang paket asli."
+          }
         }
       }
     },
@@ -115,6 +127,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Payload deve contenere una sola applicazione leggibile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В каталоге Payload должно быть ровно одно доступное для чтения приложение."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder Payload dalam paket harus berisi tepat satu aplikasi yang dapat dibaca."
           }
         }
       }
@@ -175,6 +199,18 @@
             "state" : "translated",
             "value" : "Contenuto del pacchetto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержимое пакета"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isi Paket"
+          }
         }
       }
     },
@@ -233,6 +269,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oggetti decompressi condivisi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общие распакованные объекты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objek bersama yang telah diekstrak"
           }
         }
       }
@@ -293,6 +341,18 @@
             "state" : "translated",
             "value" : "Usa Esporta per creare un IPA. La libreria non conserva una seconda copia dell’archivio."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте экспорт для создания IPA. В медиатеке не хранится дубликат архива."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan Ekspor untuk membuat IPA. Perpustakaan tidak menyimpan salinan arsip paket."
+          }
         }
       }
     },
@@ -351,6 +411,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apri nel Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть в Finder"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka di Finder"
           }
         }
       }
@@ -411,6 +483,18 @@
             "state" : "translated",
             "value" : "Precedente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebelumnya"
+          }
         }
       }
     },
@@ -469,6 +553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pagina"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страница"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halaman"
           }
         }
       }
@@ -529,6 +625,18 @@
             "state" : "translated",
             "value" : "Successiva"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berikutnya"
+          }
         }
       }
     },
@@ -588,6 +696,18 @@
             "state" : "translated",
             "value" : "Legge una pagina di nomi e dimensioni dei file. I dati vengono aperti solo su richiesta."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считывается одна страница имен и размеров файлов. Содержимое открывается только по запросу."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama dan ukuran file dibaca satu halaman setiap kali. Isi file hanya dibuka jika diminta."
+          }
         }
       }
     },
@@ -643,6 +763,18 @@
           }
         },
         "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Байты"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Byte"
@@ -706,6 +838,18 @@
             "state" : "translated",
             "value" : "Permessi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Права доступа"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
         }
       }
     },
@@ -764,6 +908,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modificato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменен"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terakhir diubah"
           }
         }
       }
@@ -824,6 +980,18 @@
             "state" : "translated",
             "value" : "Destinazione del collegamento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цель ссылки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tujuan tautan"
+          }
         }
       }
     },
@@ -882,6 +1050,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verifica e ispeziona il file di piccole dimensioni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить и просмотреть небольшой файл"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifikasi dan periksa file kecil"
           }
         }
       }
@@ -942,6 +1122,18 @@
             "state" : "translated",
             "value" : "Legge e verifica solo questo file, senza seguire collegamenti né eseguire il codice del pacchetto."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читается и проверяется только этот файл. Перехода по ссылкам и выполнения кода пакета не происходит."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya file ini yang dibaca dan diverifikasi. Tautan tidak diikuti dan kode di dalam bundel tidak dijalankan."
+          }
         }
       }
     },
@@ -1000,6 +1192,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dettagli elemento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведения об объекте"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail Item"
           }
         }
       }
@@ -1060,6 +1264,18 @@
             "state" : "translated",
             "value" : "Continua installazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить установку"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan penginstalan"
+          }
         }
       }
     },
@@ -1118,6 +1334,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile importare. Sblocca il dispositivo e controlla certificato, profilo e password selezionati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось импортировать. Разблокируйте устройство и проверьте выбранный сертификат, профиль и пароль."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor gagal. Buka kunci perangkat, lalu periksa sertifikat, profil, dan kata sandi yang dipilih."
           }
         }
       }
@@ -1273,6 +1501,18 @@
             "state" : "translated",
             "value" : "Impossibile spostare alcune credenziali precedenti. Sblocca il dispositivo e riapri Feather. Gli originali in conflitto vengono conservati, non sovrascritti."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоторые старые учетные данные не удалось перенести. Разблокируйте устройство и снова откройте Feather. Конфликтующие оригиналы сохраняются без перезаписи."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebagian kredensial lama tidak dapat dipindahkan. Buka kunci perangkat, lalu buka kembali Feather. Jika ada konflik, data asli dipertahankan dan tidak ditimpa."
+          }
         }
       }
     },
@@ -1331,6 +1571,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I documenti della libreria sono disponibili in File. Le credenziali importate restano private su questo dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Документы медиатеки доступны в приложении «Файлы». Импортированные учетные данные хранятся на устройстве в закрытом хранилище."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumen perpustakaan tersedia di app File. Kredensial yang diimpor disimpan secara privat di perangkat ini."
           }
         }
       }
@@ -1391,6 +1643,18 @@
             "state" : "translated",
             "value" : "%@ byte verificati."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверено байтов: %@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ byte telah diverifikasi."
+          }
         }
       }
     },
@@ -1449,6 +1713,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riduzione rilevata dello spazio allocato agli oggetti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наблюдаемое уменьшение места, выделенного пулу объектов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penurunan alokasi ruang kumpulan objek yang terukur"
           }
         }
       }
@@ -1509,6 +1785,18 @@
             "state" : "translated",
             "value" : "Punto di ripristino dell’importazione interrotta"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрольная точка прерванного импорта"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titik pemulihan untuk impor yang terputus"
+          }
         }
       }
     },
@@ -1567,6 +1855,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esamina il punto di ripristino"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть контрольную точку повтора"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau titik pemulihan untuk mencoba lagi"
           }
         }
       }
@@ -1627,6 +1927,18 @@
             "state" : "translated",
             "value" : "Copertura logica del punto di ripristino"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Логический объем контрольной точки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis yang dicakup titik pemulihan"
+          }
         }
       }
     },
@@ -1685,6 +1997,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un punto di ripristino privato può conservare i dati verificati delle voci per riprovare con lo stesso originale. I riferimenti non costituiscono una copia dei dati. Durante la manutenzione, il punto scade se ha più di 24 ore o se lo spazio libero è ridotto. Scartarlo non elimina versioni della libreria e potrebbe non liberare alcun blocco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В закрытой контрольной точке можно сохранить проверенные данные элементов и использовать их при повторе с тем же оригиналом. Ссылки не являются еще одной копией содержимого. При обслуживании контрольная точка автоматически истекает через 24 часа или при нехватке места. Ее удаление не удалит версию из медиатеки и может не освободить ни одного блока."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satu titik pemulihan privat dapat menyimpan data entri yang sudah diverifikasi untuk mengulangi impor dengan file asli yang sama. Referensi bukanlah salinan tambahan dari isi paket. Saat pemeliharaan, titik pemulihan otomatis kedaluwarsa jika usianya lebih dari 24 jam atau ruang disk hampir habis. Membuangnya tidak akan menghapus versi apa pun dari perpustakaan dan mungkin tidak membebaskan satu blok disk pun."
           }
         }
       }
@@ -1745,6 +2069,18 @@
             "state" : "translated",
             "value" : "Scartare solo il punto di ripristino esaminato? Può velocizzare un nuovo tentativo con lo stesso file originale. La sua copertura logica non garantisce spazio recuperabile."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить только проверенную контрольную точку? Она может ускорить повтор с тем же исходным файлом. Ее логический объем не гарантирует, что освободится столько же места."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buang hanya titik pemulihan yang telah ditinjau? Titik ini dapat mempercepat percobaan berikutnya dengan file asli yang sama. Ukuran logis yang dicakupnya bukan jaminan besarnya ruang yang bisa diperoleh kembali."
+          }
         }
       }
     },
@@ -1803,6 +2139,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun punto di ripristino disponibile per riprovare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет контрольной точки для повтора."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada titik pemulihan untuk mencoba lagi."
           }
         }
       }
@@ -1863,6 +2211,18 @@
             "state" : "translated",
             "value" : "Apri la versione conservata in File"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть сохраненную версию в «Файлах»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka versi yang dipertahankan di File"
+          }
         }
       }
     },
@@ -1921,6 +2281,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile aprire questa cartella in File."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть папку в приложении «Файлы»."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder ini tidak dapat dibuka di app File."
           }
         }
       }
@@ -1981,6 +2353,18 @@
             "state" : "translated",
             "value" : "Le esportazioni salvate sono documenti tuoi in File → Feather → Archives. Non vengono eliminate automaticamente."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраненные результаты экспорта — ваши документы в «Файлы» → Feather → Archives. Они не удаляются автоматически."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasil ekspor yang disimpan adalah dokumen Anda di File → Feather → Archives. Dokumen tersebut tidak dihapus secara otomatis."
+          }
         }
       }
     },
@@ -2039,6 +2423,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache private di immagini e rete"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытые кеши изображений и сети"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache gambar dan jaringan privat"
           }
         }
       }
@@ -2099,6 +2495,18 @@
             "state" : "translated",
             "value" : "Cache privata delle immagini (dati del gestore)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытый кеш изображений (данные поставщика)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache gambar privat (menurut penyedia)"
+          }
         }
       }
     },
@@ -2157,6 +2565,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite disco per immagini private"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дисковый лимит для закрытого кеша изображений"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batas ruang disk untuk cache gambar privat"
           }
         }
       }
@@ -2217,6 +2637,18 @@
             "state" : "translated",
             "value" : "Esamina pulizia cache immagini"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть очистку кеша изображений"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau pembersihan cache gambar"
+          }
         }
       }
     },
@@ -2275,6 +2707,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uso disco della cache HTTP condivisa (dati di sistema)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диск, занятый общим кешем HTTP (данные системы)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penggunaan disk HTTP bersama (menurut sistem)"
           }
         }
       }
@@ -2335,6 +2779,18 @@
             "state" : "translated",
             "value" : "Capacità cache HTTP"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Емкость кеша HTTP"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasitas cache HTTP"
+          }
         }
       }
     },
@@ -2393,6 +2849,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esamina pulizia cache risposte HTTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть очистку кеша ответов HTTP"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau pembersihan cache respons HTTP"
           }
         }
       }
@@ -2453,6 +2921,18 @@
             "state" : "translated",
             "value" : "Queste risposte gestite dal fornitore possono contenere URL privati. Nessuna voce viene mostrata o copiata in File. Svuotare una delle cache non rimuove cookie, credenziali o download dell’utente."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответы, которыми управляет поставщик, могут содержать закрытые URL. Записи не показываются и не копируются в «Файлы». Очистка любого из кешей не удаляет cookie, учетные данные и загруженные пользователем файлы."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respons yang dikelola penyedia ini mungkin berisi URL privat. Tidak ada entri yang ditampilkan atau disalin ke File. Mengosongkan salah satu cache tidak akan menghapus cookie, kredensial, atau unduhan pengguna."
+          }
         }
       }
     },
@@ -2511,6 +2991,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aree di lavoro temporanee"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Временные рабочие области"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kerja sementara"
           }
         }
       }
@@ -2571,6 +3063,18 @@
             "state" : "translated",
             "value" : "Allocazione stimata oltre il periodo di conservazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка занятого места после срока хранения"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan alokasi yang melewati masa simpan"
+          }
         }
       }
     },
@@ -2629,6 +3133,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esamina pulizia delle aree di lavoro scadute"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть очистку устаревших рабочих областей"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau pembersihan ruang kerja lama"
           }
         }
       }
@@ -2689,6 +3205,18 @@
             "state" : "translated",
             "value" : "Vengono considerate solo aree di lavoro private, note e vecchie. Sono esclusi gli usi attivi, le attività recenti e la casella privata dei download. Gli IPA temporanei condivisi scadono al termine dell’ultimo utilizzo o durante una pulizia al successivo avvio."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рассматриваются только старые распознанные закрытые рабочие области. Активные резервы, недавние операции и закрытая папка входящих загрузок исключаются. Общие временные IPA удаляются после последнего использования или при последующей очистке во время запуска."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya ruang kerja privat lama yang dikenali yang dipertimbangkan. Ruang yang masih dipinjam, pekerjaan terbaru, dan kotak masuk unduhan privat dikecualikan. IPA sementara yang dibagikan akan kedaluwarsa setelah masa pinjam terakhir berakhir atau saat pembersihan pada peluncuran baru app berikutnya."
+          }
         }
       }
     },
@@ -2747,6 +3275,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oggetti della libreria senza riferimenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объекты медиатеки без ссылок"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objek perpustakaan tanpa referensi"
           }
         }
       }
@@ -2807,6 +3347,18 @@
             "state" : "translated",
             "value" : "Verifica potenziali oggetti orfani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить возможные потерянные объекты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifikasi kandidat objek tanpa referensi"
+          }
         }
       }
     },
@@ -2865,6 +3417,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vengono controllati i manifest privati e la titolarità degli oggetti. Si possono eliminare solo gli oggetti verificati a cui non fa riferimento alcuna versione. Una libreria danneggiata o una transazione incompleta interrompe la pulizia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяются закрытые манифесты и принадлежность объектов. Можно удалить только проверенные объекты, на которые не ссылается ни одна версия. Повреждение медиатеки или незавершенная транзакция останавливают очистку."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan ini secara khusus memeriksa manifes privat dan kepemilikan objek. Hanya objek yang terverifikasi tidak dirujuk oleh versi mana pun yang dapat dihapus. Pembersihan berhenti jika perpustakaan rusak atau ada transaksi yang belum selesai."
           }
         }
       }
@@ -2925,6 +3489,18 @@
             "state" : "translated",
             "value" : "Rilevato dopo la pulizia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измерено после очистки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasil pengukuran setelah pembersihan"
+          }
         }
       }
     },
@@ -2983,6 +3559,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riduzione dell’uso della categoria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшение занятого места в категории"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penurunan penggunaan ruang kategori"
           }
         }
       }
@@ -3043,6 +3631,18 @@
             "state" : "translated",
             "value" : "I gestori possono liberare spazio in modo asincrono. I campioni possono differire dalla stima e dal risparmio effettivo sul dispositivo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставщики могут освобождать место асинхронно. Измерения могут отличаться от оценки и от фактической экономии на всем устройстве."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyedia dapat mengeluarkan data dari cache secara asinkron. Hasil pengukuran ini dapat berbeda dari perkiraan maupun ruang yang benar-benar dihemat di seluruh perangkat."
+          }
         }
       }
     },
@@ -3101,6 +3701,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Azioni di archiviazione sicure"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безопасные операции с хранилищем"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tindakan penyimpanan yang aman"
           }
         }
       }
@@ -3161,6 +3773,18 @@
             "state" : "translated",
             "value" : "Svuotare solo questa categoria?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить только эту категорию?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosongkan kategori ini saja?"
+          }
         }
       }
     },
@@ -3219,6 +3843,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conferma pulizia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить очистку"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfirmasi pembersihan"
           }
         }
       }
@@ -3279,6 +3915,18 @@
             "state" : "translated",
             "value" : "Spazio stimato idoneo alla pulizia:"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расчетный объем, доступный для очистки:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan penggunaan ruang yang memenuhi syarat untuk dibersihkan:"
+          }
         }
       }
     },
@@ -3337,6 +3985,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Al momento della verifica non c’era nulla da eliminare in questa categoria."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На момент проверки в этой категории нечего было очищать."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada item dalam kategori ini yang memenuhi syarat saat diperiksa."
           }
         }
       }
@@ -3397,6 +4057,18 @@
             "state" : "translated",
             "value" : "Pulizia non autorizzata. L’archivio potrebbe essere occupato, non disponibile o danneggiato."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистка не разрешена. Возможно, хранилище занято, недоступно или повреждено."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan tidak diizinkan. Penyimpanan mungkin sedang digunakan, tidak tersedia, atau rusak."
+          }
         }
       }
     },
@@ -3455,6 +4127,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pulizia completata. Sono mostrate solo le variazioni misurate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистка завершена. Показаны только измеренные изменения."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan selesai. Hanya perubahan yang terukur yang ditampilkan."
           }
         }
       }
@@ -3515,6 +4199,18 @@
             "state" : "translated",
             "value" : "Si possono migrare solo le versioni registrate nel database e presenti nella cartella delle app firmate o non firmate di questa app. Le firme esistenti e il contenuto dei file non cambiano."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно перенести только версии, зарегистрированные в базе данных и находящиеся в папке подписанных или неподписанных приложений. Существующие подписи и содержимое файлов не изменяются."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya versi yang tercatat di basis data dan berada dalam folder Signed atau Unsigned milik app ini yang dapat diadopsi. Tanda tangan yang sudah ada dan isi file tidak diubah."
+          }
         }
       }
     },
@@ -3573,6 +4269,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le versioni precedenti non hanno una ricevuta privata che attesti la proprietà della loro cartella in File. Feather non può garantire che sia sicuro eliminare file modificabili dall’esterno. Dopo la migrazione restano in File; nessuno spazio viene recuperato automaticamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для старых версий нет закрытой записи, подтверждающей принадлежность папки в «Файлах». Feather не может доказать, что эти доступные для внешнего редактирования файлы можно безопасно удалить. Они сохраняются после переноса; автоматически место не освобождается."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi lama tidak memiliki bukti kepemilikan privat untuk foldernya di File. Feather tidak dapat memastikan bahwa file yang dapat diedit dari luar ini aman untuk dihapus. File tersebut tetap ada di File setelah migrasi; ruang yang dapat diperoleh kembali secara otomatis adalah nol."
           }
         }
       }
@@ -3633,6 +4341,18 @@
             "state" : "translated",
             "value" : "Versione precedente selezionata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранная старая версия"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi lama yang dipilih"
+          }
         }
       }
     },
@@ -3691,6 +4411,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dimensione logica della versione precedente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Логический размер старой версии"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis versi lama"
           }
         }
       }
@@ -3751,6 +4483,18 @@
             "state" : "translated",
             "value" : "Spazio allocato alla versione precedente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место, выделенное старой версии"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran teralokasi versi lama"
+          }
         }
       }
     },
@@ -3809,6 +4553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spazio recuperabile in sicurezza qui"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь можно безопасно освободить"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang yang aman untuk diperoleh kembali di sini"
           }
         }
       }
@@ -3869,6 +4625,18 @@
             "state" : "translated",
             "value" : "Questa versione ha già un’istantanea privata. L’originale resta in File."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У этой версии уже есть закрытый снимок. Оригинал остается в «Файлах»."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi ini sudah memiliki rekam jepret privat. File asli tetap ada di File."
+          }
         }
       }
     },
@@ -3927,6 +4695,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migra e conserva l’originale"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенести и сохранить оригинал"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrasikan dan pertahankan file asli"
           }
         }
       }
@@ -3987,6 +4767,18 @@
             "state" : "translated",
             "value" : "Verifica della versione…"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка версии…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa versi…"
+          }
         }
       }
     },
@@ -4045,6 +4837,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versioni precedenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старые версии"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi lama"
           }
         }
       }
@@ -4105,6 +4909,18 @@
             "state" : "translated",
             "value" : "Nessuna versione precedente idonea."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подходящие старые версии не найдены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ditemukan versi lama yang memenuhi syarat."
+          }
         }
       }
     },
@@ -4163,6 +4979,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrazione della libreria precedente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенос старой медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrasi perpustakaan lama"
           }
         }
       }
@@ -4223,6 +5051,18 @@
             "state" : "translated",
             "value" : "Archivio precedente o database non disponibile."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старое хранилище или база данных недоступны."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan lama atau basis data tidak tersedia."
+          }
         }
       }
     },
@@ -4281,6 +5121,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrare questa versione nella libreria privata?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенести эту версию в закрытую медиатеку?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrasikan versi ini ke perpustakaan privat?"
           }
         }
       }
@@ -4341,6 +5193,18 @@
             "state" : "translated",
             "value" : "Solo la versione selezionata viene aggiunta all’archivio condiviso. La cartella originale in File non viene mai eliminata."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В общее хранилище добавляется только выбранная версия. Исходная папка в «Файлах» не удаляется."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya versi yang dipilih yang ditambahkan ke penyimpanan bersama. Folder asli di File tidak pernah dihapus."
+          }
         }
       }
     },
@@ -4399,6 +5263,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile verificare questa versione. I suoi file sono stati conservati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить версию. Ее файлы сохранены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi ini tidak dapat diverifikasi. File-filenya dipertahankan."
           }
         }
       }
@@ -4459,6 +5335,18 @@
             "state" : "translated",
             "value" : "Istantanea privata verificata e pronta. File originali conservati."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверенный закрытый снимок готов. Исходные файлы сохранены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekam jepret privat yang terverifikasi sudah siap. File asli dipertahankan."
+          }
         }
       }
     },
@@ -4517,6 +5405,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una delle attività utilizza questa versione o è in corso. Riprova al termine delle attività."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия занята задачей либо еще есть выполняющиеся задачи. Повторите попытку после их завершения."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada tugas yang memegang versi ini atau sedang berjalan. Coba lagi setelah semua tugas selesai."
           }
         }
       }
@@ -4577,6 +5477,18 @@
             "state" : "translated",
             "value" : "Migrazione in pausa. L’originale è ancora disponibile; seleziona la versione per riprendere."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенос приостановлен. Оригинал доступен; выберите версию, чтобы продолжить."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrasi dijeda. File asli tetap tersedia; pilih versinya untuk melanjutkan."
+          }
         }
       }
     },
@@ -4635,6 +5547,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dati di abbinamento del dispositivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные сопряжения устройства"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data pemasangan perangkat"
           }
         }
       }
@@ -4695,6 +5619,18 @@
             "state" : "translated",
             "value" : "Dati di ripristino protetti e file non identificati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Защищенные данные восстановления и неопознанные файлы"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File pemulihan yang dilindungi dan file yang tidak teridentifikasi"
+          }
         }
       }
     },
@@ -4753,6 +5689,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivio della libreria non riconosciuto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неопознанное хранилище медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan perpustakaan yang tidak dikenali"
           }
         }
       }
@@ -4813,6 +5761,18 @@
             "state" : "translated",
             "value" : "Importazioni decompresse temporanee"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Временные распакованные данные импорта"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasil impor yang diekstrak sementara"
+          }
         }
       }
     },
@@ -4871,6 +5831,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copie di lavoro per la firma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочие копии для подписи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salinan kerja untuk penandatanganan"
           }
         }
       }
@@ -4931,6 +5903,18 @@
             "state" : "translated",
             "value" : "IPA temporanei di installazione ed esportazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Временные IPA для установки и экспорта"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA sementara untuk penginstalan dan ekspor"
+          }
         }
       }
     },
@@ -4989,6 +5973,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aree di lavoro private per i trasferimenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытые рабочие области передачи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kerja transfer privat"
           }
         }
       }
@@ -5049,6 +6045,18 @@
             "state" : "translated",
             "value" : "Esamina la migrazione della libreria precedente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть перенос старой медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau migrasi perpustakaan lama"
+          }
         }
       }
     },
@@ -5107,6 +6115,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestisci registri e conservazione della diagnostica"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управлять хранением диагностических журналов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelola masa simpan diagnostik dan log"
           }
         }
       }
@@ -5167,6 +6187,18 @@
             "state" : "translated",
             "value" : "Esamina pulizia di cache e oggetti orfani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть очистку кеша и потерянных объектов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau pembersihan cache dan objek tanpa referensi"
+          }
         }
       }
     },
@@ -5225,6 +6257,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Casella privata dei download"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытая папка входящих загрузок"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotak masuk unduhan privat"
           }
         }
       }
@@ -5285,6 +6329,18 @@
             "state" : "translated",
             "value" : "Archivio trasferimenti completati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные завершенных передач"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan untuk transfer yang selesai"
+          }
         }
       }
     },
@@ -5343,6 +6399,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cartelle di consegna"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папки передачи между этапами"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktori serah terima"
           }
         }
       }
@@ -5403,6 +6471,18 @@
             "state" : "translated",
             "value" : "Cartelle delle bozze in arrivo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папки входящих черновиков"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktori draf yang masuk"
+          }
         }
       }
     },
@@ -5461,6 +6541,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questi file privati sono gestiti dal servizio download. Le importazioni attive ne riservano l’uso; le consegne interrotte potrebbero riprendere. Completamento, annullamento e scadenza sono gestiti dal responsabile del trasferimento. Questa schermata si limita a misurarli."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этими закрытыми файлами управляет служба загрузки. Активный импорт сохраняет резерв; прерванную передачу иногда можно продолжить. За завершение, отмену и истечение срока отвечает владелец передачи. Здесь показаны только измерения."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layanan unduhan mengelola file privat ini. Impor aktif mempertahankan hak pinjam; serah terima yang terputus mungkin masih bisa dilanjutkan. Komponen pengelola transfer menangani penyelesaian, pembatalan, dan kedaluwarsa. Layar ini hanya mengukur penggunaan ruangnya."
           }
         }
       }
@@ -5521,6 +6613,18 @@
             "state" : "translated",
             "value" : "Adattiva (in base al contenuto)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адаптивное (по содержимому)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptif (sesuai isi)"
+          }
         }
       }
     },
@@ -5579,6 +6683,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’impostazione controlla i file IPA esportati, non la libreria su questo dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройка относится к экспортируемым IPA, а не к медиатеке на устройстве."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan ini mengatur file IPA yang diekspor, bukan perpustakaan di perangkat ini."
           }
         }
       }
@@ -5639,6 +6755,18 @@
             "state" : "translated",
             "value" : "Scrittura più veloce"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максимальная скорость записи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penulisan tercepat"
+          }
         }
       }
     },
@@ -5697,6 +6825,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archiviazione bilanciata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбалансированное хранение"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan seimbang"
           }
         }
       }
@@ -5757,6 +6897,18 @@
             "state" : "translated",
             "value" : "Privilegia il risparmio di spazio"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экономить место"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utamakan penghematan ruang"
+          }
         }
       }
     },
@@ -5815,6 +6967,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuovi dati della libreria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые данные медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data perpustakaan baru"
           }
         }
       }
@@ -5875,6 +7039,18 @@
             "state" : "translated",
             "value" : "I dati identici vengono riutilizzati in tutte le modalità. La scrittura più veloce conserva i nuovi dati senza comprimerli. La modalità bilanciata comprime le ripetizioni evidenti; quella a spazio ridotto prova anche altri dati promettenti. Le modifiche non riscrivono la libreria. I limiti di energia e memoria hanno la precedenza."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Во всех режимах одинаковые данные используются повторно. Быстрая запись сохраняет новые данные без сжатия. Сбалансированный режим сжимает очевидные повторы, а режим экономии также проверяет другие подходящие данные. Изменения не переписывают медиатеку. Ограничения питания и памяти имеют приоритет."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data yang identik digunakan kembali di semua mode. Mode penulisan tercepat menyimpan data baru tanpa kompresi. Mode seimbang mengompresi data dengan pengulangan yang jelas; mode hemat ruang juga menguji data lain yang berpotensi diperkecil. Mengubah pengaturan tidak menulis ulang perpustakaan Anda. Batas daya dan memori tetap diutamakan."
+          }
         }
       }
     },
@@ -5933,6 +7109,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestione spazio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление хранилищем"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manajemen penyimpanan"
           }
         }
       }
@@ -5993,6 +7181,18 @@
             "state" : "translated",
             "value" : "Allocazione dei file misurata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измеренное выделенное место для файлов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang file yang terukur"
+          }
         }
       }
     },
@@ -6051,6 +7251,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oggetti condivisi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общие объекты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objek bersama"
           }
         }
       }
@@ -6111,6 +7323,18 @@
             "state" : "translated",
             "value" : "Metadati della libreria"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Метаданные медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadata perpustakaan"
+          }
         }
       }
     },
@@ -6169,6 +7393,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pacchetti precedenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старые пакеты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundel lama"
           }
         }
       }
@@ -6229,6 +7465,18 @@
             "state" : "translated",
             "value" : "Archivi IPA salvati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраненные архивы IPA"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arsip IPA tersimpan"
+          }
         }
       }
     },
@@ -6288,6 +7536,18 @@
             "state" : "translated",
             "value" : "Aree di lavoro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочие области"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kerja"
+          }
         }
       }
     },
@@ -6346,6 +7606,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Immagini ed elementi conservati in File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображения и сохраненные элементы в «Файлах»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilustrasi dan item yang dipertahankan di File"
           }
         }
       }
@@ -6501,6 +7773,18 @@
             "state" : "translated",
             "value" : "File di credenziali protetti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Защищенные файлы учетных данных"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File kredensial yang dilindungi"
+          }
         }
       }
     },
@@ -6559,6 +7843,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Misurazione dell’allocazione dei file…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измерение выделенного файлам места…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengukur alokasi ruang file…"
           }
         }
       }
@@ -6619,6 +7915,18 @@
             "state" : "translated",
             "value" : "Scansione parziale: le voci non disponibili o in fase di modifica non sono state contate."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неполное сканирование: недоступные или изменяемые элементы не учтены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemindaian sebagian: entri yang tidak tersedia atau sedang berubah tidak dihitung."
+          }
         }
       }
     },
@@ -6677,6 +7985,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ultima scansione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее сканирование"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemindaian terakhir"
           }
         }
       }
@@ -6737,6 +8057,18 @@
             "state" : "translated",
             "value" : "Spazio ora disponibile sul volume"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас доступно на томе"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang yang kini tersedia pada volume"
+          }
         }
       }
     },
@@ -6795,6 +8127,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Capacità del volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Емкость тома"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasitas volume"
           }
         }
       }
@@ -6855,6 +8199,18 @@
             "state" : "translated",
             "value" : "Ripeti scansione dello spazio"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить сканирование хранилища"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindai ulang penyimpanan"
+          }
         }
       }
     },
@@ -6913,6 +8269,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sono i blocchi allocati ai file nelle categorie misurate, non l’uso complessivo del dispositivo né spazio libero garantito. I riferimenti a oggetti condivisi e i collegamenti fisici non vengono contati due volte. Le allocazioni dei cloni APFS possono sovrapporsi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это выделенные файловые блоки в измеренных категориях, а не использование всего устройства или гарантированно свободное место. Ссылки на общие объекты и жесткие ссылки не учитываются дважды. Блоки клонов APFS могут пересекаться."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angka ini menunjukkan blok disk yang dialokasikan ke file dalam kategori yang diukur, bukan penggunaan seluruh perangkat atau jaminan ruang kosong. Referensi ke objek bersama dan tautan keras tidak dihitung dua kali. Alokasi untuk klon APFS dapat saling tumpang tindih."
           }
         }
       }
@@ -6973,6 +8341,18 @@
             "state" : "translated",
             "value" : "Versioni della libreria"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версии в медиатеке"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi dalam perpustakaan"
+          }
         }
       }
     },
@@ -7031,6 +8411,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versioni archiviate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраненные версии"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi tersimpan"
           }
         }
       }
@@ -7091,6 +8483,18 @@
             "state" : "translated",
             "value" : "Contenuto logico di tutte le versioni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Логический объем данных всех версий"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis isi semua versi"
+          }
         }
       }
     },
@@ -7149,6 +8553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rappresentazione archiviata degli oggetti unici"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраненное представление уникальных объектов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran objek unik dalam bentuk tersimpan"
           }
         }
       }
@@ -7209,6 +8625,18 @@
             "state" : "translated",
             "value" : "Allocazione del deposito oggetti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место, выделенное пулу объектов"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang kumpulan objek"
+          }
         }
       }
     },
@@ -7267,6 +8695,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ultima firma: nuovi dati logici"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя подпись: новые логические данные"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penandatanganan terakhir: ukuran logis konten baru"
           }
         }
       }
@@ -7327,6 +8767,18 @@
             "state" : "translated",
             "value" : "Ultima firma: nuova rappresentazione archiviata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя подпись: новое сохраненное представление"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penandatanganan terakhir: ukuran data baru dalam bentuk tersimpan"
+          }
         }
       }
     },
@@ -7385,6 +8837,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incrementi di firma misurati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измеренные добавления при подписи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambahan dari penandatanganan yang terukur"
           }
         }
       }
@@ -7445,6 +8909,18 @@
             "state" : "translated",
             "value" : "Versioni firmate misurate"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измерено подписанных версий"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi bertanda tangan yang telah diukur"
+          }
         }
       }
     },
@@ -7503,6 +8979,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gli incrementi di firma contano i nuovi byte non compressi degli oggetti al salvataggio, non lo spazio fisico liberato eliminando una versione firmata. Le versioni precedenti senza ricevuta non sono misurate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавления при подписи — это новые байты несжатых объектов на момент фиксации, а не физические байты, освобождаемые удалением подписанной версии. Старые версии без подтверждающей записи не измерены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambahan dari penandatanganan menghitung byte objek baru tanpa kompresi saat perubahan dicatat, bukan byte fisik yang dibebaskan dengan menghapus suatu versi bertanda tangan. Versi lama tanpa bukti pencatatan tetap tidak terukur."
           }
         }
       }
@@ -7563,6 +9051,18 @@
             "state" : "translated",
             "value" : "Aree di lavoro e prenotazioni d’uso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочие области и резервы"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kerja dan hak pinjam"
+          }
         }
       }
     },
@@ -7621,6 +9121,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocazione delle aree prenotate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место, выделенное зарезервированным областям"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang kerja yang dipinjam"
           }
         }
       }
@@ -7681,6 +9193,18 @@
             "state" : "translated",
             "value" : "Cartelle prenotate rilevate"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обнаруженные зарезервированные папки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktori teramati yang sedang dipinjam"
+          }
         }
       }
     },
@@ -7739,6 +9263,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Altre aree di lavoro attuali"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие текущие рабочие области"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kerja aktif lainnya"
           }
         }
       }
@@ -7799,6 +9335,18 @@
             "state" : "translated",
             "value" : "Oltre il periodo di conservazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По истечении срока хранения"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melewati masa simpan pekerjaan lama"
+          }
         }
       }
     },
@@ -7857,6 +9405,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attività in esecuzione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполняющиеся задачи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tugas yang sedang berjalan"
           }
         }
       }
@@ -7917,6 +9477,18 @@
             "state" : "translated",
             "value" : "Le copie di lavoro temporanee per la firma e gli archivi distribuiti per l’installazione appartengono alle loro attività. Una vecchia cartella è solo candidata alla pulizia; gli usi attivi sono protetti. Questa schermata non può rimuoverli."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Временные копии для подписи и выдаваемые установочные архивы принадлежат своим задачам. Старая папка лишь рассматривается для очистки; активные резервы защищены. С этого экрана их удалить нельзя."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salinan kerja sementara untuk penandatanganan dan arsip yang disajikan untuk penginstalan dikelola oleh tugas masing-masing. Direktori lama hanya menjadi kandidat pembersihan; hak pinjam yang masih aktif dilindungi. Item tersebut tidak dapat dihapus dari layar ini."
+          }
         }
       }
     },
@@ -7975,6 +9547,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dettagli spazio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведения о хранилище"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail penyimpanan"
           }
         }
       }
@@ -8035,6 +9619,18 @@
             "state" : "translated",
             "value" : "Pacchetti importati precedenti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старые импортированные пакеты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundel impor lama"
+          }
         }
       }
     },
@@ -8093,6 +9689,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pacchetti firmati precedenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старые подписанные пакеты"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundel lama yang telah ditandatangani"
           }
         }
       }
@@ -8153,6 +9761,18 @@
             "state" : "translated",
             "value" : "Metadati privati e viste della libreria"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытые метаданные и представления медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadata privat dan representasi perpustakaan"
+          }
         }
       }
     },
@@ -8211,6 +9831,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segmenti di registro consolidati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраненные сегменты журнала"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmen log yang sudah dicatat"
           }
         }
       }
@@ -8271,6 +9903,18 @@
             "state" : "translated",
             "value" : "Spazio allocato ai registri privati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место, выделенное закрытым журналам"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang log privat"
+          }
         }
       }
     },
@@ -8329,6 +9973,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache di rete privata (dimensione segnalata)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрытый сетевой кеш (заявленный размер)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache jaringan privat (ukuran yang dilaporkan)"
           }
         }
       }
@@ -8389,6 +10045,18 @@
             "state" : "translated",
             "value" : "Le categorie private mostrano solo i totali. Il portachiavi, le fonti esterne e le cache del sistema non vengono analizzati. Non è disponibile qui la pulizia di versioni persistenti, esportazioni, credenziali e indici privati."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для закрытых категорий показаны только итоги. Связка ключей, внешние источники и системные кеши не сканируются. Здесь нельзя очистить постоянные версии медиатеки, экспортированные файлы, учетные данные и закрытые индексы."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategori privat hanya menampilkan total. Isi Rantai Kunci, sumber eksternal, dan cache milik sistem tidak dipindai. Versi perpustakaan yang disimpan permanen, hasil ekspor, kredensial, dan indeks privat tidak dapat dibersihkan di sini."
+          }
         }
       }
     },
@@ -8447,6 +10115,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteprime rigenerabili"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстанавливаемые миниатюры"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau yang dapat dibuat ulang"
           }
         }
       }
@@ -8507,6 +10187,18 @@
             "state" : "translated",
             "value" : "Allocazione anteprime gestite"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место управляемых миниатюр"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang pratinjau terkelola"
+          }
         }
       }
     },
@@ -8565,6 +10257,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Altro spazio allocato in File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочее место в «Файлах»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang item lain di File"
           }
         }
       }
@@ -8625,6 +10329,18 @@
             "state" : "translated",
             "value" : "Esamina e cancella le anteprime selezionate"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть и очистить выбранные миниатюры"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau dan bersihkan pratinjau yang dipilih"
+          }
         }
       }
     },
@@ -8683,6 +10399,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non misurato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не измерено"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum diukur"
           }
         }
       }
@@ -8743,6 +10471,18 @@
             "state" : "translated",
             "value" : "Logico:"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Логический объем:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis:"
+          }
         }
       }
     },
@@ -8801,6 +10541,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocato:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выделено:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran teralokasi:"
           }
         }
       }
@@ -8861,6 +10613,18 @@
             "state" : "translated",
             "value" : "In uso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используется"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sedang digunakan"
+          }
         }
       }
     },
@@ -8919,6 +10683,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ultima pulizia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя очистка"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembersihan terakhir"
           }
         }
       }
@@ -8979,6 +10755,18 @@
             "state" : "translated",
             "value" : "Allocazione verificata dei file scollegati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверенный объем удаленных ссылок"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi file terverifikasi yang tautannya dilepas"
+          }
         }
       }
     },
@@ -9037,6 +10825,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variazione osservata dello spazio libero sul volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наблюдаемое изменение свободного места на томе"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan terukur pada ruang kosong volume"
           }
         }
       }
@@ -9097,6 +10897,18 @@
             "state" : "translated",
             "value" : "Le variazioni di spazio libero riflettono anche altre attività del dispositivo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменение свободного места также зависит от других операций на устройстве."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan ruang kosong juga mencerminkan aktivitas lain di perangkat."
+          }
         }
       }
     },
@@ -9155,6 +10967,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocazione rimovibile stimata: %@. I file condivisi e modificati vengono conservati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка объема, который можно удалить: %@. Общие и измененные файлы сохраняются."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan alokasi file yang dapat dihapus: %@. File yang digunakan bersama atau sudah diubah tetap disimpan."
           }
         }
       }
@@ -9215,6 +11039,18 @@
             "state" : "translated",
             "value" : "Cache delle anteprime"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кеш миниатюр"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache pratinjau"
+          }
         }
       }
     },
@@ -9273,6 +11109,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteprime icone della libreria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миниатюры значков медиатеки"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau ikon perpustakaan"
           }
         }
       }
@@ -9333,6 +11181,18 @@
             "state" : "translated",
             "value" : "Anteprime grafiche di Feather"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миниатюры иллюстраций Feather"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau ilustrasi Feather"
+          }
         }
       }
     },
@@ -9391,6 +11251,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apri la cache di Feather in File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть кеш Feather в «Файлах»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Cache Feather di File"
           }
         }
       }
@@ -9451,6 +11323,18 @@
             "state" : "translated",
             "value" : "Dimensione logica gestita"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управляемый логический размер"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis yang dikelola"
+          }
         }
       }
     },
@@ -9509,6 +11393,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allocazione gestita"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управляемое выделенное место"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alokasi ruang yang dikelola"
           }
         }
       }
@@ -9569,6 +11465,18 @@
             "state" : "translated",
             "value" : "File gestiti unici"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уникальные управляемые файлы"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File unik yang dikelola"
+          }
         }
       }
     },
@@ -9627,6 +11535,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In File vengono condivise solo le anteprime rigenerabili. Le immagini di rete possono essere private e restano nella cache di rete separata. Credenziali, pacchetti installati e cronologia delle operazioni non vengono mai cancellati qui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В «Файлах» доступны только восстанавливаемые миниатюры. Сетевые изображения могут быть закрытыми и остаются в отдельном кеше. Учетные данные, установленные пакеты и история операций здесь никогда не удаляются."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya pratinjau yang dapat dibuat ulang yang dibagikan di File. Gambar jaringan mungkin bersifat privat dan tetap berada dalam cache jaringan yang terpisah. Kredensial, paket yang terinstal, dan riwayat operasi tidak pernah dibersihkan di sini."
           }
         }
       }
@@ -9687,6 +11607,18 @@
             "state" : "translated",
             "value" : "Dimensione logica"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Логический размер"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran logis"
+          }
         }
       }
     },
@@ -9745,6 +11677,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dimensione allocata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выделенное место"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran teralokasi"
           }
         }
       }
@@ -9805,6 +11749,18 @@
             "state" : "translated",
             "value" : "Mancante o non disponibile"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсутствует или недоступно"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ditemukan atau tidak tersedia"
+          }
         }
       }
     },
@@ -9863,6 +11819,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Svuota questa categoria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить эту категорию"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosongkan kategori ini"
           }
         }
       }
@@ -9923,6 +11891,18 @@
             "state" : "translated",
             "value" : "Altri file ordinari"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие обычные файлы"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File biasa lainnya"
+          }
         }
       }
     },
@@ -9981,6 +11961,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gli altri file in Previews e Recovered Items sono a tua disposizione in File. La pulizia non elimina mai ricorsivamente cartelle sconosciute."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие файлы в папках Previews и Recovered Items можно просмотреть в «Файлах». При очистке незнакомые папки никогда не удаляются рекурсивно."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File lain di Previews dan Recovered Items adalah milik Anda dan dapat ditinjau di File. Pembersihan tidak pernah menghapus folder yang tidak dikenali beserta seluruh isinya secara rekursif."
           }
         }
       }
@@ -10041,6 +12033,18 @@
             "state" : "translated",
             "value" : "Riprova il recupero di spazio in sospeso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить отложенное освобождение места"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi pengembalian ruang yang tertunda"
+          }
         }
       }
     },
@@ -10099,6 +12103,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteprime identiche condividono un solo file tra categorie. Svuotare una categoria mantiene i file ancora utilizzati altrove. I file modificati vengono conservati e le anteprime mancanti rigenerate quando servono. I byte allocati sono misurazioni del file system, non una garanzia di spazio libero."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одинаковые миниатюры разных категорий используют один файл. При очистке категории файлы, нужные другим категориям, сохраняются. Измененные файлы остаются; отсутствующие миниатюры создаются по мере необходимости. Выделенные байты — результат измерений файловой системы, а не гарантия свободного места."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau identik memakai satu file bersama lintas kategori. Jika satu kategori dikosongkan, file yang masih digunakan di tempat lain tetap ada. File yang telah diubah dipertahankan; pratinjau yang hilang dibuat ulang saat dibutuhkan. Jumlah byte teralokasi merupakan hasil pengukuran sistem file, bukan jaminan ruang kosong."
           }
         }
       }
@@ -10159,6 +12175,18 @@
             "state" : "translated",
             "value" : "Cancellare le anteprime selezionate?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить выбранные миниатюры?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bersihkan pratinjau yang dipilih?"
+          }
         }
       }
     },
@@ -10217,6 +12245,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questa categoria è in uso. Riprova al termine dell’anteprima."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категория используется. Повторите после завершения создания миниатюры."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategori ini sedang digunakan. Coba lagi setelah pratinjau selesai."
           }
         }
       }
@@ -10277,6 +12317,18 @@
             "state" : "translated",
             "value" : "La cartella della cache non è disponibile. Gli altri file non sono stati toccati."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папка кеша недоступна. Другие файлы не затронуты."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder cache tidak tersedia. File lain tidak diubah."
+          }
         }
       }
     },
@@ -10335,6 +12387,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il catalogo privato della cache non è leggibile. I file esistenti sono stati conservati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать закрытый каталог кеша. Существующие файлы сохранены."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katalog cache privat tidak dapat dibaca. File yang sudah ada tetap dipertahankan."
           }
         }
       }
@@ -10395,6 +12459,18 @@
             "state" : "translated",
             "value" : "Scegli un archivio da File o da un’unità esterna. Feather legge l’originale sul posto; estrazione e firma usano un’area privata del dispositivo. La sorgente non viene mai modificata."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите архив в «Файлах» или на внешнем диске. Feather читает оригинал на месте; распаковка и подпись выполняются в закрытой рабочей области на устройстве. Источник не изменяется."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih arsip dari File atau drive eksternal. Feather membaca file asli di tempatnya; ekstraksi dan penandatanganan menggunakan ruang sementara privat di perangkat ini. File sumber tidak pernah diubah."
+          }
         }
       }
     },
@@ -10453,6 +12529,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scegli o importa un’identità di firma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать или импортировать ключ и сертификат для подписи"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih atau impor identitas penandatanganan"
           }
         }
       }
@@ -10513,6 +12601,18 @@
             "state" : "translated",
             "value" : "Continua nella libreria"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить в медиатеке"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan di Perpustakaan"
+          }
         }
       }
     },
@@ -10571,6 +12671,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile importare. Verifica l’accesso ai file, che ogni PEM non superi 256 KiB e che la chiave corrisponda a un certificato localhost attendibile. L’identità precedente non è cambiata."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось импортировать. Проверьте доступ к файлам, размер каждого PEM (не более 256 КиБ) и соответствие ключа доверенному сертификату localhost. Ранее сохраненная идентификация не изменена."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor gagal. Periksa akses file, pastikan ukuran tiap PEM tidak lebih dari 256 KiB, dan pastikan kuncinya cocok dengan sertifikat localhost tepercaya. Identitas sebelumnya tidak berubah."
           }
         }
       }
@@ -10631,6 +12743,18 @@
             "state" : "translated",
             "value" : "Importa identità TLS per localhost"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать идентификационные данные TLS для localhost"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor identitas TLS untuk localhost"
+          }
         }
       }
     },
@@ -10689,6 +12813,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importazione da File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из «Файлов»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengimpor dari File"
           }
         }
       }
@@ -10749,6 +12885,18 @@
             "state" : "translated",
             "value" : "Installa con la firma esistente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить с существующей подписью"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instal dengan tanda tangan yang sudah ada"
+          }
         }
       }
     },
@@ -10807,6 +12955,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elemento della libreria non disponibile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Элемент медиатеки недоступен"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item perpustakaan tidak tersedia"
           }
         }
       }
@@ -10867,6 +13027,18 @@
             "state" : "translated",
             "value" : "HTTPS locale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальный HTTPS"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS lokal"
+          }
         }
       }
     },
@@ -10925,6 +13097,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’HTTPS locale consegna il pacchetto a iOS tramite loopback. L’installazione abbinata usa un record di abbinamento autorizzato per il tuo dispositivo. In entrambi i casi iOS verifica l’applicazione."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальный HTTPS передает пакет в iOS через петлевой интерфейс. Установка с сопряжением использует авторизованную запись сопряжения для вашего устройства. В обоих случаях приложение проверяет iOS."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS lokal meneruskan paket ke iOS melalui antarmuka loopback. Penginstalan melalui pemasangan perangkat menggunakan catatan pemasangan yang telah diotorisasi untuk perangkat Anda sendiri. Dalam kedua cara tersebut, iOS memverifikasi aplikasinya."
           }
         }
       }
@@ -10985,6 +13169,18 @@
             "state" : "translated",
             "value" : "Identità HTTPS locale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальные идентификационные данные HTTPS"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identitas HTTPS lokal"
+          }
         }
       }
     },
@@ -11043,6 +13239,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessuna firma è stata ancora verificata. Installa senza modificare l’app oppure firmala nuovamente in modo esplicito con la tua identità. La verifica finale spetta a iOS."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ни одна подпись пока не проверена. Установите приложение без изменений либо явно подпишите его заново своими данными. Окончательную проверку выполняет iOS."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada tanda tangan yang diverifikasi. Instal tanpa mengubah app, atau pilih untuk menandatanganinya ulang dengan identitas Anda sendiri. iOS melakukan verifikasi akhir."
           }
         }
       }
@@ -11103,6 +13311,18 @@
             "state" : "translated",
             "value" : "Dispositivo abbinato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сопряженное устройство"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perangkat yang dipasangkan"
+          }
         }
       }
     },
@@ -11161,6 +13381,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salva identità TLS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить идентификационные данные TLS"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan identitas TLS"
           }
         }
       }
@@ -11221,6 +13453,18 @@
             "state" : "translated",
             "value" : "Seleziona separatamente la catena dei certificati (prima il certificato finale) e la chiave privata PEM corrispondente. Scegli solo file sotto il tuo controllo. Gli originali vengono letti, non modificati."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите отдельно цепочку сертификатов (конечный сертификат первым) и соответствующий закрытый ключ PEM. Выбирайте только файлы, которыми вы управляете. Оригиналы читаются без изменений."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih rantai sertifikat (sertifikat ujung terlebih dahulu) dan kunci privat PEM yang cocok secara terpisah. Pilih hanya file yang berada di bawah kendali Anda. File asli hanya dibaca dan tidak pernah diubah."
+          }
         }
       }
     },
@@ -11279,6 +13523,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Firma da File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписать из «Файлов»"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandatangani dari File"
           }
         }
       }
@@ -11339,6 +13595,18 @@
             "state" : "translated",
             "value" : "Firma rilevata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обнаружена подпись"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanda tangan terdeteksi"
+          }
         }
       }
     },
@@ -11397,6 +13665,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identità TLS salvata in modo privato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идентификационные данные TLS сохранены в закрытом хранилище."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identitas TLS disimpan secara privat."
           }
         }
       }
@@ -11457,6 +13737,18 @@
             "state" : "translated",
             "value" : "L’importazione può terminare senza aprire le opzioni di firma. Trovi l’app importata nella libreria."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт может завершиться без открытия параметров подписи. Импортированное приложение будет в медиатеке."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor dapat diselesaikan tanpa membuka pilihan penandatanganan. App yang diimpor dapat ditemukan di Perpustakaan Anda."
+          }
         }
       }
     },
@@ -11515,6 +13807,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile aprire il file selezionato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть выбранный файл."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File yang dipilih tidak dapat dibuka."
           }
         }
       }
@@ -11575,6 +13879,18 @@
             "state" : "translated",
             "value" : "Questo elemento non è più disponibile. Non è stata selezionata un’altra app."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот элемент больше недоступен. Другое приложение не выбрано."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item ini tidak lagi tersedia. Tidak ada app lain yang dipilih."
+          }
         }
       }
     },
@@ -11633,6 +13949,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa una tua identità TLS valida per localhost, già considerata attendibile dal dispositivo. La copia privata non è visibile in File. Feather non scarica mai chiavi né modifica le impostazioni di fiducia. Senza questa identità, utilizza l’installazione abbinata autorizzata."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте собственные идентификационные данные TLS для localhost, которым устройство уже доверяет. Их закрытая копия не видна в «Файлах». Feather не загружает ключи и не меняет доверие устройства. Без этих данных используйте авторизованную установку с сопряжением."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan identitas TLS Anda sendiri yang valid untuk localhost dan sudah dipercaya oleh perangkat ini. Salinan privatnya tidak terlihat di File. Feather tidak pernah mengunduh kunci atau mengubah pengaturan kepercayaan perangkat. Jika tidak memiliki identitas ini, gunakan penginstalan melalui pemasangan perangkat yang telah diotorisasi."
           }
         }
       }
@@ -34461,6 +36789,18 @@
             "state" : "translated",
             "value" : "Scegli un file IPA, TIPA o ZIP"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать IPA, TIPA или ZIP"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih IPA, TIPA, atau ZIP"
+          }
         }
       }
     },
@@ -34519,6 +36859,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Icone delle fonti pubbliche"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значки открытых источников"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikon sumber publik"
           }
         }
       }
@@ -34579,6 +36931,18 @@
             "state" : "translated",
             "value" : "Limite disco totale per le immagini"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий лимит дискового пространства для изображений"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batas total ruang disk untuk gambar"
+          }
         }
       }
     },
@@ -34637,6 +37001,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In File vengono condivise solo le anteprime rigenerabili. Le icone idonee di fonti pubbliche ottenute in modo anonimo vengono conservate come miniature ripulite. Le altre immagini di rete restano private. Qui non vengono mai cancellati credenziali, pacchetti o cronologia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В «Файлах» доступны только восстанавливаемые миниатюры. Подходящие анонимно полученные значки открытых источников сохраняются как очищенные миниатюры. Другие сетевые изображения остаются закрытыми. Учетные данные, пакеты и история здесь никогда не очищаются."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya pratinjau yang dapat dibuat ulang yang dibagikan di File. Ikon sumber publik yang memenuhi syarat dan dapat diambil secara anonim disimpan sebagai gambar mini yang telah dibersihkan. Gambar jaringan lainnya tetap privat. Kredensial, paket, dan riwayat tidak pernah dibersihkan di sini."
           }
         }
       }
