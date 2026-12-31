@@ -87,6 +87,7 @@ class TestPublish(unittest.TestCase):
         self.assertEqual(pub.publish(self.api,SHA,23,files),(TAG,False));self.assertEqual(len(self.api.writes),n)
         self.assertEqual(set(files),{"SHA256SUMS","Feather-"+SHA[:12]+"-unsigned.ipa"})
         self.assertNotIn("verification.json",self.api.release["body"])
+        self.assertIn("not an upstream stable release", self.api.release["body"])
     def test_no_signed_profile_or_wrong_product(self):
         for kw in [dict(encoded=True),dict(extra="Payload/Feather.app/embedded.mobileprovision"),dict(who="other.app")]:
             with self.subTest(kw=kw):

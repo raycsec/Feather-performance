@@ -4,6 +4,8 @@ import hashlib
 import http.client
 import json
 import os
+import plistlib
+import zipfile
 from pathlib import Path
 import re
 import stat
@@ -160,6 +162,14 @@ def release_shape(row, rid, tag, sha, draft):
 def publish(api, sha, run, files):
     tag = "feather-unsigned-" + sha[:12]
     vals = asset_values(files)
+    ipa_name = next(n for n in files if n.endswith("-unsigned.ipa"))
+    with zipfile.ZipFile(files[ipa_name]) as z:
+        host = plistlib.loads(z.read("Payload/Feather.app/Info.plist"))
+        widget = plistlib.loads(z.read("Payload/Feather.app/PlugIns/FeatherActivity.appex/Info.plist"))
+    ver, build = host["CFBundleShortVersionString"], host["CFBundleVersion"]
+    require(all(isinstance(v,str) and re.fullmatch(r"[0-9]{1,5}(?:\.[0-9]{1,5}){0,2}",v) for v in (ver,build))
+            and (ver,build)==(widget["CFBundleShortVersionString"],widget["CFBundleVersion"]),
+            "unrecognized or inconsistent host/widget version/build")
     existing = optional(api, "/releases/tags/" + tag)
     target = tag_target(api, tag)
     if existing is not None:
@@ -172,7 +182,7 @@ def publish(api, sha, run, files):
     api.call("POST", "/git/refs", {"ref": "refs/tags/" + tag, "sha": sha})
     require(tag_target(api, tag) == sha, "tag reservation failed")
     name = next(n for n in files if n.endswith(".ipa"))
-    notes = (f"Unsigned test IPA for `{sha}` ([build and test results]"
+    notes = (f"Feather fork **{ver}** (build {build}), not an upstream stable release. Unsigned test IPA for `{sha}` ([build and test results]"
              f"(https://github.com/{REPO}/actions/runs/{run})).\n\n"
              f"* `{name}`: {vals[name][0]:,} bytes; SHA-256 `{vals[name][1][7:]}`. "
              "Verify with `shasum -a 256 -c SHA256SUMS`.\n"
@@ -180,7 +190,7 @@ def publish(api, sha, run, files):
              "physical-device signing, installation, lock-screen behavior or identity eligibility "
              "are not certified by this publication. This archive is **not signed for installation**.\n\n"
              "测试预发布：已核对未签名安装包、提交及 SHA-256；不代表独立模拟器或真机签安已通过。")
-    draft = api.call("POST", "/releases", {"tag_name": tag, "target_commitish": sha, "name": "Feather unsigned · " + sha[:12],
+    draft = api.call("POST", "/releases", {"tag_name": tag, "target_commitish": sha, "name": "Feather " + ver + " · build " + build + " · unsigned · " + sha[:12],
                      "body": notes, "draft": True, "prerelease": True, "make_latest": "false"})
     rid = draft["id"]
     release_shape(draft, rid, tag, sha, True)
