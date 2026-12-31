@@ -1,0 +1,47 @@
+# Feather 性能分支
+
+![Feather](.github/landing.png)
+
+[English](README.md) · [下载测试构建](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [各版本验收记录](Docs/build-evidence/)
+
+Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点优化大包入库、不同版本共享存储和 Files 导入导出；任务状态会区分“正在处理”“已交给系统”和“已完成”。主程序标识是 `com.raysec.feather`，实时活动扩展是 `com.raysec.feather.activity`。本分支与[上游正式版](https://github.com/claration/Feather/releases)不是同一份安装包。
+
+## 哪里下载未签名 IPA？
+
+1. 打开上面的**下载测试构建**，选择 `work/performance-background` 分支和所需提交。确认 **ios** 作业成功。只有源码更新、Linux 测试通过或设备编译成功，都不等于已出包。
+2. 在该次运行的 **Artifacts** 区下载 **Feather-unsigned**，解开外层归档。在解出的目录执行 `shasum -a 256 -c Feather-unsigned.ipa.sha256`，并对照 `Feather-unsigned.verification.json` 内的提交与本次运行一致。
+3. 下载可能需要登录 GitHub，制品有保留期限。可参考 [P4 实际设备构建记录](https://github.com/raycsec/Feather-performance/actions/runs/52947638417)及[对应摘要和包体检查](Docs/build-evidence/e5654d2-unsigned.json)。记录仍在不代表过期制品仍能下载。这是**未签名**测试包，不能在普通 iPhone 上点开即装；安装仍取决于有效签名、描述文件和设备资格。
+
+## 常用操作
+
+| 目的 | 从哪里开始 |
+|---|---|
+| 保留到资料库 | **资料库 → 导入 → 从“文件”导入**，选择包含应用的 IPA、TIPA 或 ZIP。已解包的目录请选**“文件”中的 App 文件夹**，选 `.app` 本身，或仅含一个直接 `.app` 子目录的父目录。入库前核对界面显示的标识。 |
+| 用一次，不另存完整输入包 | 归档选**从“文件”签名**；目录选 **App 文件夹 → 使用一次**。外接存储不能断开。程序不会修改只读源；跨卷不能克隆或安装协议要求完整 IPA 时仍须有空间存放临时输出。 |
+| 保留原开发者签名 | 如界面提供，选**使用现有签名**，不必先重签。发现签名候选不代表证书可信、未吊销或适用于当前设备。需要独立的完整包时，从资料库导出 IPA。 |
+| 看进度、定位错误或清理空间 | 进入**设置 → 任务 / 任务诊断 / 存储空间管理**。有实测分母时百分比显示一位小数，没有总量就不编造。日志默认额度 25 MB，可调。清理可重建缓存应使用存储管理，不要把私有库或签名材料当缓存删除。 |
+
+不同版本可共享相同的文件或数据块；变动的部分另存。签名可能改变嵌套可执行文件和元数据，并不总是“加一个签名文件”。导出时重新组装完整 IPA。安全、可重建的缓存可以出现在“文件”中；权威资料库、凭据和任务收件不会作为公开缓存暴露。
+
+## 签名与后台的边界
+
+结构完整的未签 App 不要求有旧签名。描述文件昵称不是授权范围；须比较主程序和**每一个扩展**的 Bundle ID、请求的权益和配置允许的值。通配符表示授权范围，不应原样写为代码的具体权益。设备端引擎不能安全处理所有合法的多目标配置。不能确定某目标的权益如何保留或生成时，请用原项目在 Xcode 中分别为各目标签名；不应为通过检查而删除扩展或权限。[签前及收尾错误说明](Docs/REQUIREMENTS-P6.zh-CN.md) · [旧签权益未知时的后续候选保护](Docs/REQUIREMENTS-P7.zh-CN.md)。
+
+下载可以交由系统后台处理；签名、解包等 CPU 任务能否继续取决于 iOS 实际给出的执行时间。实时活动只展示任务，不能保活。主动强退和系统回收进程不是一回事；交付给系统安装也不等于系统已成功安装。[后台机制](Docs/BACKGROUND_EXECUTION.md) · [锁屏与灵动岛已有证据、尚未验证的部分](Docs/activity-verification/P3-P4-STATUS.zh-CN.md)。
+
+## 编译、测试与性能
+
+已使用的正式设备构建环境为 macOS、Xcode 26.3 和 iPhoneOS 26.2 SDK。拉取本分支及固定版本的子模块，由 Makefile 准备依赖：
+
+```sh
+git clone --recurse-submodules --branch work/performance-background https://github.com/raycsec/Feather-performance.git
+cd Feather-performance
+make SIGNING=unsigned iphoneos
+python3 -B Tests/Integration/verify_ipa.py --unsigned packages/Feather-unsigned.ipa
+```
+
+[GitHub Actions 工作流](.github/workflows/feather-performance.yml)还会执行原生组件测试、包体验证和独立模拟器作业。[性能报告](Tests/Performance4/README.zh-CN.md)用 90,088,211 字节的合成归档（逻辑 137,367,259 字节，70 个文件）测指纹、入库、导出和独立校验。与早期串行基线比较，中位耗时 3.4990 → 1.5510 秒，减少 55.7%。换成已并行的 P2 比较，首轮反而**慢了 8.05%**，重复试验有波动；[完整对照与尾延迟](Tests/Performance4/Isolation/README.zh-CN.md)保留了慢轮。这不是 A19 Pro 手机签名或系统安装耗时。20–30 GiB 稀疏夹具验证大尺寸边界，也不等于实机稠密大包测试。
+
+## 致谢与许可证
+
+上游是 [Samara（claration）维护的 Feather](https://github.com/claration/Feather)，本分支基于 [`dcd33d8`](https://github.com/claration/Feather/tree/dcd33d8483120d6c59cf20add4993e9920c39226)。感谢原项目贡献者，以及 [idevice](https://github.com/jkcoxson/idevice)、[backloop.dev](https://backloop.dev/)、[Vapor](https://github.com/vapor/vapor)、[Zsign](https://github.com/zhlynn/zsign)、[LiveContainer](https://github.com/LiveContainer/LiveContainer)、[Nuke](https://github.com/kean/Nuke)、[Asspp](https://github.com/Lakr233/Asspp) 和 [plistworker](https://github.com/palera1n/plistworker)。详见 [GPL-3.0 许可证](LICENSE)、[第三方声明](ThirdPartyNotices/)、[AltSourceKit](AltSourceKit/LICENSE)、[NimbleKit](NimbleKit/LICENSE) 及[贡献指南](.github/CONTRIBUTING.md)。

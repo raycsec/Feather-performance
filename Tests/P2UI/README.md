@@ -1,6 +1,5 @@
 # Small Release picker gate (additive)
-Append `job.part` under `jobs:` in the public fork's existing performance workflow.
-Retain the original two broader simulator cases, guards, reporting and artifact.
+The [active performance workflow](../../.github/workflows/feather-performance.yml) already includes the `p2_release_picker` job alongside the broader simulator cases. Do not append a second copy.
 This job needs the original `ios` job, not a cached package or a separately dispatched
 run; the default scope of download-artifact is the current workflow run. It validates
 the producer's exact source SHA, size, digest and unsigned report. The device IPA stays

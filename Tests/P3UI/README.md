@@ -1,12 +1,6 @@
 # P3: native local Files directory acceptance (additive, not yet device evidence)
 
-**Workflow integration.** In the P3 revision's public-only `p2_release_picker` job,
-keep every original action and duration. Add `id: release_ui_build` to the
-existing `bash Tests/P2UI/run.sh build` step, extend the job cap from 100 to 143
-minutes, and append `steps.part` **after** its existing artifact upload. Add
-`python3 -B Tests/P3UI/test_gate.py` to the portable suite. Nothing here modifies
-the frozen P2 branch, re-dispatches a run, needs credentials or allocates a paid
-runner. The original ZIP picker, other suite and artifacts are not replaced.
+**Workflow integration.** These directory steps are already in the [active performance workflow](../../.github/workflows/feather-performance.yml), after the original ZIP picker result and artifact. The workflow is the source of truth for job IDs, dependencies and time budgets. Do not duplicate the integration steps or infer a directory pass from the ZIP picker. Portable gate checks: `python3 -B Tests/P3UI/test_gate.py`.
 
 * P2 runs first and keeps all of its budget/result. After that, P3 extends only
   the already generated disposable UITest source, using the same Release build
