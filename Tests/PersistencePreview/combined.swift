@@ -12,7 +12,13 @@ func require(_ v: @autoclosure () throws -> Bool,_ label:String) throws { if try
 @main struct CombinedPreview {
     static func container(_ models:URL,_ model:String,_ url:URL)throws -> NSPersistentContainer {
         guard let m=NSManagedObjectModel(contentsOf:models.appendingPathComponent(model+".mom")) else {throw PreviewFailure.unmet("missing model")}
-        let c=NSPersistentContainer(name:"Feather",managedObjectModel:m), desc=NSPersistentStoreDescription(url:url)
+        let c: NSPersistentContainer
+        if ProcessInfo.processInfo.environment["FEATHER_VERIFY_DEFAULT_COMPILED_MODEL"] == "1" && model == "FeatherRetirement" {
+            c=NSPersistentContainer(name:"Feather")
+            try require(c.managedObjectModel.entityVersionHashesByName == m.entityVersionHashesByName,
+                        "default product bundle model differs from explicit current model")
+        } else { c=NSPersistentContainer(name:"Feather",managedObjectModel:m) }
+        let desc=NSPersistentStoreDescription(url:url)
         desc.shouldMigrateStoreAutomatically=true;desc.shouldInferMappingModelAutomatically=true
         c.persistentStoreDescriptions=[desc];return c
     }

@@ -7,7 +7,10 @@ cat > "$app/Info.plist" <<'PLIST'
 PLIST
 models="$app/Resources/Feather.momd"
 if [[ $# == 2 ]]; then
-    models="$2"  # the two actual .mom bytes taken from the same-run verified unsigned product
+    # Make the original product's compiled data available to the same default
+    # container initializer the actual App uses. Only our bounded temp data here.
+    cp -R "$2" "$models"
+    export FEATHER_VERIFY_DEFAULT_COMPILED_MODEL=1
 else
     xcrun momc --sdkroot "$(xcrun --sdk macosx --show-sdk-path)" Feather/Backend/Storage/Feather.xcdatamodeld "$app/Resources/Feather.momd"
 fi

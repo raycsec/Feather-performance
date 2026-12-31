@@ -14,6 +14,14 @@ def inspect(ipa,proof,sha,work):
             items=[i for i in z.infolist() if i.filename==MODELS+n]
             if len(items)!=1 or not 0<items[0].file_size<=8*1024**2:raise ValueError('Missing/ambiguous compiled model member: '+n)
             (models/n).write_bytes(z.read(items[0]))
+        # Xcode may ship optimized versions beside .mom. Exercise the same
+        # default bundle lookup rather than silently throwing these files away.
+        for n in ['Feather.omo','FeatherRetirement.omo']:
+            items=[i for i in z.infolist() if i.filename==MODELS+n]
+            if len(items)>1:raise ValueError('Ambiguous optimized model.')
+            if items:
+                if not 0<items[0].file_size<=8*1024**2:raise ValueError('Invalid optimized model member.')
+                (models/n).write_bytes(z.read(items[0]))
     vi=plistlib.loads((models/'VersionInfo.plist').read_bytes())
     versions=vi['NSManagedObjectModel_VersionHashes'];old,new=versions['Feather'],versions['FeatherRetirement']
     baseline=json.loads((ROOT/'Tests/ProductPersistence/old-model.json').read_text())
