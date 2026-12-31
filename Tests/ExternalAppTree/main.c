@@ -105,7 +105,16 @@ int main(int argc,char **argv){
     close(fd);assert(fe_app_tree_validate(t,NULL,NULL)!=0);fe_app_tree_close(t);
     path(p,sizeof(p),app,"link");assert(!symlink("original",p));expect_bad();assert(!unlink(p));
     assert(!link(file,p));expect_bad();assert(!unlink(p));
-    path(p,sizeof(p),app,"ORIGINAL");create(p,"duplicate",0600);expect_bad();assert(!unlink(p));
+    path(p,sizeof(p),app,"ORIGINAL");
+    struct stat alias,raw;
+    if(lstat(p,&alias)==0){
+        // Standard case-insensitive APFS cannot create two distinct siblings
+        // with these names. Prove it resolves to the untouched original.
+        assert(!lstat(file,&raw)&&alias.st_dev==raw.st_dev&&alias.st_ino==raw.st_ino);
+        assert_data(file,"fixture");
+    }else{
+        assert(errno==ENOENT);create(p,"duplicate",0600);expect_bad();assert(!unlink(p));
+    }
     path(p,sizeof(p),app,"unsupported");assert(!mkfifo(p,0600));expect_bad();assert(!unlink(p));
     path(p,sizeof(p),grant,"Other.app");dir(p);expect_bad();assert(!rmdir(p));
     assert(!symlink(app,p));expect_bad();assert(!unlink(p));

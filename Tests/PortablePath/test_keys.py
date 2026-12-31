@@ -16,8 +16,10 @@ with tempfile.TemporaryDirectory() as d:
         return buf.value.decode('utf-8') if f(s,len(s),buf) else None
     def expected(s):return u.normalize('NFD',u.normalize('NFD',s).casefold())
     assert key('合法目录 /图') is None
-    for sample in [b'',b'.',b'..',b'bad.',b'bad ',b'a/b',b'c\\x00d',b'z\\x7f',b'z\\x85',b'\\xc0\\xaf',
-                   b'\\xed\\xa0\\x80',b'\\xf4\\x90\\x80\\x80',b'\\xc3','a\u0085b','\u202e','\ufeff','\uff0f','\uff3c','\u034f','\ufe0f','\u0378','\ue000']:
+    invalid_octets = [bytes.fromhex(h) for h in (
+        '630064', '7a7f', '7a85', 'c0af', 'eda080', 'f4908080', 'c3',
+    )]
+    for sample in [b'',b'.',b'..',b'bad.',b'bad ',b'a/b',*invalid_octets,'a\u0085b','\u202e','\ufeff','\uff0f','\uff3c','\u034f','\ufe0f','\u0378','\ue000']:
         assert key(sample) is None,repr(sample)
     samples=['字','写真','音声','맛','𠀀','가','가','ᾈ','\u0345\u0301','ß','\u0130','é','e\u0301','a.é','a\u0315\u0300','a\u0300\u0315',
              'Ångström','İçerik','メイン.app','\u1fc3\u0304','가나다라마바','𝄞','a'*255]
