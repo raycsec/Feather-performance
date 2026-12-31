@@ -42,6 +42,7 @@ private func writeReport(_ r:[String:Any],_ phase:String)throws {
     let bytes=try JSONSerialization.data(withJSONObject:r,options:[.sortedKeys])
     try bytes.write(to:document(phase+".json"),options:.atomic)
 }
+@MainActor
 private func probe(_ phase:String)throws->[String:Any] {
     _=try service()
     let fm=FileManager.default, state=document("private-state.json"), input=fixtures()
@@ -111,7 +112,7 @@ final class ProbeApp:UIResponder,UIApplicationDelegate {
     func applicationDidBecomeActive(_ app:UIApplication) {
         guard !ran else {return}; ran=true
         let phase=ProcessInfo.processInfo.arguments.contains("--second") ? "second":"first"
-        DispatchQueue.main.async {
+        Task { @MainActor in
             var result:[String:Any]
             do {result=try probe(phase)}
             catch let e as ObservedStatus { result=Self.observed(e.code,stage:e.stage) }
