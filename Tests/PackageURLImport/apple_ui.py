@@ -9,7 +9,13 @@ class StageError(Exception):pass
 def need(x,msg):
  if not x:raise StageError(msg)
 def call(args,timeout=80,stage='host-tool'):
- p=subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)
+ # A timeout still identifies the exact operation. Preserve only fixed public test labels.
+ try:
+  p=subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)
+ except subprocess.TimeoutExpired as e:
+  def decoded(value):return value.decode(errors='replace') if isinstance(value,bytes) else (value or '')
+  markers=re.findall(r'P9_URL (submit|row|reopened)\b',decoded(e.stdout)+'\n'+decoded(e.stderr))
+  raise StageError(stage+'-timeout'+('-last-'+markers[-1] if markers else '')) from None
  if p.returncode:
   markers=re.findall(r'P9_URL_FAILURE ([a-zA-Z]+)',p.stdout+'\n'+p.stderr)
   raise StageError(markers[-1] if markers else stage)
@@ -82,19 +88,18 @@ def main():
   with tempfile.TemporaryDirectory(prefix='feather-p9-url-') as tmp:
    t=P(tmp);binary=t/'snapshot'
    call(['xcrun','--sdk','macosx','clang','-std=gnu11','-O1','-IFeather/Backend/Snapshots','Tests/PackageURLImport/cas-stage.c','Feather/Backend/Snapshots/FeatherSnapshot.c','-lz','-o',binary],120,'native-CAS-auditor')
-   device=call(['xcrun','simctl','create','Feather-P9-URL-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2'])
-   need(re.fullmatch('[a-fA-F0-9-]{36}',device),'unexpectedSimulator')
-   call(['xcrun','simctl','boot',device],150,'boot');call(['xcrun','simctl','bootstatus',device,'-b'],520,'bootstatus')
    app=dd/'Build/Products/Release-iphonesimulator/Feather.app'
    need(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']=='com.raysec.feather','wrongProduct')
    for tag,file,size,sha in ASSETS:
     case={'result':'failed'}
     try:
-     if tag=='store':
-      # Only our own disposable simulator. The same bundleID in both archives
-      # must NOT allow the second test to pass from a stale first-case row.
-      call(['xcrun','simctl','uninstall',device,'com.raysec.feather'],55,'resetOurFixtureApp')
-     call(['xcrun','simctl','install',device,app],100,'installSimulatorProduct')
+     # Independent fresh simulator for each public package. A failed installation
+     # in the first case must not prevent the second via an uninstall failure.
+     device=call(['xcrun','simctl','create','Feather-P9-URL-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2'],80,'createSimulator')
+     need(re.fullmatch('[a-fA-F0-9-]{36}',device),'unexpectedSimulator')
+     call(['xcrun','simctl','boot',device],150,'boot')
+     call(['xcrun','simctl','bootstatus',device,'-b'],520,'bootstatus')
+     call(['xcrun','simctl','install',device,app],240,'installSimulatorProduct')
      b=t/(tag+'.xcresult');name=METHODS[tag]
      call(['xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+device,
            '-only-testing:FeatherSmoke/FeatherSmoke/'+name,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
@@ -110,16 +115,22 @@ def main():
      # A failure may originate before the transfer, during receipt or in the parser.
      # Only read the exact disposable app if it exists. Never substitute a log for passing XCTest.
      try:
+      need(device and re.fullmatch('[a-fA-F0-9-]{36}',device),'noCreatedSimulator')
       observed=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'],20)),device)
       case['originalDownloadJob']=observed_job(observed)
      except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError): pass
+    finally:
+     if device and re.fullmatch('[a-fA-F0-9-]{36}',device):
+      try:call(['xcrun','simctl','shutdown',device],55,'shutdownSimulator')
+      except (StageError,OSError):pass # Deletion itself is the mandatory cleanup.
+      try:call(['xcrun','simctl','delete',device],75,'deleteSimulator');case['disposableSimulatorDeleted']=True
+      except (StageError,OSError):
+       case.update(result='failed',cleanup='deleteSimulator-failed',disposableSimulatorDeleted=False)
+     device=None
     report['cases'][tag]=case;print('P9 actual URL import',tag,case['result'],case.get('stage','verified'),flush=True)
  except (StageError,subprocess.TimeoutExpired,OSError,ValueError) as e:
   report['infrastructure']=str(e) if isinstance(e,StageError) else type(e).__name__
  finally:
-  if device and re.fullmatch('[a-fA-F0-9-]{36}',device):
-   subprocess.run(['xcrun','simctl','shutdown',device],capture_output=True,timeout=55)
-   subprocess.run(['xcrun','simctl','delete',device],check=True,capture_output=True,timeout=55)
   with out.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
  need(all(report['cases'].get(tag,{}).get('result')=='passed' for tag in METHODS),'oneOrMoreURLCasesNotVerified')
 if __name__=='__main__':main()

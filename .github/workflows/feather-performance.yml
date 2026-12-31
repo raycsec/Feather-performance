@@ -444,7 +444,7 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 332
+    timeout-minutes: 355
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -560,7 +560,7 @@ jobs:
       - name: Verify public IMU links through the actual Library URL input, restart and complete restored files
         id: p9_public_url
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' && contains(github.event.head_commit.message, '[imu424-test]') }}
-        timeout-minutes: 32
+        timeout-minutes: 55
         run: python3 -B Tests/PackageURLImport/apple_ui.py --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P9-public-URL.json"
       - name: Preserve the separate public manual URL XCTest receipt
         if: ${{ !cancelled() && (steps.p9_public_url.outcome == 'success' || steps.p9_public_url.outcome == 'failure') }}

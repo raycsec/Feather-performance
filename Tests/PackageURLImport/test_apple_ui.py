@@ -1,8 +1,16 @@
-import contextlib,hashlib,importlib.util,json,pathlib,sqlite3,sys,tempfile,unittest,uuid
+import contextlib,hashlib,importlib.util,json,pathlib,sqlite3,subprocess,sys,tempfile,unittest,uuid
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import apple_ui as ui
+from unittest.mock import patch
 
 class Checks(unittest.TestCase):
+ def test_timeout_preserves_exact_stage_and_only_fixed_public_marker(self):
+  with patch.object(ui.subprocess,'run',side_effect=subprocess.TimeoutExpired('xcodebuild',330,output=b'PRIVATE\nP9_URL submit\nP9_URL row')):
+   with self.assertRaisesRegex(ui.StageError,'^release-ui-execution-timeout-last-row$'):
+    ui.call(['xcodebuild'],330,'release-ui-execution')
+  with patch.object(ui.subprocess,'run',side_effect=subprocess.TimeoutExpired('simctl',240,stderr=b'private')):
+   with self.assertRaisesRegex(ui.StageError,'^installSimulatorProduct-timeout$'):
+    ui.call(['simctl'],240,'installSimulatorProduct')
  def test_method_cannot_be_substituted(self):
   original=ui.call
   for passed,failed,skipped,name,ok in [(1,0,0,'testP9ManualOrdinaryAsset',True),(1,0,0,'testP9ManualStoreAsset',False),(0,0,1,'testP9ManualOrdinaryAsset',False),(1,1,0,'testP9ManualOrdinaryAsset',False)]:

@@ -11,7 +11,8 @@ def need(ok,msg):
     if not ok:raise Failure(msg)
 def command(cmd,label,*,read=False,timeout=60):
     try:r=subprocess.run(list(map(str,cmd)),capture_output=True,timeout=timeout,check=False)
-    except (OSError,subprocess.TimeoutExpired):raise Failure(label+"-unavailable-or-timeout") from None
+    except subprocess.TimeoutExpired:raise Failure(label+"-timeout") from None
+    except OSError:raise Failure(label+"-unavailable") from None
     if r.returncode:
         if label=="build-component":
             # Locally generated CI source only; no paths or fixture materials. File and
@@ -107,13 +108,14 @@ def main():
             stage="create-simulator"
             device=command(["xcrun","simctl","create","Feather-review-"+str(uuid.uuid4()),DEVICE,RUNTIME],stage,read=True,timeout=45)
             need(re.fullmatch(r"[A-Fa-f0-9-]{36}",device),"bad-created-identifier")
-            stage="boot-simulator";command(["xcrun","simctl","boot",device],stage,timeout=70);booted=True
-            deadline=began+810  # Keep time for cleanup under a 15-minute CI step.
+            deadline=began+1150  # Keep time for cleanup under the 21-minute CI step.
             def remaining(limit):return max(1,min(limit,int(deadline-time.monotonic())))
             derived=work/"derived";bundle=work/"observed.xcresult"
             xc=["xcodebuild","-quiet","-project",proj,"-scheme","Recovery","-configuration","Debug","-destination","platform=iOS Simulator,id="+device,
                 "-destination-timeout","60","-derivedDataPath",derived,"-parallel-testing-enabled","NO","ARCHS="+arch,"ONLY_ACTIVE_ARCH=YES"]
-            stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(480))
+            stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(720))
+            # Avoid compiling against a simulator simultaneously doing first-boot migration.
+            stage="boot-simulator";command(["xcrun","simctl","boot",device],stage,timeout=remaining(70));booted=True
             stage="simulator-ready";command(["xcrun","simctl","bootstatus",device,"-b"],stage,timeout=remaining(450))
             stage="interact-with-production-review"
             command([v for v in xc if v!="-quiet"]+["test-without-building","-only-testing:"+TEST+"/RecoveryUI","-test-timeouts-enabled","YES",
