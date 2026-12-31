@@ -8,6 +8,7 @@ struct DiagnosticEvent: Codable, Identifiable {
 	let job: UUID?
 	let action: DiagnosticAction
 	let kind: JobKind?
+    let presentationPurpose:JobPresentationPurpose?
 	let phase: TaskPhase?
 	let status: JobStatus?
 	let reason: DiagnosticReason?
@@ -24,7 +25,8 @@ struct DiagnosticEvent: Codable, Identifiable {
 		self.archiveReuse = action == .archiveFacts ? record?.archiveReuse:nil
 		self.local = local?.isEmpty == false ? local : nil
 		self.id = UUID(); self.at = date; self.job = record?.id; self.action = action
-		self.kind = record?.kind; self.phase = record.flatMap { TaskPhase(rawValue: $0.stage) }
+		self.presentationPurpose=record.flatMap{$0.presentationPurpose?.normalized(for:$0.kind)}
+        self.kind = record?.kind; self.phase = record.flatMap { TaskPhase(rawValue: $0.stage) }
 		self.status = record?.status; self.reason = reason; self.unit = record?.unit ?? (itemCount == nil ? nil : .items)
 		self.current = record?.current.flatMap { $0 >= 0 ? $0 : nil } ?? itemCount
 		self.total = record?.total.flatMap { $0 > 0 ? $0 : nil }

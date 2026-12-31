@@ -118,6 +118,16 @@ def audit_rows(aut):
     return store,v
 
 
+def inspect_receipts(aut,expected):
+    f=p2.native.safe(aut,aut/'Library/Application Support/FeatherOperations/jobs-v1.json')
+    need(f.is_file() and f.stat().st_size < 1<<20,'missing bounded operations journal')
+    rec=json.loads(f.read_bytes())['jobs']
+    scans=[r for r in rec if r.get('presentationPurpose')=='folderInspection']
+    need(len(scans)>=3 and all(r.get('kind')=='importApp' and r.get('status')=='succeeded'
+        and r.get('stage')=='Inspecting app folder' and r.get('unit')=='items' and r.get('total') is None
+        and r.get('current') in expected and r.get('title')=='' for r in scans),'missing exact, non-publishing directory inspection counters')
+    return len(scans)
+
 def readback_and_compare(store, version, original, work):
     """Hash every actual streamed file, including the nested dylib, without materializing another .app."""
     lib=snap.build(work/'reader.so')
@@ -174,11 +184,13 @@ def main():
     store,version=audit_rows(aut)
     parent,name,_=CASES[1]
     data=readback_and_compare(store,version,root/'Documents'/parent/(name+'.app'),work)
+    counts={len(inventory(root/'Documents'/p/(n+'.app'))) for p,n,_ in CASES}
+    scan_count=inspect_receipts(aut,counts)
     def xc(what):
         return json.loads(sp.check_output(['xcrun','xcresulttool','get','test-results',what,'--path',work/'P3.xcresult'],timeout=45))
     test_result(xc('summary'),xc('tests'))
     report=dict(schema=1, source=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
-        deviceArtifact=p2.ci_input(), case=METHOD, simulator='iOS 26.2 Intel', configuration='Release', stored=data,
+        deviceArtifact=p2.ci_input(), case=METHOD, simulator='iOS 26.2 Intel', configuration='Release', stored=data, completedInspectionJobs=scan_count,
         observations=['distinctLocalFilesShelf','onceNoIdentityFullCopyOffSelectionDiscarded','onceAbsentOnRestart','persistentRowReopened',
                       'onlyOneStoredGenerationNoSignedRow','wholeCASStreamMatchesSourceContentModesAndMtimeSeconds','bothSourcesRemainedReadOnlyAndUnchanged'],
         scope='Local simulator Files only; no physical device/provider revocation, running-job cancellation, signing, installation, or tracing all transient copies.')

@@ -204,7 +204,8 @@ enum ExternalRun {
                            stageResult:@escaping @MainActor(UInt64,UInt64)->Void={_,_ in},
                            completion:@escaping @MainActor(Result<Void,Error>)->Void={_ in}) {
         let jobs=JobCenter.shared,signal=TransferCancellation()
-        let id=jobs.start(certificate == nil ? .install : .sign,title:certificate == nil ? "Install" : "Sign",stage:"Preparing") {signal.cancel()}
+        let id=jobs.start(certificate == nil ? .install : .sign,title:"",stage:"Preparing",
+                          presentationPurpose:certificate == nil ? .packagePreparation : nil) {signal.cancel()}
         jobs.noteInput(id,bundleID:source.inspection.identifier)
         let paired=UserDefaults.standard.integer(forKey:"Feather.installationMethod")==1
         let stream=virtualOTA

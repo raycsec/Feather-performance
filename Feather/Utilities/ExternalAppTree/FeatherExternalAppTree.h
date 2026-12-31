@@ -14,6 +14,9 @@ typedef struct {
 int fe_app_tree_open(const char *, FEAppTree **, fe_app_cancel_cb, void *);
 // Open direct .app or exactly one immediate .app child within a chosen folder.
 int fe_app_tree_select(const char *, FEAppTree **, fe_app_cancel_cb, void *);
+// Reports admitted inventory items at bounded intervals. The total remains
+// unknown (-1); this is observation, not a second scan or duration estimate.
+int fe_app_tree_select_reporting(const char *, FEAppTree **, fe_app_cancel_cb, fe_app_progress_cb, void *);
 const char *fe_app_tree_name(const FEAppTree *);
 int fe_app_tree_same(const FEAppTree *, const FEAppTree *);
 int fe_app_tree_find(const FEAppTree *, const char *relative, uint64_t *);

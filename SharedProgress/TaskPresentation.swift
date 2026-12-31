@@ -3,12 +3,14 @@
 import Foundation
 
 enum TaskOperation: String, Codable, Hashable {
-	case download, importApp, sign, install, export
+	case download, importApp, inspectFolder, packagePreparation, sign, install, export
 
 	var title: String {
 		switch self {
 		case .download: return TaskWords.text("Download")
 		case .importApp: return TaskWords.text("Import")
+		case .inspectFolder: return TaskWords.text("Inspecting app folder")
+        case .packagePreparation: return TaskWords.text("Packaging")
 		case .sign: return TaskWords.text("Signing")
 		case .install: return TaskWords.text("Installation")
 		case .export: return TaskWords.text("Export")
@@ -19,6 +21,8 @@ enum TaskOperation: String, Codable, Hashable {
 		switch self {
 		case .download: return "arrow.down.circle"
 		case .importApp: return "tray.and.arrow.down"
+		case .inspectFolder: return "magnifyingglass"
+        case .packagePreparation: return "shippingbox"
 		case .sign: return "signature"
 		case .install: return "square.and.arrow.down"
 		case .export: return "square.and.arrow.up"
@@ -27,6 +31,7 @@ enum TaskOperation: String, Codable, Hashable {
 }
 
 enum TaskPhase: String, Codable, Hashable {
+    case inspectingFolder = "Inspecting app folder"
 	case waitingImport = "Received — waiting to import"
 	case waitingNetwork = "Waiting for network retry"
 	case waitingForSlot = "Waiting for a slot"

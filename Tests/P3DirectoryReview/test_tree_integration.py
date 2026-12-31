@@ -118,6 +118,33 @@ class TreeReview(unittest.TestCase):
                 self.assertFalse(t.value)
             finally: f.unlink()
 
+    def test_inspection_reports_only_real_admitted_entries_without_denominator(self):
+        for i in range(257): (self.app/f"item-{i}").write_text("owned")
+        lib=self.lib
+        lib.fe_app_tree_select_reporting.argtypes=[c.c_char_p,c.POINTER(c.c_void_p),c.c_void_p,c.c_void_p,c.c_void_p]
+        lib.fe_app_tree_count.argtypes=[c.c_void_p];lib.fe_app_tree_count.restype=c.c_uint64
+        expected=1+len(list(self.app.rglob('*')))
+        for locator in (self.app,self.app.parent):
+            with self.subTest(locator=locator.name):
+                observed=[];tree=c.c_void_p()
+                @Progress
+                def report(_,n,total):observed.append((n,total))
+                self.assertEqual(lib.fe_app_tree_select_reporting(os.fsencode(locator),c.byref(tree),None,report,None),0)
+                try:
+                    self.assertEqual(lib.fe_app_tree_count(tree),expected)
+                    self.assertEqual(observed[0],(1,-1));self.assertEqual(observed[-1],(expected,-1))
+                    self.assertTrue(all(b[0]>a[0] and b[1]==-1 for a,b in zip(observed,observed[1:])))
+                    self.assertLessEqual(len(observed),2+expected//64)
+                finally:lib.fe_app_tree_close(tree)
+        delivered=[]
+        @Progress
+        def report(_,n,total): delivered.append(n)
+        @Cancel
+        def stop(_): return bool(delivered and delivered[-1]>=64)
+        tree=c.c_void_p()
+        self.assertEqual(lib.fe_app_tree_select_reporting(os.fsencode(self.app),c.byref(tree),stop,report,None),errno.ECANCELED)
+        self.assertFalse(tree.value);self.assertEqual(delivered,[1,64])
+
     def test_source_changed_after_pin(self):
         self.open()
         (self.app / "Resources/Repeat-1.bin").write_bytes(b"changed")

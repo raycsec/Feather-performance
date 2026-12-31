@@ -7,6 +7,33 @@ import Glibc
 #endif
 
 enum JobKind: String, Codable, Sendable { case download, importApp, sign, install, export }
+// Supplement to the persisted v2 kind. Old readers ignore this optional
+// marker; it never authorizes, schedules or retries a different operation.
+enum JobPresentationPurpose: String, Codable, Sendable {
+    case folderInspection, packagePreparation
+    func normalized(for kind:JobKind) -> Self? {
+        switch (self,kind) {
+        case (.folderInspection,.importApp),(.packagePreparation,.install): return self
+        default: return nil
+        }
+    }
+}
+extension JobKind {
+    func publicOperation(_ purpose:JobPresentationPurpose?) -> TaskOperation {
+        switch purpose?.normalized(for:self) {
+        case .folderInspection?: return .inspectFolder
+        case .packagePreparation?: return .packagePreparation
+        case nil:
+            switch self {
+            case .download: return .download
+            case .importApp: return .importApp
+            case .sign: return .sign
+            case .install: return .install
+            case .export: return .export
+            }
+        }
+    }
+}
 enum JobStatus: String, Codable, Sendable { case running, succeeded, handedOff, failed, cancelled, interrupted }
 // Every entry into the durable import pipeline has an explicit source of execution authority.
 enum InboxTrigger: Equatable { case foreground, userResume, scheduled }
@@ -42,6 +69,8 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	var downloadRetryAt:Date?
 	var downloadRetryDeadline:Date?
 	var archiveReuse:ArchiveReuseFacts?
+    // Optional marker preserves the existing on-disk kind for older readers.
+    var presentationPurpose: JobPresentationPurpose? = nil
 
 	// Parked is a *received* private archive that no CPU consumer started. An interrupted
 	// consumer has different consent semantics (iOS Stop and expiration may look identical).
@@ -79,10 +108,10 @@ struct JobLedger {
 	static let historyLimit = 40
 
 	@discardableResult
-	mutating func start(_ kind: JobKind, title: String, stage: String, id: UUID, systemTransfer: Bool = false, now: Date = Date()) -> Bool {
+	mutating func start(_ kind: JobKind, title: String, stage: String, id: UUID, systemTransfer: Bool = false, presentationPurpose: JobPresentationPurpose? = nil, now: Date = Date()) -> Bool {
 		guard !records.contains(where: { $0.id == id }) else { return false }
 		records.insert(JobRecord(id: id, kind: kind, title: String(title.prefix(180)), startedAt: now,
-			updatedAt: now, stage: String(stage.prefix(120)), awaitingSystemTransfer: (kind == .download && systemTransfer) ? true : nil), at: 0)
+			updatedAt: now, stage: String(stage.prefix(120)), awaitingSystemTransfer: (kind == .download && systemTransfer) ? true : nil, presentationPurpose:presentationPurpose?.normalized(for:kind)), at: 0)
 		return true
 	}
 
@@ -299,7 +328,7 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline,archiveReuse:source.archiveReuse.flatMap{$0.valid ? $0:nil})
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline,archiveReuse:source.archiveReuse.flatMap{$0.valid ? $0:nil},presentationPurpose:source.presentationPurpose?.normalized(for:source.kind))
 	}
 
 	/// A generation authorizes a second OS request. Make both the replacement file and its

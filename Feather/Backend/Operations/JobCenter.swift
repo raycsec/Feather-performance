@@ -84,9 +84,9 @@ final class JobCenter: ObservableObject {
 
 	/// IDs are unique *attempts*. A retry must issue a new UUID. A supplied ID is idempotent.
 	@discardableResult
-	func start(_ kind: JobKind, title: String, stage: String, id: UUID = UUID(), systemTransfer: Bool = false, onCancel handler: (() -> Void)? = nil) -> UUID {
+	func start(_ kind: JobKind, title: String, stage: String, id: UUID = UUID(), systemTransfer: Bool = false, presentationPurpose: JobPresentationPurpose? = nil, onCancel handler: (() -> Void)? = nil) -> UUID {
 		bootstrap()
-		guard ledger.start(kind, title: title, stage: stage, id: id, systemTransfer: systemTransfer) else { return id }
+		guard ledger.start(kind, title: title, stage: stage, id: id, systemTransfer: systemTransfer, presentationPurpose:presentationPurpose) else { return id }
 		onCancel[id] = handler
 		log(.started, id)
 		checkpoint(immediate: true)
@@ -193,7 +193,8 @@ final class JobCenter: ObservableObject {
 	private func beginProcessingTime(_ id: UUID, kind: JobKind) {
 		// Only fixed operation names are sent to system/lock-screen UI, never file names or error messages.
 		#if !targetEnvironment(macCatalyst)
-		let mode = BackgroundTaskManager.shared.start(id, kind: kind, granted: { [weak self] in
+		let publicOperation = kind.publicOperation(ledger.records.first { $0.id == id }?.presentationPurpose)
+        let mode = BackgroundTaskManager.shared.start(id, operation:publicOperation, granted: { [weak self] in
 			self?.executionModes[id] = .continued; self?.log(.continuedGranted,id)
 		}, expired: { [weak self] in
 			self?.interrupt(id, message: DiagnosticReason.backgroundTimeExpired.summaryAndNextStep, reason: .backgroundTimeExpired)

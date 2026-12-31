@@ -15,12 +15,12 @@ final class BackgroundTaskManager {
 	private var lastReported: [UUID: PublicTaskState] = [:]
 
 	/// A successful submit is a request, not a delivered grant. The caller distinguishes them.
-	func start(_ id: UUID, kind: JobKind, granted: @escaping () -> Void, expired: @escaping () -> Void) -> JobExecutionMode {
+	func start(_ id: UUID, operation:TaskOperation, granted: @escaping () -> Void, expired: @escaping () -> Void) -> JobExecutionMode {
 		let generation=UUID()
 		generations[id]=generation; expiration[id] = expired
 		// Share the same fixed, localized title as the Live Activity. No task
 		// names, files or other user content may be shown to the system here.
-		let title = TaskOperation(rawValue: kind.rawValue)?.title ?? TaskWords.text("Tasks")
+		let title = operation.title
 		if #available(iOS 26.0, *), UIApplication.shared.applicationState == .active,
 			let bundleID = Bundle.main.bundleIdentifier {
 			let key = "\(bundleID).userTask.\(UUID().uuidString)" // New grant generation even for a resumed inbox job.

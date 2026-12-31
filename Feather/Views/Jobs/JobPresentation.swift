@@ -2,14 +2,7 @@ import Foundation
 
 extension JobRecord {
 	func publicState(activeCount: Int) -> PublicTaskState {
-		let operation: TaskOperation
-		switch kind {
-		case .download: operation = .download
-		case .importApp: operation = .importApp
-		case .sign: operation = .sign
-		case .install: operation = .install
-		case .export: operation = .export
-		}
+		let operation = kind.publicOperation(presentationPurpose)
 
 		let phase: TaskPhase?
 		switch status {

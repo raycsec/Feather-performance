@@ -113,7 +113,7 @@ struct DiagnosticsView: View {
 	private func eventRow(_ event: DiagnosticEvent) -> some View {
 		VStack(alignment: .leading, spacing: 4) {
 			Label {
-				Text(verbatim: [event.kind.flatMap { TaskOperation(rawValue: $0.rawValue)?.title }, event.action.title, event.phase.map { TaskWords.text($0.rawValue) }]
+				Text(verbatim: [event.kind.map { $0.publicOperation(event.presentationPurpose).title }, event.action.title, event.phase.map { TaskWords.text($0.rawValue) }]
 					.compactMap { $0 }.joined(separator: " · "))
 			} icon: { Image(systemName: event.isError ? "exclamationmark.triangle" : "list.bullet") }
 			Text(event.at, format: .dateTime.year().month().day().hour().minute().second())

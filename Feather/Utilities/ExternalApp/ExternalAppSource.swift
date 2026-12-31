@@ -12,6 +12,58 @@ private final class ExternalScopeStop: @unchecked Sendable {
     var cancelled: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
 }
 
+private final class ExternalScanObserver: @unchecked Sendable {
+    let stop: ExternalScopeStop
+    let samples: ByteSampleGate
+    init(_ stop:ExternalScopeStop,_ samples:ByteSampleGate) { self.stop=stop;self.samples=samples }
+}
+
+@MainActor private final class ExternalInspectionJob {
+    let id: UUID
+    nonisolated let samples: ByteSampleGate
+    private let jobs=JobCenter.shared
+    private var lane=false
+    init(stop:ExternalScopeStop) {
+        let key=UUID();id=key
+        samples=ByteSampleGate { current,_ in
+            JobCenter.shared.progress(key,stage:TaskPhase.inspectingFolder.rawValue,
+                                      current:current,total:nil,unit:.items)
+        }
+        jobs.start(.importApp,title:"",stage:TaskPhase.inspectingFolder.rawValue,id:key,
+                   presentationPurpose:.folderInspection) { stop.stop() }
+    }
+    func acquire() async throws {
+        try await jobs.acquire(id,resource:.io);lane=true
+        try jobs.checkRunning(id)
+        jobs.progress(id,stage:TaskPhase.inspectingFolder.rawValue)
+    }
+    private func release() { if lane { lane=false;jobs.release(id) } }
+    func succeed() throws {
+        samples.finish();try jobs.checkRunning(id)
+        jobs.finish(id);release()
+    }
+    func fail(_ error:Error)->Error {
+        samples.finish()
+        let issue=jobs.stopWithError(id,error);release()
+        if issue.reason == .userCancelled { return CancellationError() }
+        if let exact=error as? ExternalAppError,issue.reason==exact.diagnosticReason { return exact }
+        return issue
+    }
+    func cancel() { jobs.cancelRunning(id) }
+}
+
+extension ExternalAppError: DiagnosticReasonProviding {
+    var diagnosticReason:DiagnosticReason {
+        switch self {
+        case .select,.unsupported,.protectedContent,.filename:return .packageLayout
+        case .changed:return .sourceChanged
+        case .bundleMetadata:return .invalidInfo
+        case .executable:return .missingExecutable
+        case .directSigningMaterials:return .signatureNotDetected
+        }
+    }
+}
+
 final class ExternalAppSource: @unchecked Sendable {
     let tree: OpaquePointer
     let inspection: ExternalAppInspection
@@ -46,9 +98,23 @@ final class ExternalAppSource: @unchecked Sendable {
 
     fileprivate static func open(url:URL, expected:ExternalAppSelection? = nil) async throws -> ExternalAppSource {
         guard url.isFileURL else { throw ExternalAppError.select }
-        let stop = ExternalScopeStop()
+        let stop=ExternalScopeStop()
+        let job=await ExternalInspectionJob(stop:stop)
         return try await withTaskCancellationHandler {
-            let value: ExternalAppSource = try await withCheckedThrowingContinuation { continuation in
+            do {
+                try await job.acquire()
+                try Task.checkCancellation()
+                let value=try await coordinated(url:url,expected:expected,
+                    observer:ExternalScanObserver(stop,job.samples))
+                try Task.checkCancellation()
+                try await job.succeed()
+                return value
+            } catch { let issue=await job.fail(error);throw issue }
+        } onCancel: { stop.stop();Task { @MainActor in job.cancel() } }
+    }
+    private static func coordinated(url:URL,expected:ExternalAppSelection?,observer:ExternalScanObserver) async throws -> ExternalAppSource {
+        let stop=observer.stop
+        return try await withCheckedThrowingContinuation { continuation in
                 DispatchQueue.global(qos:.utility).async {
                     guard Self.slots.wait(timeout:.now()) == .success else {
                         continuation.resume(throwing:JobIssue(reason:.schedulerCapacity)); return
@@ -69,10 +135,13 @@ final class ExternalAppSource: @unchecked Sendable {
                             else { bookmark = try url.bookmarkData(options:.minimalBookmark, includingResourceValuesForKeys:nil, relativeTo:nil) }
                             guard bookmark.count <= 256<<10 else { throw ExternalAppError.changed }
                             let rc = readable.withUnsafeFileSystemRepresentation { path in
-                                fe_app_tree_select(path,&tree,{ p in
+                                fe_app_tree_select_reporting(path,&tree,{ p in
                                     guard let p else { return 1 }
-                                    return Unmanaged<ExternalScopeStop>.fromOpaque(p).takeUnretainedValue().cancelled ? 1 : 0
-                                },Unmanaged.passUnretained(stop).toOpaque())
+                                    return Unmanaged<ExternalScanObserver>.fromOpaque(p).takeUnretainedValue().stop.cancelled ? 1 : 0
+                                },{ p,admitted,total in
+                                    guard let p,total == -1 else {return}
+                                    Unmanaged<ExternalScanObserver>.fromOpaque(p).takeUnretainedValue().samples.offer(admitted,total)
+                                },Unmanaged.passUnretained(observer).toOpaque())
                             }
                             guard rc != ECANCELED else { throw CancellationError() }
                             guard rc == 0, let handle=tree else {
@@ -105,10 +174,7 @@ final class ExternalAppSource: @unchecked Sendable {
                     }
                     if !accessed { continuation.resume(throwing:stop.cancelled ? CancellationError() as Error : ExternalAppError.changed) }
                 }
-            }
-            try Task.checkCancellation()
-            return value
-        } onCancel: { stop.stop() }
+        }
     }
 }
 

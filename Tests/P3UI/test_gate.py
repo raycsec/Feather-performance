@@ -67,6 +67,17 @@ class Observer(unittest.TestCase):
             d=self.t/'corruption';d.mkdir()
             with self.assertRaises(OSError):g.readback_and_compare(self.store,self.v,self.keep,d)
         finally:db.close()
+    def test_scan_receipt_rejects_guessed_total_wrong_count_or_placeholder_history(self):
+        import json
+        folder=self.support/'FeatherOperations';folder.mkdir()
+        file=folder/'jobs-v1.json'
+        row={'presentationPurpose':'folderInspection','kind':'importApp','status':'succeeded','stage':'Inspecting app folder','unit':'items','current':8,'title':''}
+        def save(x):file.write_text(json.dumps({'jobs':[dict(x) for _ in range(3)]}))
+        save(row);self.assertEqual(g.inspect_receipts(self.aut,{8}),3)
+        for change in ({'current':19},{'total':8},{'status':'interrupted'},{'title':'untrusted path'},{'presentationPurpose':'packagePreparation'}):
+            save({**row,**change})
+            with self.assertRaises(ValueError):g.inspect_receipts(self.aut,{8})
+
     def test_method_and_release_product_are_independent(self):
         summ=dict(passedTests=1,failedTests=0,skippedTests=0)
         n=dict(nodeType='Test Case',nodeIdentifier='FeatherSmoke/'+g.METHOD+'()',result='Passed')

@@ -43,6 +43,7 @@ struct FEAppTree {
     char *selection,*name;
     struct stat grant_st;
     GrantView *view;
+    fe_app_progress_cb inventory_progress; void *inventory_context;
     Entry *entries;
     Entry **ordered;
     size_t n,cap,names,pending_names,pending_count;
@@ -79,6 +80,8 @@ static int append(FEAppTree *t,size_t parent,const char *name,struct stat st,siz
     else memcpy(p,name,nlen+1);
     *out=t->n++;t->entries[*out]=(Entry){p,p+total-nlen-1,parent,st};t->names+=total;
     if(S_ISREG(st.st_mode))t->bytes+=(uint64_t)st.st_size;
+    if(t->inventory_progress && (t->n==1 || !(t->n%64)))
+        t->inventory_progress(t->inventory_context,(int64_t)t->n,-1);
     return 0;
 }
 // One allocation per sibling: raw name followed by its precomputed comparison key.
@@ -140,10 +143,13 @@ static FEAppTree *new_tree(const char *path){
 static int pathcmp(const void *a,const void *b){
     return strcmp((*(Entry *const*)a)->path,(*(Entry *const*)b)->path);
 }
-static int finish_tree(FEAppTree *t,FEAppTree **out,fe_app_cancel_cb cb,void *ctx){
+static int finish_tree(FEAppTree *t,FEAppTree **out,fe_app_cancel_cb cb,fe_app_progress_cb observe,void *ctx){
+    t->inventory_progress=observe;t->inventory_context=ctx;
     struct stat st;size_t index=0;int e=fstat(t->root,&st)?errno:acceptable(&st,st.st_dev);
     if(!e)e=append(t,0,"",st,&index);
     if(!e)e=scan(t,t->root,0,0,cb,ctx);
+    if(!e && observe && t->n>1 && t->n%64)observe(ctx,(int64_t)t->n,-1);
+    t->inventory_progress=NULL;t->inventory_context=NULL;
     if(!e)e=fe_app_tree_validate(t,cb,ctx);
     if(!e){
         t->ordered=malloc(t->n*sizeof(*t->ordered));
@@ -154,7 +160,7 @@ static int finish_tree(FEAppTree *t,FEAppTree **out,fe_app_cancel_cb cb,void *ct
 }
 static const char *basename_of(const char *p){const char *slash=strrchr(p,'/');return slash?slash+1:p;}
 static int app_name(const char *name){size_t n=strlen(name);return n>4&&!strcasecmp(name+n-4,".app");}
-int fe_app_tree_open(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void *ctx){
+static int open_reporting(const char *path,FEAppTree **out,fe_app_cancel_cb cb,fe_app_progress_cb observe,void *ctx){
     if(!path||!out)return EINVAL;
     *out=NULL;
     const char *name=basename_of(path);
@@ -162,15 +168,21 @@ int fe_app_tree_open(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void *
     FEAppTree *t=new_tree(path);if(!t)return ENOMEM;
     t->name=strdup(name);if(!t->name){fe_app_tree_close(t);return ENOMEM;}
     t->root=open(path,DF);if(t->root<0){int e=errno;fe_app_tree_close(t);return e;}
-    return finish_tree(t,out,cb,ctx);
+    return finish_tree(t,out,cb,observe,ctx);
+}
+int fe_app_tree_open(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void *ctx){
+    return open_reporting(path,out,cb,NULL,ctx);
 }
 int fe_app_tree_select(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void *ctx){
+    return fe_app_tree_select_reporting(path,out,cb,NULL,ctx);
+}
+int fe_app_tree_select_reporting(const char *path,FEAppTree **out,fe_app_cancel_cb cb,fe_app_progress_cb observe,void *ctx){
     if(!path||!out||!*path)return EINVAL;
     *out=NULL;
     // iOS directory URLs may have a trailing slash; strip it before nofollow.
     char *normalized=strdup(path);if(!normalized)return ENOMEM;
     size_t len=strlen(normalized);while(len>1&&normalized[len-1]=='/')normalized[--len]=0;
-    if(app_name(basename_of(normalized))){int e=fe_app_tree_open(normalized,out,cb,ctx);free(normalized);return e;}
+    if(app_name(basename_of(normalized))){int e=open_reporting(normalized,out,cb,observe,ctx);free(normalized);return e;}
     FEAppTree *t=new_tree(normalized);free(normalized);if(!t)return ENOMEM;
     int e=0;t->grant=open(t->selection,DF);
     if(t->grant<0){e=errno;goto done;}
@@ -197,7 +209,7 @@ int fe_app_tree_select(const char *path,FEAppTree **out,fe_app_cancel_cb cb,void
     GrantView *view=calloc(1,sizeof(*view));if(!view){e=ENOMEM;goto done;}
     if((e=pthread_mutex_init(&view->lock,NULL))){free(view);goto done;}
     view->checked=t->grant_st;t->view=view;
-    return finish_tree(t,out,cb,ctx);
+    return finish_tree(t,out,cb,observe,ctx);
 done:
     fe_app_tree_close(t);return e;
 }
