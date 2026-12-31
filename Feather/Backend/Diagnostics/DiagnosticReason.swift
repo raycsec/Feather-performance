@@ -11,7 +11,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case workerFailed
 	case inboxCapacity
 	case schedulerCapacity
-	case downloadRetriesEnded,downloadSourceUnavailable,downloadRejected
+	case downloadRetriesEnded,downloadSourceUnavailable,downloadRejected,downloadWebPage
 	case inboxExpired
 	case inboxUnavailable
 	case incompleteDownload
@@ -67,6 +67,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		switch self {
 		case .downloadRetriesEnded:return issueText("Automatic download retries have ended.")
 		case .downloadSourceUnavailable:return issueText("No matching system transfer has reconnected.")
+		case .downloadWebPage:return issueText("Paste a direct HTTP or HTTPS download link. A release page is not an app package.")
 		case .downloadRejected:return issueText("The download server rejected the request.")
 		case .schedulerCapacity: return issueText("The task queue is full.")
 		case .inboxCapacity: return issueText("The download inbox has reached its limit.")
@@ -140,6 +141,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 
 	var nextStep: String? {
 		switch self {
+		case .downloadWebPage:return nil // The summary already includes the action.
 		case .downloadRetriesEnded,.downloadSourceUnavailable,.downloadRejected:return issueText("Check network access and select the original source again. No source address was saved in task history.")
 		case .schedulerCapacity: return issueText("Let queued work finish or cancel an unneeded task before retrying.")
 		case .inboxCapacity: return issueText("Finish pending imports or use a smaller package before downloading again.")
@@ -341,11 +343,51 @@ final class ReviewedSignerTrace: @unchecked Sendable {
 }
 
 /// May be returned from an operation instead of retaining a third-party NSError with an arbitrary payload.
+/// Optional location observed by the native archive reader. It is not inferred from a filename,
+/// a file size, HTTP headers or an error message. A member name belongs only in local detail.
+struct ArchiveReadLocation: Codable, Equatable, Sendable {
+    enum Part: String,Codable,Sendable {
+        case centralHeader,localHeader,extraField
+        // Unknown future location tags must not make the entire durable journal unreadable.
+        case unknown
+        var title:String {
+            switch self {
+            case .centralHeader: return issueText("Central directory header")
+            case .localHeader: return issueText("Local file header")
+            case .extraField: return issueText("Extra field")
+            case .unknown: return issueText("ZIP record")
+            }
+        }
+    }
+    let part:Part
+    let offset:Int64?
+    var valid:Bool { part != .unknown && (offset.map { $0 >= 0 } ?? true) }
+    private enum CodingKeys:String,CodingKey {case part,offset}
+    init(from decoder:Decoder)throws {
+        guard let c=try? decoder.container(keyedBy:CodingKeys.self) else {part = .unknown;offset=nil;return}
+        part=(try? c.decode(String.self,forKey:.part)).flatMap(Part.init(rawValue:)) ?? .unknown
+        offset=(try? c.decode(Int64.self,forKey:.offset)).flatMap { $0>=0 ? $0:nil }
+    }
+
+    init?(_ error:NSError?) {
+        guard let error,error.domain=="Feather.ArchiveIO",error.code>0,
+              let raw=error.userInfo["FeatherArchivePart"] as? String,
+              let part=Part(rawValue:raw),part != .unknown else {return nil}
+        self.part=part
+        if let n=error.userInfo["FeatherArchiveOffset"] as? NSNumber,
+           ["s","i","l","q","S","I","L","Q"].contains(String(cString:n.objCType)),let v=Int64(n.stringValue),v>=0 { offset=v }
+        else { offset=nil }
+    }
+}
+
 struct JobIssue: LocalizedError, Equatable {
 	let id: UUID?
 	let phase: TaskPhase?
 	let reason: DiagnosticReason
     var signer: ReviewedSignerFailure? = nil
+    var archiveRead:ArchiveReadLocation? = nil
+    // This is carried on the immediate failure only; the durable journal never stores it.
+    var archiveMember:String? = nil
 	var errorDescription: String? { reason.summary }
 	var recoverySuggestion: String? { reason.nextStep }
 	init(id: UUID? = nil, phase: TaskPhase? = nil, reason: DiagnosticReason) {
@@ -358,6 +400,8 @@ extension JobRecord {
 	var visibleIssue: JobIssue? {
 		let fallback: DiagnosticReason
 		switch status { case .failed: fallback = .workerFailed; case .interrupted: fallback = .interrupted; default: return nil }
-		return JobIssue(id: id, phase: TaskPhase(rawValue: stage), reason: terminalReason ?? fallback)
+		var issue=JobIssue(id: id, phase: TaskPhase(rawValue: stage), reason: terminalReason ?? fallback)
+        issue.archiveRead=archiveRead.flatMap { $0.valid ? $0:nil }
+        return issue
 	}
 }

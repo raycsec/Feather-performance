@@ -68,7 +68,12 @@ struct JobTimingView: View {
 			if compact {
 				Text(verbatim: [measurement, elapsed, speed, eta].compactMap { $0 }.joined(separator: " · "))
 			} else {
-				if let measurement { Text(verbatim: measurement) }
+				if let measurement {
+                    if job.kind == .download, job.receivedPackageBytes != nil, let stage=TaskPhase(rawValue:job.stage),
+                       stage != .downloading {
+                        LabeledContent(TaskWords.text(stage.rawValue),value:measurement)
+                    } else { Text(verbatim:measurement) }
+                }
 				Text(verbatim: [elapsed, stageElapsed].compactMap { $0 }.joined(separator: " · "))
 				if let speed {
 					Text(verbatim: [speed, eta].compactMap { $0 }.joined(separator: " · "))

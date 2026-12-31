@@ -275,7 +275,7 @@ final class DownloadManager: NSObject, ObservableObject {
             return
         }
         let id = receipt.identity.jobID
-        if JobCenter.shared.parkInbox(id, generation:receipt.generation ?? 0, onCancel:{ [weak self] in
+        if JobCenter.shared.parkInbox(id, generation:receipt.generation ?? 0, receivedBytes:receipt.bytes, onCancel:{ [weak self] in
             self?.revokeDormant(id)
         }) {
             downloads.first(where: { $0.jobID == id })?.task = nil
@@ -300,7 +300,7 @@ final class DownloadManager: NSObject, ObservableObject {
             return false // unidentified remains bounded by the normal inbox TTL
         }
         let validationSignal=TransferCancellation()
-        guard jobs.restoreInbox(id,trigger:trigger,generation:receipt.generation ?? 0,onCancel:{
+        guard jobs.restoreInbox(id,trigger:trigger,generation:receipt.generation ?? 0,receivedBytes:receipt.bytes,onCancel:{
             validationSignal.cancel()
             if jobs.jobs.first(where:{$0.id==id})?.status == .cancelled {
                 Task.detached(priority:.utility) { try? DownloadInbox.shared.revoke(id) }

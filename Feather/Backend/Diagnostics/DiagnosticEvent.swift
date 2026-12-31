@@ -18,11 +18,13 @@ struct DiagnosticEvent: Codable, Identifiable {
 	let elapsedSeconds: Double?
 	let unitsPerSecond: Double?
 	let archiveReuse:ArchiveReuseFacts?
+    let receivedPackageBytes:Int64?
 	var local: DiagnosticLocal?
 
 	init(_ action: DiagnosticAction, record: JobRecord? = nil, reason: DiagnosticReason? = nil,
 		 rate: Double? = nil, local: DiagnosticLocal? = nil, itemCount: Int64? = nil, at date: Date = Date()) {
 		self.archiveReuse = action == .archiveFacts ? record?.archiveReuse:nil
+        self.receivedPackageBytes = (action == .ended || action == .restored || record?.stage == TaskPhase.waitingImport.rawValue) && record?.kind == .download ? record?.receivedPackageBytes.flatMap { $0 >= 22 ? $0:nil }:nil
 		self.local = local?.isEmpty == false ? local : nil
 		self.id = UUID(); self.at = date; self.job = record?.id; self.action = action
 		self.presentationPurpose=record.flatMap{$0.presentationPurpose?.normalized(for:$0.kind)}

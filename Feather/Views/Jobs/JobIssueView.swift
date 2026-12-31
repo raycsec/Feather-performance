@@ -19,7 +19,12 @@ struct JobIssueView: View {
 						LabeledContent(issueText("Stage"), value: TaskWords.text(phase.rawValue))
 					}
 					LabeledContent(issueText("Reason code"), value: issue.reason.rawValue)
-					if let signer = issue.signer {
+					if let location=issue.archiveRead {
+                        LabeledContent(issueText("ZIP record"),value:location.part.title)
+                        if let n=location.offset { LabeledContent(issueText("Archive byte offset"),value:n.formatted()) }
+                        if let path=issue.archiveMember { LabeledContent(issueText("Relative path"),value:path) }
+                    }
+                    if let signer = issue.signer {
                         Text(verbatim: "\(ReviewedSignerFailure.errorDomain): \(signer.errorCode)")
                         if let member = signer.member { LabeledContent(issueText("Relative path"), value: member) }
                     }

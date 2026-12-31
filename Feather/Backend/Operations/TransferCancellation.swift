@@ -21,8 +21,10 @@ extension JobCenter {
         if let signer = error as? ReviewedSignerFailure, result.reason == signer.diagnosticReason { result.signer = signer }
         // A worker unwinding after Stop/expiration is not a user revocation of the
         // dormant receipt. Only an explicit Cancel action may revoke that checkpoint.
+        let local=DiagnosticLocal(error:error)
+        if let whereRead=local.archiveRead, result.reason==reason { result.archiveRead=whereRead;result.archiveMember=local.relativePath }
         if reason == .userCancelled { cancelRunning(id) }
-        else { fail(id, message: result.reason.summary, reason: result.reason, local: DiagnosticLocal(error: error)) }
+        else { fail(id, message: result.reason.summary, reason: result.reason, local: local) }
         return result
     }
 }

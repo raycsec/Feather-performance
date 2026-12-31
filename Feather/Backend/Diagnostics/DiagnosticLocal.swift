@@ -10,6 +10,7 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 	let archive: String?
 	let relativePath: String?
 	let bundleID: String?
+    let archiveRead:ArchiveReadLocation?
 
 	var isEmpty: Bool { domain == nil && archive == nil && bundleID == nil }
 
@@ -18,6 +19,7 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		let signer = error as? ReviewedSignerFailure
         let d = e.flatMap { Domain(rawValue: $0.domain) }
 		self.domain = d; self.code = d == nil ? nil : e?.code
+        self.archiveRead = ArchiveReadLocation(e)
 		if let url, url.isFileURL, url.query == nil, url.fragment == nil, url.user == nil,
 		   url.password == nil, url.host?.isEmpty != false || url.host == "localhost" {
 			archive = Self.package(url.lastPathComponent)
@@ -25,7 +27,10 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 			if let archive, Self.allowed(folder), !folder.hasPrefix("."), UUID(uuidString: folder) == nil {
 				relativePath = folder + "/" + archive
 			} else { relativePath = nil }
-		} else { archive = nil; relativePath = signer?.member }
+		} else { archive = nil
+            if archiveRead != nil { relativePath=Self.archiveMember(e?.userInfo["FeatherArchiveMember"] as? String) }
+            else { relativePath=signer?.member }
+        }
 		self.bundleID = Self.identifier(bundleID)
 	}
 
@@ -40,7 +45,15 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 						 "authorization", "api_key", "apikey", ".p12", ".pem", "eyj", "ghp_", "github_pat", "-----"]
 		return !sensitive.contains(where: lower.contains) && !s.split(whereSeparator: { ".-_ ".contains($0) }).contains(where: { $0.utf8.count > 28 })
 	}
-	private static func package(_ s: String?) -> String? {
+	// Accept only a bounded, unambiguous relative member under the accepted archive root.
+    // A rejected/sensitive name is omitted; offset and record type still remain useful.
+    private static func archiveMember(_ s:String?)->String? {
+        guard let s,s.utf8.count<=512 else{return nil}
+        let parts=s.components(separatedBy:"/")
+        guard parts.count<=16,parts.first=="Payload",parts.allSatisfy(allowed) else{return nil}
+        return s
+    }
+    private static func package(_ s: String?) -> String? {
 		guard let s, allowed(s), ["ipa", "tipa", "zip"].contains((s as NSString).pathExtension.lowercased()) else { return nil }
 		return s
 	}
@@ -51,15 +64,17 @@ struct DiagnosticLocal: Codable, Equatable, Sendable {
 		return s
 	}
 
-	private enum CodingKeys: String, CodingKey { case domain, code, archive, bundleID, relativePath }
+	private enum CodingKeys: String, CodingKey { case domain, code, archive, bundleID, relativePath, archiveRead }
 	init(from decoder: Decoder) throws {
 		let c = try decoder.container(keyedBy: CodingKeys.self)
 		domain = try c.decodeIfPresent(Domain.self, forKey: .domain)
 		code = domain == nil ? nil : try c.decodeIfPresent(Int.self, forKey: .code)
 		archive = Self.package(try c.decodeIfPresent(String.self, forKey: .archive))
 		bundleID = Self.identifier(try c.decodeIfPresent(String.self, forKey: .bundleID))
-		let parts = try c.decodeIfPresent(String.self, forKey: .relativePath)?.components(separatedBy: "/")
-		if domain == .reviewedSigner { relativePath = ReviewedSignerFailure.safeMember(parts?.joined(separator:"/")) }
+		archiveRead = domain == .archive ? try c.decodeIfPresent(ArchiveReadLocation.self,forKey:.archiveRead).flatMap { $0.valid ? $0:nil } :nil
+        let parts = try c.decodeIfPresent(String.self, forKey: .relativePath)?.components(separatedBy: "/")
+		if archiveRead != nil {relativePath=Self.archiveMember(parts?.joined(separator:"/"))}
+        else if domain == .reviewedSigner { relativePath = ReviewedSignerFailure.safeMember(parts?.joined(separator:"/")) }
         else if let parts, parts.count == 2, Self.allowed(parts[0]), UUID(uuidString: parts[0]) == nil,
 		   let archive, parts[1] == archive {
 			relativePath = parts.joined(separator: "/")

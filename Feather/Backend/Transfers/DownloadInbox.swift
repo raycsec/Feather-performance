@@ -46,14 +46,16 @@ struct InboxReceipt: Codable, Equatable, Sendable {
 }
 struct InboxClaim: Sendable { let receipt: InboxReceipt; let file: URL; let token: UUID }
 struct InboxScan { var ready:[InboxReceipt]=[]; var expired:[UUID]=[]; var expiredGenerations:[UUID:Int]=[:] }
-enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer, conflict }
+enum InboxError: Error, Equatable { case invalid, capacity, unavailable, busy, partialTransfer, conflict, webPageResponse }
 
 struct TransferResponse {
 	let status: Int
 	let expected: Int64?
 	let range: String?
 	let encoding: String?
-	func validate(fileSize: Int64) throws {
+    // A response label alone is never grounds to reject a valid ZIP.
+    var declaredHTML:Bool=false
+    func validate(fileSize: Int64) throws {
 		guard fileSize >= 22 else { throw InboxError.partialTransfer }
 		if status == 206 {
 			// The daemon may have assembled a resumed range with an existing prefix. The file we
@@ -77,7 +79,8 @@ struct TransferResponse {
 extension TransferResponse {
 	init(http:HTTPURLResponse) {
 		self.init(status:http.statusCode, expected:http.expectedContentLength >= 0 ? http.expectedContentLength : nil,
-			range:http.value(forHTTPHeaderField:"Content-Range"),encoding:http.value(forHTTPHeaderField:"Content-Encoding"))
+			range:http.value(forHTTPHeaderField:"Content-Range"),encoding:http.value(forHTTPHeaderField:"Content-Encoding"),
+                  declaredHTML:["text/html","application/xhtml+xml"].contains(http.mimeType?.lowercased() ?? ""))
 	}
 }
 
@@ -140,13 +143,33 @@ final class DownloadInbox: @unchecked Sendable {
 		#endif
 		guard rc == 0 else { throw InboxError.unavailable }
 	}
-	private func checkedFile(_ u:URL,flush:Bool = false) throws -> Int64 {
+	private static func hasHTMLStart(_ fd:Int32)->Bool {
+        // Look at a small prefix only after the original ZIP signature gate failed.
+        // Neither the prefix nor any server-supplied MIME/URL/text is recorded.
+        var bytes=[UInt8](repeating:0,count:256)
+        let readCount=bytes.withUnsafeMutableBytes { pread(fd,$0.baseAddress,$0.count,0) }
+        guard readCount>0 else{return false}
+        let prefix=bytes.prefix(readCount)
+        var b=prefix.starts(with:[0xEF,0xBB,0xBF]) ? prefix.dropFirst(3):prefix
+        while let x=b.first,[9,10,12,13,32].contains(x) { b=b.dropFirst() }
+        let lower=b.map { (65...90).contains($0) ? $0+32:$0 }
+        return ["<!doctype html","<html"].contains { word in
+            let key=Array(word.utf8)
+            return lower.count>key.count && lower.starts(with:key) && [9,10,12,13,32,62].contains(lower[key.count])
+        }
+    }
+    private func checkedFile(_ u:URL,flush:Bool = false,receivedAs response:TransferResponse? = nil) throws -> Int64 {
 		let fd = open(u.path,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC)
 		guard fd >= 0 else { throw InboxError.unavailable }; defer { _ = close(fd) }
 		var st = stat(), signature = [UInt8](repeating:0,count:4)
 		guard fstat(fd,&st) == 0, st.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), st.st_nlink == 1,
-			st.st_size >= 22, st.st_size <= limits.maxFileBytes, read(fd,&signature,4) == 4,
-			signature == [0x50,0x4b,0x03,0x04] else { throw InboxError.invalid }
+			st.st_size >= 22, st.st_size <= limits.maxFileBytes else { throw InboxError.invalid }
+        if let response { try response.validate(fileSize:Int64(st.st_size)) }
+        guard read(fd,&signature,4)==4 else{ throw InboxError.invalid }
+        if signature != [0x50,0x4b,0x03,0x04] {
+            if response?.declaredHTML==true && Self.hasHTMLStart(fd) { throw InboxError.webPageResponse }
+            throw InboxError.invalid
+        }
 		if flush {
 			guard fchmod(fd,0o600) == 0 else { throw InboxError.unavailable }
 			try protect(u,directory:false)
@@ -235,10 +258,9 @@ final class DownloadInbox: @unchecked Sendable {
 				// A locked journal may have allowed an older delivery into the spool. Only a newer
 				// authorized generation with a complete replacement can displace that unleased copy.
 				guard (existing.generation ?? 0)<generation,leases[identity.jobID]==nil else {throw InboxError.conflict}
-				try response.validate(fileSize:checkedFile(src));try remove(dest)
+				_ = try checkedFile(src,receivedAs:response);try remove(dest)
 			}
-			let size=try checkedFile(src)
-			try response.validate(fileSize:size)
+			let size=try checkedFile(src,receivedAs:response)
 			let entries=try elements()
 			var used:Int64=0
 			for (_,d,_) in entries {

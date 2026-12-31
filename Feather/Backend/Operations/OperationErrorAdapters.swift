@@ -66,6 +66,7 @@ extension InboxError: DiagnosticReasonProviding {
 		switch self {
 		case .capacity: return .inboxCapacity
 		case .partialTransfer: return .incompleteDownload
+        case .webPageResponse: return .downloadWebPage
 		case .invalid, .busy, .unavailable, .conflict: return .inboxUnavailable
 		}
 	}

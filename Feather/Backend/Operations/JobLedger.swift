@@ -76,6 +76,9 @@ struct JobRecord: Identifiable, Codable, Equatable, Sendable {
 	var archiveReuse:ArchiveReuseFacts?
     // Optional marker preserves the existing on-disk kind for older readers.
     var presentationPurpose: JobPresentationPurpose? = nil
+    // Independent evidence, never a progress denominator: body measured by the durable URLSession inbox.
+    var receivedPackageBytes:Int64? = nil
+    var archiveRead:ArchiveReadLocation? = nil
 
 	// Parked is a *received* private archive that no CPU consumer started. An interrupted
 	// consumer has different consent semantics (iOS Stop and expiration may look identical).
@@ -154,10 +157,11 @@ struct JobLedger {
 	}
 
 	@discardableResult
-	mutating func end(_ id: UUID, status: JobStatus, detail: String?, reason: DiagnosticReason? = nil, now: Date = Date()) -> Bool {
+	mutating func end(_ id: UUID, status: JobStatus, detail: String?, reason: DiagnosticReason? = nil, archiveRead:ArchiveReadLocation? = nil, now: Date = Date()) -> Bool {
 		guard status != .running, let i = records.firstIndex(where: { $0.id == id && $0.status == .running }) else { return false }
 		records[i].status = status
 		records[i].terminalReason = reason
+        records[i].archiveRead = status == .failed ? archiveRead.flatMap { $0.valid ? $0:nil } : nil
 		records[i].awaitingSystemTransfer = nil
 		if status != .interrupted {records[i].downloadRetryAt=nil;records[i].downloadRetryDeadline=nil}
 		if status != .interrupted { records[i].hasStagedArchive = nil }
@@ -232,11 +236,12 @@ struct JobLedger {
 
 	/// A fresh URLSession delivery during suspension is not an execution grant. Call only after
 	/// moving the complete private file into the inbox. No file path or source URL is persisted.
-	mutating func parkInbox(_ id: UUID, generation: Int, now: Date = Date()) -> Bool {
+	mutating func parkInbox(_ id: UUID, generation: Int, receivedBytes:Int64?=nil, now: Date = Date()) -> Bool {
 		guard let i = records.firstIndex(where: { $0.id == id && $0.canBeginInbox(.foreground, generation: generation) }),
 			records[i].awaitingSystemTransfer == true, records[i].hasStagedArchive != true else { return false }
 		records[i].status = .running; records[i].detail = nil; records[i].terminalReason = nil
 		records[i].updatedAt = now; records[i].stage = TaskPhase.waitingImport.rawValue
+        if let n=receivedBytes,n>=22 { records[i].receivedPackageBytes=n }
 		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = nil
 		records[i].downloadRetryAt = nil; records[i].downloadRetryDeadline = nil
 		records[i].current = nil; records[i].total = nil
@@ -251,7 +256,7 @@ struct JobLedger {
 	}
 
 	/// Both an app-owned verified receipt and an authorized job are necessary.
-	mutating func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, now: Date = Date()) -> Bool {
+	mutating func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, receivedBytes:Int64?=nil, now: Date = Date()) -> Bool {
 		guard let i = records.firstIndex(where: { $0.id == id && $0.canBeginInbox(trigger, generation: generation) })
 			else { return false }
 		retiredStages.removeValue(forKey:id); stageBeforeWaiting.removeValue(forKey:id)
@@ -260,6 +265,7 @@ struct JobLedger {
 		records[i].downloadRetryAt=nil;records[i].downloadRetryDeadline=nil
 		records[i].hasStagedArchive = true; records[i].awaitingSystemTransfer = true
 		records[i].stage = "Preparing"; records[i].current = nil; records[i].total = nil
+        if let n=receivedBytes,n>=22 { records[i].receivedPackageBytes=n }
 		return true
 	}
 
@@ -333,7 +339,9 @@ struct JobJournal {
 		JobRecord(id: source.id, kind: source.kind, title: "", startedAt: source.startedAt,
 			updatedAt: source.updatedAt, stage: TaskPhase(rawValue: source.stage)?.rawValue ?? "In progress",
 			status: source.status, current: source.current, total: source.total, unit: source.unit,
-			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline,archiveReuse:source.archiveReuse.flatMap{$0.valid ? $0:nil},presentationPurpose:source.presentationPurpose?.normalized(for:source.kind))
+			detail: nil, awaitingSystemTransfer: source.awaitingSystemTransfer, hasStagedArchive: source.hasStagedArchive, terminalReason: source.terminalReason, downloadRetryCount:source.downloadRetryCount.flatMap{(1...3).contains($0) ? $0:nil}, downloadRetryAt:source.downloadRetryAt,downloadRetryDeadline:source.downloadRetryDeadline,archiveReuse:source.archiveReuse.flatMap{$0.valid ? $0:nil},presentationPurpose:source.presentationPurpose?.normalized(for:source.kind),
+            receivedPackageBytes:source.kind == .download ? source.receivedPackageBytes.flatMap { $0>=22 ? $0:nil } : nil,
+            archiveRead:source.status == .failed ? source.archiveRead.flatMap { $0.valid ? $0:nil }:nil)
 	}
 
 	/// A generation authorizes a second OS request. Make both the replacement file and its

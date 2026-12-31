@@ -143,7 +143,8 @@ struct JobHistoryView: View {
 				JobBar(state: state)
 				Text(verbatim: executionDetail(job)).font(.footnote).foregroundStyle(.secondary)
 			}
-			if let facts=job.archiveReuse { ArchiveReuseDetails(facts:facts) }
+			if let n=job.receivedPackageBytes { LabeledContent(issueText("Received package bytes"),value:n.formatted()).font(.caption).monospacedDigit() }
+            if let facts=job.archiveReuse { ArchiveReuseDetails(facts:facts) }
 			if let attempts=job.downloadRetryCount {
 				LabeledContent(issueText("Download retries used"),value:"\(attempts) / 3")
 				if [JobStatus.running,.interrupted].contains(job.status) {

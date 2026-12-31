@@ -38,6 +38,41 @@ func check(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
 				detail: "/private/identity.p12?credential=" + explicitSecret, awaitingSystemTransfer: true)
 		}
 		let good = job(a, phase: "Downloading", status: .running)
+
+        // A fully received download can fail before the first replay byte. These are
+        // separate counters on the same persisted operation, not contradictory network progress.
+        do {
+            var ledger=JobLedger()
+            let id=UUID()
+            try check(ledger.start(.download,title:"Test",stage:"Downloading",id:id,systemTransfer:true),"start received test")
+            try check(!ledger.parkInbox(id,generation:1,receivedBytes:999) && ledger.records[0].receivedPackageBytes==nil,"stale receipt cannot record bytes")
+            try check(ledger.parkInbox(id,generation:0,receivedBytes:36883655),"record verified body")
+            let db=JobJournal(file:root.appendingPathComponent("receipt-history.json"))
+            try db.writeDurably(ledger.records)
+            try check(try db.read().first?.receivedPackageBytes==36883655,"survive first handoff")
+            try check(ledger.restoreInbox(id,trigger:.scheduled,generation:0,receivedBytes:36883655),"restore real count")
+            try check(ledger.progress(id,stage:TaskPhase.streamingImport.rawValue,current:0,total:nil,unit:.bytes),"explicit zero replay")
+            let e=NSError(domain:"Feather.ArchiveIO",code:1,userInfo:["FeatherArchivePart":"extraField","FeatherArchiveOffset":NSNumber(value:Int64(1)<<33),"FeatherArchiveMember":"Payload/Fixture.app/Info.plist",NSLocalizedDescriptionKey:explicitSecret])
+            let detail=DiagnosticLocal(error:e), loc=detail.archiveRead
+            try check(loc?.part == .extraField && loc?.offset == Int64(1)<<33 && detail.relativePath=="Payload/Fixture.app/Info.plist","actual observed byte position not ordinal")
+            try check(ledger.end(id,status:.failed,detail:nil,reason:.invalidArchive,archiveRead:loc),"save fail")
+            try db.writeDurably(ledger.records);let saved=try db.read()[0]
+            try check(saved.visibleIssue?.archiveRead==loc && saved.current==0 && saved.receivedPackageBytes==36883655 && saved.total==nil,"restart preserves real receipt, observed stage, archive location")
+            let event=DiagnosticEvent(.ended,record:saved,local:detail)
+            var share=event; share.local=nil
+            let shared=String(decoding:try JSONEncoder().encode(share),as:UTF8.self)
+            try check(event.receivedPackageBytes==36883655 && !shared.contains("Info.plist") && !shared.contains(explicitSecret),"default share omits archive member and arbitrary text")
+            for member in ["/root/outer.ipa","Payload/Fixture.app/../x","Payload/Fixture.app/?token=secret","Payload/Fixture.app/id.p12"] {
+                let e=NSError(domain:"Feather.ArchiveIO",code:1,userInfo:["FeatherArchivePart":"localHeader","FeatherArchiveMember":member])
+                try check(DiagnosticLocal(error:e).relativePath==nil,"reject unsafe member")
+            }
+            for n in [NSNumber(value:-1),NSNumber(value:1.5),NSNumber(value:true)] {
+                let e=NSError(domain:"Feather.ArchiveIO",code:1,userInfo:["FeatherArchivePart":"centralHeader","FeatherArchiveOffset":n])
+                try check(DiagnosticLocal(error:e).archiveRead?.offset==nil,"unknown offset stays absent")
+            }
+            try check(DiagnosticLocal(error:NSError(domain:"other",code:1,userInfo:e.userInfo)).archiveRead==nil,"no inference from error text or foreign domain")
+            try check(DiagnosticLocal(error:NSError(domain:"Feather.ArchiveIO",code:1,userInfo:[:])).archiveRead==nil,"no invented failure location")
+        }
 		let sample = DiagnosticEvent(.sample, record: good, rate: 5)
 		let bytes = TaskWords.format("%@ bytes", "\(Int64(125).formatted()) / \(Int64(1000).formatted())")
 		try check(sample.displayMeasurement == bytes + " · " + TaskWords.percent(0.125), "exact measured counts and one-decimal percent")

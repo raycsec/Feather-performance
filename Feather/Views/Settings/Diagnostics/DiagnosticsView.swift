@@ -137,7 +137,11 @@ struct DiagnosticsView: View {
 			}
 			if let local = event.local, !local.isEmpty {
 				DisclosureGroup(issueText("Local details")) {
-					if let path = local.relativePath { LabeledContent(issueText("Relative path"), value: path) }
+					if let location=local.archiveRead {
+                    LabeledContent(issueText("ZIP record"),value:location.part.title)
+                    if let n=location.offset { LabeledContent(issueText("Archive byte offset"),value:n.formatted()) }
+                }
+                if let path = local.relativePath { LabeledContent(issueText("Relative path"), value: path) }
 					else if let archive = local.archive { LabeledContent(issueText("Package"), value: archive) }
 					if let bid = local.bundleID { LabeledContent(issueText("Bundle identifier"), value: bid) }
 					if let domain = local.domain, let code = local.code {
@@ -149,7 +153,8 @@ struct DiagnosticsView: View {
 			if let elapsed = event.elapsedSeconds {
 				Text(verbatim: TaskWords.format("Elapsed %@", TaskWords.duration(elapsed))).font(.caption)
 			}
-			if let facts=event.archiveReuse { ArchiveReuseDetails(facts:facts) }
+			if let n=event.receivedPackageBytes { LabeledContent(issueText("Received package bytes"),value:n.formatted()).font(.caption) }
+            if let facts=event.archiveReuse { ArchiveReuseDetails(facts:facts) }
 			if let rate = event.displayRate {
 				Text(verbatim: rate).font(.caption)
 			}

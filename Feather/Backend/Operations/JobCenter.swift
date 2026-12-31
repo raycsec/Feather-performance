@@ -142,11 +142,11 @@ final class JobCenter: ObservableObject {
 	}
 
 	/// Called only for a filesystem-validated ready receipt in our app-owned inbox.
-	func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, onCancel handler: @escaping () -> Void) -> Bool {
+	func restoreInbox(_ id: UUID, trigger: InboxTrigger, generation: Int, receivedBytes:Int64, onCancel handler: @escaping () -> Void) -> Bool {
 		bootstrap()
 		guard mayWrite, !persistenceUnavailable else { return false }
 		var next = ledger
-		guard next.restoreInbox(id, trigger:trigger, generation:generation) else { return false }
+		guard next.restoreInbox(id, trigger:trigger, generation:generation,receivedBytes:receivedBytes) else { return false }
 		// Persist the consumed authorization BEFORE work starts. If the process then dies
 		// (including force-quit), recovery cannot replay this consumer without a tap.
 		let snapshot = next.records, store = journal
@@ -167,10 +167,10 @@ final class JobCenter: ObservableObject {
 
 	/// Do not ask the OS to schedule work until the *exact* private receipt generation is
 	/// journaled. Receiving a network callback in background does not grant CPU time.
-	func parkInbox(_ id: UUID, generation: Int, onCancel handler: @escaping () -> Void) -> Bool {
+	func parkInbox(_ id: UUID, generation: Int, receivedBytes:Int64, onCancel handler: @escaping () -> Void) -> Bool {
 		guard mayWrite, !persistenceUnavailable else { return false }
 		var next = ledger
-		guard next.parkInbox(id, generation:generation) else { return false }
+		guard next.parkInbox(id, generation:generation,receivedBytes:receivedBytes) else { return false }
 		let snapshot = next.records, store = journal
 		do { try writeQueue.sync { try store.writeDurably(snapshot) } }
 		catch { persistenceUnavailable = true; return false }
@@ -351,7 +351,7 @@ final class JobCenter: ObservableObject {
 		case .running: return
 		}
 		let resolved = override ?? reason
-		guard ledger.end(id, status: status, detail: detail, reason: resolved) else { return }
+		guard ledger.end(id, status: status, detail: detail, reason: resolved, archiveRead:local?.archiveRead) else { return }
 		log(.ended, id, reason: resolved, local: local)
 		lastDiagnosticSample.removeValue(forKey: id)
 		withdraw(id) // Active slots remain held until their workers really return.
