@@ -153,7 +153,7 @@ extension Storage {
 	static func showCredentialAccessError() {
 		DispatchQueue.main.async {
 			UIAlertController.showAlertWithOk(title: .localized("Certificates"),
-				message: .localized("Unlock this device and resolve any conflicting legacy credentials before retrying. No legacy credential was overwritten."))
+				message: issueText("Unlock this device and resolve any conflicting legacy credentials before retrying. No legacy credential was overwritten."))
 		}
 	}
 }

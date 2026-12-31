@@ -117,6 +117,13 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .backgroundTimeExpired: return issueText("Background execution time ended.")
 		}
 	}
+	/// Single-text surfaces such as persisted interruption notices need both
+	/// the reason and its actionable guidance; neither comes from the OS error.
+	var summaryAndNextStep: String {
+		guard let nextStep, !nextStep.isEmpty else { return summary }
+		return summary + "\n" + nextStep
+	}
+
 	var nextStep: String? {
 		switch self {
 		case .downloadRetriesEnded,.downloadSourceUnavailable,.downloadRejected:return issueText("Check network access and select the original source again. No source address was saved in task history.")

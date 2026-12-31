@@ -47,7 +47,7 @@ struct FeatherApp: App {
 		if url.scheme == "feather" {
 			if url.host == "import-certificate" {
 				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
-					message: .localized("For your privacy, select the certificate and profile in Settings → Certificates → New Certificate. Do not put keys or passwords in URLs."))
+					message: issueText("For your privacy, select the certificate and profile in Settings → Certificates → New Certificate. Do not put keys or passwords in URLs."))
 				return
 			}
 			if url.host == "export-certificate" {

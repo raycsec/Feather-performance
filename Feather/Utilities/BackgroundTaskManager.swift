@@ -18,14 +18,9 @@ final class BackgroundTaskManager {
 	func start(_ id: UUID, kind: JobKind, granted: @escaping () -> Void, expired: @escaping () -> Void) -> JobExecutionMode {
 		let generation=UUID()
 		generations[id]=generation; expiration[id] = expired
-		let title: String
-		switch kind {
-		case .download: title = NSLocalizedString("Downloading", comment: "")
-		case .importApp: title = NSLocalizedString("Importing", comment: "")
-		case .sign: title = NSLocalizedString("Signing", comment: "")
-		case .install: title = NSLocalizedString("Installing", comment: "")
-		case .export: title = NSLocalizedString("Exporting", comment: "")
-		}
+		// Share the same fixed, localized title as the Live Activity. No task
+		// names, files or other user content may be shown to the system here.
+		let title = TaskOperation(rawValue: kind.rawValue)?.title ?? TaskWords.text("Tasks")
 		if #available(iOS 26.0, *), UIApplication.shared.applicationState == .active,
 			let bundleID = Bundle.main.bundleIdentifier {
 			let key = "\(bundleID).userTask.\(UUID().uuidString)" // New grant generation even for a resumed inbox job.
@@ -56,7 +51,7 @@ final class BackgroundTaskManager {
 			}
 			if registered {
 				let request = BGContinuedProcessingTaskRequest(identifier: key, title: title,
-					subtitle: NSLocalizedString("In progress", comment: "Foreground user action"))
+					subtitle: TaskWords.text("In progress"))
 				request.strategy = .fail // Already working; never enqueue a second execution for later.
 				do {
 					try BGTaskScheduler.shared.submit(request)

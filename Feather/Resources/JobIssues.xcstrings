@@ -15409,6 +15409,291 @@
           }
         }
       }
+    },
+    "For your privacy, select the certificate and profile in Settings → Certificates → New Certificate. Do not put keys or passwords in URLs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفاظًا على خصوصيتك، اختر الشهادة وملف التعريف من «الإعدادات»، ثم «الشهادات»، ثم «شهادة جديدة». لا تضع مفاتيح أو كلمات سر في عناوين URL."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kvůli ochraně soukromí vyberte certifikát a profil v Nastavení → Certifikáty → Nový certifikát. Do adres URL nevkládejte klíče ani hesla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle zum Schutz deiner Privatsphäre Zertifikat und Profil unter Einstellungen → Zertifikate → Neues Zertifikat. Gib keine Schlüssel oder Passwörter in URLs an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para proteger tu privacidad, selecciona el certificado y el perfil en Ajustes → Certificados → Nuevo certificado. No incluyas claves ni contraseñas en las URL."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour protéger votre confidentialité, choisissez le certificat et le profil dans Réglages → Certificats → Nouveau certificat. Ne mettez ni clés ni mots de passe dans les URL."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demi privasi Anda, pilih sertifikat dan profil di Pengaturan → Sertifikat → Sertifikat Baru. Jangan cantumkan kunci atau kata sandi dalam URL."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per tutelare la tua privacy, scegli il certificato e il profilo in Impostazioni → Certificati → Nuovo certificato. Non inserire chiavi o password negli URL."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシー保護のため、「設定」→「証明書」→「新しい証明書」で証明書とプロファイルを選択してください。URLに鍵やパスワードを含めないでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 보호를 위해 설정 → 인증서 → 새 인증서에서 인증서와 프로파일을 선택하세요. URL에 키나 암호를 넣지 마세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kad apsaugotumėte savo privatumą, pasirinkite sertifikatą ir profilį nuėję į „Nustatymai“ → „Sertifikatai“ → „Naujas sertifikatas“. Nedėkite raktų ar slaptažodžių į URL adresus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby chronić prywatność, wybierz certyfikat i profil w Ustawienia → Certyfikaty → Nowy certyfikat. Nie umieszczaj kluczy ani haseł w adresach URL."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы защитить конфиденциальность, выберите сертификат и профиль в разделе «Настройки» → «Сертификаты» → «Новый сертификат». Не помещайте ключи и пароли в URL."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizliliğiniz için sertifikayı ve profili Ayarlar → Sertifikalar → Yeni Sertifika bölümünden seçin. URL’lere anahtar veya parola koymayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để bảo vệ quyền riêng tư, hãy chọn chứng chỉ và hồ sơ trong Cài đặt → Chứng chỉ → Chứng chỉ mới. Không đưa khóa hoặc mật khẩu vào URL."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为保护隐私，请在「设置 → 证书 → 新建证书」中选择证书和描述文件。不要在 URL 中放入密钥或密码。"
+          }
+        }
+      }
+    },
+    "Certificate export through external URLs is not supported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير الشهادات عبر عناوين URL خارجية غير مدعوم."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export certifikátu prostřednictvím externích adres URL není podporován."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zertifikatexport über externe URLs wird nicht unterstützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se admite la exportación de certificados mediante URL externas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’exportation de certificats via des URL externes n’est pas prise en charge."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor sertifikat melalui URL eksternal tidak didukung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’esportazione dei certificati tramite URL esterni non è supportata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外部URLを経由した証明書の書き出しには対応していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "외부 URL을 통한 인증서 내보내기는 지원되지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikatų eksportavimas naudojant išorinius URL adresus nepalaikomas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport certyfikatów przez zewnętrzne adresy URL nie jest obsługiwany."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспорт сертификатов через внешние URL не поддерживается."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harici URL’ler üzerinden sertifika dışa aktarma desteklenmiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không hỗ trợ xuất chứng chỉ qua URL bên ngoài."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持通过外部 URL 导出证书。"
+          }
+        }
+      }
+    },
+    "Unlock this device and resolve any conflicting legacy credentials before retrying. No legacy credential was overwritten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل هذا الجهاز وعالِج أي تعارض في بيانات الاعتماد القديمة قبل إعادة المحاولة. لم تُستبدل أي بيانات اعتماد قديمة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Před dalším pokusem odemkněte zařízení a vyřešte případné konflikty původních přihlašovacích údajů. Žádné původní údaje nebyly přepsány."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre dieses Gerät und behebe Konflikte mit älteren Zugangsdaten, bevor du es erneut versuchst. Es wurden keine älteren Zugangsdaten überschrieben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea este dispositivo y resuelve los conflictos entre credenciales anteriores antes de reintentar. No se ha sobrescrito ninguna credencial anterior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez cet appareil et résolvez les conflits entre anciens identifiants avant de réessayer. Aucun ancien identifiant n’a été écrasé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat ini dan selesaikan konflik kredensial lama sebelum mencoba lagi. Tidak ada kredensial lama yang ditimpa."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e risolvi eventuali conflitti tra le credenziali precedenti prima di riprovare. Nessuna credenziale precedente è stata sovrascritta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末のロックを解除し、以前の認証情報の競合を解決してから再試行してください。以前の認証情報は上書きされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 잠금을 해제하고 이전 자격 증명의 충돌을 해결한 후 다시 시도하세요. 이전 자격 증명은 덮어쓰지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš bandydami dar kartą atrakinkite įrenginį ir išspręskite visus ankstesnių prisijungimo duomenų nesutapimus. Ankstesni duomenys nebuvo perrašyti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed ponowieniem próby odblokuj urządzenie i rozwiąż konflikty starszych danych uwierzytelniających. Żadne takie dane nie zostały nadpisane."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и устраните конфликты старых учётных данных перед повторной попыткой. Старые данные не были перезаписаны."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden denemeden önce aygıtın kilidini açın ve eski kimlik bilgilerindeki çakışmaları giderin. Eski kimlik bilgilerinin üzerine yazılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và giải quyết xung đột giữa các thông tin xác thực cũ trước khi thử lại. Không có thông tin xác thực cũ nào bị ghi đè."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请解锁设备并解决旧凭据的冲突，然后重试。未覆盖任何旧凭据。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -45,9 +45,7 @@ final class JobCenter: ObservableObject {
 		bootstrapped = true
 		do {
 			let restored = try journal.read()
-			ledger.recover(restored, message: NSLocalizedString(
-				"Feather stopped before completion. Check the result, then retry from the original action if needed.",
-				comment: "Operation interrupted by app termination"))
+			ledger.recover(restored, message: DiagnosticReason.relaunch.summaryAndNextStep)
 			jobs = ledger.records
 			let previous = Set(restored.filter { $0.status == .running }.map(\.id))
 			for job in ledger.records where previous.contains(job.id) {
@@ -198,9 +196,7 @@ final class JobCenter: ObservableObject {
 		let mode = BackgroundTaskManager.shared.start(id, kind: kind, granted: { [weak self] in
 			self?.executionModes[id] = .continued; self?.log(.continuedGranted,id)
 		}, expired: { [weak self] in
-			self?.interrupt(id, message: NSLocalizedString(
-				"Background time ended. Check the result before retrying from the original action.",
-				comment: "System interrupted background processing"), reason: .backgroundTimeExpired)
+			self?.interrupt(id, message: DiagnosticReason.backgroundTimeExpired.summaryAndNextStep, reason: .backgroundTimeExpired)
 		})
 		executionModes[id] = mode
 		if mode == .requested { systemActivityJobIDs.insert(id); log(.continuedRequested,id) }

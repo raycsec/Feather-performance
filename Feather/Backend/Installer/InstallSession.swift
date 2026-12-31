@@ -6,14 +6,8 @@ import IDeviceSwift
 
 enum InstallSessionFailure: LocalizedError {
     case missingBundle, unsafeSelfInstall, rejectedBySystem, transferExpired
-    var errorDescription: String? {
-        switch self {
-        case .missingBundle: return NSLocalizedString("The application bundle is unavailable.", comment: "")
-        case .unsafeSelfInstall: return NSLocalizedString("Export this package and update Feather from a separate installation tool.", comment: "")
-        case .rejectedBySystem: return NSLocalizedString("iOS did not accept the installation request.", comment: "")
-        case .transferExpired: return NSLocalizedString("Transfer expired before confirmed delivery. Check the result before retrying.", comment: "")
-        }
-    }
+    var errorDescription: String? { diagnosticReason.summary }
+    var recoverySuggestion: String? { diagnosticReason.nextStep }
 }
 
 @MainActor

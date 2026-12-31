@@ -334,6 +334,6 @@ enum FR {
     static func exportCertificateAndOpenUrl(using template: String) {
         // Custom URLs can be invoked by other apps. Never send a PKCS#12 key or
         // its password to a caller-selected URL (including an encoded callback).
-        UIAlertController.showAlertWithOk(title: .localized("Certificate"), message: .localized("Certificate export through external URLs is not supported."))
+        UIAlertController.showAlertWithOk(title: .localized("Certificate"), message: issueText("Certificate export through external URLs is not supported."))
     }
 }
