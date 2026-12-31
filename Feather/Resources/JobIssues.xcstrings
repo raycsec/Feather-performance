@@ -17992,6 +17992,208 @@
           }
         }
       }
+    },
+    "Paste a direct HTTP or HTTPS download link. A release page is not an app package.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ألصق رابط تنزيل مباشرًا عبر HTTP أو HTTPS. صفحة الإصدار ليست حزمة تطبيق."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložte přímý odkaz ke stažení přes HTTP nebo HTTPS. Stránka vydání není balíček aplikace."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge einen direkten HTTP- oder HTTPS-Downloadlink ein. Eine Release-Seite ist kein App-Paket."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a direct HTTP or HTTPS download link. A release page is not an app package."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega un enlace de descarga directa con HTTP o HTTPS. La página de una versión no es un paquete de la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez un lien de téléchargement direct en HTTP ou HTTPS. La page de publication d’une version n’est pas un paquet d’app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempel tautan unduhan langsung melalui HTTP atau HTTPS. Halaman rilis bukan paket aplikasi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incolla un link diretto al download tramite HTTP o HTTPS. La pagina di una release non è un pacchetto dell’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP または HTTPS の直接ダウンロードリンクを貼り付けてください。リリース情報のページはアプリパッケージではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP 또는 HTTPS 직접 다운로드 링크를 붙여넣으세요. 릴리스 페이지는 앱 패키지가 아닙니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įklijuokite tiesioginę HTTP arba HTTPS atsisiuntimo nuorodą. Versijos išleidimo puslapis nėra programos paketas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wklej bezpośredni link do pobrania przez HTTP lub HTTPS. Strona wydania nie jest pakietem aplikacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте прямую ссылку на загрузку по HTTP или HTTPS. Страница выпуска — не пакет приложения."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan bir HTTP veya HTTPS indirme bağlantısı yapıştırın. Sürüm sayfası bir uygulama paketi değildir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán liên kết tải xuống trực tiếp qua HTTP hoặc HTTPS. Trang phát hành không phải là gói ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请粘贴 HTTP 或 HTTPS 下载直链。版本发布页不是应用安装包。"
+          }
+        }
+      }
+    },
+    "Enter a valid HTTP or HTTPS download address.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عنوان تنزيل صالحًا عبر HTTP أو HTTPS."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte platnou adresu pro stažení přes HTTP nebo HTTPS."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib eine gültige HTTP- oder HTTPS-Downloadadresse ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid HTTP or HTTPS download address."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una dirección de descarga HTTP o HTTPS válida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une adresse de téléchargement HTTP ou HTTPS valide."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan alamat unduhan HTTP atau HTTPS yang valid."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci un indirizzo di download HTTP o HTTPS valido."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効な HTTP または HTTPS のダウンロードアドレスを入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효한 HTTP 또는 HTTPS 다운로드 주소를 입력하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įveskite galiojantį HTTP arba HTTPS atsisiuntimo adresą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wprowadź poprawny adres pobierania HTTP lub HTTPS."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите корректный адрес загрузки по HTTP или HTTPS."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli bir HTTP veya HTTPS indirme adresi girin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập địa chỉ tải xuống HTTP hoặc HTTPS hợp lệ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的 HTTP 或 HTTPS 下载地址。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
