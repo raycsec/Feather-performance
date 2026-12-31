@@ -4,10 +4,58 @@
     "Ad Hoc distribution (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad-hoc-Verteilung (angegeben)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Ad Hoc distribution (declared)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribución ad hoc (declarada)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribution ad hoc (déclarée)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribusi Ad Hoc (dinyatakan)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuzione ad hoc (dichiarata)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad Hoc 配信（プロファイルに明記）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad Hoc 배포(프로파일에 명시됨)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân phối Ad Hoc (được khai báo)"
           }
         },
         "zh-Hans": {
@@ -21,10 +69,58 @@
     "All devices (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Geräte (angegeben)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "All devices (declared)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los dispositivos (declarado)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les appareils (déclaré)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua perangkat (dinyatakan)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i dispositivi (dichiarato)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのデバイス（プロファイルに明記）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 기기(프로파일에 명시됨)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả thiết bị (được khai báo)"
           }
         },
         "zh-Hans": {
@@ -38,10 +134,58 @@
     "Allows an authorized debugger to attach.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt einem autorisierten Debugger, sich mit der App zu verbinden."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Allows an authorized debugger to attach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que un depurador autorizado se conecte a la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise un débogueur habilité à se connecter à l’app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan pengawakutu yang berwenang untuk terhubung ke app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consente a un debugger autorizzato di collegarsi all’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可されたデバッガがアプリに接続できるようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인된 디버거가 앱에 연결할 수 있도록 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép trình gỡ lỗi được ủy quyền kết nối với ứng dụng."
           }
         },
         "zh-Hans": {
@@ -55,10 +199,58 @@
     "Allows the app to offer Sign in with Apple.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt der App, „Mit Apple anmelden“ anzubieten."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Allows the app to offer Sign in with Apple."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que la app ofrezca «Iniciar sesión con Apple»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet à l’app de proposer « Se connecter avec Apple »."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan app menyediakan Masuk dengan Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consente all’app di offrire «Accedi con Apple»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリで「Appleでサインイン」を提供できるようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱에서 ‘Apple로 로그인’을 제공할 수 있도록 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép ứng dụng cung cấp tính năng Đăng nhập bằng Apple."
           }
         },
         "zh-Hans": {
@@ -72,10 +264,58 @@
     "Allows the app to request access to HealthKit; user consent is separate.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt der App, Zugriff auf HealthKit anzufordern. Die Zustimmung der Person ist separat erforderlich."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Allows the app to request access to HealthKit; user consent is separate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que la app solicite acceso a HealthKit. El consentimiento del usuario se obtiene por separado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet à l’app de demander l’accès à HealthKit. Le consentement de l’utilisateur reste nécessaire."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan app meminta akses ke HealthKit. Persetujuan pengguna tetap diperlukan secara terpisah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consente all’app di richiedere l’accesso a HealthKit. Il consenso dell’utente va ottenuto separatamente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリが HealthKit へのアクセスを要求できるようにします。利用者の同意は別途必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱이 HealthKit 접근을 요청할 수 있도록 허용합니다. 사용자 동의는 별도로 필요합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép ứng dụng yêu cầu quyền truy cập HealthKit. Người dùng vẫn phải đồng ý riêng."
           }
         },
         "zh-Hans": {
@@ -89,10 +329,58 @@
     "App Store distribution (inferred)": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Store-Verteilung (abgeleitet)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App Store distribution (inferred)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribución en el App Store (deducida)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribution sur l’App Store (déduite)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribusi App Store (disimpulkan)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuzione su App Store (dedotta)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store 配信（推定）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store 배포(추정)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân phối qua App Store (suy ra)"
           }
         },
         "zh-Hans": {
@@ -106,10 +394,58 @@
     "App identity is derived from the selected profile and target bundle ID.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App-Identität ergibt sich aus dem ausgewählten Profil und der Bundle-ID des Ziels."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App identity is derived from the selected profile and target bundle ID."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La identidad de la app se obtiene del perfil seleccionado y del identificador de paquete del destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité de l’app est déterminée à partir du profil sélectionné et de l’identifiant de paquet de la cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas app ditentukan dari profil yang dipilih dan ID bundel target."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identità dell’app si ricava dal profilo selezionato e dall’identificatore bundle del target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリの識別情報は、選択したプロファイルとターゲットのバンドル ID から決まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱의 식별 정보는 선택한 프로파일과 대상의 번들 ID를 바탕으로 정해집니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính ứng dụng được xác định từ hồ sơ đã chọn và mã định danh gói của đích."
           }
         },
         "zh-Hans": {
@@ -123,10 +459,58 @@
     "Associates the app with approved web domains.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verknüpft die App mit genehmigten Webdomains."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Associates the app with approved web domains."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asocia la app con dominios web aprobados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associe l’app aux domaines web approuvés."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengaitkan app dengan domain web yang disetujui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associa l’app ai domini web approvati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを承認済みの Web ドメインに関連付けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 승인된 웹 도메인과 연결합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liên kết ứng dụng với các miền web đã được phê duyệt."
           }
         },
         "zh-Hans": {
@@ -140,10 +524,58 @@
     "Authorized App ID": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisierte App-ID"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorized App ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID de app autorizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant d’app autorisé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID app yang diizinkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID app autorizzato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可された App ID"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용된 앱 ID"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID ứng dụng được cấp phép"
           }
         },
         "zh-Hans": {
@@ -157,10 +589,58 @@
     "Authorized certificate": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisiertes Zertifikat"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorized certificate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificado autorizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificat autorisé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikat yang diizinkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificato autorizzato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可された証明書"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용된 인증서"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng chỉ được cấp phép"
           }
         },
         "zh-Hans": {
@@ -174,10 +654,58 @@
     "Authorizes declared iCloud services.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt die angegebenen iCloud-Dienste."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorizes declared iCloud services."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriza los servicios de iCloud declarados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise les services iCloud déclarés."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan layanan iCloud yang dinyatakan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizza i servizi iCloud dichiarati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宣言された iCloud サービスの使用を許可します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "명시된 iCloud 서비스 사용을 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép các dịch vụ iCloud được khai báo."
           }
         },
         "zh-Hans": {
@@ -191,10 +719,58 @@
     "Authorizes specific iCloud containers.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt den Zugriff auf bestimmte iCloud-Container."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorizes specific iCloud containers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriza contenedores específicos de iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise des conteneurs iCloud spécifiques."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan penggunaan kontainer iCloud tertentu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizza specifici contenitori iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定された iCloud コンテナの使用を許可します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지정된 iCloud 컨테이너 사용을 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép sử dụng các vùng chứa iCloud cụ thể."
           }
         },
         "zh-Hans": {
@@ -208,10 +784,58 @@
     "Authorizes the listed Apple Pay merchant identifiers.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt die aufgeführten Apple-Pay-Händlerkennungen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorizes the listed Apple Pay merchant identifiers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriza los identificadores de comercio de Apple Pay indicados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise les identifiants de commerçant Apple Pay répertoriés."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan pengenal pedagang Apple Pay yang tercantum."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizza gli identificatori dei commercianti Apple Pay elencati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一覧にある Apple Pay のマーチャント ID の使用を許可します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에 있는 Apple Pay 가맹점 식별자 사용을 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép các mã định danh người bán Apple Pay trong danh sách."
           }
         },
         "zh-Hans": {
@@ -225,10 +849,58 @@
     "Authorizes the named iCloud key-value store.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt den angegebenen iCloud-Schlüssel-Wert-Speicher."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Authorizes the named iCloud key-value store."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriza el almacén de pares clave-valor de iCloud especificado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise le magasin clé-valeur iCloud désigné."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengizinkan penyimpanan kunci-nilai iCloud yang disebutkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizza l’archivio chiave-valore iCloud indicato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定された iCloud キーバリューストアの使用を許可します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지정된 iCloud 키-값 저장소 사용을 허용합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép sử dụng kho khóa-giá trị iCloud được chỉ định."
           }
         },
         "zh-Hans": {
@@ -242,10 +914,58 @@
     "Bundle identifier": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle-ID"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Bundle identifier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificador de paquete"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant de paquet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengenal bundel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificatore bundle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドル識別子"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번들 식별자"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã định danh gói"
           }
         },
         "zh-Hans": {
@@ -259,10 +979,58 @@
     "CMS profile container": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CMS-Profilcontainer"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "CMS profile container"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenedor CMS del perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conteneur CMS du profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontainer profil CMS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenitore CMS del profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの CMS コンテナ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일 CMS 컨테이너"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vùng chứa CMS của hồ sơ"
           }
         },
         "zh-Hans": {
@@ -276,10 +1044,58 @@
     "Cannot read the entitlement dictionary. Select a current profile for this target.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Berechtigungswörterbuch kann nicht gelesen werden. Wähle ein aktuelles Profil für dieses Ziel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cannot read the entitlement dictionary. Select a current profile for this target."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede leer el diccionario de derechos. Selecciona un perfil vigente para este destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire le dictionnaire des droits. Sélectionnez un profil en cours de validité pour cette cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamus hak akses tidak dapat dibaca. Pilih profil yang masih berlaku untuk target ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere il dizionario delle autorizzazioni. Seleziona un profilo in corso di validità per questo target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンタイトルメント辞書を読み取れません。このターゲットに有効なプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "권한 딕셔너리를 읽을 수 없습니다. 이 대상에 유효한 프로파일을 선택하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc từ điển quyền. Hãy chọn hồ sơ còn hiệu lực cho đích này."
           }
         },
         "zh-Hans": {
@@ -293,10 +1109,58 @@
     "Certificate dates": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gültigkeitsdaten des Zertifikats"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Certificate dates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechas de validez del certificado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates de validité du certificat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa berlaku sertifikat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date di validità del certificato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書の有効期間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서 유효 기간"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn chứng chỉ"
           }
         },
         "zh-Hans": {
@@ -310,10 +1174,58 @@
     "Certificate membership could not be determined.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ließ sich nicht feststellen, ob das Zertifikat im Profil enthalten ist."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Certificate membership could not be determined."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo determinar si el certificado figura en el perfil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de déterminer si le certificat figure dans le profil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat ditentukan apakah sertifikat tercantum dalam profil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile determinare se il certificato è incluso nel profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この証明書がプロファイルに含まれるかどうかを判定できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서가 프로파일에 포함되어 있는지 확인할 수 없습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không xác định được chứng chỉ có nằm trong hồ sơ hay không."
           }
         },
         "zh-Hans": {
@@ -327,10 +1239,58 @@
     "Choose a currently valid signing certificate.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein derzeit gültiges Signaturzertifikat."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Choose a currently valid signing certificate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un certificado de firma vigente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un certificat de signature en cours de validité."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih sertifikat penandatanganan yang masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un certificato di firma in corso di validità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在有効な署名用証明書を選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 유효한 서명 인증서를 선택하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn chứng chỉ ký còn hiệu lực."
           }
         },
         "zh-Hans": {
@@ -344,10 +1304,58 @@
     "Close review": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung schließen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Close review"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar revisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer l’examen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutup tinjauan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi la verifica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認画面を閉じる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검토 화면 닫기"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đóng màn hình xem xét"
           }
         },
         "zh-Hans": {
@@ -361,10 +1369,58 @@
     "Compared against the selected profile, not another target.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem ausgewählten Profil verglichen, nicht mit einem anderen Ziel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Compared against the selected profile, not another target."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La comparación se realiza con el perfil seleccionado, no con otro destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La comparaison porte sur le profil sélectionné, et non sur une autre cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibandingkan dengan profil yang dipilih, bukan dengan target lain."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il confronto viene effettuato con il profilo selezionato, non con un altro target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のターゲットではなく、選択したプロファイルと照合した結果です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 대상이 아니라 선택한 프로파일과 비교한 결과입니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đối chiếu với hồ sơ đã chọn, không phải với đích khác."
           }
         },
         "zh-Hans": {
@@ -378,10 +1434,58 @@
     "Confirm signing": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signieren bestätigen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Confirm signing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar firma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer la signature"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmasi penandatanganan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferma firma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名を確定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 확인"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác nhận ký"
           }
         },
         "zh-Hans": {
@@ -395,10 +1499,58 @@
     "Dates are current; trust is not established.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Gültigkeitszeitraum ist aktuell; das Vertrauen wurde nicht überprüft."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Dates are current; trust is not established."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fechas están vigentes, pero no se ha establecido la confianza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La période de validité est en cours ; la confiance n’est pas établie."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat ini masih dalam masa berlaku, tetapi keterpercayaan belum dipastikan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il periodo di validità è in corso; l’attendibilità non è stata accertata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は有効期間内ですが、信頼性は確認されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 유효 기간에 속하지만 신뢰 여부는 확인되지 않았습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện đang trong thời hạn hiệu lực; độ tin cậy chưa được xác minh."
           }
         },
         "zh-Hans": {
@@ -412,10 +1564,58 @@
     "Dates are not a trust decision.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Gültigkeitszeitraum allein entscheidet nicht über das Vertrauen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Dates are not a trust decision."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fechas por sí solas no determinan la confianza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dates ne suffisent pas à établir la confiance."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanggal saja tidak menentukan apakah sertifikat dapat dipercaya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le sole date non determinano l’attendibilità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効期間だけでは信頼できるかどうかを判断できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효 기간만으로 신뢰 여부를 판단할 수 없습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ dựa vào thời hạn thì không thể kết luận về độ tin cậy."
           }
         },
         "zh-Hans": {
@@ -429,10 +1629,58 @@
     "Development (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklung (angegeben)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Development (declared)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desarrollo (declarado)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développement (déclaré)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengembangan (dinyatakan)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sviluppo (dichiarato)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発用（プロファイルに明記）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발용(프로파일에 명시됨)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phát triển (được khai báo)"
           }
         },
         "zh-Hans": {
@@ -446,10 +1694,58 @@
     "Device scope": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geltungsbereich für Geräte"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Device scope"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos cubiertos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils couverts"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cakupan perangkat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivi coperti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象デバイスの範囲"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상 기기 범위"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phạm vi thiết bị"
           }
         },
         "zh-Hans": {
@@ -463,10 +1759,58 @@
     "Disabled": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deaktiviert"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Disabled"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinonaktifkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無効"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비활성화됨"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tắt"
           }
         },
         "zh-Hans": {
@@ -480,10 +1824,58 @@
     "Download a current profile from your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade ein aktuelles Profil aus deinem Entwickleraccount."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Download a current profile from your developer account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarga un perfil vigente desde tu cuenta de desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargez un profil en cours de validité depuis votre compte développeur."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh profil yang masih berlaku dari akun pengembang Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica un profilo in corso di validità dal tuo account sviluppatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デベロッパアカウントから現在有効なプロファイルをダウンロードしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발자 계정에서 현재 유효한 프로파일을 다운로드하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải hồ sơ còn hiệu lực từ tài khoản nhà phát triển của bạn."
           }
         },
         "zh-Hans": {
@@ -497,10 +1889,58 @@
     "Enable this capability for the target and regenerate its profile.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere diese Funktion für das Ziel und erstelle dessen Profil neu."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enable this capability for the target and regenerate its profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa esta función para el destino y vuelve a generar su perfil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez cette capacité pour la cible et régénérez son profil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan kemampuan ini untuk target, lalu buat ulang profilnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abilita questa funzionalità per il target e rigenera il suo profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターゲットでこの機能を有効にし、プロファイルを再生成してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상에 이 기능을 활성화하고 프로파일을 다시 생성하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật chức năng này cho đích và tạo lại hồ sơ của đích."
           }
         },
         "zh-Hans": {
@@ -514,10 +1954,58 @@
     "Enabled": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviert"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enabled"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diaktifkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "활성화됨"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bật"
           }
         },
         "zh-Hans": {
@@ -531,10 +2019,58 @@
     "In-house distribution (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unternehmensinterne Verteilung (angegeben)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "In-house distribution (declared)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribución interna (declarada)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribution interne (déclarée)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribusi internal (dinyatakan)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuzione interna (dichiarata)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "社内配信（プロファイルに明記）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사내 배포(프로파일에 명시됨)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân phối nội bộ (được khai báo)"
           }
         },
         "zh-Hans": {
@@ -548,10 +2084,58 @@
     "Incompatible": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht kompatibel"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Incompatible"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incompatible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incompatible"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak kompatibel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non compatibile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "互換性なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호환되지 않음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tương thích"
           }
         },
         "zh-Hans": {
@@ -565,10 +2149,58 @@
     "Issuer": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussteller"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Issuer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emisor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Émetteur"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penerbit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emittente"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発行者"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "발급자"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhà phát hành chứng chỉ"
           }
         },
         "zh-Hans": {
@@ -582,10 +2214,58 @@
     "Listed devices only": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur aufgeführte Geräte"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Listed devices only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los dispositivos indicados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils répertoriés uniquement"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya perangkat yang tercantum"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo i dispositivi elencati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一覧にあるデバイスのみ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에 있는 기기만"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ các thiết bị trong danh sách"
           }
         },
         "zh-Hans": {
@@ -599,10 +2279,58 @@
     "Main app": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haupt-App"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Main app"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App principal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App principale"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App utama"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App principale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインアプリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng chính"
           }
         },
         "zh-Hans": {
@@ -616,10 +2344,58 @@
     "Matches inspected values": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimmt mit den geprüften Werten überein"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Matches inspected values"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincide con los valores examinados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspond aux valeurs examinées"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocok dengan nilai yang diperiksa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrisponde ai valori esaminati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検査した値と一致"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검사한 값과 일치"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khớp với các giá trị đã kiểm tra"
           }
         },
         "zh-Hans": {
@@ -633,10 +2409,58 @@
     "Needs verification": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überprüfung erforderlich"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Needs verification"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requiere verificación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification requise"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu verifikasi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica necessaria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検証が必要"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검증 필요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần xác minh"
           }
         },
         "zh-Hans": {
@@ -650,10 +2474,58 @@
     "Nested app or extension": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingebettete App oder Erweiterung"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Nested app or extension"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App o extensión anidada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ou extension imbriquée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App atau ekstensi tersemat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App o estensione annidata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内包するアプリまたは機能拡張"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내장 앱 또는 확장 프로그램"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng hoặc phần mở rộng được nhúng"
           }
         },
         "zh-Hans": {
@@ -667,10 +2539,58 @@
     "No explicit device list": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine ausdrückliche Geräteliste"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No explicit device list"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin lista explícita de dispositivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune liste explicite d’appareils"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada daftar perangkat yang dinyatakan secara eksplisit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun elenco esplicito di dispositivi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイス一覧の明記なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "명시된 기기 목록 없음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có danh sách thiết bị cụ thể"
           }
         },
         "zh-Hans": {
@@ -684,10 +2604,58 @@
     "Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Offline-Prüfung bestätigt weder das Vertrauen durch Apple noch die DER-Richtlinie, die Gerätezulassung oder den aktuellen Widerrufsstatus."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La inspección sin conexión no comprueba la confianza de Apple, la política DER, la elegibilidad del dispositivo ni el estado actual de revocación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’examen hors ligne ne vérifie ni la confiance accordée par Apple, ni la politique DER, ni l’admissibilité de l’appareil, ni l’état de révocation actuel."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan luring tidak memverifikasi kepercayaan oleh Apple, kebijakan DER, kelayakan perangkat, ataupun status pencabutan terkini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ispezione offline non verifica l’attendibilità riconosciuta da Apple, le regole DER, l’idoneità del dispositivo o lo stato attuale di revoca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフライン検査では、Apple による信頼判定、DER ポリシー、デバイスの適格性、現在の失効状況は確認できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오프라인 검사로는 Apple의 신뢰 판단, DER 정책, 기기의 자격 요건 충족 여부 또는 현재 인증서 폐기 상태를 확인할 수 없습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra ngoại tuyến không xác minh độ tin cậy theo Apple, chính sách DER, tính đủ điều kiện của thiết bị hay trạng thái thu hồi hiện tại."
           }
         },
         "zh-Hans": {
@@ -701,10 +2669,58 @@
     "Original entitlements": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprüngliche Berechtigungen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Original entitlements"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derechos originales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Droits d’origine"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hak akses asli"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazioni originali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のエンタイトルメント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원래 권한"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các quyền ban đầu"
           }
         },
         "zh-Hans": {
@@ -718,10 +2734,58 @@
     "Previously flagged": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuvor gekennzeichnet"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previously flagged"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado anteriormente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signalé précédemment"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pernah ditandai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalato in precedenza"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去に問題の報告あり"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전에 주의 표시됨"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã được đánh dấu trước đây"
           }
         },
         "zh-Hans": {
@@ -735,10 +2799,58 @@
     "Previously flagged; verify with your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuvor gekennzeichnet. Prüfe den Status in deinem Entwickleraccount."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previously flagged; verify with your developer account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado anteriormente. Compruébalo en tu cuenta de desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signalé précédemment ; vérifiez dans votre compte développeur."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pernah ditandai; periksa di akun pengembang Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalato in precedenza. Verifica nel tuo account sviluppatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去に問題が報告されています。デベロッパアカウントで確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전에 주의 표시되었습니다. 개발자 계정에서 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã được đánh dấu trước đây. Hãy kiểm tra trong tài khoản nhà phát triển."
           }
         },
         "zh-Hans": {
@@ -752,10 +2864,58 @@
     "Profile dates": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gültigkeitsdaten des Profils"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Profile dates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechas de validez del perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates de validité du profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa berlaku profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date di validità del profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの有効期間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일 유효 기간"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn hồ sơ"
           }
         },
         "zh-Hans": {
@@ -769,10 +2929,58 @@
     "Profile entitlement keys and values": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungsschlüssel und -werte des Profils"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Profile entitlement keys and values"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claves y valores de los derechos del perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clés et valeurs des droits du profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci dan nilai hak akses profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiavi e valori delle autorizzazioni del profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルのエンタイトルメントのキーと値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일의 권한 키와 값"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa và giá trị quyền trong hồ sơ"
           }
         },
         "zh-Hans": {
@@ -786,10 +2994,58 @@
     "Profile entitlements": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilberechtigungen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Profile entitlements"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derechos del perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Droits du profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hak akses profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazioni del profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルのエンタイトルメント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일 권한"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền trong hồ sơ"
           }
         },
         "zh-Hans": {
@@ -825,6 +3081,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Profile expiration"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caducidad del perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiration du profil"
           }
         },
         "id": {
@@ -993,10 +3261,58 @@
     "Profile type": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profiltyp"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Profile type"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type de profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenis profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo di profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの種類"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일 유형"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại hồ sơ"
           }
         },
         "zh-Hans": {
@@ -1010,10 +3326,58 @@
     "Provisioned device count": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzahl der im Profil registrierten Geräte"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Provisioned device count"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de dispositivos incluidos en el perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre d’appareils inscrits dans le profil"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah perangkat yang terdaftar di profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero di dispositivi inclusi nel profilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルに登録されたデバイス数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로파일에 등록된 기기 수"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số thiết bị đăng ký trong hồ sơ"
           }
         },
         "zh-Hans": {
@@ -1027,10 +3391,58 @@
     "Provisioning profile": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereitstellungsprofil"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Provisioning profile"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfil de aprovisionamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil d’approvisionnement"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil penyediaan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilo di provisioning"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロビジョニングプロファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로비저닝 프로파일"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hồ sơ cấp phép"
           }
         },
         "zh-Hans": {
@@ -1044,10 +3456,58 @@
     "Requests a larger memory limit on supported devices.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordert auf unterstützten Geräten ein höheres Speicherlimit an."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Requests a larger memory limit on supported devices."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicita un límite de memoria superior en los dispositivos compatibles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande une limite de mémoire plus élevée sur les appareils compatibles."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meminta batas memori yang lebih tinggi pada perangkat yang mendukungnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richiede un limite di memoria più elevato sui dispositivi supportati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応デバイスでメモリ使用上限の引き上げを要求します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되는 기기에서 더 높은 메모리 한도를 요청합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu giới hạn bộ nhớ cao hơn trên các thiết bị được hỗ trợ."
           }
         },
         "zh-Hans": {
@@ -1061,10 +3521,58 @@
     "Requests additional virtual address space on supported devices.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordert auf unterstützten Geräten zusätzlichen virtuellen Adressraum an."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Requests additional virtual address space on supported devices."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicita espacio de direcciones virtuales adicional en los dispositivos compatibles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande un espace d’adressage virtuel supplémentaire sur les appareils compatibles."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meminta ruang alamat virtual tambahan pada perangkat yang mendukungnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richiede ulteriore spazio di indirizzamento virtuale sui dispositivi supportati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応デバイスで追加の仮想アドレス空間を要求します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되는 기기에서 추가 가상 주소 공간을 요청합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu thêm không gian địa chỉ ảo trên các thiết bị được hỗ trợ."
           }
         },
         "zh-Hans": {
@@ -1078,10 +3586,58 @@
     "Review signing permissions": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signierberechtigungen prüfen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Review signing permissions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar permisos de firma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner les autorisations de signature"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinjau izin penandatanganan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica le autorizzazioni di firma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名時の権限を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 권한 검토"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem xét quyền ký"
           }
         },
         "zh-Hans": {
@@ -1095,10 +3651,58 @@
     "SHA-256 fingerprint": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256-Fingerabdruck"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "SHA-256 fingerprint"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huella digital SHA-256"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empreinte SHA-256"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidik jari SHA-256"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impronta SHA-256"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256 フィンガープリント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256 지문"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dấu vân tay SHA-256"
           }
         },
         "zh-Hans": {
@@ -1112,10 +3716,58 @@
     "Saved identity policy": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Identitätsrichtlinie"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Saved identity policy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de identidad guardada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique d’identité enregistrée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebijakan identitas tersimpan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole dell’identità salvata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの署名 ID のポリシー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 서명 ID 정책"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chính sách danh tính đã lưu"
           }
         },
         "zh-Hans": {
@@ -1129,10 +3781,58 @@
     "Saved identity policy: dates": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Identitätsrichtlinie: Gültigkeitsdaten"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Saved identity policy: dates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de identidad guardada: fechas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique d’identité enregistrée : dates"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebijakan identitas tersimpan: tanggal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole dell’identità salvata: date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの署名 ID のポリシー：有効期間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 서명 ID 정책: 유효 기간"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chính sách danh tính đã lưu: thời hạn"
           }
         },
         "zh-Hans": {
@@ -1146,10 +3846,58 @@
     "Select a profile that lists this certificate.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Profil, in dem dieses Zertifikat aufgeführt ist."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Select a profile that lists this certificate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un perfil que incluya este certificado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un profil dans lequel figure ce certificat."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih profil yang mencantumkan sertifikat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un profilo che includa questo certificato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この証明書を含むプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 인증서가 포함된 프로파일을 선택하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn hồ sơ có liệt kê chứng chỉ này."
           }
         },
         "zh-Hans": {
@@ -1163,10 +3911,58 @@
     "Select an intact provisioning profile from your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein unbeschädigtes Bereitstellungsprofil aus deinem Entwickleraccount."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Select an intact provisioning profile from your developer account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un perfil de aprovisionamiento intacto de tu cuenta de desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un profil d’approvisionnement intact dans votre compte développeur."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih profil penyediaan yang tidak rusak dari akun pengembang Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un profilo di provisioning integro dal tuo account sviluppatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デベロッパアカウントから破損していないプロビジョニングプロファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발자 계정에서 손상되지 않은 프로비저닝 프로파일을 선택하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn một hồ sơ cấp phép nguyên vẹn từ tài khoản nhà phát triển của bạn."
           }
         },
         "zh-Hans": {
@@ -1180,10 +3976,58 @@
     "Selected signing certificate": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewähltes Signaturzertifikat"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Selected signing certificate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificado de firma seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificat de signature sélectionné"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikat penandatanganan yang dipilih"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificato di firma selezionato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択した署名用証明書"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 서명 인증서"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng chỉ ký đã chọn"
           }
         },
         "zh-Hans": {
@@ -1197,10 +4041,58 @@
     "Selects the development or production push-notification environment.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählt die Entwicklungs- oder Produktionsumgebung für Push-Mitteilungen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Selects the development or production push-notification environment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona el entorno de desarrollo o de producción para las notificaciones push."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionne l’environnement de développement ou de production des notifications push."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memilih lingkungan pengembangan atau produksi untuk pemberitahuan push."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona l’ambiente di sviluppo o di produzione per le notifiche push."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プッシュ通知の開発環境または本番環境を指定します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "푸시 알림에 사용할 개발 또는 운영 환경을 지정합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn môi trường phát triển hoặc sản xuất cho thông báo đẩy."
           }
         },
         "zh-Hans": {
@@ -1214,10 +4106,58 @@
     "Serial number": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seriennummer"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Serial number"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de serie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de série"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomor seri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero di serie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シリアル番号"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일련번호"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số sê-ri"
           }
         },
         "zh-Hans": {
@@ -1231,10 +4171,58 @@
     "Shares Keychain items between authorized apps.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilt Schlüsselbundobjekte zwischen autorisierten Apps."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shares Keychain items between authorized apps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte elementos del llavero entre las apps autorizadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet aux apps autorisées de partager des éléments du trousseau."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membagikan item Rantai Kunci di antara app yang diizinkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condivide elementi del portachiavi tra le app autorizzate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可されたアプリ間でキーチェーン項目を共有します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인된 앱 간에 키체인 항목을 공유합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ các mục trong Chuỗi khóa giữa những ứng dụng được cấp quyền."
           }
         },
         "zh-Hans": {
@@ -1248,10 +4236,58 @@
     "Shares an app-group container with approved targets.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilt einen App-Gruppencontainer mit genehmigten Zielen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shares an app-group container with approved targets."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte un contenedor de grupo de apps con los destinos aprobados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partage un conteneur de groupe d’apps avec les cibles approuvées."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membagikan kontainer grup app dengan target yang disetujui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condivide un contenitore di gruppo di app con i target approvati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "承認済みターゲットと App グループのコンテナを共有します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인된 대상과 앱 그룹 컨테이너를 공유합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ vùng chứa nhóm ứng dụng với các đích đã được phê duyệt."
           }
         },
         "zh-Hans": {
@@ -1265,10 +4301,58 @@
     "Some targets could not be enumerated. Check the bundle in Xcode.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Ziele konnten nicht aufgelistet werden. Prüfe das Bundle in Xcode."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Some targets could not be enumerated. Check the bundle in Xcode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron enumerar algunos destinos. Comprueba el paquete en Xcode."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certaines cibles n’ont pas pu être répertoriées. Vérifiez le paquet dans Xcode."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebagian target tidak dapat didaftarkan. Periksa bundel di Xcode."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile elencare tutti i target. Controlla il bundle in Xcode."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部のターゲットを列挙できませんでした。Xcode でバンドルを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일부 대상을 나열할 수 없습니다. Xcode에서 번들을 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể liệt kê một số đích. Hãy kiểm tra gói trong Xcode."
           }
         },
         "zh-Hans": {
@@ -1282,10 +4366,58 @@
     "Subject": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zertifikatsinhaber"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Subject"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujeto del certificado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet du certificat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subjek sertifikat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soggetto del certificato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書のサブジェクト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서 주체"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chủ thể chứng chỉ"
           }
         },
         "zh-Hans": {
@@ -1299,10 +4431,58 @@
     "Target App ID": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-ID des Ziels"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Target App ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID de app del destino"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant d’app de la cible"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID app target"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID app del target"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターゲットの App ID"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상 앱 ID"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID ứng dụng của đích"
           }
         },
         "zh-Hans": {
@@ -1316,10 +4496,58 @@
     "Target inventory": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielliste"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Target inventory"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventario de destinos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste des cibles"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar target"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elenco dei target"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターゲット一覧"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대상 목록"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách đích"
           }
         },
         "zh-Hans": {
@@ -1333,10 +4561,58 @@
     "Team ID": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team-ID"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Team ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID del equipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiant de l’équipe"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID tim"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID del team"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チーム ID"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팀 ID"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID nhóm"
           }
         },
         "zh-Hans": {
@@ -1372,6 +4648,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del equipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de l’équipe"
           }
         },
         "id": {
@@ -1439,10 +4727,58 @@
     "The selected leaf is listed in the profile.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ausgewählte Endzertifikat ist im Profil aufgeführt."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The selected leaf is listed in the profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El certificado final seleccionado figura en el perfil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le certificat final sélectionné figure dans le profil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikat entitas akhir yang dipilih tercantum di profil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il certificato finale selezionato è elencato nel profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したリーフ証明書はプロファイルに記載されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 최종 엔터티 인증서가 프로파일에 포함되어 있습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng chỉ thực thể cuối đã chọn có trong hồ sơ."
           }
         },
         "zh-Hans": {
@@ -1456,10 +4792,58 @@
     "The signing team is derived from the new identity.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Signierteam ergibt sich aus der neuen Identität."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The signing team is derived from the new identity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El equipo de firma se obtiene de la nueva identidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’équipe de signature est déterminée à partir de la nouvelle identité."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tim penandatangan ditentukan dari identitas baru."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il team di firma si ricava dalla nuova identità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名チームは新しい署名 ID から決まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 팀은 새 서명 ID를 바탕으로 정해집니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm ký được xác định từ danh tính mới."
           }
         },
         "zh-Hans": {
@@ -1473,10 +4857,58 @@
     "The stored identity record is expired. Reimport a current identity and profile.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der gespeicherte Identitätseintrag ist abgelaufen. Importiere eine aktuelle Identität und ein aktuelles Profil erneut."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The stored identity record is expired. Reimport a current identity and profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El registro de identidad guardado ha caducado. Vuelve a importar una identidad y un perfil vigentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identité enregistrée a expiré. Réimportez une identité et un profil en cours de validité."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan identitas tersimpan sudah kedaluwarsa. Impor kembali identitas dan profil yang masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il record dell’identità salvata è scaduto. Importa di nuovo un’identità e un profilo in corso di validità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの署名 ID の記録は期限切れです。有効な署名 ID とプロファイルを再度読み込んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 서명 ID 기록이 만료되었습니다. 유효한 서명 ID와 프로파일을 다시 가져오세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản ghi danh tính đã lưu đã hết hạn. Hãy nhập lại danh tính và hồ sơ còn hiệu lực."
           }
         },
         "zh-Hans": {
@@ -1490,10 +4922,58 @@
     "This identity was previously flagged. Verify it in your developer account and select a current identity.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Identität wurde zuvor gekennzeichnet. Prüfe sie in deinem Entwickleraccount und wähle eine aktuelle Identität."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This identity was previously flagged. Verify it in your developer account and select a current identity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta identidad se marcó anteriormente. Compruébala en tu cuenta de desarrollador y selecciona una identidad vigente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette identité a déjà été signalée. Vérifiez-la dans votre compte développeur et sélectionnez une identité en cours de validité."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identitas ini pernah ditandai. Periksa di akun pengembang Anda dan pilih identitas yang masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa identità è stata segnalata in precedenza. Verificala nel tuo account sviluppatore e seleziona un’identità in corso di validità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この署名 ID は過去に問題が報告されています。デベロッパアカウントで確認し、現在有効な署名 ID を選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서명 ID는 이전에 주의 표시되었습니다. 개발자 계정에서 확인하고 현재 유효한 서명 ID를 선택하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh tính này từng được đánh dấu. Hãy kiểm tra trong tài khoản nhà phát triển và chọn danh tính còn hiệu lực."
           }
         },
         "zh-Hans": {
@@ -1507,10 +4987,58 @@
     "This is a local comparison, not an Apple trust or installation verdict.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein lokaler Vergleich, keine Entscheidung von Apple über Vertrauen oder Installation."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This is a local comparison, not an Apple trust or installation verdict."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es una comparación local, no una decisión de Apple sobre la confianza o la instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’agit d’une comparaison locale, pas d’une décision d’Apple concernant la confiance ou l’installation."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah perbandingan lokal, bukan keputusan Apple tentang kepercayaan atau kelayakan pemasangan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo è un confronto locale, non una decisione di Apple sull’attendibilità o sull’installazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これはローカルでの照合結果であり、Apple による信頼判定やインストール可否の判定ではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 비교 결과일 뿐, Apple의 신뢰 또는 설치 가능 여부에 대한 판정이 아닙니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là kết quả đối chiếu cục bộ, không phải kết luận của Apple về độ tin cậy hay khả năng cài đặt."
           }
         },
         "zh-Hans": {
@@ -1524,10 +5052,58 @@
     "Trust and revocation": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertrauen und Widerruf"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Trust and revocation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza y revocación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiance et révocation"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kepercayaan dan pencabutan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendibilità e revoca"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信頼性と失効"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "신뢰 및 폐기 상태"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ tin cậy và trạng thái thu hồi"
           }
         },
         "zh-Hans": {
@@ -1541,10 +5117,58 @@
     "Unlock the device and check the selected identity.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und prüfe die ausgewählte Identität."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Unlock the device and check the selected identity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el dispositivo y comprueba la identidad seleccionada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouillez l’appareil et vérifiez l’identité sélectionnée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka kunci perangkat dan periksa identitas yang dipilih."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il dispositivo e controlla l’identità selezionata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスのロックを解除し、選択した署名 ID を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 잠금을 해제하고 선택한 서명 ID를 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khóa thiết bị và kiểm tra danh tính đã chọn."
           }
         },
         "zh-Hans": {
@@ -1558,10 +5182,58 @@
     "Unrecognized entitlement; check Apple's documentation.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannte Berechtigung. Lies die Dokumentation von Apple."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Unrecognized entitlement; check Apple's documentation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecho no reconocido. Consulta la documentación de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Droit non reconnu ; consultez la documentation d’Apple."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hak akses tidak dikenal; lihat dokumentasi Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazione non riconosciuta. Consulta la documentazione Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認識できないエンタイトルメントです。Apple のドキュメントを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인식할 수 없는 권한입니다. Apple 문서를 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền không được nhận dạng. Hãy xem tài liệu của Apple."
           }
         },
         "zh-Hans": {
@@ -1575,10 +5247,58 @@
     "Unrecognized profile type": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Profiltyp"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Unrecognized profile type"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de perfil no reconocido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type de profil non reconnu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenis profil tidak dikenal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo di profilo non riconosciuto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認識できないプロファイルの種類"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인식할 수 없는 프로파일 유형"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không nhận dạng được loại hồ sơ"
           }
         },
         "zh-Hans": {
@@ -1592,10 +5312,58 @@
     "Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht signierte, nur als DER vorliegende, mehrere Architekturen betreffende, fehlende oder nicht unterstützte Angaben müssen in Xcode oder auf dem Gerät geprüft werden."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las declaraciones sin firmar, solo en DER, con varias arquitecturas, ausentes o no compatibles requieren verificación en Xcode o en un dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les déclarations non signées, au format DER uniquement, à plusieurs architectures, manquantes ou non prises en charge doivent être vérifiées dans Xcode ou sur un appareil."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deklarasi yang tidak ditandatangani, hanya dalam DER, mencakup beberapa arsitektur, tidak tersedia, atau tidak didukung harus diverifikasi di Xcode atau pada perangkat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dichiarazioni non firmate, solo DER, con più architetture, mancanti o non supportate richiedono una verifica in Xcode o sul dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未署名、DER のみ、複数アーキテクチャ、宣言の欠落、または非対応の宣言がある場合は、Xcode またはデバイスでの検証が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명이 없거나 DER만 있거나 여러 아키텍처로 구성된 경우, 또는 선언이 누락되었거나 지원되지 않는 경우에는 Xcode나 기기에서 검증해야 합니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các khai báo chưa ký, chỉ ở dạng DER, thuộc nhiều kiến trúc, bị thiếu hoặc không được hỗ trợ cần được xác minh trong Xcode hoặc trên thiết bị."
           }
         },
         "zh-Hans": {
@@ -1609,10 +5377,58 @@
     "Use an App ID and profile covering this specific bundle.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende eine App-ID und ein Profil, die dieses Bundle abdecken."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Use an App ID and profile covering this specific bundle."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un ID de app y un perfil que cubran este paquete concreto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez un identifiant d’app et un profil couvrant ce paquet précis."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan ID app dan profil yang mencakup bundel ini secara khusus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un ID app e un profilo validi per questo specifico bundle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバンドルに対応する App ID とプロファイルを使用してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 번들에 적용되는 앱 ID와 프로파일을 사용하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng ID ứng dụng và hồ sơ áp dụng cho đúng gói này."
           }
         },
         "zh-Hans": {
@@ -1626,10 +5442,58 @@
     "Valid from": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gültig ab"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Valid from"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válido desde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valide à partir du"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berlaku sejak"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valido dal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効期間の開始"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효 시작일"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có hiệu lực từ"
           }
         },
         "zh-Hans": {
@@ -1665,6 +5529,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valid until"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válido hasta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valide jusqu’au"
           }
         },
         "id": {
@@ -1732,10 +5608,58 @@
     "Value withheld or unsupported": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert nicht angezeigt oder nicht unterstützt"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Value withheld or unsupported"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor no mostrado o no compatible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur non affichée ou non prise en charge"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai tidak ditampilkan atau tidak didukung"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valore non mostrato o non supportato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値は非表示または非対応"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시되지 않거나 지원되지 않는 값"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giá trị không được hiển thị hoặc không được hỗ trợ"
           }
         },
         "zh-Hans": {
