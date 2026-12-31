@@ -234,6 +234,9 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				ar,
+				cs,
+			ja,
 				en,
 				Base,
 				de,
