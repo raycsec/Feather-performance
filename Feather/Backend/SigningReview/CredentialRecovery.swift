@@ -45,6 +45,7 @@ struct CredentialRecovery:Sendable {
         }
         let r=PublicSigningInputs.inspect(profile,key:key,credential:.available(password))
         if let error=r.identityProblem { throw error }
+        if let error=r.profileProblem { throw error }
         guard let leaf=r.identity else { throw SigningIdentityProblem.unreadableLeaf }
         guard let issued=r.profile?["CreationDate"] as? Date,let expires=r.profile?["ExpirationDate"] as? Date,
               (r.profile?["Platform"] as? [String])?.contains("iOS")==true,let allowed=r.allowed,

@@ -29,7 +29,11 @@ struct AnyCodable: Codable {
 			self.value = double
 		} else if let string = try? container.decode(String.self) {
 			self.value = string
-		} else if let array = try? container.decode([AnyCodable].self) {
+		} else if let data = try? container.decode(Data.self) {
+            self.value = data
+        } else if let date = try? container.decode(Date.self) {
+            self.value = date
+        } else if let array = try? container.decode([AnyCodable].self) {
 			self.value = array.map { $0.value }
 		} else if let dictionary = try? container.decode([String: AnyCodable].self) {
 			self.value = dictionary.mapValues { $0.value }
@@ -54,7 +58,9 @@ struct AnyCodable: Codable {
 			try container.encode(double)
 		case let string as String:
 			try container.encode(string)
-		case let array as [Any]:
+		case let data as Data: try container.encode(data)
+        case let date as Date: try container.encode(date)
+        case let array as [Any]:
 			try container.encode(array.map { AnyCodable($0) })
 		case let dictionary as [String: Any]:
 			try container.encode(dictionary.mapValues { AnyCodable($0) })

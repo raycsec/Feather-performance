@@ -53,9 +53,10 @@ final class CertificateFileHandler: NSObject {
 
 	@MainActor func addToDatabase() async throws {
 		do {
+            guard let current=_certPair else {throw SigningIdentityProblem.profileUnreadable}
 			try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
 				Storage.shared.addCertificate(uuid: _uuid, password: _keyPassword, nickname: _certNickname,
-					ppq: _certPair?.PPQCheck ?? false, expiration: _certPair?.ExpirationDate ?? Date(),
+					ppq: current.PPQCheck ?? false, expiration: current.ExpirationDate,
 					isDefault: _isDefault) { error in
 						if let error { continuation.resume(throwing: error) } else { continuation.resume() }
 					}

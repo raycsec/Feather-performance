@@ -47,6 +47,7 @@ struct ReviewInputs {
     let allowed: [String]?
     var envelopeSHA256: Data? = nil
     var identityProblem: SigningIdentityProblem? = nil
+    var profileProblem: SigningIdentityProblem? = nil
     var hasRecoverablePrivateFile=false
     var grants: [String:Any]? { profile?["Entitlements"] as? [String:Any] }
 
@@ -67,8 +68,15 @@ struct ReviewInputs {
             checks.append(.init("Certificate dates", (now < identity.start || now >= identity.end) ? .blocked : .matches,
                                 (now < identity.start || now >= identity.end) ? "Choose a currently valid signing certificate." : "Dates are current; trust is not established."))
         } else { let problem=identityProblem ?? .unreadableLeaf; checks.append(.init("Certificate dates", .unknown,problem.explanation,problem.safeDetail,requiredEvidence:true)) }
-        if profile == nil {
+        if let issue=profileProblem {
+            checks.append(.init("CMS profile container",.unknown,issue.explanation,issue.safeDetail,requiredEvidence:true))
+        } else if profile == nil {
             checks.append(.init("CMS profile container",.unknown,"Select an intact provisioning profile from your developer account.",requiredEvidence:true))
+        } else if envelopeSHA256 != nil && platforms?.contains("iOS") != true {
+            // An omitted display/classification hint need not prevent archival. It is
+            // not evidence that the stored profile permits signing for this platform.
+            let issue=SigningIdentityProblem.profileField(.platform)
+            checks.append(.init("CMS profile container",.unknown,issue.explanation,issue.safeDetail,requiredEvidence:true))
         }
         if grants == nil { checks.append(.init("Profile entitlements",.unknown,"Cannot read the entitlement dictionary. Select a current profile for this target.",requiredEvidence:true)) }
         if let end, end <= now || (start.map { $0 > now } ?? false) {
@@ -84,7 +92,7 @@ struct ReviewInputs {
         var report=SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),
                                grantID:grants?["application-identifier"] as? String,expiration:end,devices:devices,allDevices:all,
                                checks:checks,profileGrants:list,hasReviewableIdentityAndProfile:profile != nil && grants != nil && start != nil && end != nil && identity.map { allowed?.contains($0.sha256) == true } == true)
-        if identityProblem == .secretMissing,hasRecoverablePrivateFile,let start,let end,
+        if identityProblem == .secretMissing,profileProblem == nil,hasRecoverablePrivateFile,let start,let end,
            now>=start,now<end,allowed != nil,grants?["application-identifier"] is String,
            (profile?["Platform"] as? [String])?.contains("iOS")==true {
             report.canOfferMissingCredentialRecovery=true
@@ -177,6 +185,41 @@ enum ReviewClaims {
         guard descriptions[key] != nil else { return nil } // Arbitrary custom strings may contain private data.
         if let s = v as? String { return String(s.prefix(1024)) }
         if let a = v as? [String], a.count <= 128 { return a.map { String($0.prefix(256)) }.joined(separator:"\n") }
+        return nil
+    }
+    // Validate known authorization-bearing types without converting arrays/strings/bools
+    // into each other. Unknown plist values are preserved, never promoted into new rights.
+    static func invalidProvisionField(_ p:[String:Any],parsedMembers:[String]?) -> ProvisionField? {
+        func seeds(_ name:String)->[String]? {
+            guard let a=p[name] as? [String],!a.isEmpty,a.count<=128,a.allSatisfy({!$0.isEmpty && $0.utf8.count<=64 &&
+                $0.utf8.allSatisfy({(65...90).contains($0)||(97...122).contains($0)||(48...57).contains($0)})}) else{return nil}
+            return a
+        }
+        guard let start=p["CreationDate"] as? Date else{return .creation}
+        guard let end=p["ExpirationDate"] as? Date,end>start else{return .expiration}
+        guard let teams=seeds("TeamIdentifier") else{return .team}
+        guard let prefixes=seeds("ApplicationIdentifierPrefix") else{return .prefixes}
+        guard let grants=p["Entitlements"] as? [String:Any] else{return .grants}
+        guard let app=grants["application-identifier"] as? String,app.utf8.count<=512,
+              let dot=app.firstIndex(of:"."),prefixes.contains(String(app[..<dot])) else{return .appID}
+        var rule=String(app[app.index(after:dot)...])
+        if rule != "*" {
+            if rule.hasSuffix("*"){rule.removeLast();if rule.hasSuffix("."){rule.removeLast()}}
+            if !validIdentifier(rule){return .appID}
+        }
+        if let raw=grants["com.apple.developer.team-identifier"] {
+            guard let team=raw as? String,teams.contains(team) else{return .teamGrant}
+        }
+        if parsedMembers?.isEmpty != false {return .certificates}
+        if let raw=p["Platform"] {
+            guard let a=raw as? [String],!a.isEmpty,a.allSatisfy({!$0.isEmpty}) else{return .platform}
+        }
+        if let raw=p["PPQCheck"],boolean(raw)==nil{return .ppq}
+        if let raw=p["ProvisionsAllDevices"],boolean(raw)==nil{return .allDevices}
+        if let raw=p["ProvisionedDevices"],!(raw is [String]){return .devices}
+        if let raw=p["DER-Encoded-Profile"],(raw as? Data)?.isEmpty != false{return .der}
+        if let raw=grants["get-task-allow"],boolean(raw)==nil{return .debug}
+        if let raw=grants["keychain-access-groups"],!(raw is [String]){return .keychain}
         return nil
     }
     static func pattern(_ expected: String, _ candidate: String, allowStar: Bool) -> ReviewVerdict {

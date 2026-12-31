@@ -20,8 +20,9 @@ class CertificateReader: NSObject {
 	private func _readAndDecode() -> Certificate? {
 		guard let file = file else { return nil }
 		
-		guard let payload = PublicSigningInputs.profilePayload(file) else { return nil }
-		return try? PropertyListDecoder().decode(Certificate.self, from: payload)
+		guard let bytes=PublicSigningInputs.boundedFile(file,max:16<<20),
+              case let .success(profile)=PublicSigningInputs.profileDictionary(bytes) else {return nil}
+        return try? Certificate(profile:profile)
 	}
 }
 
@@ -32,8 +33,8 @@ extension CertificateReader {
     static func validatedImport(at privateDirectory:URL,password:String)throws->Certificate {
         let profile=privateDirectory.appendingPathComponent("profile.mobileprovision")
         let identity=privateDirectory.appendingPathComponent("identity.p12")
-        try PublicSigningInputs.validateImport(profile,key:identity,password:password)
-        guard let decoded=CertificateReader(profile).decoded else {throw SigningIdentityProblem.profileUnreadable}
-        return decoded
+        // Reuse the very same snapshot that supplied the checked member and envelope
+        // digest. No race or second stricter decoder between admission and registration.
+        return try Certificate(profile:PublicSigningInputs.validateImport(profile,key:identity,password:password))
     }
 }

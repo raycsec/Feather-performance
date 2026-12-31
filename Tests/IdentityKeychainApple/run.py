@@ -61,6 +61,10 @@ def generate(work,fixtures,*,modern=False):
               'Entitlements':{'application-identifier':'PROBE00001.org.example.keychainprobe','com.apple.developer.team-identifier':'PROBE00001','get-task-allow':False},
               'CreationDate':now-datetime.timedelta(hours=1),'ExpirationDate':now+datetime.timedelta(hours=12),
               'Platform':['iOS'],'DeveloperCertificates':[(work/(cert+'.der')).read_bytes()]}
+        # Synthetic equivalent of common Apple top-level field types only.
+        body.update({'IsXcodeManaged':False,'PPQCheck':False,'ProvisionedDevices':['fixture-device'],
+                     'DER-Encoded-Profile':b'inert fixture not an Apple credential'})
+        body['Entitlements']['keychain-access-groups']=['PROBE00001.org.example.keychainprobe']
         local=work/(name+'.plist');local.write_bytes(plistlib.dumps(body))
         command('openssl','cms','-sign','-binary','-nodetach','-in',local,'-signer',work/'foreign.pem','-inkey',work/'foreign.key','-outform','DER','-out',fixtures/(name+'.cms'))
 def validate(data,phase,pid):

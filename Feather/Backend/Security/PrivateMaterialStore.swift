@@ -234,10 +234,16 @@ final class PrivateMaterialMigration {
 		return d.url
 	}
 	func saveCertificate(_ id:String,key:Data,profile:Data) throws -> URL {
+        guard !key.isEmpty,key.count<=8<<20 else {throw CertificateSourceReadError.identity}
+        guard !profile.isEmpty,profile.count<=8<<20 else {throw CertificateSourceReadError.profile}
 		try prepare(); lock.lock(); defer { lock.unlock() }; guard Self.validID(id) else { throw MaterialError.unsafe }
 		let dest = try MaterialDir(root).dir("Certificates"), stage = ".stage-" + UUID().uuidString
 		defer { try? FileManager.default.removeItem(at:dest.url.appendingPathComponent(stage)) }
-		try Material.group(["identity.p12":key,"profile.mobileprovision":profile]).write(dest,stage)
+        let files=["identity.p12":key,"profile.mobileprovision":profile]
+        try Material.group(files).write(dest,stage)
+        // Bind both selected byte strings to the named private members before
+        // atomic publication. No persistence, telemetry or logging of hashes.
+        guard try Layout.certificate.read(dest,stage) == .group(files) else {throw MaterialError.io}
 		try dest.move(stage,to:dest,as:id); try dest.sync(); return dest.url.appendingPathComponent(id)
 	}
 	func replacePairing(_ bytes:Data, validate:(URL) -> Bool) throws {

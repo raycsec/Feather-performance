@@ -42,6 +42,32 @@ def create(root):
         other=dict(profile,DeveloperCertificates=[run('x509','-in','issuer.pem','-outform','DER')])
         P('mismatch.plist').write_bytes(plistlib.dumps(other))
         run('cms','-sign','-binary','-nodetach','-in','mismatch.plist','-signer','issuer.pem','-inkey','issuer.key','-outform','DER','-out','mismatch.mobileprovision')
+        # Match a reported profile's *types and counts only*. All values and the
+        # CMS signature are ours. The opaque DER sample is not an Apple attestation.
+        full=dict(profile,IsXcodeManaged=False,PPQCheck=False,ProvisionedDevices=['test-device'],
+                  Entitlements={'application-identifier':'PREFIX0001.org.example.p9',
+                                'com.apple.developer.team-identifier':'TEAM000001',
+                                'get-task-allow':False,'keychain-access-groups':['PREFIX0001.org.example.p9']})
+        full['DER-Encoded-Profile']=b'opaque dummy digest-bound value'
+        optional={'AppIDName','TeamName','TimeToLive','Version','Name'}
+        thin={k:v for k,v in full.items() if k not in optional}
+        nested=dict(full,Entitlements=dict(full['Entitlements'],**{'org.example.future':{'flag':False,'opaque':b'fixture bytes','stamp':now}}))
+        def profile_case(name,body=None,fmt=plistlib.FMT_XML,raw=None):
+            P('content.tmp').write_bytes(raw if raw is not None else plistlib.dumps(body,fmt=fmt))
+            run('cms','-sign','-binary','-nodetach','-in','content.tmp','-signer','issuer.pem','-inkey','issuer.key','-outform','DER','-out',name+'.cms')
+        for name,body in [('schema-full',full),('schema-thin',thin),('schema-native',nested),
+                          ('schema-no-platform',{k:v for k,v in full.items() if k!='Platform'}),
+                          ('schema-empty-team',dict(full,TeamIdentifier=[])),('schema-wrong-team-type',dict(full,TeamIdentifier='no coercion')),
+                          ('schema-wrong-profile-member',dict(full,DeveloperCertificates=other['DeveloperCertificates'])),
+                          ('schema-non-certificate',dict(full,DeveloperCertificates=[b'not a certificate'])),
+                          ('schema-bad-dates',dict(full,ExpirationDate='not a native Date')),
+                          ('schema-wrong-prefix',dict(full,ApplicationIdentifierPrefix=['OTHER'])),
+                          ('schema-incorrect-grants',dict(full,Entitlements=[])),
+                          ('schema-bad-ppq',dict(full,PPQCheck=1)),('schema-not-dictionary',['not a profile'])]:
+            profile_case(name,body)
+        profile_case('schema-native-binary',nested,fmt=plistlib.FMT_BINARY)
+        profile_case('schema-not-plist',raw=b'not a plist at all')
+        P('schema-truncated.cms').write_bytes(P('schema-full.cms').read_bytes()[:-1])
         # A purely empty synthetic PFX-shaped object with an unassigned, private
         # test OID and a dummy tag. It has no key or identity to expose or transform.
         content=enc(0x30,enc(6,bytes.fromhex('2a864886f70d010701'))+enc(0xa0,enc(4,b'\x30\x00')))

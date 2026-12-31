@@ -329,7 +329,8 @@ extension SigningHandler {
 			return 
 		}
 		
-		let ourTeamIdentifier = ourEntitlements.TeamIdentifier[0]
+		guard ourEntitlements.TeamIdentifier.count==1,let ourTeamIdentifier=ourEntitlements.TeamIdentifier.first,
+              !ourTeamIdentifier.isEmpty else {throw SigningFileHandlerError.standardSigningRequired}
 		let ourBundleIdentifer = options.appIdentifier ?? _app.identifier
 		
 		var baseDictionary: [String: Any] = (ourEntitlements.Entitlements ?? [:]).mapValues { $0.value }

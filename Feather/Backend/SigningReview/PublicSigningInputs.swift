@@ -111,28 +111,42 @@ enum PublicSigningInputs {
         let labels=vocabulary.compactMap { info.declared & UInt32($0.0) != 0 ? $0.1 : nil }
         return stage == .unknown && labels.isEmpty ? .unsupportedContainer : .unsupportedProtection(stage,labels)
     }
+    /// Only a complete CMS SignedData envelope and embedded plist shape, not issuer trust.
+    /// The immutable original envelope is still what the native/OS checks consume.
+    static func profileDictionary(_ bytes:Data) -> Result<[String:Any],SigningIdentityProblem> {
+        guard let payload=profilePayload(bytes) else {return .failure(.profileCMS)}
+        var format:PropertyListSerialization.PropertyListFormat = .xml
+        guard let v=try? PropertyListSerialization.propertyList(from:payload,options:[],format:&format),
+              (format == .xml || format == .binary),let d=v as? [String:Any] else {return .failure(.profilePlist)}
+        return .success(d)
+    }
     /// Import stores an identity, not a trust decision. Check the exact password
     /// and paired private key/leaf with the same parser used for signing review.
     /// Expiration, authorization and all final-policy conditions are still
     /// independently checked when an actual signing attempt is reviewed.
-    static func validateImport(_ profile:URL,key:URL,password:String)throws {
+    @discardableResult static func validateImport(_ profile:URL,key:URL,password:String)throws -> [String:Any] {
         let inputs=inspect(profile,key:key,credential:.available(password))
         if let problem=inputs.identityProblem { throw problem }
-        guard inputs.identity != nil else { throw SigningIdentityProblem.unreadableLeaf }
-        guard inputs.profile != nil,inputs.envelopeSHA256?.count==32 else { throw SigningIdentityProblem.profileUnreadable }
+        guard let identity=inputs.identity else { throw SigningIdentityProblem.unreadableLeaf }
+        if let issue=inputs.profileProblem {throw issue}
+        guard let dict=inputs.profile,inputs.envelopeSHA256?.count==32 else { throw SigningIdentityProblem.profileUnreadable }
+        guard let members=inputs.allowed else {throw SigningIdentityProblem.profileField(.certificates)}
+        guard members.contains(identity.sha256) else {throw SigningIdentityProblem.certificateNotListed}
+        return dict
     }
     static func inspect(_ profile: URL?, key: URL?, password: String?) -> ReviewInputs {
         inspect(profile,key:key,credential:password.map(ReviewCredential.available) ?? .unavailable(.secretMissing))
     }
     static func inspect(_ profile:URL?, key:URL?, credential:ReviewCredential) -> ReviewInputs {
         let envelope = profile.flatMap { boundedFile($0,max:16<<20) }
-        let profileData = envelope.flatMap { profilePayload($0) }
+        let profileResult=envelope.map(profileDictionary) ?? .failure(.profileUnreadable)
+        var profileIssue:SigningIdentityProblem?,dict:[String:Any]?
+        switch profileResult {case let .success(value):dict=value;case let .failure(error):profileIssue=error}
         let digest = envelope.flatMap { data -> Data? in
             var bytes = [UInt8](repeating:0,count:32)
             let ok = data.withUnsafeBytes { pm_profile_digest($0.bindMemory(to:UInt8.self).baseAddress,$0.count,&bytes) }
             return ok == 1 ? Data(bytes) : nil
         }
-        let dict = profileData.flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String:Any] }
         var cert:PublicLeaf?,problem:SigningIdentityProblem?
         switch credential {
         case let .unavailable(reason):problem=reason
@@ -156,7 +170,8 @@ enum PublicSigningInputs {
             }
             digests = hashes.count == allowed.count ? hashes : nil
         } else { digests = nil }
-        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest,identityProblem:problem,
+        if let dict,let field=ReviewClaims.invalidProvisionField(dict,parsedMembers:digests) {profileIssue = .profileField(field)}
+        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest,identityProblem:problem,profileProblem:profileIssue,
                             hasRecoverablePrivateFile:problem == .secretMissing && CredentialRecovery.canReadIdentityFile(key))
     }
 }
