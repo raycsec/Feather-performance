@@ -26,7 +26,7 @@ trace.record(3,member:"PlugIns/Widget.appex/_CodeSignature/CodeResources")
 trace.record(4,member:"/Users/example/material.p12")
 try check(-1,.signerWriteSeal,"PlugIns/Widget.appex/_CodeSignature/CodeResources")
 precondition(checkCount==0)
-for (code,reason) in [(1,DiagnosticReason.invalidInfo),(2,.signerReadResources),(4,.signerExecutable),(5,.signerTargetClaims),(6,.notWritable)] {
+for (code,reason) in [(1,DiagnosticReason.invalidInfo),(2,.signerReadResources),(4,.signerExecutable),(5,.signerTargetClaims),(6,.signerProfileEmbedding)] {
     let o=ReviewedSignerTrace();o.record(Int32(code),member:"Frameworks/Widget.framework/secret.p12");try check(-1,reason,nil,o)
 }
 let n=ReviewedSignerTrace();n.record(921,member:"/tmp/secret");try check(-78,.signerUnspecified,nil,n)

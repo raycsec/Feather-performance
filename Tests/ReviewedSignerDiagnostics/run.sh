@@ -20,3 +20,11 @@ if [[ -n "${OPENSSL_PREFIX:-}" ]]; then flags+=("-I$OPENSSL_PREFIX/include"); li
   Tests/ReviewedSignerDiagnostics/native.cpp "$src"/{bundle,macho,archo,signing,openssl}.cpp \
   "$src"/common/{base64,sha,json,fs,util,log,timer}.cpp "${link[@]}" -o "$tmp/native"
 ( cd "$tmp" && ./native "$tmp" )
+
+# Suppress any legacy logger text / OpenSSL errors from this thread only. Never capture/redirect
+# process stdout in the production app. This comparison runs on a synthetic standalone test.
+"${CXX:-c++}" "${flags[@]}" -pthread -I"$src" -I"$src/common"   Tests/ReviewedSignerDiagnostics/console.cpp "$src/openssl.cpp" "$src/common/log.cpp"   "${link[@]}" -o "$tmp/console"
+"$tmp/console" > "$tmp/synthetic-console" 2>&1
+printf 'other-visible\nrestored-visible\n' > "$tmp/expected-console"
+cmp "$tmp/expected-console" "$tmp/synthetic-console"
+echo "PASS: synthetic private console and OpenSSL diagnostics absent; sibling thread and restored logging still work."

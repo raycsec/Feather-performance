@@ -84,12 +84,34 @@ packaging_post() {
         *) diagnostic_post "$1" "$2";;
     esac
 }
+# A scope on the same thread, not a global log setting. Unknown third-party
+# edits must not be overwritten or accepted as a verified preparation.
+private_post() {
+    case "$1" in
+        src/openssl.cpp) echo 5247a6ff8fa3fda84a8fb2c61546ffc371274d89 ;;
+        swift/zsign.mm) echo 9da754736a514ca194117aa26aa5d7f4697d8593 ;;
+        *) packaging_post "$1" "$2" ;;
+    esac
+}
+private_extra() {
+    local mode="$1" post path want
+    while read -r post path; do
+        want="$post"
+        if [[ "$mode" == before ]]; then want="$(git -C "$sub" rev-parse "$expected:$path")" || return 1; fi
+        [[ "$(git -C "$sub" hash-object "$path")" == "$want" ]] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
+    done <<'PRIVATE_FILES'
+8e2e38a3f82392dbedc4ea7ab7204062e695ec3a src/common/log.cpp
+694ff37ed5230223847301ff3400410193219916 src/common/log.h
+6f33ce04304d7aff844ebc50f9b9e771aace9f79 src/signing.cpp
+PRIVATE_FILES
+}
 complete_review() {
     local hash path expected_hash
     while read -r hash path; do
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            private) expected_hash="$(private_post "$path" "$hash")" ;;
             packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
         esac
         case "$path" in swift/zsign.hpp|swift/zsign.mm) continue ;; esac
@@ -99,12 +121,15 @@ complete_review() {
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            private) expected_hash="$(private_post "$path" "$hash")" ;;
             packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
         esac
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$reviewed"
 }
-if complete_review packaging; then exit 0; fi
+if complete_review private && private_extra final; then exit 0; fi
+private_extra before || { echo "Unexpected changes to the signer's logging files; preserving local edits." >&2; exit 1; }
+if ! complete_review packaging; then
 if ! complete_review diagnostic; then
 if ! complete_review; then
     # Do not touch unstaged or staged changes to the two previously unpatched files.
@@ -142,3 +167,8 @@ packagepatch="$root/Patches/Zsign-reviewed-packaging.patch"
 git -C "$sub" apply --check "$packagepatch"
 git -C "$sub" apply "$packagepatch"
 complete_review packaging || { echo "Unexpected reviewed profile packaging adapter." >&2; exit 1; }
+fi
+privacy_patch="$root/Patches/Zsign-reviewed-log-privacy.patch"
+git -C "$sub" apply --check "$privacy_patch"
+git -C "$sub" apply "$privacy_patch"
+complete_review private && private_extra final || { echo "Unexpected reviewed diagnostic privacy implementation." >&2; exit 1; }

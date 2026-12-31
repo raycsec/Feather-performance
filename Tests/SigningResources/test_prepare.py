@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
         assert r.returncode == expected, r.stderr
     prepare(0)
     final_bundle = (temp / "Zsign/src/bundle.cpp").read_bytes()
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-log-privacy.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-packaging.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-diagnostics.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-identity.patch"],check=True)
@@ -32,6 +33,13 @@ with tempfile.TemporaryDirectory() as folder:
     bundle.write_bytes(v1)
     prepare(0)
     assert bundle.read_bytes() == final_bundle
+    private_log = temp / "Zsign/src/common/log.cpp"
+    before_log = private_log.read_bytes()
+    extra_log = before_log + b"// Independent local logging change.\n"
+    private_log.write_bytes(extra_log)
+    prepare(1)
+    assert private_log.read_bytes() == extra_log
+    private_log.write_bytes(before_log)
     target = temp / "Zsign/src/common/sha.cpp"
     after = target.read_bytes()
     prepare(0)

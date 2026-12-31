@@ -1,0 +1,99 @@
+diff --git a/src/common/log.cpp b/src/common/log.cpp
+index 0c591ef43a4f5f1763a5c05398b41873dba3f83c..8e2e38a3f82392dbedc4ea7ab7204062e695ec3a 100644
+--- a/src/common/log.cpp
++++ b/src/common/log.cpp
+@@ -2,10 +2,11 @@
+ 
+ 
+ int ZLog::g_nLogLevel = ZLog::E_INFO;
++thread_local bool ZLog::g_privateScope = false;
+ 
+ void ZLog::_Print(const char* szLog, int nColor)
+ {
+-	if (g_nLogLevel <= E_NONE) {
++	if (IsPrivate() || g_nLogLevel <= E_NONE) {
+ 		return;
+ 	}
+ 
+diff --git a/src/common/log.h b/src/common/log.h
+index 7df31d2354d48e2914cabd5994ccaaaa55d96b5d..694ff37ed5230223847301ff3400410193219916 100644
+--- a/src/common/log.h
++++ b/src/common/log.h
+@@ -14,7 +14,19 @@ public:
+ 	};
+ 
+ public:
+-	static bool IsDebug() { return (E_DEBUG == g_nLogLevel); }
++	// Reviewed signing is synchronous; silence only this thread and restore its exact
++	// previous setting on all exit paths. Never redirect a process-wide file descriptor.
++	class PrivateScope {
++	public:
++		explicit PrivateScope(bool enabled) : saved(g_privateScope) { g_privateScope = enabled || saved; }
++		~PrivateScope() { g_privateScope = saved; }
++		PrivateScope(const PrivateScope&) = delete;
++		PrivateScope& operator=(const PrivateScope&) = delete;
++	private:
++		const bool saved;
++	};
++	static bool IsPrivate() { return g_privateScope; }
++	static bool IsDebug() { return !IsPrivate() && (E_DEBUG == g_nLogLevel); }
+ 	static void Print(const char* szLog);
+ 	static void PrintV(const char* szFormat, ...);
+ 	static void Debug(const char* szLog);
+@@ -34,4 +46,5 @@ public:
+ private:
+ 	static void _Print(const char* szLog, int nColor = 0);
+ 	static int g_nLogLevel;
++	static thread_local bool g_privateScope;
+ };
+diff --git a/src/openssl.cpp b/src/openssl.cpp
+index a288116074db19e8416ddf4e030cebff8ae0b798..5247a6ff8fa3fda84a8fb2c61546ffc371274d89 100644
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -103,7 +103,9 @@ ZSignAsset::OpenSSLInit::OpenSSLInit()
+ 
+ bool ZSignAsset::CMSError()
+ {
+-	ERR_print_errors_fp(stdout);
++	// The legacy operation drains its thread-local error queue. Preserve that behavior
++	// without emitting raw dependency diagnostics during reviewed signing.
++	if (ZLog::IsPrivate()) ERR_clear_error(); else ERR_print_errors_fp(stdout);
+ 	return false;
+ }
+ 
+diff --git a/src/signing.cpp b/src/signing.cpp
+index 3cf24b076a48c20bc421aa52c9c0eef4dcfef1c8..6f33ce04304d7aff844ebc50f9b9e771aace9f79 100644
+--- a/src/signing.cpp
++++ b/src/signing.cpp
+@@ -109,7 +109,7 @@ bool ZSign::SlotParseRequirements(uint8_t* pSlotBase, CS_BlobIndex* pbi)
+ 	}
+ 
+ #ifndef _WIN32
+-	if (ZFile::IsFileExists("/usr/bin/csreq")) {
++	if (!ZLog::IsPrivate() && ZFile::IsFileExists("/usr/bin/csreq")) {
+ 		string strTempFile;
+ 		ZUtil::StringFormatV(strTempFile, "/tmp/Requirements_%llu.blob", ZUtil::GetMicroSecond());
+ 		ZFile::WriteFile(strTempFile.c_str(), (const char*)pSlotBase, uSlotLength);
+diff --git a/swift/zsign.mm b/swift/zsign.mm
+index 52e630fb6f41552e46e63e1c3eef01d84e459817..9da754736a514ca194117aa26aa5d7f4697d8593 100644
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -184,6 +184,7 @@ static int signBundle(
+ 	void(^progress)(bool, int64_t, int64_t),
+ 	void(^completionHandler)(BOOL success)
+ ) {
++	ZLog::PrivateScope privateLog(reviewedLeaf != nil);
+ 	ZTimer atimer;
+ 	ZTimer gtimer;
+ 	
+@@ -226,7 +227,9 @@ static int signBundle(
+ 	                                      static_cast<const uint8_t*>(reviewedProfile.bytes), reviewedProfile.length)) return -2;
+ 	if (cancelled && cancelled()) return -1;
+ 	
+-	bool bEnableCache = true;
++	// The reviewed path always signs freshly; never leave the upstream optional
++	// metadata cache (absolute paths and bundle identities) after a private job.
++	bool bEnableCache = reviewedLeaf == nil;
+ 	string strFolder = strPath;
+ 	
+ 	atimer.Reset();

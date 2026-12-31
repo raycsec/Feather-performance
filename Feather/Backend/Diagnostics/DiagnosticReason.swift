@@ -43,7 +43,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case signingIdentity
 	case signingReviewChanged
 	case signingFailure
-	case signerTargetClaims,signerOutputProfile,signerOutputSeal,signerOutputExecutable,signerReadResources,signerWriteSeal,signerExecutable,signerUnspecified
+	case signerProfileEmbedding,signerTargetClaims,signerOutputProfile,signerOutputSeal,signerOutputExecutable,signerReadResources,signerWriteSeal,signerExecutable,signerUnspecified
 	case credentialUnavailable
 	case systemRejected
 	case signatureNotDetected
@@ -102,7 +102,8 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .signingReviewChanged: return issueText("The reviewed signing identity or profile changed or is unavailable.")
 		case .signingIdentity: return issueText("A valid signing identity is required.")
 		case .signingFailure: return issueText("The signer could not finish.")
-		case .signerTargetClaims: return issueText("The signer cannot produce the required entitlements for this target.")
+		case .signerProfileEmbedding: return issueText("The signer could not safely embed the reviewed provisioning profile.")
+        case .signerTargetClaims: return issueText("The signer cannot produce the required entitlements for this target.")
 		case .signerOutputProfile: return issueText("The signed output is missing its embedded provisioning profile.")
 		case .signerOutputSeal: return issueText("The signed output is missing its resource seal.")
 		case .signerOutputExecutable: return issueText("The output executable has no readable embedded signature.")
@@ -177,7 +178,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
         case .signerOutputProfile, .signerOutputSeal, .signerOutputExecutable:
             return issueText("Use a fresh, complete copy of the original. Do not install this output.")
         case .signerWriteSeal: return issueText("Choose a writable destination. Do not change permissions on a read-only source.")
-        case .signerReadResources: return issueText("Check the source connection and available device storage, then select the package again.")
+        case .signerProfileEmbedding, .signerReadResources: return issueText("Check the source connection and available device storage, then select the package again.")
         case .signerExecutable, .signerUnspecified, .signingFailure: return issueText("Check the selected profile, certificate validity and original bundle, then retry.")
 		case .credentialUnavailable: return issueText("Unlock the device and check your imported signing identity in Settings.")
 		case .signatureNotDetected, .signingExpired, .signingRevoked: return issueText("Nothing was submitted to the system. Sign with your own valid identity and matching profile, or export the package without installing.")
@@ -322,7 +323,7 @@ final class ReviewedSignerTrace: @unchecked Sendable {
         case 3: reason = .signerWriteSeal
         case 4: reason = .signerExecutable
         case 5: reason = .signerTargetClaims
-        case 6: reason = .notWritable
+        case 6: reason = .signerProfileEmbedding
         default: return
         }
         let safe = ReviewedSignerFailure.safeMember(member)
