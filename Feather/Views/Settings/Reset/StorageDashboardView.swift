@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreData
+import Combine
 import Nuke
 
 private struct SpaceSlice: Identifiable {
@@ -10,7 +11,6 @@ private struct SpaceSlice: Identifiable {
 }
 
 @MainActor struct StorageDashboardView: View {
-	@ObservedObject private var jobs = JobCenter.shared
 	@State private var scan: StorageFootprint?
 	@State private var cache: (PreviewUsage, PreviewUsage)?
 	@State private var snapshotsLogical: UInt64?
@@ -94,7 +94,7 @@ private struct SpaceSlice: Identifiable {
                 workRow("Signing materializations",.signing)
                 workRow("Temporary install and export IPAs",.archive)
                 workRow("Private transfer workspaces",.transfer)
-                LabeledContent("Running jobs", value: String(jobs.jobs.filter { $0.status == .running }.count))
+                RunningJobsCount()
 				Text("Temporary signing materializations and served install archives are owned by their jobs. An older directory is only a cleanup candidate; live leases are protected. This screen cannot remove them.")
 					.font(.footnote).foregroundStyle(.secondary)
 			}
@@ -152,23 +152,34 @@ private struct SpaceSlice: Identifiable {
 	}
 
 	// Only UUIDs, newest first; never fetch credentials, blob contents, or titles.
-	private func signedIDs() throws -> [UUID] {
-		let r = NSFetchRequest<NSDictionary>(entityName: "Signed")
-		r.resultType = .dictionaryResultType; r.propertiesToFetch = ["uuid"]
-		r.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
-		r.fetchBatchSize = 128
-		return try Storage.shared.context.fetch(r).compactMap { ($0["uuid"] as? String).flatMap(UUID.init(uuidString:)) }
-	}
+    private func signedIDs() async -> [UUID]? {
+        let container = Storage.shared.container
+        return await withCheckedContinuation { continuation in
+            container.performBackgroundTask { context in
+                let r = NSFetchRequest<NSDictionary>(entityName: "Signed")
+                r.resultType = .dictionaryResultType; r.propertiesToFetch = ["uuid"]
+                r.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
+                r.fetchBatchSize = 128
+                // The context and its values never cross queues. nil means
+                // unavailable, distinct from an empty, successful measurement.
+                let values = try? context.fetch(r).compactMap { ($0["uuid"] as? String).flatMap(UUID.init(uuidString:)) }
+                continuation.resume(returning: values)
+            }
+        }
+    }
 	private func refresh() async {
 		guard !scanning else { return }
 		scanning = true; defer { scanning = false }
 		let fm = FileManager.default
-		let filesystem = try? fm.attributesOfFileSystem(forPath: fm.temporaryDirectory.path)
-		volumeAvailable = (filesystem?[.systemFreeSize] as? NSNumber)?.uint64Value
-		volumeCapacity = (filesystem?[.systemSize] as? NSNumber)?.uint64Value
+		let volume = await Task.detached(priority: .utility) { () -> (UInt64?, UInt64?) in
+            let fs = try? FileManager.default.attributesOfFileSystem(forPath: FileManager.default.temporaryDirectory.path)
+            return ((fs?[.systemFreeSize] as? NSNumber)?.uint64Value, (fs?[.systemSize] as? NSNumber)?.uint64Value)
+        }.value
+        guard !Task.isCancelled else { return }
+        (volumeAvailable, volumeCapacity) = volume
 		let measure = StorageFootprintScan(documents: fm.urls(for: .documentDirectory, in: .userDomainMask)[0],
 			support: fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0],
-			temporary: fm.temporaryDirectory, leases: WorkspaceUseLease.active, staleBefore: jobs.staleWorkspaceCutoff, sharedBefore:jobs.abandonedSharedWorkspaceCutoff)
+			temporary: fm.temporaryDirectory, leases: WorkspaceUseLease.active, staleBefore: JobCenter.shared.staleWorkspaceCutoff, sharedBefore:JobCenter.shared.abandonedSharedWorkspaceCutoff)
 		guard let footprint = try? await measure.measure(), !Task.isCancelled else { return }
 		scan = footprint
 		if let u = try? await PublicPreviewCache.shared.usage() { cache = (u.1,u.2) } else { cache = nil }
@@ -176,8 +187,11 @@ private struct SpaceSlice: Identifiable {
 		guard !Task.isCancelled else { return }
 		versionCount = summaries?.count
 		if let sums = summaries {
-			let totals = VersionSpaceTotals(sums.mapValues { VersionSpaceMeasurement(logical: $0.logicalBytes, insertedAtCommit: $0.newPayloadBytes, storedAtCommit: $0.newStoredBytes) },
-			                               signedNewestFirst: try? signedIDs())
+			let ids = await signedIDs()
+            guard !Task.isCancelled else { return }
+            let totals = await Task.detached(priority: .utility) {
+                VersionSpaceTotals(sums.mapValues { VersionSpaceMeasurement(logical: $0.logicalBytes, insertedAtCommit: $0.newPayloadBytes, storedAtCommit: $0.newStoredBytes) }, signedNewestFirst: ids)
+            }.value
 			snapshotsLogical = totals.logical; signedDelta = totals.signedInsertions; latestDelta = totals.latestSigning; latestStored = totals.latestStored
 			coverage = totals.signedCount.map { (totals.signedCoverage, $0) }
 		} else { snapshotsLogical = nil; signedDelta = nil; latestDelta = nil; latestStored = nil; coverage = nil }
@@ -186,4 +200,16 @@ private struct SpaceSlice: Identifiable {
 		networkReported = await PrivateImageCacheMeter.size()
 		lastScan = Date()
 	}
+}
+
+/// A byte tick in an unrelated operation does not change storage allocations.
+/// Bind only this label to changes in the number of running jobs.
+@MainActor private struct RunningJobsCount: View {
+    @State private var runningCount = 0
+    var body: some View {
+        LabeledContent("Running jobs", value: String(runningCount))
+            .onReceive(JobCenter.shared.$jobs.map { jobs in
+                jobs.lazy.filter { $0.status == .running }.count
+            }.removeDuplicates()) { runningCount = $0 }
+    }
 }

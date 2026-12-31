@@ -34,6 +34,11 @@ final class DownloadManager: NSObject, ObservableObject {
     var manualDownloads: [Download] { downloads.filter { $0.manual || isManualDownload($0.id) } }
     private var systemSession: URLSession!
     private var completionGate = DownloadEventGate()
+    private struct ProgressSample: Sendable {
+        let task: URLSessionDownloadTask
+        let done: Int64, total: Int64
+    }
+    nonisolated private let progressMailbox = DownloadProgressMailbox<ProgressSample>()
     private var processing = Set<UUID>()
     private var retryProbes:[UUID:Task<Void,Never>]=[:]
     private var scanInProgress = false
@@ -378,7 +383,19 @@ final class DownloadManager: NSObject, ObservableObject {
 }
 
 extension DownloadManager: URLSessionDownloadDelegate {
+    private func display(_ sample: ProgressSample) {
+        // Revalidate the live job/generation after crossing the actor boundary;
+        // a delayed UI sample is never permission to restart an old transfer.
+        guard let d = reconnect(sample.task), !processing.contains(d.jobID) else { return }
+        d.bytesDownloaded = sample.done; d.totalBytes = sample.total
+        if sample.total > 0 { d.progress = min(1, Double(sample.done) / Double(sample.total)) }
+        JobCenter.shared.progress(d.jobID, stage: "Downloading", current: sample.done,
+                                  total: sample.total > 0 ? sample.total : nil, unit: .bytes)
+    }
     nonisolated func urlSession(_ session:URLSession,downloadTask task:URLSessionDownloadTask,didFinishDownloadingTo location:URL) {
+        if let last = progressMailbox.take(task.taskIdentifier) {
+            DispatchQueue.main.async { self.display(last) }
+        }
         guard let token=Self.token(task) else{return}
         let key=token.identity
         // The session's delegate is serial and never the main queue. Before taking an OS temp,
@@ -425,17 +442,22 @@ extension DownloadManager: URLSessionDownloadDelegate {
     }
     nonisolated func urlSession(_ session:URLSession,downloadTask:URLSessionDownloadTask,didWriteData bytesWritten:Int64,
                                 totalBytesWritten:Int64,totalBytesExpectedToWrite total:Int64) {
-        DispatchQueue.main.async {
-            self.completionGate.event()
-            guard let d=self.reconnect(downloadTask), !self.processing.contains(d.jobID) else { return }
-            d.bytesDownloaded=totalBytesWritten; d.totalBytes=total
-            if total>0 { d.progress=min(1,Double(totalBytesWritten)/Double(total)) }
-            JobCenter.shared.progress(d.jobID,stage:"Downloading",current:totalBytesWritten,total:total>0 ? total:nil,unit:.bytes)
+        let action = progressMailbox.offer(
+            ProgressSample(task: downloadTask, done: totalBytesWritten, total: total),
+            for: downloadTask.taskIdentifier)
+        if action.signal { DispatchQueue.main.async { self.completionGate.event() } }
+        if action.arm {
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(125)) {
+                for sample in self.progressMailbox.takeTimer() { self.display(sample) }
+            }
         }
     }
     nonisolated func urlSession(_ session:URLSession,task:URLSessionTask,didCompleteWithError error:Error?) {
-        guard let task=task as? URLSessionDownloadTask, let key=Self.decode(task) else { return }
+        guard let task=task as? URLSessionDownloadTask else { return }
+        let last = progressMailbox.take(task.taskIdentifier)
+        guard let key=Self.decode(task) else { return }
         DispatchQueue.main.async {
+            if let last { self.display(last) }
             self.completionGate.event()
             let receipt=self.fresh.removeValue(forKey:task.taskIdentifier)
             if let token=Self.token(task),let row=JobCenter.shared.jobs.first(where:{$0.id==key.jobID}),
@@ -457,7 +479,11 @@ extension DownloadManager: URLSessionDownloadDelegate {
     nonisolated func urlSessionDidFinishEvents(forBackgroundURLSession session:URLSession) {
         // Serial delegate ordering means all temporary files were durably accepted (or reported failed).
         // There is deliberately no dependency on hashing, extracting, indexing, or importing an IPA.
-        DispatchQueue.main.async { self.completionGate.drained() }
+        let last = progressMailbox.finishEventCycle()
+        DispatchQueue.main.async {
+            for sample in last { self.display(sample) }
+            self.completionGate.drained()
+        }
     }
 }
 

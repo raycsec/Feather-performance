@@ -56,5 +56,17 @@ for n in 1...6 {
 	transfer.current = Int64(100 + n)
 	window.record(transfer, at: Double(5 + n))
 }
-precondition(window.estimate(for: transfer, at: 11) == nil, "Unknown total is not a phase estimate")
+let rateOnly = window.estimate(for: transfer, at: 11)
+precondition(rateOnly?.unitsPerSecond == 1 && rateOnly?.remainingSeconds == nil)
+var noLength = transfer.publicState(activeCount: 1); noLength.estimate = rateOnly
+precondition(noLength.sampleSpeed != nil && noLength.sampleETA == nil && noLength.percent == nil)
+let roundTrip = try JSONDecoder().decode(PublicTaskState.self, from: JSONEncoder().encode(noLength))
+precondition(roundTrip == noLength)
+precondition(window.estimate(for: transfer, at: 16) == nil, "Unknown-length throughput expires too")
+transfer.unit = .percent
+for i in 0...5 {
+    transfer.current = Int64(200 + i)
+    window.record(transfer, at: Double(i+20))
+}
+precondition(window.estimate(for: transfer, at: 25) == nil, "No percent rate without scale")
 print("PASS: pace warmup, measured units/second, phase ETA, bursts, stall and reset")

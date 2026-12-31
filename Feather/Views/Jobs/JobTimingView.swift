@@ -69,8 +69,8 @@ struct JobTimingView: View {
 			} else {
 				if let measurement { Text(verbatim: measurement) }
 				Text(verbatim: [elapsed, stageElapsed].compactMap { $0 }.joined(separator: " · "))
-				if let speed, let eta {
-					Text(verbatim: speed + " · " + eta)
+				if let speed {
+					Text(verbatim: [speed, eta].compactMap { $0 }.joined(separator: " · "))
 				} else if job.status == .running {
 					Text(verbatim: TaskWords.text("Stage estimate unavailable"))
 				}

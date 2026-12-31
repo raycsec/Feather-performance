@@ -39,3 +39,47 @@ final class ByteSampleGate: @unchecked Sendable {
         if let (done, total) = sample { deliver(done, total) }
     }
 }
+
+/// One mailbox entry per live URLSession task, never one main-queue closure per
+/// byte callback. Only the serial delegate creates offers / takes event barriers;
+/// the timed main-actor consumer may drain concurrently. A barrier does not disarm
+/// an already outstanding timer. Generation authorization stays in DownloadManager.
+final class DownloadProgressMailbox<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var pending: [Int: Value] = [:]
+    private var timerArmed = false
+    private var cycleSignalled = false
+
+    /// The event marker and visual timer are independent. A second background
+    /// event cycle can begin before a previous (now empty) timer expires.
+    func offer(_ value: Value, for taskID: Int) -> (signal: Bool, arm: Bool) {
+        lock.lock(); defer { lock.unlock() }
+        pending[taskID] = value
+        let action = (!cycleSignalled, !timerArmed)
+        timerArmed = true; cycleSignalled = true
+        return action
+    }
+
+    /// Last factual counters for a task, captured on the delegate queue before
+    /// enqueueing its terminal callback. Later timers cannot replay those bytes.
+    func take(_ taskID: Int) -> Value? {
+        lock.lock(); defer { lock.unlock() }
+        return pending.removeValue(forKey: taskID)
+    }
+
+    func takeTimer() -> [Value] {
+        lock.lock(); defer { lock.unlock() }
+        timerArmed = false
+        let batch = Array(pending.values)
+        pending.removeAll(keepingCapacity: true)
+        return batch
+    }
+
+    func finishEventCycle() -> [Value] {
+        lock.lock(); defer { lock.unlock() }
+        cycleSignalled = false
+        let batch = Array(pending.values)
+        pending.removeAll(keepingCapacity: true)
+        return batch
+    }
+}

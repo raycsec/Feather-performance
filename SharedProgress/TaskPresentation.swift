@@ -56,7 +56,8 @@ enum TaskWords {
 
 struct PublicTaskEstimate: Codable, Hashable {
 	let unitsPerSecond: Double
-	let remainingSeconds: Double
+	// No denominator (e.g. chunked HTTP) still permits factual byte/item throughput.
+	let remainingSeconds: Double?
 }
 
 extension TaskWords {

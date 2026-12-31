@@ -12,6 +12,24 @@ import Foundation
 
 @main struct Exercise {
     @MainActor static func main() async throws {
+        // Model a withheld main-actor timer and a busy serial app URLSession
+        // delegate. Count real scheduling decisions, not guessed wall-time speedup.
+        let mailbox = DownloadProgressMailbox<Int>()
+        var signals = 0, timers = 0
+        for i in 0..<1_000_000 {
+            let result = mailbox.offer(i, for: i % 4)
+            if result.signal { signals += 1 }; if result.arm { timers += 1 }
+        }
+        precondition(signals == 1 && timers == 1)
+        precondition(mailbox.take(3) == 999_999 && mailbox.take(3) == nil)
+        precondition(Set(mailbox.finishEventCycle()) == Set([999_996,999_997,999_998]))
+        let nextCycle = mailbox.offer(1, for: 77)
+        precondition(nextCycle.signal && !nextCycle.arm)
+        precondition(mailbox.takeTimer() == [1])
+        let nextTick = mailbox.offer(2, for: 77)
+        precondition(!nextTick.signal && nextTick.arm)
+        precondition(mailbox.take(77) == 2 && mailbox.takeTimer().isEmpty)
+        print("PASS: 1M callbacks/4 downloads -> 1 main timer + 1 cycle marker; terminal and OS event barriers retain last counters")
         let trace = Trace()
         let gate = ByteSampleGate { trace.sample($0, $1) }
         // Block just this actor as a deterministic stand-in for OS suspension.

@@ -109,8 +109,8 @@ private struct TaskDetails: View {
 					}
 				}
 				.font(.caption).foregroundStyle(.secondary)
-				if let speed = state.sampleSpeed, let eta = state.sampleETA {
-					Text(verbatim: TaskWords.format("Last sample: %@", speed + " · " + eta))
+				if let speed = state.sampleSpeed {
+					Text(verbatim: TaskWords.format("Last sample: %@", [speed, state.sampleETA].compactMap { $0 }.joined(separator: " · ")))
 						.font(.caption2).foregroundStyle(.secondary)
 				}
 			}

@@ -34,7 +34,8 @@ struct JobPaceWindow {
 			unit = job.unit; total = job.total
 			lastObservedCount = nil; samples.removeAll(keepingCapacity: true)
 		}
-		guard job.status == .running, job.fraction != nil, let count = job.current else {
+		guard job.status == .running, let count = job.current, count >= 0,
+			(job.total == nil && job.unit != .percent || job.fraction != nil) else {
 			lastObservedCount = nil; samples.removeAll(keepingCapacity: true)
 			return
 		}
@@ -55,22 +56,25 @@ struct JobPaceWindow {
 	}
 
 	func estimate(for job: JobRecord, at now: TimeInterval) -> JobPace? {
-		guard job.status == .running, job.fraction != nil, stage == job.stage, total == job.total, unit == job.unit,
-			let count = job.current, let total, count < total,
+		guard job.status == .running, stage == job.stage, total == job.total, unit == job.unit,
+			let count = job.current, count >= 0, (total.map { count < $0 } ?? (unit != .percent)),
 			samples.count >= 4, let first = samples.first, let last = samples.last,
 			last.instant - first.instant >= 3, now - last.instant >= 0, now - last.instant < 5
 		else { return nil }
 
-		let rates = zip(samples, samples.dropFirst()).map { lhs, rhs in
-			Double(rhs.count - lhs.count) / (rhs.instant - lhs.instant)
-		}
-		// Bursty entry/byte callbacks are not a forecast. Withhold both numbers
-		// unless multiple recent, independent intervals agree reasonably well.
-		guard let low = rates.min(), let high = rates.max(), low > 0, high <= low * 2 else { return nil }
-		let rate = Double(last.count - first.count) / (last.instant - first.instant)
-		let remaining = Double(total - count) / rate
-		guard rate.isFinite, remaining.isFinite else { return nil }
-		// Publish a phase ETA, never a forecast for subsequent signing/installation stages.
-		return JobPace(unitsPerSecond: rate, remainingSeconds: remaining)
+        // Avoid constructing an intermediate array on every visible row/tick.
+        var slow = Double.infinity, fast = 0.0, previous = first
+        for next in samples.dropFirst() {
+            let rate = Double(next.count - previous.count) / (next.instant - previous.instant)
+            guard rate.isFinite, rate > 0 else { return nil }
+            slow = min(slow, rate); fast = max(fast, rate)
+            previous = next
+        }
+        guard fast <= slow * 2 else { return nil }
+        let rate = Double(last.count - first.count) / (last.instant - first.instant)
+        guard rate.isFinite, rate > 0 else { return nil }
+        let remaining = total.map { Double($0 - count) / rate }
+        guard remaining?.isFinite != false else { return nil }
+        return JobPace(unitsPerSecond: rate, remainingSeconds: remaining)
 	}
 }
