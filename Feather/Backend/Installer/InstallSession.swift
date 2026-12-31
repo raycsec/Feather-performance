@@ -67,6 +67,7 @@ final class InstallSession: ObservableObject {
     private var foregroundWait: CheckedContinuation<Void, Error>?
     private var foregroundTimeout: Task<Void, Never>?
     private var foregroundDeadline: UInt64 = 0
+    private var foregroundAllowance = UInt64(FOTA_WAIT_FRONT) * 1_000_000_000
     private var ended = false
     private var started = false
 
@@ -189,8 +190,7 @@ final class InstallSession: ObservableObject {
                 // A prepared request in the background must not monopolize the
                 // final device slot, start a listener or present a system prompt.
                 // A foreground transition during listener creation is checked again.
-                let deadline = FOTADeadline(DispatchTime.now().uptimeNanoseconds, UInt64(FOTA_WAIT_FRONT))
-                try await acquireForegroundSlot(before: deadline)
+                try await acquireForegroundSlot()
                 try jobs.checkRunning(id)
                 let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: bundleVersion, byteSource: stream, progress: { [weak self] sent, total in
                     guard let self, !self.ended else { return }
@@ -201,7 +201,7 @@ final class InstallSession: ObservableObject {
                 try jobs.checkRunning(id)
                 if UIApplication.shared.applicationState != .active {
                     give()
-                    try await acquireForegroundSlot(before: deadline)
+                    try await acquireForegroundSlot()
                 }
                 try jobs.checkRunning(id)
                 guard transport.claimSystemPrompt() else { throw InstallSessionFailure.transferExpired }
@@ -218,19 +218,21 @@ final class InstallSession: ObservableObject {
         JobCenter.shared.setCancellation(operationID, handler: nil)
         JobCenter.shared.progress(operationID, stage: "Installing")
     }
-    private func acquireForegroundSlot(before deadline: UInt64) async throws {
+    private func acquireForegroundSlot() async throws {
         while true {
             try cancelSignal.check()
-            let now = DispatchTime.now().uptimeNanoseconds
-            guard now < deadline else { throw InstallSessionFailure.transferExpired }
             if UIApplication.shared.applicationState == .active {
                 try await take(.deviceInstall)
                 try cancelSignal.check()
-                guard DispatchTime.now().uptimeNanoseconds < deadline else { throw InstallSessionFailure.transferExpired }
                 if UIApplication.shared.applicationState == .active { return }
                 give()
                 continue
             }
+            // Time behind another real device operation is not a wait for
+            // user confirmation. Charge only time spent awaiting foreground.
+            let now = DispatchTime.now().uptimeNanoseconds
+            guard foregroundAllowance > 0 else { throw InstallSessionFailure.transferExpired }
+            let deadline = now > UInt64.max - foregroundAllowance ? UInt64.max : now + foregroundAllowance
             try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
                 foregroundWait = c
                 foregroundDeadline = deadline
@@ -247,6 +249,8 @@ final class InstallSession: ObservableObject {
                 if cancelSignal.isCancelled { resolveForeground(.failure(CancellationError())) }
                 else { presentSystemConfirmation() }
             }
+            let after = DispatchTime.now().uptimeNanoseconds
+            foregroundAllowance -= min(foregroundAllowance, after >= now ? after - now : 0)
         }
     }
 
