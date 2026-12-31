@@ -1,0 +1,41 @@
+{
+  "attempt": "1",
+  "configuration": "Release",
+  "dependencySlices": {
+    "IDevice": [
+      "arm64",
+      "x86_64"
+    ],
+    "OpenSSL": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "deviceArtifact": {
+    "bytes": 15693233,
+    "sha256": "9454f37d008a3478507c2923696793f7de8b141e2608b1c67882b090ccc4e44b",
+    "unsignedReportSHA256": "6811a4ec2c4d084f08011bb7806c58d18be29084557071b07b05301892e16189"
+  },
+  "file": {
+    "bytes": 66699,
+    "kind": "small",
+    "libraryRecordMatches": true,
+    "readOnly": true,
+    "receiptMatches": true,
+    "sealedManifestMatches": true,
+    "sha256": "2ca78d8c2a5e5341e1178d20286b9ceb786c72aef8719a6a336a1db8577c2b1a"
+  },
+  "host": "macos-26-intel",
+  "method": "testP2ReleaseStorageCreditsAndPicker",
+  "observations": [
+    "settingsMeasuredAllocation",
+    "aboutCreditsWithoutListedPromotions",
+    "nativeFilesSelection",
+    "restartedSingleRowWithSignAndInfoNoInstall"
+  ],
+  "run": "52966695397",
+  "schema": 1,
+  "scope": "Simulator only; device IPA provenance checked, not run/imported. No physical-device, signing, installation, network or broader-suite claim.",
+  "simulator": "iPhone 17 / iOS 26.2 / x86_64",
+  "source": "8f8f928215dffd57a600ae167dd0e471c8f35a96"
+}
