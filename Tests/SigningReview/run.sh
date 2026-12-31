@@ -26,14 +26,21 @@ done
 # Independent production toolchain output, not an installed or downloaded package.
 printf 'int main(void){return 0;}\n' > "$tmp/own.c"
 if [[ "$(uname -s)" == Darwin ]]; then
-    xcrun --sdk iphoneos clang -target arm64-apple-ios16.0 -ffreestanding -fno-stack-protector -c "$tmp/own.c" -o "$tmp/own.o"
-    xcrun --sdk iphoneos clang -target arm64-apple-ios16.0 -nostdlib -Wl,-no_adhoc_codesign -Wl,-e,_main "$tmp/own.o" -o "$tmp/Linked"
+    # Match the already exercised Tests/Integration/mac_ipa.py SDK link recipe:
+    # Darwin dynamic executables must link libSystem; this is not a freestanding kernel.
+    sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+    xcrun --sdk iphoneos clang -target arm64-apple-ios16.0 -isysroot "$sdk" \
+        -Wl,-no_adhoc_codesign "$tmp/own.c" -o "$tmp/Linked"
+    xcrun lipo "$tmp/Linked" -verify_arch arm64
+    xcrun otool -L "$tmp/Linked" >"$tmp/linked-deps.txt"
+    grep -E '/usr/lib/libSystem(\.[A-Za-z0-9]+)?\.dylib[[:space:]]' "$tmp/linked-deps.txt" >/dev/null
 elif command -v clang >/dev/null && command -v ld64.lld >/dev/null; then
     clang -target arm64-apple-ios16.0 -ffreestanding -fno-stack-protector -c "$tmp/own.c" -o "$tmp/own.o"
     ld64.lld -arch arm64 -platform_version ios 16.0 16.0 -e _main -no_adhoc_codesign "$tmp/own.o" -o "$tmp/Linked"
 else
     echo 'Linked arm64 specimen unavailable on this host. Darwin gate requires Xcode; header fixtures still run.'
 fi
+if [[ -f "$tmp/Linked" ]]; then python3 -B Tests/SigningReview/verify_linked.py "$tmp/Linked"; fi
 native=Zsign/src
 dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead_strip); fi
 "${CXX:-c++}" -std=c++17 -O1 -ffunction-sections -fdata-sections -I"$native" -I"$native/common" "${flags[@]}" \
