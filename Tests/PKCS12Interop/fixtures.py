@@ -65,6 +65,7 @@ def create(root):
         dig=parts(parts(macBody)[0][1]);assert dig[1][0]==4 and len(dig[1][1])==32
         offset=raw.index(dig[1][1]);assert raw.count(dig[1][1])==1;corrupt[offset]^=1
         P('damaged-mac.p12').write_bytes(corrupt)
+        P('trailing.p12').write_bytes(raw+b'fixture-suffix')
         modernHelp=subprocess.run(['openssl','pkcs12','-help'],capture_output=True).stderr
         if b'-pbmac1_pbkdf2' in modernHelp:
             run(*std,'-inkey','leaf.key','-pbmac1_pbkdf2','-pbmac1_pbkdf2_md','SHA256','-out','pbmac1.p12')

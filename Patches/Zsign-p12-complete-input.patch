@@ -1,0 +1,35 @@
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -672,7 +672,14 @@
+ 				// Use the existing application/provider policy; never register an optional provider here.
+ 				PKCS12* p12 = d2i_PKCS12_bio(bioPKey, NULL);
+ 				if (NULL != p12) {
+-					if (!PKCS12_mac_present(p12) || 0 == PKCS12_parse(p12, strPassword.c_str(), &evpPKey, &x509Cert, NULL)) {
++					unsigned char trailing;
++					if (BIO_read(bioPKey, &trailing, 1) != 0 || !PKCS12_mac_present(p12) ||
++					    !PKCS12_parse(p12, strPassword.c_str(), &evpPKey, &x509Cert, NULL) ||
++					    !evpPKey || !x509Cert || X509_check_private_key(x509Cert, evpPKey) != 1) {
++						// An unpaired/incomplete PFX must not fall through to a
++						// different leaf merely because it appears in the profile.
++						EVP_PKEY_free(evpPKey); evpPKey = NULL;
++						X509_free(x509Cert); x509Cert = NULL;
+ 						CMSError();
+ 					}
+ 					PKCS12_free(p12);
+--- a/swift/utils.mm
++++ b/swift/utils.mm
+@@ -30,9 +30,12 @@
+ 	if (!path || !password || strlen(password) != [pass lengthOfBytesUsingEncoding:NSUTF8StringEncoding]) return false;
+ 	BIO *in = BIO_new_file(path, "rb");
+ 	if (!in) return false;
+-	PKCS12 *p12 = d2i_PKCS12_bio(in, NULL); BIO_free(in);
++	PKCS12 *p12 = d2i_PKCS12_bio(in, NULL);
++	unsigned char trailing;
++	bool complete = p12 && BIO_read(in, &trailing, 1) == 0;
++	BIO_free(in);
+ 	EVP_PKEY *key = NULL; X509 *leaf = NULL;
+-	bool valid = p12 && PKCS12_mac_present(p12) && PKCS12_parse(p12, password, &key, &leaf, NULL) == 1 &&
++	bool valid = complete && PKCS12_mac_present(p12) && PKCS12_parse(p12, password, &key, &leaf, NULL) == 1 &&
+ 	             key && leaf && X509_check_private_key(leaf, key) == 1;
+ 	EVP_PKEY_free(key); X509_free(leaf); PKCS12_free(p12);
+ 	return valid;

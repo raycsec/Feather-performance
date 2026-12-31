@@ -1,0 +1,26 @@
+# P9 PKCS#12 interoperability / P9 正常受保护身份的兼容性
+
+**问题边界。** 旧版界面的“不支持此 PKCS#12 格式”可以由保护算法不可用产生，不能从这句话判定口令错误、设备没有解锁，或 BER 编码本身造成失败。这里不读取任何实际用户资料，不试用户口令，也不作设备授权判断。
+
+| 临时自造身份及其受保护表示 | 配对的 3.3.3 读器与原生载入 | 有 PBMAC1 支持的标准读器与原生载入 |
+|---|---|---|
+| AES-256/PBES2、PBKDF2、SHA-256；普通 DER / BER 外层不定长 / BER 长形式长度 | 三项可读取，保持原始字节 | 三项可读取，保持原始字节 |
+| 同一叶与私钥的 RFC 9579 PBMAC1，正常生成/省略外层旧默认字段/在 BER 中显式编码同一默认值 | 三项不能核实其 MAC，禁止准入 | 三项可核实原 MAC，观察到相同配对叶 |
+| 负例：明确提供的错误口令、独立损坏 MAC、未携带本流程必需的 MacData、缺私钥、私钥没有匹配叶、仅虚构未知完整性方案、错误的描述文件成员 | 不许作为正常签名材料 | 同左；不能用能读外层结构代替认证 |
+
+构造输入使用测试脚本自己的临时叶、CA 与私钥，实时生成、不留存；受保护数据始终由标准库生成。PBKDF2 真实工作参数是 100,000 轮；RFC 9579 §4 明确旧 MacData 的外层 iterations 在 PBMAC1 下不是有效 KDF 参数。后一组只测试规范所述的外层表示，绝不把改写或重算用户 MAC 作为导入方法。新数据进入生产逻辑后不作预规范化，标准库对**原输入**认证和提取配对叶。没有 MacData 的公开签名完整性模式不属于这个口令完整性入口；没有在此实现其他模式。授权配置中的开发者证书列表、证书和配置日期、签名目标与真实设备资格仍须分别满足。
+
+**验证了哪些路径。** `run.sh` 调用生产格式识别、导入判定和生产私有材料库，重开私有 UUID 的原件/完整配置并逐字节比较，验证选中叶和使用相应既有原生签名资产的公开材料绑定。它不调用签名器生成包，不更改源文件，不把自签测试身份称为真实 Apple 开发者授权。6 组表示都在独立新进程核验。所有受控负例必须拒绝；不检查错误队列中的任意文本，也不导出密钥、口令、用户数据或身份路径。
+
+**Provider 观察。** 同一版本的独立小进程若先尝试载入一个确实不存在的测试 provider，可以抑制 OpenSSL 的默认 fallback；即使口令确实正确，现代 DER 或 BER 都可能因此报告保护算法不可用。故意限定 provider 的进程也须持续拒绝，不得为它换一套无约束上下文。另一个更贴近应用的对照，先执行旧版真实签名资产解析，再读同一正常 PFX（仅把可选旧 provider 请求在夹具中模型化为“本机没有该模块”，未启用它）：旧版发出该请求，但因先前库操作已发生，对正常 DER/BER **仍可读**；没有证明这就是某真实手机的失败路径。P9 移除编入产品的多余全局 provider 载入，不改系统设置/属性、不另行开放算法。旧版 3.3.3 与较新的 3.5+ 对同一新标准 PBMAC1 的功能差异则可以独立复现，而非猜测某个用户的容器方案。
+
+## Running it
+
+Run from a private writable checkout with the normal, pinned submodules prepared by `bash Scripts/prepare-performance.sh`. The **fixture generator** must support RFC 9579; the reader under test is independently chosen. The runner generates only new synthetic material in its temporary directory; supply a fresh absolute **report** path outside the checkout, never a credential. Python 3.11+, Swift, C/C++, and the standard OpenSSL tooling are required.
+
+* Linux host, current standard libcrypto: `bash Tests/PKCS12Interop/run.sh modern /tmp/p9-new.json`.
+* For source-version comparison ONLY, `P9_LIBCRYPTO_ROOT=/path/to/official/openssl-3.3.3/build bash Tests/PKCS12Interop/run.sh baseline33 /tmp/p9-old.json`. The build root must contain matching headers and a compiled static libcrypto. The baseline is expected to refuse PBMAC1, not to skip authentication. No library needs to be installed globally.
+* On the same existing Mac build runner, **after Xcode resolves its locked dependencies**, run `P9_EXPECT_BUNDLED_VERSION=3.6.5 bash Tests/PKCS12Interop/run.sh modern "$RUNNER_TEMP/P9-P12-mac.json" "$resolved_framework"`. Select the sole `spm/checkouts/*/Frameworks/OpenSSL.xcframework` path. In this mode the gate checks the exact locked Git revision and clean framework, the matching macOS slice, framework linkage for all three programs, the actual loaded runtime binary and version. Homebrew may generate independent test data but **cannot** substitute for the consumer library. Gate refusal/unavailability is not a pass; this is not an iOS installation run.
+* The existing disposable **iOS simulator** two-process identity gate separately exercises PBMAC1 and BER inputs in the real simulator slice and private read/store paths. It never installs or signs a user's app, consults other Keychain services, or accesses an owner's files. Linux outcomes and macOS framework outcomes do not claim this positive until its own report passes.
+
+References: [PKCS #12 syntax, RFC 7292 §4](https://www.rfc-editor.org/rfc/rfc7292.html#section-4); [PBMAC1 in PFX, RFC 9579 §4](https://www.rfc-editor.org/rfc/rfc9579.html#section-4); [OpenSSL 3.4 release notes](https://openssl-library.org/news/openssl-3.4-notes/index.html); [OpenSSL default provider loading](https://docs.openssl.org/3.3/man7/OSSL_PROVIDER-default/); [OpenSSL PKCS12_parse](https://docs.openssl.org/3.5/man3/PKCS12_parse/).

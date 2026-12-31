@@ -119,6 +119,7 @@ private func writeReport(_ r:[String:Any],_ phase:String)throws {
             do {result=try probe(phase)}
             catch let e as ObservedStatus { result=Self.observed(e.code,stage:e.stage) }
             catch CredentialError.keychain(let code) { result=Self.observed(code,stage:"production-keychain") }
+            catch let e as P9ProbeIssue {result=["result":"failed","stage":"p9-identity-"+e.rawValue]}
             catch let e as IdentityProbeReviewError { result=["result":"failed","stage":"production-identity-"+String(describing:e).lowercased()] }
             catch let e as Failed {result=["result":"failed","stage":e.stage]}
             catch {result=["result":"failed","stage":"unexpected-error"]}

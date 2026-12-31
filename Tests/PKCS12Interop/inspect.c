@@ -14,7 +14,8 @@ int main(int argc,char **argv) {
 #ifdef __APPLE__
     if(argc==2 && !strcmp(argv[1],"loaded-library")) {
         Dl_info info={0};
-        if(!dladdr((const void*)OpenSSL_version,&info)||!info.dli_fname)return 3;
+        void *runtime=dlsym(RTLD_DEFAULT,"OpenSSL_version");
+        if(!runtime||!dladdr(runtime,&info)||!info.dli_fname)return 3;
         puts(info.dli_fname);return 0;
     }
 #endif

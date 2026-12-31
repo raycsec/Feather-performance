@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
         assert r.returncode == expected, r.stderr
     prepare(0)
     final_bundle = (temp / "Zsign/src/bundle.cpp").read_bytes()
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-p12-complete-input.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-p12-provider-policy.patch"],check=True)
     prepare(0)  # upgrade exact P8 postimages and reject unrelated changes
     helper=temp/"Zsign/swift/utils.mm"; expectedHelper=helper.read_bytes()
@@ -26,6 +27,7 @@ with tempfile.TemporaryDirectory() as folder:
     prepare(1)
     assert helper.read_bytes().endswith(b"// not a known dependency revision\n")
     helper.write_bytes(expectedHelper)
+    subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-p12-complete-input.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-p12-provider-policy.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-log-privacy.patch"],check=True)
     subprocess.run(["git","-C",temp/"Zsign","apply","--reverse",temp/"Patches/Zsign-reviewed-packaging.patch"],check=True)
