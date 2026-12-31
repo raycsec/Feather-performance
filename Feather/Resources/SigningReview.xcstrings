@@ -9090,6 +9090,107 @@
           }
         }
       }
+    },
+    "Use the original project in Xcode to verify and preserve the target’s entitlements before signing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل التوقيع، افتح المشروع الأصلي في Xcode للتحقق من استحقاقات الهدف والحفاظ عليها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Před podepsáním otevřete původní projekt v Xcode, abyste ověřili a zachovali oprávnění cíle."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Berechtigungen des Targets vor dem Signieren im ursprünglichen Xcode-Projekt, damit sie erhalten bleiben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the original project in Xcode to verify and preserve the target’s entitlements before signing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de firmar, abre el proyecto original en Xcode para verificar y conservar los derechos del destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant la signature, ouvrez le projet d’origine dans Xcode pour vérifier et préserver les droits de la cible."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelum menandatangani, buka proyek asli di Xcode untuk memeriksa dan mempertahankan hak akses target."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima di firmare, apri il progetto originale in Xcode per verificare e conservare i diritti del target."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名前に元のプロジェクトを Xcode で開き、ターゲットのエンタイトルメントを確認して保持してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명하기 전에 Xcode에서 원본 프로젝트를 열어 대상의 권한을 확인하고 유지하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prieš pasirašydami atverkite pradinį projektą su Xcode, kad patikrintumėte ir išsaugotumėte tikslinio komponento teises."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed podpisaniem otwórz oryginalny projekt w Xcode, aby sprawdzić i zachować uprawnienia elementu docelowego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед подписанием откройте исходный проект в Xcode, чтобы проверить и сохранить права целевого компонента."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalamadan önce özgün projeyi Xcode’da açarak hedefin yetkilerini doğrulayın ve koruyun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trước khi ký, hãy mở dự án gốc trong Xcode để kiểm tra và giữ lại các quyền của thành phần đích."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名前，请在 Xcode 中打开原始工程，核对并保留该目标的授权项。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -12,9 +12,14 @@ struct ReviewCheck: Sendable, Identifiable {
     let verdict: ReviewVerdict
     let note: String
     let actual: String?
+    /// Most unknowns are advisory (for example, offline revocation).  This flag
+    /// is only for original rights that this path cannot establish or preserve.
+    let requiresExternalEntitlementReview: Bool
+    var preventsSigning: Bool { verdict == .blocked || requiresExternalEntitlementReview }
     var id: String { label }
-    init(_ label: String, _ verdict: ReviewVerdict, _ note: String, _ actual: String? = nil) {
+    init(_ label: String, _ verdict: ReviewVerdict, _ note: String, _ actual: String? = nil, requiresExternalEntitlementReview: Bool = false) {
         self.label=label; self.verdict=verdict; self.note=note; self.actual=actual
+        self.requiresExternalEntitlementReview=requiresExternalEntitlementReview
     }
 }
 struct ReviewTarget: Sendable, Identifiable {
@@ -30,7 +35,7 @@ struct SignatureReview: Sendable, Identifiable {
     let hasReviewableIdentityAndProfile: Bool
     var targets: [ReviewTarget] = []
     var permitsConfirmation: Bool { hasReviewableIdentityAndProfile && !blocked }
-    var blocked: Bool { checks.contains { $0.verdict == .blocked } || targets.contains { $0.checks.contains { $0.verdict == .blocked } } }
+    var blocked: Bool { checks.contains { $0.preventsSigning } || targets.contains { $0.checks.contains { $0.preventsSigning } } }
 }
 struct ReviewInputs {
     let profile: [String:Any]?
@@ -82,6 +87,20 @@ struct ReviewInputs {
         if storedExpired { r.checks.append(.init("Saved identity policy: dates",.blocked,"The stored identity record is expired. Reimport a current identity and profile.")) }
         return r
     }
+    /// Concrete old identity values can legitimately be replaced by a newly selected,
+    /// separately matched identity. Missing or unreadable claims aren't such evidence.
+    private func canReassignIdentity(_ key:String,old:Any?,target:String?)->Bool {
+        guard let value=old as? String,let fresh=grants?[key] as? String else { return false }
+        func seed(_ s:Substring)->Bool {
+            !s.isEmpty && s.utf8.count<=64 && s.utf8.allSatisfy { (48...57).contains($0)||(65...90).contains($0)||(97...122).contains($0) }
+        }
+        if key == "com.apple.developer.team-identifier" {
+            return seed(value[...]) && seed(fresh[...]) && (profile?["TeamIdentifier"] as? [String])?.contains(fresh)==true
+        }
+        guard key == "application-identifier",let dot=value.firstIndex(of:"."),
+              seed(value[..<dot]),ReviewClaims.validIdentifier(String(value[value.index(after:dot)...])) else { return false }
+        return ReviewClaims.bundleID(target,grant:fresh,prefixes:profile?["ApplicationIdentifierPrefix"] as? [String]) == .matches
+    }
     func target(_ n: Int, id: String?, evidence: ReviewTargets.Evidence) -> ReviewTarget {
         var checks = [ReviewCheck]()
         let v = ReviewClaims.bundleID(id, grant:grants?["application-identifier"] as? String, prefixes:profile?["ApplicationIdentifierPrefix"] as? [String])
@@ -97,14 +116,15 @@ struct ReviewInputs {
             for k in requested.keys.sorted() {
                 let v = ReviewClaims.compare(k, request:requested[k], grants:grants)
                 checks.append(.init(k,v,v == .blocked ? "Enable this capability for the target and regenerate its profile." : ReviewClaims.explanation(k),
-                                    ReviewClaims.display(requested[k],key:k)))
+                                    ReviewClaims.display(requested[k],key:k),
+                                    requiresExternalEntitlementReview:v == .unknown && !canReassignIdentity(k,old:requested[k],target:id)))
             }
         case .unsigned:
             checks.append(.init("Original entitlements",.unsigned,"No original signature was found. Signing still requires a valid matching profile and certificate."))
         case .invalid:
             checks.append(.init("Original entitlements",.blocked,invalidInput))
-        case .notInspectable:
-            checks.append(.init("Original entitlements",.unknown,"This signature format or architecture does not expose readable original entitlements. No capability is assumed."))
+        case .signedClaimsUnavailable:
+            checks.append(.init("Original entitlements",.unknown,"This signature format or architecture does not expose readable original entitlements. No capability is assumed.",requiresExternalEntitlementReview:true))
         }
         return .init(id:n,bundleID:id,main:n==0,checks:checks)
     }

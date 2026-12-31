@@ -4,10 +4,10 @@ import Foundation
 @MainActor func runProfileMatrix(_ t: URL,
     consent: @MainActor (SignatureReview, SignatureReview) async -> Void) async throws {
     let root=t.appendingPathComponent("Unsigned.app"), plugin=root.appendingPathComponent("PlugIns/Live.appex")
-    func scan(_ name:String) throws->SignatureReview {
+    func scan(_ name:String,_ app:URL?=nil) throws->SignatureReview {
         let inputs=PublicSigningInputs.inspect(t.appendingPathComponent(name+".mobileprovision"),key:t.appendingPathComponent("local.p12"),password:"")
         precondition(inputs.profile?["Name"] as? String == "Fixture named Wildcard")
-        return try ReviewTargets.review(app:root,inputs:inputs,cancelled:{false})
+        return try ReviewTargets.review(app:app ?? root,inputs:inputs,cancelled:{false})
     }
     let global=try scan("all"), specific=try scan("main-only")
     for (name,host,child) in [("all",true,true),("scoped",true,true),("main-only",true,false),
@@ -64,11 +64,25 @@ import Foundation
         precondition(linked.permitsConfirmation && linked.targets[1].checks.contains { $0.verdict == .unsigned })
         print("PASS: independent compiler/linker-generated arm64 iOS executable has no original signature and remains eligible for review")
     }
-    for (name,expected) in [("multi",ReviewVerdict.unknown),("no-xml",.unknown),("broken-index",.blocked)] {
+    for (name,expected) in [("multi",ReviewVerdict.unsigned),("no-xml",.unknown),("broken-index",.blocked)] {
         try Data(contentsOf:t.appendingPathComponent(name)).write(to:exe)
         let inspected=try scan("all")
         precondition(inspected.targets[1].checks.first { $0.label=="Original entitlements" }?.verdict == expected)
     }
+    let opaqueRoot=t.appendingPathComponent("Opaque.app")
+    let unknownClaim=try scan("minimum",opaqueRoot)
+    precondition(!unknownClaim.permitsConfirmation)
+    precondition(unknownClaim.targets[0].checks.contains { $0.label=="org.example.unrecognized-feature" && $0.requiresExternalEntitlementReview && $0.verdict == .unknown })
+    for (name,pass) in [("no-xml",false),("all-unsigned",true),("opaque-first",false),("opaque-last",false)] {
+        try Data(contentsOf:t.appendingPathComponent(name)).write(to:opaqueRoot.appendingPathComponent("Shape"))
+        let result=try scan("minimum",opaqueRoot)
+        precondition(result.targets.count==1 && result.targets[0].checks.contains { $0.label=="Target App ID" && $0.verdict == .matches })
+        precondition(result.permitsConfirmation==pass && result.blocked == !pass)
+        let original=result.targets[0].checks.first { $0.label=="Original entitlements" }!
+        precondition(original.verdict == (pass ? .unsigned : .unknown) && original.requiresExternalEntitlementReview == !pass)
+        if !pass { await consent(global,result) }
+    }
+    print("PASS: same explicit profile/single ID; unknown original claims cannot be approved, all-unsigned slices remain eligible, mixed signed slices refused in either order")
     try FileManager.default.removeItem(at:exe)
     let missing=try scan("all");precondition(!missing.permitsConfirmation)
     try Data([0,1,2]).write(to:exe)

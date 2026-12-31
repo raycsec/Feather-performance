@@ -67,6 +67,9 @@ struct SignatureReviewSections: View {
             Text(ReviewWords.t(c.label))
             if let description=ReviewClaims.descriptions[c.label],description != c.note { Text(ReviewWords.t(description)).font(.footnote) }
             Text(ReviewWords.t(c.note)).font(.footnote).foregroundStyle(.secondary)
+            if c.requiresExternalEntitlementReview {
+                Text(ReviewWords.t("Use the original project in Xcode to verify and preserve the target’s entitlements before signing.")).font(.footnote)
+            }
             if let actual=c.actual { Text(verbatim:actual).font(.caption) }
         }.accessibilityElement(children:.combine)
     }

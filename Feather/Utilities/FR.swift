@@ -205,8 +205,8 @@ enum FR {
                         await jobs.progress(id,stage:"Waiting for confirmation")
                         let accepted=await review(prepared.report,{ cancel.isCancelled })
                         try await jobs.checkRunning(id)
-                        guard prepared.ready else { throw SigningFileHandlerError.standardSigningRequired }
                         guard accepted else { throw CancellationError() }
+                        guard prepared.ready else { throw SigningFileHandlerError.standardSigningRequired }
                     },sign:{ prepared in
                         guard let binding=prepared.binding else { throw JobIssue(reason:.signingReviewChanged) }
                         try await jobs.checkRunning(id)

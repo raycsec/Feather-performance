@@ -54,3 +54,20 @@ index = struct.pack(">7I",0xcafebabe,1,0x0100000c,0,4096,len(test_binary),12)
 der=struct.pack(">II",0xfade7172,10)+b"\x31\x00"
 sig=struct.pack(">IIIII",0xfade0cc0,20+len(der),1,7,20)+der
 (t/"no-xml").write_bytes(struct.pack("<12I",0xfeedfacf,0x0100000c,0,2,1,16,0,0,0x1d,16,48,len(sig))+sig)
+
+# Same minimal explicit profile and bundle ID in every case: refusal is caused by
+# the original claims' evidence, not by a wildcard or a different target's ID.
+grant={"application-identifier":"PREFIX1234.com.raysec.feather",
+       "com.apple.developer.team-identifier":"TEAM123456","get-task-allow":False,
+       "keychain-access-groups":["PREFIX1234.com.raysec.feather"]}
+(t/"minimum.plist").write_bytes(plistlib.dumps(dict(p,Name="Fixture named Wildcard",Entitlements=grant)))
+make_bundle(t/"Opaque.app","com.raysec.feather",{"org.example.unrecognized-feature":True})
+# Two-index specimen, one slice with a signature container that carries no classic XML.
+def family(fname, first, second):
+    p2=bytearray(second); struct.pack_into("<I",p2,4,0x01000007)
+    table=struct.pack(">12I",0xcafebabe,2,0x0100000c,0,4096,len(first),12,
+                      0x01000007,0,8192,len(p2),12)
+    (t/fname).write_bytes(table+b"\0"*(4096-len(table))+first+b"\0"*(4096-len(first))+p2)
+family("all-unsigned", test_binary, test_binary)
+family("opaque-first", (t/"no-xml").read_bytes(), test_binary)
+family("opaque-last", test_binary, (t/"no-xml").read_bytes())

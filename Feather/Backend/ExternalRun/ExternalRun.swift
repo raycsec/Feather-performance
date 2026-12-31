@@ -243,7 +243,7 @@ enum ExternalRun {
                     let preliminary=inputs.preliminary(savedFlag:certificate.revoked,storedExpired:certificate.expiration.map{$0<=Date()} ?? false)
                     guard preliminary.permitsConfirmation,let binding=ReviewedSigningMaterial(inputs) else {
                         jobs.release(id);lane=false
-                        _=await review(preliminary,{signal.isCancelled})
+                        guard await review(preliminary,{signal.isCancelled}) else { throw CancellationError() }
                         throw SigningFileHandlerError.standardSigningRequired
                     }
                     let stats=try await jobs.measuringBytes(id,stage:.copying) { samples in
@@ -266,8 +266,8 @@ enum ExternalRun {
                     jobs.progress(id,stage:"Waiting for confirmation")
                     let accepted=await review(report,{signal.isCancelled})
                     try jobs.checkRunning(id)
-                    guard report.permitsConfirmation else {throw SigningFileHandlerError.standardSigningRequired}
                     guard accepted else {throw CancellationError()}
+                    guard report.permitsConfirmation else {throw SigningFileHandlerError.standardSigningRequired}
                     try await jobs.acquire(id,resource:.sign,inputBytes:source.logicalBytes);lane=true
                     try jobs.checkRunning(id)
                     try validateRecord()

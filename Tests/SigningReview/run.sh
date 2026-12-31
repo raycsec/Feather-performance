@@ -20,7 +20,7 @@ openssl pkey -pubin -in "$tmp/pub.pem" -outform DER -out "$tmp/pub.der"
 openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/Selected.pem" -passout pass: -out "$tmp/local.p12"
 openssl pkcs12 -export -inkey "$tmp/Other.key" -in "$tmp/Other.pem" -passout pass: -out "$tmp/other.p12"
 python3 Tests/SigningReview/fixtures.py "$tmp"
-for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern; do
+for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern minimum; do
     openssl cms -sign -binary -nodetach -in "$tmp/$f.plist" -signer "$tmp/Other.pem" -inkey "$tmp/Other.key" -outform DER -out "$tmp/$f.mobileprovision"
 done
 # Independent production toolchain output, not an installed or downloaded package.

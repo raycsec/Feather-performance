@@ -1,7 +1,7 @@
 import Foundation
 
 enum ReviewTargets {
-    enum Evidence { case xml([String:Any]), unsigned, notInspectable, invalid }
+    enum Evidence { case xml([String:Any]), unsigned, signedClaimsUnavailable, invalid }
     /// Read-only, bounded inspection. Do not derive app requests from a profile's grants.
     /// Deliberately declines fat binaries and DER-only claims; never treats absence as an empty entitlement set.
     static func originalSignature(_ url: URL) -> Evidence {
@@ -17,7 +17,7 @@ enum ReviewTargets {
             return big ? v[0]<<24 | v[1]<<16 | v[2]<<8 | v[3] : v[3]<<24 | v[2]<<16 | v[1]<<8 | v[0]
         }
         struct Slice {
-            let cpu:Int, nativeArm64:Bool, executableSegment:Bool
+            let cpu:Int, subtype:Int, nativeArm64:Bool, executableSegment:Bool
             let signature:(Int,Int)?
         }
         func u64(_ d:Data,_ i:Int,big:Bool)->UInt64 {
@@ -60,7 +60,7 @@ enum ReviewTargets {
                 cursor += span
             }
             guard cursor==bytes,executable || signature != nil else { return nil }
-            return Slice(cpu:cpu,nativeArm64:wide && !big && cpu==0x0100000c,executableSegment:executable,signature:signature)
+            return Slice(cpu:cpu,subtype:word(h,8,big:big),nativeArm64:wide && !big && cpu==0x0100000c,executableSegment:executable,signature:signature)
         }
         guard let first = read(0,8) else { return .invalid }
         let magic = word(first,0), bigMagic = word(first,0,big:true)
@@ -70,7 +70,7 @@ enum ReviewTargets {
             let big = [0xcafebabe,0xcafebabf].contains(bigMagic), width = (big ? bigMagic : magic)==0xcafebabe ? 20 : 32
             let n=word(first,4,big:big), end=8+n*width
             guard n>0,n<=64,end<=size,let entries=read(8,n*width) else { return .invalid }
-            var ranges=[Range<UInt64>]()
+            var ranges=[Range<UInt64>](), architectures=Set<UInt64>(), allUnsigned=true
             for j in 0..<n {
                 let i=j*width, alignment=word(entries,i+(width==20 ? 16 : 24),big:big)
                 let off=width==20 ? UInt64(word(entries,i+8,big:big)) : u64(entries,i+8,big:big)
@@ -79,16 +79,18 @@ enum ReviewTargets {
                       (off & ((UInt64(1)<<alignment)-1))==0,width==20 || word(entries,i+28,big:big)==0,
                       !ranges.contains(where:{$0.overlaps(off..<(off+len))}),
                       let slice=inspectSlice(base:Int(off),length:Int(len)),
-                      slice.cpu==word(entries,i,big:big) else { return .invalid }
+                      slice.cpu==word(entries,i,big:big), slice.subtype==word(entries,i+4,big:big),
+                      architectures.insert((UInt64(slice.cpu)<<32) | UInt64(slice.subtype)).inserted else { return .invalid }
+                allUnsigned = allUnsigned && slice.signature==nil && slice.executableSegment
                 ranges.append(off..<(off+len))
             }
-            return .notInspectable
+            return allUnsigned ? .unsigned : .signedClaimsUnavailable
         }
         guard let slice=inspectSlice(base:0,length:size) else { return .invalid }
         // The signed/arch-specific entitlement parser below is limited to native
         // arm64. Unsupported architectures are not relabelled unsigned or malformed.
-        guard slice.nativeArm64 else { return .notInspectable }
         guard let (at,len)=slice.signature else { return slice.executableSegment ? .unsigned : .invalid }
+        guard slice.nativeArm64 else { return .signedClaimsUnavailable }
         guard let head=read(at,12),word(head,0,big:true)==0xfade0cc0 else { return .invalid }
         let span=word(head,4,big:true), n=word(head,8,big:true)
         guard span >= 12, span <= len, n <= (span-12)/8, n <= 1024, let index = read(at+12,n*8) else { return .invalid }
@@ -101,7 +103,7 @@ enum ReviewTargets {
             guard b > 8, b <= span-off, b <= 1<<20, let d=read(at+off+8,b-8) else { return .invalid }
             payload = d
         }
-        guard let payload else { return .notInspectable }
+        guard let payload else { return .signedClaimsUnavailable }
         guard let claims = (try? PropertyListSerialization.propertyList(from:payload,format:nil)) as? [String:Any] else { return .invalid }; return .xml(claims)
     }
 

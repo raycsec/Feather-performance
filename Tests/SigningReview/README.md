@@ -17,3 +17,20 @@ The constrained-lane async regression holds two real consent continuations open,
 - 可编辑包名走**私有准备副本**，对子目标只按原包名及点分隔的子层级重映射，同词不同前缀的目标、已授权 App Group/Keychain 容器不会随着包名被无意改写。不会自动给新包 ID 创建授权或改写 profile。
 - `ProfileMatrix.swift` 经与 UI 相同的生产审核和确认控制器，检查 6 组同昵称的本地合成 CMS，含通用/范围通配、显式主 ID、其他范围、不相符的 App ID 前缀、非法模式；主和扩展分开比对，另测尾星非空、名字中含控制符、组 ID 原样不变，以及文件缺失、损坏和撤销确认。Darwin 使用 Xcode 编译/链接自有空白 iOS arm64 程序（禁用链接器 ad-hoc 签名），Linux 如有 LLVM 则做同项目标；从不执行、安装、对外发送或签这些夹具。Linux 通过不能证明 iPhone 上使用用户实际身份或锁屏运行的结论。
 - 官方参考：[TN3125：Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)、[Apple App ID 匹配规则](https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/AppID.html)、[何时使用通配 App ID](https://developer.apple.com/library/archive/qa/qa1713/_index.html)、[TN2415：Entitlements Troubleshooting](https://developer.apple.com/library/archive/technotes/tn2415/)。
+
+### 后续独立候选：不透明的旧授权不能默默重签
+
+**版本边界：** 以下是基于已冻结 P6 源码 `73483f7206c69fcae137006e74cdb74ae634d466` 的后续独立修复，不是该 SHA 设备包已经具备的能力。
+
+库内签名通过 `FR.signPackageFile → SigningHandler.prepareReview → PreparedSignatureReview.ready`；一次性外部目录签名通过 `ExternalRun.start → ReviewTargets.review → report.permitsConfirmation`。两者都经过同一份逐目标审查，原先都没有单独验证“看不懂的旧授权可以完整保留”。现有原生签名器的输入绑定及输出 profile/封印检查不证明这一点。此改动不触及无重签安装、密码/签名算法、原生签名器和原 profile。
+
+在同一个匹配的最小显式 profile、同一主目标、同一份合成 CMS/本地测试身份下，分别编译基线和候选的生产审核器，结果如下（非实机签名或安装）：
+
+| 原输入 | P6 冻结版可进入确认 | 此后续候选可进入确认 |
+|---|---:|---:|
+| 已有签名结构，包含无法解释的非身份 XML 权益 | 是 | 否 |
+| 已有签名结构，仅有 DER 权益槽，无可读 XML | 是 | 否 |
+| 两个均为有效可执行段、且均无签名命令的切片 | 是 | 是（明确标未签） |
+| 两个切片，只有第一个或只有最后一个含不可读的签名权益 | 是 | 否（两种次序均测） |
+
+界面将“无法验证是否保留旧授权”与“已确定 profile 不匹配”分开。前者提示在 Xcode 原工程中核验；它不能通过确认按钮、回调中的误选或前后台切换取得重签授权。有证据的其他信息性未知（如本地未检查即时撤销）不一概视为原权益缺失。对现有签名的、可确证的旧具体身份值，仍允许正常提交以另一匹配身份重签的请求；不会把未知或畸形的非身份请求作为可静默删除的选项。主动拒绝/关闭优先按取消处理，受控临时副本由原有流程回收。**未验证真实设备上的旧签名信任、所有 DER 语义或真机安装**；仅表示测到候选是否合格进入下一步。

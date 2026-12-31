@@ -35,6 +35,12 @@ let short=Data([1,2,3]), bad=t.appendingPathComponent("bad");try short.write(to:
 precondition(PublicSigningInputs.profilePayload(bad)==nil && PublicSigningInputs.profilePayload(t.appendingPathComponent("live.plist"))==nil)
 let cms=t.appendingPathComponent("live.mobileprovision"); try (Data(contentsOf:cms)+short).write(to:bad)
 precondition(PublicSigningInputs.profilePayload(bad)==nil)
+// Concrete old app/team replacements are not missing capabilities. Malformed
+// or structurally unknown old values cannot silently acquire that exemption.
+let moved=a.target(0,id:"org.fixture.app",evidence:.xml(["application-identifier":"OLDTEAM01.org.other.app","com.apple.developer.team-identifier":"OLDTEAM01"]))
+precondition(!moved.checks.contains { $0.preventsSigning })
+let malformedIdentity=a.target(0,id:"org.fixture.app",evidence:.xml(["application-identifier":7]))
+precondition(malformedIdentity.checks.contains { $0.requiresExternalEntitlementReview })
 let root=t.appendingPathComponent("Own.app")
 let report=try ReviewTargets.review(app:root,inputs:a,cancelled:{false})
 precondition(report.targets.count==2 && report.blocked)
