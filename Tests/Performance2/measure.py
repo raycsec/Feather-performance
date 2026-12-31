@@ -27,10 +27,16 @@ def main():
     if shutil.disk_usage(paths['work']).free<1600*1024**2:raise RuntimeError('1.6 GiB free required')
     for row in (HERE.parent/'ArchiveIO/minizip.sha256').read_text().splitlines():
         sha,name=row.split('  ',1);assert h.digest_file(dep/name)==sha
+    snapshots={k:{'commit':git(paths[k],'rev-parse','HEAD'),'working_tree_dirty':bool(git(paths[k],'status','--porcelain','--untracked-files=no'))} for k in ('baseline','candidate')}
+    if any(arm['working_tree_dirty'] for arm in snapshots.values()):raise RuntimeError('must benchmark clean revisions')
     with tempfile.TemporaryDirectory(dir=paths['work']) as d:
         wd=P(d);ipa=wd/'source.ipa';files,dirs=h.make_fixture(ipa,a.groups);digest=h.digest_file(ipa)
         runners={k:wd/k for k in ('baseline','candidate')}
-        for k,r in runners.items():build(paths[k],dep,r,a.workers)
+        for k,r in runners.items():
+            build(paths[k],dep,r,a.workers)
+            assert git(paths[k],'rev-parse','HEAD')==snapshots[k]['commit']
+            assert not git(paths[k],'status','--porcelain','--untracked-files=no')
+            snapshots[k]['binary_sha256']=h.digest_file(r)
         trials=[];info=files['Payload/Bench.app/Info.plist']['sha256']
         for pair in range(a.pairs):
             for k in (('baseline','candidate') if pair%2==0 else ('candidate','baseline')):
@@ -42,7 +48,7 @@ def main():
             series=[r['metrics'] for r in trials if r['arm']==k]
             s[k]={'median':{n:statistics.median(r[n] for r in series) for n in series[0]},'p95_nearest_rank_verified_wall_s':sorted(r['verified_pipeline_wall_s'] for r in series)[math.ceil(.95*len(series))-1]}
             times[k]=s[k]['median']['verified_pipeline_wall_s']
-        result={'schema':1,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'host':platform.platform(),'online_cpu':os.cpu_count(),'minizip':'2.1.2 source SHA verified','arms':{k:{'commit':git(paths[k],'rev-parse','HEAD'),'working_tree_dirty':bool(git(paths[k],'status','--porcelain','--untracked-files=no')),'binary_sha256':h.digest_file(runners[k])} for k in runners},'groups':a.groups,'pairs':a.pairs,'workers_limit':a.workers,'logical_bytes':sum(v['size'] for v in files.values()),'source_zip_bytes':ipa.stat().st_size,'source_sha256':digest,'driver_sha256':h.digest_file(HERE/'driver.c'),'same_harness_sha256':h.digest_file(HARNESS),'metrics':s,'verified_throughput_ratio':times['baseline']/times['candidate'],'verified_time_reduction':1-times['candidate']/times['baseline'],'trials':trials}
+        result={'schema':1,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'host':platform.platform(),'online_cpu':os.cpu_count(),'minizip':'2.1.2 source SHA verified','arms':snapshots,'groups':a.groups,'pairs':a.pairs,'workers_limit':a.workers,'logical_bytes':sum(v['size'] for v in files.values()),'source_zip_bytes':ipa.stat().st_size,'source_sha256':digest,'driver_sha256':h.digest_file(HERE/'driver.c'),'same_harness_sha256':h.digest_file(HARNESS),'metrics':s,'verified_throughput_ratio':times['baseline']/times['candidate'],'verified_time_reduction':1-times['candidate']/times['baseline'],'trials':trials}
         paths['out'].write_text(json.dumps(result,indent=1)+'\n')
         print(json.dumps({k:result[k] for k in ('pairs','logical_bytes','verified_throughput_ratio','verified_time_reduction')},sort_keys=True))
 if __name__=='__main__':main()
