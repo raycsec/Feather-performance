@@ -1,0 +1,23 @@
+{
+  "productionSource": "2bf2f4bd2140d62838a59e975a775d7616341bfe",
+  "date": "2026-12-31T11:23:36.351384+00:00",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "swift": "Swift version 6.0.3 (swift-6.0.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "separateSuites": [
+    "Pinned dependency prepare + staging/tamper refusal",
+    "Native SignFolder and resource seal with eight synthetic packaging cases",
+    "Typed C++→Swift failure and thread-local console/privacy controls",
+    "Six same-named synthetic developer profiles, actual consent + synthetic P12 loading + LLVM-built unsigned arm64",
+    "15 non-English locales, 5,880 checked translations, 11 localization regressions"
+  ],
+  "logSha256": {
+    "p6-exact-diagnostics.log": "2b151ce83d782e96fd6b95e418809b0512b342587feb6d7f71d616ad542d62d9",
+    "p6-exact-locales.log": "540ebc373cde78874fda9068ba96c3ec5354621f500ea5da95031fbc2e099350",
+    "p6-exact-packaging.log": "de143cb4f5775e4180c107a0c566f16327568bd7de5a9308e86066460affa3e9",
+    "p6-exact-prepare.log": "41dd8d71bdf7985347eec86c7db066738212120b5e62f420b05f4a6853b24bfd",
+    "p6-exact-profile.log": "d87252d860252a35a339d7cb1ad4e17fc236306b982bc6abbf6279f82198fd12"
+  },
+  "productIdentityCredentialsUsed": false,
+  "signedInstallOrAppleTrustVerified": false,
+  "notes": "Self-owned inert inputs only; stored log hashes, not active paths, fake passwords, or contents of profiles."
+}
