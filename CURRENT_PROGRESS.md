@@ -2,6 +2,9 @@
 
 ## P6：签名兼容性与 P5 活动编译修复（正式候选）
 
+P6 首次 [iPhoneOS 编译和专项夹具状态](Docs/build-evidence/14028da-apple-fixture-link.json)：正式 Release 与第一组原生门通过；一份独立测试用的未签名 arm64 空壳没链接 Apple 系统库，所以没有发布 IPA。下一候选只调整测试的标准 iPhoneOS SDK 链接、加强独立核对并分别报告签名套件；不改 App 或放宽安装/签名检查。
+
+
 P4 是已验证的设备包。P5 的[真实 Apple 编译](Docs/build-evidence/4b62399-apple-compile-failure.json)因为 iOS 16.1 路径使用 iOS 16.2 的状态值而失败，并未出包；修复后保留不同版本的真实系统判定，本机进度测试通过，等待下一次 iPhoneOS 编译。P6 的[签名/错误验收矩阵](Docs/REQUIREMENTS-P6.zh-CN.md)区分可审的未签名输入、真正合格的单目标配置封装，以及需要 Xcode 逐目标签名的情形；未用真实身份证明用户的签名或安装。
 
 
