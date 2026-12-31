@@ -220,6 +220,9 @@ jobs:
           export FEATHER_EXTRACTOR_OUT="$RUNNER_TEMP/feather-archive-io"
           bash Tests/ArchiveIO/run.sh
           bash Tests/ArchiveIdentity/run.sh
+          if [[ "${{ contains(github.event.head_commit.message, '[imu424-test]') }}" == "true" ]]; then
+            export FEATHER_IMU424_REPORT="$RUNNER_TEMP/P9-IMU424-native.json"
+          fi
           bash Tests/ArchiveDirect/run.sh
           bash Tests/ExternalAppTree/run.sh
           python3 -B Tests/ExternalAppWords/test_catalog.py
@@ -230,6 +233,14 @@ jobs:
           bash Tests/SnapshotIPA/run.sh
           bash Tests/ExternalAppPicker/test_macos.sh
           python3 Tests/Integration/mac_ipa.py "$FEATHER_EXTRACTOR_OUT" fixtures
+      - name: Preserve the complete two-archive IMU 424 native restore witness
+        if: ${{ success() && contains(github.event.head_commit.message, '[imu424-test]') }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P9-IMU424-native
+          path: ${{ runner.temp }}/P9-IMU424-native.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Verify independent ad-hoc test copy AND genuine unsigned device archive
         shell: bash
         run: |
