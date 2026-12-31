@@ -71,28 +71,33 @@ extension Storage {
 		)
 	}
 
-	func addSources(
-		repos: [URL: ASRepository],
-		completion: @escaping (Error?) -> Void
-	) {
-		let generator = UIImpactFeedbackGenerator(style: .light)
-		
-		for (url, repo) in repos {
-			addSource(
-				url,
-				repository: repo,
-				deferSave: true,
-				completion: { error in
-					if let error {
-						completion(error)
-					}
-				}
-			)
-		}
-		
-		saveContext()
-		generator.impactOccurred()
-		completion(nil)
+	/// Isolated transaction: never save or roll back pending edits in the UI context.
+	/// Iterate in user order and deduplicate both stable identity and source URL.
+	@MainActor
+	func commitImportedSources(_ rows: [(url: URL, value: ASRepository)]) throws {
+		let transaction = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+		transaction.persistentStoreCoordinator = container.persistentStoreCoordinator
+		transaction.undoManager = nil
+		var seen = Set<String>()
+		do {
+			for (url, repo) in rows {
+				try Task.checkCancellation()
+				let id = repo.id ?? url.absoluteString
+				guard seen.insert(id).inserted else { continue }
+				let query: NSFetchRequest<AltSource> = AltSource.fetchRequest()
+				query.predicate = NSPredicate(format: "identifier == %@ OR sourceURL == %@", id, url as NSURL)
+				query.fetchLimit = 1
+				guard try transaction.count(for: query) == 0 else { continue }
+				let source = AltSource(context: transaction)
+				source.name = repo.name
+				source.date = Date()
+				source.identifier = id
+				source.sourceURL = url
+				source.iconURL = repo.currentIconURL
+			}
+			try Task.checkCancellation()
+			if transaction.hasChanges { try transaction.save(); UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+		} catch { transaction.rollback(); throw error }
 	}
 
 	func deleteSource(for source: AltSource) {

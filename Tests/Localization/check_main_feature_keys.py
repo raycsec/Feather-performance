@@ -6,7 +6,7 @@ from check_feature_catalogs import ROOT,LANGS,formats,unique_pairs
 IDENTICAL={'Page':{'fr'},'Bytes':{'de','es'},'Mode':{'id'}}
 def check(root:Path=ROOT):
     keys=json.loads((root/'Tests/Localization/main-feature-keys.json').read_text())
-    assert len(keys)==len(set(keys))==200
+    assert len(keys)==len(set(keys))==204
     d=json.loads((root/'Feather/Resources/Localizable.xcstrings').read_text(),object_pairs_hook=unique_pairs)
     assert d['sourceLanguage']=='en'
     for key in keys:

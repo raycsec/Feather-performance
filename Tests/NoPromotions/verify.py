@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 r=Path(__file__).resolve().parents[2];views=r/'Feather/Views'
 swift='\n'.join(p.read_text() for p in views.rglob('*.swift'))
-for token in ('SettingsDonationCellView','sponsors.claration.dev','github.com/sponsors/','Visit Patreon','repository.patreonURL'):
+for token in ('SettingsDonationCellView','sponsors.claration.dev','github.com/sponsors/','Visit Patreon','repository.patreonURL','recommendedSources','_fetchRecommendedRepositories','want your source to be featured'):
     assert token not in swift,token
 catalog=json.loads((r/'Feather/Resources/Localizable.xcstrings').read_text())['strings'];assert not {'Visit Patreon','Remove this Alert','Donate'}&catalog.keys()
 about=(views/'Settings/About/AboutView.swift').read_text()
@@ -16,3 +16,8 @@ for p in resolved:
         assert sdk not in raw,sdk
 assert (r/'LICENSE').is_file()
 print('PASS: in-app promotion surfaces removed; contributor attribution and source metadata supported; no listed ad SDK in resolved packages')
+
+add=(views/'Sources/SourcesAddView.swift').read_text()
+assert 'SourceBatch.load(urls)' in add and 'FR.handleSource(_sourceURL)' in add
+assert 'importSources(UIPasteboard.general.string)' in add and 'getSources()' in add
+assert '.task {' not in add, 'source dialog must not launch unsolicited source requests'

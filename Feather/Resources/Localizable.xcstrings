@@ -25879,83 +25879,6 @@
         }
       }
     },
-    "Featured" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مميز"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorgestellt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Featured"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consigliato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "おすすめ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "추천"
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rekomenduojami"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Polecane"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Рекомендуемые"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öne Çıkan"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tính năng nổi bật"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "特性"
-          }
-        }
-      }
-    },
     "Features" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41765,6 +41688,386 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosyalar’da yalnızca yeniden oluşturulabilir önizlemeler paylaşılır. Uygun, herkese açık ve anonim erişilen kaynak simgeleri temiz küçük resimler olarak saklanır. Diğer ağ görüntüleri özel kalır. Kimlik bilgileri, paketler ve geçmiş buradan asla temizlenmez."
+          }
+        }
+      }
+    },
+    "No valid source URLs were found. Copy the list again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到有效的来源网址。请重新复制列表。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُعثر على عناوين URL صالحة للمصادر. انسخ القائمة مجددًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebyly nalezeny platné adresy URL zdrojů. Zkopírujte seznam znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine gültigen Quell-URLs gefunden. Kopiere die Liste erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron URL de origen válidas. Vuelve a copiar la lista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune URL de source valide n’a été trouvée. Copiez de nouveau la liste."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada URL sumber yang valid. Salin kembali daftarnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun URL di fonte valido. Copia nuovamente l’elenco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効なソースURLが見つかりませんでした。リストをもう一度コピーしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유효한 소스 URL을 찾지 못했습니다. 목록을 다시 복사하세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nerasta tinkamų šaltinių URL adresų. Nukopijuokite sąrašą iš naujo."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono prawidłowych adresów URL źródeł. Skopiuj listę ponownie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдены допустимые URL источников. Скопируйте список заново."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçerli kaynak URL’si bulunamadı. Listeyi yeniden kopyalayın."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy URL nguồn hợp lệ. Hãy sao chép lại danh sách."
+          }
+        }
+      }
+    },
+    "No readable source metadata was returned. Check the URLs and network connection." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未获取到可读的来源信息。请检查网址和网络连接。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تصل بيانات وصفية قابلة للقراءة للمصادر. تحقق من العناوين واتصال الشبكة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebyla vrácena čitelná metadata zdrojů. Zkontrolujte adresy a síťové připojení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine lesbaren Quellmetadaten erhalten. Prüfe die URLs und die Netzwerkverbindung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se recibieron metadatos de origen legibles. Comprueba las URL y la conexión de red."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune métadonnée de source lisible n’a été reçue. Vérifiez les URL et la connexion réseau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada metadata sumber yang dapat dibaca. Periksa URL dan koneksi jaringan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun metadato di fonte leggibile ricevuto. Controlla gli URL e la connessione di rete."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取れるソース情報が返されませんでした。URLとネットワーク接続を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽을 수 있는 소스 메타데이터를 받지 못했습니다. URL과 네트워크 연결을 확인하세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negauta įskaitomų šaltinių metaduomenų. Patikrinkite adresus ir tinklo ryšį."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie otrzymano czytelnych metadanych źródeł. Sprawdź adresy i połączenie sieciowe."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получены доступные для чтения метаданные источников. Проверьте адреса и сетевое подключение."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okunabilir kaynak üst verisi alınamadı. URL’leri ve ağ bağlantısını denetleyin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nhận được siêu dữ liệu nguồn có thể đọc. Hãy kiểm tra URL và kết nối mạng."
+          }
+        }
+      }
+    },
+    "Some sources could not be read. Successfully imported sources were kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分来源无法读取，已成功导入的来源已保留。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذرت قراءة بعض المصادر. تم الاحتفاظ بالمصادر التي استُوردت بنجاح."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Některé zdroje nelze přečíst. Úspěšně importované zdroje byly zachovány."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Quellen konnten nicht gelesen werden. Erfolgreich importierte Quellen wurden behalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron leer algunos orígenes. Se han conservado los importados correctamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certaines sources sont illisibles. Les sources importées avec succès ont été conservées."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beberapa sumber tidak dapat dibaca. Sumber yang berhasil diimpor tetap disimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcune fonti non erano leggibili. Le fonti importate correttamente sono state conservate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のソースを読み取れませんでした。読み込みに成功したソースは保持されています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 소스를 읽을 수 없습니다. 가져오기에 성공한 소스는 유지됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kai kurių šaltinių nepavyko perskaityti. Sėkmingai importuoti šaltiniai išsaugoti."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się odczytać niektórych źródeł. Pomyślnie zaimportowane źródła zostały zachowane."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоторые источники не удалось прочитать. Успешно импортированные источники сохранены."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazı kaynaklar okunamadı. Başarıyla içe aktarılan kaynaklar korundu."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được một số nguồn. Các nguồn nhập thành công vẫn được giữ lại."
+          }
+        }
+      }
+    },
+    "The sources could not be saved. Check available storage and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未能保存来源。请检查可用空间后重试。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر حفظ المصادر. تحقق من مساحة التخزين المتاحة وحاول مجددًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdroje nelze uložit. Zkontrolujte volné místo a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellen konnten nicht gesichert werden. Prüfe den verfügbaren Speicher und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar los orígenes. Comprueba el espacio disponible e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’enregistrer les sources. Vérifiez l’espace disponible et réessayez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sumber tidak dapat disimpan. Periksa ruang yang tersedia lalu coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile salvare le fonti. Controlla lo spazio disponibile e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソースを保存できませんでした。空き容量を確認して、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소스를 저장할 수 없습니다. 여유 공간을 확인하고 다시 시도하세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šaltinių išsaugoti nepavyko. Patikrinkite laisvą vietą ir bandykite dar kartą."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się zapisać źródeł. Sprawdź wolne miejsce i spróbuj ponownie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить источники. Проверьте свободное место и повторите попытку."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynaklar kaydedilemedi. Kullanılabilir alanı denetleyip yeniden deneyin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể lưu các nguồn. Hãy kiểm tra dung lượng trống rồi thử lại."
           }
         }
       }

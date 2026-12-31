@@ -36,6 +36,7 @@ jobs:
         run: |
           swiftc --version
           bash Tests/Operations/run.sh
+          bash Tests/SourceBatch/run.sh
           bash Tests/ByteReporting/run.sh
           bash Tests/LibraryMarkers/run.sh
           bash Tests/SigningRoute/run.sh
