@@ -3,14 +3,14 @@ import Foundation
 import Security
 #endif
 
-enum CredentialError: Error { case unavailable, conflict, invalid }
+enum CredentialError: Error { case unavailable, conflict, invalid, missing, keychain(Int32) }
 
 /// Retire legacy state only after rereading and comparing the destination. Never overwrite on conflict.
 enum SecretMigration {
 	static func resolve(legacy: String?, read: () throws -> Data?, insert: (Data) throws -> Void, retire: () throws -> Void) throws -> String {
 		let saved = try read()
 		guard let legacy else {
-			guard let saved else { return "" }
+			guard let saved else { throw CredentialError.missing }
 			guard let result = String(data: saved, encoding: .utf8) else { throw CredentialError.invalid }
 			return result
 		}
@@ -36,20 +36,21 @@ enum CertificateSecret {
 		var result: CFTypeRef?
 		let code = SecItemCopyMatching(q as CFDictionary, &result)
 		if code == errSecItemNotFound { return nil }
-		guard code == errSecSuccess, let bytes = result as? Data else { throw CredentialError.unavailable }
+		guard code == errSecSuccess else { throw CredentialError.keychain(code) }
+		guard let bytes = result as? Data else { throw CredentialError.invalid }
 		return bytes
 	}
 	static func insert(_ bytes: Data, for id: String) throws {
 		var q = try query(id); q[kSecValueData as String] = bytes
 		q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
 		let code = SecItemAdd(q as CFDictionary,nil)
-		guard code == errSecSuccess || code == errSecDuplicateItem else { throw CredentialError.unavailable }
+		guard code == errSecSuccess || code == errSecDuplicateItem else { throw CredentialError.keychain(code) }
 		guard try read(id) == bytes else { throw CredentialError.conflict }
 	}
 	static func remove(_ id: String) throws {
 		let q = try query(id)
 		let code = SecItemDelete(q as CFDictionary)
-		guard code == errSecSuccess || code == errSecItemNotFound else { throw CredentialError.unavailable }
+		guard code == errSecSuccess || code == errSecItemNotFound else { throw CredentialError.keychain(code) }
 	}
 }
 #endif

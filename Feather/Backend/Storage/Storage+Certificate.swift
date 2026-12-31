@@ -6,6 +6,7 @@
 //
 
 import CoreData
+import Security
 import UIKit
 import NimbleExtensions
 import Zsign
@@ -82,6 +83,21 @@ extension Storage {
 			return try body()
 		}
 	}
+
+    /// Do not infer a locked phone from a failed PKCS#12 parser or any generic Keychain error.
+    @MainActor func reviewCredential(_ cert:CertificatePair) -> ReviewCredential {
+        guard UIApplication.shared.isProtectedDataAvailable else { return .unavailable(.protectedDataUnavailable) }
+        do { return .available(try certificatePassword(cert)) }
+        catch CredentialError.missing { return .unavailable(.secretMissing) }
+        catch CredentialError.conflict { return .unavailable(.legacyConflict) }
+        catch let CredentialError.keychain(code) {
+            if code == errSecInteractionNotAllowed { return .unavailable(.keychainInteraction(code)) }
+            if code == errSecAuthFailed || code == errSecMissingEntitlement || code == errSecUserCanceled {
+                return .unavailable(.keychainDenied(code))
+            }
+            return .unavailable(.keychainUnavailable(code))
+        } catch { return .unavailable(.savedCredentialUnreadable) }
+    }
 
     @MainActor func checkSigningCertificate(_ cert: CertificatePair, id: String) throws {
         guard LibraryAccess.shared.ready else { throw JobIssue(reason: .signingReviewChanged) }

@@ -4,6 +4,13 @@
 // All returned buffers contain only public information; release with pm_free.
 // No network, keychain insertion, signing or certificate trust evaluation.
 typedef struct { char *subject, *issuer, *serial, *sha256, *notBefore, *notAfter; } PMCertificate;
+enum {
+    PM_ID_OK=1, PM_ID_INVALID=-1, PM_ID_PASSWORD_OR_INTEGRITY=-2,
+    PM_ID_UNSUPPORTED=-3, PM_ID_INCOMPLETE=-4, PM_ID_METADATA=-5
+};
+// Exactly one caller-supplied credential; never changes providers, retries passwords or evaluates trust.
+int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out);
+int pm_certificate_digest(const uint8_t *p, size_t n, uint8_t out[32]);
 int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out);
 int pm_certificate(const uint8_t *p, size_t n, PMCertificate *out);
 int pm_profile_content(const uint8_t *p, size_t n, uint8_t **bytes, size_t *len);

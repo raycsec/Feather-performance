@@ -1,0 +1,36 @@
+import Foundation
+
+/// Local inspection only. Never serialize passwords, identity paths, or OS diagnostic strings.
+enum ReviewCredential: Sendable {
+    case available(String)
+    case unavailable(SigningIdentityProblem)
+}
+
+enum SigningIdentityProblem: Error, Equatable, Sendable {
+    case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
+    case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
+    case fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, incompleteIdentity, unreadableLeaf
+
+    var explanation: String {
+        switch self {
+        case .protectedDataUnavailable: return "Protected data is unavailable. Unlock this device, then check again."
+        case .secretMissing: return "The saved password was not found. Add the original identity as a new entry without deleting the old one."
+        case .keychainInteraction: return "Keychain interaction is unavailable. Return to the foreground and check again."
+        case .keychainDenied: return "Keychain access was denied. Check the app’s signing identity and access permissions."
+        case .savedCredentialUnreadable, .keychainUnavailable: return "The saved credential could not be read. Check the selected entry again."
+        case .legacyConflict: return "The saved and legacy credentials disagree. Neither was replaced."
+        case .fileUnavailable: return "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again."
+        case .invalidContainer: return "The PKCS#12 container is invalid or incomplete. Select an intact identity file."
+        case .passwordOrIntegrity: return "The saved password did not open this PKCS#12 file, or its contents are damaged."
+        case .unsupportedContainer: return "This PKCS#12 format is unsupported. Export the identity again using current settings."
+        case .incompleteIdentity: return "The PKCS#12 file has no matching certificate and private key."
+        case .unreadableLeaf: return "The selected leaf certificate metadata could not be read."
+        }
+    }
+    var safeDetail: String? {
+        switch self {
+        case let .keychainInteraction(s), let .keychainDenied(s), let .keychainUnavailable(s): return "OSStatus \(s)"
+        default: return nil
+        }
+    }
+}

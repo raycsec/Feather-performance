@@ -45,6 +45,7 @@ struct ReviewInputs {
     let identity: PublicLeaf?
     let allowed: [String]?
     var envelopeSHA256: Data? = nil
+    var identityProblem: SigningIdentityProblem? = nil
     var grants: [String:Any]? { profile?["Entitlements"] as? [String:Any] }
 
     func summary(now: Date = Date()) -> SignatureReview {
@@ -63,19 +64,19 @@ struct ReviewInputs {
         if let identity {
             checks.append(.init("Certificate dates", (now < identity.start || now >= identity.end) ? .blocked : .matches,
                                 (now < identity.start || now >= identity.end) ? "Choose a currently valid signing certificate." : "Dates are current; trust is not established."))
-        } else { checks.append(.init("Certificate dates", .unknown,"Unlock the device and check the selected identity.")) }
+        } else { let problem=identityProblem ?? .unreadableLeaf; checks.append(.init("Certificate dates", .unknown,problem.explanation,problem.safeDetail,requiredEvidence:true)) }
         if profile == nil {
-            checks.append(.init("CMS profile container",.unknown,"Select an intact provisioning profile from your developer account."))
+            checks.append(.init("CMS profile container",.unknown,"Select an intact provisioning profile from your developer account.",requiredEvidence:true))
         }
-        if grants == nil { checks.append(.init("Profile entitlements",.unknown,"Cannot read the entitlement dictionary. Select a current profile for this target.")) }
+        if grants == nil { checks.append(.init("Profile entitlements",.unknown,"Cannot read the entitlement dictionary. Select a current profile for this target.",requiredEvidence:true)) }
         if let end, end <= now || (start.map { $0 > now } ?? false) {
             checks.append(.init("Profile dates",.blocked,"Download a current profile from your developer account."))
-        } else { checks.append(.init("Profile dates", start != nil && end != nil ? .matches : .unknown,"Dates are not a trust decision.")) }
+        } else { checks.append(.init("Profile dates", start != nil && end != nil ? .matches : .unknown,"Dates are not a trust decision.",requiredEvidence:true)) }
         if let identity, let allowed {
             let ok = allowed.contains(identity.sha256)
             checks.append(.init("Authorized certificate",ok ? .matches : .blocked,
                                 ok ? "The selected leaf is listed in the profile." : "Select a profile that lists this certificate."))
-        } else { checks.append(.init("Authorized certificate",.unknown,"Certificate membership could not be determined.")) }
+        } else { checks.append(.init("Authorized certificate",.unknown,allowed==nil ? "The profile’s certificate list is missing or unreadable. Select an intact profile." : "Certificate membership could not be determined.",requiredEvidence:true)) }
         checks.append(.init("Trust and revocation",.unknown,"Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation."))
         let list = (grants ?? [:]).keys.sorted().map { key in ReviewCheck(key,.unknown,ReviewClaims.explanation(key),ReviewClaims.display(grants?[key], key:key)) }
         return SignatureReview(leaf:identity,profileName:profile?["Name"] as? String,teamName:profile?["TeamName"] as? String,kind:kind,team:(profile?["TeamIdentifier"] as? [String])?.joined(separator:", "),

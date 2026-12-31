@@ -69,21 +69,33 @@ enum PublicSigningInputs {
         defer { pm_free(bytes) }
         guard ok == 1, let bytes else { return nil }; return Data(bytes: bytes, count: n)
     }
-    private static func extract(_ data: Data, password: String?) -> PublicLeaf? {
+    private static func extractIdentity(_ data:Data,password:String) -> Result<PublicLeaf,SigningIdentityProblem> {
+        // C strings cannot represent an embedded NUL. Never test an unintended truncated password.
+        guard !password.utf8.contains(0) else { return .failure(.savedCredentialUnreadable) }
         var c = PMCertificate(); defer { pm_clear_certificate(&c) }
-        let ok = data.withUnsafeBytes { raw in
-            let p = raw.bindMemory(to: UInt8.self).baseAddress
-            if let password { return password.withCString { pm_identity(p,raw.count,$0,&c) } }
-            return pm_certificate(p,raw.count,&c)
+        let code = data.withUnsafeBytes { raw in
+            password.withCString { pm_inspect_identity(raw.bindMemory(to:UInt8.self).baseAddress,raw.count,$0,&c) }
         }
-        guard ok == 1, let subject = c.subject, let issuer = c.issuer, let serial = c.serial, let digest = c.sha256,
-              let start = c.notBefore, let end = c.notAfter else { return nil }
+        guard code==PM_ID_OK else {
+            switch Int(code) {
+            case PM_ID_PASSWORD_OR_INTEGRITY:return .failure(.passwordOrIntegrity)
+            case PM_ID_UNSUPPORTED:return .failure(.unsupportedContainer)
+            case PM_ID_INCOMPLETE:return .failure(.incompleteIdentity)
+            case PM_ID_METADATA:return .failure(.unreadableLeaf)
+            default:return .failure(.invalidContainer)
+            }
+        }
+        guard let subject=c.subject, let issuer=c.issuer,let serial=c.serial,let digest=c.sha256,
+              let start=c.notBefore,let end=c.notAfter else {return .failure(.unreadableLeaf)}
         let iso = ISO8601DateFormatter()
-        guard let since = iso.date(from: String(cString: start)), let until = iso.date(from: String(cString: end)) else { return nil }
-        return PublicLeaf(subject: String(cString: subject), issuer: String(cString: issuer), serial: String(cString: serial),
-                          sha256: String(cString: digest), start: since, end: until)
+        guard let since = iso.date(from: String(cString: start)), let until = iso.date(from: String(cString: end)) else { return .failure(.unreadableLeaf) }
+        return .success(PublicLeaf(subject: String(cString: subject), issuer: String(cString: issuer), serial: String(cString: serial),
+                          sha256: String(cString: digest), start: since, end: until))
     }
     static func inspect(_ profile: URL?, key: URL?, password: String?) -> ReviewInputs {
+        inspect(profile,key:key,credential:password.map(ReviewCredential.available) ?? .unavailable(.secretMissing))
+    }
+    static func inspect(_ profile:URL?, key:URL?, credential:ReviewCredential) -> ReviewInputs {
         let envelope = profile.flatMap { boundedFile($0,max:16<<20) }
         let profileData = envelope.flatMap { profilePayload($0) }
         let digest = envelope.flatMap { data -> Data? in
@@ -92,13 +104,29 @@ enum PublicSigningInputs {
             return ok == 1 ? Data(bytes) : nil
         }
         let dict = profileData.flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String:Any] }
-        let cert = key.flatMap { boundedFile($0, max: 16<<20) }.flatMap { bytes in password.flatMap { extract(bytes,password:$0) } }
+        var cert:PublicLeaf?,problem:SigningIdentityProblem?
+        switch credential {
+        case let .unavailable(reason):problem=reason
+        case let .available(password):
+            if let url=key, let bytes=boundedFile(url,max:16<<20) {
+                switch extractIdentity(bytes,password:password) {
+                case let .success(leaf):cert=leaf
+                case let .failure(reason):problem=reason
+                }
+            } else { problem = .fileUnavailable }
+        }
         let allowed = dict?["DeveloperCertificates"] as? [Data]
         let digests: [String]?
         if let allowed, !allowed.isEmpty, allowed.count <= 128 {
-            let hashes = allowed.compactMap { extract($0,password:nil)?.sha256 }
+            // Only complete DER certificates participate. Display formatting or a
+            // non-leaf chain subject has no bearing on the selected leaf's digest.
+            let hashes:[String] = allowed.compactMap { der in
+                var out=[UInt8](repeating:0,count:32)
+                let ok=der.withUnsafeBytes { pm_certificate_digest($0.bindMemory(to:UInt8.self).baseAddress,$0.count,&out) }
+                return ok==1 ? out.map { String(format:"%02X",$0) }.joined() : nil
+            }
             digests = hashes.count == allowed.count ? hashes : nil
         } else { digests = nil }
-        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest)
+        return ReviewInputs(profile: dict, identity: cert, allowed: digests, envelopeSHA256:digest,identityProblem:problem)
     }
 }

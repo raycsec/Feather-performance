@@ -19,8 +19,15 @@ openssl x509 -in "$tmp/Selected.pem" -pubkey -noout > "$tmp/pub.pem"
 openssl pkey -pubin -in "$tmp/pub.pem" -outform DER -out "$tmp/pub.der"
 openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/Selected.pem" -passout pass: -out "$tmp/local.p12"
 openssl pkcs12 -export -inkey "$tmp/Other.key" -in "$tmp/Other.pem" -passout pass: -out "$tmp/other.p12"
+# Password-protected, chain-bearing, certificate-only, empty-password and
+# wrong-input controls. These keys exist only in this private temporary tree.
+openssl req -new -key "$tmp/Selected.key" -subj "/CN=Fixture Leaf" -out "$tmp/chain.csr"
+openssl x509 -req -in "$tmp/chain.csr" -CA "$tmp/Other.pem" -CAkey "$tmp/Other.key" -set_serial 4242 -days 2 -sha256 -out "$tmp/chain.pem" 2>/dev/null
+openssl x509 -in "$tmp/chain.pem" -outform DER -out "$tmp/chain.der"
+openssl pkcs12 -export -inkey "$tmp/Selected.key" -in "$tmp/chain.pem" -certfile "$tmp/Other.pem" -passout pass:fixture-known-value -out "$tmp/chain.p12"
+openssl pkcs12 -export -nokeys -in "$tmp/chain.pem" -passout pass:fixture-known-value -out "$tmp/leaf-only.p12"
 python3 Tests/SigningReview/fixtures.py "$tmp"
-for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern minimum; do
+for f in live expired mismatch all scoped main-only scoped-other bad-prefix bad-pattern minimum chain-match chain-ca-only chain-bad-list; do
     openssl cms -sign -binary -nodetach -in "$tmp/$f.plist" -signer "$tmp/Other.pem" -inkey "$tmp/Other.key" -outform DER -out "$tmp/$f.mobileprovision"
 done
 # Independent production toolchain output, not an installed or downloaded package.
@@ -46,7 +53,7 @@ dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead
 "${CXX:-c++}" -std=c++17 -O1 -ffunction-sections -fdata-sections -I"$native" -I"$native/common" "${flags[@]}" \
     Tests/SigningReview/loaded_asset.cpp "$native/openssl.cpp" "$native"/common/{json,base64,fs,log,util}.cpp "${dead[@]}" "${link[@]}" -o "$tmp/asset"
 "$tmp/asset" "$tmp"
-swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,FreshFileFixtures,ProfileMatrix,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
+swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,FreshFileFixtures,ProfileMatrix,IdentityProblems,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
 "$tmp/test" "$tmp"
 # P7: live Apple reference inputs are mandatory on Darwin, never replaced by portable stand-ins.
 # An optional local Linux run exercises the same consumer with explicitly labelled existing controls.

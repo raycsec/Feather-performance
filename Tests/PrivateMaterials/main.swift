@@ -57,6 +57,13 @@ try PrivateMaterialMigration(documents:docs,support:support).prepare()
 try check(try eq(path(docs,"server.pem"),"new-input"),"do not delete changed original on recovery")
 try check(try eq(path(store.root,"LegacyUntrusted/server.pem"),"untrusted"),"do not overwrite known copy")
 
+// No authorized empty password may be inferred from a missing item.
+do {
+    _=try SecretMigration.resolve(legacy:nil,read:{nil},insert:{_ in throw Failure.unexpected},retire:{throw Failure.unexpected})
+    throw Failure.unexpected
+} catch CredentialError.missing {}
+let explicitEmpty=try SecretMigration.resolve(legacy:nil,read:{Data()},insert:{_ in throw Failure.unexpected},retire:{throw Failure.unexpected})
+try check(explicitEmpty.isEmpty,"explicitly stored empty password was available")
 var row: String? = "synthetic", item:Data?
 func resolve(_ locked:Bool,_ failSave:Bool) throws -> String {
 	try SecretMigration.resolve(legacy:row,read:{ if locked { throw Failure.injected }; return item },

@@ -224,10 +224,18 @@ enum ExternalRun {
                 try jobs.checkRunning(id)
                 try await Task.detached(priority:.utility) {try package.create()}.value
                 if let certificate {
-                    guard let selectedID=certificate.uuid,
-                          let profile=Storage.shared.getFile(.provision,from:certificate),
-                          let key=Storage.shared.getFile(.certificate,from:certificate)
-                    else {throw SigningFileHandlerError.standardSigningRequired}
+                    guard let selectedID=certificate.uuid else { throw SigningFileHandlerError.standardSigningRequired }
+                    let selectedProfile=Storage.shared.getFile(.provision,from:certificate),selectedKey=Storage.shared.getFile(.certificate,from:certificate)
+                    guard let profile=selectedProfile,let key=selectedKey else {
+                        jobs.release(id);lane=false
+                        let credential=Storage.shared.reviewCredential(certificate)
+                        let inputs=await Task.detached(priority:.utility) {
+                            PublicSigningInputs.inspect(selectedProfile,key:selectedKey,credential:credential)
+                        }.value
+                        let report=inputs.preliminary(savedFlag:certificate.revoked,storedExpired:certificate.expiration.map{$0<=Date()} ?? false)
+                        _ = await review(report,{signal.isCancelled})
+                        throw SigningFileHandlerError.standardSigningRequired
+                    }
                     let validateRecord: @MainActor () throws -> Void = {
                         guard certificate.uuid==selectedID,!certificate.isDeleted,
                               certificate.managedObjectContext===Storage.shared.context,!certificate.revoked,
@@ -239,8 +247,8 @@ enum ExternalRun {
                         try Storage.shared.checkSigningCertificate(certificate, id: selectedID)
                     }
                     try validateRecord()
-                    let password=try Storage.shared.certificatePassword(certificate)
-                    let inputs=await Task.detached(priority:.utility) {PublicSigningInputs.inspect(profile,key:key,password:password)}.value
+                    let credential=Storage.shared.reviewCredential(certificate)
+                    let inputs=await Task.detached(priority:.utility) { PublicSigningInputs.inspect(profile,key:key,credential:credential) }.value
                     let preliminary=inputs.preliminary(savedFlag:certificate.revoked,storedExpired:certificate.expiration.map{$0<=Date()} ?? false)
                     guard preliminary.permitsConfirmation,let binding=ReviewedSigningMaterial(inputs) else {
                         jobs.release(id);lane=false

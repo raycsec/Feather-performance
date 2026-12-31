@@ -2,6 +2,8 @@
 #include <openssl/cms.h>
 #include <openssl/evp.h>
 #include <openssl/pkcs12.h>
+#include <openssl/err.h>
+#include <openssl/evperr.h>
 #include <openssl/x509.h>
 #include <stdlib.h>
 #include <string.h>
@@ -47,13 +49,40 @@ static int metadata(X509 *x, PMCertificate *out) {
     if (out->subject && out->issuer && out->serial && out->sha256 && out->notBefore && out->notAfter) return 1;
     pm_clear_certificate(out); return 0;
 }
-int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
-    if (!out || !p || !password || !n || n > MAX_FILE) return 0;
+int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
+    if (!out || !p || !password || !n || n > MAX_FILE) return PM_ID_INVALID;
     memset(out, 0, sizeof(*out));
-    const unsigned char *pos = p; PKCS12 *bag = d2i_PKCS12(NULL,&pos,(long)n);
-    EVP_PKEY *key = NULL; X509 *x = NULL;
-    int ok = bag && pos == p+n && PKCS12_parse(bag, password, &key, &x, NULL) == 1 && key && x && metadata(x,out);
-    EVP_PKEY_free(key); X509_free(x); PKCS12_free(bag); return ok;
+    // OpenSSL queues are local to this thread. Never log their contents or let
+    // an error from a different operation become the explanation here.
+    ERR_clear_error();
+    const unsigned char *pos = p;
+    PKCS12 *bag = d2i_PKCS12(NULL,&pos,(long)n);
+    EVP_PKEY *key = NULL; X509 *x = NULL; int status=PM_ID_INVALID;
+    if (bag && pos == p+n) {
+        if (PKCS12_parse(bag,password,&key,&x,NULL) != 1) {
+            int unsupported=0, mac=0; unsigned long err;
+            while ((err=ERR_get_error()) != 0) {
+                int reason=ERR_GET_REASON(err);
+                unsupported |= reason == ERR_R_UNSUPPORTED ||
+                    (ERR_GET_LIB(err)==ERR_LIB_EVP && reason==EVP_R_UNSUPPORTED_ALGORITHM);
+                mac |= ERR_GET_LIB(err)==ERR_LIB_PKCS12 && reason==PKCS12_R_MAC_VERIFY_FAILURE;
+            }
+            status=unsupported ? PM_ID_UNSUPPORTED : mac ? PM_ID_PASSWORD_OR_INTEGRITY : PM_ID_INVALID;
+        } else if (!key || !x || X509_check_private_key(x,key)!=1) status=PM_ID_INCOMPLETE;
+        else status=metadata(x,out) ? PM_ID_OK : PM_ID_METADATA;
+    }
+    EVP_PKEY_free(key); X509_free(x); PKCS12_free(bag); ERR_clear_error();
+    return status;
+}
+int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out) {
+    return pm_inspect_identity(p,n,password,out)==PM_ID_OK;
+}
+int pm_certificate_digest(const uint8_t *p, size_t n, uint8_t out[32]) {
+    if (!p || !n || n>256*1024 || !out) return 0;
+    const unsigned char *pos=p; unsigned int written=0;
+    X509 *x=d2i_X509(NULL,&pos,(long)n);
+    int ok=x && pos==p+n && X509_digest(x,EVP_sha256(),out,&written)==1 && written==32;
+    X509_free(x);return ok;
 }
 int pm_certificate(const uint8_t *p, size_t n, PMCertificate *out) {
     if (!out || !p || !n || n > 256*1024) return 0;

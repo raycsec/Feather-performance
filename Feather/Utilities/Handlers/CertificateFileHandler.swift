@@ -41,7 +41,12 @@ final class CertificateFileHandler: NSObject {
 		let profile = folder.appendingPathComponent("profile.mobileprovision")
 		guard FR.checkPasswordForCertificate(for: folder.appendingPathComponent("identity.p12"),
 			with: _keyPassword ?? "", using: profile), let decoded = CertificateReader(profile).decoded else {
+            // Classify only the already-rejected attempt; diagnostic inspection
+            // never admits a credential rejected by the normal import path.
+            let problem=PublicSigningInputs.inspect(profile,key:folder.appendingPathComponent("identity.p12"),
+                credential:.available(_keyPassword ?? "")).identityProblem
 			try? _fileManager.removeItem(at: folder)
+            if let problem { throw problem }
 			throw CertificateFileHandlerError.certNotValid
 		}
 		preparedFolder = folder; _certPair = decoded

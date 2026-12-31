@@ -145,8 +145,7 @@ enum FR {
             }
             guard let identity = certificate,
                   let rawID = app.uuid, let sourceID = UUID(uuidString:rawID),
-                  let profile = Storage.shared.getFile(.provision, from: identity),
-                  let key = Storage.shared.getFile(.certificate, from: identity), options.signingOption == .default,
+                  options.signingOption == .default,
                   !options.ppqProtection, !options.dynamicProtection,
                   options.injectionFiles.isEmpty, options.disInjectionFiles.isEmpty,
                   !options.experiment_replaceSubstrateWithEllekit, !options.experiment_supportLiquidGlass,
@@ -158,6 +157,21 @@ enum FR {
                 completion(.failure(jobs.stopWithError(id, JobIssue(reason:.sourceChanged)))); return
             }
             let storedFlag = identity.revoked, storedExpired = identity.expiration.map { $0 <= Date() } ?? false
+            let selectedProfile=Storage.shared.getFile(.provision,from:identity),selectedKey=Storage.shared.getFile(.certificate,from:identity)
+            guard let profile=selectedProfile,let key=selectedKey else {
+                // Nothing can be staged or signed without both materials. Still deliver
+                // the actual evidence and recovery options instead of a generic options error.
+                let credential=Storage.shared.reviewCredential(identity)
+                Task {
+                    let report=await Task.detached(priority:.utility) {
+                        PublicSigningInputs.inspect(selectedProfile,key:selectedKey,credential:credential)
+                            .preliminary(savedFlag:storedFlag,storedExpired:storedExpired)
+                    }.value
+                    _ = await review(report,{cancel.isCancelled})
+                    completion(.failure(jobs.stopWithError(id,SigningFileHandlerError.standardSigningRequired)))
+                }
+                return
+            }
             let selectedID = identity.uuid
             let validateRecord: @MainActor () throws -> Void = {
                 guard let selectedID, identity.uuid == selectedID, !identity.isDeleted,
@@ -179,7 +193,7 @@ enum FR {
             let legacy = LibraryPayload.legacyRoot(id:sourceID,signed:app.isSigned)
             let handler = SigningHandler(app: app, options: options, publicationID: publicationID)
             handler.appIcon = icon; handler.appCertificate = identity
-            let initialPassword: @MainActor () throws -> String = { try Storage.shared.certificatePassword(identity) }
+            let initialCredential: @MainActor () -> ReviewCredential = { Storage.shared.reviewCredential(identity) }
             Task.detached(priority: .utility) {
                 var failure: Error?
                 do {
@@ -187,7 +201,7 @@ enum FR {
                         try await jobs.acquire(id,resource:lane == .prepare ? .io : .sign)
                     },release:{ await jobs.release(id) },prepare:{ () async throws -> PreparedSignatureReview in
                         try await jobs.checkRunning(id)
-                        let inputs=PublicSigningInputs.inspect(profile,key:key,password:try await initialPassword())
+                        let inputs=PublicSigningInputs.inspect(profile,key:key,credential:await initialCredential())
                         let preliminary=inputs.preliminary(savedFlag:storedFlag,storedExpired:storedExpired)
                         let binding=ReviewedSigningMaterial(inputs)
                         if !preliminary.permitsConfirmation || binding == nil {

@@ -71,3 +71,11 @@ def family(fname, first, second):
 family("all-unsigned", test_binary, test_binary)
 family("opaque-first", (t/"no-xml").read_bytes(), test_binary)
 family("opaque-last", test_binary, (t/"no-xml").read_bytes())
+
+# No live identity: the CA and leaf here are generated above within this fixture.
+for label,items in [
+    ("chain-match", [(t/"Other.der").read_bytes(),(t/"chain.der").read_bytes()]),
+    ("chain-ca-only",[(t/"Other.der").read_bytes()]),
+    ("chain-bad-list",[(t/"chain.der").read_bytes(), b"invalid certificate"])
+]:
+    (t/(label+".plist")).write_bytes(plistlib.dumps(dict(p,DeveloperCertificates=items)))
