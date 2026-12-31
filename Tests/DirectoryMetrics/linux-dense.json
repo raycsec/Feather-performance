@@ -1,0 +1,95 @@
+{
+  "platform": "Linux x86_64",
+  "sourceLogicalBytes": 100862896,
+  "sourceAllocatedBytes": 100900864,
+  "fixture": "Synthetic dense 96 MiB resources (32 MiB deliberate duplicate) plus nested headers; source frozen.",
+  "sourceHashesAndMetadataUnchanged": true,
+  "sampling": "5ms st_blocks*512, inode-dedup; includes parent dirs; not physical-exclusive/reflink measurement",
+  "measures": "Only C directory reader, snapshot CAS and ZIP64 writer/readback; no provider, SwiftUI, actual signing or system installation.",
+  "runs": [
+    {
+      "scanSeconds": 0.00023,
+      "directIPA": {
+        "seconds": 2.53365,
+        "sampledPeakAllocatedBytes": 100704256,
+        "sampledPeakRegularLogicalBytes": 100701047,
+        "finalAllocatedBytes": 100704256,
+        "finalRegularLogicalBytes": 100701047
+      },
+      "readbackSeconds": 0.14428,
+      "directIPAFilesAfterRelease": 0,
+      "coldCAS": {
+        "seconds": 0.18227,
+        "sampledPeakAllocatedBytes": 67162112,
+        "sampledPeakRegularLogicalBytes": 67121269,
+        "finalAllocatedBytes": 67162112,
+        "finalRegularLogicalBytes": 67121269,
+        "newStoredBytes": 67112022
+      },
+      "repeatCAS": {
+        "seconds": 0.23283,
+        "sampledPeakAllocatedBytes": 67182592,
+        "sampledPeakRegularLogicalBytes": 67130516,
+        "finalAllocatedBytes": 67182592,
+        "finalRegularLogicalBytes": 67130516,
+        "newStoredBytes": 0
+      }
+    },
+    {
+      "scanSeconds": 0.00023,
+      "directIPA": {
+        "seconds": 2.4357,
+        "sampledPeakAllocatedBytes": 100704256,
+        "sampledPeakRegularLogicalBytes": 100701047,
+        "finalAllocatedBytes": 100704256,
+        "finalRegularLogicalBytes": 100701047
+      },
+      "readbackSeconds": 0.14755,
+      "directIPAFilesAfterRelease": 0,
+      "coldCAS": {
+        "seconds": 0.18001,
+        "sampledPeakAllocatedBytes": 67162112,
+        "sampledPeakRegularLogicalBytes": 67121269,
+        "finalAllocatedBytes": 67162112,
+        "finalRegularLogicalBytes": 67121269,
+        "newStoredBytes": 67112022
+      },
+      "repeatCAS": {
+        "seconds": 0.22741,
+        "sampledPeakAllocatedBytes": 67182592,
+        "sampledPeakRegularLogicalBytes": 67130516,
+        "finalAllocatedBytes": 67182592,
+        "finalRegularLogicalBytes": 67130516,
+        "newStoredBytes": 0
+      }
+    },
+    {
+      "scanSeconds": 0.00016,
+      "directIPA": {
+        "seconds": 2.64246,
+        "sampledPeakAllocatedBytes": 100704256,
+        "sampledPeakRegularLogicalBytes": 100701047,
+        "finalAllocatedBytes": 100704256,
+        "finalRegularLogicalBytes": 100701047
+      },
+      "readbackSeconds": 0.1477,
+      "directIPAFilesAfterRelease": 0,
+      "coldCAS": {
+        "seconds": 0.18041,
+        "sampledPeakAllocatedBytes": 67162112,
+        "sampledPeakRegularLogicalBytes": 67121269,
+        "finalAllocatedBytes": 67162112,
+        "finalRegularLogicalBytes": 67121269,
+        "newStoredBytes": 67112022
+      },
+      "repeatCAS": {
+        "seconds": 0.21862,
+        "sampledPeakAllocatedBytes": 67182592,
+        "sampledPeakRegularLogicalBytes": 67130516,
+        "finalAllocatedBytes": 67182592,
+        "finalRegularLogicalBytes": 67130516,
+        "newStoredBytes": 0
+      }
+    }
+  ]
+}

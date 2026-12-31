@@ -18,3 +18,8 @@
 #include "FSSnapshotImport.h"
 
 #include "../Backend/Server/FOTAWriteBudget.h"
+
+#include "../Utilities/ExternalAppTree/FeatherExternalAppTree.h"
+#include "../Utilities/ExternalApp/ExternalAppProgram.h"
+#include "../Backend/Snapshots/FSExternalAppCapture.h"
+#include "../Backend/ExternalRun/ExternalRun.h"

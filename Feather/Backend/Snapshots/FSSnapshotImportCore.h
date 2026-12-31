@@ -49,7 +49,7 @@ static int fi_close_dir(FSSnapshotImport *t){
     if(!raw(t->j,&end,1))return t->j->err;
     t->depth--;t->active_path[t->depth?t->dirs[t->depth-1].plen:0]=0;return 0;
 }
-static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mtime,uint64_t size,const char *link){
+static int fi_entry_meta(void *ctx,const char *path,int type,uint32_t mode,int64_t mtime,uint64_t size,const char *link,const Meta *native){
     FSSnapshotImport *t=ctx;if(!t)return EINVAL;Job *j=t->j;
     if(!running(j))return j->err;
     if(t->file||!path||strnlen(path,FI_PATH)>=FI_PATH||!path[0]||t->stats.entries>=t->expected)return import_errno(j,EBADMSG);
@@ -78,6 +78,7 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
     // birth time later than a backdated modification may be rounded by APFS.
     if((int64_t)m.bsec>=mtime){m.bsec=(uint64_t)mtime;m.bns=0;}
 #endif
+    if(native)m=*native; // directory import has actual native metadata, not ZIP defaults
     if(!set_meta(j,t->proto[idx],j->stage,prototype_name[idx],tag,&m)||
        !raw(j,&tag,1)||!word(j,name,sizeof(name))||!meta_io(j,&m))return j->err;
     if(type=='D'){
@@ -90,6 +91,18 @@ static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mt
         t->file=1;t->entry_size=t->remaining=size;t->buffered=0;hinit(&t->file_hash);
     }
     t->stats.entries++;return 0;
+}
+static int fi_entry(void *ctx,const char *path,int type,uint32_t mode,int64_t mtime,uint64_t size,const char *link){
+    return fi_entry_meta(ctx,path,type,mode,mtime,size,link,NULL);
+}
+int fs_snapshot_import_native_entry(FSSnapshotImport *t,const char *path,int fd){
+    if(!t||fd<0)return EINVAL;
+    Job *j=t->j;struct stat st;Meta m={0};
+    if(fstat(fd,&st))return import_errno(j,errno);
+    int type=S_ISDIR(st.st_mode)?'D':S_ISREG(st.st_mode)?'F':0;
+    if(!type||st.st_size<0||(st.st_mode&07000))return import_errno(j,ENOTSUP);
+    if(!metadata(j,fd,-1,NULL,st,&m))return j->err;
+    return fi_entry_meta(t,path,type,(uint32_t)m.mode,(int64_t)m.sec,type=='F'?(uint64_t)st.st_size:0,NULL,&m);
 }
 static int fi_flush(FSSnapshotImport *t){
     if(!t->buffered)return 0;
