@@ -18,11 +18,12 @@ struct CertificatesAddView: View {
 	@State private var _p12Password: String = ""
 	@State private var _certificateName: String = ""
 	
+	@State private var _interaction = IdentityImportPresentation()
 	@State private var _isImportingP12Presenting = false
 	@State private var _isImportingMobileProvisionPresenting = false
 	
 	var saveButtonDisabled: Bool {
-		_p12URL == nil || _provisionURL == nil
+		_interaction.saving || _p12URL == nil || _provisionURL == nil
 	}
 	
 	// MARK: Body
@@ -30,7 +31,7 @@ struct CertificatesAddView: View {
 		NBNavigationView(.localized("New Certificate"), displayMode: .inline) {
 			Form {
 				NBSection(.localized("Files")) {
-					_importButton(.localized("Import Certificate File"), file: _p12URL) {
+					_importButton(_p12URL == nil ? .localized("Import Certificate File") : ReviewWords.t("Choose another identity"), file: _p12URL) {
 						_isImportingP12Presenting = true
 					}
 					#if targetEnvironment(macCatalyst)
@@ -39,7 +40,7 @@ struct CertificatesAddView: View {
 						allowedContentTypes: [.p12]
 					) { result in
 						guard let url = try? result.get() else { return }
-						_p12URL = url
+						_selectIdentity(url)
 					}
 					#endif
 					_importButton(.localized("Import Provisioning File"), file: _provisionURL) {
@@ -65,8 +66,13 @@ struct CertificatesAddView: View {
 					TextField(.localized("Nickname (Optional)"), text: $_certificateName)
 				}
 			}
+			.disabled(_interaction.saving)
+			.interactiveDismissDisabled(_interaction.saving)
+			.onAppear { _interaction.appear() }
+			.onDisappear { _interaction.disappear(); _p12Password = "" }
 			.toolbar {
 				NBToolbarButton(role: .cancel)
+					.disabled(_interaction.saving)
 				
 				NBToolbarButton(
 					.localized("Save"),
@@ -83,7 +89,7 @@ struct CertificatesAddView: View {
 					allowedContentTypes: [.p12],
 					onDocumentsPicked: { urls in
 						guard let selectedFileURL = urls.first else { return }
-						self._p12URL = selectedFileURL
+						self._selectIdentity(selectedFileURL)
 					}
 				)
 				.ignoresSafeArea()
@@ -111,19 +117,30 @@ extension CertificatesAddView {
 		file: URL?,
 		action: @escaping () -> Void
 	) -> some View {
-		Button(title) {
-			action()
+		Button(action: action) {
+			VStack(alignment: .leading, spacing: 2) {
+				Text(verbatim: title)
+				if let file {
+					Text(verbatim: file.lastPathComponent).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+				}
+			}
 		}
-		.foregroundColor(file == nil ? .accentColor : .disabled())
-		.disabled(file != nil)
-		.animation(.easeInOut(duration: 0.3), value: file != nil)
+		.disabled(_interaction.saving)
 	}
 }
 
 // MARK: - Extension: View (import)
 extension CertificatesAddView {
+	private func _selectIdentity(_ url: URL) {
+		// Even a reselected URL can now represent a different protected file.
+		// Keep the independent profile and nickname; never carry consent or a secret to the replacement.
+		guard !_interaction.saving else { return }
+		_p12Password = ""
+		_p12URL = url
+	}
+
 	private func _saveCertificate() {
-		guard let p12URL = _p12URL, let provisionURL = _provisionURL else { return }
+		guard let p12URL = _p12URL, let provisionURL = _provisionURL, let ticket = _interaction.begin() else { return }
 
 		FR.handleCertificateFiles(
 			p12URL: p12URL,
@@ -131,6 +148,7 @@ extension CertificatesAddView {
 			p12Password: _p12Password,
 			certificateName: _certificateName
 		) { error in
+			guard _interaction.finish(ticket) else { return }
 			if let error {
                 let details=(error as? SigningIdentityProblem).map { ReviewWords.t($0.explanation) }
                 UIAlertController.showAlertWithOk(title: .localized("Certificate"),
