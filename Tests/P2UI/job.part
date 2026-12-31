@@ -1,0 +1,40 @@
+  p2_release_picker:
+    # Additional same-revision gate, not a fallback or replacement for simulator.
+    needs: ios
+    runs-on: macos-26-intel
+    timeout-minutes: 85
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: Feather-unsigned
+          digest-mismatch: error
+          path: ${{ runner.temp }}/tested-product
+      - name: Verify same-run device IPA provenance and Intel compatibility of resolved XCFramework binaries
+        timeout-minutes: 14
+        run: bash Tests/P2UI/run.sh prepare
+      - name: Boot a fresh iOS 26.2 simulator and build the actual Release app for the native slice
+        timeout-minutes: 49
+        run: bash Tests/P2UI/run.sh build
+      - name: Check Settings storage, About credits and one real Files import across process restart
+        timeout-minutes: 16
+        run: bash Tests/P2UI/run.sh test
+      - name: Verify the exact XCTest result, read-only source, receipt, sealed generation and SQLite row
+        timeout-minutes: 3
+        run: bash Tests/P2UI/run.sh verify
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P2-Release-Picker
+          path: ${{ runner.temp }}/P2-verified.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Dispose only of this newly created simulator
+        if: always()
+        timeout-minutes: 2
+        run: bash Tests/P2UI/run.sh cleanup
