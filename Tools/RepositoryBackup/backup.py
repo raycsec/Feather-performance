@@ -184,12 +184,14 @@ def local_copy(source,destination,expected_sha):
     need(hashfile(destination)==expected_sha,"offline restore copy mismatch")
 
 def restore_set(out, dest, index):
-    need(dest.parent.is_dir() and shutil.disk_usage(dest.parent).free >
+    for name,info in index.items():
+        need((name=="source" and info["bundle"]=="source.bundle") or
+             (DIGEST.fullmatch(name) and info["bundle"]=="dependency-"+name+".bundle"),"bad object inventory")
+    need("source" in index and dest.parent.is_dir() and shutil.disk_usage(dest.parent).free >
          sum((out/info["bundle"]).stat().st_size for info in index.values()) + (256<<20),
          "insufficient disk reserve for second independent clone")
     dest.mkdir(mode=0o700,exist_ok=False)
     for name,info in index.items():
-        need(public_name(name) and info["bundle"] in ("source.bundle","dependency-"+name+".bundle"),"bad object inventory")
         restore(out/info["bundle"],info["state"],dest/(name+".git"))
     # Rebuild a human-usable release tree, not just Git. Numeric directories
     # protect against tag/asset path collisions. No hardlinks to the only backup.
@@ -216,7 +218,22 @@ def restore_set(out, dest, index):
     for part in ("ci-evidence","lfs"):
         for item in sorted((out/part).glob("*")):
             local_copy(item,dest/part/item.name,hashfile(item))
-    save(dest/"rehearsal.json",{"releases":report,"remote_writes":False,"metadata_reference":"source snapshot metadata.json"})
+    external=json.loads((out/"dependency-pins.json").read_bytes())
+    missing_pins=[]
+    for url,oids in external["dependencies"].items():
+        ident=hashlib.sha256(url.encode()).hexdigest();dep=dest/(ident+".git")
+        if ident not in index:missing_pins.append(ident);continue
+        for oid in oids:
+            need(OID.fullmatch(oid) and git("rev-parse","refs/heads/pin-"+oid+"^{commit}",cwd=dep).decode().strip()==oid,
+                 "restored dependency pin differs")
+    missing_lfs=[]
+    for oid,size in external["lfs"].items():
+        need(DIGEST.fullmatch(oid),"invalid LFS object id")
+        lf=dest/"lfs"/oid
+        if not lf.exists():missing_lfs.append(oid);continue
+        need(lf.stat().st_size==size and hashfile(lf)==oid,"restored LFS content differs")
+    save(dest/"rehearsal.json",{"releases":report,"uncaptured_dependency_ids":missing_pins,"uncaptured_lfs":missing_lfs,
+                                "remote_writes":False,"metadata_reference":"source snapshot metadata.json"})
 
 
 def tree_files(out):

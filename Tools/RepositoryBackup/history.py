@@ -84,6 +84,8 @@ def snapshot_main(remote, work, output, approved_ref_sha, audit):
     bare=work/"source.git"
     git("clone","--bare","--mirror","--no-hardlinks","--quiet","--",remote,bare,network=str(remote)==ORIGIN)
     need(state(bare)==initial==advertised(remote),"advertised refs changed during clone")
+    for oid in set(initial["refs"].values()):
+        need(git("cat-file","-t",oid+"^{}",cwd=bare).strip()==b"commit","public ref does not peel to a reviewed commit; stop for special object review")
     audit(bare)  # inspect path/object provenance before retaining a durable archive
     expected=bundle(bare,output/"source.bundle")
     proof=restore(output/"source.bundle",expected,work/"restored.git")
@@ -177,6 +179,8 @@ def lfs_pointers(repo):
 def pin_bundle(source, pins, dest, work, audit):
     # Only import the reviewed commit closures, not a developer cache's other refs or cached credentials.
     need(source.is_absolute() and source.is_dir() and not source.is_symlink(),"missing approved local dependency mirror")
+    need(all(not (source/n).is_symlink() for n in ("config","HEAD","objects","refs")) and
+         git("rev-parse","--is-bare-repository",cwd=source).strip()==b"true","dependency cache must be a reviewed bare mirror")
     repo=work/"pins.git";git("init","--bare","--quiet",repo)
     for oid in pins:need(OID.fullmatch(oid),"bad gitlink")
     git("fetch","--quiet","--no-tags","--no-write-fetch-head",source,

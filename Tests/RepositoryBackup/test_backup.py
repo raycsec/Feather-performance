@@ -197,6 +197,20 @@ class Rehearsal(unittest.TestCase):
         with patch.object(pa.http.client,"HTTPSConnection",Connection),self.assertRaisesRegex(ValueError,"unapproved data origin"):
             list(pa.PublicAPI().blob("/releases/assets/123"))
         self.assertEqual(calls,["api.github.com"])
+    def test_unusual_noncommit_ref_must_be_reviewed_instead_of_silently_persisted(self):
+        blob=own(self.source,"rev-parse","HEAD:LICENSE")
+        own(self.source,"update-ref","refs/notes/raw-public-blob",blob)
+        self.plan["approved_refs_sha256"]=h.checksum(h.advertised(self.source))
+        with self.assertRaisesRegex(ValueError,"does not peel"):self.go()
+        self.assertFalse((self.out/"source.bundle").exists())
+    def test_all_credential_groups_are_excluded_from_policy_dump(self):
+        a=self.api;old=a.one
+        a.rows["/branches"]=[{"name":"main","protected":True,"commit":{"sha":self.sha}}]
+        a.one=lambda path: ({"required_pull_request_reviews":{"dismissal_restrictions":{"teams":["not-exported"]},"required_approving_review_count":2}} if path=="/branches/main/protection" else old(path))
+        missing=set();meta,sha=pa.gather(a,self.plan["text_approvals"],33,missing.add)
+        self.assertIn("branch-actor-restrictions-not-exported:main",missing)
+        self.assertNotIn("not-exported",json.dumps(meta))
+        self.assertEqual(meta["branches"][0]["protection"]["required_pull_request_reviews"]["required_approving_review_count"],2)
     def test_only_get_no_auth_and_private_api_rejected_before_io(self):
         a=pa.PublicAPI()
         for ep in ["/actions/secrets","/actions/variables/ANY","/deployments/1/logs","/hooks"]:

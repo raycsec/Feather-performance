@@ -151,8 +151,10 @@ def gather(api, approved, critical_run, gap):
                 x["protection"]=pick(v,"required_status_checks","enforce_admins","required_pull_request_reviews","required_signatures","allow_force_pushes","allow_deletions","required_linear_history","required_conversation_resolution")
                 # Preserve policy flags but never export private actor/organization rosters.
                 policy=x["protection"].get("required_pull_request_reviews") or {}
-                for k in ("dismissal_restrictions","bypass_pull_request_allowances"):policy.pop(k,None)
-                if v.get("restrictions") or len(policy)!=(len(v.get("required_pull_request_reviews") or {})):gap("branch-actor-restrictions-not-exported:"+name)
+                omitted=bool(v.get("restrictions"))
+                for k in ("dismissal_restrictions","bypass_pull_request_allowances"):
+                    if policy.pop(k,None):omitted=True
+                if omitted:gap("branch-actor-restrictions-not-exported:"+name)
             except HTTPFailure as e:
                 if e.status not in (403,404):raise
                 gap("protected-branch-policy-unavailable:"+name)

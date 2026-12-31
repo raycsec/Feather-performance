@@ -67,3 +67,5 @@ python3 -B Tools/RepositoryBackup/backup.py verify <第二份备份目录> \
 `python3 -B -m unittest discover -s Tests/RepositoryBackup -v`：无网络、无真实资料。创建新的本地仓/多分支/annotated tag/PR ref、两个版本、GPL样式测试文件、固定依赖与 LFS，及两层合成 unsigned IPA/CI ZIP；模拟公开 GitHub 多页 API。包括新活动、错 tag、过期/不可读、错 SHA、错 CI 内包、未知正文、可疑文件名、意外域和 tamper 等负例。未来真实执行仅依赖正式 GitHub 公开应答和经过人工核准的本地公开缓存；本次未执行真实镜像、官方全量采集、任何云端变更或离网。
 
 参考：[GitHub 备份说明](https://docs.github.com/en/repositories/archiving-a-github-repository/backing-up-a-repository)、[Releases](https://docs.github.com/en/rest/releases/releases)、[Actions 工件](https://docs.github.com/en/rest/actions/artifacts)、[git bundle](https://git-scm.com/docs/git-bundle)。这些链接是说明来源，不是对项目当前备份完整性的证明。
+
+本次固定代码及 22 项用例的[合成执行收据](../../Tests/RepositoryBackup/synthetic-validation.json)包含源码摘要及验证环境。非常规 refs 若不能剥离到已审 commit，当前工具会停下要求单独复核，不会丢弃该 ref 后声称成功。

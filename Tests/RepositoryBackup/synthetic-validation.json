@@ -1,0 +1,41 @@
+{
+  "scope": "Newly-generated synthetic local Git repositories and fixture/API data only. No real remote capture, credential, GitHub API or detach command invoked.",
+  "base_commit": "ce4ec47860cc40b39929ddf105563294047ef6e4",
+  "utc": "2026-12-31T15:57:03.097586+00:00",
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "passed": 22,
+  "failed": 0,
+  "cases": [
+    "test_active_ci_blocks_even_if_p9_finished",
+    "test_all_credential_groups_are_excluded_from_policy_dump",
+    "test_approved_note_is_still_screened",
+    "test_callbacks_can_never_supply_another_repo_or_private_endpoint",
+    "test_catalog_pagination_requires_every_item",
+    "test_changed_ci_outer_valid_but_wrong_p9_payload_refused",
+    "test_credential_named_git_blob_stops_before_durable_source_bundle",
+    "test_expired_critical_artifact_and_missing_dep",
+    "test_expired_outer_artifact_requires_exact_independent_copy",
+    "test_full_copy_and_fresh_reconstruction",
+    "test_new_active_ci_during_copy_blocks",
+    "test_nonapproved_cdn_origin_never_contacted",
+    "test_nonmatching_transfer_not_retained",
+    "test_nonunsigned_is_rejected",
+    "test_one_byte_or_unlisted_file_detected",
+    "test_only_get_no_auth_and_private_api_rejected_before_io",
+    "test_p9_metadata_only_waiver_cannot_weaken_the_gate",
+    "test_p9_not_public",
+    "test_refs_changed_since_review",
+    "test_tag_cannot_be_substituted_by_same_name",
+    "test_unapproved_text_omitted_and_flagged",
+    "test_unusual_noncommit_ref_must_be_reviewed_instead_of_silently_persisted"
+  ],
+  "source_sha256": {
+    "Tools/RepositoryBackup/backup.py": "e2543aa068dfc9e4ea46b084f5a4d385cd580a2aef3f6865a7e302d6ef62e165",
+    "Tools/RepositoryBackup/history.py": "da7a2813555f32987ca73b805ad9747aa42ad3d06861fe8f259cb5e57897fd22",
+    "Tools/RepositoryBackup/public_api.py": "415914ee5142b535b93282b4d5495bb31e51d2b40b1410ede8a4ea0c7842dd0a",
+    "Tests/RepositoryBackup/test_backup.py": "8b16b8cec32040fa7ae0f45329e8aa6922b396f07135e71c6f4a8430cc1bb186"
+  },
+  "verified": "Checked an independent complete Git bundle from an empty object store, restored bare mirror/default/refs/annotated tag, local dependency pins and LFS bytes, reconstructed original public release asset names/checksums and reviewed notes; validated P9 inner CI product. Missing information always stays separate from a successful local rehearsal."
+}
