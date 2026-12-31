@@ -1,5 +1,10 @@
 # 续接
 
+## P9 / 2.11.0：来源、下载与直接入库
+
+P8 仍是[已公开的未签名 prerelease](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c)。P9 候选包含 STORE 可选时间元数据窄兼容、用户链接输入/字节证据分离，以及单一上游归属+离线许可证，详情见[需求与实测边界](Docs/REQUIREMENTS-P9.zh-CN.md)和[两个官方包从真实公网上取得后完整解包、CAS与恢复的主机记录](Docs/P9/host-two-public-IMU-restore.json)。P9 只有自己的正式构建验证通过后才作为新 GitHub prerelease，不能用这条源码进度代替出包。
+
+
 ## P8：已解锁但签名身份未核验
 
 已产生 [43a57fc 正式未签名 IPA](Docs/build-evidence/43a57fc-unsigned.json)：15,900,008 字节，SHA-256 `818e56f5bb27dd80e2cb3fd98024cb30261bd9f84652345a5e69b21d09a9b073`，[设备编译及独立门](https://github.com/raycsec/Feather-performance/actions/runs/52980563398)。此包已包含此次诊断、匹配后重新核验/选择及严格恢复缺项。真实 iOS Security 与原生审核界面有专用模拟器步骤，要从对应工件分别取结果；产物存在本身不是实机签名或用户凭据可用的证明。

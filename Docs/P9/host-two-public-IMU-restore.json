@@ -1,0 +1,49 @@
+{
+  "source": "9d27a79e61fbf6e857810a2291d8024e492f9216",
+  "host": "linux",
+  "sourceWasSignedOrExecuted": false,
+  "physicalIOSVerified": false,
+  "date": "2026-12-31T15:40:05.642568+00:00",
+  "caseResults": [
+    {
+      "archive": "IMUNavigator_Feather_STORE.ipa",
+      "sha256": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+      "direct": 15,
+      "stage": 0,
+      "stageCapture": 0,
+      "validate": 0,
+      "restore": 0,
+      "part": 0,
+      "hasOffset": 0,
+      "offset": 0,
+      "namedDataMember": 0,
+      "hashedBytes": 36883655,
+      "logicalBytes": 36872167,
+      "sourceUnchanged": true,
+      "files": 31,
+      "logicalVerifiedBytes": 36872167,
+      "verifiedZipEntries": 47,
+      "independentTreeSha256": "ee051d0db8cf62a8bbfae095db2bada5b911a5b537f5a2b37c2575fe4678c738"
+    },
+    {
+      "archive": "IMUNavigator_Unsigned.ipa",
+      "sha256": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+      "direct": 15,
+      "stage": 0,
+      "stageCapture": 0,
+      "validate": 0,
+      "restore": 0,
+      "part": 0,
+      "hasOffset": 0,
+      "offset": 0,
+      "namedDataMember": 0,
+      "hashedBytes": 25397096,
+      "logicalBytes": 36872167,
+      "sourceUnchanged": true,
+      "files": 31,
+      "logicalVerifiedBytes": 36872167,
+      "verifiedZipEntries": 47,
+      "independentTreeSha256": "ee051d0db8cf62a8bbfae095db2bada5b911a5b537f5a2b37c2575fe4678c738"
+    }
+  ]
+}
