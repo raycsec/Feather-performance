@@ -78,6 +78,9 @@ jobs:
           python3 Tests/Activity/verify.py
           python3 -B Tests/Performance2/test_fragments.py
           python3 -B Tests/NoPromotions/verify.py
+          python3 -B Tests/Localization/check_feature_catalogs.py
+          python3 -B Tests/Localization/check_main_feature_keys.py
+          python3 -B -m unittest discover -s Tests/Localization -p 'test_*.py'
           python3 Tests/Storage/test_extent_store.py
       - name: Prepare pinned public MiniZip source (no signing material)
         run: |
