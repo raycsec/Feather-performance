@@ -29,7 +29,18 @@ private final class Box: @unchecked Sendable {
 		},extract:{_ in fatalError("identical import was decoded again")})
 		guard case .reused(let receipt)=second, receipt.versionID==id else{fatalError("verified receipt not reused")}
 
-		let legacy=root.appendingPathComponent("unicode-fallback.ipa"), fallbackID=UUID()
+        let named=root.appendingPathComponent("unicode-direct.ipa"), namedID=UUID()
+        let namedResult=try await hub.resolve(source:named,hashProgress:{_,_ in},isCancelled:{false},validate:{_ in false},extract:{pin in
+            guard let cap=try await pin.captureDirect(store:store,version:namedID,encoding:0,progress:{_,_ in},isCancelled:{false}),
+                  cap.appName=="Test.app",cap.manifestSHA256.count==64 else {fatalError("supported UTF-8 tree failed direct CAS")}
+        })
+        guard case .extracted(let namedLease)=namedResult else {fatalError("missing captured UTF-8 candidate")}
+        namedLease.close()
+
+        // A genuine, still-supported staged fallback: a well-formed archive
+        // containing optional member metadata our direct sink cannot preserve.
+        // Plain UTF-8 names no longer require or permit a fallback assertion.
+        let legacy=root.appendingPathComponent("foreign-extra-fallback.ipa"), fallbackID=UUID()
 		let compatibility=root.appendingPathComponent("compatibility",isDirectory:true)
 		try FileManager.default.createDirectory(at:compatibility,withIntermediateDirectories:false)
 		let decision=try await hub.resolve(source:legacy,hashProgress:{_,_ in},isCancelled:{false},validate:{_ in false},extract:{pin in
@@ -40,7 +51,8 @@ private final class Box: @unchecked Sendable {
 			try await pin.extract(to:compatibility,progress:{_,_ in},isCancelled:{false})
 		})
 		guard case .extracted(let l)=decision else{fatalError("unexpected compatibility result")};l.close()
-		precondition(FileManager.default.fileExists(atPath:compatibility.appendingPathComponent("Payload/Test.app/合法资源").path))
+        let restored=try Data(contentsOf:compatibility.appendingPathComponent("Payload/Test.app/extra"))
+        precondition(restored==Data([0x78]))
 		print("PASS: Swift coordinated pinned source -> direct CAS, durable receipt reused with no second decode, compatibility fallback on the same fd without publishing")
 	}
 }
