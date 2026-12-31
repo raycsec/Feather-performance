@@ -1,0 +1,121 @@
+{
+  "appleToolsOnThisInvocation": true,
+  "archiveBytes": 15900008,
+  "authorizationAndDeviceInstallVerified": false,
+  "declaredBackgroundModes": [
+    "processing"
+  ],
+  "declaredLocalLiveActivities": true,
+  "extensionPoint": "com.apple.widgetkit-extension",
+  "missingIdentityBlocksAllCases": true,
+  "originalImages": [
+    {
+      "arm64": true,
+      "bytes": 24516072,
+      "definedSections": 49,
+      "executable": "Feather",
+      "hasOriginalSignatureCommand": false,
+      "sectionSHA256": "c1905cf113e99514d20f5ad525b4302336905bac3a8add204313090222e3a34a"
+    },
+    {
+      "arm64": true,
+      "bytes": 4371024,
+      "definedSections": 11,
+      "executable": "OpenSSL",
+      "hasOriginalSignatureCommand": false,
+      "sectionSHA256": "afff5badb7783ce6b77223846718167cf86414d79b7fcad55f634174a325b42a"
+    },
+    {
+      "arm64": true,
+      "bytes": 328664,
+      "definedSections": 22,
+      "executable": "FeatherActivity",
+      "hasOriginalSignatureCommand": false,
+      "sectionSHA256": "955f5add6cfdf368889d6d7772efb2fde119650cd0d227d536d2c530099106a7"
+    }
+  ],
+  "ownerIdentityExamined": false,
+  "productionReviewWithIllustrativeMetadata": [
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.*",
+      "bundle": "com.raysec.feather",
+      "case": "global wildcard",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.*",
+      "bundle": "com.raysec.feather.activity",
+      "case": "global wildcard",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.com.raysec.*",
+      "bundle": "com.raysec.feather",
+      "case": "scoped wildcard",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.com.raysec.*",
+      "bundle": "com.raysec.feather.activity",
+      "case": "scoped wildcard",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.com.raysec.feather",
+      "bundle": "com.raysec.feather",
+      "case": "exact host",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Incompatible",
+      "authorizedAppID": "SAMPLE0001.com.raysec.feather",
+      "bundle": "com.raysec.feather.activity",
+      "case": "exact host",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Incompatible",
+      "authorizedAppID": "SAMPLE0001.com.raysec.feather.activity",
+      "bundle": "com.raysec.feather",
+      "case": "exact extension",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Matches inspected values",
+      "authorizedAppID": "SAMPLE0001.com.raysec.feather.activity",
+      "bundle": "com.raysec.feather.activity",
+      "case": "exact extension",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Incompatible",
+      "authorizedAppID": "SAMPLE0001.org.example.*",
+      "bundle": "com.raysec.feather",
+      "case": "different namespace",
+      "original": "Unsigned input"
+    },
+    {
+      "appID": "Incompatible",
+      "authorizedAppID": "SAMPLE0001.org.example.*",
+      "bundle": "com.raysec.feather.activity",
+      "case": "different namespace",
+      "original": "Unsigned input"
+    }
+  ],
+  "profileCount": 0,
+  "sha256": "818e56f5bb27dd80e2cb3fd98024cb30261bd9f84652345a5e69b21d09a9b073",
+  "signedHostOnlyControl": true,
+  "source": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "sourceWasResigned": false,
+  "targets": [
+    "com.raysec.feather",
+    "com.raysec.feather.activity"
+  ],
+  "version": "2.10.0",
+  "zipCRCVerifiedEntries": 238
+}

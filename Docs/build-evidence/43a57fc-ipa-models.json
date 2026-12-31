@@ -1,0 +1,10 @@
+{
+  "source": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "sha256": "818e56f5bb27dd80e2cb3fd98024cb30261bd9f84652345a5e69b21d09a9b073",
+  "host": "Mac Core Data with models from unsigned iPhoneOS IPA",
+  "activeModel": "FeatherRetirement",
+  "oldModelComparedAgainst": "P4 e5654d2",
+  "combinedMigrationAndRetirementPassed": true,
+  "physicalIOSVerified": false,
+  "usesRealCredentials": false
+}

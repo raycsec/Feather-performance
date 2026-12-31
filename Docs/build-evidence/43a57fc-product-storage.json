@@ -1,0 +1,33 @@
+{
+  "source": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "mode": "macos-real-core-data",
+  "checkout": "production source/model, no applied or extracted preview patches",
+  "prototype": false,
+  "sourceTree": "82eb2c08588a3ffdf3353b519f48242c5a011b69",
+  "physicalIOSVerified": false,
+  "usesRealCredentials": false,
+  "host": "macOS-26.7.3-x86_64-i386-64bit-Mach-O",
+  "results": [
+    {
+      "case": "actual-launch-routes",
+      "exit": 0
+    },
+    {
+      "case": "retirement-contract",
+      "exit": 0
+    },
+    {
+      "case": "single-store-startup",
+      "exit": 0
+    },
+    {
+      "case": "retirement-apple",
+      "exit": 0
+    },
+    {
+      "case": "combined-old-store-migration-outbox-restart",
+      "exit": 0
+    }
+  ],
+  "utc": "2026-12-31T14:27:34.807311+00:00"
+}

@@ -8,6 +8,8 @@ Feather manages iOS apps you own or are authorized to sign. This fork adds a sha
 
 ## Get the unsigned test IPA
 
+P8 identity diagnostics: [device run 52980563398 at `43a57fc`](https://github.com/raycsec/Feather-performance/actions/runs/52980563398), 15,900,008 bytes — [hash and bundle verification](Docs/build-evidence/43a57fc-unsigned.json), [how to interpret an unavailable identity without assuming the device is locked](Docs/REQUIREMENTS-P8.zh-CN.md).
+
 Verified P7 example: [device workflow 52972906280, commit `754d559`](https://github.com/raycsec/Feather-performance/actions/runs/52972906280), 15,779,962 bytes. [IPA and integrity](Docs/build-evidence/754d559-unsigned.json) · [Apple migration using the models inside that IPA](Docs/build-evidence/754d559-ipa-model-migration.json).
 
 Verified P6 example: [run 52966695397, commit `8f8f928`](https://github.com/raycsec/Feather-performance/actions/runs/52966695397), **15,693,233 bytes**, [SHA-256 and bundle contents](Docs/build-evidence/8f8f928-unsigned.json). It includes the host and widget. Its [Apple fixture report](Docs/build-evidence/8f8f928-apple-signing-inputs.json) concerns identification and signing review, not device installation.

@@ -2,6 +2,8 @@
 
 ## P8：已解锁但签名身份未核验
 
+已产生 [43a57fc 正式未签名 IPA](Docs/build-evidence/43a57fc-unsigned.json)：15,900,008 字节，SHA-256 `818e56f5bb27dd80e2cb3fd98024cb30261bd9f84652345a5e69b21d09a9b073`，[设备编译及独立门](https://github.com/raycsec/Feather-performance/actions/runs/52980563398)。此包已包含此次诊断、匹配后重新核验/选择及严格恢复缺项。真实 iOS Security 与原生审核界面有专用模拟器步骤，要从对应工件分别取结果；产物存在本身不是实机签名或用户凭据可用的证明。
+
 P7 已交付实际未签名设备 IPA，15,779,962 字节，SHA-256 `2a8f0a5f8ab7015c9e72db858a6563da3f989bb28c08f81173e54081d2d80379`；[制品与真实库模型门](Docs/build-evidence/754d559-unsigned.json)，[同次签名前置](Docs/build-evidence/754d559-apple-original-consent.json)。P8 单独处理此前 UI 在没有拿到可读叶证书时即提示解锁的问题：描述文件日期可读和离线吊销未知不会证明身份或锁态，必须区分可操作的真正阻断；没有访问用户私钥或真实描述文件。
 
 

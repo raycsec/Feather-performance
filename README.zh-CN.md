@@ -8,6 +8,8 @@ Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点�
 
 ## 哪里下载未签名 IPA？
 
+P8 签名身份排查：[43a57fc 设备构建](https://github.com/raycsec/Feather-performance/actions/runs/52980563398)，15,900,008 字节；[包体与 SHA-256](Docs/build-evidence/43a57fc-unsigned.json) · [手机已解锁却无法确认时，该区分哪些信息](Docs/REQUIREMENTS-P8.zh-CN.md)。
+
 已核验的 P7：[设备构建 52972906280，提交 `754d559`](https://github.com/raycsec/Feather-performance/actions/runs/52972906280)，15,779,962 字节。[IPA 与校验](Docs/build-evidence/754d559-unsigned.json) · [使用 IPA 内模型实跑旧库迁移](Docs/build-evidence/754d559-ipa-model-migration.json)。
 
 已核验的 P6：[第 52966695397 次构建，提交 `8f8f928`](https://github.com/raycsec/Feather-performance/actions/runs/52966695397)，**15,693,233 字节**，[SHA-256 与包体记录](Docs/build-evidence/8f8f928-unsigned.json)。主 App 与 Widget 完整保留。[Apple 对照报告](Docs/build-evidence/8f8f928-apple-signing-inputs.json)证明输入识别和签前判断，不证明实际设备已签名或安装。
