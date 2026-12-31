@@ -1,0 +1,77 @@
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -669,10 +669,10 @@
+ 			evpPKey = d2i_PrivateKey_bio(bioPKey, NULL);
+ 			if (NULL == evpPKey) {
+ 				BIO_reset(bioPKey);
+-				OSSL_PROVIDER_load(NULL, "legacy");
++				// Use the existing application/provider policy; never register an optional provider here.
+ 				PKCS12* p12 = d2i_PKCS12_bio(bioPKey, NULL);
+ 				if (NULL != p12) {
+-					if (0 == PKCS12_parse(p12, strPassword.c_str(), &evpPKey, &x509Cert, NULL)) {
++					if (!PKCS12_mac_present(p12) || 0 == PKCS12_parse(p12, strPassword.c_str(), &evpPKey, &x509Cert, NULL)) {
+ 						CMSError();
+ 					}
+ 					PKCS12_free(p12);
+--- a/swift/utils.mm
++++ b/swift/utils.mm
+@@ -11,7 +11,7 @@
+ #include <openssl/pem.h>
+ #include <openssl/cms.h>
+ #include <openssl/err.h>
+-#include <openssl/provider.h>
++#include <cstring>
+ #include <openssl/pkcs12.h>
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+@@ -21,36 +21,21 @@
+ 
+ using namespace std;
+ 
++// Compatibility API. The current app instead calls its bounded, typed
++// identity reader. If an older client calls this entry point, preserve its
++// process-wide security policy and verify exactly its chosen password.
+ bool p12_password_check(NSString *file, NSString *pass) {
+-	const std::string strFile = [file cStringUsingEncoding:NSUTF8StringEncoding];
+-	const std::string strPass = [pass cStringUsingEncoding:NSUTF8StringEncoding];
+-	
+-	BIO *bio = BIO_new_file(strFile.c_str(), "rb");
+-	if (!bio) {
+-		NSLog(@"Failed to open .p12 file");
+-		return false;
+-	}
+-	
+-	OSSL_PROVIDER_load(NULL, "legacy");
+-	
+-	PKCS12 *p12 = d2i_PKCS12_bio(bio, NULL);
+-	BIO_free(bio);
+-	
+-	if (!p12) {
+-		NSLog(@"Failed to parse PKCS12");
+-		return false;
+-	}
+-	
+-	if( PKCS12_verify_mac(p12, NULL, 0) ) {
+-		return true;
+-	} else if( PKCS12_verify_mac(p12, strPass.c_str(), -1) ) {
+-		return true;
+-	} else {
+-		return false;
+-	}
+-	
+-	PKCS12_free(p12);
+-	return false;
++	if (!file || !pass) return false;
++	const char *path = [file fileSystemRepresentation], *password = [pass UTF8String];
++	if (!path || !password || strlen(password) != [pass lengthOfBytesUsingEncoding:NSUTF8StringEncoding]) return false;
++	BIO *in = BIO_new_file(path, "rb");
++	if (!in) return false;
++	PKCS12 *p12 = d2i_PKCS12_bio(in, NULL); BIO_free(in);
++	EVP_PKEY *key = NULL; X509 *leaf = NULL;
++	bool valid = p12 && PKCS12_mac_present(p12) && PKCS12_parse(p12, password, &key, &leaf, NULL) == 1 &&
++	             key && leaf && X509_check_private_key(leaf, key) == 1;
++	EVP_PKEY_free(key); X509_free(leaf); PKCS12_free(p12);
++	return valid;
+ }
+ 
+ // This is fucking bullshit IMO.

@@ -10,7 +10,7 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
     case protectedDataUnavailable, secretMissing, savedCredentialUnreadable, legacyConflict
     case alreadyPresent, selectionChanged, certificateNotListed, certificateDate, profileDate
     case keychainInteraction(Int32), keychainDenied(Int32), keychainUnavailable(Int32)
-    case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, incompleteIdentity, unreadableLeaf
+    case profileUnreadable, fileUnavailable, invalidContainer, passwordOrIntegrity, unsupportedContainer, missingIntegrity, pbmac1Unavailable, incompleteIdentity, unreadableLeaf
 
     var explanation: String {
         switch self {
@@ -29,7 +29,9 @@ enum SigningIdentityProblem: Error, Equatable, Sendable {
         case .fileUnavailable: return "The selected PKCS#12 file is missing, unreadable, or changed. Select the original file again."
         case .invalidContainer: return "The PKCS#12 container is invalid or incomplete. Select an intact identity file."
         case .passwordOrIntegrity: return "The saved password did not open this PKCS#12 file, or its contents are damaged."
-        case .unsupportedContainer: return "This PKCS#12 format is unsupported. Export the identity again using current settings."
+        case .unsupportedContainer: return "This PKCS#12 file was read, but a protection algorithm is unavailable under the current security settings. This does not establish that the password is wrong."
+        case .missingIntegrity: return "This PKCS#12 file is missing the required integrity check. It was not imported."
+        case .pbmac1Unavailable: return "The current reader cannot verify this PKCS#12 file’s PBMAC1 integrity protection. It was not imported."
         case .incompleteIdentity: return "The PKCS#12 file has no matching certificate and private key."
         case .unreadableLeaf: return "The selected leaf certificate metadata could not be read."
         }

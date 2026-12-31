@@ -1,0 +1,33 @@
+"""Fixed functional assertions over synthetic inputs. No private material or host paths in reports."""
+import hashlib,json,pathlib,subprocess,sys
+P=pathlib.Path
+root,probe,native,mode,output=map(str,sys.argv[1:]);r=P(root)
+assert mode in ('modern','baseline33')
+m=json.loads((r/'manifest.json').read_text());leaf=m['leaf'].upper()
+classic=['modern','outer-ber','wide-ber'];adv=['pbmac1','pbmac1-default-omitted','pbmac1-default-explicit'];assert all((r/(f+'.p12')).is_file() for f in adv)
+def observation(f,variant='untouched',password='correct'):
+    s=subprocess.check_output([probe,variant,str(r/(f+'.p12')),password],text=True,timeout=30).split()
+    return int(s[0]),int(s[1]),s[2]
+rows=[];nativeBy={}
+for f in classic+adv:
+    shape,status,digest=observation(f);supported=mode=='modern' or f in classic
+    assert shape==3 and ((status,digest)==(1,leaf) if supported else (status,digest)==(-7,'-')),(f,shape,status)
+    if supported:assert observation(f,password='intentionally-wrong')[1:]==(-2,'-')
+    assert observation(f,'policy-denies')[1] in (-3,-7)
+    # Test the direct and ordinary before/after native reader, not signing or install.
+    lines=subprocess.run([native,root,f,'cold'],text=True,capture_output=True,check=True,timeout=40).stdout.splitlines()
+    vals=[x for x in lines if x.startswith('P9NATIVE ')]
+    assert len(vals)==1; loaded,after,binding,attempt=[int(x) for x in vals[0].split()[1:]];assert attempt==0
+    assert (loaded,after,binding)==((1,1,1) if supported else (0,-7,0)),(f,loaded,after,binding)
+    assert hashlib.sha256((r/(f+'.p12')).read_bytes()).hexdigest()==m['inputs'][f+'.p12']
+    rows.append({'case':f,'structuralKind':shape,'verifiedLeafAndPair':supported,'nativeLoadedAndBound':bool(binding),'expectedProtectionUnsupported':not supported,'optionalProviderLoadAttempts':attempt})
+for f,expected in [('missing-integrity',-6),('damaged-mac',-2),('cert-only',-4),('no-paired-leaf',-4)]:
+    assert observation(f)[1:]==(expected,'-'),f
+deny=subprocess.run([native,root,'modern','denied'],text=True,capture_output=True,check=True,timeout=40)
+assert any(x.strip()=='P9NATIVE 0 -3 0 0' for x in deny.stdout.splitlines()), 'configured policy did not remain in force in native/inspection'
+for f in ('unknown-scheme',):assert observation(f)[1]<0 and observation(f)[2]=='-'
+assert sum(1 for k in m['inputs'] if hashlib.sha256((r/k).read_bytes()).hexdigest()!=m['inputs'][k])==0
+result={'kind':'synthetic PKCS12 functional interoperability only','expectedCapability':mode,'policy':{'cipher':'AES-256-CBC/PBES2','KDF':'PBKDF2/HMAC-SHA256','iterations':m['pwIterations'],'usesUserIdentity':False,'everSignedOrInstalledApp':False,
+        'rewroteInputBytes':False,'legacyProvidersEnabled':False,'deliberatelyRestrictivePolicyRemainedEffective':True},'observations':rows,'negativeControls':['wrong supplied credential','damaged MAC','no MAC','no private key','unpaired key and leaf','unrecognized synthetic scheme','wrong authorized leaf in profile','explicitly restricted provider selection']}
+with open(output,'x') as o:json.dump(result,o,indent=2);o.write('\n')
+print('PASS',mode,len(rows),'container variants; unchanged source, exact leaf, required integrity, no optional-provider mutations')

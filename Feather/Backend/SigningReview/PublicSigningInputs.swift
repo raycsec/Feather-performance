@@ -80,6 +80,8 @@ enum PublicSigningInputs {
             switch Int(code) {
             case PM_ID_PASSWORD_OR_INTEGRITY:return .failure(.passwordOrIntegrity)
             case PM_ID_UNSUPPORTED:return .failure(.unsupportedContainer)
+            case PM_ID_INTEGRITY_REQUIRED:return .failure(.missingIntegrity)
+            case PM_ID_PBMAC1_UNAVAILABLE:return .failure(.pbmac1Unavailable)
             case PM_ID_INCOMPLETE:return .failure(.incompleteIdentity)
             case PM_ID_METADATA:return .failure(.unreadableLeaf)
             default:return .failure(.invalidContainer)

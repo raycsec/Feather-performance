@@ -58,7 +58,14 @@ int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCert
     const unsigned char *pos = p;
     PKCS12 *bag = d2i_PKCS12(NULL,&pos,(long)n);
     EVP_PKEY *key = NULL; X509 *x = NULL; int status=PM_ID_INVALID;
-    if (bag && pos == p+n) {
+    if (bag && pos == p+n && !PKCS12_mac_present(bag)) {
+        // This is the password-integrity import route. A certificate/key pair
+        // alone cannot replace authentication of the original safe contents.
+        status=PM_ID_INTEGRITY_REQUIRED;
+    } else if (bag && pos == p+n) {
+        // PKCS12_parse verifies the MAC with the supplied credential while
+        // decoding the original BER authSafe octets. No normalization, provider
+        // changes, alternate parser, sidecar authorization or stripped MAC.
         if (PKCS12_parse(bag,password,&key,&x,NULL) != 1) {
             int unsupported=0, mac=0; unsigned long err;
             while ((err=ERR_get_error()) != 0) {
@@ -72,6 +79,22 @@ int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCert
                 mac |= ERR_GET_LIB(err)==ERR_LIB_PKCS12 && reason==PKCS12_R_MAC_VERIFY_FAILURE;
             }
             status=unsupported ? PM_ID_UNSUPPORTED : mac ? PM_ID_PASSWORD_OR_INTEGRITY : PM_ID_INVALID;
+            // Give the narrower integrity diagnosis only if this reader is
+            // actually unable to verify PBMAC1. A different unsupported inner
+            // cipher must not be mislabeled merely because PBMAC1 is present.
+            if (unsupported) {
+                const X509_ALGOR *integrity=NULL;const ASN1_OBJECT *oid=NULL;
+                PKCS12_get0_mac(NULL,&integrity,NULL,NULL,bag);
+                if (integrity) X509_ALGOR_get0(&oid,NULL,NULL,integrity);
+                // PBMAC1 support was added to upstream OpenSSL in 3.4. Newer
+                // versions may still report a policy rejection; keep the more
+                // general 'unavailable' category rather than infer its stage.
+#if OPENSSL_VERSION_NUMBER < 0x30400000L
+                if (oid && OBJ_obj2nid(oid)==NID_pbmac1) status=PM_ID_PBMAC1_UNAVAILABLE;
+#else
+                (void)oid;
+#endif
+            }
         } else if (!key || !x || X509_check_private_key(x,key)!=1) status=PM_ID_INCOMPLETE;
         else status=metadata(x,out) ? PM_ID_OK : PM_ID_METADATA;
     }

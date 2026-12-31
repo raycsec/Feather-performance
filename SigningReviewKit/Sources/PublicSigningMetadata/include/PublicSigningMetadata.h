@@ -6,7 +6,8 @@
 typedef struct { char *subject, *issuer, *serial, *sha256, *notBefore, *notAfter; } PMCertificate;
 enum {
     PM_ID_OK=1, PM_ID_INVALID=-1, PM_ID_PASSWORD_OR_INTEGRITY=-2,
-    PM_ID_UNSUPPORTED=-3, PM_ID_INCOMPLETE=-4, PM_ID_METADATA=-5
+    PM_ID_UNSUPPORTED=-3, PM_ID_INCOMPLETE=-4, PM_ID_METADATA=-5,
+    PM_ID_INTEGRITY_REQUIRED=-6, PM_ID_PBMAC1_UNAVAILABLE=-7
 };
 // Exactly one caller-supplied credential; never changes providers, retries passwords or evaluates trust.
 int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out);

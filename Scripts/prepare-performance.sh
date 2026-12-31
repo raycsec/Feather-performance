@@ -105,12 +105,29 @@ private_extra() {
 6f33ce04304d7aff844ebc50f9b9e771aace9f79 src/signing.cpp
 PRIVATE_FILES
 }
+provider_policy_post() {
+    if [[ "$1" == src/openssl.cpp ]]; then echo a009193eba96053c4b306d220216f85ee37f93a3; else private_post "$1" "$2"; fi
+}
+provider_util() {
+    local h=082b6a4a7379caa41a758952fe3c3bda5dde98cc
+    if [[ "$1" == before ]];then h="$(git -C "$sub" rev-parse "$expected:swift/utils.mm")" || return 1; fi
+    [[ "$(git -C "$sub" hash-object swift/utils.mm)" == "$h" ]] &&
+        git -C "$sub" diff --cached --quiet "$expected" -- swift/utils.mm
+}
+apply_provider_policy() {
+    git -C "$sub" apply --check "$root/Patches/Zsign-p12-provider-policy.patch"
+    git -C "$sub" apply "$root/Patches/Zsign-p12-provider-policy.patch"
+    complete_review policy && private_extra final && provider_util final || {
+        echo "Unexpected PKCS#12 policy adapter." >&2;return 1;
+    }
+}
 complete_review() {
     local hash path expected_hash
     while read -r hash path; do
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            policy) expected_hash="$(provider_policy_post "$path" "$hash")" ;;
             private) expected_hash="$(private_post "$path" "$hash")" ;;
             packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
         esac
@@ -121,13 +138,16 @@ complete_review() {
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            policy) expected_hash="$(provider_policy_post "$path" "$hash")" ;;
             private) expected_hash="$(private_post "$path" "$hash")" ;;
             packaging) expected_hash="$(packaging_post "$path" "$hash")" ;;
         esac
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$reviewed"
 }
-if complete_review private && private_extra final; then exit 0; fi
+if complete_review policy && private_extra final && provider_util final; then exit 0; fi
+provider_util before || { echo "Unexpected credential utility edits; refusing to overwrite." >&2; exit 1; }
+if complete_review private && private_extra final; then apply_provider_policy; exit 0; fi
 private_extra before || { echo "Unexpected changes to the signer's logging files; preserving local edits." >&2; exit 1; }
 if ! complete_review packaging; then
 if ! complete_review diagnostic; then
@@ -172,3 +192,4 @@ privacy_patch="$root/Patches/Zsign-reviewed-log-privacy.patch"
 git -C "$sub" apply --check "$privacy_patch"
 git -C "$sub" apply "$privacy_patch"
 complete_review private && private_extra final || { echo "Unexpected reviewed diagnostic privacy implementation." >&2; exit 1; }
+apply_provider_policy
