@@ -23,34 +23,72 @@ extension Storage {
 	) {
 		let generator = UIImpactFeedbackGenerator(style: .light)
 		
-		do { try CertificateSecret.insert(Data((password ?? "").utf8), for: uuid) }
-		catch { completion(error); return }
-		let new = CertificatePair(context: context)
-		new.uuid = uuid
-		new.date = Date()
-		new.password = nil
-		new.ppQCheck = ppq
-		new.expiration = expiration
-		new.nickname = nickname
-		new.isDefault = isDefault
-		do { try context.save() }
-		catch { context.delete(new); try? CertificateSecret.remove(uuid); completion(error); return }
+		do {
+			try CertificateRetirement.whileIdle {
+				try CertificateRetirement.checkNewIdentity(uuid, in: container)
+				try CertificateSecret.insert(Data((password ?? "").utf8), for: uuid)
+				let new = CertificatePair(context: context)
+				new.uuid = uuid; new.date = Date(); new.password = nil; new.ppQCheck = ppq
+				new.expiration = expiration; new.nickname = nickname; new.isDefault = isDefault
+				do { try context.save() }
+				catch { context.delete(new); try? CertificateSecret.remove(uuid); throw error }
+			}
+		} catch { completion(error); return }
 		// Offline import; a separate explicit user action can request a revocation check.
 		generator.impactOccurred()
 		completion(nil)
 	}
 	
 	func deleteCertificate(for cert: CertificatePair) {
-		guard let id = cert.uuid else { return }
-		do {
-			_ = try certificatePassword(cert) // Do not partially delete while the keychain is locked.
-			try PrivateMaterialStore.deleteCertificates(id)
-			try CertificateSecret.remove(id)
-		} catch { Self.showCredentialAccessError(); return }
-		context.delete(cert)
-		saveContext()
+		retireCertificates(.one(cert.objectID))
 	}
-	
+
+	static let cleanupIssueKey = "Feather.certificateCleanupNeedsReview"
+	func retireCertificates(_ selection: CertificateRetirement.Selection?, quiet: Bool = false,
+	                        afterCommit: ((Bool) -> Void)? = nil) {
+		CertificateRetirement.schedule(selection, in: container, removeFiles: { try PrivateMaterialStore.deleteCertificates($0) },
+		                               removeSecret: CertificateSecret.remove) { committed, error in
+			if error == nil { UserDefaults.standard.set(false, forKey: Self.cleanupIssueKey) }
+			else if committed || selection == nil { UserDefaults.standard.set(true, forKey: Self.cleanupIssueKey) }
+			afterCommit?(committed)
+			guard let error, !quiet else { return }
+			let message = committed || selection == nil
+				? issueText("Private certificate cleanup is pending. Unlock the device, check free space and retry.")
+				: issueText("Certificate deletion was not saved. The original files and passwords were not removed.")
+			let ns = error as NSError
+			UIAlertController.showAlertWithOk(title: .localized("Certificates"),
+			                                  message: message + " (\(ns.domain): \(ns.code))")
+		}
+	}
+
+	func updateCertificate(_ cert: CertificatePair, _ edit: CertificateRetirement.Edit) {
+		guard let id = cert.uuid else { return }
+		CertificateRetirement.scheduleUpdate(edit, objectID: cert.objectID, id: id, in: container) { error in
+			if let error {
+				let ns = error as NSError
+				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
+					message: issueText("The certificate could not be updated. Reopen Certificates and retry.") + " (\(ns.domain): \(ns.code))")
+			}
+		}
+	}
+
+	// Main-context callers publish a signed-version relationship inside this short
+	// guard; deleting an identity concurrently must not resurrect a stale row.
+	func withLiveCertificate<T>(_ cert: CertificatePair?, _ body: () throws -> T) throws -> T {
+		guard let cert else { return try body() }
+		return try CertificateRetirement.whileIdle {
+			guard let id = cert.uuid, cert.managedObjectContext === context, !cert.isDeleted else { throw CredentialError.invalid }
+			try CertificateRetirement.checkLiveRow(cert.objectID, id: id, in: container)
+			return try body()
+		}
+	}
+
+    @MainActor func checkSigningCertificate(_ cert: CertificatePair, id: String) throws {
+        guard LibraryAccess.shared.ready else { throw JobIssue(reason: .signingReviewChanged) }
+        do { try CertificateRetirement.checkSigningRow(cert.objectID, id: id, in: container) }
+        catch { throw JobIssue(reason: .signingReviewChanged) }
+    }
+
 	func getCertificate(for index: Int) -> CertificatePair? {
 		let fetchRequest: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
 		fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \CertificatePair.date, ascending: false)]
@@ -76,8 +114,7 @@ extension Storage {
 		) { (status, _, _) in
 			if status == 1 {
 				DispatchQueue.main.async {
-					cert.revoked = true
-					self.saveContext()
+					self.updateCertificate(cert, .revoked)
 				}
 			}
 		}
@@ -127,16 +164,26 @@ extension Storage {
 	func certificatePassword(_ cert: CertificatePair) throws -> String {
 		guard let id = cert.uuid, let ctx = cert.managedObjectContext, !cert.isDeleted else { throw CredentialError.invalid }
 		let legacy = cert.password
-		return try SecretMigration.resolve(legacy: legacy, read: { try CertificateSecret.read(id) },
-			insert: { try CertificateSecret.insert($0, for: id) }, retire: {
-				cert.password = nil
-				do { try ctx.save() } catch { cert.password = legacy; throw error }
-			})
+		func resolve() throws -> String {
+			try SecretMigration.resolve(legacy: legacy, read: { try CertificateSecret.read(id) },
+				insert: { try CertificateSecret.insert($0, for: id) }, retire: {
+					cert.password = nil
+					do { try ctx.save() } catch { cert.password = legacy; throw error }
+				})
+		}
+		guard legacy != nil else { return try resolve() }
+		return try CertificateRetirement.whileIdle {
+			try CertificateRetirement.checkLiveRow(cert.objectID, id: id, in: container)
+			return try resolve()
+		}
 	}
 
 	func migrateCertificatePasswords() {
-		// Use the same context queue as explicit deletion/import; never resurrect a deleted secret
-		// using a stale background-context object. Only small per-identity items are handled here.
+		// Retry only committed cleanup receipts after the store is ready or protected data unlocks.
+		retireCertificates(nil, quiet: true) { _ in self.migrateLiveCertificatePasswords() }
+	}
+
+	private func migrateLiveCertificatePasswords() {
 		context.perform {
 			let request: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
 			request.predicate = NSPredicate(format: "password != nil")

@@ -166,6 +166,7 @@ enum FR {
                       Storage.shared.getFile(.provision,from:identity) == profile,
                       Storage.shared.getFile(.certificate,from:identity) == key
                 else { throw JobIssue(reason:.signingReviewChanged) }
+                try Storage.shared.checkSigningCertificate(identity, id: selectedID)
             }
             let livePassword: @MainActor () throws -> String = {
                 try validateRecord()

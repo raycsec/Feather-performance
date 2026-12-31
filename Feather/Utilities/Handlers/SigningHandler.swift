@@ -95,13 +95,15 @@ final class SigningHandler: NSObject {
     func addToDatabase(validateIdentity: @escaping @MainActor () throws -> Void) async throws {
         guard let url=_movedAppPath, let id=UUID(uuidString:_uuid),captured else { throw SigningFileHandlerError.appNotFound }
         try await MainActor.run {
-            try validateIdentity()
-            guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
             let storage = Storage.shared
-            let row = Signed(context: storage.context)
-            row.uuid = _uuid; row.source = _app.source; row.date = Date(); row.identifier = bid
-            row.name = b.name; row.icon = b.iconFileName; row.version = b.version; row.certificate = appCertificate
-            do { try storage.context.save() } catch { storage.context.delete(row); throw error }
+            try storage.withLiveCertificate(appCertificate) {
+                try validateIdentity()
+                guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
+                let row = Signed(context: storage.context)
+                row.uuid = _uuid; row.source = _app.source; row.date = Date(); row.identifier = bid
+                row.name = b.name; row.icon = b.iconFileName; row.version = b.version; row.certificate = appCertificate
+                do { try storage.context.save() } catch { storage.context.delete(row); throw error }
+            }
             storage.copySourceMetadata(from: _app.uuid, to: _uuid, kind: .signed)
         }
         saved = true; LibraryPayload.published(id)

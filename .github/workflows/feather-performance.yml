@@ -172,6 +172,18 @@ jobs:
           path: ${{ runner.temp }}/P7-apple-consent.json
           if-no-files-found: error
           retention-days: 1
+      - name: Verify the production store, migration and cleanup transactions on Apple Core Data
+        id: product_store
+        timeout-minutes: 10
+        run: python3 -B Tests/ProductPersistence/run.py --result "$RUNNER_TEMP/Feather-product-storage.json"
+      - name: Preserve product storage results even on failure
+        if: ${{ !cancelled() && (steps.product_store.outcome == 'success' || steps.product_store.outcome == 'failure') }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-product-storage
+          path: ${{ runner.temp }}/Feather-product-storage.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Resolve project lockfile
         id: resolve
         run: |
@@ -246,6 +258,19 @@ jobs:
           name: Feather-P6-unsigned-input-evidence
           path: ${{ runner.temp }}/P6-target-witness.json
           retention-days: 1
+          if-no-files-found: error
+      - name: Reopen a synthetic legacy SQLite using both compiled models from the actual iPhoneOS IPA
+        timeout-minutes: 4
+        run: |
+          python3 -B Tests/ProductPersistence/ipa.py "$RUNNER_TEMP/unsigned-output/Feather-unsigned.ipa" \
+            --manifest "$RUNNER_TEMP/unsigned-output/Feather-unsigned.verification.json" \
+            --source "$GITHUB_SHA" --result "$RUNNER_TEMP/Feather-product-models.json"
+      - name: Preserve exact packaged-model migration evidence separately from the IPA
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-ipa-storage-models
+          path: ${{ runner.temp }}/Feather-product-models.json
+          retention-days: 3
           if-no-files-found: error
       - name: Save verified unsigned IPA, SHA-256 and verification report only
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -422,19 +447,6 @@ jobs:
           path: ${{ runner.temp }}/P3-verified.json
           if-no-files-found: error
           retention-days: 1
-      - name: Isolated Apple same-store, migration and certificate retirement prototype checks (not the shipped product)
-        id: isolated_store
-        if: ${{ !cancelled() && steps.isolation_checkout.outcome == 'success' }}
-        timeout-minutes: 10
-        run: python3 -B Tests/PersistencePreview/run.py --result "$RUNNER_TEMP/Feather-persistence-preview.json"
-      - name: Record separate prototype outcomes (including failures)
-        if: ${{ !cancelled() && (steps.isolated_store.outcome == 'success' || steps.isolated_store.outcome == 'failure') }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: Feather-isolated-persistence-preview
-          path: ${{ runner.temp }}/Feather-persistence-preview.json
-          if-no-files-found: error
-          retention-days: 3
       - name: Observe real Apple ActivityKit state and exact same daemon attempt in two processes (isolated simulator)
         id: actual_activity
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}

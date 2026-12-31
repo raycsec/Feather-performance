@@ -1,0 +1,11 @@
+{
+  "entityVersionHashes": {
+    "AltSource": "ab659d20bea98828f6baab8e99c78137d5433f1816acd18b78d3a8e78c8114ec",
+    "AppSourceMetadata": "0f6aa4108f29d2ab816c59676865b5b913f8d18c023f7da546e97c9050ec96b2",
+    "CertificatePair": "43d8dd8ac84b26da9424d5220be4ef36ab071b29c8a1f89f5d8e4e23699d6e27",
+    "Imported": "a5cbe1e3492c18bc87ce342a75b247e3d878e0635c38acd5acb60a0ee08cba67",
+    "Signed": "0714b3e27c04f32ccba4fffb8762996be21ef53e2db2449542ebd4d99026b036"
+  },
+  "source": "e5654d2b1e1e546bccd9120a3f69048118041e32",
+  "verifiedProductSHA256": "f0e58c5b863d1f906a5180cc4450068d5521b4c4a374852dfc1feb767c28ff33"
+}

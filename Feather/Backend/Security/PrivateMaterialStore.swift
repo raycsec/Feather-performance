@@ -256,12 +256,12 @@ final class PrivateMaterialMigration {
 		guard let st = try d.info("pairingFile.plist"), st.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), st.st_nlink == 1 else { throw MaterialError.unsafe }
 		return d.url.appendingPathComponent("pairingFile.plist").path
 	}
-	func deleteCertificates(_ id:String?) throws {
+	func deleteCertificates(_ id:String) throws {
 		try prepare(); lock.lock(); defer { lock.unlock() }
-		guard !incomplete, id.map(Self.validID) ?? true else { throw MaterialError.conflict }
+		guard !incomplete, Self.validID(id) else { throw MaterialError.conflict }
 		let d = try MaterialDir(root).dir("Certificates")
-		for n in try id.map({[$0]}) ?? d.names().filter(Self.validID) where try d.info(n) != nil {
-			_ = try d.dir(n); try FileManager.default.removeItem(at:d.url.appendingPathComponent(n))
+		if try d.info(id) != nil {
+			_ = try d.dir(id); try FileManager.default.removeItem(at:d.url.appendingPathComponent(id))
 		}
 		try d.sync()
 	}
@@ -276,7 +276,7 @@ enum PrivateMaterialStore {
 		catch { UserDefaults.standard.set(true,forKey:"Feather.privateMigrationNeedsReview"); throw error }
 	}
 	static func certificateDirectory(_ id:String) throws -> URL { try migration.privateDirectory(id) }
-	static func deleteCertificates(_ id:String? = nil) throws { try migration.deleteCertificates(id) }
+	static func deleteCertificates(_ id:String) throws { try migration.deleteCertificates(id) }
 	static func pairingPath() -> String? { try? migration.pairingPath() }
 	#if os(iOS)
 	static func selectedData(_ source:URL) throws -> Data {

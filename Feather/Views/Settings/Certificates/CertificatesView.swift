@@ -12,6 +12,8 @@ import NimbleViews
 struct CertificatesView: View {
 	@AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
 	
+	@AppStorage(Storage.cleanupIssueKey) private var _cleanupPending: Bool = false
+
 	@State private var _isAddingPresenting = false
 	@State private var _isRenamingPresenting = false
 	@State private var _isSelectedInfoPresenting: CertificatePair?
@@ -61,6 +63,13 @@ struct CertificatesView: View {
 			}
 		}
 		.toolbar {
+			if _cleanupPending {
+				ToolbarItem(placement: .navigationBarLeading) {
+					Button { Storage.shared.retireCertificates(nil) } label: {
+						Label(issueText("Retry certificate cleanup"), systemImage: "arrow.clockwise")
+					}
+				}
+			}
 			NBToolbarButton(
 				systemImage: "plus",
 				style: .icon,
@@ -82,8 +91,7 @@ struct CertificatesView: View {
 			TextField(.localized("Nickname"), text: $_newNickname)
 			Button(.localized("Cancel"), role: .cancel) { }
 			Button(.localized("OK")) {
-				cert.nickname = _newNickname.isEmpty ? nil : _newNickname
-				Storage.shared.saveContext()
+				Storage.shared.updateCertificate(cert, .nickname(_newNickname.isEmpty ? nil : _newNickname))
 			}
 		}
 	}

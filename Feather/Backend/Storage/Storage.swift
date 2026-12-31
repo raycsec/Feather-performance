@@ -15,18 +15,14 @@ final class Storage: ObservableObject {
 	
 	private let _name: String = "Feather"
 
-	init(inMemory: Bool = false) {
+	private init() {
 		container = NSPersistentContainer(name: _name)
 
-		if inMemory {
-			container.persistentStoreDescriptions.first?.url =
-				URL(fileURLWithPath: "/dev/null")
-		}
-		
+
 		container.persistentStoreDescriptions.first?.shouldMigrateStoreAutomatically = true
 		container.persistentStoreDescriptions.first?.shouldInferMappingModelAutomatically = true
 
-		_loadPersistentStore()
+		// LibraryAccess opens this same container before any library consumers are admitted.
 		container.viewContext.automaticallyMergesChangesFromParent = true
 		container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
 	}
@@ -53,15 +49,4 @@ final class Storage: ObservableObject {
 		return "\((try? context.count(for: request)) ?? 0)"
 	}
 
-	private func _loadPersistentStore() {
-		// A locked device, a full disk, or a migration failure does not imply
-		// corruption. Never erase a library (or replace it with an empty one)
-		// as a side effect of trying to open its index.
-		container.loadPersistentStores { _, error in
-			if let error {
-				let reason = error as NSError
-				fatalError("Unable to open Feather library (\(reason.domain): \(reason.code)). No reset was performed. Unlock the device, check free space and reopen Feather.")
-			}
-		}
-	}
 }

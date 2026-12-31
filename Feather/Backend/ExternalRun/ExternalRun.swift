@@ -236,6 +236,7 @@ enum ExternalRun {
                               Storage.shared.getFile(.certificate,from:certificate)==key else {
                             throw JobIssue(reason:.signingReviewChanged)
                         }
+                        try Storage.shared.checkSigningCertificate(certificate, id: selectedID)
                     }
                     try validateRecord()
                     let password=try Storage.shared.certificatePassword(certificate)

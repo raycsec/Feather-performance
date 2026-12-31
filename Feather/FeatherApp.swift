@@ -11,20 +11,25 @@ import IDeviceSwift
 import OSLog
 
 @main
-struct FeatherApp: App {
+@MainActor struct FeatherApp: App {
 	@State private var incomingFolder: ExternalFolderOpen?
+	@State private var launchFile: LaunchFileLease?
+	@State private var folderLease: LaunchFileLease?
+	@State private var reselectNotice = false
 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 	
 	let heartbeat = HeartbeatManager.shared
 	
-	let storage = Storage.shared
+	@ObservedObject private var library = LibraryAccess.shared
+	private let storage = Storage.shared
 	
 	var body: some Scene {
 		WindowGroup {
-			VariedTabbarView()
+			Group {
+			if library.ready {
+				VariedTabbarView()
 				.environment(\.managedObjectContext, storage.context)
-				.onOpenURL(perform: _handleURL)
-				.sheet(item: $incomingFolder) { incoming in
+				.sheet(item: $incomingFolder, onDismiss: { folderLease = nil }) { incoming in
 					ExternalAppFolderView(initialURL: incoming.url)
 						.environment(\.managedObjectContext, storage.context)
 						.showingJobProgress()
@@ -46,10 +51,48 @@ struct FeatherApp: App {
 
 					UIApplication.topViewController()?.view.window?.tintColor = UIColor(Color(hex: UserDefaults.standard.string(forKey: "Feather.userTintColor") ?? "#848ef9"))
 				}
+			} else {
+				LibraryUnavailableView(access: library, deferredOpen: reselectNotice)
+			}
+			}
+			.onOpenURL(perform: _receiveOpenURL)
+			.onChange(of: library.gate.phase) { phase in
+				if phase == .ready, let file = launchFile {
+					launchFile = nil
+					_handleURL(file.url, lease:file)
+				} else if case .unavailable = phase, launchFile != nil {
+					launchFile = nil; reselectNotice = true
+				}
+			}
+			.alert(NSLocalizedString("Library unavailable",tableName:"StoreStartup",comment:""),
+				isPresented: Binding(get:{ library.ready && reselectNotice },set:{ if !$0 { reselectNotice = false } })) {
+				Button(.localized("OK")) { reselectNotice = false }
+			} message: {
+				Text(verbatim:NSLocalizedString("After the library opens, select the original file or link again.",tableName:"StoreStartup",comment:""))
+			}
 		}
 	}
-	
-	private func _handleURL(_ url: URL) {
+
+	private func _receiveOpenURL(_ url: URL) {
+		if library.ready { _handleURL(url); return }
+		// Preserve a single explicit, normal cold-launch Files open in memory.
+		// Do not queue credentials, URL actions or work offered after a real failure.
+		// No file is copied and no action is taken while the store is unavailable.
+		switch library.gate.phase {
+		case .closed, .opening:
+			let ext = url.pathExtension.lowercased()
+			if launchFile == nil, url.isFileURL, (url.host?.isEmpty != false || url.host == "localhost"),
+				url.user == nil, url.password == nil, ["app","ipa","tipa","zip"].contains(ext),
+				url.query == nil, url.fragment == nil {
+				launchFile = LaunchFileLease(url); return
+			}
+		default: break
+		}
+		reselectNotice = true
+	}
+
+	private func _handleURL(_ url: URL, lease: LaunchFileLease? = nil) {
+		guard library.ready else { return }
 		if url.scheme == "feather" {
 			if url.host == "import-certificate" {
 				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
@@ -89,16 +132,25 @@ struct FeatherApp: App {
 			}
         } else if let request = ExternalFolderOpen(url) {
             // Don't replace an already-open review or start an import/sign/install.
-            if incomingFolder == nil { incomingFolder = request }
+            if incomingFolder == nil { folderLease = lease; incomingFolder = request }
         } else if url.isFileURL {
             ExternalDocumentRouter.route([url], accepted: { selected in
-                FR.handlePackageFile(selected) { _ in }
+                FR.handlePackageFile(selected) { _ in withExtendedLifetime(lease) {} }
             })
         }
 	}
 }
 
+/// Holds only an outstanding Files handoff; never encoded or put in the log.
+private final class LaunchFileLease: @unchecked Sendable {
+	let url: URL
+	private let scoped: Bool
+	init(_ url: URL) { self.url = url; self.scoped = url.startAccessingSecurityScopedResource() }
+	deinit { if scoped { url.stopAccessingSecurityScopedResource() } }
+}
+
 class AppDelegate: NSObject, UIApplicationDelegate {
+	private var libraryObserver: NSObjectProtocol?
 	func application(
 		_ application: UIApplication,
 		didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
@@ -106,13 +158,24 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		#if os(iOS) && !targetEnvironment(macCatalyst)
 		InboxProcessingScheduler.shared.register()
 		#endif
-		HeartbeatManager.setPairingFileResolver { PrivateMaterialStore.pairingPath() }
-		DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
-		Storage.shared.migrateCertificatePasswords()
+		// The daemon/inbox can still deliver protected transfers without the library.
+		// Delay destructive or database-dependent reconciliation until this exact store opens.
+		libraryObserver = NotificationCenter.default.addObserver(forName:LibraryAccess.becameReady, object:nil, queue:.main) { _ in
+			MainActor.assumeIsolated {
+				guard LibraryAccess.shared.ready else { return }
+                // The pinned heartbeat library returns no path until a resolver is provided.
+                // Don't eagerly relocate old files when the actual library is unavailable.
+                HeartbeatManager.setPairingFileResolver { PrivateMaterialStore.pairingPath() }
+                DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
+				Storage.shared.migrateCertificatePasswords()
+				LibraryPayload.recover(Storage.shared)
+				DownloadManager.shared.libraryBecameAvailable()
+			}
+		}
 		_createPipeline()
 		_createDocumentsDirectories()
 		JobCenter.shared.bootstrap()
-		LibraryPayload.recover(Storage.shared)
+		LibraryAccess.shared.request(.launch)
 		_ = DownloadManager.shared // Reattach OS transfers and recover received archives independent of the selected tab.
 		JobPaceStore.shared.start()
 		#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
@@ -159,7 +222,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 	}
 	
 	func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
-		DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
-		Storage.shared.migrateCertificatePasswords()
+        if LibraryAccess.shared.ready {
+            DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
+            Storage.shared.migrateCertificatePasswords()
+        } else { LibraryAccess.shared.request(.unlock) }
 	}
 }

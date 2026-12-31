@@ -67,13 +67,13 @@ final class DownloadManager: NSObject, ObservableObject {
         return DownloadValidator(digest:digest(url.absoluteString+"\u{0}"+tag),length:n)
     }
     private static func sourceHint(_ p:SourceAppProvenance?) -> InboxSource? {
-        guard let p, let repo=Storage.shared.getSources().first(where:{$0.sourceURL==p.sourceRepositoryURL}),
+        guard LibraryAccess.shared.ready, let p, let repo=Storage.shared.getSources().first(where:{$0.sourceURL==p.sourceRepositoryURL}),
               !repo.objectID.isTemporaryID else { return nil }
         let hint=InboxSource(repositoryKey:digest(repo.objectID.uriRepresentation().absoluteString),bundleID:p.sourceAppIdentifier,version:p.sourceAppVersion)
         return hint.valid ? hint : nil
     }
     private static func provenance(_ hint: InboxSource?) -> SourceAppProvenance? {
-        guard let hint, hint.valid, let repo=Storage.shared.getSources().first(where:{
+        guard LibraryAccess.shared.ready, let hint, hint.valid, let repo=Storage.shared.getSources().first(where:{
             digest($0.objectID.uriRepresentation().absoluteString)==hint.repositoryKey
         }), let url=repo.sourceURL else { return nil }
         return SourceAppProvenance(sourceRepositoryURL:url,sourceRepositoryIdentifier:repo.identifier,sourceRepositoryName:repo.name,
@@ -210,8 +210,10 @@ final class DownloadManager: NSObject, ObservableObject {
     }
     private func discard(_ id:UUID) { Task.detached(priority:.utility) { try? DownloadInbox.shared.discard(id) } }
 
+    func libraryBecameAvailable() { recoverForeground() }
+
     private func recoverForeground() {
-        guard UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable, !scanInProgress else { return }
+        guard LibraryAccess.shared.ready, UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable, !scanInProgress else { return }
         guard JobCenter.shared.reconcileJournalAfterUnlock() else { return }
         scanInProgress=true
         Task {
@@ -254,7 +256,7 @@ final class DownloadManager: NSObject, ObservableObject {
     /// A person explicitly requested this **one** interrupted import. Do not authorize another
     /// item on an incidental scene activation or network callback.
     func resumeReceivedImport(_ id: UUID) {
-        guard JobCenter.shared.jobs.first(where: { $0.id == id })?.requiresInboxConsent == true else { return }
+        guard LibraryAccess.shared.ready, JobCenter.shared.jobs.first(where: { $0.id == id })?.requiresInboxConsent == true else { return }
         Task {
             guard UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable,
                   let scan = try? await Task.detached(priority:.utility, operation: { try DownloadInbox.shared.scan() }).value else { return }
@@ -268,7 +270,7 @@ final class DownloadManager: NSObject, ObservableObject {
     /// our local compute. A denial, a locked store or lack of BGProcessing support does not
     /// grant permission to process in the network wake or to discard the received copy.
     private func received(_ receipt: InboxReceipt) {
-        if UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable {
+        if LibraryAccess.shared.ready && UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable {
             begin(receipt, trigger:.foreground)
             return
         }
@@ -286,7 +288,7 @@ final class DownloadManager: NSObject, ObservableObject {
     @discardableResult
     func begin(_ receipt:InboxReceipt, trigger:InboxTrigger, completion: ((Bool) -> Void)? = nil) -> Bool {
         let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
-        guard !processing.contains(id), UIApplication.shared.isProtectedDataAvailable,
+        guard LibraryAccess.shared.ready, !processing.contains(id), UIApplication.shared.isProtectedDataAvailable,
               trigger == .scheduled || UIApplication.shared.applicationState == .active else { return false }
         jobs.bootstrap()
         // Never discard by old UUID alone when a stale delegate/scan races a newer generation.

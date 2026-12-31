@@ -17006,6 +17006,386 @@
           }
         }
       }
+    },
+    "Certificate deletion was not saved. The original files and passwords were not removed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحفظ حذف الشهادة. لم تُحذف الملفات الأصلية ولا كلمات السر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstranění certifikátu nebylo uloženo. Původní soubory ani hesla nebyly odstraněny."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Löschen des Zertifikats wurde nicht gespeichert. Die ursprünglichen Dateien und Passwörter wurden nicht entfernt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se guardó la eliminación del certificado. No se eliminaron los archivos originales ni las contraseñas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La suppression du certificat n’a pas été enregistrée. Les fichiers d’origine et les mots de passe ont été conservés."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghapusan sertifikat tidak tersimpan. File asli dan kata sandi tidak dihapus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’eliminazione del certificato non è stata salvata. I file originali e le password non sono stati rimossi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書の削除を保存できませんでした。元のファイルとパスワードは削除されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서 삭제를 저장하지 못했습니다. 원본 파일과 암호는 삭제되지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikato pašalinimas neišsaugotas. Pradiniai failai ir slaptažodžiai nepašalinti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie zapisano usunięcia certyfikatu. Oryginalne pliki i hasła nie zostały usunięte."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить удаление сертификата. Исходные файлы и пароли не удалены."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifika silme işlemi kaydedilmedi. Özgün dosyalar ve parolalar silinmedi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không lưu được thao tác xóa chứng chỉ. Các tệp gốc và mật khẩu chưa bị xóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "证书删除未提交，原始文件和密码均未删除。"
+          }
+        }
+      }
+    },
+    "Private certificate cleanup is pending. Unlock the device, check free space and retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكتمل تنظيف بيانات الشهادة الخاصة. افتح قفل الجهاز وتحقق من المساحة المتاحة ثم أعد المحاولة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čištění soukromých dat certifikátu není dokončeno. Odemkněte zařízení, zkontrolujte volné místo a zkuste to znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bereinigung der privaten Zertifikatsdaten steht noch aus. Entsperre das Gerät, prüfe den freien Speicher und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limpieza de los datos privados del certificado está pendiente. Desbloquea el dispositivo, comprueba el espacio libre y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nettoyage des données privées du certificat est en attente. Déverrouillez l’appareil, vérifiez l’espace disponible et réessayez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembersihan data pribadi sertifikat masih tertunda. Buka kunci perangkat, periksa ruang kosong, lalu coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pulizia dei dati privati del certificato è in sospeso. Sblocca il dispositivo, controlla lo spazio libero e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書の非公開データの消去が完了していません。デバイスのロックを解除し、空き容量を確認して再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서의 비공개 데이터 정리가 완료되지 않았습니다. 기기를 잠금 해제하고 여유 공간을 확인한 후 다시 시도하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privatūs sertifikato duomenys dar neišvalyti. Atrakinkite įrenginį, patikrinkite laisvą vietą ir bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czyszczenie prywatnych danych certyfikatu jest w toku. Odblokuj urządzenie, sprawdź wolne miejsce i spróbuj ponownie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистка закрытых данных сертификата не завершена. Разблокируйте устройство, проверьте свободное место и повторите попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel sertifika verilerinin temizliği tamamlanmadı. Aygıtın kilidini açın, boş alanı kontrol edin ve yeniden deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa hoàn tất việc dọn dữ liệu riêng của chứng chỉ. Hãy mở khóa thiết bị, kiểm tra dung lượng trống rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "证书私有数据尚未清理完毕。请解锁设备、检查剩余空间后重试。"
+          }
+        }
+      }
+    },
+    "Retry certificate cleanup": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة محاولة تنظيف بيانات الشهادة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkusit znovu vyčistit data certifikátu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zertifikatsdaten erneut bereinigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar la limpieza del certificado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer de nettoyer les données du certificat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba bersihkan data sertifikat lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova a pulire i dati del certificato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書データの消去を再試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서 데이터 정리 다시 시도"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar kartą valyti sertifikato duomenis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponów czyszczenie danych certyfikatu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить очистку данных сертификата"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifika temizliğini yeniden dene"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử dọn dữ liệu chứng chỉ lần nữa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试清理证书数据"
+          }
+        }
+      }
+    },
+    "The certificate could not be updated. Reopen Certificates and retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تحديث الشهادة. أعد فتح قسم الشهادات وحاول مجددًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certifikát se nepodařilo aktualizovat. Otevřete znovu Certifikáty a zkuste to znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Zertifikat konnte nicht aktualisiert werden. Öffne „Zertifikate“ erneut und versuche es noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar el certificado. Vuelve a abrir Certificados e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de mettre à jour le certificat. Rouvrez Certificats et réessayez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikat tidak dapat diperbarui. Buka kembali Sertifikat dan coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile aggiornare il certificato. Riapri Certificati e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "証明書を更新できませんでした。「証明書」を開き直して再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증서를 업데이트하지 못했습니다. 인증서 화면을 다시 열고 재시도하세요."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko atnaujinti sertifikato. Iš naujo atverkite sertifikatų skiltį ir bandykite dar kartą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zaktualizować certyfikatu. Otwórz ponownie Certyfikaty i spróbuj jeszcze raz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось обновить сертификат. Снова откройте раздел сертификатов и повторите попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifika güncellenemedi. Sertifikalar bölümünü yeniden açıp tekrar deneyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không cập nhật được chứng chỉ. Mở lại mục Chứng chỉ rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法更新证书。请重新打开证书页面后重试。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

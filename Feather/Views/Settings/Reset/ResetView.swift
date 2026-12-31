@@ -180,29 +180,24 @@ extension ResetView {
         catch { return }
     }
 
-	static func resetCertificates(resetAll: Bool = false) {
-		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
-		do {
-			let certs = Storage.shared.getAllCertificates()
-			for cert in certs { _ = try Storage.shared.certificatePassword(cert) }
-			let ids = certs.compactMap(\.uuid)
-			try PrivateMaterialStore.deleteCertificates()
-			for id in ids { try CertificateSecret.remove(id) }
-			Storage.shared.clearContext(request: CertificatePair.fetchRequest())
-		} catch { Storage.showCredentialAccessError() }
+	static func resetCertificates(afterCommit: (() -> Void)? = nil) {
+		Storage.shared.retireCertificates(.all) { committed in
+			guard committed else { return }
+			UserDefaults.standard.set(0, forKey: "feather.selectedCert")
+			afterCommit?()
+		}
 	}
-	
+
 	static func resetUserDefaults() {
 		UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
 	}
 	
 	static func resetAll() {
-		clearWorkCache()
-		clearNetworkCache()
-		resetSources()
-		deleteSignedApps()
-		deleteImportedApps()
-		resetCertificates(resetAll: true)
-		resetUserDefaults()
+		resetCertificates {
+			clearWorkCache(); clearNetworkCache(); resetSources(); deleteSignedApps(); deleteImportedApps()
+			let pending = UserDefaults.standard.bool(forKey: Storage.cleanupIssueKey)
+			resetUserDefaults()
+			if pending { UserDefaults.standard.set(true, forKey: Storage.cleanupIssueKey) }
+		}
 	}
 }

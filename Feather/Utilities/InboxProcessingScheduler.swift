@@ -14,6 +14,10 @@ final class InboxProcessingScheduler {
     private var active: BGProcessingTask?
     private var consumer: UUID?
     private var protectionObserver: NSObjectProtocol?
+    private var storeObserver: NSObjectProtocol?
+    private var openTimeout: Task<Void,Never>?
+    private var storeAdmission = InboxStoreAdmission()
+
 
     // Static BGProcessing handlers, unlike continued processing, register by end of launch.
     func register() {
@@ -55,9 +59,49 @@ final class InboxProcessingScheduler {
                 self.stop(grant, reason:.backgroundTimeExpired)
             }
         }
+        let access = LibraryAccess.shared
+        storeAdmission.opened(at: .now)
+        storeObserver = NotificationCenter.default.addObserver(forName: LibraryAccess.openAttemptEnded,
+            object: access, queue: .main) { [weak self, weak grant] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let grant else { return }
+                    self.evaluate(grant)
+                }
+            }
+        if access.gate.phase == .closed { access.request(.launch) }
+        evaluate(grant)
+    }
+
+    private func clearOpenWait() {
+        openTimeout?.cancel()
+        openTimeout = nil
+        if let storeObserver { NotificationCenter.default.removeObserver(storeObserver) }
+        storeObserver = nil
+    }
+
+    private func evaluate(_ grant: BGProcessingTask) {
+        guard active === grant else { return }
+        switch storeAdmission.observe(LibraryAccess.shared.gate.phase,
+                                     protected: UIApplication.shared.isProtectedDataAvailable, at: .now) {
+        case .ignore: return
+        case .reject: finish(grant, success:false)
+        case let .awaitOpen(deadline):
+            guard openTimeout == nil else { return }
+            openTimeout = Task { [weak self, weak grant] in
+                do { try await ContinuousClock().sleep(until: deadline) } catch { return }
+                guard let self, let grant else { return }
+                self.evaluate(grant)
+            }
+        case .admit:
+            clearOpenWait()
+            consume(grant)
+        }
+    }
+
+    private func consume(_ grant: BGProcessingTask) {
         Task {
             let jobs = JobCenter.shared
-            guard UIApplication.shared.isProtectedDataAvailable, jobs.reconcileJournalAfterUnlock(),
+            guard active === grant, LibraryAccess.shared.ready, UIApplication.shared.isProtectedDataAvailable, jobs.reconcileJournalAfterUnlock(),
                   let scan = try? await Task.detached(priority:.utility, operation: { try DownloadInbox.shared.scan() }).value
                 else { finish(grant, success:false); return }
             // Cancellation during the filesystem scan must not start a worker or redeem a receipt.
@@ -85,6 +129,7 @@ final class InboxProcessingScheduler {
 
     private func finish(_ grant: BGProcessingTask, success: Bool) {
         guard active === grant else { return }
+        clearOpenWait(); storeAdmission.closed()
         grant.expirationHandler = nil; active = nil; consumer = nil
         grant.setTaskCompleted(success:success)
     }
