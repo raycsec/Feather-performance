@@ -65,13 +65,19 @@ static int restore_dense(Job *j,size_t n){
     }
     return (pos==n&&(j->op==FS_GC||lit==dn))||fail(j,EBADMSG);
 }
-static int save_block(Job *j,size_t n){
+static int save_block(Job *j,size_t n,const Hash *first_prefix){
     Byte key[32];char name[65];
     // The private decoded buffer was already proven against this digest.
     // Repetitive spans (empty pages, assets) do not need the same block hash
     // again after exact full-byte comparison. put() still checks the current
     // canonical inode/generation and its complete bytes before reuse.
-    if(j->base_cache.n==n&&!memcmp(j->original,j->base,n))memcpy(key,j->base_cache.key,sizeof(key));
+    // Only the first complete block of a multi-block file shares the same
+    // input prefix as its running full-file hash. Finalize a VALUE copy of
+    // the backend's plain SHA256_CTX / CC_SHA256_CTX. The live context is
+    // untouched and later covers the complete file. No externally supplied
+    // digest or length can opt a block into this path.
+    if(first_prefix){Hash snapshot=*first_prefix;hend(&snapshot,key);}
+    else if(j->base_cache.n==n&&!memcmp(j->original,j->base,n))memcpy(key,j->base_cache.key,sizeof(key));
     else sha(j->original,n,key);
     memcpy(j->written_block_sha,key,32);hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
     struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW))return put(j,j->original,n,key)&&single(j,key,n);

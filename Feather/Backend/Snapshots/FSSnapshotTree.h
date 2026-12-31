@@ -121,7 +121,7 @@ static int capture_node(Job *j,int parent,char *name,int depth){
         while(ok&&n&&running(j)){size_t k=n>BLOCK?BLOCK:(size_t)n;
             if(!readn(fd,j->original,k)){ok=fail(j,errno);break;}
             if(size>BLOCK)hadd(&h,j->original,k);
-            ok=save_block(j,k)&&report(j,k);n-=k;}
+            ok=save_block(j,k,size>BLOCK&&n==size?&h:NULL)&&report(j,k);n-=k;}
         if(ok){Byte file[32];capture_file_digest(j,size,&h,file);ok=raw(j,file,32);}
     }else if(ok&&type=='D'){
         DIR *d=list(fd);if(!d)ok=fail(j,errno);

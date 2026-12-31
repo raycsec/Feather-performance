@@ -104,7 +104,8 @@ int fs_snapshot_import_native_entry(FSSnapshotImport *t,const char *path,int fd)
 static int fi_flush(FSSnapshotImport *t){
     if(!t->buffered)return 0;
     size_t n=t->buffered;t->buffered=0;
-    if(!save_block(t->j,n)||!report(t->j,n))return t->j->err;
+    const Hash *first=(n==BLOCK && t->entry_size>BLOCK && t->remaining==t->entry_size-BLOCK)?&t->file_hash:NULL;
+    if(!save_block(t->j,n,first)||!report(t->j,n))return t->j->err;
     if(t->cp&&t->cp->tracking){
         FIResume *c=t->cp;if(c->blocks>=CP_MAX_BLOCKS)return import_errno(t->j,EOVERFLOW);
         memcpy(c->rec.keys[c->blocks++],t->j->written_block_sha,32);
