@@ -1,5 +1,7 @@
 # Feather 性能分支
 
+P9 分支版本：**2.11.0**（主 App 与实时活动扩展的 Release 显示版本、构建号一致）。这是本派生项目的版本，不是原项目官方发行；下载及验收状态以对应提交的测试预发布记录为准。
+
 ![Feather](.github/landing.png)
 
 [English](README.md) · [下载测试构建](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [各版本验收记录](Docs/build-evidence/)

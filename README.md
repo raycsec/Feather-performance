@@ -1,5 +1,7 @@
 # Feather — performance fork
 
+P9 fork version: **2.11.0** (Release marketing/build, host and Live Activity widget). This is this fork’s version, not an upstream release. See the same-commit test and prerelease records for availability.
+
 ![Feather](.github/landing.png)
 
 [简体中文](README.zh-CN.md) · [Test builds](https://github.com/raycsec/Feather-performance/actions/workflows/feather-performance.yml?query=branch%3Awork%2Fperformance-background) · [Verification records](Docs/build-evidence/)

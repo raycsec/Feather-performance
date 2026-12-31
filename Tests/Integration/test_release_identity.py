@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from release_identity import HOST, WIDGET, RELEASE_ID, check_archive, check_plists
+from release_identity import HOST, WIDGET, RELEASE_ID, check_archive, check_plists, configured_release_version
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,6 +19,27 @@ class ReleaseIdentity(unittest.TestCase):
                                   .replace(b"$(PRODUCT_BUNDLE_IDENTIFIER)", RELEASE_ID.encode()))
         self.host["CFBundleIdentifier"] = RELEASE_ID
         self.ext = {"CFBundleIdentifier": RELEASE_ID + ".activity"}
+        version = configured_release_version()
+        for target in (self.host,self.ext):
+            target.update(CFBundleShortVersionString=version, CFBundleVersion=version)
+
+
+    def test_old_consistent_marketing_and_build_versions_are_rejected(self):
+        old = "2.10.0"
+        self.assertGreater(tuple(map(int,configured_release_version().split("."))), (2,10,0))
+        for target in (self.host,self.ext):
+            target.update(CFBundleShortVersionString=old,CFBundleVersion=old)
+        with self.assertRaisesRegex(ValueError, "release CFBundleShortVersionString"):
+            check_plists(self.host,self.ext)
+
+    def test_every_packaged_target_version_field_must_match_the_configuration(self):
+        for role in ("host","widget"):
+            for key in ("CFBundleVersion","CFBundleShortVersionString"):
+                with self.subTest(role=role,key=key):
+                    host,widget=copy.deepcopy(self.host),copy.deepcopy(self.ext)
+                    (host if role=="host" else widget)[key]="2.10.0"
+                    with self.assertRaisesRegex(ValueError,"wrong "+role+" release "+key):
+                        check_plists(host,widget)
 
     def test_binary_archive(self):
         stream = io.BytesIO()
