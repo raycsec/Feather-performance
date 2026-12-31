@@ -11716,6 +11716,309 @@
           }
         }
       }
+    },
+    "This PKCS#12 file is missing the required integrity check. It was not imported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتقر ملف PKCS#12 هذا إلى فحص السلامة المطلوب. لم يُستورد الملف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto souboru PKCS#12 chybí požadovaná kontrola integrity. Soubor nebyl importován."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser PKCS#12-Datei fehlt die erforderliche Integritätsprüfung. Die Datei wurde nicht importiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PKCS#12 file is missing the required integrity check. It was not imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo PKCS#12 carece del control de integridad requerido. No se ha importado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier PKCS#12 ne contient pas le contrôle d’intégrité requis. Il n’a pas été importé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas PKCS#12 ini tidak memiliki pemeriksaan integritas yang diwajibkan. Berkas tidak diimpor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In questo file PKCS#12 manca il controllo di integrità richiesto. Il file non è stato importato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この PKCS#12 ファイルには必要な整合性チェックがありません。ファイルはインポートされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 PKCS#12 파일에는 필수 무결성 검사 정보가 없습니다. 파일을 가져오지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šiame PKCS#12 faile nėra būtinos vientisumo patikros. Failas neimportuotas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tym pliku PKCS#12 brakuje wymaganej kontroli integralności. Plik nie został zaimportowany."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этом файле PKCS#12 отсутствует обязательная проверка целостности. Файл не импортирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu PKCS#12 dosyasında gerekli bütünlük denetimi yok. Dosya içe aktarılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp PKCS#12 này thiếu bước kiểm tra tính toàn vẹn bắt buộc. Tệp chưa được nhập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 PKCS#12 文件缺少必需的完整性校验，未导入。"
+          }
+        }
+      }
+    },
+    "This PKCS#12 file was read, but a protection algorithm is unavailable under the current security settings. This does not establish that the password is wrong.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت قراءة ملف PKCS#12، لكن إحدى خوارزميات الحماية غير متاحة ضمن إعدادات الأمان الحالية. لا يثبت ذلك أن كلمة السر غير صحيحة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor PKCS#12 byl načten, ale jeden z ochranných algoritmů není při současném nastavení zabezpečení dostupný. To nedokazuje, že je heslo nesprávné."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die PKCS#12-Datei wurde gelesen, aber unter den aktuellen Sicherheitseinstellungen ist ein Schutzalgorithmus nicht verfügbar. Daraus lässt sich nicht schließen, dass das Passwort falsch ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PKCS#12 file was read, but a protection algorithm is unavailable under the current security settings. This does not establish that the password is wrong."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha leído el archivo PKCS#12, pero la configuración de seguridad actual no permite utilizar uno de sus algoritmos de protección. Esto no demuestra que la contraseña sea incorrecta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier PKCS#12 a été lu, mais un algorithme de protection n’est pas disponible avec les réglages de sécurité actuels. Cela ne prouve pas que le mot de passe est incorrect."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas PKCS#12 ini berhasil dibaca, tetapi salah satu algoritme perlindungannya tidak tersedia dengan pengaturan keamanan saat ini. Hal ini tidak membuktikan bahwa kata sandinya salah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file PKCS#12 è stato letto, ma un algoritmo di protezione non è disponibile con le impostazioni di sicurezza attuali. Questo non dimostra che la password sia errata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この PKCS#12 ファイルは読み取れましたが、現在のセキュリティ設定では保護に使われているアルゴリズムの一つを利用できません。これだけでは、パスワードが正しくないとは判断できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 PKCS#12 파일을 읽었지만 현재 보안 설정에서는 보호 알고리즘 중 하나를 사용할 수 없습니다. 이것만으로 암호가 틀렸다고 판단할 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šis PKCS#12 failas perskaitytas, tačiau pagal dabartines saugos nuostatas vienas iš apsaugos algoritmų neprieinamas. Tai neįrodo, kad slaptažodis neteisingas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytano plik PKCS#12, ale przy obecnych ustawieniach zabezpieczeń jeden z algorytmów ochrony jest niedostępny. Nie dowodzi to, że hasło jest nieprawidłowe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл PKCS#12 прочитан, но при текущих настройках безопасности один из алгоритмов защиты недоступен. Это не означает, что пароль неверен."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu PKCS#12 dosyası okundu ancak geçerli güvenlik ayarlarıyla koruma algoritmalarından biri kullanılamıyor. Bu, parolanın yanlış olduğunu göstermez."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đọc tệp PKCS#12 này, nhưng một thuật toán bảo vệ không khả dụng với cài đặt bảo mật hiện tại. Điều đó không chứng minh rằng mật khẩu sai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已读取此 PKCS#12 文件，但在当前安全设置下，其中一种保护算法不可用。这不能证明密码有误。"
+          }
+        }
+      }
+    },
+    "The current reader cannot verify this PKCS#12 file’s PBMAC1 integrity protection. It was not imported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستطيع القارئ الحالي التحقق من سلامة ملف PKCS#12 هذا باستخدام آلية PBMAC1. لم يُستورد الملف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuální čtečka nedokáže ověřit integritu tohoto souboru PKCS#12 chráněnou mechanismem PBMAC1. Soubor nebyl importován."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das aktuelle Lesemodul kann den PBMAC1-Integritätsschutz dieser PKCS#12-Datei nicht überprüfen. Die Datei wurde nicht importiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current reader cannot verify this PKCS#12 file’s PBMAC1 integrity protection. It was not imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El lector actual no puede verificar la protección de integridad PBMAC1 de este archivo PKCS#12. No se ha importado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le lecteur actuel ne peut pas vérifier la protection d’intégrité PBMAC1 de ce fichier PKCS#12. Il n’a pas été importé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaca saat ini tidak dapat memverifikasi perlindungan integritas PBMAC1 pada berkas PKCS#12 ini. Berkas tidak diimpor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il lettore attuale non può verificare la protezione dell’integrità PBMAC1 di questo file PKCS#12. Il file non è stato importato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の読み取り機能では、この PKCS#12 ファイルの PBMAC1 による整合性保護を検証できません。ファイルはインポートされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 판독기는 이 PKCS#12 파일의 PBMAC1 무결성 보호를 검증할 수 없습니다. 파일을 가져오지 않았습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dabartinė skaitymo priemonė negali patikrinti šio PKCS#12 failo vientisumo apsaugos PBMAC1. Failas neimportuotas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obecny czytnik nie może zweryfikować zabezpieczenia integralności PBMAC1 tego pliku PKCS#12. Plik nie został zaimportowany."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используемое средство чтения не может проверить целостность этого файла PKCS#12, защищённую с помощью PBMAC1. Файл не импортирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli okuyucu bu PKCS#12 dosyasının PBMAC1 bütünlük korumasını doğrulayamıyor. Dosya içe aktarılmadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trình đọc hiện tại không thể xác minh cơ chế bảo vệ tính toàn vẹn PBMAC1 của tệp PKCS#12 này. Tệp chưa được nhập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前读取器无法验证此 PKCS#12 文件的 PBMAC1 完整性保护，未导入。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
