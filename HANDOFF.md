@@ -2,7 +2,7 @@
 
 [第四阶段性能与可靠性验收：R35–42](Docs/REQUIREMENTS-P4.zh-CN.md)。逐项比较相同工作量、保留成绩不佳的候选和未实机项目；不同阶段的改善不可相加。
 
-**P2 真实设备目标制品（不包含 P3/P4）：** [e2c061d 设备作业](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163883193555) 已成功，[原始未签 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/artifacts/18316799846) 内 IPA 本体 15,700,413 B、SHA-256 `010cdb91d1fda05b1044ee15892d6734a9c75fb5765125771d389121c1a9c428`。下载后复核 213 个成员 CRC、3 个 arm64 镜像均无 LC 签名、主/扩展标识正确及 9,825 个编译词表值（含扩展复用项）；[结果](Docs/build-evidence/e2c061d-unsigned.json)。当前未验物理设备签安、启动或后台；两个 P2 模拟器作业另列，不能算为已通过。
+**P2 真实设备目标制品（不包含 P3/P4）：** [e2c061d 设备作业](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163883193555) 已成功，[原始未签 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/artifacts/18316799846) 内 IPA 本体 15,700,413 B、SHA-256 `010cdb91d1fda05b1044ee15892d6734a9c75fb5765125771d389121c1a9c428`。下载后复核 213 个成员 CRC、3 个 arm64 镜像均无 LC 签名、主/扩展标识正确及 9,825 个编译词表值（含扩展复用项）；[结果](Docs/build-evidence/e2c061d-unsigned.json)。当前未验物理设备签安、启动或后台；[Intel 模拟器/系统 Files 的独立证据](Docs/build-evidence/e2c061d-intel-files.json)已通过：iPhone 17/iOS26.2 Release，检查存储、About、选择 66,699 B 自造 ZIP、实际重启；只读文件、导入票据、完整代次与 SQLite 行匹配。另一 [ARM 模拟器](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163895581266) 因 GitHub 托管容量未分配而取消，0步骤。
 
 **P3 接手入口：** [目录/一次性工作流](Docs/P3-DIRECTORY.zh-CN.md)、[R31–34 矩阵](Docs/REQUIREMENTS-P3.zh-CN.md)、[5 GiB 密集完整 HTTP 读回证据](Tests/VirtualOTA/linux-dense5-full.json)。默认源只读、非配对实验虚拟 OTA 须主动启用，scope/系统安装结果不可假定；请按当前精确 SHA 的设备 IPA 与独立 Files UI 作业取证。
 
