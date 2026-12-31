@@ -306,6 +306,34 @@ jobs:
                   assert (len(data),hashlib.sha256(data).hexdigest())==(r["bytes"],r["sha256"])
           PYCODE
 
+  publish_verified_unsigned:
+    name: Publish verified unsigned prerelease
+    needs: [portable, ios]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/work/performance-background' &&
+      github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
+      contains(github.event.head_commit.message, '[ci-ready]') &&
+      needs.portable.result == 'success' && needs.ios.result == 'success'
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Feather-unsigned
+          path: ${{ runner.temp }}/feather-prerelease-input
+          digest-mismatch: error
+      - name: Revalidate, stage exactly two assets and publish; never replace an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B Scripts/publish-unsigned-prerelease.py "$RUNNER_TEMP/feather-prerelease-input" "$RUNNER_TEMP/feather-prerelease-public"
+
   simulator:
     # Device artifacts do not depend on availability of an Apple Silicon simulator slot.
     needs: ios
