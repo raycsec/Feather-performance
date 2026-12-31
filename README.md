@@ -8,6 +8,8 @@ Feather manages iOS apps you own or are authorized to sign. This fork adds a sha
 
 ## Get the unsigned test IPA
 
+Verified P7 example: [device workflow 52972906280, commit `754d559`](https://github.com/raycsec/Feather-performance/actions/runs/52972906280), 15,779,962 bytes. [IPA and integrity](Docs/build-evidence/754d559-unsigned.json) · [Apple migration using the models inside that IPA](Docs/build-evidence/754d559-ipa-model-migration.json).
+
 Verified P6 example: [run 52966695397, commit `8f8f928`](https://github.com/raycsec/Feather-performance/actions/runs/52966695397), **15,693,233 bytes**, [SHA-256 and bundle contents](Docs/build-evidence/8f8f928-unsigned.json). It includes the host and widget. Its [Apple fixture report](Docs/build-evidence/8f8f928-apple-signing-inputs.json) concerns identification and signing review, not device installation.
 
 1. Open **Test builds** above. Select the commit you want on `work/performance-background`; verify that the **ios** job succeeded. A source update, a portable test pass or a successful compile alone does not mean an IPA was produced.
