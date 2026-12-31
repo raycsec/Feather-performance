@@ -51,3 +51,22 @@ python3 -B Tests/UpstreamSigningCompatibility/compare_authorized_outputs.py \
 Use immutable, non-nested local copies under your control; links and special files are unsupported. The witness records **unpacked tree** digests (not IPA archive SHA-256), target inventory, code architectures and defined Mach-O section contents, normalized target plists, other non-signing resource contents/modes, the equality of embedded profile bytes per target, and whether both outputs' public leaf and readable signed declarations match per Mach-O image and architecture. It uses Apple's `codesign` to verify integrity and extracts only the existing **public** certificate into a temporary directory, never your keychain identity. Build provenance, privileged rights/authority, all non-section load-command semantics, online revocation, previous signed rights preservation, installation and launch are **not certified**. Signed inputs with opaque old claims still require independent preservation review. If output flags differ it is a diagnostic, not proof that either version installed or that the other failed. Do not compare a different release, team, capabilities or changing directory as if the inputs were identical.
 
 私有实测条件和生产身份不具备时，应保留“未验证”，不提交任何证书、描述文件、私钥或用户应用。此工具只有一份最小化报告需要写入；公开提交的只是原创夹具的 6 项通用 I/O/结果判定测试。真正的 `codesign` + 已授权 iOS 输出完整比较尚未在此执行。正常比对 `0`、观察到差异 `1`、条件不可判定 `2`。如果末两者发生，保留原始包、按 App 和扩展核对，不据此关闭安全检查。
+
+## P10 当前的真实本地差分（不是 Apple 开发者签名或真机）
+
+在本地 Linux（原版 Git `dcd33d8` 与 P10 `649bbf54` 同一生产源码，后续 `999d516` 只修改独立平台探针）重新执行三组检查。所有输入都是新建的自有惰性控制，不执行二进制、不读取用户数据、不安装、不伪造 Apple 证书。
+
+* [原版/P10 真正的依赖原生清点 12 项](evidence/p10-linux-original-inventory.json)复跑，与既有范围说明一致。新版本没选身份时全部拒绝确认。
+* [实际依赖底层 ad hoc SignFolder](evidence/p10-linux-native-adhoc.json)：同一编译的惰性 arm64 控制、同字节输入分别进入原版及当前真实依赖，二者实际返回 true。独立解析签名结构、拒绝 CMS、重算 SHA-1/SHA-256 两个 CodeDirectory 的每个 code page 和 Info.plist/CodeResources 关联槽，均匹配；实际定义的 Mach-O sections 与测试文本原字节不变。两版实际缺主可执行文件均失败；当前 reviewed 路径无合法身份时失败。**ad hoc 是没有开发者身份的底层代码完整性对照，不是 Feather 的正常签名入口；不会改变、放松或代替其授权审核。** 不证明真实开发者 CMS、设备认可、最终文件安装或含扩展的签名。
+* [原版描述文件元数据读取与 P10 真材料库差分](evidence/p10-linux-stock-profile.json)：将原版 3 个 Swift 原文件（CertificateReader、CertificateModel、AnyCodable）直接从确切 Git 对象编译，Linux 上只补 UIKit 的 Foundation import 和 OSLog 日志空壳，**不改原逻辑**。同一新造 CMS/PFX 原字节送两边，P10 调用生产私有存储、实际准入和通过 UUID 重开；成功项核原 PFX 与 CMS 未变，再核签前可用性。原版 metadata decoder 对完整资料可读，但薄元数据、带原生 Date/Data 的扩展字段 XML/Binary 不可读；对错证书成员、无效 DER、空 Team、错前缀、缺尾字节却仍能读出元数据。P10 四项正常资料重开和可准备、无 Platform 单独保存但不能确认（不补猜平台）、11 项无效资料拒绝。原版这里只核元数据，不等价 iOS 原版最终证书 UI 导入行为。自造签发者没有 Apple developer 权限。
+* P10 保持 6 组现代身份 DER/BER/PBMAC1、5 组合法资料及 13 项独立拒绝的生产私库重开门，见 [PKCS12Interop](../PKCS12Interop/README.md)。没有旧 RC2 私钥迁移正例，也没有用户真实材料。
+
+复跑只接受本地含原版指定 Git 对象的源码目录与新的报告文件，不接受用户 App、证书或口令：
+
+```sh
+bash Tests/UpstreamSigningCompatibility/sign_fixture.sh /local/upstream-feather /tmp/feather-p10-native.json
+# Linux only (the original parser source is unchanged; platform logging/import stubs are explicit)
+bash Tests/UpstreamSigningCompatibility/profile_fixture_diff.sh /local/upstream-feather /tmp/feather-p10-profile.json
+```
+
+[P10 的独立 Apple Security API 观测](../ApplePKCS12Observation/README.zh-CN.md)需实际 iOS simulator runner 单独运行；任何 Linux 成功不算 Apple 实测。

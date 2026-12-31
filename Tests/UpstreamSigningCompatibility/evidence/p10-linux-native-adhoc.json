@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "sourceCommit": "999d5161686ac932be3c87827505738c7f6d563b",
+  "upstreamCommit": "dcd33d8483120d6c59cf20add4993e9920c39226",
+  "pinnedZsign": "c4ba9da4283031c07efa03bce42c4b8602d22e73",
+  "host": "Linux x86_64",
+  "scope": "Actual native SignFolder ad hoc generation only, independently checked page and Info/resources slot digests. No identity, CMS, Apple trust, app execution or device install. Candidate reviewed path must reject no identity.",
+  "cases": [
+    {
+      "implementation": "original",
+      "mode": "adhoc",
+      "missingExecutable": false,
+      "inputSHA256": {
+        "Inert": "1629bf25d3e49f1527701d9583bd13f213ae4fd736b48aa0bdc7b3c508036a94",
+        "Info.plist": "184784c93b9bbe34150181929a947cd4110df41be415c14886e65f488eee1c52",
+        "notes.txt": "ff593355a3d24467d6b8cbc7ce18969a40c10e7336f510b83fca2ed32391f37d"
+      },
+      "nativeSignFolderReturn": true,
+      "verifiedAppleDeveloperSigning": false,
+      "physicalDeviceInstall": false,
+      "codeDirectories": [
+        {
+          "hashType": 1,
+          "codePageCount": 9,
+          "codeAndInfoAndResourceSealMatched": true
+        },
+        {
+          "hashType": 2,
+          "codePageCount": 9,
+          "codeAndInfoAndResourceSealMatched": true
+        }
+      ],
+      "definedSectionsUnchanged": true,
+      "resourceFileUnchanged": true
+    },
+    {
+      "implementation": "candidate",
+      "mode": "adhoc",
+      "missingExecutable": false,
+      "inputSHA256": {
+        "Inert": "1629bf25d3e49f1527701d9583bd13f213ae4fd736b48aa0bdc7b3c508036a94",
+        "Info.plist": "184784c93b9bbe34150181929a947cd4110df41be415c14886e65f488eee1c52",
+        "notes.txt": "ff593355a3d24467d6b8cbc7ce18969a40c10e7336f510b83fca2ed32391f37d"
+      },
+      "nativeSignFolderReturn": true,
+      "verifiedAppleDeveloperSigning": false,
+      "physicalDeviceInstall": false,
+      "codeDirectories": [
+        {
+          "hashType": 1,
+          "codePageCount": 9,
+          "codeAndInfoAndResourceSealMatched": true
+        },
+        {
+          "hashType": 2,
+          "codePageCount": 9,
+          "codeAndInfoAndResourceSealMatched": true
+        }
+      ],
+      "definedSectionsUnchanged": true,
+      "resourceFileUnchanged": true
+    },
+    {
+      "implementation": "original",
+      "mode": "adhoc",
+      "missingExecutable": true,
+      "inputSHA256": {
+        "Info.plist": "184784c93b9bbe34150181929a947cd4110df41be415c14886e65f488eee1c52",
+        "notes.txt": "ff593355a3d24467d6b8cbc7ce18969a40c10e7336f510b83fca2ed32391f37d"
+      },
+      "nativeSignFolderReturn": false,
+      "verifiedAppleDeveloperSigning": false,
+      "physicalDeviceInstall": false
+    },
+    {
+      "implementation": "candidate",
+      "mode": "adhoc",
+      "missingExecutable": true,
+      "inputSHA256": {
+        "Info.plist": "184784c93b9bbe34150181929a947cd4110df41be415c14886e65f488eee1c52",
+        "notes.txt": "ff593355a3d24467d6b8cbc7ce18969a40c10e7336f510b83fca2ed32391f37d"
+      },
+      "nativeSignFolderReturn": false,
+      "verifiedAppleDeveloperSigning": false,
+      "physicalDeviceInstall": false
+    },
+    {
+      "implementation": "candidate",
+      "mode": "reviewed-noidentity",
+      "missingExecutable": false,
+      "inputSHA256": {
+        "Inert": "1629bf25d3e49f1527701d9583bd13f213ae4fd736b48aa0bdc7b3c508036a94",
+        "Info.plist": "184784c93b9bbe34150181929a947cd4110df41be415c14886e65f488eee1c52",
+        "notes.txt": "ff593355a3d24467d6b8cbc7ce18969a40c10e7336f510b83fca2ed32391f37d"
+      },
+      "nativeSignFolderReturn": false,
+      "verifiedAppleDeveloperSigning": false,
+      "physicalDeviceInstall": false
+    }
+  ]
+}

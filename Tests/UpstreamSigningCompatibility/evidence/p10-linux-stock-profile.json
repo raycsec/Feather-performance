@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "originalFeather": "dcd33d8483120d6c59cf20add4993e9920c39226",
+  "forkSource": "999d5161686ac932be3c87827505738c7f6d563b",
+  "platform": "Linux x86_64",
+  "sharedPFXSHA256": "a72f9ad6aeadb45a2230223aaf437d7f40963253df5032960bb05d28549f4830",
+  "scope": "Unmodified upstream metadata reader source, Foundation import/log stubs only. Not full upstream certificate importer or Apple iOS trust. P10 production validated registration, reopened original bytes and independent review. Local synthetic fixtures only.",
+  "rows": [
+    {
+      "name": "schema-bad-dates",
+      "sharedCMSSHA256": "dad6995169fdb3bea2ea8e85d40bcd99b180a831591a82b04ef38da0df47fe26",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:ExpirationDate"
+    },
+    {
+      "name": "schema-bad-ppq",
+      "sharedCMSSHA256": "4baeba912ebdf91be69091645448bc469949a6fba1390f8fd3ba0ba860a0c7fe",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:PPQCheck"
+    },
+    {
+      "name": "schema-empty-team",
+      "sharedCMSSHA256": "3c8233b130a8fcd7e152293f52b6fe5ea6e8bac02789d94f2c1ee08891df42a6",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "rejected:TeamIdentifier"
+    },
+    {
+      "name": "schema-full",
+      "sharedCMSSHA256": "c2b19bdca66467f0c088b65cc8c12c7fb0461a8b778aae2e81aea2e0bd8e20cd",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "registered-reopened-review-allowed"
+    },
+    {
+      "name": "schema-incorrect-grants",
+      "sharedCMSSHA256": "224df7aa6d1a75ca7ddc84000a2599a60d6989cfc76141e1c19a3aa5c45f4fd1",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:Entitlements"
+    },
+    {
+      "name": "schema-native-binary",
+      "sharedCMSSHA256": "d08813d4535902e491c4a756340cb9b44043a98814aee67634ed5a01cc0cc8c2",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "registered-reopened-review-allowed"
+    },
+    {
+      "name": "schema-native",
+      "sharedCMSSHA256": "4d90f60f50e4e6917f07d5a95c76c9a1b1366dfd4b7b02a679fdcd542d4ecf13",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "registered-reopened-review-allowed"
+    },
+    {
+      "name": "schema-no-platform",
+      "sharedCMSSHA256": "0760480f32c4226b965d829e3baa32832b992000aefa6104aa8e3353cd32adc0",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "registered-reopened-review-blocked"
+    },
+    {
+      "name": "schema-non-certificate",
+      "sharedCMSSHA256": "07afcc1815059441801ccfe49c508c115f634f7dab9876e0cb370843c8d1da09",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "rejected:DeveloperCertificates"
+    },
+    {
+      "name": "schema-not-dictionary",
+      "sharedCMSSHA256": "45d61e79b21ffbfcbea7b48c6e8e9ab2c8c6a506054ae960185a900dd5606030",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:bounded-refusal"
+    },
+    {
+      "name": "schema-not-plist",
+      "sharedCMSSHA256": "6dd75db8fa9317c8c5b03313c8d2152d6f3a4d5d417e97efdb89c92114512b21",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:bounded-refusal"
+    },
+    {
+      "name": "schema-thin",
+      "sharedCMSSHA256": "06e48d647a861a6d49e8b97a0af63960cd0c4f7c203132f0cec629fbffdfafd2",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "registered-reopened-review-allowed"
+    },
+    {
+      "name": "schema-truncated",
+      "sharedCMSSHA256": "8938d0ec91e6c915bd88462ba2d84b73546b2bebd25f180c8f29a00bf246a021",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "rejected:bounded-refusal"
+    },
+    {
+      "name": "schema-wrong-prefix",
+      "sharedCMSSHA256": "2e79b472e407fe8e984f9f740321327da85f99bea07b575b08623e3ab7dafca1",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "rejected:Entitlements.application-identifier"
+    },
+    {
+      "name": "schema-wrong-profile-member",
+      "sharedCMSSHA256": "7c36f2b9d073635a7e9cb0849eabe4c75f7166b2059ffc99c22e5d8806833601",
+      "stockOriginalMetadataDecode": "decoded",
+      "candidateRegistrationAndReopen": "rejected:bounded-refusal"
+    },
+    {
+      "name": "schema-wrong-team-type",
+      "sharedCMSSHA256": "7f44e27b66ff37570e8929f2840a4da220e41fbd1abdfc636c7dc21a43c6c898",
+      "stockOriginalMetadataDecode": "rejected",
+      "candidateRegistrationAndReopen": "rejected:TeamIdentifier"
+    }
+  ]
+}
