@@ -1,0 +1,204 @@
+{
+  "source": "cf0b2da6bcdf9db7e50066826dea54fd3f366e91",
+  "date": "2026-12-31T10:58:14.398931+00:00",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "swift": "Swift version 6.0.3 (swift-6.0.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "pinned_minizip": "2.1.2 (checked)",
+  "scope": "Portable gates only, includes a separate state-machine design/spec. Explicit long/Apple/device tests may be skipped within these modules; do not infer physical signing, TLS, Files UI or iOS running from zero exit statuses.",
+  "results": [
+    {
+      "gate": "ExternalAppTree",
+      "exit": 0,
+      "seconds": 2.925,
+      "log_sha256": "9e0a0118b10efca68f0457ba811199c0e5fd835702fa07c8ccd55404c4b58190"
+    },
+    {
+      "gate": "ArchiveIO",
+      "exit": 0,
+      "seconds": 20.213,
+      "log_sha256": "965aec9c65a5034b8d3a347b4f412412d5bb1a694fe9279f9dcb034811509df4"
+    },
+    {
+      "gate": "ArchiveDirect",
+      "exit": 0,
+      "seconds": 12.848,
+      "log_sha256": "65ec9ef0fa70ea49d8895e4c2b8741a6a58eb57589f1126bfe68a272d96b1099"
+    },
+    {
+      "gate": "ArchiveIdentity",
+      "exit": 0,
+      "seconds": 14.267,
+      "log_sha256": "53d9ced3af60818ae9175a34a5fd02ef2d4deaf290897a14693baba1dafa04dc"
+    },
+    {
+      "gate": "SnapshotIPA",
+      "exit": 0,
+      "seconds": 16.175,
+      "log_sha256": "21d377231f7e0eb68cab82bf09b643807b61d102d7574cb72b678738e8dc2f0f"
+    },
+    {
+      "gate": "OTATransport",
+      "exit": 0,
+      "seconds": 5.654,
+      "log_sha256": "3c93dc237c481617b16a5e7fb038992abbd3ff10773691f4473cdeb9704cd065"
+    },
+    {
+      "gate": "ByteReporting",
+      "exit": 0,
+      "seconds": 3.285,
+      "log_sha256": "33490a84f400f3a1c08174c280408c9344b02ba92b1be2e9c14d43326fed9e06"
+    },
+    {
+      "gate": "Operations",
+      "exit": 0,
+      "seconds": 5.996,
+      "log_sha256": "fa5407996e4f46c88d80245fd79a778330177405aed5c919c7f052d821428b1b"
+    },
+    {
+      "gate": "Diagnostics",
+      "exit": 0,
+      "seconds": 26.018,
+      "log_sha256": "9ef367c3340992c9457cf24340456d8ae8cbcba6c730d57056c08975340e4185"
+    },
+    {
+      "gate": "Activity",
+      "exit": 0,
+      "seconds": 5.546,
+      "log_sha256": "1597bd53d729dae37f0393836e8fa04db754ef556bb1bfb45d53377b7a5cdb6c"
+    },
+    {
+      "gate": "SpaceSurvey",
+      "exit": 0,
+      "seconds": 3.628,
+      "log_sha256": "a87483f79184a20f255e781705b7a44ff18ce77718fbbfb3df7f2826b971cf36"
+    },
+    {
+      "gate": "LibraryMarkers",
+      "exit": 0,
+      "seconds": 2.029,
+      "log_sha256": "d285258fa0d3acd8de26d89ffb17aeb35dc9c70bb7787f6c4709ad23829edfa8"
+    },
+    {
+      "gate": "DownloadInbox",
+      "exit": 0,
+      "seconds": 6.855,
+      "log_sha256": "fcb6e9a412ce27d713478d6a85ea7e1b36aac23ba35da1c2cdee53458ade6921"
+    },
+    {
+      "gate": "SourceBatch",
+      "exit": 0,
+      "seconds": 2.399,
+      "log_sha256": "f367f9c8968b43bf34e84ecaf07d2f8a9b53011f593d1c237ead39e152b89cfb"
+    },
+    {
+      "gate": "Performance2-test_fragments.py",
+      "exit": 0,
+      "seconds": 0.521,
+      "log_sha256": "33d2de99ff14d7c488fd80ee3d09f1bab6f91fb326828666234ca0326567b3f8"
+    },
+    {
+      "gate": "Performance2-AppleHost-test_attest.py",
+      "exit": 0,
+      "seconds": 0.065,
+      "log_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "gate": "ExternalAppWords-test_catalog.py",
+      "exit": 0,
+      "seconds": 0.064,
+      "log_sha256": "ace13ad15aee4c31e4dd6b7f8a651c3ce3de6b2189aa9ef8c1f3921aa15774b8"
+    },
+    {
+      "gate": "ExternalAppPicker-test_program.py",
+      "exit": 0,
+      "seconds": 0.265,
+      "log_sha256": "42d7c170baf412c0a64b91405f0bca0d5cf3c27303acf62deadb60967b867ca7"
+    },
+    {
+      "gate": "ExternalAppPicker-test_external_open.py",
+      "exit": 0,
+      "seconds": 0.065,
+      "log_sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658"
+    },
+    {
+      "gate": "P2UI-test_gate.py",
+      "exit": 0,
+      "seconds": 0.115,
+      "log_sha256": "869ea8047d0ae89dddb808470175fa3bdce5d6007a92e195f2d7e7e762e1f49f"
+    },
+    {
+      "gate": "P3UI-test_gate.py",
+      "exit": 0,
+      "seconds": 7.265,
+      "log_sha256": "2748cb4de8e373fe701f6ec77fc56487606f53dac40764b49a4d1dd91ec83ca1"
+    },
+    {
+      "gate": "VirtualOTA-test_virtual.py",
+      "exit": 0,
+      "seconds": 7.924,
+      "log_sha256": "652ad03ce32a1dde11ec8f61f33e27854aba3da4862fbf2b2c28929e1703b51e"
+    },
+    {
+      "gate": "NoPromotions-verify.py",
+      "exit": 0,
+      "seconds": 0.066,
+      "log_sha256": "4ec3405f50a7915d6e04622f849b7a7e08ac27b08478c6c72a6ead544a1f7fff"
+    },
+    {
+      "gate": "LegacyAttachments-check.py",
+      "exit": 0,
+      "seconds": 0.064,
+      "log_sha256": "0a5f337cb94c0ae1c9e67b9f7a599bc064b784b0170a69c0e364466ad004c41f"
+    },
+    {
+      "gate": "Localization-check_feature_catalogs.py",
+      "exit": 0,
+      "seconds": 0.115,
+      "log_sha256": "6a5c83101f180d3f5de2a6140d2d062b06492b160f4634ddfb39e3e161035c7d"
+    },
+    {
+      "gate": "Localization-check_main_feature_keys.py",
+      "exit": 0,
+      "seconds": 0.115,
+      "log_sha256": "d286ab65208c376f19147ed3223c8c248e41647bcf1e4659f4ca1c232013277a"
+    },
+    {
+      "gate": "Localization-check_lookup_routes.py",
+      "exit": 0,
+      "seconds": 0.117,
+      "log_sha256": "9b79d1ef3385697f859860cdd69faf753848cb8e41e8dec8276464b036f6c6cc"
+    },
+    {
+      "gate": "Storage-test_store_startup.py",
+      "exit": 0,
+      "seconds": 0.065,
+      "log_sha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5"
+    },
+    {
+      "gate": "P3-directory-native",
+      "exit": 0,
+      "seconds": 2.736,
+      "log_sha256": "e5bfb702192367a08bd78e286a8f70d74f06b1fe1009e7d8a829fa8dfd4b97f3"
+    },
+    {
+      "gate": "Snapshot-native",
+      "exit": 0,
+      "seconds": 10.667,
+      "log_sha256": "7c3a1cfbebd7951685df69e2f4664d06fb68b2bc467d17367f7788feb57e8dc5"
+    },
+    {
+      "gate": "Localization-regressions",
+      "exit": 0,
+      "seconds": 0.472,
+      "log_sha256": "b8a9e13dc23ebcfb82d61b910cf252b5d21536f539ab7391d86b3563d2e4ca49"
+    },
+    {
+      "gate": "Storage-startup-spec-only",
+      "exit": 0,
+      "seconds": 0.416,
+      "log_sha256": "880580889587f3bd64a1b2b79d86cdaa70f5701ab29e7d1f6bff50f2b422acf8"
+    }
+  ],
+  "passed": 32,
+  "total": 32
+}

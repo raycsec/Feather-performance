@@ -12,3 +12,7 @@
 | R48 真实系统证据 | 原标准 Intel UI 作业完成原有门后，用隔离插桩模拟器分别观察正常 ActivityKit 状态、两个不同进程间同一 daemon 下载/旧卡、以及系统自愿交付的 continued task 与真实6MiB读数是否一致。三种情况各保存独立结果；系统拒绝/未交付不算验证成功。 | 插桩只在测试模拟器，测试前后核同一设备 IPA 未改。无物理锁屏视觉、岛各形态、真实后台时长、系统安装证据前不得自动标通过。 |
 
 [盘点与陈旧状态实施/复验](activity-verification/FOLDER-INSPECTION-CANDIDATE.zh-CN.md)；[系统活动与重启原生门/真机清单](../Tests/ActivityApple/README.zh-CN.md)；[后台所有权与恢复规则](BACKGROUND_EXECUTION.md)。未过其独立验收的持久层启动与证书事务尚不进入正式 App。
+
+## 本地冻结回归
+
+在冻结的产品与测试源码 `cf0b2da6bcdf9db7e50066826dea54fd3f366e91` 上，Linux x86_64 + Swift 6.0.3 的 32 组组件回归全部退出 0；[逐组命令结果及日志摘要](../Tests/ActivityApple/linux-full-component-gates.json)。后续提交仅记录证据及模拟器回环网络的限制。这些测试不代替 iPhoneOS 构建、Apple 运行时对象、锁屏显示或物理设备签安。
