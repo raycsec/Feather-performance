@@ -12,3 +12,6 @@
 | 原生模拟器 | P9 的本轮 Keychain XCTest 在安装独立测试程序时达到时限，两进程测试未执行。[原始失败阶段](build-evidence/p9-c73a2c9/Intel-Keychain-install-timeout.json)。P10 控制器仍只安装一次，单步上限调整为 180 秒，超时仍失败；没有据此把原结果改成通过。 |
 
 **集成源 60663d7 的主机证据：** [六种受保护 PKCS#12、同代 CMS/身份文件和完整成员/校验负例](build-evidence/p10/60663d7-protected-profile-linux.json)，5 个 profile 正/受限案例、13 个拒绝案例、既有 SigningReview 和失败阶段测试通过。已核 6,795 个非英文条目、340 处字面调用；这是静态结构与真实 Linux 函数结果，不是 Apple 本机运行或用户真实证书测试。尚未发布 P10，未因这些工作改动已发标签或仓库 Fork 关系。
+
+
+**同输入原版对照。** [16 组原版元数据读取与候选私库准入/重开](../Tests/UpstreamSigningCompatibility/evidence/p10-linux-stock-profile.json)：候选四项可准备，一项缺平台可保存但阻止签前，11 项无效拒绝。原版完整 iOS UI 未在此执行。[同一惰性 Mach-O 的两版底层 ad hoc 签名](../Tests/UpstreamSigningCompatibility/evidence/p10-linux-native-adhoc.json)证实两个依赖对有效控制均产生可独立验算的代码目录、缺可执行文件均拒绝；这不是 Apple 开发者签名或安装证明。

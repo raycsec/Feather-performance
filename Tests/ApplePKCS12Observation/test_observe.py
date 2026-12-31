@@ -29,6 +29,12 @@ class Observations(unittest.TestCase):
             with self.assertRaises(ValueError):run.copy_public_history(root,app)
             self.assertEqual(list(app.iterdir()),[])
 
+    def test_published_certificate_only_cases_use_the_actual_fixture_password_not_a_cli_mode(self):
+        src=(run.HERE/'Probe.m').read_text()
+        self.assertNotIn('published-v3-certs-test',src)
+        for source in ('v3-certs-RC2','v3-certs-TDES'):
+            self.assertIn('observe(@"'+source+'", @"v3-certs", nil)',src)
+
     def test_modern_synthetic_input_and_bad_mac_in_host_library(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);app=root/'test.app';app.mkdir()

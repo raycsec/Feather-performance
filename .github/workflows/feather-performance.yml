@@ -386,11 +386,13 @@ jobs:
     # Device artifacts do not depend on availability of an Apple Silicon simulator slot.
     needs: ios
     runs-on: macos-26
-    timeout-minutes: 145
+    timeout-minutes: 185
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: arm_checkout
+        timeout-minutes: 6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
           persist-credentials: false
@@ -399,6 +401,7 @@ jobs:
           name: Feather-unsigned
           path: ${{ runner.temp }}/tested-product
       - name: Validate same-run asset and prepare the same source revision for simulator
+        timeout-minutes: 16
         id: sim_sources
         run: |
           (cd "$RUNNER_TEMP/tested-product" && shasum -a 256 -c Feather-unsigned.ipa.sha256)
@@ -455,6 +458,24 @@ jobs:
         with:
           name: Feather-Apple-Silicon-host-paired
           path: ${{ runner.temp }}/Feather-apple-arm-paired.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Observe Apple Security PKCS12 API on an isolated simulator (not migration)
+        id: p10_apple_pkcs12
+        if: ${{ !cancelled() && github.repository == 'raycsec/Feather-performance' && github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && steps.arm_checkout.outcome == 'success' }}
+        timeout-minutes: 22
+        shell: bash
+        run: |
+          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export PATH="$OPENSSL_PREFIX/bin:$PATH"
+          python3 -B Tests/ApplePKCS12Observation/run.py --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
+      - name: Retain the independent platform API observation, even on failure
+        if: ${{ !cancelled() && (steps.p10_apple_pkcs12.outcome == 'success' || steps.p10_apple_pkcs12.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P10-Apple-PKCS12
+          path: ${{ runner.temp }}/P10-Apple-PKCS12.json
           if-no-files-found: error
           retention-days: 3
 
@@ -605,24 +626,6 @@ jobs:
           retention-days: 2
       # Append AFTER the original P2 artifact step, with id: release_ui_build on
       # its completed build step and a job limit of 143 (P2's 100 + independent P3).
-      - name: Observe Apple Security PKCS12 API on an isolated simulator (not migration)
-        id: p10_apple_pkcs12
-        if: ${{ !cancelled() && github.repository == 'raycsec/Feather-performance' && github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && steps.isolation_checkout.outcome == 'success' }}
-        timeout-minutes: 22
-        shell: bash
-        run: |
-          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
-          export PATH="$OPENSSL_PREFIX/bin:$PATH"
-          python3 -B Tests/ApplePKCS12Observation/run.py --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
-      - name: Retain the independent platform API observation, even on failure
-        if: ${{ !cancelled() && (steps.p10_apple_pkcs12.outcome == 'success' || steps.p10_apple_pkcs12.outcome == 'failure') }}
-        timeout-minutes: 2
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: Feather-P10-Apple-PKCS12
-          path: ${{ runner.temp }}/P10-Apple-PKCS12.json
-          if-no-files-found: error
-          retention-days: 3
       - name: Extend the test bundle incrementally and install the independent local Files shelf
         id: p3prepare
         if: ${{ !cancelled() && steps.release_ui_build.outcome == 'success' }}

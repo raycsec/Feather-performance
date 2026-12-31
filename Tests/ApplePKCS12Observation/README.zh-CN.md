@@ -20,33 +20,10 @@ python3 -B Tests/ApplePKCS12Observation/test_observe.py
 python3 -B Tests/ApplePKCS12Observation/run.py --result "$TMPDIR/Feather-platform-p12.json"
 ```
 
-Linux 本机的五项控制器测试含实际合成 PFX 生成/检查、正确口令/错口令/损坏 MAC、只含证书及报告时效；[本次执行记录](linux-unavailable.json) 为 not-run (77)，没有 Apple OSStatus。实际 Simulator 执行才记录系统传回的各个状态；即使未过门也保留已观测的数值，不把它表述为应用或真机验收。
+Linux 本机的六项控制器测试含实际合成 PFX 生成/检查、正确口令/错口令/损坏 MAC、只含证书及报告时效；[本次执行记录](linux-unavailable.json) 为 not-run (77)，没有 Apple OSStatus。实际 Simulator 执行才记录系统传回的各个状态；即使未过门也保留已观测的数值，不把它表述为应用或真机验收。
 
-### 同一次官方免费 CI 的接入（尚未实际执行）
+### 同次公开 CI 中的平台观测
 
-已有同提交 Intel simulator job 在 checkout 完成后可执行：
+本步骤已经接入同 SHA 的标准 Apple Silicon simulator 作业，不占用额外 runner，也不挤占六小时上限的 Intel 产品作业。即使前一 UI 用例失败，只要 checkout 完成且运行未取消，平台探针仍独立尝试并单独保留结果。macOS 本身的钥匙串不作测试。Linux 本地只过控制器门；未实际运行的 Apple 测试不作通过。
 
-```yaml
-- name: Observe Apple Security PKCS12 API on an isolated simulator (not migration)
-  id: p10_apple_pkcs12
-  if: ${{ !cancelled() && github.repository == 'raycsec/Feather-performance' && github.ref == 'refs/heads/work/performance-background' && github.event.repository.visibility == 'public' && steps.isolation_checkout.outcome == 'success' }}
-  timeout-minutes: 22
-  shell: bash
-  run: |
-    OPENSSL_PREFIX="$(brew --prefix openssl@3)"
-    export PATH="$OPENSSL_PREFIX/bin:$PATH"
-    python3 -B Tests/ApplePKCS12Observation/run.py --result "$RUNNER_TEMP/P10-Apple-PKCS12.json"
-- name: Retain the independent platform API observation, even on failure
-  if: ${{ !cancelled() && (steps.p10_apple_pkcs12.outcome == 'success' || steps.p10_apple_pkcs12.outcome == 'failure') }}
-  timeout-minutes: 2
-  uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-  with:
-    name: Feather-P10-Apple-PKCS12
-    path: ${{ runner.temp }}/P10-Apple-PKCS12.json
-    if-no-files-found: error
-    retention-days: 3
-```
-
-如同一次 runner 已合法准备官方 OpenSSL 3.6.5 source，可另行添加 `--public-history-source "$RUNNER_TEMP/openssl-3.6.5"`；
-否则单纯实际观测四个现代控制，不下载或编造历史样本。此步骤和现有身份 Keychain、Review UI、产品 Files 各保留独立结论。
-控制器保留真实源码 SHA、OS 版本与稳定的有限数值；若平台无法支持或测试失败，CI 不把它当作迁移成功。
+历史向量的公开固定口令来自 OpenSSL 自带的 80-test_pkcs12.t 和 25-test_x509.t；C 测试工具的模式名不是这个口令。只保留 OSStatus、是否返回身份和公开叶匹配数，不将无身份视为能迁移私钥。

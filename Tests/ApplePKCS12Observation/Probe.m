@@ -46,8 +46,8 @@ static NSDictionary *observe(NSString *filename, NSString *password, NSData *exp
     // Optional immutable public certificate-only OpenSSL specimens use the
     // one published test password. No identity migration or key import/export.
     if ([info[@"ExpectHistoricalCertificateOnly"] boolValue]) {
-        rows[@"historicalRC2CertOnly"] = observe(@"v3-certs-RC2", @"published-v3-certs-test", nil);
-        rows[@"historicalTDESCertOnly"] = observe(@"v3-certs-TDES", @"published-v3-certs-test", nil);
+        rows[@"historicalRC2CertOnly"] = observe(@"v3-certs-RC2", @"v3-certs", nil);
+        rows[@"historicalTDESCertOnly"] = observe(@"v3-certs-TDES", @"v3-certs", nil);
     }
     NSDictionary *result = @{@"schema":@1, @"run":info[@"RunNonce"],
       @"os":UIDevice.currentDevice.systemVersion, @"observations":rows};
