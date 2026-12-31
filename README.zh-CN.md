@@ -14,6 +14,8 @@ Feather 用于管理自己拥有或获准签名的 iOS 应用。本分支重点�
 
 首选[本仓 GitHub Releases](https://github.com/raycsec/Feather-performance/releases) 中标为 **Pre-release** 的发行条目，同时下载 IPA 和 `SHA256SUMS`。[校验方法与发布规则](Docs/maintenance/UNSIGNED-PRERELEASES.md)。也可以从下方的 CI 工件取得未过期的同版安装包。
 
+[2.11.0 变更与验收范围](Docs/releases/2.11.0.md)。实际出件请认 GitHub Releases 中对应的提交，源码更新不等于已出包。
+
 **P8 公开预发布：**[发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c) · [未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/Feather-P8-identity-review-raysec-43a57fc-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/SHA256SUMS)。对应源码 `43a57fc`，不是 Latest 或 App Store 正式版本。已知 P8 对 IMUNavigator 4.2.4（424）STORE 包的直接入库兼容性问题，见发行说明。
 
 P8 签名身份排查：[43a57fc 设备构建](https://github.com/raycsec/Feather-performance/actions/runs/52980563398)，15,900,008 字节；[包体与 SHA-256](Docs/build-evidence/43a57fc-unsigned.json) · [手机已解锁却无法确认时，该区分哪些信息](Docs/REQUIREMENTS-P8.zh-CN.md)。

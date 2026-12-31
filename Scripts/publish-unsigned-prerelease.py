@@ -190,6 +190,10 @@ def publish(api, sha, run, files):
              "physical-device signing, installation, lock-screen behavior or identity eligibility "
              "are not certified by this publication. This archive is **not signed for installation**.\n\n"
              "测试预发布：已核对未签名安装包、提交及 SHA-256；不代表独立模拟器或真机签安已通过。")
+    changelog = ROOT / "Docs" / "releases" / (ver + ".md")
+    if changelog.is_file() and not changelog.is_symlink():
+        notes += (f"\n\n[Version changes and limits / 本版变更与限制]"
+                  f"(https://github.com/{REPO}/blob/{sha}/Docs/releases/{ver}.md)")
     draft = api.call("POST", "/releases", {"tag_name": tag, "target_commitish": sha, "name": "Feather " + ver + " · build " + build + " · unsigned · " + sha[:12],
                      "body": notes, "draft": True, "prerelease": True, "make_latest": "false"})
     rid = draft["id"]
