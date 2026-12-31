@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import resource
+import sys
 import stat
 import tempfile
 import time
@@ -95,8 +97,16 @@ class ExternalCapture(unittest.TestCase):
             self.assertEqual(rc,0)
             self.assertEqual(s.logical_bytes,p.stat().st_size+len(self.info)+len(b"synthetic fixture only"))
             self.assertEqual(samples[-1],(s.logical_bytes,s.logical_bytes))
+            # Distinguish actual filesystem block counts from historical CAS
+            # representation lengths. Deduplicate links by inode before summing.
+            inodes={}
+            for node in [self.store,*self.store.rglob("*")]:
+                st=node.lstat();inodes[(st.st_dev,st.st_ino)]=st.st_blocks*512
+            peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform=="darwin" else 1024)
             result={"GiB":gib,"seconds":round(time.monotonic()-start,3),"logicalBytes":s.logical_bytes,
-                    "newPayloadBytes":s.new_payload_bytes,"newStoredBytes":s.new_stored_bytes}
+                    "newPayloadBytes":s.new_payload_bytes,"newStoredBytes":s.new_stored_bytes,
+                    "sourceSparseFileAllocatedBytes":p.stat().st_blocks*512,
+                    "CASAllocatedBytesAfterCommit":sum(inodes.values()),"HostPeakRSSBytes":peak}
             results.append(result)
         print(json.dumps(results))
 
