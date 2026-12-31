@@ -1,5 +1,6 @@
 """Seed only a new simulator app's Documents. Never install or launch the device IPA."""
-import argparse, hashlib, json, os, pathlib, plistlib, re, shutil, stat, uuid, zipfile
+import argparse, hashlib, json, os, pathlib, plistlib, re, shutil, sqlite3, stat, uuid, zipfile
+from contextlib import closing
 
 
 def digest(path):
@@ -46,6 +47,40 @@ def read_contract(asset):
         return title,bid,len(children)
 
 
+def verify_source(container,name,h,n):
+    docs=container/"Documents"
+    mode=name.lstat().st_mode
+    if name.parent!=docs or name.is_symlink() or not stat.S_ISREG(mode) or stat.S_IMODE(mode)!=0o444 or name.stat().st_size!=n or digest(name)!=h:
+        raise ValueError("source changed")
+
+
+def verify_import(container,name,h,n,bid):
+    verify_source(container,name,h,n)
+    support=container/"Library/Application Support"
+    record=support/"FeatherOriginalImportIndex-v1/records"/(h+"-"+str(n)+".json")
+    if record.is_symlink() or not record.is_file() or not 0<record.stat().st_size<=65536: raise ValueError("unexpected receipt")
+    receipt=json.loads(record.read_bytes())
+    if receipt["schema"]!=1 or receipt["original"]!={"byteCount":n,"sha256":h}: raise ValueError("no matching committed receipt")
+    version=str(uuid.UUID(receipt["versionID"]));seal=receipt["manifestSHA256"]
+    if not re.fullmatch("[0-9a-f]{64}",seal): raise ValueError("missing sealed import")
+    expected=hashlib.sha256(f"Feather-Original-IPA/v1\n{h}\n{n}\n{version}\n{seal}".encode()).hexdigest()
+    if receipt["checksum"]!=expected: raise ValueError("receipt checksum mismatch")
+    generation=support/"FeatherBundleSnapshots-v1"/version
+    manifest=generation/"manifest";seal_path=generation/"seal"
+    if any(p.is_symlink() or not p.is_file() for p in (manifest,seal_path)) or not 0<manifest.stat().st_size<=32<<20 or seal_path.stat().st_size!=32 or seal_path.read_bytes().hex()!=seal or digest(manifest)!=seal:
+        raise ValueError("manifest seal mismatch")
+    with manifest.open("rb") as f:
+        if f.read(44)!=b"FSOBJ01\0"+version.encode("ascii"):raise ValueError("wrong sealed generation")
+    db=support/"Feather.sqlite"
+    if db.is_symlink() or not db.is_file(): raise ValueError("missing app database")
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True,timeout=3)) as cn:
+        cn.execute("pragma query_only=on")
+        matched=cn.execute("select count(*) from ZIMPORTED where lower(ZUUID)=? and ZIDENTIFIER=?",(version,bid)).fetchone()[0]
+        total=cn.execute("select count(*) from ZIMPORTED").fetchone()[0]
+        if matched!=1 or total!=1:raise ValueError("wrong database rows")
+    return {"originalSHA256":h,"originalBytes":n,"sourceUnchanged":True,"receiptMatches":True,"sealedGenerationMatches":True,"oneLibraryRowMatches":True}
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("mode",choices=["synthetic","frozen","verify"])
@@ -56,20 +91,19 @@ def main():
     if not docs.is_dir(): raise ValueError("missing app Documents")
     if a.mode=="verify":
         meta=json.loads(a.manifest.read_bytes())
-        name=pathlib.Path(meta["FEATHER_SMOKE_FROZEN"])
-        h=meta["FEATHER_SMOKE_SHA256"]; n=int(meta["FEATHER_SMOKE_BYTES"])
-        if name.parent!=docs or name.stat().st_size!=n or digest(name)!=h: raise ValueError("source changed")
-        record=a.container/"Library/Application Support/FeatherOriginalImportIndex-v1/records"/(h+"-"+str(n)+".json")
-        if record.stat().st_size>65536: raise ValueError("unexpected receipt")
-        receipt=json.loads(record.read_bytes())
-        if receipt["schema"]!=1 or receipt["original"]!={"byteCount":n,"sha256":h}: raise ValueError("no matching committed receipt for device artifact")
-        uuid.UUID(receipt["versionID"])
-        if not re.fullmatch("[0-9a-f]{64}",receipt["manifestSHA256"]): raise ValueError("missing sealed import")
-        print("Verified unchanged frozen archive and the running app's exact-byte import receipt:", h)
+        key="FEATHER_SMOKE_FROZEN" if "FEATHER_SMOKE_FROZEN" in meta else "FEATHER_SMOKE_DOCUMENT"
+        name=pathlib.Path(meta[key]);h=meta["FEATHER_SMOKE_SHA256"];n=int(meta["FEATHER_SMOKE_BYTES"]);bid=meta["FEATHER_SMOKE_BUNDLE"]
+        facts=verify_import(a.container,name,h,n,bid)
+        for item in ("BAD","MULTI"):
+            if "FEATHER_SMOKE_"+item in meta:
+                original=pathlib.Path(meta["FEATHER_SMOKE_"+item])
+                verify_source(a.container,original,meta["FEATHER_SMOKE_"+item+"_SHA256"],int(meta["FEATHER_SMOKE_"+item+"_BYTES"]))
+                facts[item.lower()+"SourceUnchanged"]=True
+        print(json.dumps(facts,sort_keys=True))
         return
     if a.mode=="synthetic":
         item=docs/"Feather CI Document.ZIP"; fixture(item,["CI Local Fixture"])
-        env={"FEATHER_SMOKE_DOCUMENT":str(item)}
+        env={"FEATHER_SMOKE_DOCUMENT":str(item),"FEATHER_SMOKE_SHA256":digest(item),"FEATHER_SMOKE_BYTES":str(item.stat().st_size),"FEATHER_SMOKE_BUNDLE":"org.example.feather.fixture0"}
     else:
         source=pathlib.Path(os.environ["FEATHER_TEST_UNSIGNED_IPA"])
         h=os.environ["FEATHER_TEST_UNSIGNED_SHA256"]
@@ -84,7 +118,9 @@ def main():
         broken=docs/"Damaged Build.zip"; fixture(broken,["CI Damaged Resource"],corrupt=True)
         env={"FEATHER_SMOKE_FROZEN":str(frozen),"FEATHER_SMOKE_SHA256":h,"FEATHER_SMOKE_BYTES":str(frozen.stat().st_size),
              "FEATHER_SMOKE_NAME":title,"FEATHER_SMOKE_BUNDLE":bid,"FEATHER_SMOKE_MEMBER_MIN":str(lower),
-             "FEATHER_SMOKE_BAD":str(broken),"FEATHER_SMOKE_MULTI":str(ambiguous)}
+             "FEATHER_SMOKE_BAD":str(broken),"FEATHER_SMOKE_MULTI":str(ambiguous),
+             "FEATHER_SMOKE_BAD_SHA256":digest(broken),"FEATHER_SMOKE_BAD_BYTES":str(broken.stat().st_size),
+             "FEATHER_SMOKE_MULTI_SHA256":digest(ambiguous),"FEATHER_SMOKE_MULTI_BYTES":str(ambiguous.stat().st_size)}
     a.manifest.write_text(json.dumps(env))
 
 

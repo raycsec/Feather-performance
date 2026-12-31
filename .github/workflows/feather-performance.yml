@@ -386,7 +386,7 @@ jobs:
     # Device artifacts do not depend on availability of an Apple Silicon simulator slot.
     needs: ios
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 145
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -415,16 +415,28 @@ jobs:
           bash Scripts/prepare-performance.sh
           xcodebuild -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \
             -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
-      - name: Run the actual Library, document import, export card and global history on iOS Simulator
-        timeout-minutes: 30
+      - name: Run actual same-source document URL handoff, Library persistence, export and history in independent simulators
+        id: system_document_open
+        timeout-minutes: 118
         env:
           FEATHER_TEST_UNSIGNED_IPA: ${{ runner.temp }}/tested-product/Feather-unsigned.ipa
           FEATHER_SIM_SPM: ${{ runner.temp }}/spm
           FEATHER_SIM_RESULT: ${{ runner.temp }}/FeatherSmoke.xcresult
+          FEATHER_SIM_RECEIPT: ${{ runner.temp }}/P10-system-document-open.json
         run: |
           bash Tests/SimulatorUI/run.sh
           python3 Tests/SimulatorUI/collect.py "$FEATHER_SIM_RESULT" "$RUNNER_TEMP/FeatherSmoke-screens"
+      - name: Keep independent system document-open observations, including failed cases
+        if: ${{ !cancelled() && (steps.system_document_open.outcome == 'success' || steps.system_document_open.outcome == 'failure') }}
+        timeout-minutes: 2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: Feather-P10-system-document-open
+          path: ${{ runner.temp }}/P10-system-document-open.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Save only the four verified synthetic UI screenshots
+        if: ${{ !cancelled() && steps.system_document_open.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: Feather-Simulator-Screenshots
@@ -631,6 +643,7 @@ jobs:
         timeout-minutes: 60
         run: python3 -B Tests/ActivityApple/ci.py
       - name: Retain separate observed ActivityKit and restart reports (including unavailable)
+        timeout-minutes: 2
         if: ${{ !cancelled() && (steps.actual_activity.outcome == 'success' || steps.actual_activity.outcome == 'failure') }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

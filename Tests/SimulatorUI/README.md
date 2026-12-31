@@ -27,10 +27,9 @@ not add library rows. The test reads the real localized tabs and the operating-s
 from the diagnostics screen and compares it with the 26.2 runtime; it does not claim to test a physical device's settings panel.
 
 After XCTest the host rehashes the unchanged input and checks the exact original
-IPA digest and size in Feather’s private, committed import receipt; it does not
-export that receipt or snapshot. Each named method runs in a newly installed
-app container with its own seeded inputs and settings, in two separate test
-invocations before merging the result bundles. A pass requires both exact
+IPA digest and size, receipt checksum, actual sealed manifest and one matching SQLite row.
+Both original fixture paths must remain read-only; the two frozen negative fixtures must also remain unchanged. Each named method runs in a separately created, disposable
+OS simulator with its own seeded inputs and settings. An ordinary failure in one case cannot skip the other. The host produces an anonymous JSON receipt, not raw receipt contents or snapshot bytes. Individual bounded tool invocations distinguish cases that fail during install/boot/UI/verification from product successes. A pass requires both exact
 non-skipped test methods and only four allow-listed PNGs are published. The screenshot artifact is separate from the unprovisioned iPhoneOS IPA. This cannot test pairing, successful iOS installation, an indeterminate *in-flight* stage on demand, system Live Activity placement, background grants or device memory. CLI/plist/Swift parse on Linux is **not** Apple execution. No screenshot or simulator success should be reported until the matching SHA has a successful Apple UI step and checked attachments.
 
 After the pinned app packages have been resolved, on an Apple Silicon Mac with Xcode 26.3 / iOS 26.2 simulator:
@@ -39,10 +38,11 @@ After the pinned app packages have been resolved, on an Apple Silicon Mac with X
 export DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
 export FEATHER_SIM_SPM=/absolute/path/to/cloned-source-packages
 export FEATHER_SIM_RESULT=/absolute/new/FeatherSmoke.xcresult
+export FEATHER_SIM_RECEIPT=/absolute/new/Feather-system-document-open.json
 export FEATHER_TEST_UNSIGNED_IPA=/path/to/verified/same-revision/Feather-unsigned.ipa
 export FEATHER_TEST_UNSIGNED_SHA256='paste-the-verified-64-hex-digit-build-digest-here'
 bash Tests/SimulatorUI/run.sh
 python3 Tests/SimulatorUI/collect.py "$FEATHER_SIM_RESULT" /absolute/new/FeatherSmoke-screens
 ```
 
-The app receives document-open via LaunchServices; this test is not a tap-through of the system Files picker. The result bundle remains local for debugging; CI publishes only allow-listed screenshots of fixtures after a pass, never a full simulator container.
+The app receives document-open via LaunchServices; this test is not a tap-through of the system Files picker. The result bundle remains local for debugging; CI publishes an anonymous case/result JSON even on ordinary failures and only allow-listed screenshots of fixtures after a pass, never a full simulator container. Neither explicit XCTest document delivery nor a successful file URL import establishes whether a Files or third-party provider menu actually discovers Feather.

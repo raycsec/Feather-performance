@@ -92,6 +92,11 @@ final class FeatherSmoke: XCTestCase {
         tapTab("Library")
         XCTAssertEqual(app.descendants(matching:.any).matching(identifier:"library.item.summary").count, 0,
                        "Unconfirmed Open In must not create a library item")
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.wait(for:.runningForeground,timeout:15))
+        tapTab("Library")
+        XCTAssertEqual(app.descendants(matching:.any).matching(identifier:"library.item.summary").count, 0,
+                       "Declined document must not replay after restart")
         app.terminate()
         reviewArchive(document) // Cold open; do not launch the host separately first.
         tapTab("Library")
@@ -120,6 +125,11 @@ final class FeatherSmoke: XCTestCase {
         let completedExport = app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@", "Export")).firstMatch
         XCTAssertTrue(completedExport.waitForExistence(timeout:10), "Expected a real operation in global history")
         shot("04-task-history")
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.wait(for:.runningForeground,timeout:15))
+        tapTab("Library")
+        XCTAssertTrue(fixture.waitForExistence(timeout:20))
+        XCTAssertEqual(app.descendants(matching:.any).matching(identifier:"library.item.summary").count, 1)
     }
 
     private func element(_ identifier: String) -> XCUIElement {
