@@ -21,6 +21,22 @@ enum SnapshotProjectionError: LocalizedError {
 
 enum SnapshotProjection {
 	typealias Cancel = @Sendable () -> Bool
+    /// Read the canonical generation's hashed Info.plist, never trust a present-looking directory.
+    static func verifyPublishedInfo(store: URL, id: UUID, generation: String, projection: URL,
+                                    cancelled: @escaping Cancel) async throws -> String {
+        try await Task.detached(priority:.utility) {
+            let lookup=Lookup(store,id,generation,cancelled)
+            guard let row=try lookup.stat("Info.plist"),row.kind==70,row.size>0,row.size<=infoLimit
+            else { throw SnapshotProjectionError.invalidPackage }
+            let bytes=try lookup.read("Info.plist",size:Int(row.size))
+            try InboxProjectionWitness.matches(projection,sealedInfo:bytes)
+            try lookup.ensureRunning()
+            guard let plist=try PropertyListSerialization.propertyList(from:bytes,format:nil) as? [String:Any],
+                  let bid=plist["CFBundleIdentifier"] as? String,!bid.isEmpty else { throw SnapshotProjectionError.invalidPackage }
+            return bid
+        }.value
+    }
+
 	private static let infoLimit = 4 << 20
 	private static let iconLimit = 2 << 20
 

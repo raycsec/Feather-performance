@@ -58,4 +58,16 @@ class StoreStartupPolicy(unittest.TestCase):
         self.assertIn("token.generation",inventory)
         self.assertNotIn("LibraryAccess.shared.ready",inventory)
 
+    def test_committed_inbox_publication_is_not_discarded_on_missing_or_inaccessible_views(self):
+        body=source("Feather/Backend/Observable/DownloadManager.swift").split("if let publication=receipt.publication",1)[1].split("let claim=try await",1)[0]
+        self.assertNotIn("hasVersion(",body)
+        self.assertNotIn("hasProjection(",body)
+        self.assertNotIn("discard(",body)
+        for part in ("LegacyVersionLease.acquire", "versionExistsForWrite", "validate(version:", "verifyPublishedInfo(",
+                     "try await LibraryPayload.committedImportIdentifier", "try jobs.checkRunning", "jobs.finish(id)",
+                     "DownloadInbox.shared.acknowledge(receipt)"):
+            self.assertIn(part, body)
+        self.assertLess(body.index("jobs.finish(id)"),body.index("DownloadInbox.shared.acknowledge(receipt)"))
+        self.assertIn("request.includesPendingChanges=false",source("Feather/Backend/Library/LibraryPayload.swift"))
+
 if __name__ == "__main__": unittest.main()

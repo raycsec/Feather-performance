@@ -68,7 +68,7 @@ class Projection(unittest.TestCase):
         cls.helper = w/'project'
         subprocess.run([os.environ.get('SWIFTC','swiftc'),'-swift-version','5','-parse-as-library',
             '-module-cache-path',w/'modules','-import-objc-header',header,
-            SOURCES/'Backend/Library/SnapshotProjection.swift', SOURCES/'Backend/Library/LibrarySignatureEvidence.swift', HERE/'Project.swift',*objects,*libs,
+            SOURCES/'Backend/Transfers/InboxProjectionWitness.swift', SOURCES/'Backend/Library/SnapshotProjection.swift', SOURCES/'Backend/Library/LibrarySignatureEvidence.swift', HERE/'Project.swift',*objects,*libs,
             '-o',cls.helper],check=True)
         cls.lib.fs_snapshot_capture_policy.argtypes=[CH,CH,CH,C.c_int,P,P,P,C.POINTER(Stats)]
         cls.lib.fs_snapshot_read_range.argtypes=[CH,CH,CH,CH,U,P,C.c_size_t,P,P]
@@ -128,6 +128,21 @@ class Projection(unittest.TestCase):
         self.assertEqual(self.runproject(),'NSPOSIXErrorDomain:'+str(errno.EEXIST))
         self.assertEqual(call(self.lib,VALIDATE,self.store,self.v).seal,self.g)
         print(f'{SIG_AT+len(self.blob):,} executable bytes → {sum(p.stat().st_size for p in display.iterdir()):,} preview bytes; no executable',flush=True)
+
+    def test_receipt_witness_uses_real_sealed_metadata_and_detects_loss(self):
+        self.large();self.capture()
+        def verify(gen=None):
+            return subprocess.check_output([self.helper,self.store,self.v,APP,(gen or self.g).decode(),self.target,'verify-publication'],text=True).strip()
+        expected=plistlib.loads(metadata())['CFBundleIdentifier']
+        self.assertNotEqual(verify(),expected)
+        self.assertEqual(self.runproject(),'published')
+        info=self.target/APP/'Info.plist'; original=info.read_bytes()
+        self.assertEqual(verify(),expected)
+        altered=bytearray(original);altered[-1]^=1;info.write_bytes(altered)
+        self.assertNotEqual(verify(),expected)
+        info.write_bytes(original)
+        self.assertNotEqual(verify(b'0'*64),expected)
+        self.assertEqual(verify(),expected)
 
     def test_atomic_verified_ranges_and_corrupt_data(self):
         self.large();self.capture()

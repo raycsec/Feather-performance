@@ -135,6 +135,22 @@ enum LibraryPayload {
         request.predicate=NSPredicate(format:"uuid == %@",id.uuidString);request.fetchLimit=1
         return try storage.context.count(for:request)>0
     }
+    /// Fresh SQLite view only: a stale UI row or pending local edit cannot attest to publication.
+    @MainActor static func committedImportIdentifier(_ id: UUID, storage: Storage) async throws -> String? {
+        guard LibraryAccess.shared.ready,storage.container.persistentStoreCoordinator.persistentStores.count==1 else { throw Problem.unavailable }
+        let reader=storage.container.newBackgroundContext()
+        return try await reader.perform {
+            let request=NSFetchRequest<NSDictionary>(entityName:"Imported")
+            request.resultType = .dictionaryResultType
+            request.propertiesToFetch = ["identifier"]
+            request.includesPendingChanges=false
+            request.predicate=NSPredicate(format:"uuid == %@",id.uuidString);request.fetchLimit=2
+            let matches=try reader.fetch(request)
+            if matches.isEmpty { return nil }
+            guard matches.count==1,let bid=matches[0]["identifier"] as? String,!bid.isEmpty else { throw Problem.invalid }
+            return bid
+        }
+    }
     /// Only explicit write-ahead markers, only a positively accessible DB. Never
     /// infer deletions from a protected/unavailable database or arbitrary paths.
     @MainActor static func recover(_ storage:Storage) {

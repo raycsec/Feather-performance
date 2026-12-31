@@ -301,6 +301,19 @@ final class DownloadInbox: @unchecked Sendable {
 		}
 	}
 
+    /// Delete only the exact receipt whose corresponding published generation
+    /// the caller just verified. Never remove a newer delivery or staged slot.
+    func acknowledge(_ expected: InboxReceipt) throws {
+        try locked {
+            let id=expected.identity.jobID, d=slot(id)
+            guard expected.publication != nil, leases[id] == nil else { throw InboxError.busy }
+            try prepare()
+            if try info(d) == nil { return }
+            guard try receipt(d,id:id) == expected else { throw InboxError.conflict }
+            try remove(d)
+        }
+    }
+
 	/// Caller supplies an owned job UUID only; never delete a picker or URLSession pathname.
 	func discard(_ id:UUID)throws {
 		try locked {

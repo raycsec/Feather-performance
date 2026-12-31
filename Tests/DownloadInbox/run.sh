@@ -10,7 +10,7 @@ if [ "$(uname -s)" = Darwin ]; then set -- -target "$(uname -m)-apple-macosx13.0
 echo '[inbox] phase=compile-native-fixture' >&2
 if "${SWIFTC:-swiftc}" "$@" -module-cache-path "$work/cache" -swift-version 5 \
   Feather/Backend/Operations/JobLedger.swift Feather/Backend/Diagnostics/DiagnosticReason.swift SharedProgress/TaskPresentation.swift \
-  Feather/Backend/Transfers/DownloadRetry.swift Feather/Backend/Transfers/DownloadInbox.swift Tests/DownloadInbox/main.swift -o "$work/test-inbox"
+  Feather/Backend/Transfers/DownloadRetry.swift Feather/Backend/Transfers/DownloadInbox.swift Feather/Backend/Transfers/InboxProjectionWitness.swift Tests/DownloadInbox/main.swift -o "$work/test-inbox"
 then :
 else rc=$?; echo "[inbox] FAIL swift-compile compiler-status=$rc (exit 61)" >&2; exit 61; fi
 # One foreground supervisor binds and listens before it launches the executable. No race

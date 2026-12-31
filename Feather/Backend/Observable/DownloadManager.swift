@@ -293,7 +293,12 @@ final class DownloadManager: NSObject, ObservableObject {
         jobs.bootstrap()
         // Never discard by old UUID alone when a stale delegate/scan races a newer generation.
         guard let old=jobs.jobs.first(where:{$0.id==id}), (old.downloadRetryCount ?? 0)==(receipt.generation ?? 0) else { return false }
-        if [.failed,.cancelled,.succeeded,.handedOff].contains(old.status) { discard(id); return false }
+        if [.failed,.cancelled,.succeeded,.handedOff].contains(old.status) {
+            // A crash after a library-row commit can leave its sole input here.
+            // A terminal bit alone cannot attest that this publication still exists.
+            if old.status == .cancelled || receipt.publication == nil { discard(id) }
+            return false // unidentified remains bounded by the normal inbox TTL
+        }
         let validationSignal=TransferCancellation()
         guard jobs.restoreInbox(id,trigger:trigger,generation:receipt.generation ?? 0,onCancel:{
             validationSignal.cancel()
@@ -316,20 +321,31 @@ final class DownloadManager: NSObject, ObservableObject {
             defer { completion?(jobs.jobs.first(where: { $0.id == id })?.status == .succeeded) }
             do {
                 // Critical crash window: Core Data committed but the app hadn't acknowledged the inbox.
-                if let publication=receipt.publication, try LibraryPayload.exists("Imported",publication,storage:.shared) {
+                if let publication=receipt.publication, let committedID=try await LibraryPayload.committedImportIdentifier(publication,storage:.shared) {
                     // Cross-process post-commit verification can stream a large version too.
                     // It participates in the same bounded IO scheduler as ordinary imports.
                     try await jobs.acquire(id,resource:.io)
                     defer { jobs.release(id) }
                     try jobs.checkRunning(id)
                     jobs.progress(id,stage:"Reading")
-                    guard BundleSnapshots.shared.hasVersion(publication), LibraryPayload.hasProjection(publication) else {
-                        jobs.fail(id,message:DiagnosticReason.libraryUnavailable.summary,reason:.libraryUnavailable)
-                        discard(id); forget(id); return
-                    }
-                    _ = try await BundleSnapshots.shared.validate(version:publication,cancelled:{ validationSignal.isCancelled })
+                    let ownership = try LegacyVersionLease.acquire([publication])
+                    defer { ownership.release() }
+                    guard try BundleSnapshots.shared.versionExistsForWrite(publication) else { throw JobIssue(reason:.libraryUnavailable) }
+                    let seal=try await BundleSnapshots.shared.validate(version:publication,cancelled:{ validationSignal.isCancelled })
+                    let identifier=try await SnapshotProjection.verifyPublishedInfo(store:BundleSnapshots.shared.root,id:publication,
+                        generation:seal,projection:LibraryPayload.projection(publication),cancelled:{ validationSignal.isCancelled })
                     try jobs.checkRunning(id)
-                    jobs.finish(id); discard(id); forget(id); return
+                    guard identifier == committedID,
+                          try await LibraryPayload.committedImportIdentifier(publication,storage:.shared) == committedID,
+                          LibraryAccess.shared.ready,UIApplication.shared.isProtectedDataAvailable
+                    else { throw JobIssue(reason:.libraryUnavailable) }
+                    // The authoritative row and its sealed replacement have passed. Finish
+                    // before releasing the exact receipt; an acknowledgement storage error
+                    // may leave bounded redundant bytes, never an unverified deletion.
+                    try jobs.checkRunning(id)
+                    jobs.finish(id)
+                    await Task.detached(priority:.utility) { try? DownloadInbox.shared.acknowledge(receipt) }.value
+                    forget(id); return
                 }
                 let claim=try await Task.detached(priority:.utility) { try DownloadInbox.shared.claim(receipt) }.value
                 guard jobs.jobs.first(where:{$0.id==id})?.status == .running else {

@@ -24,6 +24,8 @@ def inspect(ipa,proof,sha,work):
 def main():
     p=argparse.ArgumentParser();p.add_argument('ipa',type=P);p.add_argument('--manifest',type=P,required=True);p.add_argument('--source',required=True);p.add_argument('--result',type=P,required=True);a=p.parse_args()
     if sys.platform!='darwin':raise SystemExit('Actual Mac Core Data required for this product gate.')
+    checkout=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    if a.source!=checkout or os.getenv('GITHUB_SHA',checkout)!=checkout:raise SystemExit('Wrong checkout for product evidence.')
     if a.result.resolve().is_relative_to(ROOT) or a.result.exists():raise SystemExit('Fresh external report required')
     with tempfile.TemporaryDirectory(prefix='Feather-bundled-models-') as f:
         work=P(f);models,digest=inspect(a.ipa,a.manifest,a.source,work);(work/'fixtures').mkdir()

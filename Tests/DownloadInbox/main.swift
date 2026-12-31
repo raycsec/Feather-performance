@@ -111,6 +111,36 @@ defer { try? fm.removeItem(at:dir) }
 func subdir()throws->URL {
     let u=dir.appendingPathComponent(UUID().uuidString,isDirectory:true); try fm.createDirectory(at:u,withIntermediateDirectories:false); return u
 }
+// Simulate a crash between durable library publication and inbox acknowledgement.
+// Files are owned fixtures; executable/certificate/root user material is not accessed.
+do {
+    func check(_ ok: Bool, _ label: String) { precondition(ok,label) }
+    let work=try subdir(), store=inbox(work), key=identity(UUID())
+    let r=try store.receive(systemFile:fixture(work),identity:key,response:ok)
+    let c=try store.claim(r);try store.release(c,retain:true)
+    let received=try Data(contentsOf:c.file)
+    let root=work.appendingPathComponent("publication"), app=root.appendingPathComponent("Our.app")
+    let plist=Data("sealed original info".utf8), file=app.appendingPathComponent("Info.plist")
+    check(rejects{ try InboxProjectionWitness.matches(root,sealedInfo:plist) },"missing projection appeared complete")
+    try fm.createDirectory(at:app,withIntermediateDirectories:true)
+    try Data("wrong original info!".utf8).write(to:file)
+    check(rejects{ try InboxProjectionWitness.matches(root,sealedInfo:plist) },"wrong projected bytes accepted")
+    try fm.removeItem(at:file)
+    let dangling=work.appendingPathComponent("unavailable")
+    try fm.createSymbolicLink(at:file,withDestinationURL:dangling)
+    check(rejects{ try InboxProjectionWitness.matches(root,sealedInfo:plist) },"inaccessible or linked projection accepted")
+    try fm.removeItem(at:file)
+    // Same committed receipt, same bytes; failures never discard the archive or mint a publication.
+    let after=try store.scan().ready
+    check(after==[c.receipt],"receipt changed after failed reconciliation")
+    let intact=try Data(contentsOf:c.file);check(intact==received,"last archive changed")
+    try plist.write(to:file);try InboxProjectionWitness.matches(root,sealedInfo:plist)
+    var stale=c.receipt;stale.publication=UUID()
+    check(rejects{try store.acknowledge(stale)},"stale publication was allowed to delete a receipt")
+    let prior=try Data(contentsOf:c.file);check(prior==received,"stale acknowledgement changed input")
+    try store.acknowledge(c.receipt);try store.acknowledge(c.receipt)
+    let empty=try store.scan().ready;check(empty.isEmpty,"exact successful acknowledgement not idempotent")
+}
 // The same synchronous receive API is called before URLSession releases its own temporary URL.
 // An ephemeral OS session drives the portable test; true background launch is a separate iOS check.
 final class LocalDelegate:NSObject, URLSessionDownloadDelegate, @unchecked Sendable {

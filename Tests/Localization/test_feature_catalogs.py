@@ -42,8 +42,12 @@ class CatalogGateTests(unittest.TestCase):
             lambda loc, lang: loc[lang]["stringUnit"].update(value="%lld بايت")), 1)
 
     def test_named_identifier(self):
-        self.assertEqual(self.mutate(CATALOGS[-1], "document.pkcs12", "es",
+        self.assertEqual(self.mutate("Feather/Resources/ExternalDocuments.xcstrings", "document.pkcs12", "es",
             lambda loc, lang: loc[lang]["stringUnit"].update(value="Formato no compatible.")), 1)
+
+    def test_store_recovery_translation_is_required(self):
+        self.assertEqual(self.mutate("Feather/Resources/StoreStartup.xcstrings", "Library unavailable", "fr",
+            lambda loc, lang: loc.pop(lang)), 1)
 
     def test_product_terms_allow_common_spelling(self):
         self.assertEqual(self.mutate(CATALOGS[0], "Installation", "fr",

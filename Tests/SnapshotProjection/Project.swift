@@ -12,6 +12,10 @@ import Foundation
 		guard a.count == 7, let id = UUID(uuidString: a[2]) else { fatalError("invalid test arguments") }
 		let target = URL(fileURLWithPath: a[5], isDirectory: true)
 		do {
+            if a[6] == "verify-publication" {
+                let matched=try await SnapshotProjection.verifyPublishedInfo(store:URL(fileURLWithPath:a[1]),id:id,generation:a[4],projection:target,cancelled:{false})
+                print(matched);return
+            }
 			let app = try await SnapshotProjection.publish(store: URL(fileURLWithPath: a[1], isDirectory: true),
 				id: id, appName: a[3], generation: a[4], target: target,
 				markerName: ".candidate", cancelled: { a[6] == "cancel" })
