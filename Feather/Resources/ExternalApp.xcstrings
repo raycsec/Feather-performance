@@ -2400,6 +2400,306 @@
           }
         }
       }
+    },
+    "Experimental: stream without a temporary IPA (local OTA only)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجريبي: البث دون ملف IPA مؤقت (OTA المحلي فقط)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentální: přenášet bez dočasného souboru IPA (pouze místní OTA)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell: ohne temporäre IPA-Datei streamen (nur lokales OTA)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental: stream without a temporary IPA (local OTA only)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental: transmitir sin un archivo IPA temporal (solo OTA local)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental : transmettre sans fichier IPA temporaire (OTA locale uniquement)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperimental: alirkan tanpa IPA sementara (khusus OTA lokal)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperimentale: trasmetti senza un IPA temporaneo (solo OTA locale)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実験的機能：一時 IPA を作成せずに転送（ローカル OTA のみ）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험적 기능: 임시 IPA 없이 스트리밍(로컬 OTA 전용)"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperimentinė funkcija: siųsti be laikino IPA failo (tik vietinis OTA)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperymentalne: przesyłaj bez tymczasowego pliku IPA (tylko lokalne OTA)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментально: передача без временного IPA (только локальная OTA)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneysel: geçici IPA oluşturmadan aktar (yalnızca yerel OTA)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử nghiệm: truyền trực tiếp mà không tạo IPA tạm (chỉ OTA cục bộ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验：不创建临时 IPA，直接传输（仅限本地 OTA）"
+          }
+        }
+      }
+    },
+    "Streaming package ready (installation not confirmed)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزمة جاهزة للبث (لم يتم تأكيد التثبيت)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balíček je připraven k přenosu (instalace nebyla potvrzena)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket zum Streamen bereit (Installation nicht bestätigt)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streaming package ready (installation not confirmed)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete listo para transmitir (instalación sin confirmar)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet prêt à être transmis (installation non confirmée)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket siap dialirkan (instalasi belum dikonfirmasi)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetto pronto per la trasmissione (installazione non confermata)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送用パッケージの準備ができました（インストールは未確認）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스트리밍용 패키지 준비 완료(설치 확인 안 됨)"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketas paruoštas siųsti (diegimas nepatvirtintas)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet gotowy do przesłania (instalacja niepotwierdzona)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет готов к передаче (установка не подтверждена)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket aktarıma hazır (yükleme onaylanmadı)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói đã sẵn sàng để truyền (chưa xác nhận cài đặt)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待传输的包已就绪（尚未确认安装）"
+          }
+        }
+      }
+    },
+    "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبقِ المصدر متصلاً. إذا لم يكن البث مدعومًا، فأوقفه لإنشاء ملف IPA مؤقت. لا يزال iOS بحاجة إلى مساحة للتثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdroj ponechte připojený. Pokud není přenos podporován, vypněte jej a vytvořte dočasný soubor IPA. iOS stále potřebuje místo k instalaci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quelle muss verbunden bleiben. Falls Streaming nicht unterstützt wird, schalte es aus, um eine temporäre IPA-Datei zu erstellen. iOS benötigt weiterhin Speicherplatz für die Installation."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the source connected. If streaming is unsupported, turn it off to create a temporary IPA. iOS still needs installation space."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el origen conectado. Si la transmisión no es compatible, desactívala para crear un IPA temporal. iOS sigue necesitando espacio para la instalación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez la source connectée. Si la transmission en continu n’est pas prise en charge, désactivez-la pour créer un IPA temporaire. iOS a toujours besoin d’espace pour l’installation."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan sumber tetap terhubung. Jika streaming tidak didukung, nonaktifkan opsi ini untuk membuat IPA sementara. iOS tetap memerlukan ruang untuk instalasi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia collegata la sorgente. Se la trasmissione non è supportata, disattivala per creare un IPA temporaneo. iOS richiede comunque spazio per l’installazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "転送元を接続したままにしてください。ストリーミングに対応していない場合は、この機能をオフにして一時 IPA を作成してください。iOS によるインストールには引き続き空き容量が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본을 계속 연결해 두세요. 스트리밍이 지원되지 않으면 이 기능을 끄고 임시 IPA를 생성하세요. iOS 설치에는 여전히 여유 공간이 필요합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šaltinį palikite prijungtą. Jei srautinis perdavimas nepalaikomas, išjunkite jį ir sukurkite laikiną IPA failą. „iOS“ vis tiek reikia vietos diegimui."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie odłączaj źródła. Jeśli przesyłanie strumieniowe nie jest obsługiwane, wyłącz je, aby utworzyć tymczasowy plik IPA. System iOS nadal potrzebuje miejsca na instalację."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не отключайте источник. Если потоковая передача не поддерживается, отключите её, чтобы создать временный IPA. Для установки в iOS по-прежнему требуется свободное место."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynağı bağlı tutun. Akış desteklenmiyorsa geçici IPA oluşturmak için bu seçeneği kapatın. iOS yükleme için yine de boş alana ihtiyaç duyar."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ nguồn được kết nối. Nếu không hỗ trợ truyền trực tiếp, hãy tắt tùy chọn này để tạo IPA tạm. iOS vẫn cần dung lượng để cài đặt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保持来源连接。如果不支持直接传输，请关闭该选项以创建临时 IPA。iOS 安装仍需要可用空间。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

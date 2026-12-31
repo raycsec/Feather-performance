@@ -16,6 +16,7 @@ final class ServerInstaller: @unchecked Sendable {
 	private let progress: Progress
 	private let delivered: Notice
 	private let expired: Notice
+	private let invalidated: Notice
 	private let lifecycle = NSLock()
 	private var server: Application?
 	private let loops: MultiThreadedEventLoopGroup
@@ -24,13 +25,13 @@ final class ServerInstaller: @unchecked Sendable {
 	@MainActor private var reportedDelivery = false
 
 	@MainActor static func start(
-		app: AppInfoPresentable, packageURL: URL, bundleVersion: String? = nil, progress: @escaping Progress,
-		delivered: @escaping Notice, expired: @escaping Notice
+		app: AppInfoPresentable, packageURL: URL?, bundleVersion: String? = nil, byteSource: (any OTAByteSource)? = nil, progress: @escaping Progress,
+		delivered: @escaping Notice, expired: @escaping Notice, invalidated: Notice? = nil
 	) async throws -> ServerInstaller {
 		let metadata = try OTAMetadata(app: app, bundleVersion: bundleVersion)
 		let session = try await Task.detached(priority: .userInitiated) {
-			try ServerInstaller(metadata: metadata, packageURL: packageURL,
-				progress: progress, delivered: delivered, expired: expired)
+			try ServerInstaller(metadata: metadata, packageURL: packageURL, byteSource: byteSource,
+				progress: progress, delivered: delivered, expired: expired, invalidated: invalidated)
 		}.value
 		if Task.isCancelled {
 			session.close()
@@ -48,12 +49,15 @@ final class ServerInstaller: @unchecked Sendable {
 	}
 
 	private init(
-		metadata: OTAMetadata, packageURL: URL, progress: @escaping Progress,
-		delivered: @escaping Notice, expired: @escaping Notice
+		metadata: OTAMetadata, packageURL: URL?, byteSource: (any OTAByteSource)? = nil, progress: @escaping Progress,
+		delivered: @escaping Notice, expired: @escaping Notice, invalidated: Notice? = nil
 	) throws {
 		let tls = try OTAIdentity.configuration(in: OTAIdentity.directory())
 		// Recheck headroom/thermal/low-power and recent warnings before each bulk read.
-		let payload = try OTAPayload(url: packageURL, hasHeadroom:{ !FeatherMemoryBudget.current().constrained })
+		let payload: OTAPayload
+		if let byteSource, packageURL == nil { payload = try OTAPayload(source: byteSource, hasHeadroom:{ !FeatherMemoryBudget.current().constrained }) }
+		else if let packageURL, byteSource == nil { payload = try OTAPayload(url: packageURL, hasHeadroom:{ !FeatherMemoryBudget.current().constrained }) }
+		else {throw OTATransportError.unavailable}
 		let token = UUID().uuidString.lowercased()
 		let small = try OTAMetadata.icon(57), large = try OTAMetadata.icon(512)
 		// Own one loop so timed-out, non-reading clients cannot outlive
@@ -65,6 +69,7 @@ final class ServerInstaller: @unchecked Sendable {
 		self.progress = progress
 		self.delivered = delivered
 		self.expired = expired
+		self.invalidated = invalidated ?? expired
 		// No request logging or telemetry: routes contain an ephemeral capability.
 		app.logger.logLevel = .critical
 		app.middleware = .init()
@@ -119,17 +124,20 @@ final class ServerInstaller: @unchecked Sendable {
 			if rangeHeader != nil {
 				headers.add(name: "Content-Range", value: "bytes \(span.lowerBound)-\(span.upperBound - 1)/\(payload.size)")
 			}
+			// Vapor forwards HEAD to this GET route and suppresses the body.
+			let length=Int(span.upperBound-span.lowerBound)
+			headers.add(name:"Content-Length",value:String(length))
 			let body = Response.Body(asyncStream: { writer in
 				do {
 					try await transfer.stream(write: { data in
 						try await writer.write(.buffer(ByteBufferAllocator().buffer(bytes: data)))
 					}, finish: { try await writer.write(.end) })
 				} catch {
-					// Only the individual response fails. Do not leak file paths or
-					// invalidate another request's file descriptor.
+					// Socket failure is retryable. A verified-source failure has
+					// already closed all admission. Never leak provider paths.
 					try await writer.write(.error(OTATransportError.unavailable))
 				}
-			}, count: Int(span.upperBound - span.lowerBound))
+			}, count: length)
 			return Response(status: rangeHeader == nil ? .ok : .partialContent, headers: headers, body: body)
 		} catch OTATransportError.busy {
 			return Response(status: .serviceUnavailable, headers: ["Retry-After": "1"])
@@ -142,7 +150,8 @@ final class ServerInstaller: @unchecked Sendable {
 
 	@MainActor private func poll() {
 		let snapshot = payload.snapshot
-		guard snapshot.open else { return }
+		if snapshot.invalidated {close(); invalidated(); return}
+		guard snapshot.open else {return}
 		if snapshot.sent != lastSent {
 			lastSent = snapshot.sent
 			progress(snapshot.sent, payload.size)

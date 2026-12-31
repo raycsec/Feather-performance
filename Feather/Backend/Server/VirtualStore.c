@@ -27,7 +27,7 @@ enum { BLOCK=256*1024, DIGEST=32, INDEX_LIMIT=32*1024*1024, READ_LIMIT=1024*1024
 // copied from the separately bounded pinned tree only when that header is read.
 typedef struct {
     uint64_t local, central, size;
-    uint32_t hashBase, crc;
+    uint32_t hashBase, crc, mode;
     uint16_t nameLen, localLen, centralLen;
     int isDir;
 } Member;
@@ -42,11 +42,11 @@ struct FEVirtualZip {
     atomic_bool cancel;
     int failed;
 };
-static void sha(const unsigned char *p,size_t n,unsigned char out[DIGEST]){
+static int sha(const unsigned char *p,size_t n,unsigned char out[DIGEST]){
 #ifdef __APPLE__
-    CC_SHA256(p,(CC_LONG)n,out);
+    return CC_SHA256(p,(CC_LONG)n,out)==out?0:EIO;
 #else
-    SHA256(p,n,out);
+    return SHA256(p,n,out)==out?0:EIO;
 #endif
 }
 static void put16(unsigned char **p,uint16_t v){
@@ -81,13 +81,13 @@ static size_t header(const FEVirtualZip *z,uint64_t i,int central,unsigned char 
     unsigned extra=extra_len(sizes,offset);
     put32(&p,central?0x02014b50:0x04034b50);
     if(central)put16(&p,(3u<<8)|45u); // Unix creator, external POSIX mode
-    put16(&p,extra?45u:20u);put16(&p,1u<<11);put16(&p,0);
+    put16(&p,(sizes||m->local>=UINT32_MAX)?45u:20u);put16(&p,1u<<11);put16(&p,0);
     put16(&p,0);put16(&p,33); // 1980-01-01; no private source times
     put32(&p,m->crc);put32(&p,size);put32(&p,size);
     put16(&p,m->nameLen);put16(&p,(uint16_t)extra);
     if(central){
         put16(&p,0);put16(&p,0);put16(&p,0);
-        put32(&p,((fe_app_tree_mode(z->tree,i)&(S_IFMT|0777))<<16)|(m->isDir?0x10u:0));
+        put32(&p,((m->mode&(S_IFMT|0777))<<16)|(m->isDir?0x10u:0));
         put32(&p,offset?UINT32_MAX:(uint32_t)m->local);
     }
     memcpy(p,"Payload/",8);p+=8;
@@ -121,7 +121,7 @@ void fe_vzip_close(FEVirtualZip *z){
     if(!z)return;
     pthread_mutex_destroy(&z->mutex);free(z->block);free(z->hash);free(z->members);free(z);
 }
-int fe_vzip_create(const FEAppTree *t,fe_app_cancel_cb stop,fe_app_progress_cb progress,
+int fe_vzip_create_staged(const FEAppTree *t,const FEAppTree *original,fe_app_cancel_cb stop,fe_app_progress_cb progress,
                    void *ctx,FEVirtualZip **out){
     if(!out)return EINVAL;
     *out=NULL;
@@ -142,7 +142,7 @@ int fe_vzip_create(const FEAppTree *t,fe_app_cancel_cb stop,fe_app_progress_cb p
         if(stop&&stop(ctx)){e=ECANCELED;goto fail;}
         Member *m=&z->members[i];
         const char *p=fe_app_tree_path(t,i);
-        uint32_t mode=fe_app_tree_mode(t,i);
+        uint32_t mode=fe_app_tree_mode(t,i);m->mode=fe_app_tree_output_mode(t,i,original);
         m->isDir=S_ISDIR(mode);if(!m->isDir&&!S_ISREG(mode)){e=ENOTSUP;goto fail;}
         size_t nameLen=8+appLen+(*p?1+strlen(p):0)+(size_t)m->isDir;
         if(nameLen>NAME_LIMIT){e=ENAMETOOLONG;goto fail;}
@@ -172,7 +172,7 @@ int fe_vzip_create(const FEAppTree *t,fe_app_cancel_cb stop,fe_app_progress_cb p
             uint32_t n=m->size-off<BLOCK?(uint32_t)(m->size-off):BLOCK;
             if((e=read_at(fd,off,z->block,n)))break;
             crc=crc32(crc,z->block,n);
-            sha(z->block,n,z->hash+(m->hashBase+off/BLOCK)*DIGEST);
+            if((e=sha(z->block,n,z->hash+(m->hashBase+off/BLOCK)*DIGEST)))break;
             done+=n;off+=n;if(progress)progress(ctx,(int64_t)done,(int64_t)total);
         }
         if(!e)e=fe_app_tree_check_file(t,i,fd);
@@ -182,6 +182,9 @@ int fe_vzip_create(const FEAppTree *t,fe_app_cancel_cb stop,fe_app_progress_cb p
     if((e=fe_app_tree_validate_portable_metadata(t,stop,ctx)))goto fail;
     *out=z;return 0;
 fail:fe_vzip_close(z);return e;
+}
+int fe_vzip_create(const FEAppTree *t,fe_app_cancel_cb stop,fe_app_progress_cb progress,void *ctx,FEVirtualZip **out){
+    return fe_vzip_create_staged(t,NULL,stop,progress,ctx,out);
 }
 uint64_t fe_vzip_size(const FEVirtualZip *z){return z?z->size:0;}
 uint64_t fe_vzip_index_bytes(const FEVirtualZip *z){return z?z->indexBytes:0;}
@@ -214,7 +217,7 @@ static int member_bytes(FEVirtualZip *z,uint64_t i,uint64_t off,unsigned char *d
         if(id!=z->cached){
             unsigned char digest[DIGEST];
             if((e=read_at(fd,base,z->block,length)))break;
-            sha(z->block,length,digest);
+            if((e=sha(z->block,length,digest)))break;
             if(memcmp(digest,z->hash+id*DIGEST,DIGEST)){e=ESTALE;break;}
             z->cached=(uint32_t)id;
         }

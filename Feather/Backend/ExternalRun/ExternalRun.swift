@@ -1,5 +1,5 @@
 // Once-only mode. External bytes are read through a scoped pinned tree.
-// No Imported/Signed row, snapshot, archive index or second IPA is created.
+// No Imported/Signed row or persistent snapshot is created.
 import Foundation
 import Darwin
 import OSLog
@@ -19,36 +19,70 @@ struct ExternalRunMetadata: AppInfoPresentable, Sendable {
 
 /// Private workspace lifetime extends through paired transfer or OTA range expiry.
 /// Its name is owned by the existing workspace cleaner. No provider URL is deleted.
-final class ExternalRunPackage: @unchecked Sendable {
-    let id: UUID
-    let workspace: URL
-    var file: URL { workspace.appendingPathComponent("Package.ipa") }
-    let metadata: ExternalRunMetadata
-    let bundleVersion: String
+final class ExternalRunWorkspace: @unchecked Sendable {
+    let url: URL
     private let lease: WorkspaceUseLease
     private let lock = NSLock()
     private var created = false
-    init(_ info: ExternalAppInspection) {
-        let id = UUID(); self.id = id
-        metadata = ExternalRunMetadata(name:info.name,version:info.version,identifier:info.identifier)
-        bundleVersion = info.bundleVersion
-        workspace = FileManager.default.temporaryDirectory.appendingPathComponent("FeatherInstall_" + id.uuidString,isDirectory:true)
-        lease = WorkspaceUseLease(workspace.lastPathComponent)
+    init(id:UUID) {
+        url=FileManager.default.temporaryDirectory.appendingPathComponent("FeatherInstall_" + id.uuidString,isDirectory:true)
+        lease=WorkspaceUseLease(url.lastPathComponent)
     }
     func create() throws {
         lock.lock();defer {lock.unlock()}
-        try FileManager.default.createDirectory(at:workspace,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
-        created = true
+        try FileManager.default.createDirectory(at:url,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
+        created=true
+    }
+    deinit {
+        if created {
+            let directory=url, protection=lease
+            // Cleanup stays off main/UI and keeps cleaner exclusion until done.
+            DispatchQueue.global(qos:.utility).async {
+                try? FileManager.default.removeItem(at:directory)
+                protection.release()
+            }
+        } else {lease.release()}
+    }
+}
+
+final class ExternalRunPackage: @unchecked Sendable {
+    let id: UUID
+    private let lock = NSLock()
+    private var storage: ExternalRunWorkspace?
+    private var stream: VirtualOTAByteSource?
+    let metadata: ExternalRunMetadata
+    let bundleVersion: String
+    let paired: Bool
+    let workspace: URL
+    var file: URL { workspace.appendingPathComponent("Package.ipa") }
+    var byteSource: VirtualOTAByteSource? {
+        lock.lock();defer {lock.unlock()};return stream
+    }
+    init(_ info: ExternalAppInspection, paired:Bool) {
+        let id=UUID();self.id=id;self.paired=paired
+        metadata=ExternalRunMetadata(name:info.name,version:info.version,identifier:info.identifier)
+        bundleVersion=info.bundleVersion
+        let owner=ExternalRunWorkspace(id:id);workspace=owner.url;storage=owner
+    }
+    func create() throws {
+        lock.lock();defer {lock.unlock()}
+        guard let storage else {throw CancellationError()}
+        try storage.create()
+    }
+    func prepareVirtual(source: ExternalAppSource,staged:URL?,signal:TransferCancellation,
+                        progress:@escaping @Sendable(Int64,Int64)->Void) throws {
+        lock.lock();let owner=storage;lock.unlock()
+        guard let owner,!paired else {throw OTATransportError.unavailable}
+        let bytes=try VirtualOTAByteSource(source:source,staged:staged,workspace:owner,signal:signal,progress:progress)
+        lock.lock();defer {lock.unlock()}
+        guard storage != nil else {throw CancellationError()}
+        stream=bytes
     }
     func clean() {
         lock.lock();defer {lock.unlock()}
-        if created {
-            try? FileManager.default.removeItem(at:workspace)
-            created = false
-        }
-        lease.release()
+        stream?.cancel();stream=nil;storage=nil
     }
-    deinit { clean() }
+    deinit {clean()}
 }
 
 enum ExternalRun {
@@ -146,20 +180,24 @@ enum ExternalRun {
     /// Must be invoked by the explicit native action. Nil identity does not
     /// mean ad-hoc signing; it means preserve existing candidate bytes verbatim.
     @MainActor static func start(source:ExternalAppSource,certificate:CertificatePair?=nil,
-                           allowCopyFallback:Bool=false,
+                           allowCopyFallback:Bool=false, virtualOTA:Bool=false,
                            review:@escaping @MainActor(SignatureReview,@escaping @Sendable()->Bool) async->Bool,
                            stageResult:@escaping @MainActor(UInt64,UInt64)->Void={_,_ in},
                            completion:@escaping @MainActor(Result<Void,Error>)->Void={_ in}) {
         let jobs=JobCenter.shared,signal=TransferCancellation()
         let id=jobs.start(certificate == nil ? .install : .sign,title:certificate == nil ? "Install" : "Sign",stage:"Preparing") {signal.cancel()}
         jobs.noteInput(id,bundleID:source.inspection.identifier)
-        let package=ExternalRunPackage(source.inspection)
+        let paired=UserDefaults.standard.integer(forKey:"Feather.installationMethod")==1
+        let stream=virtualOTA
+        let package=ExternalRunPackage(source.inspection,paired:paired)
         // This task is retained by its operation, not by a running sheet.
         Task {
             var lane=false, handedOff=false
             var revalidateIdentity: (@MainActor () async throws -> Void)?
             defer {if lane {jobs.release(id)};if !handedOff {package.clean()}}
             do {
+                // Never substitute a full IPA without consent if settings changed.
+                guard !stream || !paired else {throw OTATransportError.unavailable}
                 guard source.inspection.identifier != Bundle.main.bundleIdentifier else { throw InstallSessionFailure.unsafeSelfInstall }
                 let staged:URL?
                 try await jobs.acquire(id,resource:.io,inputBytes:source.logicalBytes);lane=true
@@ -249,13 +287,19 @@ enum ExternalRun {
                 } else {
                     staged=nil
                     guard source.inspection.signatureCandidate else {throw NSError(domain:"Feather.InstallEligibility",code:1)}
-                    try await Task.detached(priority:.utility) {try checkSource(source,signal:signal)}.value
+                    // The virtual factory runs the stricter whole-tree native
+                    // candidate + encryption gate before building its index.
+                    if !stream {try await Task.detached(priority:.utility) {try checkSource(source,signal:signal)}.value}
                 }
                 try jobs.checkRunning(id)
                 try await jobs.measuringBytes(id,stage:.packaging) { samples in
                     try await Task.detached(priority:.utility) {
-                        try makeIPA(source:source,staged:staged,package:package,signal:signal,sample:{samples.offer($0,$1)})
-                        if let staged {try FileManager.default.removeItem(at:staged)}
+                        if stream {
+                            try package.prepareVirtual(source:source,staged:staged,signal:signal,progress:{samples.offer($0,$1)})
+                        } else {
+                            try makeIPA(source:source,staged:staged,package:package,signal:signal,sample:{samples.offer($0,$1)})
+                            if let staged {try FileManager.default.removeItem(at:staged)}
+                        }
                     }.value
                 }
                 try await revalidateIdentity?()
@@ -265,7 +309,7 @@ enum ExternalRun {
                 // confirmation or system handoff; creating the temporary IPA is not install success.
                 _=InstallCoordinator.shared.session(for:package)
                 handedOff=true
-                jobs.finish(id,detail:ExternalAppWords.t("Temporary IPA ready"))
+                jobs.finish(id,detail:ExternalAppWords.t(stream ? "Streaming package ready (installation not confirmed)" : "Temporary IPA ready"))
                 completion(.success(()))
             } catch {
                 completion(.failure(jobs.stopWithError(id,error)))

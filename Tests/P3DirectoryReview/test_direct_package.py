@@ -37,6 +37,7 @@ class DirectPackage(unittest.TestCase):
         l.fe_app_tree_close.argtypes = [c.c_void_p]
         l.fe_app_tree_bytes.argtypes = [c.c_void_p]
         l.fe_app_tree_bytes.restype = c.c_uint64
+        l.fe_run_check_signed_candidate.argtypes = [c.c_void_p, c.c_void_p, c.c_void_p]
         l.fe_run_check_unencrypted.argtypes = [c.c_void_p, c.c_void_p, c.c_void_p]
         l.fe_run_package.argtypes = [c.c_void_p, c.c_char_p, c.c_char_p, c.c_uint64,
                                      c.c_int, c.c_void_p, c.c_void_p, c.c_void_p]
@@ -175,6 +176,12 @@ class DirectPackage(unittest.TestCase):
         (self.app / "PlugIns/Deep.appex/Extension").write_bytes(data)
         self.open()
         self.assertNotEqual(self.lib.fe_run_check_unencrypted(self.tree, None, None), 0)
+
+    def test_unsigned_non_encrypted_tree_is_not_a_virtual_install_candidate(self):
+        self.open()
+        self.assertEqual(self.lib.fe_run_check_unencrypted(self.tree, None, None), 0)
+        self.assertEqual(self.lib.fe_run_check_signed_candidate(self.tree, None, None), errno.ENOTSUP)
+        self.assertFalse(list(self.out.iterdir()))
 
     def test_space_reserve_refusal(self):
         self.open()

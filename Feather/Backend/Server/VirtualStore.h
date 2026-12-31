@@ -8,6 +8,7 @@ typedef struct FEVirtualZip FEVirtualZip;
 // This is a byte source, not a signer, trust verifier or installation decision.
 int fe_vzip_create(const FEAppTree *, fe_app_cancel_cb, fe_app_progress_cb,
                    void *context, FEVirtualZip **out);
+int fe_vzip_create_staged(const FEAppTree *, const FEAppTree *, fe_app_cancel_cb, fe_app_progress_cb, void *, FEVirtualZip **);
 uint64_t fe_vzip_size(const FEVirtualZip *);
 uint64_t fe_vzip_index_bytes(const FEVirtualZip *); // allocated index + one verification block
 // Read exactly count bytes or return errno. Never consume out on error.

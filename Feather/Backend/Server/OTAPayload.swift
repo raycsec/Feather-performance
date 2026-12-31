@@ -1,5 +1,5 @@
-// A transfer owns one read-only descriptor, not its pathname or workspace.
-// The caller leases the immutable archive until it closes the transport.
+// Each admitted transfer reads either an immutable IPA descriptor or a leased,
+// verified virtual archive. Socket failures never invalidate the source.
 import Foundation
 #if canImport(Darwin)
 import Darwin
@@ -48,7 +48,14 @@ struct OTARange {
 	}
 }
 
-private final class OTAFile: @unchecked Sendable {
+protocol OTAByteSource: AnyObject, Sendable {
+	var invalidatesOnReadError: Bool { get }
+	var size: Int64 { get }
+	func read(offset: Int64, count: Int) async throws -> Data
+	func validate() async throws
+	func cancel()
+}
+private final class OTAFile: OTAByteSource, @unchecked Sendable {
 	private let handle: FileHandle
 	private let io = DispatchQueue(label: "Feather.OTA.read", qos: .utility)
 	let size: Int64
@@ -65,6 +72,10 @@ private final class OTAFile: @unchecked Sendable {
 		else { throw OTATransportError.unavailable }
 		size = Int64(info.st_size)
 	}
+
+	let invalidatesOnReadError = false
+	func validate() async throws {}
+	func cancel() {}
 
 	func read(offset: Int64, count: Int) async throws -> Data {
 		try await withCheckedThrowingContinuation { continuation in
@@ -92,17 +103,22 @@ final class OTAPayload: @unchecked Sendable {
 	fileprivate let hasHeadroom: @Sendable () -> Bool
 	let size: Int64
 	private let lock = NSLock()
-	private var file: OTAFile?
+	private var file: (any OTAByteSource)?
 	private var streams = 0
 	private var spans: [Range<Int64>] = []
 	private var sent: Int64 = 0
 	private var delivered = false
+	private var invalidated = false
 	private let opened = DispatchTime.now().uptimeNanoseconds
 	private var touched: UInt64
 
-	init(url: URL, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
+	convenience init(url: URL, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
+		try self.init(source: OTAFile(url: url), hasHeadroom: hasHeadroom)
+	}
+
+	init(source file: any OTAByteSource, hasHeadroom: @escaping @Sendable () -> Bool = { false }) throws {
+		guard file.size > 0 else { throw OTATransportError.unavailable }
 		self.hasHeadroom = hasHeadroom
-		let file = try OTAFile(url: url)
 		self.file = file
 		size = file.size
 		touched = opened
@@ -129,7 +145,7 @@ final class OTAPayload: @unchecked Sendable {
 		streams -= 1
 	}
 
-	fileprivate func readContext() throws -> (file: OTAFile, singleStream: Bool) {
+	fileprivate func readContext() throws -> (file: any OTAByteSource, singleStream: Bool) {
 		lock.lock(); defer { lock.unlock() }
 		guard let file else { throw OTATransportError.closed }
 		return (file, streams == 1)
@@ -163,11 +179,12 @@ final class OTAPayload: @unchecked Sendable {
 		let sent: Int64
 		let delivered: Bool
 		let open: Bool
+		let invalidated: Bool
 	}
 
 	var snapshot: Snapshot {
 		lock.lock(); defer { lock.unlock() }
-		return Snapshot(sent: sent, delivered: delivered, open: file != nil)
+		return Snapshot(sent: sent, delivered: delivered, open: file != nil, invalidated: invalidated)
 	}
 
 	// Claim expiry atomically with the most recent acknowledged write.
@@ -175,12 +192,22 @@ final class OTAPayload: @unchecked Sendable {
 		lock.lock(); defer { lock.unlock() }
 		guard file != nil, now >= touched,
 		      now - touched >= 120_000_000_000 || now - opened >= 3_600_000_000_000 else { return false }
+		file?.cancel()
 		file = nil
 		return true
 	}
 
+    // A source error in a verified virtual generation is terminal. A failed
+    // response writer is not (HTTP Range retries are part of normal OTA).
+    fileprivate func rejectGeneration() {
+        lock.lock(); defer { lock.unlock() }
+        guard let current=file, current.invalidatesOnReadError else { return }
+        invalidated=true; current.cancel(); file=nil
+    }
+
 	func close() {
 		lock.lock(); defer { lock.unlock() }
+		file?.cancel()
 		file = nil
 	}
 }
@@ -197,6 +224,27 @@ final class OTATransfer: Sendable {
 	}
 	deinit { owner.release() }
 
+    // Limit the source lease to bounded worker I/O: a blocked HTTP writer only
+    // retains already verified response bytes, not a folder scope/workspace.
+    private func initialCheck() async throws {
+        let file=try owner.readContext().file
+        do { try await file.validate() }
+        catch { owner.rejectGeneration(); throw error }
+    }
+    private func nextBlock(at offset:Int64, bulk:Bool, budget:inout FOTAWriteBudget) async throws -> Data {
+        let context=try owner.readContext()
+        let wide=bulk && context.singleStream && owner.hasHeadroom()
+        let count=Int(FOTANext(&budget,UInt64(range.upperBound-offset),bulk ? 1 : 0,wide ? 1 : 0))
+        do {
+            let bytes=try await context.file.read(offset:offset,count:count)
+            guard !bytes.isEmpty, bytes.count<=count else {throw OTATransportError.unavailable}
+            // Before handing the final bytes to a client with a Content-Length,
+            // re-check the COMPLETE generation, not just the last member.
+            if Int64(bytes.count)==range.upperBound-offset {try await context.file.validate()}
+            return bytes
+        } catch {owner.rejectGeneration();throw error}
+    }
+
 	// No read-ahead: a successful awaited socket write is the ONLY event
 	// that advances coverage. An abandoned/failed stream leaves the file
 	// available to future Range requests, including overlapping retries.
@@ -204,12 +252,10 @@ final class OTATransfer: Sendable {
 		var offset = range.lowerBound
 		let bulk = range.upperBound - range.lowerBound >= Int64(FOTA_BULK)
 		var budget = FOTAInitial()
+		try await initialCheck()
 		while offset < range.upperBound {
 			try Task.checkCancellation()
-			let context = try owner.readContext()
-			let wide = bulk && context.singleStream && owner.hasHeadroom()
-			let count = FOTANext(&budget, UInt64(range.upperBound-offset), bulk ? 1 : 0, wide ? 1 : 0)
-			let bytes = try await context.file.read(offset:offset, count:Int(count))
+			let bytes=try await nextBlock(at:offset,bulk:bulk,budget:&budget)
 			try Task.checkCancellation()
 			guard owner.snapshot.open else { throw OTATransportError.closed }
 			let start = bulk ? DispatchTime.now().uptimeNanoseconds : 0

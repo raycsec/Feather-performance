@@ -38,6 +38,19 @@ private final class Room: @unchecked Sendable {
 	func constrain() { lock.lock(); value = false; lock.unlock() }
 }
 
+// Deliberately revoke a synthetic generation on its final whole-tree check.
+// Neither iOS, external media, a real signature, nor a TLS identity is involved.
+private final class RevokedSource: OTAByteSource, @unchecked Sendable {
+    let size:Int64=73
+    let invalidatesOnReadError=true
+    private let lock=NSLock()
+    private var checks=0,stopped=false
+    private func advance()->Bool {lock.lock();defer{lock.unlock()};checks+=1;return checks>1}
+    func validate() async throws {if advance(){throw OTATransportError.unavailable}}
+    func read(offset:Int64,count:Int) async throws -> Data {Data(repeating:3,count:count)}
+    func cancel(){lock.lock();stopped=true;lock.unlock()}
+    var wasStopped:Bool {lock.lock();defer{lock.unlock()};return stopped}
+}
 @main enum TransportTests {
 	static func main() async throws {
 		// A regression leaving a writer blocked must fail rather than hang CI.
@@ -64,6 +77,17 @@ private final class Room: @unchecked Sendable {
 		}
 		try check(try OTARange.parse("bytes=9223372036854775806-9223372036854775807", size: .max)
 			== (Int64.max-1)..<Int64.max, "bound overflow")
+
+        let source=RevokedSource(), sealed=try OTAPayload(source:source)
+        var wrote=false,finished=false
+        do {
+            try await sealed.admit(0..<sealed.size).stream(write:{_ in wrote=true},finish:{finished=true})
+            throw TestFailure("source invalidated but finished response")
+        } catch OTATransportError.unavailable {}
+        try check(!wrote && !finished && source.wasStopped && sealed.snapshot.invalidated && !sealed.snapshot.open,
+                  "final bytes escaped generation check or source was left open")
+        try refuses {_ = try sealed.admit(0..<1)}
+        sealed.close();sealed.close()
 
 		let p = try OTAPayload(url: url), other = try OTAPayload(url: url)
 		let k = Int64(OTAPayload.chunkSize)

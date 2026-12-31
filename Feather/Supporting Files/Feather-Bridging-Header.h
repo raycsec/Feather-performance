@@ -23,3 +23,4 @@
 #include "../Utilities/ExternalApp/ExternalAppProgram.h"
 #include "../Backend/Snapshots/FSExternalAppCapture.h"
 #include "../Backend/ExternalRun/ExternalRun.h"
+#include "../Backend/Server/VirtualStore.h"

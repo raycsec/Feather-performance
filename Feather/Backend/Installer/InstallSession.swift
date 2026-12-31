@@ -77,7 +77,7 @@ final class InstallSession: ObservableObject {
     fileprivate init(package: ExternalRunPackage) {
         temporary = package
         app = package.metadata; exporting = false
-        let paired = UserDefaults.standard.integer(forKey: "Feather.installationMethod") == 1
+        let paired = package.paired
         systemPaired = paired
         model = InstallerStatusViewModel(isIdevice: paired)
     }
@@ -106,15 +106,18 @@ final class InstallSession: ObservableObject {
         do {
             guard let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
             guard exporting || bid != Bundle.main.bundleIdentifier else { throw InstallSessionFailure.unsafeSelfInstall }
-            let package: URL, bundleVersion: String?
+            let package: URL?, bundleVersion: String?
+            let stream: VirtualOTAByteSource?
             if let temporary {
                 // Package construction has already completed and verified the
                 // source generation; its lease remains held until transport ends.
                 guard !exporting else { throw InstallSessionFailure.missingBundle }
                 try jobs.checkRunning(id)
-                package = temporary.file
+                stream = temporary.byteSource
+                package = stream == nil ? temporary.file : nil
                 bundleVersion = temporary.bundleVersion
             } else {
+                stream=nil
                 guard let raw=app.uuid, let idVersion=UUID(uuidString:raw), let appURL = Storage.shared.getAppDirectory(for: app) else {
                     throw InstallSessionFailure.missingBundle
                 }
@@ -140,7 +143,7 @@ final class InstallSession: ObservableObject {
             }
             try jobs.checkRunning(id)
             if exporting {
-                guard let staging = archive else { throw InstallSessionFailure.missingBundle }
+                guard let package,let staging = archive else { throw InstallSessionFailure.missingBundle }
                 let name = app.name ?? "Application"
                 exportedFile = try await jobs.measuringBytes(id, stage: .exporting) { samples in
                     try await Task.detached(priority: .utility) {
@@ -150,6 +153,7 @@ final class InstallSession: ObservableObject {
                 jobs.finish(id, detail: issueText("The package was exported to Files.")); ended = true; closeServerAndRelease(); return
             }
             if systemPaired {
+                guard let package,stream == nil else {throw OTATransportError.unavailable}
                 // Hand off a completed file from the local I/O lane to the network
                 // lane. The native final device call remains serial and is never replayed.
                 give()
@@ -180,10 +184,11 @@ final class InstallSession: ObservableObject {
                 give(); try await take(.deviceInstall)
                 try jobs.checkRunning(id)
                 jobs.progress(id, stage: "Waiting for confirmation")
-                let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: bundleVersion, progress: { [weak self] sent, total in
+                let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: bundleVersion, byteSource: stream, progress: { [weak self] sent, total in
                     guard let self, !self.ended else { return }
                     jobs.progress(id, stage: "Sending package", current: sent, total: total, unit: .bytes)
-                }, delivered: { [weak self] in self?.delivered() }, expired: { [weak self] in self?.expired() })
+                }, delivered: { [weak self] in self?.delivered() }, expired: { [weak self] in self?.expired() },
+                   invalidated: { [weak self] in self?.sourceChanged() })
                 server = transport; systemOwnsArchive = true
                 try jobs.checkRunning(id)
                 pendingURL = transport.installURL
@@ -224,6 +229,13 @@ final class InstallSession: ObservableObject {
         give()
         // The system may retry HTTP ranges even after full delivery. Keep its leased
         // source until transport expiry instead of deleting it when the UI disappears.
+    }
+    private func sourceChanged() {
+        if !ended {
+            ended=true
+            JobCenter.shared.interrupt(operationID,message:DiagnosticReason.sourceChanged.summary,reason:.sourceChanged)
+        }
+        closeServerAndRelease()
     }
     private func expired() {
         if !ended {
