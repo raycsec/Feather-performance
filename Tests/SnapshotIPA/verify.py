@@ -14,6 +14,10 @@ Stop = C.CFUNCTYPE(C.c_int, C.c_void_p)
 Tick = C.CFUNCTYPE(None, C.c_void_p, C.c_int64, C.c_int64)
 lib.fs_snapshot.argtypes = [C.c_int,C.c_char_p,C.c_char_p,C.c_char_p,Stop,Tick,C.c_void_p,C.POINTER(Stats)]
 lib.FARWriteSnapshotIPA.argtypes = [C.c_char_p,C.c_char_p,C.c_char_p,C.c_int,C.c_uint64,Stop,Tick,C.c_void_p]
+lib.FARWriteSnapshotIPAWithWorkers.argtypes = [C.c_char_p,C.c_char_p,C.c_char_p,C.c_char_p,C.c_int,C.c_uint64,C.c_uint,Stop,Tick,C.c_void_p]
+def adaptive(ver,path,workers=4,generation=None,reserve=1024,stop=None,tick=None):
+    return lib.FARWriteSnapshotIPAWithWorkers(enc(store),ver,generation,enc(path),-2,reserve,workers,
+            Stop(stop) if stop else Stop(),Tick(tick) if tick else Tick(),None)
 def operation(op, ver=None, path=None):
     s=Stats()
     rc = lib.fs_snapshot(op, enc(store), ver, enc(path) if path else None, Stop(), Tick(), None, C.byref(s))
@@ -78,6 +82,20 @@ for i,level in enumerate([0,1,-1,9,-2,1]):
     prior=out.read_bytes()
     assert archive(ids[1],out)==errno.EEXIST and out.read_bytes()==prior
     out.unlink()
+# Actual parallel member pipeline: same CAS and publication contract for
+# pressures below/above the normal 2-6 worker budget, no directory fallback.
+for lanes in (1,2,4,6,100):
+    out=dest/f"bounded-{lanes}.ipa";updates=[]
+    assert adaptive(ids[0],out,workers=lanes,tick=lambda _,d,t:updates.append((d,t)))==0
+    verify(ids[0],-2,out)
+    assert updates[-1][0]==updates[-1][1] and all(x<=y for x,y in zip(updates,updates[1:]))
+    before=hashlib.sha256(out.read_bytes()).digest()
+    assert adaptive(ids[1],out)==errno.EEXIST and hashlib.sha256(out.read_bytes()).digest()==before
+    out.unlink()
+assert adaptive(ids[0],dest/"wrong-key.ipa",generation=b"0"*64)==errno.ESTALE and not list(dest.iterdir())
+assert adaptive(ids[0],dest/"space.ipa",reserve=(1<<64)-1)==errno.ENOSPC and not list(dest.iterdir())
+halt=threading.Event()
+assert adaptive(ids[0],dest/"cancel-raw.ipa",stop=lambda _:int(halt.is_set()),tick=lambda _,d,t:halt.set() if d>1024*1024 else None)==errno.ECANCELED and not list(dest.iterdir())
 assert archive(ids[0],store/"bad.ipa")==errno.EINVAL
 assert archive(ids[0],dest/"bad.ipa",reserve=(1<<64)-1)==errno.ENOSPC
 cancelled=threading.Event()
@@ -122,6 +140,7 @@ assert archive(badver,dest/"special.ipa")==errno.ENOTSUP and not list(dest.iterd
 seal=store/ids[0].decode()/"seal"; old=seal.read_bytes()
 seal.chmod(0o600);seal.write_bytes(bytes([old[0]^1])+old[1:]);seal.chmod(0o400)
 assert archive(ids[0],dest/"bad.ipa")==errno.EBADMSG and not list(dest.iterdir())
+assert adaptive(ids[0],dest/"bad-parallel.ipa")==errno.EBADMSG and not list(dest.iterdir())
 seal.chmod(0o600);seal.write_bytes(old);seal.chmod(0o400)
 missing=next(p for p in (store/ids[0].decode()/"refs").iterdir() if p.stat().st_size>1024)
 missing.chmod(0o600)
@@ -129,6 +148,7 @@ with missing.open("r+b") as f:
     b=f.read(1);f.seek(0);f.write(bytes([b[0]^1]))
 missing.chmod(0o400)
 assert archive(ids[0],dest/"bad.ipa")==errno.EBADMSG and not list(dest.iterdir())
+assert adaptive(ids[0],dest/"bad-parallel.ipa")==errno.EBADMSG and not list(dest.iterdir())
 print("PASS real CAS -> streamed ZIP: versions/physical sharing, 5 levels, exact bytes/CRC/modes/time/links, one provisional file, GC exclusion, late SHA/cancel/disk/no-clobber")
 
 if os.environ.get("FEATHER_LARGE_SNAPSHOT_TEST") == "1":
@@ -141,7 +161,7 @@ if os.environ.get("FEATHER_LARGE_SNAPSHOT_TEST") == "1":
     rc,s=operation(1,ver,app);assert rc==0 and s.logical==size+4,(rc,s.logical)
     assert s.new<3*1024*1024,"repeated zero extents must be physically shared"
     shutil.rmtree(app);out=dest/"big.ipa"
-    assert archive(ver,out,1)==0
+    assert adaptive(ver,out,workers=4)==0
     with zipfile.ZipFile(out) as z:
         info=z.getinfo("Payload/Big.app/extent")
         assert info.file_size==size and info.extract_version>=45
