@@ -1,0 +1,14 @@
+{
+  "source": "14028da6a8dccfa045bc8ed00104a9339b38c145",
+  "run": 52956677272,
+  "deviceJob": 163960997780,
+  "sourceDeviceCompile": "success",
+  "independentMacOSSuites": "success",
+  "failedStep": "Archive reader plus unsigned and ad-hoc import round trips",
+  "nativeInputFixture": "Tests/SigningReview/run.sh / generated own.c",
+  "error": "ld: dynamic executables or dylibs must link with libSystem.dylib",
+  "compileWasProductFault": false,
+  "releasedDeviceArtifacts": 0,
+  "simulatorJobs": "skipped",
+  "note": "The synthetic negative/positive gate remains required. A successful Release compile is not a released IPA or a verified signing run."
+}
