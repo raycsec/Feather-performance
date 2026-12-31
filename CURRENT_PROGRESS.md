@@ -2,6 +2,8 @@
 
 ## P6：签名兼容性与 P5 活动编译修复（正式候选）
 
+后续候选：第二轮苹果主机已经验证标准 SDK 链接、正常错误分类与 8 项 profile 封装，但综合签前测试抛出 [Foundation 259](Docs/build-evidence/73483f7-apple-signing-review.json)，没有发布 IPA。下一轮先执行全部签名前置小门，再编译正式设备包。签名前从同一打开的文件句柄验证大小/代次，避免把替换前的 URL 缓存与替换后的字节混用；之前日志不能证明这是用户截图的原因。
+
 P6 首次 [iPhoneOS 编译和专项夹具状态](Docs/build-evidence/14028da-apple-fixture-link.json)：正式 Release 与第一组原生门通过；一份独立测试用的未签名 arm64 空壳没链接 Apple 系统库，所以没有发布 IPA。下一候选只调整测试的标准 iPhoneOS SDK 链接、加强独立核对并分别报告签名套件；不改 App 或放宽安装/签名检查。
 
 
