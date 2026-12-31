@@ -1,0 +1,56 @@
+import json, os, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+import run
+
+
+class Observations(unittest.TestCase):
+    def test_controls_are_current_and_require_exact_public_leaf(self):
+        def row(s,i,m):return dict(osStatus=s,identityCount=i,matchingPublicLeafCount=m)
+        rows=dict(knownIdentity=row(0,1,1),wrongCredential=row(-1,0,0),damagedMac=row(-9,0,0),publicCertificateOnly=row(0,0,0))
+        r=dict(schema=1,os='fixture',run='one',observations=rows)
+        self.assertTrue(run.validate(r,'one'))
+        with self.assertRaises(ValueError):run.validate(r,'old')
+        for name,bad in [('knownIdentity',row(0,1,0)),('damagedMac',row(0,0,0)),('wrongCredential',row(-1,1,0)),('publicCertificateOnly',row(0,1,0))]:
+            with patch.dict(rows,{name:bad}),self.assertRaises(ValueError):run.validate(r,'one')
+
+    def test_modern_synthetic_input_and_bad_mac_in_host_library(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);app=root/'test.app';app.mkdir()
+            pw=run.generate(root,app,'openssl')
+            protected=(app/'generated.p12').read_bytes()
+            broken=(app/'damaged-mac.p12').read_bytes()
+            self.assertEqual(len(protected),len(broken))
+            self.assertEqual(sum(a!=b for a,b in zip(protected,broken)),1)
+            self.assertTrue((root/'fresh.encrypted').read_bytes().startswith(b'-----BEGIN ENCRYPTED PRIVATE KEY-----'))
+            self.assertEqual({p.name for p in app.iterdir()},{'known-leaf.der','generated.p12','damaged-mac.p12','public-certificate-only.p12'})
+            def info(name,pword):
+                return subprocess.run(['openssl','pkcs12','-noout','-info','-in',str(app/name),'-passin','env:PW'],
+                                      env={'PATH':os.environ['PATH'],'PW':pword,'LC_ALL':'C'},capture_output=True)
+            success=info('generated.p12',pw)
+            self.assertEqual(success.returncode,0)
+            self.assertIn(b'MAC: sha256, Iteration 100000',success.stderr)
+            self.assertGreaterEqual(success.stderr.count(b'AES-256-CBC, Iteration 100000, PRF hmacWithSHA256'),2)
+            self.assertNotEqual(info('generated.p12','known-wrong').returncode,0)
+            self.assertNotEqual(info('damaged-mac.p12',pw).returncode,0)
+            self.assertEqual(info('public-certificate-only.p12',pw).returncode,0)
+
+    def test_is_test_only_not_user_input_or_key_export(self):
+        src=(run.HERE/'Probe.m').read_text()
+        self.assertIn('!TARGET_OS_SIMULATOR || !TARGET_OS_IOS',src)
+        self.assertIn('SecPKCS12Import(',src)
+        for prohibited in ['SecItemAdd(', 'SecItemDelete(', 'SecKeyCopyExternalRepresentation(', 'SecIdentityCopyPrivateKey(', 'SecTrustEvaluate(', 'SecPKCS12Export(']:
+            self.assertNotIn(prohibited,src)
+        self.assertNotIn('argv[',src)
+
+    def test_no_apple_yields_skip_not_success(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(sys,'platform','linux'):
+            path=Path(d)/'status.json'
+            self.assertEqual(run.observe(path,'openssl','',''),77)
+            report=json.loads(path.read_text())
+            self.assertEqual(report['outcome'],'not-run')
+            self.assertNotIn('observations',report)
+            with self.assertRaises(ValueError):run.observe(path,'openssl','','')
+
+
+if __name__=='__main__':unittest.main()

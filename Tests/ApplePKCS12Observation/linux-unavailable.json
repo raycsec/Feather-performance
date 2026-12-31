@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "host": "Linux",
+  "outcome": "not-run",
+  "scope": "new iOS simulator only; no physical device, user material, policy change, private key export, signing or product integration",
+  "reason": "Apple iOS Simulator host unavailable"
+}
