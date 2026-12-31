@@ -81,6 +81,12 @@
             "state" : "translated",
             "value" : "Verze v knihovně není dostupná nebo její údaje nejsou konzistentní. Importujte znovu původní balíček."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos versija nepasiekiama arba jos duomenys nesutampa. Iš naujo importuokite pradinį paketą."
+          }
         }
       }
     },
@@ -163,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Složka Payload v balíčku musí obsahovat právě jednu čitelnou aplikaci."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketo aplanke „Payload“ turi būti lygiai viena programa, kurią galima nuskaityti."
           }
         }
       }
@@ -247,6 +259,12 @@
             "state" : "translated",
             "value" : "Obsah balíčku"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketo turinys"
+          }
         }
       }
     },
@@ -329,6 +347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sdílené rozbalené objekty"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bendrinami išpakuoti objektai"
           }
         }
       }
@@ -413,6 +437,12 @@
             "state" : "translated",
             "value" : "Soubor IPA vytvoříte pomocí exportu. Knihovna neuchovává další kopii archivu balíčku."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA failą sukurkite naudodami eksporto funkciją. Bibliotekoje nelaikoma antra paketo archyvo kopija."
+          }
         }
       }
     },
@@ -495,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otevřít ve Finderu"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidaryti programoje „Finder“"
           }
         }
       }
@@ -579,6 +615,12 @@
             "state" : "translated",
             "value" : "Předchozí"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ankstesnis"
+          }
         }
       }
     },
@@ -661,6 +703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stránka"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puslapis"
           }
         }
       }
@@ -745,6 +793,12 @@
             "state" : "translated",
             "value" : "Další"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitas"
+          }
         }
       }
     },
@@ -827,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Načítají se názvy a velikosti souborů, vždy po jedné stránce. Samotný obsah se otevírá jen na vyžádání."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failų pavadinimai ir dydžiai nuskaitomi po vieną puslapį. Pats turinys atveriamas tik paprašius."
           }
         }
       }
@@ -911,6 +971,12 @@
             "state" : "translated",
             "value" : "Bajty"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baitai"
+          }
         }
       }
     },
@@ -993,6 +1059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Režim"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veiksena"
           }
         }
       }
@@ -1077,6 +1149,12 @@
             "state" : "translated",
             "value" : "Změněno"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pakeista"
+          }
         }
       }
     },
@@ -1159,6 +1237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cíl odkazu"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuorodos paskirtis"
           }
         }
       }
@@ -1243,6 +1327,12 @@
             "state" : "translated",
             "value" : "Ověřit a prohlédnout malý soubor"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrinti ir peržiūrėti nedidelį failą"
+          }
         }
       }
     },
@@ -1325,6 +1415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přečte a ověří pouze tento soubor. Nenásleduje odkazy ani nespouští kód z balíčku."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuskaitomas ir patikrinamas tik šis failas. Pagal nuorodas nepereinama ir paketo kodas nevykdomas."
           }
         }
       }
@@ -1409,6 +1505,12 @@
             "state" : "translated",
             "value" : "Podrobnosti o položce"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elemento informacija"
+          }
         }
       }
     },
@@ -1492,6 +1594,12 @@
             "state" : "translated",
             "value" : "Pokračovat v instalaci"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tęsti diegimą"
+          }
         }
       }
     },
@@ -1574,6 +1682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Import se nezdařil. Odemkněte zařízení a zkontrolujte vybraný certifikát, profil a heslo."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepavyko importuoti. Atrakinkite įrenginį ir patikrinkite pasirinktą sertifikatą, profilį bei slaptažodį."
           }
         }
       }
@@ -1753,6 +1867,12 @@
             "state" : "translated",
             "value" : "Některé starší přihlašovací údaje se nepodařilo přesunout. Odemkněte zařízení a znovu otevřete Feather. Při kolizi se původní údaje zachovají a nepřepíšou se."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kai kurių senųjų kredencialų perkelti nepavyko. Atrakinkite įrenginį ir vėl atidarykite „Feather“. Jei duomenys nesutampa, originalai išsaugomi ir neperrašomi."
+          }
         }
       }
     },
@@ -1835,6 +1955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dokumenty knihovny jsou dostupné v aplikaci Soubory. Importované přihlašovací údaje se uchovávají soukromě v tomto zařízení."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos dokumentai pasiekiami programoje „Failai“. Importuoti kredencialai privačiai saugomi šiame įrenginyje."
           }
         }
       }
@@ -1919,6 +2045,12 @@
             "state" : "translated",
             "value" : "Ověřený počet bajtů: %@."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrintų baitų skaičius: %@."
+          }
         }
       }
     },
@@ -2001,6 +2133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naměřený pokles prostoru přiděleného úložišti objektů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išmatuotas objektų saugyklai skirtos vietos sumažėjimas"
           }
         }
       }
@@ -2085,6 +2223,12 @@
             "state" : "translated",
             "value" : "Kontrolní bod přerušeného importu"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutrūkusio importo kontrolinis taškas"
+          }
         }
       }
     },
@@ -2167,6 +2311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zkontrolovat kontrolní bod pro opakování"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti kartojimui skirtą kontrolinį tašką"
           }
         }
       }
@@ -2251,6 +2401,12 @@
             "state" : "translated",
             "value" : "Logická velikost dat pokrytých kontrolním bodem"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrolinio taško aprėpiamų duomenų loginis dydis"
+          }
         }
       }
     },
@@ -2333,6 +2489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jeden soukromý kontrolní bod může uchovat ověřená data položek archivu pro další pokus se stejným původním souborem. Odkazy nepředstavují další kopii obsahu. Při údržbě kontrolní bod automaticky zanikne, pokud je starší než 24 hodin nebo pokud na disku dochází místo. Jeho zahozením se z knihovny neodstraní žádná verze a nemusí se uvolnit ani jeden diskový blok."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viename privačiame kontroliniame taške galima išsaugoti patikrintus archyvo įrašų duomenis ir panaudoti juos kartojant importą iš to paties originalo. Nuorodos nėra antra turinio kopija. Atliekant priežiūrą, kontrolinis taškas automatiškai nustoja galioti, jei jis senesnis nei 24 valandos arba diske trūksta vietos. Jį atmetus nepašalinama nė viena bibliotekos versija, o diske gali neatsilaisvinti nė vienas blokas."
           }
         }
       }
@@ -2417,6 +2579,12 @@
             "state" : "translated",
             "value" : "Zahodit pouze zkontrolovaný kontrolní bod? Může urychlit další pokus se stejným původním souborem. Nelze zaručit, že se uvolní místo odpovídající logické velikosti pokrytých dat."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atmesti tik peržiūrėtą kontrolinį tašką? Jis gali paspartinti pakartotinį bandymą su tuo pačiu pradiniu failu. Aprėpiamų duomenų loginis dydis negarantuoja, kad bus atlaisvinta tiek pat vietos."
+          }
         }
       }
     },
@@ -2499,6 +2667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro další pokus není k dispozici žádný kontrolní bod."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nėra kontrolinio taško, iš kurio būtų galima bandyti dar kartą."
           }
         }
       }
@@ -2583,6 +2757,12 @@
             "state" : "translated",
             "value" : "Otevřít zachovanou verzi v Souborech"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidaryti išsaugotą versiją programoje „Failai“"
+          }
         }
       }
     },
@@ -2665,6 +2845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tuto složku se v Souborech nepodařilo otevřít."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepavyko atidaryti šio aplanko programoje „Failai“."
           }
         }
       }
@@ -2749,6 +2935,12 @@
             "state" : "translated",
             "value" : "Uložené exporty jsou vaše dokumenty v umístění Soubory → Feather → Archives. Automaticky se nemažou."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsaugoti eksporto failai yra jūsų dokumentai, esantys „Failai“ → „Feather“ → „Archives“. Jie automatiškai neištrinami."
+          }
         }
       }
     },
@@ -2831,6 +3023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soukromé mezipaměti obrázků a sítě"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privačios vaizdų ir tinklo podėlio saugyklos"
           }
         }
       }
@@ -2915,6 +3113,12 @@
             "state" : "translated",
             "value" : "Soukromá mezipaměť obrázků (údaj poskytovatele)"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatus vaizdų podėlis (teikėjo duomenimis)"
+          }
         }
       }
     },
@@ -2997,6 +3201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit místa na disku pro soukromou mezipaměť obrázků"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privačiam vaizdų podėliui skirtos vietos diske riba"
           }
         }
       }
@@ -3081,6 +3291,12 @@
             "state" : "translated",
             "value" : "Zkontrolovat čištění mezipaměti obrázků"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti vaizdų podėlio valymą"
+          }
         }
       }
     },
@@ -3163,6 +3379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místo na disku využité sdílenou mezipamětí HTTP (údaj systému)"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bendrojo HTTP podėlio vieta diske (sistemos duomenimis)"
           }
         }
       }
@@ -3247,6 +3469,12 @@
             "state" : "translated",
             "value" : "Kapacita mezipaměti HTTP"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP podėlio talpa"
+          }
         }
       }
     },
@@ -3329,6 +3557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zkontrolovat čištění mezipaměti odpovědí HTTP"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti HTTP atsakymų podėlio valymą"
           }
         }
       }
@@ -3413,6 +3647,12 @@
             "state" : "translated",
             "value" : "Tyto odpovědi spravuje poskytovatel a mohou obsahovat soukromé adresy URL. Žádné položky se nezobrazují ani nekopírují do Souborů. Vymazáním kterékoli mezipaměti se nikdy neodstraní soubory cookie, přihlašovací údaje ani soubory stažené uživatelem."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šiuose teikėjo tvarkomuose atsakymuose gali būti privačių URL adresų. Įrašai nerodomi ir nekopijuojami į programą „Failai“. Išvalius bet kurį podėlį nei slapukai, nei kredencialai, nei naudotojo atsisiųsti failai nepašalinami."
+          }
         }
       }
     },
@@ -3495,6 +3735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dočasné pracovní prostory"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laikinosios darbo sritys"
           }
         }
       }
@@ -3579,6 +3825,12 @@
             "state" : "translated",
             "value" : "Odhad přiděleného místa po uplynutí lhůty"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apytikslė skirta vieta pasibaigus saugojimo terminui"
+          }
         }
       }
     },
@@ -3661,6 +3913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zkontrolovat čištění starých pracovních prostorů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti senų darbo sričių valymą"
           }
         }
       }
@@ -3745,6 +4003,12 @@
             "state" : "translated",
             "value" : "V úvahu připadají pouze staré rozpoznané soukromé pracovní prostory. Prostory s platnou zápůjčkou, nedávná práce a soukromá schránka pro stažené soubory jsou vyloučeny. Platnost dočasně sdílených souborů IPA vyprší po skončení poslední zápůjčky nebo při pozdější kontrole při novém spuštění aplikace."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svarstomos tik senos atpažintos privačios darbo sritys. Neįtraukiamos teberezervuotos sritys, neseniai vykdyti darbai ir privatus gautų atsisiuntimų aplankas. Laikinų bendrinamų IPA failų galiojimas baigiasi po paskutinės rezervacijos arba per vėlesnį valymą paleidžiant programą iš naujo."
+          }
         }
       }
     },
@@ -3827,6 +4091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objekty knihovny bez odkazů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos objektai be nuorodų"
           }
         }
       }
@@ -3911,6 +4181,12 @@
             "state" : "translated",
             "value" : "Ověřit možné osiřelé objekty"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrinti objektus, į kuriuos galbūt nėra nuorodų"
+          }
         }
       }
     },
@@ -3993,6 +4269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Výslovně se zkontrolují soukromé manifesty a vlastnictví objektů. Odstranit lze jen objekty, u kterých se ověřilo, že na ně neodkazuje žádná verze. Poškozená knihovna nebo nedokončená transakce čištění zastaví."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrinami privatūs manifestai ir objektų priklausomybė. Pašalinti galima tik objektus, dėl kurių patikrinta, kad į juos nenurodo nė viena versija. Jei biblioteka pažeista arba operacija nebaigta, valymas sustabdomas."
           }
         }
       }
@@ -4077,6 +4359,12 @@
             "state" : "translated",
             "value" : "Naměřeno po vyčištění"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodmenys po valymo"
+          }
         }
       }
     },
@@ -4159,6 +4447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pokles využitého místa v kategorii"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorijos užimamos vietos sumažėjimas"
           }
         }
       }
@@ -4243,6 +4537,12 @@
             "state" : "translated",
             "value" : "Poskytovatelé mohou data z mezipaměti uvolňovat asynchronně. Naměřené hodnoty se mohou lišit od odhadu i od skutečné úspory místa v celém zařízení."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teikėjai gali šalinti duomenis iš podėlio asinchroniškai. Šie matavimai gali skirtis nuo įverčio ir nuo vietos, kuri iš tiesų atlaisvinta visame įrenginyje."
+          }
         }
       }
     },
@@ -4325,6 +4625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bezpečné operace s úložištěm"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saugūs saugyklos tvarkymo veiksmai"
           }
         }
       }
@@ -4409,6 +4715,12 @@
             "state" : "translated",
             "value" : "Vyčistit jen tuto kategorii?"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išvalyti tik šią kategoriją?"
+          }
         }
       }
     },
@@ -4491,6 +4803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Potvrdit čištění"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patvirtinti valymą"
           }
         }
       }
@@ -4575,6 +4893,12 @@
             "state" : "translated",
             "value" : "Odhad využitého místa připadajícího v úvahu pro čištění:"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apytikslė valyti tinkamų duomenų užimama vieta:"
+          }
         }
       }
     },
@@ -4657,6 +4981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V době kontroly nebylo v této kategorii co vyčistit."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikros metu šioje kategorijoje nebuvo valyti tinkamų elementų."
           }
         }
       }
@@ -4741,6 +5071,12 @@
             "state" : "translated",
             "value" : "Čištění nebylo povoleno. Úložiště je možná zaneprázdněné, nedostupné nebo poškozené."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valyti neleista. Saugykla gali būti užimta, nepasiekiama arba pažeista."
+          }
         }
       }
     },
@@ -4823,6 +5159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Čištění bylo dokončeno. Zobrazeny jsou jen naměřené změny."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valymas baigtas. Rodomi tik išmatuoti pokyčiai."
           }
         }
       }
@@ -4907,6 +5249,12 @@
             "state" : "translated",
             "value" : "Převzít lze jen verze evidované v databázi, které jsou ve složce Signed nebo Unsigned této aplikace. Stávající podpisy ani obsah souborů se nemění."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galima perimti tik duomenų bazėje įregistruotas versijas, esančias šios programos aplanke „Signed“ arba „Unsigned“. Esami parašai ir failų turinys nekeičiami."
+          }
         }
       }
     },
@@ -4989,6 +5337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "U starých verzí chybí soukromý záznam o vlastnictví jejich složky v Souborech. Tyto soubory lze upravovat zvenčí, takže Feather nemůže prokázat, že je lze bezpečně odstranit. Po migraci zůstanou v Souborech; automaticky tak nelze uvolnit žádné místo."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senosios versijos neturi privataus įrašo, patvirtinančio jų aplanko nuosavybę programoje „Failai“. Šiuos failus galima keisti kitomis priemonėmis, todėl „Feather“ negali patvirtinti, kad saugu juos pašalinti. Po perkėlimo jie lieka programoje „Failai“; automatiškai atlaisvinti vietos negalima."
           }
         }
       }
@@ -5073,6 +5427,12 @@
             "state" : "translated",
             "value" : "Vybraná starší verze"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirinkta senoji versija"
+          }
         }
       }
     },
@@ -5155,6 +5515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Logická velikost starší verze"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senosios versijos loginis dydis"
           }
         }
       }
@@ -5239,6 +5605,12 @@
             "state" : "translated",
             "value" : "Přidělená velikost starší verze"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senajai versijai skirta vieta"
+          }
         }
       }
     },
@@ -5321,6 +5693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místo, které zde lze bezpečně uvolnit"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čia saugiai atlaisvinama vieta"
           }
         }
       }
@@ -5405,6 +5783,12 @@
             "state" : "translated",
             "value" : "Pro tuto verzi už existuje soukromý snímek. Originál zůstává v Souborech."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ši versija jau turi privačią momentinę kopiją. Originalas lieka programoje „Failai“."
+          }
         }
       }
     },
@@ -5487,6 +5871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrovat a ponechat originál"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkelti ir išsaugoti originalą"
           }
         }
       }
@@ -5571,6 +5961,12 @@
             "state" : "translated",
             "value" : "Kontrola verze…"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tikrinama versija…"
+          }
         }
       }
     },
@@ -5653,6 +6049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starší verze"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senosios versijos"
           }
         }
       }
@@ -5737,6 +6139,12 @@
             "state" : "translated",
             "value" : "Nebyly nalezeny žádné vhodné starší verze."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nerasta tinkamų senųjų versijų."
+          }
         }
       }
     },
@@ -5819,6 +6227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrace starší knihovny"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senosios bibliotekos perkėlimas"
           }
         }
       }
@@ -5903,6 +6317,12 @@
             "state" : "translated",
             "value" : "Starší úložiště nebo databáze nejsou dostupné."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senoji saugykla arba duomenų bazė nepasiekiama."
+          }
         }
       }
     },
@@ -5985,6 +6405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Migrovat tuto verzi do soukromé knihovny?"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkelti šią versiją į privačią biblioteką?"
           }
         }
       }
@@ -6069,6 +6495,12 @@
             "state" : "translated",
             "value" : "Do sdíleného úložiště se přidá jen vybraná verze. Původní složka v Souborech se nikdy neodstraní."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Į bendrąją saugyklą pridedama tik pasirinkta versija. Pradinis aplankas programoje „Failai“ niekada nepašalinamas."
+          }
         }
       }
     },
@@ -6151,6 +6583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tuto verzi nelze ověřit. Její soubory byly zachovány."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šios versijos patikrinti nepavyksta. Jos failai išsaugoti."
           }
         }
       }
@@ -6235,6 +6673,12 @@
             "state" : "translated",
             "value" : "Ověřený soukromý snímek je připraven. Původní soubory byly zachovány."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrinta privati momentinė kopija parengta. Pradiniai failai išsaugoti."
+          }
         }
       }
     },
@@ -6317,6 +6761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Některá úloha má tuto verzi vyhrazenou nebo právě probíhá. Zkuste to znovu po dokončení úloh."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ši versija rezervuota užduočiai arba šiuo metu vykdoma užduotis. Bandykite dar kartą, kai užduotys bus baigtos."
           }
         }
       }
@@ -6401,6 +6851,12 @@
             "state" : "translated",
             "value" : "Migrace byla pozastavena. Originál zůstává dostupný. Chcete-li pokračovat, vyberte verzi."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkėlimas pristabdytas. Originalas tebėra pasiekiamas; norėdami tęsti pasirinkite versiją."
+          }
         }
       }
     },
@@ -6483,6 +6939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Párovací údaje zařízení"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Įrenginio susiejimo duomenys"
           }
         }
       }
@@ -6567,6 +7029,12 @@
             "state" : "translated",
             "value" : "Chráněné soubory pro obnovu a nerozpoznané soubory"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apsaugoti atkūrimo failai ir neatpažinti failai"
+          }
         }
       }
     },
@@ -6649,6 +7117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nerozpoznané úložiště knihovny"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neatpažinta bibliotekos saugykla"
           }
         }
       }
@@ -6733,6 +7207,12 @@
             "state" : "translated",
             "value" : "Dočasně rozbalené importy"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laikinai išpakuoti importuojami duomenys"
+          }
         }
       }
     },
@@ -6815,6 +7295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pracovní kopie pro podepisování"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirašymui sukurtos darbinės kopijos"
           }
         }
       }
@@ -6899,6 +7385,12 @@
             "state" : "translated",
             "value" : "Dočasné soubory IPA pro instalaci a export"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laikini diegimo ir eksporto IPA failai"
+          }
         }
       }
     },
@@ -6981,6 +7473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soukromé pracovní prostory přenosů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privačios siuntimo darbo sritys"
           }
         }
       }
@@ -7065,6 +7563,12 @@
             "state" : "translated",
             "value" : "Zkontrolovat migraci starší knihovny"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti senosios bibliotekos perkėlimą"
+          }
         }
       }
     },
@@ -7147,6 +7651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spravovat uchovávání diagnostiky a protokoly"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvarkyti diagnostikos duomenų saugojimą ir žurnalus"
           }
         }
       }
@@ -7231,6 +7741,12 @@
             "state" : "translated",
             "value" : "Zkontrolovat čištění mezipaměti a osiřelých objektů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti podėlio ir objektų be nuorodų valymą"
+          }
         }
       }
     },
@@ -7313,6 +7829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soukromá schránka pro stažené soubory"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatus gautų atsisiuntimų aplankas"
           }
         }
       }
@@ -7397,6 +7919,12 @@
             "state" : "translated",
             "value" : "Úložiště dokončených přenosů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baigtų siuntimų saugykla"
+          }
         }
       }
     },
@@ -7479,6 +8007,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresáře pro předání"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdavimo aplankai"
           }
         }
       }
@@ -7563,6 +8097,12 @@
             "state" : "translated",
             "value" : "Adresáře příchozích konceptů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaunamų juodraščių aplankai"
+          }
         }
       }
     },
@@ -7645,6 +8185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tyto soukromé soubory spravuje služba stahování. Probíhající importy si ponechávají zápůjčku; přerušená předání mohou ještě pokračovat. Dokončení, zrušení a vypršení platnosti řeší správce přenosu. Na této obrazovce se soubory pouze měří."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šiuos privačius failus valdo atsisiuntimo tarnyba. Vykstant importui išlaikoma rezervacija; nutrūkusį perdavimą dar gali būti įmanoma pratęsti. Už siuntimą atsakingas komponentas tvarko užbaigimą, atšaukimą ir galiojimo pabaigą. Šiame ekrane tik matuojama failų užimama vieta."
           }
         }
       }
@@ -7729,6 +8275,12 @@
             "state" : "translated",
             "value" : "Adaptivní (podle obsahu)"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prisitaikantis (pagal turinį)"
+          }
         }
       }
     },
@@ -7811,6 +8363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toto nastavení se vztahuje na exportované soubory IPA, nikoli na knihovnu v tomto zařízení."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šis nustatymas taikomas eksportuojamiems IPA failams, o ne šio įrenginio bibliotekai."
           }
         }
       }
@@ -7895,6 +8453,12 @@
             "state" : "translated",
             "value" : "Nejrychlejší zápis"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparčiausias įrašymas"
+          }
         }
       }
     },
@@ -7977,6 +8541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vyvážené ukládání"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greitos veiksenos ir dydžio pusiausvyra"
           }
         }
       }
@@ -8061,6 +8631,12 @@
             "state" : "translated",
             "value" : "Upřednostnit menší velikost"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pirmenybė mažesniam dydžiui"
+          }
         }
       }
     },
@@ -8143,6 +8719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nová data knihovny"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauji bibliotekos duomenys"
           }
         }
       }
@@ -8227,6 +8809,12 @@
             "state" : "translated",
             "value" : "Ve všech režimech se shodná data používají opakovaně. V režimu nejrychlejšího zápisu se nová data ukládají bez komprese. Vyvážený režim komprimuje zjevně se opakující data; režim menší velikosti zkouší komprimovat i další nadějná data. Změna nastavení nepřepisuje vaši knihovnu. Přednost mají omezení spotřeby a paměti."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visais režimais tapatūs duomenys panaudojami pakartotinai. Sparčiausio įrašymo režimu nauji duomenys neglaudinami. Subalansuotu režimu glaudinami aiškiai pasikartojantys duomenys; renkantis mažesnį dydį bandoma glaudinti ir kitus tikėtinai tinkamus duomenis. Pakeitus nustatymą esama biblioteka neperrašoma. Pirmenybė teikiama energijos ir atminties apribojimams."
+          }
         }
       }
     },
@@ -8309,6 +8897,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Správa úložiště"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saugyklos tvarkymas"
           }
         }
       }
@@ -8393,6 +8987,12 @@
             "state" : "translated",
             "value" : "Naměřené místo přidělené souborům"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išmatuota failams skirta vieta"
+          }
         }
       }
     },
@@ -8475,6 +9075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sdílené objekty"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bendrinami objektai"
           }
         }
       }
@@ -8559,6 +9165,12 @@
             "state" : "translated",
             "value" : "Metadata knihovny"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos metaduomenys"
+          }
         }
       }
     },
@@ -8641,6 +9253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starší balíčky aplikací"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senojo formato programų paketai"
           }
         }
       }
@@ -8725,6 +9343,12 @@
             "state" : "translated",
             "value" : "Uložené archivy IPA"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsaugoti IPA archyvai"
+          }
         }
       }
     },
@@ -8808,6 +9432,12 @@
             "state" : "translated",
             "value" : "Pracovní prostory"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darbo sritys"
+          }
         }
       }
     },
@@ -8890,6 +9520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grafika a položky zachované v Souborech"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iliustracijos ir programoje „Failai“ išsaugoti elementai"
           }
         }
       }
@@ -9069,6 +9705,12 @@
             "state" : "translated",
             "value" : "Chráněné soubory přihlašovacích údajů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apsaugoti kredencialų failai"
+          }
         }
       }
     },
@@ -9151,6 +9793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Měření místa přiděleného souborům…"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matuojama failams skirta vieta…"
           }
         }
       }
@@ -9235,6 +9883,12 @@
             "state" : "translated",
             "value" : "Částečná kontrola: nedostupné nebo průběžně měněné položky se nezapočítaly."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalinė patikra: nepasiekiami arba kintantys įrašai neįskaičiuoti."
+          }
         }
       }
     },
@@ -9317,6 +9971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poslední kontrola"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paskutinė patikra"
           }
         }
       }
@@ -9401,6 +10061,12 @@
             "state" : "translated",
             "value" : "Aktuálně volné místo na svazku"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šiuo metu laisva vieta tome"
+          }
         }
       }
     },
@@ -9483,6 +10149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapacita svazku"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomo talpa"
           }
         }
       }
@@ -9567,6 +10239,12 @@
             "state" : "translated",
             "value" : "Znovu zkontrolovat úložiště"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar kartą patikrinti saugyklą"
+          }
         }
       }
     },
@@ -9649,6 +10327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jde o diskové bloky přidělené souborům v měřených kategoriích, nikoli o využití celého zařízení nebo zaručené volné místo. Odkazy na sdílené objekty ani pevné odkazy se nepočítají dvakrát. V případě klonů APFS se přidělené místo může překrývat."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai matuojamų kategorijų failams skirti disko blokai, o ne viso įrenginio užimama ar garantuotai atlaisvinama vieta. Nuorodos į bendrinamus objektus ir standžiosios nuorodos neskaičiuojamos dukart. APFS klonams skirta vieta gali persidengti."
           }
         }
       }
@@ -9733,6 +10417,12 @@
             "state" : "translated",
             "value" : "Verze v knihovně"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos versijos"
+          }
         }
       }
     },
@@ -9815,6 +10505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložené verze"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsaugotos versijos"
           }
         }
       }
@@ -9899,6 +10595,12 @@
             "state" : "translated",
             "value" : "Všechny verze: logická velikost obsahu"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visų versijų turinio loginis dydis"
+          }
         }
       }
     },
@@ -9981,6 +10683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jedinečné objekty: velikost v uložené podobě"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unikalių objektų dydis saugomu pavidalu"
           }
         }
       }
@@ -10065,6 +10773,12 @@
             "state" : "translated",
             "value" : "Místo přidělené úložišti objektů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objektų saugyklai skirta vieta"
+          }
         }
       }
     },
@@ -10147,6 +10861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poslední podepsání: logická velikost nového obsahu"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paskutinis pasirašymas: naujo turinio loginis dydis"
           }
         }
       }
@@ -10231,6 +10951,12 @@
             "state" : "translated",
             "value" : "Poslední podepsání: velikost nových dat v uložené podobě"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paskutinis pasirašymas: saugomų naujų duomenų dydis"
+          }
         }
       }
     },
@@ -10313,6 +11039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přírůstky při podepisování s naměřenými údaji"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išmatuotas prieaugis pasirašant"
           }
         }
       }
@@ -10397,6 +11129,12 @@
             "state" : "translated",
             "value" : "Změřené podepsané verze"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išmatuotos pasirašytos versijos"
+          }
         }
       }
     },
@@ -10479,6 +11217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přírůstky při podepisování udávají počet nekomprimovaných bajtů nových objektů při potvrzení změn, nikoli počet fyzicky uvolněných bajtů po smazání podepsané verze. Starší verze bez příslušného záznamu zůstávají nezměřené."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prieaugis pasirašant rodo naujų nesuglaudintų objektų baitų skaičių pakeitimų fiksavimo metu, o ne fiziškai atlaisvinamų baitų skaičių pašalinus pasirašytą versiją. Senesnės versijos be patvirtinančio įrašo lieka neišmatuotos."
           }
         }
       }
@@ -10563,6 +11307,12 @@
             "state" : "translated",
             "value" : "Pracovní prostory a zápůjčky"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darbo sritys ir jų rezervacijos"
+          }
         }
       }
     },
@@ -10645,6 +11395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místo přidělené zapůjčeným pracovním prostorům"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezervuotoms darbo sritims skirta vieta"
           }
         }
       }
@@ -10729,6 +11485,12 @@
             "state" : "translated",
             "value" : "Zjištěné zapůjčené adresáře"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aptikti rezervuoti aplankai"
+          }
         }
       }
     },
@@ -10811,6 +11573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Další aktuální pracovní prostory"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitos dabartinės darbo sritys"
           }
         }
       }
@@ -10895,6 +11663,12 @@
             "state" : "translated",
             "value" : "Po uplynutí lhůty pro staré pracovní soubory"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasibaigęs senų darbo duomenų saugojimo terminas"
+          }
         }
       }
     },
@@ -10977,6 +11751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Probíhající úlohy"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vykdomos užduotys"
           }
         }
       }
@@ -11061,6 +11841,12 @@
             "state" : "translated",
             "value" : "Dočasné pracovní kopie pro podepisování a archivy poskytované k instalaci spravují příslušné úlohy. Starší adresář je pouze kandidátem na vyčištění; platné zápůjčky jsou chráněny. Na této obrazovce je nelze odstranit."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laikinąsias pasirašymo kopijas ir diegti pateikiamus archyvus valdo atitinkamos užduotys. Senas aplankas tik svarstomas kaip galimas valymo objektas; galiojančios rezervacijos apsaugomos. Šiame ekrane jų pašalinti negalima."
+          }
         }
       }
     },
@@ -11143,6 +11929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podrobnosti o úložišti"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsami saugyklos informacija"
           }
         }
       }
@@ -11227,6 +12019,12 @@
             "state" : "translated",
             "value" : "Starší importované balíčky"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senieji importuoti paketai"
+          }
         }
       }
     },
@@ -11309,6 +12107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starší podepsané balíčky"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senieji pasirašyti paketai"
           }
         }
       }
@@ -11393,6 +12197,12 @@
             "state" : "translated",
             "value" : "Soukromá metadata a odvozené pohledy knihovny"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatūs metaduomenys ir išvestiniai bibliotekos rodiniai"
+          }
         }
       }
     },
@@ -11475,6 +12285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Potvrzené úseky protokolu"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Užfiksuotos žurnalo dalys"
           }
         }
       }
@@ -11559,6 +12375,12 @@
             "state" : "translated",
             "value" : "Místo přidělené soukromým protokolům"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatiems žurnalams skirta vieta"
+          }
         }
       }
     },
@@ -11641,6 +12463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soukromá síťová mezipaměť (hlášená velikost)"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatus tinklo podėlis (nurodytas dydis)"
           }
         }
       }
@@ -11725,6 +12553,12 @@
             "state" : "translated",
             "value" : "U soukromých kategorií se zobrazují pouze součty. Obsah klíčenky, externí zdroje ani vlastní mezipaměti systému se nekontrolují. Trvale uložené verze knihovny, exporty, přihlašovací údaje ani soukromé indexy zde nelze čistit."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privačiose kategorijose rodomos tik bendros sumos. Raktinės turinys, išoriniai šaltiniai ir pačios sistemos podėliai netikrinami. Nuolat saugomų bibliotekos versijų, eksportuotų failų, kredencialų ar privačių indeksų čia išvalyti negalima."
+          }
         }
       }
     },
@@ -11807,6 +12641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Náhledy, které lze znovu vytvořit"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iš naujo sukuriamos peržiūros"
           }
         }
       }
@@ -11891,6 +12731,12 @@
             "state" : "translated",
             "value" : "Místo přidělené spravovaným náhledům"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvarkomoms peržiūroms skirta vieta"
+          }
         }
       }
     },
@@ -11973,6 +12819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místo přidělené ostatním položkám v Souborech"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitiems programos „Failai“ elementams skirta vieta"
           }
         }
       }
@@ -12057,6 +12909,12 @@
             "state" : "translated",
             "value" : "Zkontrolovat a vymazat vybrané náhledy"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrėti ir išvalyti pasirinktas peržiūras"
+          }
         }
       }
     },
@@ -12139,6 +12997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nezměřeno"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neišmatuota"
           }
         }
       }
@@ -12223,6 +13087,12 @@
             "state" : "translated",
             "value" : "Logická velikost:"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loginis dydis:"
+          }
         }
       }
     },
@@ -12305,6 +13175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přidělená velikost:"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skirta vietos:"
           }
         }
       }
@@ -12389,6 +13265,12 @@
             "state" : "translated",
             "value" : "Používá se"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naudojama"
+          }
         }
       }
     },
@@ -12471,6 +13353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poslední čištění"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paskutinis valymas"
           }
         }
       }
@@ -12555,6 +13443,12 @@
             "state" : "translated",
             "value" : "Přidělené místo ověřených souborů s odstraněným odkazem"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patikrintiems failams, kurių nuorodos pašalintos, skirta vieta"
+          }
         }
       }
     },
@@ -12637,6 +13531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naměřená změna volného místa na svazku"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išmatuotas laisvos vietos tome pokytis"
           }
         }
       }
@@ -12721,6 +13621,12 @@
             "state" : "translated",
             "value" : "Změny volného místa odrážejí i další činnost v zařízení."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisvos vietos pokyčiams įtakos turi ir kita veikla įrenginyje."
+          }
         }
       }
     },
@@ -12803,6 +13709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odhad místa přiděleného odstranitelným souborům: %@. Sdílené a změněné soubory budou zachovány."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apytikslė pašalinamiems failams skirta vieta: %@. Bendrinami ir pakeisti failai išsaugomi."
           }
         }
       }
@@ -12887,6 +13799,12 @@
             "state" : "translated",
             "value" : "Mezipaměť náhledů"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peržiūrų podėlis"
+          }
         }
       }
     },
@@ -12969,6 +13887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Náhledy ikon knihovny"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos piktogramų peržiūros"
           }
         }
       }
@@ -13053,6 +13977,12 @@
             "state" : "translated",
             "value" : "Náhledy grafiky Featheru"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Feather“ iliustracijų peržiūros"
+          }
         }
       }
     },
@@ -13135,6 +14065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otevřít mezipaměť Featheru v Souborech"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidaryti „Feather“ podėlį programoje „Failai“"
           }
         }
       }
@@ -13219,6 +14155,12 @@
             "state" : "translated",
             "value" : "Logická velikost spravovaných dat"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvarkomų duomenų loginis dydis"
+          }
         }
       }
     },
@@ -13301,6 +14243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místo přidělené spravovaným datům"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvarkomiems duomenims skirta vieta"
           }
         }
       }
@@ -13385,6 +14333,12 @@
             "state" : "translated",
             "value" : "Jedinečné spravované soubory"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unikalūs tvarkomi failai"
+          }
         }
       }
     },
@@ -13467,6 +14421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Souborech se sdílejí pouze náhledy, které lze vytvořit znovu. Síťové obrázky mohou být soukromé a zůstávají v oddělené síťové mezipaměti. Přihlašovací údaje, nainstalované balíčky ani historie operací se zde nikdy nemažou."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programoje „Failai“ bendrinamos tik iš naujo sukuriamos peržiūros. Tinklo vaizdai gali būti privatūs ir lieka atskirame tinklo podėlyje. Kredencialai, įdiegti paketai ir veiksmų istorija čia niekada nevalomi."
           }
         }
       }
@@ -13551,6 +14511,12 @@
             "state" : "translated",
             "value" : "Logická velikost"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loginis dydis"
+          }
         }
       }
     },
@@ -13633,6 +14599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Přidělená velikost"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skirta vietos"
           }
         }
       }
@@ -13717,6 +14689,12 @@
             "state" : "translated",
             "value" : "Chybí nebo není dostupné"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trūksta arba nepasiekiama"
+          }
         }
       }
     },
@@ -13799,6 +14777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vyčistit tuto kategorii"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išvalyti šią kategoriją"
           }
         }
       }
@@ -13883,6 +14867,12 @@
             "state" : "translated",
             "value" : "Ostatní běžné soubory"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiti įprastieji failai"
+          }
         }
       }
     },
@@ -13965,6 +14955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ostatní soubory ve složkách Previews a Recovered Items patří vám a můžete si je prohlédnout v Souborech. Při čištění se nerozpoznané složky nikdy nemažou rekurzivně i s obsahem."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiti aplankų „Previews“ ir „Recovered Items“ failai priklauso jums ir juos galite patikrinti programoje „Failai“. Valant neatpažinti aplankai niekada netrinami kartu su visu jų turiniu."
           }
         }
       }
@@ -14049,6 +15045,12 @@
             "state" : "translated",
             "value" : "Opakovat odložené uvolnění místa"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pakartoti atidėtą vietos atlaisvinimą"
+          }
         }
       }
     },
@@ -14131,6 +15133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shodné náhledy v různých kategoriích sdílejí jeden soubor. Při vyčištění kategorie se soubory používané jinde zachovají. Změněné soubory zůstanou a chybějící náhledy se podle potřeby znovu vytvoří. Počet přidělených bajtů je údaj souborového systému, nikoli záruka uvolněného místa."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapačios peržiūros keliose kategorijose naudoja vieną failą. Išvalius kategoriją kitur naudojami failai išlieka. Pakeisti failai išsaugomi, o trūkstamos peržiūros prireikus sukuriamos iš naujo. Skirtų baitų skaičius yra failų sistemos matmuo, o ne laisvos vietos garantija."
           }
         }
       }
@@ -14215,6 +15223,12 @@
             "state" : "translated",
             "value" : "Vymazat vybrané náhledy?"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išvalyti pasirinktas peržiūras?"
+          }
         }
       }
     },
@@ -14297,6 +15311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tato kategorie se používá. Zkuste to znovu po dokončení náhledu."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ši kategorija šiuo metu naudojama. Bandykite dar kartą pasibaigus peržiūrai."
           }
         }
       }
@@ -14381,6 +15401,12 @@
             "state" : "translated",
             "value" : "Složka mezipaměti není dostupná. Ostatní soubory zůstaly beze změny."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podėlio aplankas nepasiekiamas. Kiti failai nepakeisti."
+          }
         }
       }
     },
@@ -14463,6 +15489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soukromý katalog mezipaměti nelze přečíst. Stávající soubory byly zachovány."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepavyksta nuskaityti privataus podėlio katalogo. Esami failai išsaugoti."
           }
         }
       }
@@ -14547,6 +15579,12 @@
             "state" : "translated",
             "value" : "Vyberte archiv ze Souborů nebo z externího disku. Feather čte originál na místě a pro rozbalení a podepsání používá soukromý dočasný prostor v tomto zařízení. Zdroj se nikdy nemění."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirinkite archyvą programoje „Failai“ arba išoriniame diske. „Feather“ nuskaito originalą jo vietoje, o išpakuoja ir pasirašo privačioje laikinoje šio įrenginio srityje. Pradinis failas niekada nekeičiamas."
+          }
         }
       }
     },
@@ -14629,6 +15667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vybrat nebo importovat podpisovou identitu"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirinkti arba importuoti pasirašymo tapatybę"
           }
         }
       }
@@ -14713,6 +15757,12 @@
             "state" : "translated",
             "value" : "Pokračovat v knihovně"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tęsti bibliotekoje"
+          }
         }
       }
     },
@@ -14795,6 +15845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Import se nezdařil. Zkontrolujte přístup k souborům, ověřte, že každý soubor PEM má nejvýše 256 KiB a že klíč odpovídá důvěryhodnému certifikátu pro localhost. Žádná dřívější identita se nezměnila."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importuoti nepavyko. Patikrinkite, ar galima pasiekti failus, ar kiekvienas PEM failas neviršija 256 KiB ir ar raktas atitinka patikimą „localhost“ sertifikatą. Ankstesnės tapatybės nepakeistos."
           }
         }
       }
@@ -14879,6 +15935,12 @@
             "state" : "translated",
             "value" : "Importovat identitu TLS pro localhost"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importuoti „localhost“ TLS tapatybę"
+          }
         }
       }
     },
@@ -14961,6 +16023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Import ze Souborů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importuojama iš programos „Failai“"
           }
         }
       }
@@ -15045,6 +16113,12 @@
             "state" : "translated",
             "value" : "Nainstalovat se stávajícím podpisem"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Įdiegti su esamu parašu"
+          }
         }
       }
     },
@@ -15127,6 +16201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Položka knihovny není dostupná"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekos elementas nepasiekiamas"
           }
         }
       }
@@ -15211,6 +16291,12 @@
             "state" : "translated",
             "value" : "Místní HTTPS"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vietinis HTTPS"
+          }
         }
       }
     },
@@ -15293,6 +16379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Místní HTTPS předává balíček systému iOS přes rozhraní zpětné smyčky. Instalace přes párování používá autorizovaný záznam párování pro vaše vlastní zařízení. V obou případech aplikaci ověřuje iOS."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vietinis HTTPS perduoda paketą sistemai „iOS“ per grįžtamojo ryšio sąsają. Diegiant per susietą įrenginį naudojamas jūsų įrenginiui patvirtintas susiejimo įrašas. Abiem atvejais programą tikrina „iOS“."
           }
         }
       }
@@ -15377,6 +16469,12 @@
             "state" : "translated",
             "value" : "Identita pro místní HTTPS"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vietinio HTTPS tapatybė"
+          }
         }
       }
     },
@@ -15459,6 +16557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zatím nebyl ověřen žádný podpis. Nainstalujte aplikaci beze změn, nebo výslovně zvolte nové podepsání vlastní identitou. Konečné ověření provádí iOS."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar nepatikrintas joks parašas. Įdiekite programą jos nekeisdami arba aiškiai pasirinkite ją iš naujo pasirašyti savo tapatybe. Galutinę patikrą atlieka „iOS“."
           }
         }
       }
@@ -15543,6 +16647,12 @@
             "state" : "translated",
             "value" : "Spárované zařízení"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Susietas įrenginys"
+          }
         }
       }
     },
@@ -15625,6 +16735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložit identitu TLS"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsaugoti TLS tapatybę"
           }
         }
       }
@@ -15709,6 +16825,12 @@
             "state" : "translated",
             "value" : "Vyberte zvlášť řetězec certifikátů (koncový certifikát jako první) a odpovídající soukromý klíč PEM. Vyberte pouze soubory, které máte pod kontrolou. Originály se pouze čtou a nikdy se nemění."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atskirai pasirinkite sertifikatų grandinę (pirmas turi būti galinis sertifikatas) ir ją atitinkantį PEM privatųjį raktą. Rinkitės tik savo valdomus failus. Originalai tik nuskaitomi ir niekada nekeičiami."
+          }
         }
       }
     },
@@ -15791,6 +16913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podepsat ze Souborů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirašyti iš programos „Failai“"
           }
         }
       }
@@ -15875,6 +17003,12 @@
             "state" : "translated",
             "value" : "Byl zjištěn podpis"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aptiktas parašas"
+          }
         }
       }
     },
@@ -15957,6 +17091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identita TLS byla uložena do soukromého úložiště."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS tapatybė išsaugota privačiai."
           }
         }
       }
@@ -16041,6 +17181,12 @@
             "state" : "translated",
             "value" : "Import lze dokončit bez otevření voleb podepisování. Importovanou aplikaci najdete v knihovně."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importą galite užbaigti neatverdami pasirašymo parinkčių. Importuotą programą rasite savo bibliotekoje."
+          }
         }
       }
     },
@@ -16123,6 +17269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vybraný soubor se nepodařilo otevřít."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepavyko atverti pasirinkto failo."
           }
         }
       }
@@ -16207,6 +17359,12 @@
             "state" : "translated",
             "value" : "Tato položka již není dostupná. Nebyla vybrána žádná jiná aplikace."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šis elementas nebepasiekiamas. Jokia kita programa nepasirinkta."
+          }
         }
       }
     },
@@ -16289,6 +17447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Použijte vlastní identitu TLS platnou pro localhost, které toto zařízení již důvěřuje. Její soukromá kopie není v Souborech viditelná. Feather nikdy nestahuje klíče ani nemění nastavení důvěry zařízení. Bez této identity použijte autorizovanou instalaci přes párování."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naudokite savo TLS tapatybę, kuri galioja „localhost“ ir kuria šis įrenginys jau pasitiki. Jos privati kopija programoje „Failai“ nematoma. „Feather“ niekada neatsisiunčia raktų ir nekeičia įrenginio pasitikėjimo nustatymų. Jei šios tapatybės neturite, naudokite leidžiamą diegimą per susietą įrenginį."
           }
         }
       }
@@ -39141,6 +40305,12 @@
             "state" : "translated",
             "value" : "Vybrat IPA, TIPA nebo ZIP"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirinkti IPA, TIPA arba ZIP"
+          }
         }
       }
     },
@@ -39223,6 +40393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ikony veřejných zdrojů"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viešųjų šaltinių piktogramos"
           }
         }
       }
@@ -39307,6 +40483,12 @@
             "state" : "translated",
             "value" : "Celkový limit místa na disku pro obrázky"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bendra vaizdams skirtos vietos diske riba"
+          }
         }
       }
     },
@@ -39389,6 +40571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Souborech se sdílejí pouze náhledy, které lze vytvořit znovu. Vhodné ikony veřejných zdrojů dostupné anonymně se ukládají jako vyčištěné miniatury. Ostatní síťové obrázky zůstávají soukromé. Přihlašovací údaje, balíčky ani historie se zde nikdy nemažou."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programoje „Failai“ bendrinamos tik iš naujo sukuriamos peržiūros. Tinkamos anonimiškai pasiekiamų viešųjų šaltinių piktogramos saugomos kaip išvalytos miniatiūros. Kiti tinklo vaizdai lieka privatūs. Kredencialai, paketai ir istorija čia niekada nevalomi."
           }
         }
       }
