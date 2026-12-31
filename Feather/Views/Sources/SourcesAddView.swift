@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Foundation
 import NimbleViews
 import AltSourceKit
 import UIKit.UIImpactFeedbackGenerator
@@ -37,7 +38,7 @@ struct SourcesAddView: View {
 					}
 					
 					Button(.localized("Export"), systemImage: "doc.on.doc") {
-						let sources = Storage.shared.getSources()
+						let sources = Storage.shared.getSources().compactMap { $0.sourceURL?.absoluteString }
 						guard !sources.isEmpty else {
 							UIAlertController.showAlertWithOk(
 								title: .localized("Error"),
@@ -45,9 +46,7 @@ struct SourcesAddView: View {
 							)
 							return
 						}
-						UIPasteboard.general.string = sources.map {
-							$0.sourceURL!.absoluteString
-						}.joined(separator: "\n")
+						UIPasteboard.general.string = sources.joined(separator: "\n")
 						UIAlertController.showAlertWithOk(
 							title: .localized("Success"),
 							message: .localized("Sources copied to clipboard")
@@ -93,7 +92,7 @@ struct SourcesAddView: View {
 		let parsed = code.map { ASDeobfuscator(with: $0).decode() } ?? []
 		let urls = parsed.compactMap { raw -> URL? in
 			guard let url = URL(string: raw), let scheme = url.scheme?.lowercased(),
-				["https", "http"].contains(scheme), url.host != nil else { return nil }
+				["https", "http"].contains(scheme), let host = url.host, !host.isEmpty else { return nil }
 			return url
 		}
 		guard !urls.isEmpty else { issue = "No valid source URLs were found. Copy the list again."; return }
