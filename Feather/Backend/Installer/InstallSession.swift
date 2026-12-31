@@ -28,6 +28,20 @@ final class InstallCoordinator {
         session.begin()
         return session
     }
+    /// A temporary, locally created IPA owns its private workspace; never fake a library row.
+    func session(for package: ExternalRunPackage) -> InstallSession {
+        let key = "temporary:" + package.id.uuidString
+        if let session = sessions[key] { return session }
+        let session = InstallSession(package: package)
+        sessions[key] = session
+        session.onRelease = { [weak self, weak session] in
+            guard let self, let session, self.sessions[key] === session else { return }
+            self.sessions.removeValue(forKey: key)
+        }
+        session.begin()
+        return session
+    }
+
 }
 
 @MainActor
@@ -44,6 +58,7 @@ final class InstallSession: ObservableObject {
     private let systemPaired: Bool
     private let cancelSignal = TransferCancellation()
     private var archive: ArchiveHandler?
+    private var temporary: ExternalRunPackage?
     private var server: ServerInstaller?
     private var slot = false
     private var systemOwnsArchive = false
@@ -55,6 +70,13 @@ final class InstallSession: ObservableObject {
 
     init(app: AppInfoPresentable, export: Bool) {
         self.app = app; self.exporting = export
+        let paired = UserDefaults.standard.integer(forKey: "Feather.installationMethod") == 1
+        systemPaired = paired
+        model = InstallerStatusViewModel(isIdevice: paired)
+    }
+    fileprivate init(package: ExternalRunPackage) {
+        temporary = package
+        app = package.metadata; exporting = false
         let paired = UserDefaults.standard.integer(forKey: "Feather.installationMethod") == 1
         systemPaired = paired
         model = InstallerStatusViewModel(isIdevice: paired)
@@ -82,28 +104,43 @@ final class InstallSession: ObservableObject {
     private func execute() async {
         let id = operationID, jobs = JobCenter.shared, signal = cancelSignal
         do {
-            guard let raw=app.uuid, let idVersion=UUID(uuidString:raw), let appURL = Storage.shared.getAppDirectory(for: app), let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
+            guard let bid = app.identifier, !bid.isEmpty else { throw InstallSessionFailure.missingBundle }
             guard exporting || bid != Bundle.main.bundleIdentifier else { throw InstallSessionFailure.unsafeSelfInstall }
-            if !exporting {
-                if let identity = Storage.shared.getCertificate(from: app) {
-                    if identity.revoked == true { throw NSError(domain: "Feather.InstallEligibility", code: 3) }
-                    if let end = identity.expiration, end <= Date() { throw NSError(domain: "Feather.InstallEligibility", code: 2) }
+            let package: URL, bundleVersion: String?
+            if let temporary {
+                // Package construction has already completed and verified the
+                // source generation; its lease remains held until transport ends.
+                guard !exporting else { throw InstallSessionFailure.missingBundle }
+                try jobs.checkRunning(id)
+                package = temporary.file
+                bundleVersion = temporary.bundleVersion
+            } else {
+                guard let raw=app.uuid, let idVersion=UUID(uuidString:raw), let appURL = Storage.shared.getAppDirectory(for: app) else {
+                    throw InstallSessionFailure.missingBundle
                 }
-                if LibraryPayload.publishedSnapshot(idVersion) && !ImportInspection.hasHint(raw) {
-                    throw NSError(domain: "Feather.InstallEligibility", code: 1)
+                if !exporting {
+                    if let identity = Storage.shared.getCertificate(from: app) {
+                        if identity.revoked == true { throw NSError(domain: "Feather.InstallEligibility", code: 3) }
+                        if let end = identity.expiration, end <= Date() { throw NSError(domain: "Feather.InstallEligibility", code: 2) }
+                    }
+                    if LibraryPayload.publishedSnapshot(idVersion) && !ImportInspection.hasHint(raw) {
+                        throw NSError(domain: "Feather.InstallEligibility", code: 1)
+                    }
                 }
-            }
-            let staging = ArchiveHandler(id:idVersion,legacy:LibraryPayload.legacyRoot(id:idVersion,signed:app.isSigned),signed:app.isSigned)
-            archive = staging
-            try await staging.reserveSnapshot(isCancelled: { signal.isCancelled })
-            try await take(.io)
-            try jobs.checkRunning(id)
-            let package = try await jobs.measuringBytes(id, stage: .packaging) { samples in
-                try await staging.archive(progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled },
-                                          requireInstallCandidate: !exporting)
+                let staging = ArchiveHandler(id:idVersion,legacy:LibraryPayload.legacyRoot(id:idVersion,signed:app.isSigned),signed:app.isSigned)
+                archive = staging
+                try await staging.reserveSnapshot(isCancelled: { signal.isCancelled })
+                try await take(.io)
+                try jobs.checkRunning(id)
+                package = try await jobs.measuringBytes(id, stage: .packaging) { samples in
+                    try await staging.archive(progress: { samples.offer($0, $1) }, isCancelled: { signal.isCancelled },
+                                              requireInstallCandidate: !exporting)
+                }
+                bundleVersion = Bundle(url: appURL)?.object(forInfoDictionaryKey: "CFBundleVersion") as? String
             }
             try jobs.checkRunning(id)
             if exporting {
+                guard let staging = archive else { throw InstallSessionFailure.missingBundle }
                 let name = app.name ?? "Application"
                 exportedFile = try await jobs.measuringBytes(id, stage: .exporting) { samples in
                     try await Task.detached(priority: .utility) {
@@ -143,7 +180,7 @@ final class InstallSession: ObservableObject {
                 give(); try await take(.deviceInstall)
                 try jobs.checkRunning(id)
                 jobs.progress(id, stage: "Waiting for confirmation")
-                let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: Bundle(url: appURL)?.object(forInfoDictionaryKey: "CFBundleVersion") as? String, progress: { [weak self] sent, total in
+                let transport = try await ServerInstaller.start(app: app, packageURL: package, bundleVersion: bundleVersion, progress: { [weak self] sent, total in
                     guard let self, !self.ended else { return }
                     jobs.progress(id, stage: "Sending package", current: sent, total: total, unit: .bytes)
                 }, delivered: { [weak self] in self?.delivered() }, expired: { [weak self] in self?.expired() })
@@ -202,7 +239,8 @@ final class InstallSession: ObservableObject {
         transport?.close()
         give(); observers.removeAll()
         let staging = archive; archive = nil
-        Task.detached(priority: .utility) { staging?.clean() }
+        let temporary = self.temporary; self.temporary = nil
+        Task.detached(priority: .utility) { staging?.clean(); temporary?.clean() }
         onRelease?(); onRelease = nil
     }
 }
