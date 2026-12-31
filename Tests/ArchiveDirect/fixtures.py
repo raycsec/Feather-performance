@@ -83,6 +83,21 @@ with zipfile.ZipFile(bad,'w',compression=zipfile.ZIP_STORED) as z:
  z.writestr(head+'Info.plist',info);z.writestr(head+'Test',b'!unique-CRC-sentinel!')
 bytes_=bad.read_bytes();pos=bytes_.index(b'!unique-CRC-sentinel!')
 bad.write_bytes(bytes_[:pos]+b'?'+bytes_[pos+1:]);capture(bad,7)
+# A non-seekable writer emits a trailing data descriptor (bit 3); adding
+# the preamble after close exercises MiniZip's absolute payload position.
+# Positive control for bounded direct STORE reads across a partial last chunk.
+import io
+class StreamingWriter(io.BytesIO):
+ def seekable(self):return False
+ def seek(self,*args):raise io.UnsupportedOperation('forward-only test writer')
+wire=StreamingWriter();content=(bytes(range(251))*2063)+b'last-seven'
+with zipfile.ZipFile(wire,'w',compression=zipfile.ZIP_STORED) as z:
+ z.writestr(head+'Info.plist',info);z.writestr(head+'big.bin',content)
+prefixed=work/'descriptor-sfx.ipa';prefixed.write_bytes(b'owned fixture preamble'+wire.getvalue())
+with zipfile.ZipFile(prefixed) as z:
+ m=z.getinfo(head+'big.bin');assert m.flag_bits&8 and z.read(m)==content
+vid,_=capture(prefixed);dst=work/'restored-descriptor';dst.mkdir()
+assert run('restore',dst,vid)['errno']==0 and (dst/'Test.app/big.bin').read_bytes()==content
 # Late CRC failure after multiple previously unknown data blocks: no version,
 # private stage or newly orphaned CAS objects may survive the transaction.
 late=work/'late-crc.ipa'; late_bytes=b'J'*(1<<20)+b'K'*(1<<20)+b'L'*(1<<20)+b'END-CRC-PROBE'

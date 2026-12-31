@@ -283,9 +283,29 @@ FARResult FARReplayStreamWithResume(FARStreamPlan *p,unsigned chunk,const FSSnap
             }
         }
         if(unzOpenCurrentFile(z)!=UNZ_OK){r=FAR_INVALID_ARCHIVE;break;}
-        uint64_t sent=0;
-        for(;;){
-            int n=unzReadCurrentFile(z,buf,chunk);
+        /* MiniZip 2.1.2 copies every STORE byte in a scalar loop in
+           unzReadCurrentFile. Its local-header parser is still authoritative:
+           the position below includes any prepended executable. Read plain
+           STORE from the same pinned FD directly, never a reopened path.
+           Validate both lengths AND the entire CRC before end_file can seal
+           or publish. Deflate/empty/other layouts retain the old reader. */
+        uint64_t sent=0,offset=0;
+        int stored=current.compression_method==0 && node->size>0 && !(current.flag & 1);
+        uLong storeCRC=crc32(0L,Z_NULL,0);
+        if(stored){
+            offset=unzGetCurrentFileZStreamPos64(z);
+            uint64_t archiveSize=(uint64_t)p->stamp.st_size;
+            if(current.compressed_size!=node->size || !offset || offset>archiveSize ||
+               node->size>archiveSize-offset)r=FAR_INTEGRITY;
+        }
+        while(r==FAR_OK){
+            int n;
+            if(stored){
+                uint64_t left=node->size-sent;if(!left)break;
+                n=(int)(left<chunk?left:chunk);
+                if(!exact_at(p->fd,buf,(size_t)n,offset+sent)){r=FAR_INTEGRITY;break;}
+                storeCRC=crc32(storeCRC,buf,(uInt)n);
+            }else n=unzReadCurrentFile(z,buf,chunk);
             if(n==0)break;
             if(n<0 || (uint64_t)n>node->size-sent || (uint64_t)n>p->logical-done){r=FAR_INTEGRITY;break;}
             if(stats)stats->inflated_bytes+=(uint64_t)n;
@@ -295,7 +315,7 @@ FARResult FARReplayStreamWithResume(FARStreamPlan *p,unsigned chunk,const FSSnap
         }
         if(unzCloseCurrentFile(z)!=UNZ_OK && r==FAR_OK)r=FAR_INTEGRITY;
         if(r!=FAR_OK)break;
-        if(sent!=node->size){r=FAR_INTEGRITY;break;}
+        if(sent!=node->size || (stored && (uint32_t)storeCRC!=node->crc)){r=FAR_INTEGRITY;break;}
         err=sink->end_file(sinkContext);if(err){r=FAR_IO;break;}
     }
     if(r==FAR_OK && (done!=p->logical||count!=p->entries||fstat(p->fd,&last)||!unchanged(p->stamp,last)))r=FAR_INTEGRITY;

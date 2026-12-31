@@ -128,19 +128,35 @@ static int same_marker(struct stat a,struct stat b){
     return a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_mode==b.st_mode&&a.st_size==b.st_size&&
         CT(a).tv_sec==CT(b).tv_sec&&CT(a).tv_nsec==CT(b).tv_nsec&&MT(a).tv_sec==MT(b).tv_sec&&MT(a).tv_nsec==MT(b).tv_nsec;
 }
-static int load_cached(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObject *cache){
+/* When put() already hashed a complete block, exact byte equality with that
+   block is an equally strong proof for a same-length raw CAS hit. Encoded
+   objects are strictly shorter than their raw form; legacy reads, partial
+   recipes and packed input always go through the ordinary verified decoder. */
+static int load_or_match(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObject *cache,
+                         const Byte *expected,size_t expected_n){
     char name[65];hex(key,name);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
     struct stat prior;
     if(cache&&cache->n&&!memcmp(key,cache->key,32)&&
-       !fstatat(dir,name,&prior,AT_SYMLINK_NOFOLLOW)&&same_marker(prior,cache->marker)){*n=cache->n;return 1;}
+       !fstatat(dir,name,&prior,AT_SYMLINK_NOFOLLOW)&&same_marker(prior,cache->marker)){
+        *n=cache->n;return !expected || (expected_n==*n&&!memcmp(p,expected,*n)) || fail(j,EBADMSG);
+    }
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
     struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
     if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
-    if(ok){int code=fsc_unpack(p,*n,key,n,sha);if(code)ok=fail(j,code);}
+    if(ok&&expected&&*n==expected_n){
+        if(memcmp(p,expected,*n))ok=fail(j,EBADMSG);
+    }else if(ok){
+        int code=fsc_unpack(p,*n,key,n,sha);
+        if(code)ok=fail(j,code);
+        else if(expected&&(*n!=expected_n||memcmp(p,expected,*n)))ok=fail(j,EBADMSG);
+    }
     struct stat after;
     if(ok)ok=!fstat(fd,&after)&&same_marker(s,after);
     if(ok&&cache){cache->marker=after;memcpy(cache->key,key,32);cache->n=*n;}
     close(fd);return ok||fail(j,EBADMSG);
+}
+static int load_cached(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObject *cache){
+    return load_or_match(j,key,p,n,cache,NULL,0);
 }
 static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
     return load_cached(j,key,p,n,p==j->base?&j->base_cache:NULL);
@@ -154,7 +170,7 @@ static int reference(Job *j,const Byte key[32],int create){
 static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
     char name[65];hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
     struct stat s;if(!fstatat(dir,name,&s,AT_SYMLINK_NOFOLLOW)){
-        size_t len=0;return load_obj(j,key,j->base,&len)&&((len==n&&!memcmp(p,j->base,n))||fail(j,EBADMSG))&&reference(j,key,1);
+        size_t len=0;return load_or_match(j,key,j->base,&len,&j->base_cache,p,n)&&reference(j,key,1);
     }
     if(errno!=ENOENT)return fail(j,errno);
     Byte *encoded=NULL;size_t stored=n;int allow=j->encode;
