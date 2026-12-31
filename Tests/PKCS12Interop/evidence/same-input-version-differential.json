@@ -1,0 +1,56 @@
+{
+  "source": "331251049edd75128ee1c2e41dda91002508798f",
+  "sameGeneratedInputBytesChecked": true,
+  "syntheticOnly": true,
+  "AppleBuild": false,
+  "physicalPhoneOrActualDeveloperSignTested": false,
+  "versions": {
+    "3.3.3": {
+      "runtime": "OpenSSL 3.3.3 11 Feb 2025",
+      "admittedAndNativelyBound": [
+        "modern",
+        "outer-ber",
+        "wide-ber"
+      ],
+      "correctlyDeclinedUnsupported": [
+        "pbmac1",
+        "pbmac1-default-omitted",
+        "pbmac1-default-explicit"
+      ],
+      "negativeControls": [
+        "wrong supplied credential",
+        "damaged MAC",
+        "no MAC",
+        "no private key",
+        "unpaired key and leaf",
+        "unrecognized synthetic scheme",
+        "wrong authorized leaf in profile",
+        "explicitly restricted provider selection"
+      ],
+      "optionalProviderLoads": 0
+    },
+    "3.6.5": {
+      "runtime": "OpenSSL 3.6.5 29 Sep 2026",
+      "admittedAndNativelyBound": [
+        "modern",
+        "outer-ber",
+        "wide-ber",
+        "pbmac1",
+        "pbmac1-default-omitted",
+        "pbmac1-default-explicit"
+      ],
+      "correctlyDeclinedUnsupported": [],
+      "negativeControls": [
+        "wrong supplied credential",
+        "damaged MAC",
+        "no MAC",
+        "no private key",
+        "unpaired key and leaf",
+        "unrecognized synthetic scheme",
+        "wrong authorized leaf in profile",
+        "explicitly restricted provider selection"
+      ],
+      "optionalProviderLoads": 0
+    }
+  }
+}

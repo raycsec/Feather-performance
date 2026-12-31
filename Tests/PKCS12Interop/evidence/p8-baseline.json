@@ -1,0 +1,300 @@
+{
+  "source": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "syntheticOnly": true,
+  "physicalDeviceTested": false,
+  "staticLinuxOriginalSources": {
+    "3.3.3": {
+      "sha256": "712590fd20aaa60ec75d778fe5b810d6b829ca7fb1e530577917a131f9105539",
+      "release": "https://github.com/openssl/openssl/releases/tag/openssl-3.3.3"
+    },
+    "3.6.5": {
+      "sha256": "a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98",
+      "release": "https://github.com/openssl/openssl/releases/tag/openssl-3.6.5"
+    }
+  },
+  "originalCReaderComparisonsOnSameGeneratedBytes": [
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "untouched",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "absent-first",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.3.3",
+      "processSetup": "policy-denies",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "untouched",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "accepted"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "absent-first",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "modern",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "outer-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "wide-ber",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "pbmac1",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "pbmac1-default-omitted",
+      "kind": 3,
+      "outcome": "unavailable"
+    },
+    {
+      "runtime": "3.5.10",
+      "processSetup": "policy-denies",
+      "case": "pbmac1-default-explicit",
+      "kind": 3,
+      "outcome": "unavailable"
+    }
+  ],
+  "coldNativeObservationAt3_3_3": [
+    {
+      "case": "modern",
+      "actualZsignAssetLoaded": true,
+      "P8ReaderResult": 1,
+      "originalPublicSelectionMatched": true,
+      "absentOptionalProviderRequests": 1
+    },
+    {
+      "case": "outer-ber",
+      "actualZsignAssetLoaded": true,
+      "P8ReaderResult": 1,
+      "originalPublicSelectionMatched": true,
+      "absentOptionalProviderRequests": 1
+    },
+    {
+      "case": "wide-ber",
+      "actualZsignAssetLoaded": true,
+      "P8ReaderResult": 1,
+      "originalPublicSelectionMatched": true,
+      "absentOptionalProviderRequests": 1
+    },
+    {
+      "case": "pbmac1",
+      "actualZsignAssetLoaded": false,
+      "P8ReaderResult": -3,
+      "originalPublicSelectionMatched": false,
+      "absentOptionalProviderRequests": 1
+    }
+  ],
+  "scope": "For the donor native test only, a provider call for legacy is deliberately directed to a nonexistent test module. No old or disabled algorithm is enabled. It counted one request in this actual sequence but did not break ordinary AES/PBKDF2 inputs, distinct from an artificial prior provider request. These are library and controlled interoperability observations, not the explanation of an owner credential."
+}
