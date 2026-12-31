@@ -1,0 +1,29 @@
+{
+  "repository": "raycsec/Feather-performance",
+  "publicReleaseURL": "https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c",
+  "releaseID": 505524425,
+  "tag": "feather-unsigned-43a57fcf842c",
+  "verifiedGitTagCommit": "43a57fcf842c03175321b8882b5a9eb77955beaa",
+  "prerelease": true,
+  "draft": false,
+  "requestedMakeLatest": false,
+  "publishedAt": "2026-12-31T15:29:29Z",
+  "githubActionsRun": 52980563398,
+  "unsignedIPAReadBackByteForByteBeforePublication": true,
+  "uploadedAssets": [
+    {
+      "id": 978772516,
+      "name": "Feather-P8-identity-review-raysec-43a57fc-unsigned.ipa",
+      "size": 15900008,
+      "digest": "sha256:818e56f5bb27dd80e2cb3fd98024cb30261bd9f84652345a5e69b21d09a9b073",
+      "url": "https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/Feather-P8-identity-review-raysec-43a57fc-unsigned.ipa"
+    },
+    {
+      "id": 978772528,
+      "name": "SHA256SUMS",
+      "size": 121,
+      "digest": "sha256:ca19a70c6e4ee935d0f1ba8c1395070a5cd1562b4cc84ea1eb688c7321c6329c",
+      "url": "https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/SHA256SUMS"
+    }
+  ]
+}

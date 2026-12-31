@@ -10,6 +10,8 @@ Feather manages iOS apps you own or are authorized to sign. This fork adds a sha
 
 Start with the project’s [GitHub Releases](https://github.com/raycsec/Feather-performance/releases); select a **Pre-release** and download its IPA and `SHA256SUMS`. [Verification and publishing policy](Docs/maintenance/UNSIGNED-PRERELEASES.md). CI artifacts below remain an alternative when available.
 
+**P8 public pre-release:** [release notes](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-43a57fcf842c) · [unsigned IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/Feather-P8-identity-review-raysec-43a57fc-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-43a57fcf842c/SHA256SUMS). Source: `43a57fc`; not a Latest or App Store release. P8 has a known direct-import incompatibility with the 4.2.4 (424) IMUNavigator STORE test package; see release notes.
+
 P8 identity diagnostics: [device run 52980563398 at `43a57fc`](https://github.com/raycsec/Feather-performance/actions/runs/52980563398), 15,900,008 bytes — [hash and bundle verification](Docs/build-evidence/43a57fc-unsigned.json), [how to interpret an unavailable identity without assuming the device is locked](Docs/REQUIREMENTS-P8.zh-CN.md).
 
 Verified P7 example: [device workflow 52972906280, commit `754d559`](https://github.com/raycsec/Feather-performance/actions/runs/52972906280), 15,779,962 bytes. [IPA and integrity](Docs/build-evidence/754d559-unsigned.json) · [Apple migration using the models inside that IPA](Docs/build-evidence/754d559-ipa-model-migration.json).
