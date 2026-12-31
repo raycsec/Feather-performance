@@ -14,4 +14,9 @@ int fe_run_signing_bytes(const FEAppTree *, fe_app_cancel_cb, void *, uint64_t *
 int fe_run_package(const FEAppTree *, const char *appName, const char *workspace,
                    uint64_t reserve, int compression, fe_app_cancel_cb,
                    fe_app_progress_cb, void *);
+// For a newly signed private tree, read the private result bytes, but serialize
+// original POSIX permissions for corresponding admitted files/directories.
+int fe_run_package_staged(const FEAppTree *active, const FEAppTree *original, const char *appName,
+                          const char *workspace, uint64_t reserve, int compression,
+                          fe_app_cancel_cb, fe_app_progress_cb, void *);
 #endif
