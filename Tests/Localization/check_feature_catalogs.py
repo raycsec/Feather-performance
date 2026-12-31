@@ -16,7 +16,7 @@ LANGS = "ar cs de es fr id it ja ko lt pl ru tr vi zh-Hans".split()
 CATALOGS = [
     "SharedProgress/TaskProgress.xcstrings",
     *["Feather/Resources/" + x + ".xcstrings" for x in [
-        "JobIssues", "SigningReview", "SigningRoutes", "ExternalDocuments", "StoreStartup"
+        "JobIssues", "SigningReview", "SigningRoutes", "ExternalDocuments", "StoreStartup", "Attribution"
     ]],
 ]
 # These terms are genuinely identical in the named languages. Do not permit a
