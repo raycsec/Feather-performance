@@ -19,3 +19,5 @@
 这不是设备签名、系统安装/确认、网络、锁屏、Xcode 或 UI 的计时；P4 不把两份 Linux 对照在不同时段的绝对时间作保证。未解决的 20/30 GiB 真机密集包、A19 Pro 功耗/热节流、APFS 实际独占块、首启/继续工作分别验收，不虚构结果。可从仓库根用与 P2 相同的 `Tests/Performance2/measure.py`，固定两源码、2.1.2 MiniZip、`--pairs 8 --groups 16 --workers 4` 重跑。各真实 Apple 作业与物理结果另行跟踪。
 
 **正确性回归：** `verify_integrated.py` 对干净源码执行组件级回归并保存逐项代码、退出状态和日志指纹，要求本机已有 Swift、编译器和通过固定摘要验证的 MiniZip；不下载任何用户包，不接触账号。没有物理设备时不要把该脚本叫作“真机全通”。
+
+**已执行的整合门：** [78d2b45 的 32 组结果](linux-gates-78d2b45.json)。同一 clean Git tree，已验证本地 MiniZip 摘要及 Swift 6.0.3；32/32 命令退出 0。首次源快照 01f511e 的 Swift direct 用例仍读取已更名的 Unicode fallback 样本，CAS sink 测试也把可表示的 é 误当违规名；没有删门：修正为独立验证合法 Unicode 直入、未知扩展元数据的真实同 fd staged fallback，以及同父 e+重音/é 规范碰撞事务回滚，再完整重跑。最终快照模块 35 例（因平台或单独大包门跳过 2），目录模块 20 例（可选全长稀疏复跑跳过 1）；其他组乃至所有 OS API 不能据此标称“功能绝无问题”。每组保留日志 SHA。Apple 设备目标、真机、Files 与真实安装授权门保持独立。
