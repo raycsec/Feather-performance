@@ -88,6 +88,31 @@ class ImportSink(unittest.TestCase):
         dst=self.root/'dst';dst.mkdir();call(self.lib,RESTORE,self.db,txid,dst)
         for name,data in cases:self.assertEqual((dst/app/name).read_bytes(),data)
 
+    def test_first_block_and_whole_file_digests_match_independent_hashes(self):
+        # A multi-block fixture with distinct, noncompressible blocks and a
+        # partial tail: applying a copied first-prefix state to a later block,
+        # or accidentally finalizing the live file state, must break this.
+        from test_snapshots import CAPTURE
+        import random
+        rng=random.Random(621719);parts=[rng.randbytes(BLOCK),rng.randbytes(BLOCK),rng.randbytes(97)]
+        contents=b''.join(parts);info=b'metadata';a,b=new(),new()
+        tx=Writer(self.lib,self.db,a,len(contents)+len(info),3)
+        self.addCleanup(tx.abort);self.assertEqual(tx.dir('Sample.app'),0)
+        self.assertEqual(tx.file('Sample.app/Info.plist',info),0)
+        self.assertEqual(tx.file('Sample.app/Test',contents),0)
+        self.assertEqual(tx.commit()[0],0)
+        # Native source-tree capture uses an independent read loop.
+        src=self.root/'Sample.app';src.mkdir();(src/'Test').write_bytes(contents);(src/'Info.plist').write_bytes(info)
+        other=self.root/'tree-store';call(self.lib,CAPTURE,other,b,src)
+        for store,version in ((self.db,a),(other,b)):
+            for part in parts:
+                key=hashlib.sha256(part).hexdigest()
+                self.assertEqual((store/'objects'/f'{int(key[0],16):02x}'/key).read_bytes(),part)
+            self.assertIn(hashlib.sha256(contents).digest(),(store/version/'manifest').read_bytes())
+            call(self.lib,VALIDATE,store,version)
+            dst=self.root/version;dst.mkdir();call(self.lib,RESTORE,store,version,dst)
+            self.assertEqual((dst/'Sample.app'/'Test').read_bytes(),contents)
+
     def test_rejected_events_poison_transaction(self):
         app='Demo.app'
         for event in ('ancestor','duplicate','case','dot','unicode','prefix','oversize','underrun','uncounted','missinginfo','link','no_traverse'):
