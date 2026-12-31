@@ -1,0 +1,15 @@
+{
+  "source": "73483f7206c69fcae137006e74cdb74ae634d466",
+  "run": 52960978864,
+  "job": 163975410885,
+  "deviceReleaseCompiled": true,
+  "appleLinkedFixtureWasUnsignedARM64Executable": true,
+  "actualLoadedSyntheticIdentityGuard": "pass",
+  "nativeSuites": {
+    "SigningReview": "failed: Swift test exit 132; uncaught NSCocoaErrorDomain code 259",
+    "ReviewedSignerDiagnostics": "pass",
+    "ReviewedProfilePackaging": "pass"
+  },
+  "deviceArtifactIssued": false,
+  "whatIsUnknown": "The test printed no operation name before the error; a cached URL file size after replacement is a hypothesis, not an established result for the owner\u2019s input."
+}
