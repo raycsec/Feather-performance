@@ -1,0 +1,1212 @@
+diff --git a/Feather/Backend/Security/PrivateMaterialStore.swift b/Feather/Backend/Security/PrivateMaterialStore.swift
+index 2c43ff0dbc47abc0fbbde07d899565f569f04228..d5c45489089a14262a398c71fba193ce677c34ce 100644
+--- a/Feather/Backend/Security/PrivateMaterialStore.swift
++++ b/Feather/Backend/Security/PrivateMaterialStore.swift
+@@ -256,12 +256,12 @@ final class PrivateMaterialMigration {
+ 		guard let st = try d.info("pairingFile.plist"), st.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), st.st_nlink == 1 else { throw MaterialError.unsafe }
+ 		return d.url.appendingPathComponent("pairingFile.plist").path
+ 	}
+-	func deleteCertificates(_ id:String?) throws {
++	func deleteCertificates(_ id:String) throws {
+ 		try prepare(); lock.lock(); defer { lock.unlock() }
+-		guard !incomplete, id.map(Self.validID) ?? true else { throw MaterialError.conflict }
++		guard !incomplete, Self.validID(id) else { throw MaterialError.conflict }
+ 		let d = try MaterialDir(root).dir("Certificates")
+-		for n in try id.map({[$0]}) ?? d.names().filter(Self.validID) where try d.info(n) != nil {
+-			_ = try d.dir(n); try FileManager.default.removeItem(at:d.url.appendingPathComponent(n))
++		if try d.info(id) != nil {
++			_ = try d.dir(id); try FileManager.default.removeItem(at:d.url.appendingPathComponent(id))
+ 		}
+ 		try d.sync()
+ 	}
+@@ -276,7 +276,7 @@ enum PrivateMaterialStore {
+ 		catch { UserDefaults.standard.set(true,forKey:"Feather.privateMigrationNeedsReview"); throw error }
+ 	}
+ 	static func certificateDirectory(_ id:String) throws -> URL { try migration.privateDirectory(id) }
+-	static func deleteCertificates(_ id:String? = nil) throws { try migration.deleteCertificates(id) }
++	static func deleteCertificates(_ id:String) throws { try migration.deleteCertificates(id) }
+ 	static func pairingPath() -> String? { try? migration.pairingPath() }
+ 	#if os(iOS)
+ 	static func selectedData(_ source:URL) throws -> Data {
+diff --git a/Feather/Backend/Storage/CertificateRetirement.swift b/Feather/Backend/Storage/CertificateRetirement.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..eb07ece73e9b20351075c4cc14517030af64f147
+--- /dev/null
++++ b/Feather/Backend/Storage/CertificateRetirement.swift
+@@ -0,0 +1,173 @@
++// A cleanup receipt and the row deletion commit to the same persistent store.
++// No credential bytes, paths, or passwords are retained in a receipt.
++import CoreData
++import Foundation
++
++enum CertificateRetirement {
++    enum Selection { case one(NSManagedObjectID), all }
++    enum Failure: Error { case invalidIdentity, staleSelection, unavailable, cleanupPending, identityInUse }
++    static let receiptEntity = "PendingCertificateCleanup"
++    private static let queue = DispatchQueue(label: "Feather.certificate-retirement", qos: .utility)
++    private static let lock = NSRecursiveLock()
++
++    static func synchronized<T>(_ operation: () throws -> T) rethrows -> T {
++        lock.lock(); defer { lock.unlock() }
++        return try operation()
++    }
++
++    // UI-side imports/migration never wait on expensive file/Keychain cleanup.
++    static func whileIdle<T>(_ operation: () throws -> T) throws -> T {
++        guard lock.try() else { throw Failure.identityInUse }
++        defer { lock.unlock() }
++        return try operation()
++    }
++
++    private static func fresh<T>(_ container: NSPersistentContainer,
++                                 _ block: (NSManagedObjectContext) throws -> T) throws -> T {
++        guard container.persistentStoreCoordinator.persistentStores.count == 1 else { throw Failure.unavailable }
++        let context = container.newBackgroundContext()
++        context.mergePolicy = NSErrorMergePolicy
++        return try context.performAndWait { try block(context) }
++    }
++
++    static func valid(_ id: String) -> Bool {
++        UUID(uuidString: id)?.uuidString.lowercased() == id.lowercased()
++    }
++
++    private static func request(_ entity: String, key: String, id: String) -> NSFetchRequest<NSManagedObject> {
++        let query = NSFetchRequest<NSManagedObject>(entityName: entity)
++        query.predicate = NSPredicate(format: "%K ==[c] %@", key, id)
++        return query
++    }
++
++    static func checkNewIdentity(_ id: String, in container: NSPersistentContainer) throws {
++        guard valid(id) else { throw Failure.invalidIdentity }
++        try fresh(container) { context in
++            guard try context.count(for: request("CertificatePair", key: "uuid", id: id)) == 0,
++                  try context.count(for: request(receiptEntity, key: "materialID", id: id)) == 0
++            else { throw Failure.identityInUse }
++        }
++    }
++
++    private static func live(_ objectID: NSManagedObjectID, id: String, in context: NSManagedObjectContext) throws -> NSManagedObject {
++        guard valid(id), !objectID.isTemporaryID,
++              objectID.persistentStore === context.persistentStoreCoordinator?.persistentStores.first,
++              let row = try? context.existingObject(with: objectID), row.entity.name == "CertificatePair",
++              row.value(forKey: "uuid") as? String == id else { throw Failure.staleSelection }
++        return row
++    }
++
++    static func checkLiveRow(_ objectID: NSManagedObjectID, id: String, in container: NSPersistentContainer) throws {
++        try fresh(container) { context in _ = try live(objectID, id: id, in: context) }
++    }
++
++    enum Edit { case nickname(String?), revoked }
++    static func update(_ edit: Edit, objectID: NSManagedObjectID, id: String, in container: NSPersistentContainer) throws {
++        try synchronized {
++            try fresh(container) { context in
++                let row = try live(objectID, id: id, in: context)
++                switch edit {
++                case .nickname(let name): row.setValue(name, forKey: "nickname")
++                case .revoked: row.setValue(true, forKey: "revoked")
++                }
++                if context.hasChanges { try context.save() }
++            }
++        }
++    }
++
++    static func scheduleUpdate(_ edit: Edit, objectID: NSManagedObjectID, id: String, in container: NSPersistentContainer,
++                               completed: @escaping (Error?) -> Void) {
++        queue.async {
++            do { try update(edit, objectID: objectID, id: id, in: container); DispatchQueue.main.async { completed(nil) } }
++            catch { DispatchQueue.main.async { completed(error) } }
++        }
++    }
++
++    // One commit for the user's selection, including a batch. Nullify relationships
++    // normally rather than issuing an NSBatchDelete with stale in-memory objects.
++    static func commit(_ selection: Selection, in container: NSPersistentContainer,
++                       cancelled: () -> Bool = { false }) throws {
++        try synchronized {
++            try fresh(container) { context in
++                let rows: [NSManagedObject]
++                switch selection {
++                case .all:
++                    let q = NSFetchRequest<NSManagedObject>(entityName: "CertificatePair")
++                    q.fetchBatchSize = 64; rows = try context.fetch(q)
++                case .one(let id):
++                    guard !id.isTemporaryID, id.persistentStore === context.persistentStoreCoordinator?.persistentStores.first,
++                          let row = try? context.existingObject(with: id), row.entity.name == "CertificatePair"
++                    else { throw Failure.staleSelection }
++                    rows = [row]
++                }
++                var materials = Set<String>()
++                for row in rows {
++                    guard !cancelled() else { throw CancellationError() }
++                    guard let id = row.value(forKey: "uuid") as? String, valid(id) else { throw Failure.invalidIdentity }
++                    materials.insert(id)
++                    context.delete(row)
++                }
++                for id in materials {
++                    let receipt = NSEntityDescription.insertNewObject(forEntityName: receiptEntity, into: context)
++                    receipt.setValue(id, forKey: "materialID")
++                }
++                guard !cancelled() else { throw CancellationError() }
++                if context.hasChanges { try context.save() }
++            }
++        }
++    }
++
++    static func drain(_ container: NSPersistentContainer, removeFiles: (String) throws -> Void,
++                      removeSecret: (String) throws -> Void) throws {
++        let ids = try fresh(container) { context -> Set<String> in
++            guard context.persistentStoreCoordinator?.persistentStores.first?.isReadOnly == false else { throw Failure.unavailable }
++            let q = NSFetchRequest<NSDictionary>(entityName: receiptEntity)
++            q.resultType = .dictionaryResultType
++            q.propertiesToFetch = ["materialID"]
++            q.returnsDistinctResults = true
++            return try Set(context.fetch(q).map {
++                guard let id = $0["materialID"] as? String, valid(id) else { throw Failure.invalidIdentity }
++                return id
++            })
++        }
++        var incomplete = false
++        for id in ids {
++            do {
++                try synchronized {
++                    try fresh(container) { context in
++                        // Exact spelling matters for Keychain, case-insensitive aliasing
++                        // matters for the file system. Preserve all spellings while shared.
++                        let q = NSFetchRequest<NSManagedObject>(entityName: receiptEntity)
++                        q.predicate = NSPredicate(format: "materialID == %@", id)
++                        let receipts = try context.fetch(q)
++                        guard !receipts.isEmpty,
++                              try context.count(for: request("CertificatePair", key: "uuid", id: id)) == 0
++                        else { return }
++                        try removeFiles(id)
++                        try removeSecret(id)
++                        for receipt in receipts { context.delete(receipt) }
++                        try context.save()
++                    }
++                }
++            } catch { incomplete = true }
++        }
++        if incomplete { throw Failure.cleanupPending }
++    }
++
++    static func schedule(_ selection: Selection?, in container: NSPersistentContainer,
++                         removeFiles: @escaping (String) throws -> Void, removeSecret: @escaping (String) throws -> Void,
++                         completion: @escaping (_ committed: Bool, _ error: Error?) -> Void) {
++        queue.async {
++            var committed = false
++            do {
++                if let selection { try commit(selection, in: container); committed = true }
++                try drain(container, removeFiles: removeFiles, removeSecret: removeSecret)
++                let didCommit = committed
++                DispatchQueue.main.async { completion(didCommit, nil) }
++            } catch {
++                let didCommit = committed
++                DispatchQueue.main.async { completion(didCommit, error) }
++            }
++        }
++    }
++}
+diff --git a/Feather/Backend/Storage/Feather.xcdatamodeld/.xccurrentversion b/Feather/Backend/Storage/Feather.xcdatamodeld/.xccurrentversion
+index 3666fcca2f6da46ff3fa140e966055f0169f36c9..21cd400ba54459e200efccebdc60c7eda6b86770 100644
+--- a/Feather/Backend/Storage/Feather.xcdatamodeld/.xccurrentversion
++++ b/Feather/Backend/Storage/Feather.xcdatamodeld/.xccurrentversion
+@@ -3,6 +3,6 @@
+ <plist version="1.0">
+ <dict>
+ 	<key>_XCCurrentVersionName</key>
+-	<string>Feather.xcdatamodel</string>
++	<string>FeatherRetirement.xcdatamodel</string>
+ </dict>
+ </plist>
+diff --git a/Feather/Backend/Storage/Feather.xcdatamodeld/FeatherRetirement.xcdatamodel/contents b/Feather/Backend/Storage/Feather.xcdatamodeld/FeatherRetirement.xcdatamodel/contents
+new file mode 100644
+index 0000000000000000000000000000000000000000..bd791aaf80a3bfa5f6e5cf057fe3e4ad6e718b85
+--- /dev/null
++++ b/Feather/Backend/Storage/Feather.xcdatamodeld/FeatherRetirement.xcdatamodel/contents
+@@ -0,0 +1,58 @@
++<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
++<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23605" systemVersion="24F74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
++    <entity name="AltSource" representedClassName="AltSource" syncable="YES" codeGenerationType="class">
++        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="iconURL" optional="YES" attributeType="URI"/>
++        <attribute name="identifier" attributeType="String"/>
++        <attribute name="name" optional="YES" attributeType="String"/>
++        <attribute name="sourceURL" optional="YES" attributeType="URI"/>
++    </entity>
++    <entity name="AppSourceMetadata" representedClassName="AppSourceMetadata" syncable="YES" codeGenerationType="class">
++        <attribute name="appKind" attributeType="String"/>
++        <attribute name="appUUID" attributeType="String"/>
++        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="sourceAppDownloadURL" optional="YES" attributeType="URI"/>
++        <attribute name="sourceAppIdentifier" attributeType="String"/>
++        <attribute name="sourceAppName" optional="YES" attributeType="String"/>
++        <attribute name="sourceAppVersion" optional="YES" attributeType="String"/>
++        <attribute name="sourceAppVersionDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="sourceRepositoryIdentifier" optional="YES" attributeType="String"/>
++        <attribute name="sourceRepositoryName" optional="YES" attributeType="String"/>
++        <attribute name="sourceRepositoryURL" attributeType="URI"/>
++        <attribute name="sourceVersionID" attributeType="String"/>
++        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
++    </entity>
++    <entity name="CertificatePair" representedClassName="CertificatePair" syncable="YES" codeGenerationType="class">
++        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="expiration" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="isDefault" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
++        <attribute name="nickname" optional="YES" attributeType="String"/>
++        <attribute name="password" optional="YES" attributeType="String"/>
++        <attribute name="ppQCheck" attributeType="Boolean" usesScalarValueType="YES"/>
++        <attribute name="revoked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
++        <attribute name="uuid" attributeType="String"/>
++        <relationship name="signedApps" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Signed" inverseName="certificate" inverseEntity="Signed"/>
++    </entity>
++    <entity name="Imported" representedClassName="Imported" syncable="YES" codeGenerationType="class">
++        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="icon" optional="YES" attributeType="String"/>
++        <attribute name="identifier" attributeType="String"/>
++        <attribute name="name" attributeType="String"/>
++        <attribute name="source" optional="YES" attributeType="URI"/>
++        <attribute name="uuid" attributeType="String"/>
++        <attribute name="version" attributeType="String"/>
++    </entity>
++    <entity name="Signed" representedClassName="Signed" syncable="YES" codeGenerationType="class">
++        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
++        <attribute name="icon" optional="YES" attributeType="String"/>
++        <attribute name="identifier" attributeType="String"/>
++        <attribute name="name" attributeType="String"/>
++        <attribute name="source" optional="YES" attributeType="URI"/>
++        <attribute name="uuid" attributeType="String"/>
++        <attribute name="version" attributeType="String"/>
++        <relationship name="certificate" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CertificatePair" inverseName="signedApps" inverseEntity="CertificatePair"/>
++    </entity>
++    <entity name="PendingCertificateCleanup" representedClassName="NSManagedObject" syncable="YES">
++        <attribute name="materialID" attributeType="String"/>
++    </entity>
++</model>
+diff --git a/Feather/Backend/Storage/Storage+Certificate.swift b/Feather/Backend/Storage/Storage+Certificate.swift
+index a9926a57d0df4058d1adaca45d50fb8917f69e0a..6204ad44f92895cd722f988ec91945befb90aba3 100644
+--- a/Feather/Backend/Storage/Storage+Certificate.swift
++++ b/Feather/Backend/Storage/Storage+Certificate.swift
+@@ -23,34 +23,66 @@ extension Storage {
+ 	) {
+ 		let generator = UIImpactFeedbackGenerator(style: .light)
+ 		
+-		do { try CertificateSecret.insert(Data((password ?? "").utf8), for: uuid) }
+-		catch { completion(error); return }
+-		let new = CertificatePair(context: context)
+-		new.uuid = uuid
+-		new.date = Date()
+-		new.password = nil
+-		new.ppQCheck = ppq
+-		new.expiration = expiration
+-		new.nickname = nickname
+-		new.isDefault = isDefault
+-		do { try context.save() }
+-		catch { context.delete(new); try? CertificateSecret.remove(uuid); completion(error); return }
++		do {
++			try CertificateRetirement.whileIdle {
++				try CertificateRetirement.checkNewIdentity(uuid, in: container)
++				try CertificateSecret.insert(Data((password ?? "").utf8), for: uuid)
++				let new = CertificatePair(context: context)
++				new.uuid = uuid; new.date = Date(); new.password = nil; new.ppQCheck = ppq
++				new.expiration = expiration; new.nickname = nickname; new.isDefault = isDefault
++				do { try context.save() }
++				catch { context.delete(new); try? CertificateSecret.remove(uuid); throw error }
++			}
++		} catch { completion(error); return }
+ 		// Offline import; a separate explicit user action can request a revocation check.
+ 		generator.impactOccurred()
+ 		completion(nil)
+ 	}
+ 	
+ 	func deleteCertificate(for cert: CertificatePair) {
++		retireCertificates(.one(cert.objectID))
++	}
++
++	static let cleanupIssueKey = "Feather.certificateCleanupNeedsReview"
++	func retireCertificates(_ selection: CertificateRetirement.Selection?, quiet: Bool = false,
++	                        afterCommit: ((Bool) -> Void)? = nil) {
++		CertificateRetirement.schedule(selection, in: container, removeFiles: { try PrivateMaterialStore.deleteCertificates($0) },
++		                               removeSecret: CertificateSecret.remove) { committed, error in
++			if error == nil { UserDefaults.standard.set(false, forKey: Self.cleanupIssueKey) }
++			else if committed || selection == nil { UserDefaults.standard.set(true, forKey: Self.cleanupIssueKey) }
++			afterCommit?(committed)
++			guard let error, !quiet else { return }
++			let message = committed || selection == nil
++				? issueText("Private certificate cleanup is pending. Unlock the device, check free space and retry.")
++				: issueText("Certificate deletion was not saved. The original files and passwords were not removed.")
++			let ns = error as NSError
++			UIAlertController.showAlertWithOk(title: .localized("Certificates"),
++			                                  message: message + " (\(ns.domain): \(ns.code))")
++		}
++	}
++
++	func updateCertificate(_ cert: CertificatePair, _ edit: CertificateRetirement.Edit) {
+ 		guard let id = cert.uuid else { return }
+-		do {
+-			_ = try certificatePassword(cert) // Do not partially delete while the keychain is locked.
+-			try PrivateMaterialStore.deleteCertificates(id)
+-			try CertificateSecret.remove(id)
+-		} catch { Self.showCredentialAccessError(); return }
+-		context.delete(cert)
+-		saveContext()
++		CertificateRetirement.scheduleUpdate(edit, objectID: cert.objectID, id: id, in: container) { error in
++			if let error {
++				let ns = error as NSError
++				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
++					message: issueText("The certificate could not be updated. Reopen Certificates and retry.") + " (\(ns.domain): \(ns.code))")
++			}
++		}
+ 	}
+-	
++
++	// Main-context callers publish a signed-version relationship inside this short
++	// guard; deleting an identity concurrently must not resurrect a stale row.
++	func withLiveCertificate<T>(_ cert: CertificatePair?, _ body: () throws -> T) throws -> T {
++		guard let cert else { return try body() }
++		return try CertificateRetirement.whileIdle {
++			guard let id = cert.uuid, cert.managedObjectContext === context, !cert.isDeleted else { throw CredentialError.invalid }
++			try CertificateRetirement.checkLiveRow(cert.objectID, id: id, in: container)
++			return try body()
++		}
++	}
++
+ 	func getCertificate(for index: Int) -> CertificatePair? {
+ 		let fetchRequest: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
+ 		fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \CertificatePair.date, ascending: false)]
+@@ -76,8 +108,7 @@ extension Storage {
+ 		) { (status, _, _) in
+ 			if status == 1 {
+ 				DispatchQueue.main.async {
+-					cert.revoked = true
+-					self.saveContext()
++					self.updateCertificate(cert, .revoked)
+ 				}
+ 			}
+ 		}
+@@ -127,16 +158,26 @@ extension Storage {
+ 	func certificatePassword(_ cert: CertificatePair) throws -> String {
+ 		guard let id = cert.uuid, let ctx = cert.managedObjectContext, !cert.isDeleted else { throw CredentialError.invalid }
+ 		let legacy = cert.password
+-		return try SecretMigration.resolve(legacy: legacy, read: { try CertificateSecret.read(id) },
+-			insert: { try CertificateSecret.insert($0, for: id) }, retire: {
+-				cert.password = nil
+-				do { try ctx.save() } catch { cert.password = legacy; throw error }
+-			})
++		func resolve() throws -> String {
++			try SecretMigration.resolve(legacy: legacy, read: { try CertificateSecret.read(id) },
++				insert: { try CertificateSecret.insert($0, for: id) }, retire: {
++					cert.password = nil
++					do { try ctx.save() } catch { cert.password = legacy; throw error }
++				})
++		}
++		guard legacy != nil else { return try resolve() }
++		return try CertificateRetirement.whileIdle {
++			try CertificateRetirement.checkLiveRow(cert.objectID, id: id, in: container)
++			return try resolve()
++		}
+ 	}
+ 
+ 	func migrateCertificatePasswords() {
+-		// Use the same context queue as explicit deletion/import; never resurrect a deleted secret
+-		// using a stale background-context object. Only small per-identity items are handled here.
++		// Retry only committed cleanup receipts after the store is ready or protected data unlocks.
++		retireCertificates(nil, quiet: true) { _ in self.migrateLiveCertificatePasswords() }
++	}
++
++	private func migrateLiveCertificatePasswords() {
+ 		context.perform {
+ 			let request: NSFetchRequest<CertificatePair> = CertificatePair.fetchRequest()
+ 			request.predicate = NSPredicate(format: "password != nil")
+diff --git a/Feather/Backend/Storage/Storage+Signed.swift b/Feather/Backend/Storage/Storage+Signed.swift
+index c4597c07e358df7a3d03c0d66c6fcca33b7a3ac2..c16888495f0d3bc4a47be5a1daaef41f12d2adf8 100644
+--- a/Feather/Backend/Storage/Storage+Signed.swift
++++ b/Feather/Backend/Storage/Storage+Signed.swift
+@@ -24,20 +24,14 @@ extension Storage {
+ 	) {
+ 		let generator = UIImpactFeedbackGenerator(style: .light)
+ 		
+-		let new = Signed(context: context)
+-		
+-		new.uuid = uuid
+-		new.source = source
+-		new.date = Date()
+-		// if nil, we assume adhoc or certificate was deleted afterwards
+-		new.certificate = certificate
+-		// could possibly be nil, but thats fine.
+-		new.identifier = appIdentifier
+-		new.name = appName
+-		new.icon = appIcon
+-		new.version = appVersion
+-		
+-		saveContext()
++		do {
++			try withLiveCertificate(certificate) {
++				let new = Signed(context: context)
++				new.uuid = uuid; new.source = source; new.date = Date(); new.certificate = certificate
++				new.identifier = appIdentifier; new.name = appName; new.icon = appIcon; new.version = appVersion
++				do { try context.save() } catch { context.delete(new); throw error }
++			}
++		} catch { completion(error); return }
+ 		generator.impactOccurred()
+ 		completion(nil)
+ 	}
+diff --git a/Feather/Resources/JobIssues.xcstrings b/Feather/Resources/JobIssues.xcstrings
+index d47e2b5982c421ec9cd91006465f7344427a96eb..710513b4d3605e4d2e009782353aadd4eedc6db9 100644
+--- a/Feather/Resources/JobIssues.xcstrings
++++ b/Feather/Resources/JobIssues.xcstrings
+@@ -15996,6 +15996,386 @@
+           }
+         }
+       }
++    },
++    "Certificate deletion was not saved. The original files and passwords were not removed.": {
++      "extractionState": "manual",
++      "localizations": {
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "لم يُحفظ حذف الشهادة. لم تُحذف الملفات الأصلية ولا كلمات السر."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Odstranění certifikátu nebylo uloženo. Původní soubory ani hesla nebyly odstraněny."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Das Löschen des Zertifikats wurde nicht gespeichert. Die ursprünglichen Dateien und Passwörter wurden nicht entfernt."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se guardó la eliminación del certificado. No se eliminaron los archivos originales ni las contraseñas."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La suppression du certificat n’a pas été enregistrée. Les fichiers d’origine et les mots de passe ont été conservés."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Penghapusan sertifikat tidak tersimpan. File asli dan kata sandi tidak dihapus."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "L’eliminazione del certificato non è stata salvata. I file originali e le password non sono stati rimossi."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "証明書の削除を保存できませんでした。元のファイルとパスワードは削除されていません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인증서 삭제를 저장하지 못했습니다. 원본 파일과 암호는 삭제되지 않았습니다."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sertifikato pašalinimas neišsaugotas. Pradiniai failai ir slaptažodžiai nepašalinti."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nie zapisano usunięcia certyfikatu. Oryginalne pliki i hasła nie zostały usunięte."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось сохранить удаление сертификата. Исходные файлы и пароли не удалены."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sertifika silme işlemi kaydedilmedi. Özgün dosyalar ve parolalar silinmedi."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Không lưu được thao tác xóa chứng chỉ. Các tệp gốc và mật khẩu chưa bị xóa."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "证书删除未提交，原始文件和密码均未删除。"
++          }
++        }
++      }
++    },
++    "Private certificate cleanup is pending. Unlock the device, check free space and retry.": {
++      "extractionState": "manual",
++      "localizations": {
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "لم يكتمل تنظيف بيانات الشهادة الخاصة. افتح قفل الجهاز وتحقق من المساحة المتاحة ثم أعد المحاولة."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Čištění soukromých dat certifikátu není dokončeno. Odemkněte zařízení, zkontrolujte volné místo a zkuste to znovu."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die Bereinigung der privaten Zertifikatsdaten steht noch aus. Entsperre das Gerät, prüfe den freien Speicher und versuche es erneut."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La limpieza de los datos privados del certificado está pendiente. Desbloquea el dispositivo, comprueba el espacio libre y vuelve a intentarlo."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Le nettoyage des données privées du certificat est en attente. Déverrouillez l’appareil, vérifiez l’espace disponible et réessayez."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pembersihan data pribadi sertifikat masih tertunda. Buka kunci perangkat, periksa ruang kosong, lalu coba lagi."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La pulizia dei dati privati del certificato è in sospeso. Sblocca il dispositivo, controlla lo spazio libero e riprova."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "証明書の非公開データの消去が完了していません。デバイスのロックを解除し、空き容量を確認して再試行してください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인증서의 비공개 데이터 정리가 완료되지 않았습니다. 기기를 잠금 해제하고 여유 공간을 확인한 후 다시 시도하세요."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Privatūs sertifikato duomenys dar neišvalyti. Atrakinkite įrenginį, patikrinkite laisvą vietą ir bandykite dar kartą."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Czyszczenie prywatnych danych certyfikatu jest w toku. Odblokuj urządzenie, sprawdź wolne miejsce i spróbuj ponownie."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Очистка закрытых данных сертификата не завершена. Разблокируйте устройство, проверьте свободное место и повторите попытку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Özel sertifika verilerinin temizliği tamamlanmadı. Aygıtın kilidini açın, boş alanı kontrol edin ve yeniden deneyin."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Chưa hoàn tất việc dọn dữ liệu riêng của chứng chỉ. Hãy mở khóa thiết bị, kiểm tra dung lượng trống rồi thử lại."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "证书私有数据尚未清理完毕。请解锁设备、检查剩余空间后重试。"
++          }
++        }
++      }
++    },
++    "Retry certificate cleanup": {
++      "extractionState": "manual",
++      "localizations": {
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "إعادة محاولة تنظيف بيانات الشهادة"
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zkusit znovu vyčistit data certifikátu"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zertifikatsdaten erneut bereinigen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Reintentar la limpieza del certificado"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Réessayer de nettoyer les données du certificat"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Coba bersihkan data sertifikat lagi"
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Riprova a pulire i dati del certificato"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "証明書データの消去を再試行"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인증서 데이터 정리 다시 시도"
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dar kartą valyti sertifikato duomenis"
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ponów czyszczenie danych certyfikatu"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Повторить очистку данных сертификата"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sertifika temizliğini yeniden dene"
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Thử dọn dữ liệu chứng chỉ lần nữa"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "重试清理证书数据"
++          }
++        }
++      }
++    },
++    "The certificate could not be updated. Reopen Certificates and retry.": {
++      "extractionState": "manual",
++      "localizations": {
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "تعذر تحديث الشهادة. أعد فتح قسم الشهادات وحاول مجددًا."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Certifikát se nepodařilo aktualizovat. Otevřete znovu Certifikáty a zkuste to znovu."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Das Zertifikat konnte nicht aktualisiert werden. Öffne „Zertifikate“ erneut und versuche es noch einmal."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se pudo actualizar el certificado. Vuelve a abrir Certificados e inténtalo de nuevo."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossible de mettre à jour le certificat. Rouvrez Certificats et réessayez."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sertifikat tidak dapat diperbarui. Buka kembali Sertifikat dan coba lagi."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Non è stato possibile aggiornare il certificato. Riapri Certificati e riprova."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "証明書を更新できませんでした。「証明書」を開き直して再試行してください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인증서를 업데이트하지 못했습니다. 인증서 화면을 다시 열고 재시도하세요."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nepavyko atnaujinti sertifikato. Iš naujo atverkite sertifikatų skiltį ir bandykite dar kartą."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nie udało się zaktualizować certyfikatu. Otwórz ponownie Certyfikaty i spróbuj jeszcze raz."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось обновить сертификат. Снова откройте раздел сертификатов и повторите попытку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sertifika güncellenemedi. Sertifikalar bölümünü yeniden açıp tekrar deneyin."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Không cập nhật được chứng chỉ. Mở lại mục Chứng chỉ rồi thử lại."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法更新证书。请重新打开证书页面后重试。"
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/Feather/Utilities/Handlers/SigningHandler.swift b/Feather/Utilities/Handlers/SigningHandler.swift
+index b60903b83f835ad0f3c389f8d9f3a01a63bf8cb9..96c1520d8d5d04b5692362e32100b853eb5b8544 100644
+--- a/Feather/Utilities/Handlers/SigningHandler.swift
++++ b/Feather/Utilities/Handlers/SigningHandler.swift
+@@ -95,13 +95,15 @@ final class SigningHandler: NSObject {
+     func addToDatabase(validateIdentity: @escaping @MainActor () throws -> Void) async throws {
+         guard let url=_movedAppPath, let id=UUID(uuidString:_uuid),captured else { throw SigningFileHandlerError.appNotFound }
+         try await MainActor.run {
+-            try validateIdentity()
+-            guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
+             let storage = Storage.shared
+-            let row = Signed(context: storage.context)
+-            row.uuid = _uuid; row.source = _app.source; row.date = Date(); row.identifier = bid
+-            row.name = b.name; row.icon = b.iconFileName; row.version = b.version; row.certificate = appCertificate
+-            do { try storage.context.save() } catch { storage.context.delete(row); throw error }
++            try storage.withLiveCertificate(appCertificate) {
++                try validateIdentity()
++                guard let b = Bundle(url: url), let bid = b.bundleIdentifier else { throw SigningFileHandlerError.infoPlistNotFound }
++                let row = Signed(context: storage.context)
++                row.uuid = _uuid; row.source = _app.source; row.date = Date(); row.identifier = bid
++                row.name = b.name; row.icon = b.iconFileName; row.version = b.version; row.certificate = appCertificate
++                do { try storage.context.save() } catch { storage.context.delete(row); throw error }
++            }
+             storage.copySourceMetadata(from: _app.uuid, to: _uuid, kind: .signed)
+         }
+         saved = true; LibraryPayload.published(id)
+diff --git a/Feather/Views/Settings/Certificates/CertificatesView.swift b/Feather/Views/Settings/Certificates/CertificatesView.swift
+index 3ff3e21bc5fa68669abc36ce31075fc6051a1acd..101114c68314ea768554dd5e9477732815132bf8 100644
+--- a/Feather/Views/Settings/Certificates/CertificatesView.swift
++++ b/Feather/Views/Settings/Certificates/CertificatesView.swift
+@@ -12,6 +12,8 @@ import NimbleViews
+ struct CertificatesView: View {
+ 	@AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
+ 	
++	@AppStorage(Storage.cleanupIssueKey) private var _cleanupPending: Bool = false
++
+ 	@State private var _isAddingPresenting = false
+ 	@State private var _isRenamingPresenting = false
+ 	@State private var _isSelectedInfoPresenting: CertificatePair?
+@@ -61,6 +63,13 @@ struct CertificatesView: View {
+ 			}
+ 		}
+ 		.toolbar {
++			if _cleanupPending {
++				ToolbarItem(placement: .navigationBarLeading) {
++					Button { Storage.shared.retireCertificates(nil) } label: {
++						Label(issueText("Retry certificate cleanup"), systemImage: "arrow.clockwise")
++					}
++				}
++			}
+ 			NBToolbarButton(
+ 				systemImage: "plus",
+ 				style: .icon,
+@@ -82,8 +91,7 @@ struct CertificatesView: View {
+ 			TextField(.localized("Nickname"), text: $_newNickname)
+ 			Button(.localized("Cancel"), role: .cancel) { }
+ 			Button(.localized("OK")) {
+-				cert.nickname = _newNickname.isEmpty ? nil : _newNickname
+-				Storage.shared.saveContext()
++				Storage.shared.updateCertificate(cert, .nickname(_newNickname.isEmpty ? nil : _newNickname))
+ 			}
+ 		}
+ 	}
+diff --git a/Feather/Views/Settings/Reset/ResetView.swift b/Feather/Views/Settings/Reset/ResetView.swift
+index c2d6b416cbe3946143aab6e097a3bdad693bd29e..c687431ed4374901221f1f46c3478969f1bdca05 100644
+--- a/Feather/Views/Settings/Reset/ResetView.swift
++++ b/Feather/Views/Settings/Reset/ResetView.swift
+@@ -180,29 +180,24 @@ extension ResetView {
+         catch { return }
+     }
+ 
+-	static func resetCertificates(resetAll: Bool = false) {
+-		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
+-		do {
+-			let certs = Storage.shared.getAllCertificates()
+-			for cert in certs { _ = try Storage.shared.certificatePassword(cert) }
+-			let ids = certs.compactMap(\.uuid)
+-			try PrivateMaterialStore.deleteCertificates()
+-			for id in ids { try CertificateSecret.remove(id) }
+-			Storage.shared.clearContext(request: CertificatePair.fetchRequest())
+-		} catch { Storage.showCredentialAccessError() }
++	static func resetCertificates(afterCommit: (() -> Void)? = nil) {
++		Storage.shared.retireCertificates(.all) { committed in
++			guard committed else { return }
++			UserDefaults.standard.set(0, forKey: "feather.selectedCert")
++			afterCommit?()
++		}
+ 	}
+-	
++
+ 	static func resetUserDefaults() {
+ 		UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+ 	}
+ 	
+ 	static func resetAll() {
+-		clearWorkCache()
+-		clearNetworkCache()
+-		resetSources()
+-		deleteSignedApps()
+-		deleteImportedApps()
+-		resetCertificates(resetAll: true)
+-		resetUserDefaults()
++		resetCertificates {
++			clearWorkCache(); clearNetworkCache(); resetSources(); deleteSignedApps(); deleteImportedApps()
++			let pending = UserDefaults.standard.bool(forKey: Storage.cleanupIssueKey)
++			resetUserDefaults()
++			if pending { UserDefaults.standard.set(true, forKey: Storage.cleanupIssueKey) }
++		}
+ 	}
+ }
+diff --git a/Tests/CertificateRetirement/README.md b/Tests/CertificateRetirement/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e6fb1c0d4285ec56dbf4926b57ba0b08a5d3ef2
+--- /dev/null
++++ b/Tests/CertificateRetirement/README.md
+@@ -0,0 +1,8 @@
++# Certificate retirement
++
++A single or bulk delete commits removal of the selected Core Data rows and a UUID-only cleanup receipt per material identity in **one isolated store save**. Failure before commit removes no files or passwords. Workers reload committed receipts, check all living pairs for a case-insensitive UUID match, then clean exactly the named private folder and Keychain record. The receipt is acknowledged only after both actions and the acknowledgement save succeed. Sharing defers cleanup; a locked keychain, process termination or disk exhaustion leaves a replayable receipt. Database-open failure never grants cleanup authority. Import uses fresh generated UUIDs, refuses pending/duplicate identities and never waits on the UI thread for an active cleanup. Delayed nickname/revocation updates use an isolated fresh persistent object; the final signed-version database relationship is saved only while that same object ID and credential UUID are still enrolled. No privacy-sensitive material enters the receipt. An explicit deletion invalidates that credential for signing; it does not promise that an old signing operation using it can continue.
++
++The previous Feather model is retained byte-for-byte. A new optional-to-populate entity in a versioned model uses inferred lightweight migration. An older binary should **not** be used to open the newer database. No destructive fallback or fresh library is introduced. Both normal and Reset All flow use the same deletion boundary. Reset All is not a cross-subsystem ACID transaction.
++
++* `python3 -B Tests/CertificateRetirement/test_contract.py`: schema/source gates and a separate synthetic SQLite transaction that actually gets SQLITE_FULL; this test is not Core Data.
++* `bash Tests/CertificateRetirement/run.sh`: requires an Apple SDK, swiftc, momc and a temporary local folder. Compiles the real two application model versions and the production retirement coordinator. A synthetic SQLite store created with the previous model is migrated in place. Tests the read-only save failure, repeated/restarted cleanup, invalid batch rollback, cancellation, preserved shared material and nullified app reference, lock/retry and an idempotent second pass. The files are temporary and the Keychain is mocked. It does not exercise a physical device's Keychain protection or storage exhaustion. This suite is added to the real macOS native gate, not counted as passed on Linux.
+diff --git a/Tests/CertificateRetirement/main.swift b/Tests/CertificateRetirement/main.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..ef1391777e12b6f42b1e4e0c79e8e4e233c129c0
+--- /dev/null
++++ b/Tests/CertificateRetirement/main.swift
+@@ -0,0 +1,134 @@
++// Apple-only integration gate. Real Core Data/SQLite and both exact app models,
++// isolated random files and an in-memory dummy password store; no real Keychain.
++import CoreData
++import Foundation
++
++@objc(CertificatePair) final class FixturePair: NSManagedObject {}
++@objc(Signed) final class FixtureSigned: NSManagedObject {}
++@objc(Imported) final class FixtureImported: NSManagedObject {}
++@objc(AltSource) final class FixtureAltSource: NSManagedObject {}
++@objc(AppSourceMetadata) final class FixtureMetadata: NSManagedObject {}
++
++enum Fail: Error { case invariant(String), injected }
++typealias Flow = CertificateRetirement
++func require(_ ok: Bool, _ reason: String) throws { if !ok { throw Fail.invariant(reason) } }
++func expectError(_ body: () throws -> Void) throws {
++    var failed = false; do { try body() } catch { failed = true }
++    try require(failed, "expected error")
++}
++
++let models = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
++let base = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
++let db = base.appendingPathComponent("test.sqlite")
++let fm = FileManager.default
++func open(_ name: String, _ readOnly: Bool = false) throws -> NSPersistentContainer {
++    guard let model = NSManagedObjectModel(contentsOf: models.appendingPathComponent(name + ".mom")) else { throw Fail.invariant("model") }
++    let c = NSPersistentContainer(name: "Feather", managedObjectModel: model)
++    let d = NSPersistentStoreDescription(url: db)
++    d.shouldAddStoreAsynchronously = false
++    d.shouldMigrateStoreAutomatically = true
++    d.shouldInferMappingModelAutomatically = true
++    d.isReadOnly = readOnly
++    c.persistentStoreDescriptions = [d]
++    var failure: Error?
++    c.loadPersistentStores { _, error in failure = error }
++    if let failure { throw failure }
++    return c
++}
++func close(_ c: NSPersistentContainer) throws {
++    c.viewContext.reset()
++    for store in c.persistentStoreCoordinator.persistentStores { try c.persistentStoreCoordinator.remove(store) }
++}
++func addPair(_ id: String, _ c: NSPersistentContainer, legacy: Bool = false) throws -> NSManagedObjectID {
++    let row = NSEntityDescription.insertNewObject(forEntityName: "CertificatePair", into: c.viewContext)
++    row.setValue(id, forKey: "uuid")
++    row.setValue(false, forKey:"revoked"); row.setValue(false, forKey:"ppQCheck")
++    row.setValue(Date(), forKey: "date"); row.setValue(Date(), forKey: "expiration")
++    if legacy { row.setValue("fixture-only", forKey: "password") }
++    try c.viewContext.save(); return row.objectID
++}
++func rows(_ entity: String, _ c: NSPersistentContainer) throws -> [NSManagedObject] {
++    try c.viewContext.fetch(NSFetchRequest(entityName: entity))
++}
++func counts(_ c: NSPersistentContainer, _ pairs: Int, _ pending: Int) throws {
++    c.viewContext.reset()
++    try require(try rows("CertificatePair", c).count == pairs, "incorrect pair count")
++    try require(try rows(Flow.receiptEntity, c).count == pending, "incorrect durable receipt count")
++}
++
++let id = "831D786A-AA37-467A-B8EB-09D901CD59ED", other = UUID().uuidString
++let signedID = UUID().uuidString
++do {
++    let old = try open("Feather"); _ = try addPair(id, old, legacy: true)
++    let signed = NSEntityDescription.insertNewObject(forEntityName:"Signed", into:old.viewContext)
++    signed.setValue(signedID,forKey:"uuid"); signed.setValue(Date(),forKey:"date")
++    for field in ["name","version","identifier"] { signed.setValue("test",forKey:field) }
++    signed.setValue(try rows("CertificatePair",old).first!,forKey:"certificate")
++    try old.viewContext.save(); try close(old)
++}
++var c = try open("FeatherRetirement")
++try counts(c,1,0)
++try require((try rows("CertificatePair",c)[0].value(forKey:"password") as? String) == "fixture-only", "original row not migrated")
++let signed = try rows("Signed", c)[0]
++try require(signed.value(forKey:"certificate") != nil, "old relationship not migrated")
++// Simulate two legacy rows referring to one material folder on case-insensitive storage.
++_ = try addPair(id.lowercased(),c); _ = try addPair(other,c)
++try close(c)
++c = try open("FeatherRetirement", true)
++try expectError { try Flow.commit(.all,in:c) }
++try counts(c,3,0)
++try close(c); c = try open("FeatherRetirement")
++try expectError { try Flow.commit(.all,in:c,cancelled:{ true }) }
++try counts(c,3,0)
++let rowsBefore = try rows("CertificatePair", c)
++let original = rowsBefore.first { ($0.value(forKey:"uuid") as? String) == id }!.objectID
++try Flow.update(.nickname("fixture name"),objectID:original,id:id,in:c)
++try Flow.commit(.one(original),in:c)
++try expectError { try Flow.update(.revoked,objectID:original,id:id,in:c) }
++try counts(c,2,1)
++try require(try rows("Signed",c)[0].value(forKey:"certificate") == nil, "signed version not nullified")
++try expectError { try Flow.checkNewIdentity(id, in:c) }
++try expectError { try Flow.checkLiveRow(original, id:id, in:c) }
++var secrets = Set([id,id.lowercased(),other])
++let files = base.appendingPathComponent("mock-materials")
++try fm.createDirectory(at:files,withIntermediateDirectories:false)
++for value in Set(secrets.map { $0.lowercased() }) {
++    try Data([1,2,3]).write(to:files.appendingPathComponent(value))
++}
++var cleaned = 0
++func removeFiles(_ value:String) throws {
++    let url = files.appendingPathComponent(value.lowercased())
++    if fm.fileExists(atPath:url.path) { try fm.removeItem(at:url) }
++    cleaned += 1
++}
++func removeSecret(_ value:String) throws { secrets.remove(value) }
++try Flow.drain(c,removeFiles:removeFiles,removeSecret:removeSecret)
++try require(cleaned == 0 && secrets.count == 3, "material shared by a live row was removed")
++// Invalid UUID anywhere makes the entire batch rollback without creating new receipts.
++let invalid = try addPair("invalid-id",c)
++try expectError { try Flow.commit(.all,in:c) }; try counts(c,3,1)
++let invalidRow = try c.viewContext.existingObject(with:invalid)
++c.viewContext.delete(invalidRow); try c.viewContext.save()
++try Flow.commit(.all,in:c)
++try counts(c,0,3)
++try close(c); c = try open("FeatherRetirement")  // interrupted after real commit
++try expectError { try Flow.drain(c,removeFiles:removeFiles,removeSecret:{ _ in throw Fail.injected }) }
++try counts(c,0,3)
++try require(secrets.count == 3, "mock keychain should still be locked")
++try close(c); c = try open("FeatherRetirement")
++try Flow.drain(c,removeFiles:{ value in
++    let finished = DispatchSemaphore(value:0)
++    DispatchQueue.global().async {
++        do { try Flow.whileIdle { }; fatalError("import raced with cleanup") }
++        catch Flow.Failure.identityInUse { finished.signal() }
++        catch { fatalError("mutation lock did not isolate cleanup") }
++    }
++    try require(finished.wait(timeout:.now()+3) == .success, "concurrent importer waited on cleanup")
++    try removeFiles(value)
++},removeSecret:removeSecret)
++try Flow.drain(c,removeFiles:removeFiles,removeSecret:removeSecret)
++try counts(c,0,0)
++try require(secrets.isEmpty && (try fm.contentsOfDirectory(atPath:files.path)).isEmpty, "cleanup unfinished")
++try require(try rows("Signed",c).count == 1, "signed app removed by certificate cleanup")
++try close(c)
++print("PASS compiled old/current app models + real SQLite migration, read-only save rollback, cancelled/all-or-none batch, shared reference, signed relationship, crash/reopen, locked dummy cleanup replay and idempotency")
+diff --git a/Tests/CertificateRetirement/run.sh b/Tests/CertificateRetirement/run.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..33b0cb2c675cb3808536a2b809a867e4fb19cf44
+--- /dev/null
++++ b/Tests/CertificateRetirement/run.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++set -eu
++cd "$(dirname "$0")/../.."
++[ "$(uname -s)" = Darwin ] || { echo 'SKIP Apple Core Data / momc unavailable'; exit 77; }
++work=$(mktemp -d)
++trap 'rm -rf "$work"' EXIT
++app="$work/RetirementTests.app/Contents"
++mkdir -p "$app/MacOS" "$app/Resources"
++cat > "$app/Info.plist" <<'EOF'
++<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>org.example.feather.retirement-tests</string><key>CFBundleExecutable</key><string>RetirementTests</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>
++EOF
++xcrun momc --sdkroot "$(xcrun --sdk macosx --show-sdk-path)" Feather/Backend/Storage/Feather.xcdatamodeld "$app/Resources/Feather.momd"
++xcrun --sdk macosx swiftc -swift-version 5 -target "$(uname -m)-apple-macos13.0" Feather/Backend/Storage/CertificateRetirement.swift Tests/CertificateRetirement/main.swift -o "$app/MacOS/RetirementTests"
++"$app/MacOS/RetirementTests" "$app/Resources/Feather.momd" "$work"
+diff --git a/Tests/CertificateRetirement/test_contract.py b/Tests/CertificateRetirement/test_contract.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1435fe8b3648cb90206b61780d64cc570817908
+--- /dev/null
++++ b/Tests/CertificateRetirement/test_contract.py
+@@ -0,0 +1,78 @@
++"""Linux checks for the transaction contract. Not a replacement for Apple's Core Data test."""
++import pathlib, plistlib, sqlite3, tempfile, unittest
++from xml.etree import ElementTree as ET
++
++ROOT=pathlib.Path(__file__).resolve().parents[2]
++MODELS=ROOT/"Feather/Backend/Storage/Feather.xcdatamodeld"
++def contents(name): return ET.parse(MODELS/name/"contents").getroot()
++
++class Contract(unittest.TestCase):
++    def test_version_is_strictly_additive(self):
++        with (MODELS/".xccurrentversion").open('rb') as f:new=plistlib.load(f)['_XCCurrentVersionName']
++        self.assertEqual(new,'FeatherRetirement.xcdatamodel')
++        old=contents('Feather.xcdatamodel')
++        current=contents(new)
++        self.assertEqual([ET.tostring(e).strip() for e in old],
++                         [ET.tostring(e).strip() for e in current if e.attrib['name']!='PendingCertificateCleanup'])
++        added=current.find("entity[@name='PendingCertificateCleanup']")
++        self.assertEqual([(n.attrib['name'],n.attrib.get('attributeType')) for n in added], [('materialID','String')])
++
++    def test_production_paths_do_not_use_wildcard_or_split_commit(self):
++        store=(ROOT/'Feather/Backend/Storage/Storage+Certificate.swift').read_text()
++        reset=(ROOT/'Feather/Views/Settings/Reset/ResetView.swift').read_text()
++        resources=(ROOT/'Feather/Backend/Security/PrivateMaterialStore.swift').read_text()
++        outbox=(ROOT/'Feather/Backend/Storage/CertificateRetirement.swift').read_text()
++        self.assertIn('retireCertificates(.one(cert.objectID))',store)
++        self.assertIn('Storage.shared.retireCertificates(.all)',reset)
++        self.assertNotIn('deleteCertificates()',reset)
++        self.assertNotIn('clearContext(request: CertificatePair',reset)
++        self.assertNotIn('deleteCertificates(_ id:String?',resources)
++        self.assertIn('retireCertificates(nil, quiet: true)',store)
++        txn=outbox.split('static func commit(')[1].split('static func drain(')[0]
++        gc=outbox.split('static func drain(')[1].split('static func schedule(')[0]
++        self.assertIn('context.delete(row)',txn)
++        self.assertIn('context.save()',txn)
++        self.assertNotIn('removeFiles(',txn)
++        self.assertLess(gc.index('context.count(for:'),gc.index('try removeFiles(id)'))
++        self.assertLess(gc.index('try removeSecret(id)'),gc.index('context.delete(receipt)'))
++
++    def test_stale_metadata_and_signed_relationship_cannot_recreate_credentials(self):
++        store=(ROOT/'Feather/Backend/Storage/Storage+Certificate.swift').read_text()
++        view=(ROOT/'Feather/Views/Settings/Certificates/CertificatesView.swift').read_text()
++        signer=(ROOT/'Feather/Utilities/Handlers/SigningHandler.swift').read_text()
++        self.assertIn('self.updateCertificate(cert, .revoked)',store)
++        self.assertNotIn('cert.revoked = true',store)
++        self.assertIn('Storage.shared.updateCertificate(cert, .nickname',view)
++        self.assertNotIn('cert.nickname =',view)
++        publish=signer.split('func addToDatabase(validateIdentity:')[1].split('func clean()')[0]
++        self.assertLess(publish.index('storage.withLiveCertificate('), publish.index('row.certificate = appCertificate'))
++        self.assertIn('try storage.context.save()',publish)
++
++    def test_real_sqlite_full_rolls_back_database_and_intent(self):
++        # Same two statements and commit boundary. Force actual SQLITE_FULL only
++        # after the row was marked for deletion, not a boolean-failure mock.
++        with tempfile.TemporaryDirectory() as tmp:
++            path=pathlib.Path(tmp)/'library.sqlite'
++            db=sqlite3.connect(path)
++            db.executescript("""
++                PRAGMA page_size=1024;
++                CREATE TABLE pairs(id TEXT NOT NULL);
++                CREATE TABLE intents(id TEXT NOT NULL);
++                CREATE TABLE fill(bytes BLOB);
++                CREATE TRIGGER force_full AFTER INSERT ON intents BEGIN
++                  INSERT INTO fill VALUES(zeroblob(1048576));
++                END;
++                INSERT INTO pairs VALUES ('synthetic');
++            """)
++            db.execute('PRAGMA max_page_count='+str(db.execute('PRAGMA page_count').fetchone()[0]))
++            with self.assertRaises(sqlite3.OperationalError) as err:
++                with db:
++                    db.execute('DELETE FROM pairs')
++                    db.execute("INSERT INTO intents VALUES ('synthetic')")
++            self.assertEqual(err.exception.sqlite_errorcode,sqlite3.SQLITE_FULL)
++            db.close();db=sqlite3.connect(path)
++            self.assertEqual(db.execute('SELECT * FROM pairs').fetchall(),[('synthetic',)])
++            self.assertEqual(db.execute('SELECT * FROM intents').fetchall(),[])
++            db.close()
++
++if __name__=="__main__": unittest.main()

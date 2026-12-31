@@ -1,0 +1,1860 @@
+diff --git a/Feather/Backend/Observable/DownloadManager.swift b/Feather/Backend/Observable/DownloadManager.swift
+index 668543177b27aec67549cba23f1d2ae47738b366..cb551b619c16e55db23beec365b7279964663cf0 100644
+--- a/Feather/Backend/Observable/DownloadManager.swift
++++ b/Feather/Backend/Observable/DownloadManager.swift
+@@ -64,13 +64,13 @@ final class DownloadManager: NSObject, ObservableObject {
+         return DownloadValidator(digest:digest(url.absoluteString+"\u{0}"+tag),length:n)
+     }
+     private static func sourceHint(_ p:SourceAppProvenance?) -> InboxSource? {
+-        guard let p, let repo=Storage.shared.getSources().first(where:{$0.sourceURL==p.sourceRepositoryURL}),
++        guard LibraryAccess.shared.ready, let p, let repo=Storage.shared.getSources().first(where:{$0.sourceURL==p.sourceRepositoryURL}),
+               !repo.objectID.isTemporaryID else { return nil }
+         let hint=InboxSource(repositoryKey:digest(repo.objectID.uriRepresentation().absoluteString),bundleID:p.sourceAppIdentifier,version:p.sourceAppVersion)
+         return hint.valid ? hint : nil
+     }
+     private static func provenance(_ hint: InboxSource?) -> SourceAppProvenance? {
+-        guard let hint, hint.valid, let repo=Storage.shared.getSources().first(where:{
++        guard LibraryAccess.shared.ready, let hint, hint.valid, let repo=Storage.shared.getSources().first(where:{
+             digest($0.objectID.uriRepresentation().absoluteString)==hint.repositoryKey
+         }), let url=repo.sourceURL else { return nil }
+         return SourceAppProvenance(sourceRepositoryURL:url,sourceRepositoryIdentifier:repo.identifier,sourceRepositoryName:repo.name,
+@@ -181,8 +181,10 @@ final class DownloadManager: NSObject, ObservableObject {
+     }
+     private func discard(_ id:UUID) { Task.detached(priority:.utility) { try? DownloadInbox.shared.discard(id) } }
+ 
++    func libraryBecameAvailable() { recoverForeground() }
++
+     private func recoverForeground() {
+-        guard UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable, !scanInProgress else { return }
++        guard LibraryAccess.shared.ready, UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable, !scanInProgress else { return }
+         guard JobCenter.shared.reconcileJournalAfterUnlock() else { return }
+         scanInProgress=true
+         Task {
+@@ -224,7 +226,7 @@ final class DownloadManager: NSObject, ObservableObject {
+     /// A person explicitly requested this **one** interrupted import. Do not authorize another
+     /// item on an incidental scene activation or network callback.
+     func resumeReceivedImport(_ id: UUID) {
+-        guard JobCenter.shared.jobs.first(where: { $0.id == id })?.requiresInboxConsent == true else { return }
++        guard LibraryAccess.shared.ready, JobCenter.shared.jobs.first(where: { $0.id == id })?.requiresInboxConsent == true else { return }
+         Task {
+             guard UIApplication.shared.applicationState == .active, UIApplication.shared.isProtectedDataAvailable,
+                   let scan = try? await Task.detached(priority:.utility, operation: { try DownloadInbox.shared.scan() }).value else { return }
+@@ -238,7 +240,7 @@ final class DownloadManager: NSObject, ObservableObject {
+     /// our local compute. A denial, a locked store or lack of BGProcessing support does not
+     /// grant permission to process in the network wake or to discard the received copy.
+     private func received(_ receipt: InboxReceipt) {
+-        if UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable {
++        if LibraryAccess.shared.ready && UIApplication.shared.applicationState == .active && UIApplication.shared.isProtectedDataAvailable {
+             begin(receipt, trigger:.foreground)
+             return
+         }
+@@ -256,7 +258,7 @@ final class DownloadManager: NSObject, ObservableObject {
+     @discardableResult
+     func begin(_ receipt:InboxReceipt, trigger:InboxTrigger, completion: ((Bool) -> Void)? = nil) -> Bool {
+         let key=receipt.identity, id=key.jobID, jobs=JobCenter.shared
+-        guard !processing.contains(id), UIApplication.shared.isProtectedDataAvailable,
++        guard LibraryAccess.shared.ready, !processing.contains(id), UIApplication.shared.isProtectedDataAvailable,
+               trigger == .scheduled || UIApplication.shared.applicationState == .active else { return false }
+         jobs.bootstrap()
+         // Never discard by old UUID alone when a stale delegate/scan races a newer generation.
+diff --git a/Feather/Backend/Storage/Startup/LibraryAccess.swift b/Feather/Backend/Storage/Startup/LibraryAccess.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..21ec42dcfe0f8c0b2d91feae54aec7c6bee87b7d
+--- /dev/null
++++ b/Feather/Backend/Storage/Startup/LibraryAccess.swift
+@@ -0,0 +1,34 @@
++import Foundation
++import Combine
++import UIKit
++
++/// The gate owns no Core Data rows. All callers use the same container on every attempt.
++@MainActor final class LibraryAccess: ObservableObject {
++	static let shared = LibraryAccess()
++	static let becameReady = Notification.Name("Feather.library.becameReady")
++	@Published private(set) var gate = LibraryOpenGate()
++	private let loader: SameLibraryStore
++	private init() {
++		let fm = FileManager.default
++		let docs = fm.urls(for:.documentDirectory,in:.userDomainMask)[0]
++		let support = fm.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
++		loader = SameLibraryStore(container:Storage.shared.container, legacyRoots:[
++			docs.appendingPathComponent("Unsigned"), docs.appendingPathComponent("Signed"),
++			docs.appendingPathComponent("Certificates"), support.appendingPathComponent("FeatherBundleSnapshots-v1"),
++			support.appendingPathComponent("FeatherLibraryViews-v1"),support.appendingPathComponent("FeatherPrivate/Certificates")
++		])
++	}
++	var ready: Bool { gate.ready }
++
++	func request(_ trigger: LibraryOpenGate.Trigger) {
++		let app = UIApplication.shared
++		guard let attempt = gate.request(trigger,protected:app.isProtectedDataAvailable) else { return }
++		loader.open { [weak self] result in
++			Task { @MainActor in
++				guard let self, self.gate.phase == .opening(attempt) else { return }
++				self.gate.finish(attempt,result:result,protected:UIApplication.shared.isProtectedDataAvailable)
++				if self.ready { NotificationCenter.default.post(name:Self.becameReady,object:self) }
++			}
++		}
++	}
++}
+diff --git a/Feather/Backend/Storage/Startup/LibraryOpenGate.swift b/Feather/Backend/Storage/Startup/LibraryOpenGate.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e37e095ea47985e35693316bed3d3d5b586e2ba4
+--- /dev/null
++++ b/Feather/Backend/Storage/Startup/LibraryOpenGate.swift
+@@ -0,0 +1,52 @@
++// One in-flight open. An inaccessible store is not evidence of an empty library.
++import Foundation
++
++struct LibraryOpenProblem: Error, Equatable, Sendable {
++	enum Kind: String, Sendable { case locked, full, missing, identity, invalid, unavailable }
++	let kind: Kind
++	let code: Int?
++	init(_ kind: Kind, code: Int? = nil) { self.kind = kind; self.code = code }
++
++	static func classify(_ error: Error) -> Self {
++		if let known = error as? Self { return known }
++		var next: NSError? = error as NSError
++		let original = next?.code
++		// Only stable numeric codes are exposed, never a provider path, userInfo or SQL.
++		for _ in 0..<6 {
++			guard let issue = next else { break }
++			if (issue.domain == NSCocoaErrorDomain && issue.code == CocoaError.fileWriteOutOfSpace.rawValue)
++				|| (issue.domain == NSPOSIXErrorDomain && issue.code == Int(ENOSPC))
++				|| (issue.domain == "NSSQLiteErrorDomain" && issue.code & 0xff == 13) {
++				return Self(.full, code: issue.code)
++			}
++			next = issue.userInfo[NSUnderlyingErrorKey] as? NSError
++		}
++		return Self(.unavailable, code: original)
++	}
++}
++
++struct LibraryOpenGate {
++	enum Phase: Equatable { case closed, opening(UUID), unavailable(LibraryOpenProblem), ready }
++	enum Trigger { case launch, unlock, userRetry }
++	private(set) var phase: Phase = .closed
++	var ready: Bool { phase == .ready }
++
++	mutating func request(_ trigger: Trigger, protected: Bool) -> UUID? {
++		switch (phase, trigger) {
++		case (.closed, .launch), (.unavailable, .userRetry): break
++		case let (.unavailable(problem), .unlock) where problem.kind == .locked: break
++		default: return nil
++		}
++		guard protected else { phase = .unavailable(.init(.locked)); return nil }
++		let token = UUID(); phase = .opening(token); return token
++	}
++
++	mutating func finish(_ token: UUID, result: Result<Void, LibraryOpenProblem>, protected: Bool) {
++		guard phase == .opening(token) else { return }
++		switch result {
++		case .success: phase = protected ? .ready : .unavailable(.init(.locked))
++		case let .failure(problem):
++			phase = .unavailable(!protected && problem.kind == .unavailable ? .init(.locked) : problem)
++		}
++	}
++}
+diff --git a/Feather/Backend/Storage/Startup/LibraryStorePresence.swift b/Feather/Backend/Storage/Startup/LibraryStorePresence.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1a869ba805c2a756b0ba63889010698685610a2
+--- /dev/null
++++ b/Feather/Backend/Storage/Startup/LibraryStorePresence.swift
+@@ -0,0 +1,156 @@
++// Tiny private marker records only that the expected SQLite location has existed.
++// It contains no rows, file paths or credentials. Never rewrite or remove database files.
++import Foundation
++#if canImport(Darwin)
++import Darwin
++#else
++import Glibc
++#endif
++
++struct LibraryStorePresence: Sendable {
++	let sqlite: URL
++	let legacyRoots: [URL]
++	private var marker: URL { sqlite.deletingLastPathComponent().appendingPathComponent(".FeatherLibraryPresent-v1") }
++
++	private func node(_ url: URL) throws -> stat? {
++		var info = stat()
++		if lstat(url.path, &info) == 0 { return info }
++		if errno == ENOENT { return nil }
++		throw LibraryOpenProblem(.unavailable, code:Int(errno))
++	}
++
++	private func previouslyMarked() throws -> Bool {
++		guard let mark = try node(marker) else { return false }
++		// Even a malformed marker is NOT permission to create a new library.
++		guard mark.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), mark.st_nlink == 1 else {
++			throw LibraryOpenProblem(.invalid)
++		}
++		return true
++	}
++
++	/// Pin the Core Data store UUID separately from the row data. Existing
++	/// installations acquire the pin on their first verified open. An empty
++	/// marker is a durable legacy-presence anchor, never permission to replace.
++	func pinnedIdentity() throws -> UUID? {
++		guard try previouslyMarked() else { return nil }
++		let flags = O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK
++		#if canImport(Darwin)
++		let fd = Darwin.open(marker.path, flags)
++		#else
++		let fd = Glibc.open(marker.path, flags)
++		#endif
++		guard fd >= 0 else { throw LibraryOpenProblem(.unavailable,code:Int(errno)) }
++		defer { _ = close(fd) }
++		var file = stat()
++		guard fstat(fd,&file) == 0, file.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), file.st_nlink == 1,
++			file.st_size == 0 || file.st_size == 36 else { throw LibraryOpenProblem(.invalid) }
++		if file.st_size == 0 { return nil }
++		var bytes = [UInt8](repeating:0,count:36)
++		let count = bytes.withUnsafeMutableBytes { read(fd,$0.baseAddress,36) }
++		guard count == 36, let id = UUID(uuidString:String(decoding:bytes,as:UTF8.self)) else { throw LibraryOpenProblem(.invalid) }
++		return id
++	}
++
++	func confirm(identity: UUID) throws {
++		if let prior = try pinnedIdentity() {
++			guard prior == identity else { throw LibraryOpenProblem(.identity) }; return
++		}
++		try remember()
++		// Atomic replacement here affects *only our own marker*, never sqlite/WAL/SHM.
++		try Data(identity.uuidString.utf8).write(to:marker,options:.atomic)
++		let fd = try openMarkerForSync()
++		defer { _ = close(fd) }
++		guard fsync(fd) == 0, try pinnedIdentity() == identity else { throw LibraryOpenProblem(.unavailable,code:Int(errno)) }
++		try syncParent()
++	}
++	private func openMarkerForSync() throws -> Int32 {
++		#if canImport(Darwin)
++		let fd = Darwin.open(marker.path, O_RDWR|O_CLOEXEC|O_NOFOLLOW)
++		#else
++		let fd = Glibc.open(marker.path, O_RDWR|O_CLOEXEC|O_NOFOLLOW)
++		#endif
++		guard fd >= 0 else { throw LibraryOpenProblem(.unavailable,code:Int(errno)) }; return fd
++	}
++	private func syncParent() throws {
++		#if canImport(Darwin)
++		let fd = Darwin.open(marker.deletingLastPathComponent().path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC)
++		#else
++		let fd = Glibc.open(marker.deletingLastPathComponent().path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC)
++		#endif
++		guard fd >= 0 else { throw LibraryOpenProblem(.unavailable,code:Int(errno)) }
++		defer { _ = close(fd) }
++		guard fsync(fd) == 0 else { throw LibraryOpenProblem(.unavailable,code:Int(errno)) }
++	}
++
++	/// Recheck the pathname after mounting too: an open descriptor by itself
++	/// is not a valid user library if its named database was removed.
++	func requireExistingFile() throws {
++		guard let file = try node(sqlite) else { throw LibraryOpenProblem(.missing) }
++		guard file.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), file.st_nlink == 1, file.st_size > 0 else {
++			throw LibraryOpenProblem(.invalid)
++		}
++	}
++
++	/// Called off the UI queue, before Core Data is allowed to create or open anything.
++	/// Only inspect directory entries (not their contents) if the SQLite file is absent.
++	func preflight() throws {
++		let marked = try previouslyMarked()
++		if let file = try node(sqlite) {
++			guard file.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), file.st_nlink == 1, file.st_size > 0 else {
++				throw LibraryOpenProblem(.invalid)
++			}
++			// Legacy installations gain the presence guard *before* a potentially failing open.
++			if !marked { try remember() }
++			return
++		}
++		if marked { throw LibraryOpenProblem(.missing) }
++		for suffix in ["-wal","-shm","-journal"] {
++			if try node(URL(fileURLWithPath:sqlite.path+suffix)) != nil { throw LibraryOpenProblem(.missing) }
++		}
++		for url in legacyRoots {
++			guard let info = try node(url) else { continue }
++			guard info.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else { throw LibraryOpenProblem(.missing) }
++			let flags = O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC
++			#if canImport(Darwin)
++			let fd = Darwin.open(url.path, flags)
++			#else
++			let fd = Glibc.open(url.path, flags)
++			#endif
++			guard fd >= 0 else { throw LibraryOpenProblem(.unavailable, code:Int(errno)) }
++			guard let dir = fdopendir(fd) else { let e = errno; _ = close(fd); throw LibraryOpenProblem(.unavailable, code:Int(e)) }
++			defer { closedir(dir) }
++			while true {
++				errno = 0
++				guard let entry = readdir(dir) else {
++					if errno != 0 { throw LibraryOpenProblem(.unavailable, code:Int(errno)) }
++					break
++				}
++				let isDot = withUnsafePointer(to: &entry.pointee.d_name) { ptr in
++					ptr.withMemoryRebound(to:CChar.self, capacity:1) { strcmp($0,".") == 0 || strcmp($0,"..") == 0 }
++				}
++				if !isDot { throw LibraryOpenProblem(.missing) }
++			}
++		}
++		// No marker, sidecars or existing library payload. Only a genuine first
++		// install may ask Core Data to create at its unchanged default location.
++	}
++
++	func remember() throws {
++		if try previouslyMarked() { return }
++		let flags = O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC
++		#if canImport(Darwin)
++		let fd = Darwin.open(marker.path, flags, 0o600)
++		#else
++		let fd = Glibc.open(marker.path, flags, 0o600)
++		#endif
++		if fd < 0 {
++			let code = errno
++			if code == EEXIST, try previouslyMarked() { return }
++			throw LibraryOpenProblem(code == ENOSPC ? .full : .unavailable, code:Int(code))
++		}
++		// Presence itself is the marker. No source data is copied or modified.
++		defer { _ = close(fd) }
++		guard fsync(fd) == 0 else { throw LibraryOpenProblem(.unavailable, code:Int(errno)) }
++		try syncParent()
++	}
++}
+diff --git a/Feather/Backend/Storage/Startup/SameLibraryStore.swift b/Feather/Backend/Storage/Startup/SameLibraryStore.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..538b2467c6e3023b02d27baf30ce9c55244a97d0
+--- /dev/null
++++ b/Feather/Backend/Storage/Startup/SameLibraryStore.swift
+@@ -0,0 +1,56 @@
++import Foundation
++import CoreData
++
++/// The only startup loader. The container, original SQLite URL and model survive retries.
++/// Owns one serial utility queue; all state transitions visible to UI are delivered by LibraryAccess.
++final class SameLibraryStore: @unchecked Sendable {
++	let container: NSPersistentContainer
++	private let expected: URL?
++	private let legacy: [URL]
++	private let worker = DispatchQueue(label:"Feather.library.open", qos:.userInitiated)
++	init(container: NSPersistentContainer, legacyRoots: [URL]) {
++		self.container = container; self.legacy = legacyRoots
++		self.expected = container.persistentStoreDescriptions.first?.url?.standardizedFileURL
++	}
++
++	func open(completion: @escaping @Sendable (Result<Void,LibraryOpenProblem>) -> Void) {
++		worker.async { [self] in
++			guard let expected, expected.isFileURL, container.persistentStoreDescriptions.count == 1,
++				let description = container.persistentStoreDescriptions.first,
++				description.url?.standardizedFileURL == expected, description.type == NSSQLiteStoreType,
++				!description.isReadOnly else { completion(.failure(.init(.invalid))); return }
++
++			let presence = LibraryStorePresence(sqlite:expected, legacyRoots:legacy)
++			do {
++				try presence.preflight()
++				if let pinned = try presence.pinnedIdentity() {
++					let metadata = try NSPersistentStoreCoordinator.metadataForPersistentStore(
++						ofType:NSSQLiteStoreType, at:expected, options:[NSReadOnlyPersistentStoreOption: true])
++					guard let raw = metadata[NSStoreUUIDKey] as? String, UUID(uuidString:raw) == pinned else {
++						throw LibraryOpenProblem(.identity)
++					}
++				}
++			} catch { completion(.failure(.classify(error))); return }
++			let coordinator = container.persistentStoreCoordinator
++			func verify() -> Result<Void,LibraryOpenProblem> {
++				guard coordinator.persistentStores.count == 1, let store = coordinator.persistentStores.first,
++					store.type == NSSQLiteStoreType, store.url?.standardizedFileURL == expected, !store.isReadOnly else {
++					return .failure(.init(.invalid))
++				}
++				guard let raw = coordinator.metadata(for: store)[NSStoreUUIDKey] as? String,
++					let identity = UUID(uuidString:raw) else { return .failure(.init(.invalid)) }
++				do { try presence.requireExistingFile(); try presence.confirm(identity:identity); return .success(()) }
++				catch { return .failure(.classify(error)) }
++			}
++			if !coordinator.persistentStores.isEmpty { completion(verify()); return }
++			// Synchronous on our worker, never block the main thread. The default
++			// model's migration settings are preserved. No second container or fallback.
++			description.shouldAddStoreAsynchronously = false
++			container.loadPersistentStores { loaded, error in
++				if let error { completion(.failure(.classify(error))); return }
++				guard loaded.url?.standardizedFileURL == expected else { completion(.failure(.init(.invalid))); return }
++				completion(verify())
++			}
++		}
++	}
++}
+diff --git a/Feather/Backend/Storage/Storage.swift b/Feather/Backend/Storage/Storage.swift
+index 5434bda7f8ce1dff3351aac1956aec8a3e5de306..23fa12855592738968174fa1a77cd7a11f7f36a8 100644
+--- a/Feather/Backend/Storage/Storage.swift
++++ b/Feather/Backend/Storage/Storage.swift
+@@ -15,18 +15,14 @@ final class Storage: ObservableObject {
+ 	
+ 	private let _name: String = "Feather"
+ 
+-	init(inMemory: Bool = false) {
++	private init() {
+ 		container = NSPersistentContainer(name: _name)
+ 
+-		if inMemory {
+-			container.persistentStoreDescriptions.first?.url =
+-				URL(fileURLWithPath: "/dev/null")
+-		}
+-		
++
+ 		container.persistentStoreDescriptions.first?.shouldMigrateStoreAutomatically = true
+ 		container.persistentStoreDescriptions.first?.shouldInferMappingModelAutomatically = true
+ 
+-		_loadPersistentStore()
++		// LibraryAccess opens this same container before any library consumers are admitted.
+ 		container.viewContext.automaticallyMergesChangesFromParent = true
+ 		container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+ 	}
+@@ -53,15 +49,4 @@ final class Storage: ObservableObject {
+ 		return "\((try? context.count(for: request)) ?? 0)"
+ 	}
+ 
+-	private func _loadPersistentStore() {
+-		// A locked device, a full disk, or a migration failure does not imply
+-		// corruption. Never erase a library (or replace it with an empty one)
+-		// as a side effect of trying to open its index.
+-		container.loadPersistentStores { _, error in
+-			if let error {
+-				let reason = error as NSError
+-				fatalError("Unable to open Feather library (\(reason.domain): \(reason.code)). No reset was performed. Unlock the device, check free space and reopen Feather.")
+-			}
+-		}
+-	}
+ }
+diff --git a/Feather/FeatherApp.swift b/Feather/FeatherApp.swift
+index 8fc983988b9dc0378fee1cef69abd85f82f8bddf..ea4c6b0275d6f1d68a85bf29318dd695291a86cb 100644
+--- a/Feather/FeatherApp.swift
++++ b/Feather/FeatherApp.swift
+@@ -11,20 +11,25 @@ import IDeviceSwift
+ import OSLog
+ 
+ @main
+-struct FeatherApp: App {
++@MainActor struct FeatherApp: App {
+ 	@State private var incomingFolder: ExternalFolderOpen?
++	@State private var launchFile: LaunchFileLease?
++	@State private var folderLease: LaunchFileLease?
++	@State private var reselectNotice = false
+ 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+ 	
+ 	let heartbeat = HeartbeatManager.shared
+ 	
+-	let storage = Storage.shared
++	@ObservedObject private var library = LibraryAccess.shared
++	private let storage = Storage.shared
+ 	
+ 	var body: some Scene {
+ 		WindowGroup {
+-			VariedTabbarView()
++			Group {
++			if library.ready {
++				VariedTabbarView()
+ 				.environment(\.managedObjectContext, storage.context)
+-				.onOpenURL(perform: _handleURL)
+-				.sheet(item: $incomingFolder) { incoming in
++				.sheet(item: $incomingFolder, onDismiss: { folderLease = nil }) { incoming in
+ 					ExternalAppFolderView(initialURL: incoming.url)
+ 						.environment(\.managedObjectContext, storage.context)
+ 						.showingJobProgress()
+@@ -46,10 +51,48 @@ struct FeatherApp: App {
+ 
+ 					UIApplication.topViewController()?.view.window?.tintColor = UIColor(Color(hex: UserDefaults.standard.string(forKey: "Feather.userTintColor") ?? "#848ef9"))
+ 				}
++			} else {
++				LibraryUnavailableView(access: library, deferredOpen: reselectNotice)
++			}
++			}
++			.onOpenURL(perform: _receiveOpenURL)
++			.onChange(of: library.gate.phase) { phase in
++				if phase == .ready, let file = launchFile {
++					launchFile = nil
++					_handleURL(file.url, lease:file)
++				} else if case .unavailable = phase, launchFile != nil {
++					launchFile = nil; reselectNotice = true
++				}
++			}
++			.alert(NSLocalizedString("Library unavailable",tableName:"StoreStartup",comment:""),
++				isPresented: Binding(get:{ library.ready && reselectNotice },set:{ if !$0 { reselectNotice = false } })) {
++				Button(.localized("OK")) { reselectNotice = false }
++			} message: {
++				Text(verbatim:NSLocalizedString("After the library opens, select the original file or link again.",tableName:"StoreStartup",comment:""))
++			}
+ 		}
+ 	}
+-	
+-	private func _handleURL(_ url: URL) {
++
++	private func _receiveOpenURL(_ url: URL) {
++		if library.ready { _handleURL(url); return }
++		// Preserve a single explicit, normal cold-launch Files open in memory.
++		// Do not queue credentials, URL actions or work offered after a real failure.
++		// No file is copied and no action is taken while the store is unavailable.
++		switch library.gate.phase {
++		case .closed, .opening:
++			let ext = url.pathExtension.lowercased()
++			if launchFile == nil, url.isFileURL, (url.host?.isEmpty != false || url.host == "localhost"),
++				url.user == nil, url.password == nil, ["app","ipa","tipa","zip"].contains(ext),
++				url.query == nil, url.fragment == nil {
++				launchFile = LaunchFileLease(url); return
++			}
++		default: break
++		}
++		reselectNotice = true
++	}
++
++	private func _handleURL(_ url: URL, lease: LaunchFileLease? = nil) {
++		guard library.ready else { return }
+ 		if url.scheme == "feather" {
+ 			if url.host == "import-certificate" {
+ 				UIAlertController.showAlertWithOk(title: .localized("Certificates"),
+@@ -89,16 +132,25 @@ struct FeatherApp: App {
+ 			}
+         } else if let request = ExternalFolderOpen(url) {
+             // Don't replace an already-open review or start an import/sign/install.
+-            if incomingFolder == nil { incomingFolder = request }
++            if incomingFolder == nil { folderLease = lease; incomingFolder = request }
+         } else if url.isFileURL {
+             ExternalDocumentRouter.route([url], accepted: { selected in
+-                FR.handlePackageFile(selected) { _ in }
++                FR.handlePackageFile(selected) { _ in withExtendedLifetime(lease) {} }
+             })
+         }
+ 	}
+ }
+ 
++/// Holds only an outstanding Files handoff; never encoded or put in the log.
++private final class LaunchFileLease: @unchecked Sendable {
++	let url: URL
++	private let scoped: Bool
++	init(_ url: URL) { self.url = url; self.scoped = url.startAccessingSecurityScopedResource() }
++	deinit { if scoped { url.stopAccessingSecurityScopedResource() } }
++}
++
+ class AppDelegate: NSObject, UIApplicationDelegate {
++	private var libraryObserver: NSObjectProtocol?
+ 	func application(
+ 		_ application: UIApplication,
+ 		didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+@@ -108,11 +160,20 @@ class AppDelegate: NSObject, UIApplicationDelegate {
+ 		#endif
+ 		HeartbeatManager.setPairingFileResolver { PrivateMaterialStore.pairingPath() }
+ 		DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
+-		Storage.shared.migrateCertificatePasswords()
++		// The daemon/inbox can still deliver protected transfers without the library.
++		// Delay destructive or database-dependent reconciliation until this exact store opens.
++		libraryObserver = NotificationCenter.default.addObserver(forName:LibraryAccess.becameReady, object:nil, queue:.main) { _ in
++			MainActor.assumeIsolated {
++				guard LibraryAccess.shared.ready else { return }
++				Storage.shared.migrateCertificatePasswords()
++				LibraryPayload.recover(Storage.shared)
++				DownloadManager.shared.libraryBecameAvailable()
++			}
++		}
+ 		_createPipeline()
+ 		_createDocumentsDirectories()
+ 		JobCenter.shared.bootstrap()
+-		LibraryPayload.recover(Storage.shared)
++		LibraryAccess.shared.request(.launch)
+ 		_ = DownloadManager.shared // Reattach OS transfers and recover received archives independent of the selected tab.
+ 		JobPaceStore.shared.start()
+ 		#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
+@@ -160,6 +221,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
+ 	
+ 	func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
+ 		DispatchQueue.global(qos: .utility).async { try? PrivateMaterialStore.prepare() }
+-		Storage.shared.migrateCertificatePasswords()
++		if LibraryAccess.shared.ready { Storage.shared.migrateCertificatePasswords() }
++		else { LibraryAccess.shared.request(.unlock) }
+ 	}
+ }
+diff --git a/Feather/Resources/StoreStartup.xcstrings b/Feather/Resources/StoreStartup.xcstrings
+new file mode 100644
+index 0000000000000000000000000000000000000000..7fbf0890e4d4e91946114ca0a5e4c55ffca1e304
+--- /dev/null
++++ b/Feather/Resources/StoreStartup.xcstrings
+@@ -0,0 +1,946 @@
++{
++  "sourceLanguage": "en",
++  "strings": {
++    "Opening library…": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "正在打开资料库…"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "جارٍ فتح المكتبة…"
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Otevírání knihovny…"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mediathek wird geöffnet…"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Abriendo la biblioteca…"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ouverture de la bibliothèque…"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Membuka pustaka…"
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Apertura della libreria…"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ライブラリを開いています…"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "라이브러리를 여는 중…"
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Atveriama biblioteka…"
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Otwieranie biblioteki…"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Открытие библиотеки…"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşiv açılıyor…"
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Đang mở thư viện…"
++          }
++        }
++      }
++    },
++    "Library unavailable": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "资料库不可用"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "المكتبة غير متاحة"
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Knihovna není dostupná"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mediathek nicht verfügbar"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Biblioteca no disponible"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bibliothèque indisponible"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pustaka tidak tersedia"
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Libreria non disponibile"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ライブラリを利用できません"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "라이브러리를 사용할 수 없음"
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Biblioteka nepasiekiama"
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Biblioteka niedostępna"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Библиотека недоступна"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşiv kullanılamıyor"
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Thư viện không khả dụng"
++          }
++        }
++      }
++    },
++    "Unlock your device to open the library.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请解锁设备以打开资料库。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "افتح قفل جهازك لفتح المكتبة."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pro otevření knihovny odemkněte zařízení."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Entsperre dein Gerät, um die Mediathek zu öffnen."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Desbloquea el dispositivo para abrir la biblioteca."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Déverrouillez votre appareil pour ouvrir la bibliothèque."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Buka kunci perangkat untuk membuka pustaka."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sblocca il dispositivo per aprire la libreria."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "デバイスのロックを解除してライブラリを開いてください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "라이브러리를 열려면 기기의 잠금을 해제하세요."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Norėdami atverti biblioteką, atrakinkite įrenginį."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Odblokuj urządzenie, aby otworzyć bibliotekę."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Разблокируйте устройство, чтобы открыть библиотеку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşivi açmak için aygıtınızın kilidini açın."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hãy mở khóa thiết bị để mở thư viện."
++          }
++        }
++      }
++    },
++    "Free up storage, then retry opening the same library.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请释放存储空间，然后重试打开原资料库。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "حرّر بعض المساحة ثم حاول فتح المكتبة نفسها مجددًا."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Uvolněte místo a zkuste znovu otevřít tutéž knihovnu."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gib Speicherplatz frei und versuche dann erneut, dieselbe Mediathek zu öffnen."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Libera espacio y vuelve a intentar abrir la misma biblioteca."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Libérez de l’espace, puis réessayez d’ouvrir la même bibliothèque."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kosongkan ruang penyimpanan, lalu coba buka kembali pustaka yang sama."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Libera spazio, quindi riprova ad aprire la stessa libreria."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "空き容量を増やしてから、同じライブラリをもう一度開いてください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "저장 공간을 확보한 다음 같은 라이브러리를 다시 열어 보세요."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Atlaisvinkite vietos ir dar kartą pabandykite atverti tą pačią biblioteką."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zwolnij miejsce i spróbuj ponownie otworzyć tę samą bibliotekę."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Освободите место и попробуйте снова открыть ту же библиотеку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Depolama alanı açıp aynı arşivi açmayı tekrar deneyin."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Giải phóng dung lượng rồi thử mở lại chính thư viện đó."
++          }
++        }
++      }
++    },
++    "The original database is missing. Feather will not create an empty replacement.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "找不到原数据库。Feather 不会新建空库来替代它。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "قاعدة البيانات الأصلية مفقودة. لن ينشئ Feather قاعدة فارغة بديلة."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Původní databáze chybí. Feather místo ní nevytvoří prázdnou databázi."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die ursprüngliche Datenbank fehlt. Feather erstellt keinen leeren Ersatz."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Falta la base de datos original. Feather no creará una vacía para sustituirla."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La base de données d’origine est introuvable. Feather ne la remplacera pas par une base vide."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Basis data asli tidak ditemukan. Feather tidak akan membuat pengganti yang kosong."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Il database originale non è presente. Feather non lo sostituirà con uno vuoto."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "元のデータベースが見つかりません。Feather が代わりに空のデータベースを作成することはありません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "원래 데이터베이스를 찾을 수 없습니다. Feather는 빈 데이터베이스로 대체하지 않습니다."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nerasta pradinė duomenų bazė. „Feather“ vietoj jos nesukurs tuščios."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nie znaleziono pierwotnej bazy danych. Feather nie zastąpi jej pustą bazą."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Исходная база данных не найдена. Feather не создаст вместо неё пустую базу."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Özgün veri tabanı bulunamadı. Feather bunun yerine boş bir veri tabanı oluşturmayacak."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Không tìm thấy cơ sở dữ liệu ban đầu. Feather sẽ không tạo cơ sở dữ liệu trống để thay thế."
++          }
++        }
++      }
++    },
++    "The original library could not be opened. Feather has not reset it.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法打开原资料库。Feather 没有重置它。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "تعذّر فتح المكتبة الأصلية. لم يُعِد Feather ضبطها."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Původní knihovnu nelze otevřít. Feather ji neresetoval."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die ursprüngliche Mediathek konnte nicht geöffnet werden. Feather hat sie nicht zurückgesetzt."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se pudo abrir la biblioteca original. Feather no la ha restablecido."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossible d’ouvrir la bibliothèque d’origine. Feather ne l’a pas réinitialisée."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pustaka asli tidak dapat dibuka. Feather tidak mengatur ulang pustaka ini."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossibile aprire la libreria originale. Feather non l’ha reimpostata."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "元のライブラリを開けませんでした。Feather はライブラリをリセットしていません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "원래 라이브러리를 열지 못했습니다. Feather가 라이브러리를 초기화하지 않았습니다."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nepavyko atverti pradinės bibliotekos. „Feather“ jos neatkūrė į pradinę būseną."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nie udało się otworzyć pierwotnej biblioteki. Feather jej nie zresetował."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось открыть исходную библиотеку. Feather не сбрасывал её."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Özgün arşiv açılamadı. Feather arşivi sıfırlamadı."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Không thể mở thư viện ban đầu. Feather chưa đặt lại thư viện."
++          }
++        }
++      }
++    },
++    "Retry opening library": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "重试打开资料库"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "إعادة محاولة فتح المكتبة"
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zkusit otevřít knihovnu znovu"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mediathek erneut öffnen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Volver a intentar abrir la biblioteca"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Réessayer d’ouvrir la bibliothèque"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Coba buka pustaka lagi"
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Riprova ad aprire la libreria"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ライブラリをもう一度開く"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "라이브러리 열기 재시도"
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bandyti atverti biblioteką dar kartą"
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Spróbuj ponownie otworzyć bibliotekę"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Повторить открытие библиотеки"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşivi açmayı tekrar dene"
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Thử mở lại thư viện"
++          }
++        }
++      }
++    },
++    "After the library opens, select the original file or link again.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "资料库打开后，请重新选择原文件或链接。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "بعد فتح المكتبة، اختر الملف أو الرابط الأصلي مرة أخرى."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Po otevření knihovny znovu vyberte původní soubor nebo odkaz."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Wähle nach dem Öffnen der Mediathek die ursprüngliche Datei oder den Link erneut aus."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Cuando se abra la biblioteca, selecciona de nuevo el archivo o enlace original."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Une fois la bibliothèque ouverte, sélectionnez de nouveau le fichier ou le lien d’origine."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Setelah pustaka terbuka, pilih lagi berkas atau tautan asli."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dopo aver aperto la libreria, seleziona nuovamente il file o il link originale."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ライブラリが開いたら、元のファイルまたはリンクを選び直してください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "라이브러리가 열리면 원래 파일이나 링크를 다시 선택하세요."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Atvėrę biblioteką, dar kartą pasirinkite pradinį failą arba nuorodą."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Po otwarciu biblioteki wybierz ponownie pierwotny plik lub odnośnik."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "После открытия библиотеки снова выберите исходный файл или ссылку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşiv açıldıktan sonra özgün dosyayı veya bağlantıyı yeniden seçin."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sau khi thư viện mở, hãy chọn lại tệp hoặc liên kết ban đầu."
++          }
++        }
++      }
++    },
++    "Library changes are paused.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "资料库暂不可写入。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "تعديلات المكتبة متوقفة مؤقتًا."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Změny v knihovně jsou pozastaveny."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Änderungen an der Mediathek sind derzeit nicht möglich."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Los cambios en la biblioteca están en pausa."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Les modifications de la bibliothèque sont suspendues."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Perubahan pada pustaka dijeda."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Le modifiche alla libreria sono sospese."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "現在ライブラリは変更できません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "현재 라이브러리를 변경할 수 없습니다."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bibliotekos keitimai pristabdyti."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Wprowadzanie zmian w bibliotece jest wstrzymane."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Изменения библиотеки приостановлены."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arşivde değişiklik yapmak şu anda mümkün değil."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Các thay đổi đối với thư viện đang tạm ngừng."
++          }
++        }
++      }
++    },
++    "The database identity has changed. Feather will not treat it as your original library.": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "数据库标识已改变，Feather 不会将其当作你的原资料库。"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "تغيّرت هوية قاعدة البيانات. لن يتعامل معها Feather على أنها مكتبتك الأصلية."
++          }
++        },
++        "cs": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Identita databáze se změnila. Feather ji nebude považovat za vaši původní knihovnu."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die Datenbankkennung hat sich geändert. Feather behandelt die Datenbank nicht als deine ursprüngliche Mediathek."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La identidad de la base de datos ha cambiado. Feather no la tratará como tu biblioteca original."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "L’identité de la base de données a changé. Feather ne la considérera pas comme votre bibliothèque d’origine."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Identitas basis data telah berubah. Feather tidak akan menganggapnya sebagai pustaka asli Anda."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "L’identità del database è cambiata. Feather non lo tratterà come la libreria originale."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "データベースの識別情報が変わりました。Feather はこのデータベースを元のライブラリとして扱いません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "데이터베이스 식별자가 변경되었습니다. Feather는 이 데이터베이스를 원래 라이브러리로 취급하지 않습니다."
++          }
++        },
++        "lt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pasikeitė duomenų bazės tapatybė. „Feather“ jos nelaikys jūsų pradine biblioteka."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zmienił się identyfikator bazy danych. Feather nie uzna jej za pierwotną bibliotekę."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Идентификатор базы данных изменился. Feather не будет считать её исходной библиотекой."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Veri tabanı kimliği değişti. Feather bunu özgün arşiviniz olarak kabul etmeyecek."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Định danh cơ sở dữ liệu đã thay đổi. Feather sẽ không coi đây là thư viện ban đầu của bạn."
++          }
++        }
++      }
++    }
++  },
++  "version": "1.0"
++}
+diff --git a/Feather/Utilities/InboxProcessingScheduler.swift b/Feather/Utilities/InboxProcessingScheduler.swift
+index b72561e251ad8ba9b58fa5de65cebc6033114b3d..0142a3f3dbac3e0074648f3f40b28c7466f48b52 100644
+--- a/Feather/Utilities/InboxProcessingScheduler.swift
++++ b/Feather/Utilities/InboxProcessingScheduler.swift
+@@ -57,7 +57,7 @@ final class InboxProcessingScheduler {
+         }
+         Task {
+             let jobs = JobCenter.shared
+-            guard UIApplication.shared.isProtectedDataAvailable, jobs.reconcileJournalAfterUnlock(),
++            guard LibraryAccess.shared.ready, UIApplication.shared.isProtectedDataAvailable, jobs.reconcileJournalAfterUnlock(),
+                   let scan = try? await Task.detached(priority:.utility, operation: { try DownloadInbox.shared.scan() }).value
+                 else { finish(grant, success:false); return }
+             // Cancellation during the filesystem scan must not start a worker or redeem a receipt.
+diff --git a/Feather/Views/Library/LibraryUnavailableView.swift b/Feather/Views/Library/LibraryUnavailableView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8cd0dc6e8bc33f47d715da308bad09ff814fa2f
+--- /dev/null
++++ b/Feather/Views/Library/LibraryUnavailableView.swift
+@@ -0,0 +1,30 @@
++import SwiftUI
++
++/// Do not mount @FetchRequest or show "empty" rows while the original store is unavailable.
++@MainActor struct LibraryUnavailableView: View {
++	@ObservedObject var access: LibraryAccess
++	let deferredOpen: Bool
++
++	private func words(_ key: String) -> String { NSLocalizedString(key,tableName:"StoreStartup",comment:"") }
++	var body: some View {
++		VStack(spacing: 14) {
++			switch access.gate.phase {
++			case let .unavailable(problem):
++				Image(systemName:"externaldrive.badge.exclamationmark").font(.largeTitle).accessibilityHidden(true)
++				Text(verbatim:words("Library unavailable")).font(.title2.bold())
++				Text(verbatim:words(problem.kind == .locked ? "Unlock your device to open the library." :
++					problem.kind == .full ? "Free up storage, then retry opening the same library." :
++					problem.kind == .missing ? "The original database is missing. Feather will not create an empty replacement." :
++					problem.kind == .identity ? "The database identity has changed. Feather will not treat it as your original library." :
++					"The original library could not be opened. Feather has not reset it."))
++				Text(verbatim:words("Library changes are paused.")).font(.footnote).foregroundStyle(.secondary)
++				if let code = problem.code { Text(verbatim:"#\(code)").font(.caption.monospacedDigit()) }
++				Button { access.request(.userRetry) } label: { Text(verbatim:words("Retry opening library")) }
++					.buttonStyle(.borderedProminent).accessibilityIdentifier("library.open.retry")
++			default: ProgressView { Text(verbatim:words("Opening library…")) }
++			}
++			if deferredOpen { Text(verbatim:words("After the library opens, select the original file or link again.")) }
++		}
++		.multilineTextAlignment(.center).padding()
++	}
++}
+diff --git a/Tests/Storage/test_store_startup.py b/Tests/Storage/test_store_startup.py
+index 955e72b26cd62f4d5d8c16868775a84d9c2b4d30..b56a6dee88769bfd9307c496ba3593ade2f9055d 100644
+--- a/Tests/Storage/test_store_startup.py
++++ b/Tests/Storage/test_store_startup.py
+@@ -1,20 +1,36 @@
+-"""Source-level regression guard for the fail-closed Core Data startup policy."""
+-from pathlib import Path
++"""Check the real startup entrypoints. Native behavior: Tests/StoreStartup/run.sh."""
+ import unittest
++from pathlib import Path
+ 
++ROOT = Path(__file__).resolve().parents[2]
++def source(path): return (ROOT / path).read_text()
+ 
+ class StoreStartupPolicy(unittest.TestCase):
+-    def test_open_failure_does_not_reset_the_library(self):
+-        source = (Path(__file__).resolve().parents[2] /
+-                  'Feather/Backend/Storage/Storage.swift').read_text()
+-        self.assertEqual(source.count('loadPersistentStores {'), 1)
+-        # Fail closed, rather than presenting a fresh, empty library.
+-        self.assertIn('if let error', source)
+-        self.assertIn('fatalError("Unable to open Feather library', source)
+-        for token in ('removeItem(', 'removeFileIfNeeded(', 'destroyPersistentStore',
+-                      '_destroyStore', 'UserDefaults.standard.set'):
+-            self.assertNotIn(token, source)
++    def test_no_reset_or_alternate_store(self):
++        loader = source("Feather/Backend/Storage/Startup/SameLibraryStore.swift")
++        storage = source("Feather/Backend/Storage/Storage.swift")
++        self.assertEqual(loader.count("loadPersistentStores {"), 1)
++        self.assertIn("presence.preflight()", loader)
++        self.assertIn("presence.confirm(identity:identity)", loader)
++        self.assertIn("NSReadOnlyPersistentStoreOption: true", loader)
++        self.assertIn("store.url?.standardizedFileURL == expected", loader)
++        for token in ("fatalError(", "removeItem(", "destroyPersistentStore", "NSInMemoryStoreType", "/dev/null"):
++            self.assertNotIn(token, loader + storage)
+ 
++    def test_consumers_require_readiness_but_transport_can_receive(self):
++        app = source("Feather/FeatherApp.swift")
++        self.assertIn("if library.ready", app)
++        self.assertIn("LibraryUnavailableView(access: library, deferredOpen: reselectNotice)", app)
++        self.assertIn(".onOpenURL(perform: _receiveOpenURL)", app)
++        self.assertIn("launchFile = nil; reselectNotice = true", app)
++        self.assertIn("guard LibraryAccess.shared.ready", app)
++        self.assertIn("LibraryAccess.shared.request(.unlock)", app)
++        dl = source("Feather/Backend/Observable/DownloadManager.swift")
++        for name in ("private func recoverForeground()", "func begin(_ receipt:", "private func received("):
++            section = dl.split(name,1)[1].split("\n    }",1)[0]
++            self.assertIn("LibraryAccess.shared.ready", section)
++        self.assertIn("try DownloadInbox.shared.receive(", dl)
++        self.assertIn("JobCenter.shared.parkInbox(", dl)
++        self.assertIn("LibraryAccess.shared.ready", source("Feather/Utilities/InboxProcessingScheduler.swift"))
+ 
+-if __name__ == '__main__':
+-    unittest.main()
++if __name__ == "__main__": unittest.main()
+diff --git a/Tests/StoreStartup/README.md b/Tests/StoreStartup/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..dfd1a7e0260c6f9a3aee10ad206c2a35c5e86ea1
+--- /dev/null
++++ b/Tests/StoreStartup/README.md
+@@ -0,0 +1,12 @@
++# Same-store startup and recovery
++
++Before this candidate, the process stopped if Core Data could not open its store. Removing the stop without guarding the consumers would let an empty context appear to be valid. This production change explicitly gates the SwiftUI library, URL actions, background receipt consumer, on-launch reconciliation, and credential migration. Existing URLSession transfers retain their normal private receipt handoff; a closed library cannot authorize import, deletion or signing. One OS-provided Files document during initial successful startup can be held **in memory** until ready. A failed attempt releases it; no persistence, replay on retry, or mass re-import. Other URL actions must be selected again if the library is unavailable.
++
++- Same original SQLite URL/model/container, exactly one writable store; no alternate database, destructive migration, reset or deletion route. Original migration settings unchanged. Only a true first use without SQLite, orphan sidecars, prior-presence marker or existing library roots can create at the default URL. Never inspect the payload or credentials to establish this.
++- A private, bounded presence marker is created for legacy installs before attempting to mount an existing file. On first successful verified mount, it records the Core Data UUID. On future startup read-only metadata must match the pin **before** an open; post-open store URL/UUID/read-only checks are independent. An intentionally replaced restore with a different UUID is refused: explicit recovery/migration needs separate provenance, not automatic acceptance. This does not prove every historical row or full physical-disk durability.
++- Only one open per attempt; stale results are ignored. Protected-data failure can retry on unlock; a space/migration/corruption failure requires an explicit retry, no polling loop. Successful opening that races a lock does not activate library consumers while locked. A successful open is not a guarantee that every later write succeeds.
++- Native UI uses ten startup keys (English plus all fifteen non-English locales). No raw URL, path, key or detailed NSError is shown or logged.
++- Run `bash Tests/StoreStartup/run.sh` and `python3 Tests/Storage/test_store_startup.py`. Linux exercises the production state machine and POSIX guard, nested ENOSPC, actual sidecar, marker/identity, no resetting, locked completion and single-flight. A separate real SQLite fixture constrains its allowed pages, observes SQLite returning FULL (13) for the attempted transaction, checks the sole committed row and integrity, moves the original temporarily, invokes the production missing-library check, restores it, and rechecks that exact row. It does not exhaust the host filesystem or claim an iPhone lock test. Darwin additionally runs the actual production loader with an Apple Core Data model, app-created synthetic SQLite, missing original, alternate real store UUID, rejected incompatible model and same-loader retry retrieving the exact original probe row. Test fixtures alone may move/delete their own temporary files. No existing library, Keychain or physical iPhone is accessed.
++- Apple native and device CI must be separately observed at the candidate SHA. An injected full-disk error is not a full physical iPhone; native file-protection state before first unlock, disk-full recovery and background delivery need a signed-device acceptance pass. The pending cross-resource certificate-delete transaction is independently scoped; startup readiness alone **does not** close that issue.
++
++API basis: [Apple persistent store loading](https://developer.apple.com/documentation/coredata/nspersistentcontainer/loadpersistentstores(completionhandler:)), [Apple store metadata](https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/metadataforpersistentstore(type:at:options:)).
+diff --git a/Tests/StoreStartup/apple.swift b/Tests/StoreStartup/apple.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..638d1e2edb2da6da0410ae0d7726674a5f5910d7
+--- /dev/null
++++ b/Tests/StoreStartup/apple.swift
+@@ -0,0 +1,72 @@
++// Runs only with genuine Apple Core Data, using disposable user-independent stores.
++import CoreData
++import Foundation
++
++struct FixtureFailure: Error { let label:String }
++func check(_ predicate:@autoclosure () throws->Bool,_ label:String)throws {
++	if try !predicate() { throw FixtureFailure(label:label) }
++}
++@main struct Suite {
++	static func make(_ url:URL, incompatible: Bool = false) -> NSPersistentContainer {
++		let model=NSManagedObjectModel(), row=NSEntityDescription(), value=NSAttributeDescription()
++		row.name="Probe"; row.managedObjectClassName="NSManagedObject"
++		value.name=incompatible ? "differentRequiredValue" : "value"
++		value.attributeType=incompatible ? .integer64AttributeType : .stringAttributeType
++		value.isOptional=false; row.properties=[value];model.entities=[row]
++		let container=NSPersistentContainer(name:"Probe",managedObjectModel:model)
++		let d=NSPersistentStoreDescription(url:url)
++		d.shouldMigrateStoreAutomatically=false;d.shouldInferMappingModelAutomatically=false
++		container.persistentStoreDescriptions=[d];return container
++	}
++	static func open(_ loader:SameLibraryStore) async -> Result<Void,LibraryOpenProblem> {
++		await withCheckedContinuation { continuation in loader.open { continuation.resume(returning:$0) } }
++	}
++	static func unmount(_ container:NSPersistentContainer)throws {
++		for store in container.persistentStoreCoordinator.persistentStores { try container.persistentStoreCoordinator.remove(store) }
++	}
++	static func moveSQLite(_ url:URL,_ dest:URL)throws {
++		for suffix in ["","-wal","-shm","-journal"] {
++			let source=URL(fileURLWithPath:url.path+suffix)
++			if FileManager.default.fileExists(atPath:source.path) {
++				try FileManager.default.moveItem(at:source,to:URL(fileURLWithPath:dest.path+suffix))
++			}
++		}
++	}
++	@MainActor static func main() async throws {
++		let fm=FileManager.default,root=fm.temporaryDirectory.appendingPathComponent("Feather-Apple-store-"+UUID().uuidString)
++		try fm.createDirectory(at:root,withIntermediateDirectories:false);defer{try? fm.removeItem(at:root)}
++		let old=root.appendingPathComponent("Original.sqlite"),hold=root.appendingPathComponent("Paused.sqlite")
++		let secondDir=root.appendingPathComponent("other")
++		try fm.createDirectory(at:secondDir,withIntermediateDirectories:false)
++		let foreign=secondDir.appendingPathComponent("Other.sqlite")
++		let marker=UUID().uuidString
++		do {
++			let c=make(old),l=SameLibraryStore(container:c,legacyRoots:[])
++			try await open(l).get()
++			let value=NSEntityDescription.insertNewObject(forEntityName:"Probe",into:c.viewContext)
++			value.setValue(marker,forKey:"value");try c.viewContext.save();c.viewContext.reset();try unmount(c)
++		}
++		do {
++			let foreignC=make(foreign)
++			try await open(SameLibraryStore(container:foreignC,legacyRoots:[])).get();try unmount(foreignC)
++		}
++		try moveSQLite(old,hold)
++		let retry=make(old),loader=SameLibraryStore(container:retry,legacyRoots:[])
++		if case let .failure(issue)=await open(loader) { try check(issue.kind == .missing,"missing known store") }
++		else { throw FixtureFailure(label:"missing store unexpectedly mounted") }
++		try check(!fm.fileExists(atPath:old.path) && retry.persistentStoreCoordinator.persistentStores.isEmpty,"no fallback creation")
++		try moveSQLite(foreign,old)
++		if case let .failure(issue)=await open(loader) { try check(issue.kind == .identity,"foreign UUID rejected") }
++		else { throw FixtureFailure(label:"different store unexpectedly opened") }
++		try check(retry.persistentStoreCoordinator.persistentStores.isEmpty,"different store must not mount")
++		try moveSQLite(old,foreign);try moveSQLite(hold,old)
++		let wrongModel=make(old,incompatible:true)
++		if case .success=await open(SameLibraryStore(container:wrongModel,legacyRoots:[])) { throw FixtureFailure(label:"incompatible schema accepted") }
++		try check(wrongModel.persistentStoreCoordinator.persistentStores.isEmpty,"failed model did not mount fallback")
++		try await open(loader).get()
++		let rows=try retry.viewContext.fetch(NSFetchRequest<NSManagedObject>(entityName:"Probe"))
++		try check(rows.count == 1 && rows[0].value(forKey:"value") as? String == marker,"exact original row preserved once")
++		try unmount(retry)
++		print("PASS: real SQLite startup, absent pinned file, alternate real SQLite UUID, incompatible model rejection, same-loader retry preserves unique original row")
++	}
++}
+diff --git a/Tests/StoreStartup/portable.swift b/Tests/StoreStartup/portable.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..5889e9c70e4bbeceb2dac9afccd3dba63f2862e2
+--- /dev/null
++++ b/Tests/StoreStartup/portable.swift
+@@ -0,0 +1,71 @@
++import Foundation
++
++struct CheckFailed: Error {}
++func check(_ value: @autoclosure () throws -> Bool) throws { if try !value() { throw CheckFailed() } }
++@main struct Test {
++	static func main() throws {
++		var gate = LibraryOpenGate()
++		try check(gate.request(.launch,protected:false) == nil && !gate.ready)
++		let first = gate.request(.unlock,protected:true)!
++		try check(gate.request(.userRetry,protected:true) == nil)
++		gate.finish(first,result:.failure(.init(.full)),protected:true)
++		for _ in 0..<1000 { try check(gate.request(.unlock,protected:true) == nil) }
++		let second = gate.request(.userRetry,protected:true)!
++		gate.finish(first,result:.success(()),protected:true)
++		try check(!gate.ready)
++		gate.finish(second,result:.success(()),protected:false)
++		try check(!gate.ready)
++		let unlocked=gate.request(.unlock,protected:true)!
++		gate.finish(unlocked,result:.success(()),protected:true)
++		try check(gate.ready)
++		let full = NSError(domain:NSCocoaErrorDomain,code:134080,userInfo:[NSUnderlyingErrorKey:NSError(domain:NSPOSIXErrorDomain,code:Int(ENOSPC))])
++		try check(LibraryOpenProblem.classify(full).kind == .full)
++		let fm=FileManager.default
++		let dir = fm.temporaryDirectory.appendingPathComponent("Feather-synthetic-store-"+UUID().uuidString)
++		try fm.createDirectory(at:dir,withIntermediateDirectories:false)
++		defer { try? fm.removeItem(at:dir) }
++		let db = dir.appendingPathComponent("Original.sqlite"), evidence = dir.appendingPathComponent("Unsigned")
++		let guardFile = LibraryStorePresence(sqlite:db,legacyRoots:[evidence])
++		try guardFile.preflight()
++		try check(!fm.fileExists(atPath:db.path))
++		let side = URL(fileURLWithPath:db.path+"-wal")
++		try Data("existing original sidecar".utf8).write(to:side)
++		do { try guardFile.preflight(); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .missing) }
++		try check(try Data(contentsOf:side) == Data("existing original sidecar".utf8))
++		try fm.removeItem(at:side)
++		try fm.createDirectory(at:evidence,withIntermediateDirectories:false)
++		try Data("owned".utf8).write(to:evidence.appendingPathComponent("sample"))
++		do { try guardFile.preflight(); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .missing) }
++		try Data("synthetic original".utf8).write(to:db);try guardFile.preflight()
++		let id=UUID();try guardFile.confirm(identity:id);try check(try guardFile.pinnedIdentity() == id)
++		do { try guardFile.confirm(identity:UUID()); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .identity) }
++		try check(try Data(contentsOf:db) == Data("synthetic original".utf8))
++		try fm.removeItem(at:db);try fm.removeItem(at:evidence)
++		do { try guardFile.preflight(); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .missing) }
++		try check(!fm.fileExists(atPath:db.path))
++		do { try guardFile.requireExistingFile(); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .missing) }
++		// Real SQLite error/full rollback without exhausting the host volume;
++		// run the production guard against that file while removed and restored.
++		let sqlRoot = dir.appendingPathComponent("sqlite-fixture")
++		try fm.createDirectory(at:sqlRoot,withIntermediateDirectories:false)
++		let sql = sqlRoot.appendingPathComponent("Probe.sqlite"), held = sqlRoot.appendingPathComponent("Held.sqlite")
++		let sentinel = UUID().uuidString, pin = UUID()
++		guard CommandLine.arguments.count == 2 else { throw CheckFailed() }
++		func fixture(_ action: String) throws {
++			let child = Process(); child.executableURL = URL(fileURLWithPath:"/usr/bin/env")
++			child.arguments = ["python3",CommandLine.arguments[1],action,sql.path,sentinel]
++			try child.run(); child.waitUntilExit(); try check(child.terminationStatus == 0)
++		}
++		try fixture("create")
++		try check(LibraryOpenProblem.classify(NSError(domain:"NSSQLiteErrorDomain",code:13)).kind == .full)
++		let guardReal = LibraryStorePresence(sqlite:sql,legacyRoots:[])
++		try guardReal.preflight(); try guardReal.confirm(identity:pin)
++		try fm.moveItem(at:sql,to:held)
++		do { try guardReal.preflight(); throw CheckFailed() } catch let e as LibraryOpenProblem { try check(e.kind == .missing) }
++		try check(!fm.fileExists(atPath:sql.path))
++		try fm.moveItem(at:held,to:sql);try guardReal.preflight();try check(try guardReal.pinnedIdentity() == pin)
++		try fixture("verify")
++		print("PASS: actual SQLITE_FULL(13) with a bounded temporary database, no replacement during failed open, exact sentinel and integrity preserved through restoration")
++		print("PASS: production startup state; single-flight, protected/full, actual POSIX marker, lost/foreign database fail closed, no empty filesystem replacement")
++	}
++}
+diff --git a/Tests/StoreStartup/run.sh b/Tests/StoreStartup/run.sh
+new file mode 100755
+index 0000000000000000000000000000000000000000..def29b07503aedc86e6b40dcccc3ed62fede7a52
+--- /dev/null
++++ b/Tests/StoreStartup/run.sh
+@@ -0,0 +1,13 @@
++#!/bin/sh
++set -eu
++cd "$(dirname "$0")/../.."
++d=$(mktemp -d)
++trap 'rm -rf "$d"' EXIT HUP INT TERM
++dir=Feather/Backend/Storage/Startup
++if [ "$(uname -s)" = Darwin ]; then set -- -target "$(uname -m)-apple-macosx13.0"; else set --; fi
++"${SWIFTC:-swiftc}" "$@" -swift-version 5 -parse-as-library -O -module-cache-path "$d/modules" "$dir/LibraryOpenGate.swift" "$dir/LibraryStorePresence.swift" Tests/StoreStartup/portable.swift -o "$d/policy"
++"$d/policy" "$PWD/Tests/StoreStartup/sqlite-fixture.py"
++if [ "$(uname -s)" = Darwin ]; then
++	"${SWIFTC:-swiftc}" "$@" -swift-version 5 -parse-as-library -O -module-cache-path "$d/modules" "$dir/LibraryOpenGate.swift" "$dir/LibraryStorePresence.swift" "$dir/SameLibraryStore.swift" Tests/StoreStartup/apple.swift -o "$d/apple"
++	"$d/apple"
++fi
+diff --git a/Tests/StoreStartup/sqlite-fixture.py b/Tests/StoreStartup/sqlite-fixture.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..772fc6d159f5e4133434e1bdda9dd3a0d0db9a4a
+--- /dev/null
++++ b/Tests/StoreStartup/sqlite-fixture.py
+@@ -0,0 +1,37 @@
++"""Fault-inject SQLITE_FULL within a tiny, owned SQLite fixture; never fill the host disk."""
++import sqlite3
++import sys
++import tempfile
++from pathlib import Path
++
++action, raw, sentinel = sys.argv[1:]
++db = Path(raw).resolve()
++root = Path(tempfile.gettempdir()).resolve()
++if (action not in ('create', 'verify') or db.name != 'Probe.sqlite' or
++        db.parent.name != 'sqlite-fixture' or db.parent.parent.parent != root or
++        not db.parent.parent.name.startswith('Feather-synthetic-store-')):
++    raise RuntimeError('Only the isolated test fixture is accepted')
++if action == 'create':
++    assert not db.exists()
++    with sqlite3.connect(db) as connection:
++        connection.execute('CREATE TABLE probe(value TEXT NOT NULL)')
++        connection.execute('INSERT INTO probe VALUES(?)', (sentinel,))
++        connection.commit()
++        pages = connection.execute('PRAGMA page_count').fetchone()[0]
++        assert connection.execute(f'PRAGMA max_page_count={pages}').fetchone()[0] == pages
++        try:
++            connection.execute('INSERT INTO probe VALUES(zeroblob(1048576))')
++            connection.commit()
++            raise AssertionError('database must reject the oversized transaction')
++        except sqlite3.OperationalError as exc:
++            # sqlite_errorcode is available in Python 3.11+. Older hosts still
++            # receive SQLite's standard FULL message from the actual failed write.
++            code = getattr(exc, 'sqlite_errorcode', None)
++            assert (code == 13 if code is not None else 'full' in str(exc).lower()), (code, str(exc))
++            connection.rollback()
++    connection.close()
++assert db.is_file()
++with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as reader:
++    assert reader.execute('SELECT value FROM probe').fetchall() == [(sentinel,)]
++    assert reader.execute('PRAGMA integrity_check').fetchall() == [('ok',)]
++reader.close()

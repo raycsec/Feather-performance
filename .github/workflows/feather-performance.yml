@@ -299,11 +299,12 @@ jobs:
     # Additional same-revision gate, not a fallback or replacement for simulator.
     needs: ios
     runs-on: macos-26-intel
-    timeout-minutes: 143
+    timeout-minutes: 155
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - timeout-minutes: 6
+        id: isolation_checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
@@ -374,3 +375,16 @@ jobs:
           path: ${{ runner.temp }}/P3-verified.json
           if-no-files-found: error
           retention-days: 1
+      - name: Isolated Apple same-store, migration and certificate retirement prototype checks (not the shipped product)
+        id: isolated_store
+        if: ${{ !cancelled() && steps.isolation_checkout.outcome == 'success' }}
+        timeout-minutes: 10
+        run: python3 -B Tests/PersistencePreview/run.py --result "$RUNNER_TEMP/Feather-persistence-preview.json"
+      - name: Record separate prototype outcomes (including failures)
+        if: ${{ !cancelled() && (steps.isolated_store.outcome == 'success' || steps.isolated_store.outcome == 'failure') }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Feather-isolated-persistence-preview
+          path: ${{ runner.temp }}/Feather-persistence-preview.json
+          if-no-files-found: error
+          retention-days: 3

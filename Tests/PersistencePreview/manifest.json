@@ -1,0 +1,16 @@
+{
+  "original_base": "0d507df0d882983e5606eee0719223ebeb002ed7",
+  "patches": [
+    {
+      "file": "startup.patch",
+      "source_commit": "99b9dc25284a7aed464fc3c364e39ab7d2ff626b",
+      "sha256": "553f26aaacb1d50f3c02e83cd00b4f46ea05890816bc0cf449a1afcd1c71bbc0"
+    },
+    {
+      "file": "retirement.patch",
+      "source_commit": "c503d63f0455380569e66ace1828a46a0adb4ff4",
+      "sha256": "5819a5c576a1817cc65ee125ed692772bbe3e22b0c0447f960a89e1d4799a0b6"
+    }
+  ],
+  "prototypes_only": true
+}
