@@ -4,6 +4,18 @@
     "Ad Hoc distribution (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توزيع مخصّص (Ad Hoc، مذكور في الملف)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuce ad hoc (uvedeno v profilu)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -52,6 +64,30 @@
             "value": "Ad Hoc 배포(프로파일에 명시됨)"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Ad Hoc“ platinimas (nurodyta profilyje)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dystrybucja ad hoc (zadeklarowana)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распространение Ad Hoc (указано в профиле)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad Hoc dağıtım (beyan edilen)"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -69,6 +105,18 @@
     "All devices (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جميع الأجهزة (حسب الملف)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechna zařízení (uvedeno v profilu)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -117,6 +165,30 @@
             "value": "모든 기기(프로파일에 명시됨)"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visi įrenginiai (nurodyta profilyje)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie urządzenia (zgodnie z deklaracją)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все устройства (указано в профиле)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm aygıtlar (beyan edilen)"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -134,6 +206,18 @@
     "Allows an authorized debugger to attach.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتيح لأداة تنقيح مصرّح لها الاتصال بالتطبيق."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoluje připojení oprávněného ladicího programu k aplikaci."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -161,7 +245,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengizinkan pengawakutu yang berwenang untuk terhubung ke app."
+            "value": "Mengizinkan debugger yang berwenang untuk terhubung ke app."
           }
         },
         "it": {
@@ -182,6 +266,30 @@
             "value": "승인된 디버거가 앱에 연결할 수 있도록 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia įgaliotam derintuvui prisijungti prie programos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozwala uprawnionemu debuggerowi połączyć się z aplikacją."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешает авторизованному отладчику подключаться к приложению."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yetkili bir hata ayıklayıcının uygulamaya bağlanmasına izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -199,6 +307,18 @@
     "Allows the app to offer Sign in with Apple.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتيح للتطبيق تقديم خيار «تسجيل الدخول باستخدام Apple»."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umožňuje aplikaci nabízet přihlášení přes Apple."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -247,6 +367,30 @@
             "value": "앱에서 ‘Apple로 로그인’을 제공할 수 있도록 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia programoje pasiūlyti funkciją „Prisijungti su Apple“."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozwala aplikacji oferować funkcję „Zaloguj się przez Apple”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позволяет приложению предлагать вход с Apple."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamanın Apple ile Giriş Yap seçeneğini sunmasına izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -264,6 +408,18 @@
     "Allows the app to request access to HealthKit; user consent is separate.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتيح للتطبيق طلب الوصول إلى HealthKit. تبقى موافقة المستخدم مطلوبة بشكل منفصل."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umožňuje aplikaci požádat o přístup k HealthKitu. Souhlas uživatele se získává zvlášť."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -312,6 +468,30 @@
             "value": "앱이 HealthKit 접근을 요청할 수 있도록 허용합니다. 사용자 동의는 별도로 필요합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia programai prašyti prieigos prie „HealthKit“. Naudotojo sutikimas gaunamas atskirai."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozwala aplikacji poprosić o dostęp do HealthKit. Zgoda użytkownika jest wymagana osobno."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позволяет приложению запросить доступ к HealthKit. Согласие пользователя требуется отдельно."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamanın HealthKit erişimi istemesine izin verir. Kullanıcı onayı ayrıca alınır."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -329,6 +509,18 @@
     "App Store distribution (inferred)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توزيع عبر App Store (مستنتج)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuce v App Storu (odvozeno)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -377,6 +569,30 @@
             "value": "App Store 배포(추정)"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platinimas per „App Store“ (numanoma)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dystrybucja w App Store (typ wywnioskowany)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распространение через App Store (по косвенным признакам)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store dağıtımı (çıkarım)"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -394,6 +610,18 @@
     "App identity is derived from the selected profile and target bundle ID.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحدَّد هوية التطبيق من ملف التعريف المحدد ومعرّف حزمة الهدف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identita aplikace se odvozuje z vybraného profilu a identifikátoru balíčku cíle."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -442,6 +670,30 @@
             "value": "앱의 식별 정보는 선택한 프로파일과 대상의 번들 ID를 바탕으로 정해집니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programos tapatybė nustatoma pagal pasirinktą profilį ir tikslinio paketo identifikatorių."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tożsamość aplikacji jest ustalana na podstawie wybranego profilu i identyfikatora pakietu celu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идентификатор приложения определяется по выбранному профилю и идентификатору пакета цели."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama kimliği, seçilen profil ile hedefin paket kimliğinden türetilir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -459,6 +711,18 @@
     "Associates the app with approved web domains.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يربط التطبيق بنطاقات الويب المعتمدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propojuje aplikaci se schválenými webovými doménami."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -507,6 +771,30 @@
             "value": "앱을 승인된 웹 도메인과 연결합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Susieja programą su patvirtintais žiniatinklio domenais."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiąże aplikację z zatwierdzonymi domenami internetowymi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Связывает приложение с одобренными веб-доменами."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı onaylanmış web alan adlarıyla ilişkilendirir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -524,6 +812,18 @@
     "Authorized App ID": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف التطبيق المصرّح به"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povolený identifikátor aplikace"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -572,6 +872,30 @@
             "value": "허용된 앱 ID"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžiamas programos ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dozwolony identyfikator aplikacji"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешённый App ID"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verilen uygulama kimliği"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -589,6 +913,18 @@
     "Authorized certificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهادة المصرّح بها"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povolený certifikát"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -637,6 +973,30 @@
             "value": "허용된 인증서"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžiamas sertifikatas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dozwolony certyfikat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешённый сертификат"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verilen sertifika"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -654,6 +1014,18 @@
     "Authorizes declared iCloud services.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصرّح باستخدام خدمات iCloud المذكورة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoluje deklarované služby iCloudu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -702,6 +1074,30 @@
             "value": "명시된 iCloud 서비스 사용을 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia naudoti nurodytas „iCloud“ paslaugas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwala na korzystanie z zadeklarowanych usług iCloud."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешает использование указанных служб iCloud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beyan edilen iCloud servislerine izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -719,6 +1115,18 @@
     "Authorizes specific iCloud containers.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصرّح باستخدام حاويات iCloud محددة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoluje konkrétní kontejnery iCloudu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -767,6 +1175,30 @@
             "value": "지정된 iCloud 컨테이너 사용을 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia naudoti konkrečius „iCloud“ konteinerius."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwala na korzystanie z określonych kontenerów iCloud."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешает использование определённых контейнеров iCloud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirtilen iCloud kapsayıcılarına izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -784,6 +1216,18 @@
     "Authorizes the listed Apple Pay merchant identifiers.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصرّح باستخدام معرّفات تجار Apple Pay المدرجة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoluje uvedené identifikátory obchodníků Apple Pay."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -832,6 +1276,30 @@
             "value": "목록에 있는 Apple Pay 가맹점 식별자 사용을 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia naudoti išvardytus „Apple Pay“ prekybininkų identifikatorius."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwala na używanie wymienionych identyfikatorów sprzedawców Apple Pay."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешает перечисленные идентификаторы продавцов Apple Pay."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listelenen Apple Pay satıcı kimliklerine izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -849,6 +1317,18 @@
     "Authorizes the named iCloud key-value store.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصرّح باستخدام مخزن أزواج المفاتيح والقيم المحدد في iCloud."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoluje uvedené úložiště párů klíč–hodnota na iCloudu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -897,6 +1377,30 @@
             "value": "지정된 iCloud 키-값 저장소 사용을 허용합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia naudoti nurodytą „iCloud“ raktų ir reikšmių saugyklą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwala na korzystanie ze wskazanego magazynu par klucz–wartość w iCloud."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешает использование указанного хранилища пар «ключ — значение» iCloud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirtilen iCloud anahtar-değer deposuna izin verir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -914,6 +1418,18 @@
     "Bundle identifier": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف الحزمة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifikátor balíčku"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -962,6 +1478,30 @@
             "value": "번들 식별자"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketo identifikatorius"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identyfikator pakietu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идентификатор пакета"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket tanıtıcısı"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -979,6 +1519,18 @@
     "CMS profile container": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاوية CMS لملف التعريف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontejner CMS profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1027,6 +1579,30 @@
             "value": "프로파일 CMS 컨테이너"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilio CMS konteineris"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontener CMS profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CMS-контейнер профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilin CMS kapsayıcısı"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1044,6 +1620,18 @@
     "Cannot read the entitlement dictionary. Select a current profile for this target.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة قاموس الاستحقاقات. اختر ملف تعريف ساريًا لهذا الهدف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slovník oprávnění nelze přečíst. Vyberte pro tento cíl platný profil."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1092,6 +1680,30 @@
             "value": "권한 딕셔너리를 읽을 수 없습니다. 이 대상에 유효한 프로파일을 선택하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko perskaityti įgaliojimų žodyno. Pasirinkite šiam objektui galiojantį profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można odczytać słownika uprawnień. Wybierz aktualny profil dla tego celu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать словарь прав. Выберите действующий профиль для этой цели."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yetki sözlüğü okunamıyor. Bu hedef için geçerli bir profil seçin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1109,6 +1721,18 @@
     "Certificate dates": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فترة صلاحية الشهادة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doba platnosti certifikátu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1157,6 +1781,30 @@
             "value": "인증서 유효 기간"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikato galiojimo laikotarpis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okres ważności certyfikatu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия сертификата"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikanın geçerlilik tarihleri"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1174,6 +1822,18 @@
     "Certificate membership could not be determined.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحديد ما إذا كانت الشهادة مدرجة في ملف التعريف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodařilo se zjistit, zda je certifikát uveden v profilu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1222,6 +1882,30 @@
             "value": "인증서가 프로파일에 포함되어 있는지 확인할 수 없습니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko nustatyti, ar sertifikatas įtrauktas į profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się ustalić, czy certyfikat jest ujęty w profilu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось определить, включён ли сертификат в профиль."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikanın profilde yer alıp almadığı belirlenemedi."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1239,6 +1923,18 @@
     "Choose a currently valid signing certificate.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر شهادة توقيع سارية حاليًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte aktuálně platný podpisový certifikát."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1287,6 +1983,30 @@
             "value": "현재 유효한 서명 인증서를 선택하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite šiuo metu galiojantį pasirašymo sertifikatą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz aktualnie ważny certyfikat do podpisywania."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите действующий сертификат подписи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda geçerli olan bir imzalama sertifikası seçin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1304,6 +2024,18 @@
     "Close review": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق المراجعة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zavřít kontrolu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1352,6 +2084,30 @@
             "value": "검토 화면 닫기"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Užverti peržiūrą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij przegląd"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть окно проверки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İncelemeyi kapat"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1369,6 +2125,18 @@
     "Compared against the selected profile, not another target.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُجريت المقارنة مع ملف التعريف المحدد، وليس مع هدف آخر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnáno s vybraným profilem, nikoli s jiným cílem."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1417,6 +2185,30 @@
             "value": "다른 대상이 아니라 선택한 프로파일과 비교한 결과입니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyginama su pasirinktu profiliu, o ne su kitu objektu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównano z wybranym profilem, nie z innym celem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнение выполнено с выбранным профилем, а не с другой целью."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir hedefle değil, seçilen profille karşılaştırıldı."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1434,6 +2226,18 @@
     "Confirm signing": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد التوقيع"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potvrdit podepsání"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1482,6 +2286,30 @@
             "value": "서명 확인"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patvirtinti pasirašymą"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdź podpisanie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердить подписание"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalamayı onayla"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1499,6 +2327,18 @@
     "Dates are current; trust is not established.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ الحالي ضمن فترة الصلاحية، لكن لم يتم التحقق من الموثوقية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doba platnosti právě běží, důvěryhodnost však nebyla ověřena."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1547,6 +2387,30 @@
             "value": "현재 유효 기간에 속하지만 신뢰 여부는 확인되지 않았습니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šiandienos data patenka į galiojimo laikotarpį, tačiau patikimumas nepatvirtintas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okres ważności obejmuje dzisiejszą datę, ale nie potwierdzono zaufania."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас срок действия не нарушен, но доверие не установлено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik süresi içindedir; ancak güvenilirliği doğrulanmamıştır."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1564,6 +2428,18 @@
     "Dates are not a trust decision.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تكفي تواريخ الصلاحية وحدها للحكم على الموثوقية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samotná data platnosti nerozhodují o důvěryhodnosti."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1612,6 +2488,30 @@
             "value": "유효 기간만으로 신뢰 여부를 판단할 수 없습니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vien galiojimo datos nepatvirtina patikimumo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same daty ważności nie rozstrzygają o zaufaniu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия сам по себе не определяет доверие."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca tarihler güvenilirliği belirlemez."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1629,6 +2529,18 @@
     "Development (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطوير (مذكور في الملف)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vývoj (uvedeno v profilu)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1677,6 +2589,30 @@
             "value": "개발용(프로파일에 명시됨)"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kūrimas (nurodyta profilyje)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do celów programistycznych (zadeklarowano)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разработка (указано в профиле)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirme (beyan edilen)"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1694,6 +2630,18 @@
     "Device scope": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نطاق الأجهزة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozsah zařízení"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1742,6 +2690,30 @@
             "value": "대상 기기 범위"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrenginių aprėptis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakres urządzeń"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддерживаемые профилем устройства"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıt kapsamı"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1759,6 +2731,18 @@
     "Disabled": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مفعّل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypnuto"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1807,6 +2791,30 @@
             "value": "비활성화됨"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išjungta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłączone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выключено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devre dışı"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1824,6 +2832,18 @@
     "Download a current profile from your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نزّل ملف تعريف ساريًا من حساب المطوّر الخاص بك."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stáhněte si platný profil ze svého vývojářského účtu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1872,6 +2892,30 @@
             "value": "개발자 계정에서 현재 유효한 프로파일을 다운로드하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsisiųskite galiojantį profilį iš savo kūrėjo paskyros."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz aktualny profil ze swojego konta deweloperskiego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите действующий профиль из своей учётной записи разработчика."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirici hesabınızdan geçerli bir profil indirin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1889,6 +2933,18 @@
     "Enable this capability for the target and regenerate its profile.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل هذه الإمكانية للهدف ثم أنشئ ملف تعريفه من جديد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povolte tuto funkci pro daný cíl a znovu vygenerujte jeho profil."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1937,6 +2993,30 @@
             "value": "대상에 이 기능을 활성화하고 프로파일을 다시 생성하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įjunkite šią tikslinio objekto galimybę ir iš naujo sugeneruokite jo profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz tę funkcję dla celu i ponownie wygeneruj jego profil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите эту возможность для цели и создайте её профиль заново."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef için bu özelliği etkinleştirin ve profilini yeniden oluşturun."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -1954,6 +3034,18 @@
     "Enabled": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnuto"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2002,6 +3094,30 @@
             "value": "활성화됨"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įjungta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włączone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2019,6 +3135,18 @@
     "In-house distribution (declared)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توزيع داخلي (مذكور في الملف)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interní distribuce (uvedeno v profilu)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2067,6 +3195,30 @@
             "value": "사내 배포(프로파일에 명시됨)"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidinis platinimas (nurodyta profilyje)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dystrybucja wewnętrzna (zadeklarowana)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Внутреннее распространение (указано в профиле)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurum içi dağıtım (beyan edilen)"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2084,6 +3236,18 @@
     "Incompatible": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متوافق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nekompatibilní"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2132,6 +3296,30 @@
             "value": "호환되지 않음"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nesuderinama"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niezgodne"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Несовместимо"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyumsuz"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2149,6 +3337,18 @@
     "Issuer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهة المُصدِرة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vydavatel"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2197,6 +3397,30 @@
             "value": "발급자"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Išdavėjas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wystawca"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Издатель"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenleyen"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2214,6 +3438,18 @@
     "Listed devices only": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأجهزة المدرجة فقط"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pouze uvedená zařízení"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2262,6 +3498,30 @@
             "value": "목록에 있는 기기만"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik išvardyti įrenginiai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko wymienione urządzenia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только перечисленные устройства"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca listelenen aygıtlar"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2279,6 +3539,18 @@
     "Main app": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيق الرئيسي"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hlavní aplikace"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2327,6 +3599,30 @@
             "value": "기본 앱"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagrindinė programa"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Główna aplikacja"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основное приложение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana uygulama"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2344,6 +3640,18 @@
     "Matches inspected values": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطابق مع القيم التي تم فحصها"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpovídá kontrolovaným hodnotám"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2392,6 +3700,30 @@
             "value": "검사한 값과 일치"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atitinka patikrintas reikšmes"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgodne ze sprawdzonymi wartościami"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совпадает с проверенными значениями"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İncelenen değerlerle eşleşiyor"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2409,6 +3741,18 @@
     "Needs verification": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب التحقق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyžaduje ověření"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2457,6 +3801,30 @@
             "value": "검증 필요"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reikia patikrinti"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga weryfikacji"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется проверка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulama gerekiyor"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2474,6 +3842,18 @@
     "Nested app or extension": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق أو امتداد مضمّن"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vnořená aplikace nebo rozšíření"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2522,6 +3902,30 @@
             "value": "내장 앱 또는 확장 프로그램"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įdėtoji programa arba plėtinys"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zagnieżdżona aplikacja lub rozszerzenie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вложенное приложение или расширение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İç içe uygulama veya genişletme"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2539,6 +3943,18 @@
     "No explicit device list": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد قائمة صريحة بالأجهزة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez výslovného seznamu zařízení"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2587,6 +4003,30 @@
             "value": "명시된 기기 목록 없음"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nėra aiškiai nurodyto įrenginių sąrašo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak jawnej listy urządzeń"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Явный список устройств отсутствует"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıkça belirtilmiş bir aygıt listesi yok"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2604,6 +4044,18 @@
     "Offline inspection does not verify Apple trust, DER policy, device eligibility or current revocation.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يتحقق الفحص دون اتصال من ثقة Apple أو سياسة DER أو أهلية الجهاز أو حالة إبطال الشهادة الحالية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline kontrola neověřuje důvěryhodnost u společnosti Apple, pravidla DER, způsobilost zařízení ani aktuální stav odvolání certifikátu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2652,6 +4104,30 @@
             "value": "오프라인 검사로는 Apple의 신뢰 판단, DER 정책, 기기의 자격 요건 충족 여부 또는 현재 인증서 폐기 상태를 확인할 수 없습니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikrinant neprisijungus nepatvirtinama, ar „Apple“ laiko sertifikatą patikimu, ar laikomasi DER taisyklių, ar įrenginys tinkamas ir ar sertifikatas šiuo metu neatšauktas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzenie offline nie potwierdza zaufania ze strony Apple, zgodności z zasadami DER, uprawnienia urządzenia ani bieżącego stanu unieważnienia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальная проверка без подключения к сети не подтверждает доверие со стороны Apple, соответствие политике DER, допуск устройства или текущий статус отзыва."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışı inceleme, Apple’ın güven kararını, DER politikasını, aygıtın uygunluğunu veya güncel iptal durumunu doğrulamaz."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2669,6 +4145,18 @@
     "Original entitlements": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستحقاقات الأصلية"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Původní oprávnění"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2717,6 +4205,30 @@
             "value": "원래 권한"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pradiniai įgaliojimai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwotne uprawnienia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходные права"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özgün yetkiler"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2734,6 +4246,18 @@
     "Previously flagged": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبق وضع علامة عليه"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dříve označeno"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2782,6 +4306,30 @@
             "value": "이전에 주의 표시됨"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anksčiau pažymėta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wcześniej oznaczono"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ранее отмечено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha önce işaretlendi"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2799,6 +4347,18 @@
     "Previously flagged; verify with your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبق وضع علامة عليه؛ تحقّق من حالته في حساب المطوّر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dříve označeno. Ověřte stav ve svém vývojářském účtu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2847,6 +4407,30 @@
             "value": "이전에 주의 표시되었습니다. 개발자 계정에서 확인하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anksčiau pažymėta. Patikrinkite savo kūrėjo paskyroje."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wcześniej oznaczono. Sprawdź na swoim koncie deweloperskim."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ранее отмечено. Проверьте статус в учётной записи разработчика."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha önce işaretlendi; geliştirici hesabınızdan doğrulayın."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2864,6 +4448,18 @@
     "Profile dates": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فترة صلاحية ملف التعريف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doba platnosti profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2912,6 +4508,30 @@
             "value": "프로파일 유효 기간"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilio galiojimo laikotarpis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okres ważności profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilin geçerlilik tarihleri"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2929,6 +4549,18 @@
     "Profile entitlement keys and values": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفاتيح استحقاقات ملف التعريف وقيمها"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klíče a hodnoty oprávnění profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2977,6 +4609,30 @@
             "value": "프로파일의 권한 키와 값"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilio įgaliojimų raktai ir reikšmės"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucze i wartości uprawnień profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключи и значения прав профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil yetkilerinin anahtarları ve değerleri"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -2994,6 +4650,18 @@
     "Profile entitlements": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استحقاقات ملف التعريف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oprávnění profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3040,6 +4708,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "프로파일 권한"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilio įgaliojimai"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uprawnienia profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Права профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil yetkileri"
           }
         },
         "vi": {
@@ -3261,6 +4953,18 @@
     "Profile type": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع ملف التعريف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3309,6 +5013,30 @@
             "value": "프로파일 유형"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilio tipas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тип профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil türü"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3326,6 +5054,18 @@
     "Provisioned device count": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الأجهزة المسجّلة في ملف التعريف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počet zařízení zaregistrovaných v profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3374,6 +5114,30 @@
             "value": "프로파일에 등록된 기기 수"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilyje užregistruotų įrenginių skaičius"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liczba urządzeń uwzględnionych w profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Количество устройств, включённых в профиль"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile kayıtlı aygıt sayısı"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3391,6 +5155,18 @@
     "Provisioning profile": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف تعريف التزويد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zřizovací profil"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3439,6 +5215,30 @@
             "value": "프로비저닝 프로파일"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parengimo profilis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil aprowizacji"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профиль подготовки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlama profili"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3456,6 +5256,18 @@
     "Requests a larger memory limit on supported devices.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب حدًا أعلى للذاكرة على الأجهزة التي تدعم ذلك."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádá o vyšší limit paměti na podporovaných zařízeních."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3504,6 +5316,30 @@
             "value": "지원되는 기기에서 더 높은 메모리 한도를 요청합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prašo didesnės atminties ribos įrenginiuose, kurie tai palaiko."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żąda zwiększonego limitu pamięci na obsługiwanych urządzeniach."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрашивает повышенный лимит памяти на поддерживаемых устройствах."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenen aygıtlarda daha yüksek bir bellek sınırı ister."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3521,6 +5357,18 @@
     "Requests additional virtual address space on supported devices.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب مساحة عناوين افتراضية إضافية على الأجهزة التي تدعم ذلك."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádá o další virtuální adresní prostor na podporovaných zařízeních."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3569,6 +5417,30 @@
             "value": "지원되는 기기에서 추가 가상 주소 공간을 요청합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prašo papildomos virtualiųjų adresų erdvės įrenginiuose, kurie tai palaiko."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żąda dodatkowej wirtualnej przestrzeni adresowej na obsługiwanych urządzeniach."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрашивает дополнительное виртуальное адресное пространство на поддерживаемых устройствах."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenen aygıtlarda ek sanal adres alanı ister."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3586,6 +5458,18 @@
     "Review signing permissions": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة أذونات التوقيع"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolovat oprávnění k podpisu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3634,6 +5518,30 @@
             "value": "서명 권한 검토"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peržiūrėti pasirašymo teises"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź uprawnienia do podpisywania"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить права для подписи"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama izinlerini incele"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3651,6 +5559,18 @@
     "SHA-256 fingerprint": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بصمة SHA-256"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otisk SHA-256"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3699,6 +5619,30 @@
             "value": "SHA-256 지문"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256 kontrolinis atspaudas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odcisk SHA-256"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отпечаток SHA-256"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256 parmak izi"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3716,6 +5660,18 @@
     "Saved identity policy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الهوية المحفوظة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložená pravidla pro identitu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3764,6 +5720,30 @@
             "value": "저장된 서명 ID 정책"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašytos tapatybės taisyklės"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zasady zapisanej tożsamości"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённая политика идентификации"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimlik ilkesi"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3781,6 +5761,18 @@
     "Saved identity policy: dates": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الهوية المحفوظة: التواريخ"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložená pravidla pro identitu: doba platnosti"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3829,6 +5821,30 @@
             "value": "저장된 서명 ID 정책: 유효 기간"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašytos tapatybės taisyklės: datos"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zasady zapisanej tożsamości: daty"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённая политика идентификации: сроки действия"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimlik ilkesi: tarihler"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3846,6 +5862,18 @@
     "Select a profile that lists this certificate.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر ملف تعريف يدرج هذه الشهادة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte profil, ve kterém je tento certifikát uveden."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3894,6 +5922,30 @@
             "value": "이 인증서가 포함된 프로파일을 선택하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite profilį, kuriame nurodytas šis sertifikatas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz profil, w którym wymieniono ten certyfikat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите профиль, в котором указан этот сертификат."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sertifikayı içeren bir profil seçin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3911,6 +5963,18 @@
     "Select an intact provisioning profile from your developer account.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر ملف تعريف تزويد غير تالف من حساب المطوّر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte nepoškozený zřizovací profil ze svého vývojářského účtu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3959,6 +6023,30 @@
             "value": "개발자 계정에서 손상되지 않은 프로비저닝 프로파일을 선택하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iš savo kūrėjo paskyros pasirinkite nepažeistą parengimo profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz nieuszkodzony profil aprowizacji ze swojego konta deweloperskiego."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите неповреждённый профиль подготовки из своей учётной записи разработчика."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirici hesabınızdan bozulmamış bir sağlama profili seçin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -3976,6 +6064,18 @@
     "Selected signing certificate": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة التوقيع المحددة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný podpisový certifikát"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4024,6 +6124,30 @@
             "value": "선택한 서명 인증서"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinktas pasirašymo sertifikatas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany certyfikat do podpisywania"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный сертификат подписи"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen imzalama sertifikası"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4041,6 +6165,18 @@
     "Selects the development or production push-notification environment.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحدّد بيئة التطوير أو الإنتاج للإشعارات الفورية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybírá vývojové nebo produkční prostředí pro push oznámení."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4089,6 +6225,30 @@
             "value": "푸시 알림에 사용할 개발 또는 운영 환경을 지정합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parenka kūrimo arba gamybinę „push“ pranešimų aplinką."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybiera środowisko deweloperskie lub produkcyjne dla powiadomień push."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбирает среду разработки или рабочую среду для push-уведомлений."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anında bildirimler için geliştirme veya üretim ortamını seçer."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4106,6 +6266,18 @@
     "Serial number": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرقم التسلسلي"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sériové číslo"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4154,6 +6326,30 @@
             "value": "일련번호"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serijos numeris"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numer seryjny"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Серийный номер"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seri numarası"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4171,6 +6367,18 @@
     "Shares Keychain items between authorized apps.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشارك عناصر سلسلة المفاتيح بين التطبيقات المصرّح لها."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdílí položky klíčenky mezi oprávněnými aplikacemi."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4219,6 +6427,30 @@
             "value": "승인된 앱 간에 키체인 항목을 공유합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leidžia įgaliotoms programoms bendrinti raktinės elementus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnia elementy pęku kluczy między uprawnionymi aplikacjami."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позволяет авторизованным приложениям совместно использовать объекты связки ключей."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar Zinciri öğelerini yetkili uygulamalar arasında paylaşır."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4236,6 +6468,18 @@
     "Shares an app-group container with approved targets.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشارك حاوية مجموعة التطبيقات مع الأهداف المعتمدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdílí kontejner skupiny aplikací se schválenými cíli."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4284,6 +6528,30 @@
             "value": "승인된 대상과 앱 그룹 컨테이너를 공유합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bendrina programų grupės konteinerį su patvirtintais tiksliniais objektais."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnia kontener grupy aplikacji zatwierdzonym celom."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предоставляет одобренным целям доступ к общему контейнеру группы приложений."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir uygulama grubu kapsayıcısını onaylanmış hedeflerle paylaşır."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4301,6 +6569,18 @@
     "Some targets could not be enumerated. Check the bundle in Xcode.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر حصر بعض الأهداف. افحص الحزمة في Xcode."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Některé cíle se nepodařilo vypsat. Zkontrolujte balíček v Xcode."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4349,6 +6629,30 @@
             "value": "일부 대상을 나열할 수 없습니다. Xcode에서 번들을 확인하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepavyko išvardyti kai kurių tikslinių objektų. Patikrinkite paketą naudodami „Xcode“."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wyliczyć wszystkich celów. Sprawdź pakiet w Xcode."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Некоторые цели не удалось перечислить. Проверьте пакет в Xcode."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı hedefler listelenemedi. Paketi Xcode’da kontrol edin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4366,6 +6670,18 @@
     "Subject": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صاحب الشهادة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subjekt certifikátu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4414,6 +6730,30 @@
             "value": "인증서 주체"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifikato subjektas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podmiot certyfikatu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Субъект сертификата"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertifika sahibi"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4431,6 +6771,18 @@
     "Target App ID": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف تطبيق الهدف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID aplikace cíle"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4479,6 +6831,30 @@
             "value": "대상 앱 ID"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikslinės programos ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID aplikacji celu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ID цели"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef uygulama kimliği"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4496,6 +6872,18 @@
     "Target inventory": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة الأهداف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seznam cílů"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4544,6 +6932,30 @@
             "value": "대상 목록"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikslinių objektų sąrašas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista celów"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список целей"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef listesi"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4561,6 +6973,18 @@
     "Team ID": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف الفريق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID týmu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4607,6 +7031,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "팀 ID"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komandos ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID zespołu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идентификатор команды"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takım kimliği"
           }
         },
         "vi": {
@@ -4727,6 +7175,18 @@
     "The selected leaf is listed in the profile.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهادة الكيان النهائي المحددة مدرجة في ملف التعريف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybraný koncový certifikát je uveden v profilu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4775,6 +7235,30 @@
             "value": "선택한 최종 엔터티 인증서가 프로파일에 포함되어 있습니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinktas galutinis sertifikatas įtrauktas į profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany certyfikat końcowy jest wymieniony w profilu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранный конечный сертификат указан в профиле."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen uç sertifika profilde listeleniyor."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4792,6 +7276,18 @@
     "The signing team is derived from the new identity.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحدَّد فريق التوقيع من الهوية الجديدة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podepisující tým se odvozuje z nové identity."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4840,6 +7336,30 @@
             "value": "서명 팀은 새 서명 ID를 바탕으로 정해집니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašanti komanda nustatoma pagal naują tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zespół podpisujący jest określany na podstawie nowej tożsamości."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда подписи определяется по новым данным идентификации."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalama takımı yeni kimlikten belirlenir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4857,6 +7377,18 @@
     "The stored identity record is expired. Reimport a current identity and profile.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت صلاحية سجل الهوية المحفوظ. أعد استيراد هوية وملف تعريف ساريين."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platnost uloženého záznamu identity vypršela. Znovu importujte platnou identitu a profil."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4905,6 +7437,30 @@
             "value": "저장된 서명 ID 기록이 만료되었습니다. 유효한 서명 ID와 프로파일을 다시 가져오세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašytos tapatybės įrašas nebegalioja. Iš naujo importuokite galiojančią tapatybę ir profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisana tożsamość wygasła. Zaimportuj ponownie aktualną tożsamość i profil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия сохранённых данных идентификации истёк. Повторно импортируйте действующие данные идентификации и профиль."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kimliğin süresi dolmuş. Geçerli bir kimliği ve profili yeniden içe aktarın."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4922,6 +7478,18 @@
     "This identity was previously flagged. Verify it in your developer account and select a current identity.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبق وضع علامة على هذه الهوية. تحقّق منها في حساب المطوّر واختر هوية سارية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato identita byla dříve označena. Ověřte ji ve svém vývojářském účtu a vyberte platnou identitu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4970,6 +7538,30 @@
             "value": "이 서명 ID는 이전에 주의 표시되었습니다. 개발자 계정에서 확인하고 현재 유효한 서명 ID를 선택하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ši tapatybė jau buvo pažymėta. Patikrinkite ją savo kūrėjo paskyroje ir pasirinkite galiojančią tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta tożsamość została wcześniej oznaczona. Sprawdź ją na koncie deweloperskim i wybierz aktualną tożsamość."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эти данные идентификации ранее были отмечены. Проверьте их в учётной записи разработчика и выберите действующие данные."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kimlik daha önce işaretlendi. Geliştirici hesabınızdan kontrol edin ve geçerli bir kimlik seçin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -4987,6 +7579,18 @@
     "This is a local comparison, not an Apple trust or installation verdict.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه مقارنة محلية وليست حكمًا من Apple بشأن الثقة أو إمكانية التثبيت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jde o místní porovnání, nikoli o rozhodnutí společnosti Apple o důvěryhodnosti nebo možnosti instalace."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5035,6 +7639,30 @@
             "value": "로컬 비교 결과일 뿐, Apple의 신뢰 또는 설치 가능 여부에 대한 판정이 아닙니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai tik vietinis palyginimas, ne „Apple“ sprendimas dėl patikimumo ar diegimo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To porównanie lokalne, a nie decyzja Apple o zaufaniu lub możliwości instalacji."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это локальное сравнение, а не решение Apple о доверии или возможности установки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yerel bir karşılaştırmadır; Apple’ın güven veya yükleme kararı değildir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5052,6 +7680,18 @@
     "Trust and revocation": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثقة وإبطال الشهادات"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Důvěryhodnost a odvolání"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5100,6 +7740,30 @@
             "value": "신뢰 및 폐기 상태"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patikimumas ir atšaukimas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaufanie i unieważnienie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доверие и отзыв"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güven ve iptal"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5117,6 +7781,18 @@
     "Unlock the device and check the selected identity.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل الجهاز وتحقّق من الهوية المحددة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemkněte zařízení a zkontrolujte vybranou identitu."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5165,6 +7841,30 @@
             "value": "기기 잠금을 해제하고 선택한 서명 ID를 확인하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrakinkite įrenginį ir patikrinkite pasirinktą tapatybę."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj urządzenie i sprawdź wybraną tożsamość."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокируйте устройство и проверьте выбранные данные идентификации."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtın kilidini açın ve seçilen kimliği kontrol edin."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5182,6 +7882,18 @@
     "Unrecognized entitlement; check Apple's documentation.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استحقاق غير معروف؛ راجع وثائق Apple."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nerozpoznané oprávnění. Podívejte se do dokumentace společnosti Apple."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5230,6 +7942,30 @@
             "value": "인식할 수 없는 권한입니다. Apple 문서를 확인하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neatpažintas įgaliojimas. Žr. „Apple“ dokumentaciją."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nierozpoznane uprawnienie. Sprawdź dokumentację Apple."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестное право. Обратитесь к документации Apple."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanınmayan yetki; Apple’ın belgelerine bakın."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5247,6 +7983,18 @@
     "Unrecognized profile type": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع ملف تعريف غير معروف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nerozpoznaný typ profilu"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5295,6 +8043,30 @@
             "value": "인식할 수 없는 프로파일 유형"
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neatpažintas profilio tipas"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nierozpoznany typ profilu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестный тип профиля"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanınmayan profil türü"
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5312,6 +8084,18 @@
     "Unsigned, DER-only, multi-slice, missing or unsupported claims require Xcode or device verification.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتطلب التصريحات غير الموقّعة أو المتاحة بصيغة DER فقط أو التي تشمل بُنى متعددة أو المفقودة أو غير المدعومة التحقق باستخدام Xcode أو على الجهاز."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodepsané údaje, údaje pouze ve formátu DER, údaje pro více architektur a chybějící nebo nepodporované údaje je třeba ověřit v Xcode nebo na zařízení."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5360,6 +8144,30 @@
             "value": "서명이 없거나 DER만 있거나 여러 아키텍처로 구성된 경우, 또는 선언이 누락되었거나 지원되지 않는 경우에는 Xcode나 기기에서 검증해야 합니다."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepasirašytas deklaracijas, deklaracijas tik DER formatu, kelių architektūrų, trūkstamas ar nepalaikomas deklaracijas reikia patikrinti naudojant „Xcode“ arba įrenginyje."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deklaracje niepodpisane, tylko w formacie DER, dotyczące wielu architektur, brakujące lub nieobsługiwane wymagają sprawdzenia w Xcode lub na urządzeniu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неподписанные, представленные только в DER, относящиеся к нескольким архитектурам, отсутствующие или неподдерживаемые сведения требуют проверки в Xcode или на устройстве."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzasız, yalnızca DER biçiminde olan, birden fazla mimari içeren, eksik veya desteklenmeyen beyanların Xcode’da ya da aygıtta doğrulanması gerekir."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5377,6 +8185,18 @@
     "Use an App ID and profile covering this specific bundle.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم معرّف تطبيق وملف تعريف يشملان هذه الحزمة تحديدًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použijte identifikátor aplikace a profil, které platí pro tento konkrétní balíček."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5425,6 +8245,30 @@
             "value": "이 번들에 적용되는 앱 ID와 프로파일을 사용하세요."
           }
         },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naudokite būtent šiam paketui tinkantį programos ID ir profilį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj identyfikatora aplikacji i profilu obejmujących ten konkretny pakiet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте App ID и профиль, которые действуют именно для этого пакета."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu paketi kapsayan bir uygulama kimliği ve profil kullanın."
+          }
+        },
         "vi": {
           "stringUnit": {
             "state": "translated",
@@ -5442,6 +8286,18 @@
     "Valid from": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساري المفعول من"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platí od"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5488,6 +8344,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "유효 시작일"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galioja nuo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ważne od"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Действует с"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik başlangıcı"
           }
         },
         "vi": {
@@ -5608,6 +8488,18 @@
     "Value withheld or unsupported": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيمة محجوبة أو غير مدعومة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodnota je skrytá nebo není podporována"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5654,6 +8546,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "표시되지 않거나 지원되지 않는 값"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reikšmė nerodoma arba nepalaikoma"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartość ukryta lub nieobsługiwana"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Значение скрыто или не поддерживается"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değer gösterilmiyor veya desteklenmiyor"
           }
         },
         "vi": {
