@@ -3,25 +3,33 @@ import NimbleViews
 
 struct CertificatesInfoView: View {
     @State private var report: SignatureReview?
+    @State private var refresh = UUID()
     var cert: CertificatePair
     var body: some View {
         NBNavigationView(cert.nickname ?? ReviewWords.t("Selected signing certificate"),displayMode:.inline) {
             Form {
                 if let report { SignatureReviewSections(report:report) }
                 else { ProgressView() }
+                Button { refresh=UUID() } label: {
+                    Label(ReviewWords.t("Check again"),systemImage:"arrow.clockwise")
+                }.accessibilityIdentifier("certificateInfo.checkAgain")
                 if cert.revoked {
                     Label(ReviewWords.t("Previously flagged; verify with your developer account."),systemImage:"exclamationmark.triangle")
                 }
             }
             .toolbar { NBToolbarButton(role:.close) }
-        }.task(id:cert.objectID) {
+        }.onChange(of:cert.objectID) { _ in refresh=UUID() }
+        .task(id:refresh) {
+            let generation=refresh, original=cert.objectID
+            report=nil
             let store = Storage.shared
             let profile=store.getFile(.provision,from:cert), key=store.getFile(.certificate,from:cert)
-            let password=try? store.certificatePassword(cert)
+            let credential=store.reviewCredential(cert)
+            let flagged=cert.revoked, expired=cert.expiration.map { $0 <= Date() } ?? false
             let result = await Task.detached(priority:.utility) {
-                PublicSigningInputs.inspect(profile,key:key,password:password).summary()
+                PublicSigningInputs.inspect(profile,key:key,credential:credential).preliminary(savedFlag:flagged,storedExpired:expired)
             }.value
-            if !Task.isCancelled { report=result }
+            if !Task.isCancelled && refresh==generation && cert.objectID==original { report=result }
         }
     }
 }

@@ -12,8 +12,10 @@ struct ExternalAppFolderView: View {
     @Environment(\.dismiss) private var dismiss
     @FetchRequest(entity:CertificatePair.entity(),sortDescriptors:[NSSortDescriptor(keyPath:\CertificatePair.date,ascending:false)])
     private var certificates: FetchedResults<CertificatePair>
+    @State private var selectedIdentity: SigningReviewIdentity?
     @State private var selectedCert = UserDefaults.standard.integer(forKey:"feather.selectedCert")
     @StateObject private var reviewGate = SignatureReviewGate()
+    @State private var choosingCertificate=false
     @State private var selection: ExternalAppSelection?
     @State private var opening: Task<Void,Never>?
     @State private var busy=false
@@ -25,7 +27,10 @@ struct ExternalAppFolderView: View {
     @State private var issue: JobIssue?
     @State private var staged: (UInt64,UInt64)?
     private static let types: [UTType] = [.applicationBundle, .package, .folder]
-    private var certificate: CertificatePair? { certificates.indices.contains(selectedCert) ? certificates[selectedCert] : nil }
+    private var certificate: CertificatePair? {
+        if let selectedIdentity { return certificates.first { $0.reviewSelectionKey==selectedIdentity } }
+        return certificates.indices.contains(selectedCert) ? certificates[selectedCert] : nil
+    }
     private func t(_ key:String)->String { ExternalAppWords.t(key) }
     private enum Action { case save, existing, sign }
 
@@ -55,7 +60,7 @@ struct ExternalAppFolderView: View {
                         if selection.inspection.signatureCandidate {
                             Button(.localized("Install with existing signature")) { run(.existing) }
                         }
-                        NavigationLink { CertificatesView(selectedCert:$selectedCert) } label: {
+                        NavigationLink { CertificatesView(selectedCert:$selectedCert,selectedIdentity:$selectedIdentity) } label: {
                             if let certificate { CertificatesCellView(cert:certificate) }
                             else { Label(.localized("Choose or import a signing identity"),systemImage:"checkmark.seal") }
                         }
@@ -96,11 +101,30 @@ struct ExternalAppFolderView: View {
             }
             #endif
         }
-        .sheet(item:$reviewGate.presented,onDismiss:{ reviewGate.decide(false) }) { report in
-            SignatureReviewSheet(report:report) { reviewGate.decide($0) }
+        .sheet(item:$reviewGate.presented,onDismiss:{ reviewGate.sheetDismissed() }) { report in
+            SignatureReviewSheet(report:report, choose:{ reviewGate.choose($0,report:report.id) },
+                                 recover:{ reviewGate.recover($0,report:report.id) })
+        }
+        .sheet(isPresented:$choosingCertificate) {
+            NavigationStack {
+                CertificatesView(selectedCert:$selectedCert,selectedIdentity:$selectedIdentity)
+                    .toolbar { ToolbarItem(placement:.confirmationAction) { Button(TaskWords.text("Done")) { choosingCertificate=false } } }
+            }
+            .showingJobProgress()
+        }
+        .onChange(of:reviewGate.delivery) { request in
+            guard let request else { return }
+            Task { @MainActor in
+                guard let action=reviewGate.take(request,selected:certificate?.reviewSelectionKey), !busy else { return }
+                switch action {
+                case .checkAgain: run(.sign)
+                case .chooseAnotherIdentity: choosingCertificate=true
+                }
+            }
         }
         .onAppear {
             reviewGate.appeared()
+            if selectedIdentity == nil { selectedIdentity=certificate?.reviewSelectionKey }
             if let initialURL, !consumedInitial {
                 consumedInitial = true
                 choose(initialURL) // inspect only, never auto-commit or sign
@@ -138,6 +162,8 @@ struct ExternalAppFolderView: View {
         let streamed=virtualOTA && installationMethod != 1
         let chosen = action == .sign ? certificate : nil
         guard action != .sign || chosen != nil else {return}
+        let reviewID = action == .sign ? reviewGate.begin(identity:chosen?.reviewSelectionKey) : nil
+        guard action != .sign || reviewID != nil else {return}
         busy=true; message=nil; issue=nil; staged=nil
         opening=Task { @MainActor in
             defer { opening=nil }
@@ -152,16 +178,26 @@ struct ExternalAppFolderView: View {
                     }
                 case .existing,.sign:
                     ExternalRun.start(source:source,certificate:chosen,allowCopyFallback:allowCopy,virtualOTA:streamed,review:{ report, stop in
-                        await reviewGate.ask(report,cancelled:stop)
+                        guard let reviewID else { return false }
+                        return await reviewGate.ask(report,for:reviewID,cancelled:stop)
                     },stageResult:{ cloned,copied in staged=(cloned,copied) }) { result in
                         busy=false
                         switch result {
-                        case .failure(let error): failed(error)
-                        case .success: selection=nil; allowCopy=false; virtualOTA=false; message=t(streamed ? "Streaming package ready (installation not confirmed)" : "Temporary IPA ready")
+                        case .failure(let error):
+                            let cancelled=JobIssue.safe(error).reason == .userCancelled
+                            let intentional=reviewID.map { reviewGate.recovering($0) } ?? false
+                            if !(cancelled && intentional) { failed(error) }
+                            if let reviewID { reviewGate.ended(reviewID,cancelled:cancelled) }
+                        case .success:
+                            if let reviewID { reviewGate.ended(reviewID,cancelled:false) }
+                            selection=nil; allowCopy=false; virtualOTA=false; message=t(streamed ? "Streaming package ready (installation not confirmed)" : "Temporary IPA ready")
                         }
                     }
                 }
-            } catch { failed(error) }
+            } catch {
+                if let reviewID { reviewGate.ended(reviewID,cancelled:false) }
+                failed(error)
+            }
         }
     }
 }

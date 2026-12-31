@@ -89,6 +89,8 @@ print("PASS: offline synthetic CMS + actual selected P12 leaf, times, wrong prof
 try freshFileFixtures(t)
 reviewTrace("credential-evidence")
 try identityProblemFixtures(t)
+reviewTrace("typed-recovery-controls")
+try await exerciseReviewRecovery(t)
 reviewTrace("profile-matrix")
 try await runProfileMatrix(t, consent:testConsent)
 await testConsent(summary, report)

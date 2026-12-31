@@ -6,12 +6,42 @@ enum ReviewWords {
 
 @MainActor final class SignatureReviewGate: ObservableObject {
     @Published var presented: SignatureReview?
+    @Published private(set) var delivery: ReviewRestartState.Request?
     private let consent = SigningConsent()
-    func appeared() { consent.appeared() }
-    func left() { consent.left() }
-    func decide(_ accept: Bool) { consent.decide(accept) }
-    func ask(_ report: SignatureReview, cancelled: @escaping @Sendable () -> Bool) async -> Bool {
-        await consent.ask(report,cancelled:cancelled) { [weak self] in self?.presented=$0 }
+    private var cycle = ReviewRestartState()
+    var canBegin:Bool { cycle.canBegin }
+    func recovering(_ id:UUID)->Bool { cycle.attempt==id && cycle.recoveryRequested }
+    func appeared() { cycle.appeared(); consent.appeared() }
+    func left() { cycle.left(); consent.left(); delivery=nil }
+    func begin(identity:SigningReviewIdentity?) -> UUID? { cycle.begin(identity:identity) }
+    func ended(_ id:UUID,cancelled:Bool) {
+        cycle.ended(id,wasCancellation:cancelled); delivery=cycle.delivery
+    }
+    func sheetDismissed() {
+        guard presented == nil, let id=cycle.sheet else { return }
+        consent.decide(false,for:id) // swipe, not approval; cannot affect a new generation
+        cycle.dismissed(id); delivery=cycle.delivery
+    }
+    func choose(_ approve:Bool, report:UUID) { consent.decide(approve,for:report) }
+    func recover(_ action:ReviewRestartState.Action, report:UUID) {
+        guard let current=presented, current.id==report, !current.permitsConfirmation,
+              cycle.request(action,report:report) else { return }
+        consent.decide(false,for:report)
+    }
+    func take(_ request:ReviewRestartState.Request, selected:SigningReviewIdentity?) -> ReviewRestartState.Action? {
+        let action=cycle.take(request,selected:selected); delivery=cycle.delivery; return action
+    }
+    func ask(_ report: SignatureReview, for generation:UUID, cancelled: @escaping @Sendable () -> Bool) async -> Bool {
+        guard cycle.attempt==generation else { return false }
+        let accepted=await consent.ask(report,cancelled:cancelled) { [weak self] current in
+            guard let self else { return }
+            if let current, !self.cycle.present(current.id,for:generation) {
+                self.consent.decide(false,for:current.id); return
+            }
+            self.presented=current
+        }
+        if cancelled() || Task.isCancelled { cycle.discardRecovery(for:generation); return false }
+        return accepted
     }
 }
 
@@ -29,7 +59,9 @@ struct SignatureReviewSections: View {
                 field("Subject",leaf.subject); field("Issuer",leaf.issuer); field("Serial number",leaf.serial)
                 field("SHA-256 fingerprint",leaf.sha256)
                 field("Valid from",leaf.start.formatted()); field("Valid until",leaf.end.formatted())
-            } else { Text(ReviewWords.t("Unlock the device and check the selected identity.")) }
+            } else if let evidence=report.checks.first(where: { $0.label == "Certificate dates" }) {
+                Text(ReviewWords.t(evidence.note))
+            } else { Text(ReviewWords.t("A required signing check is incomplete.")) }
         } header: { Label(ReviewWords.t("Selected signing certificate"),systemImage:"person.text.rectangle") }
         Section {
             field("Profile name",report.profileName); field("Team name",report.teamName)
@@ -78,9 +110,44 @@ struct SignatureReviewSections: View {
 struct SignatureReviewSheet: View {
     let report: SignatureReview
     let choose: (Bool)->Void
+    let recover: (ReviewRestartState.Action)->Void
+
+    @ViewBuilder private var blockingSummary:some View {
+        if !report.permitsConfirmation {
+            Section {
+                let items = report.checks.filter(\.preventsSigning)
+                let targets = report.targets.filter { $0.checks.contains(where: \.preventsSigning) }
+                if items.isEmpty && targets.isEmpty {
+                    Text(ReviewWords.t("A required signing check is incomplete."))
+                }
+                ForEach(items) { item in
+                    VStack(alignment:.leading) {
+                        Text(ReviewWords.t(item.label)).font(.subheadline.bold())
+                        Text(ReviewWords.t(item.note)).font(.footnote)
+                    }.accessibilityElement(children:.combine)
+                }
+                ForEach(targets) { target in
+                    VStack(alignment:.leading) {
+                        Text(verbatim:target.bundleID ?? ReviewWords.t("Needs verification")).font(.subheadline.bold())
+                        ForEach(target.checks.filter(\.preventsSigning)) { item in
+                            Text(ReviewWords.t(item.label)).font(.footnote)
+                        }
+                    }.accessibilityElement(children:.combine)
+                }
+                Button { recover(.checkAgain) } label: {
+                    Label(ReviewWords.t("Check again"),systemImage:"arrow.clockwise")
+                }.accessibilityIdentifier("signingReview.checkAgain")
+                Button { recover(.chooseAnotherIdentity) } label: {
+                    Label(ReviewWords.t("Choose another identity"),systemImage:"person.2")
+                }.accessibilityIdentifier("signingReview.chooseIdentity")
+            } header: { Text(ReviewWords.t("Why signing is unavailable")) }
+              footer: { Text(ReviewWords.t("Checking again starts a new review. It does not sign the app.")) }
+        }
+    }
     var body: some View {
         NavigationStack {
             Form {
+                blockingSummary
                 Section { Text(ReviewWords.t("This is a local comparison, not an Apple trust or installation verdict.")) }
                 SignatureReviewSections(report:report)
             }
@@ -90,6 +157,7 @@ struct SignatureReviewSheet: View {
             .safeAreaInset(edge:.bottom) {
                 Button { choose(true) } label: { Label(ReviewWords.t("Confirm signing"),systemImage:"signature").frame(maxWidth:.infinity) }
                     .buttonStyle(.borderedProminent).controlSize(.large).disabled(!report.permitsConfirmation)
+                    .accessibilityIdentifier("signingReview.confirm")
                     .padding().background(.regularMaterial)
             }
         }

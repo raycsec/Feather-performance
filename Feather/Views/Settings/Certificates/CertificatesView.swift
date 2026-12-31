@@ -29,12 +29,16 @@ struct CertificatesView: View {
 	
 	//
 	private var _bindingSelectedCert: Binding<Int>?
+    // Only the two sign presenters opt into stable row identity. Existing
+    // settings/preferences keep their historical positional binding.
+    private var selectedIdentity: Binding<SigningReviewIdentity?>?
 	private var _selectedCertBinding: Binding<Int> {
 		_bindingSelectedCert ?? $_storedSelectedCert
 	}
 	
-	init(selectedCert: Binding<Int>? = nil) {
+	init(selectedCert: Binding<Int>? = nil, selectedIdentity: Binding<SigningReviewIdentity?>? = nil) {
 		self._bindingSelectedCert = selectedCert
+        self.selectedIdentity = selectedIdentity
 	}
 	
 	// MARK: Body
@@ -111,6 +115,7 @@ extension CertificatesView {
 		
 		Button {
 			_selectedCertBinding.wrappedValue = index
+            selectedIdentity?.wrappedValue = cert.reviewSelectionKey
 		} label: {
 			CertificatesCellView(
 				cert: cert
@@ -123,7 +128,7 @@ extension CertificatesView {
 			.overlay(
 				RoundedRectangle(cornerRadius: cornerRadius)
 					.strokeBorder(
-						_selectedCertBinding.wrappedValue == index ? Color.accentColor : Color.clear,
+						(selectedIdentity?.wrappedValue.map { $0 == cert.reviewSelectionKey } ?? (_selectedCertBinding.wrappedValue == index)) ? Color.accentColor : Color.clear,
 						lineWidth: 2
 					)
 			)
@@ -163,4 +168,15 @@ extension CertificatesView {
 			Storage.shared.revokagedCertificate(for: cert)
 		}
 	}
+}
+
+
+extension CertificatePair {
+    /// Historical material UUIDs are not unique constraints. Pair the actual
+    /// persistent row and its material generation; no paths, keys or secrets
+    /// are stored in defaults or the job journal.
+    var reviewSelectionKey: SigningReviewIdentity? {
+        guard !isDeleted, !objectID.isTemporaryID, let uuid else { return nil }
+        return SigningReviewIdentity(recordURI:objectID.uriRepresentation(),material:uuid)
+    }
 }

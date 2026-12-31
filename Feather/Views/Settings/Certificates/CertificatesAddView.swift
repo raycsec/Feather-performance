@@ -131,9 +131,10 @@ extension CertificatesAddView {
 			p12Password: _p12Password,
 			certificateName: _certificateName
 		) { error in
-			guard error == nil else {
-				UIAlertController.showAlertWithOk(title: .localized("Certificate"),
-					message: .localized("Import failed. Unlock the device and check the selected certificate, profile and password."))
+			if let error {
+                let details=(error as? SigningIdentityProblem).map { ReviewWords.t($0.explanation) }
+                UIAlertController.showAlertWithOk(title: .localized("Certificate"),
+                    message: details ?? ReviewWords.t("A required signing check is incomplete."))
 				return
 			}
 			_p12Password = ""; dismiss()

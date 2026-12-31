@@ -53,7 +53,7 @@ dead=(-Wl,--gc-sections); if [[ "$(uname -s)" == Darwin ]]; then dead=(-Wl,-dead
 "${CXX:-c++}" -std=c++17 -O1 -ffunction-sections -fdata-sections -I"$native" -I"$native/common" "${flags[@]}" \
     Tests/SigningReview/loaded_asset.cpp "$native/openssl.cpp" "$native"/common/{json,base64,fs,log,util}.cpp "${dead[@]}" "${link[@]}" -o "$tmp/asset"
 "$tmp/asset" "$tmp"
-swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,FreshFileFixtures,ProfileMatrix,IdentityProblems,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
+swiftc -module-cache-path "$tmp/cache" -I "$tmp/mod" Feather/Backend/Operations/JobAdmission.swift Feather/Backend/SigningReview/*.swift Tests/SigningReview/{ConcurrentReview,ControllerRecovery,FreshFileFixtures,ProfileMatrix,IdentityProblems,main}.swift "$tmp/pm.o" "${link[@]}" -o "$tmp/test"
 "$tmp/test" "$tmp"
 # P7: live Apple reference inputs are mandatory on Darwin, never replaced by portable stand-ins.
 # An optional local Linux run exercises the same consumer with explicitly labelled existing controls.

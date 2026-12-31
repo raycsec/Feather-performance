@@ -16,12 +16,14 @@ struct SigningView: View {
 	
 	@State private var _temporaryOptions: Options = OptionsManager.shared.options
 	@State private var _temporaryCertificate: Int
+    @State private var selectedIdentity:SigningReviewIdentity?
 	@State private var _isAltPickerPresenting = false
 	@State private var _isFilePickerPresenting = false
 	@State private var _isImagePickerPresenting = false
 	@State private var _isSigning = false
 	@State private var issue: JobIssue?
 	@StateObject private var reviewGate = SignatureReviewGate()
+    @State private var choosingCertificate=false
 	@State private var _selectedPhoto: PhotosPickerItem? = nil
 	@State var appIcon: UIImage?
 	
@@ -33,6 +35,7 @@ struct SigningView: View {
 	) private var certificates: FetchedResults<CertificatePair>
 	
 	private func _selectedCert() -> CertificatePair? {
+		if let selectedIdentity { return certificates.first { $0.reviewSelectionKey==selectedIdentity } }
 		guard certificates.indices.contains(_temporaryCertificate) else { return nil }
 		return certificates[_temporaryCertificate]
 	}
@@ -112,12 +115,32 @@ struct SigningView: View {
 			.disabled(_isSigning)
 			.animation(.smooth, value: _isSigning)
 		}
-        .sheet(item:$reviewGate.presented, onDismiss:{ reviewGate.decide(false) }) { report in
-            SignatureReviewSheet(report:report) { reviewGate.decide($0) }
+        .sheet(item:$reviewGate.presented, onDismiss:{ reviewGate.sheetDismissed() }) { report in
+            SignatureReviewSheet(report:report, choose:{ reviewGate.choose($0,report:report.id) },
+                                 recover:{ reviewGate.recover($0,report:report.id) })
+        }
+        .sheet(isPresented:$choosingCertificate) {
+            NavigationStack {
+                CertificatesView(selectedCert:$_temporaryCertificate,selectedIdentity:$selectedIdentity)
+                    .toolbar { ToolbarItem(placement:.confirmationAction) { Button(TaskWords.text("Done")) { choosingCertificate=false } } }
+            }
+            .showingJobProgress()
+        }
+        .onChange(of:reviewGate.delivery) { request in
+            guard let request else { return }
+            // Defer one MainActor turn: the old worker has returned, including any synchronous cleanup.
+            Task { @MainActor in
+                guard let action=reviewGate.take(request,selected:_selectedCert()?.reviewSelectionKey), !_isSigning else { return }
+                switch action {
+                case .checkAgain: _start()
+                case .chooseAnotherIdentity: choosingCertificate=true
+                }
+            }
         }
         .onDisappear { reviewGate.left() }
 		.onAppear {
             reviewGate.appeared()
+            if selectedIdentity == nil { selectedIdentity=_selectedCert()?.reviewSelectionKey }
 			if
 				let currentBundleId = app.identifier,
 				let newBundleId = _temporaryOptions.identifiers[currentBundleId]
@@ -182,14 +205,14 @@ extension SigningView {
 		NBSection(.localized("Signing")) {
 			if let cert = _selectedCert() {
 				NavigationLink {
-					CertificatesView(selectedCert: $_temporaryCertificate)
+					CertificatesView(selectedCert: $_temporaryCertificate,selectedIdentity:$selectedIdentity)
 				} label: {
 					CertificatesCellView(
 						cert: cert
 					)
 				}
 			} else {
-				NavigationLink(destination: CertificatesView(selectedCert: $_temporaryCertificate)) {
+				NavigationLink(destination: CertificatesView(selectedCert: $_temporaryCertificate,selectedIdentity:$selectedIdentity)) {
 					Label(.localized("Choose or import a signing identity"), systemImage: "checkmark.seal")
 				}
 			}
@@ -235,7 +258,7 @@ extension SigningView {
 			return
 		}
 
-		guard !_isSigning else { return }
+		guard !_isSigning, reviewGate.canBegin else { return }
 		let attempt:RouteAttempt
 		do {
 			if let routeID {
@@ -247,6 +270,7 @@ extension SigningView {
 			UIAlertController.showAlertWithOk(title:.localized("Error"),message:RouteWords.text("Cannot confirm this route. Reopen its exact library item and check storage."),isCancel:true)
 			return
 		}
+        guard let cert=_selectedCert(), let reviewID=reviewGate.begin(identity:cert.reviewSelectionKey) else { return }
 		let generator = UIImpactFeedbackGenerator(style: .light)
 		generator.impactOccurred()
 		issue = nil
@@ -256,19 +280,23 @@ extension SigningView {
 			app,
 			using: _temporaryOptions,
 			icon: appIcon,
-			certificate: _selectedCert(), jobID:attempt.jobID, publicationID:attempt.publicationID,
+			certificate: cert, jobID:attempt.jobID, publicationID:attempt.publicationID,
             inputGeneration:routeID.flatMap { SigningRoutes.shared.record($0)?.storedInput },
             sealed:{ generation in
                 if let routeID { SigningRoutes.shared.preparedOutput(routeID,attempt:attempt,generation:generation) }
             },
-            review:{ report, cancelled in await reviewGate.ask(report,cancelled:cancelled) }
+            review:{ report, cancelled in await reviewGate.ask(report,for:reviewID,cancelled:cancelled) }
 		) { result in
 			if let routeID { SigningRoutes.shared.returned(routeID,attempt:attempt,result:result) }
 			switch result {
 			case .failure(let error):
 				_isSigning = false
-				issue = JobIssue.safe(error)
+                let problem=JobIssue.safe(error)
+                let retryCancelled=problem.reason == .userCancelled
+                issue = retryCancelled && reviewGate.recovering(reviewID) ? nil : problem
+                reviewGate.ended(reviewID,cancelled:retryCancelled)
 			case .success(let signedUUID):
+                reviewGate.ended(reviewID,cancelled:false)
 				if
 					routeID == nil, _temporaryOptions.post_deleteAppAfterSigned,
 					!app.isSigned
