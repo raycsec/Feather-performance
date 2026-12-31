@@ -9,6 +9,18 @@
             "state" : "translated",
             "value" : "资料库版本不可用或记录不一致。请重新导入原安装包。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versión de la biblioteca no está disponible o es incoherente. Vuelve a importar el paquete original."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリのバージョンを利用できないか、記録に不整合があります。元のパッケージを再度読み込んでください。"
+          }
         }
       }
     },
@@ -19,6 +31,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安装包的 Payload 目录中必须有且仅有一个可读取的主应用。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payload debe contener exactamente una aplicación que se pueda leer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッケージの Payload には、読み取り可能なアプリが1つだけ含まれている必要があります。"
           }
         }
       }
@@ -31,6 +55,18 @@
             "state" : "translated",
             "value" : "安装包内容"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido del paquete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッケージの内容"
+          }
         }
       }
     },
@@ -41,6 +77,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共享的已解包数据"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetos descomprimidos compartidos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展開済みの共有オブジェクト"
           }
         }
       }
@@ -53,6 +101,18 @@
             "state" : "translated",
             "value" : "需要完整 IPA 时请选择“导出”。资料库不会另存一份完整安装包。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliza Exportar para crear un IPA. La biblioteca no conserva un archivo duplicado del paquete."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA を作成するには「書き出す」を使用してください。ライブラリにはパッケージのアーカイブを重複して保存しません。"
+          }
         }
       }
     },
@@ -63,6 +123,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在访达中打开"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir en el Finder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder で開く"
           }
         }
       }
@@ -75,6 +147,18 @@
             "state" : "translated",
             "value" : "上一页"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anterior"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前へ"
+          }
         }
       }
     },
@@ -85,6 +169,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "页码"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページ"
           }
         }
       }
@@ -97,6 +193,18 @@
             "state" : "translated",
             "value" : "下一页"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次へ"
+          }
         }
       }
     },
@@ -107,6 +215,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每次仅读取一页文件名与大小；打开文件时才读取其内容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee una página de nombres y tamaños de archivo. Solo abre los datos del contenido cuando se solicitan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル名とサイズを1ページずつ読み込みます。ファイルの中身を開くのは要求されたときだけです。"
           }
         }
       }
@@ -119,6 +239,18 @@
             "state" : "translated",
             "value" : "字节数"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バイト数"
+          }
         }
       }
     },
@@ -129,6 +261,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "权限"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permisos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モード"
           }
         }
       }
@@ -141,6 +285,18 @@
             "state" : "translated",
             "value" : "修改时间"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更日時"
+          }
         }
       }
     },
@@ -151,6 +307,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "链接目标"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destino del enlace"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リンク先"
           }
         }
       }
@@ -163,6 +331,18 @@
             "state" : "translated",
             "value" : "校验并查看小文件"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar e inspeccionar el archivo pequeño"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小さいファイルを検証して確認"
+          }
         }
       }
     },
@@ -173,6 +353,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅校验并读取这个文件，不跟随链接，也不执行安装包内的代码。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lee y verifica este archivo. No sigue enlaces ni ejecuta código del paquete."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルだけを読み取って検証します。リンクをたどったり、バンドル内のコードを実行したりすることはありません。"
           }
         }
       }
@@ -185,6 +377,18 @@
             "state" : "translated",
             "value" : "文件详情"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles del elemento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "項目の詳細"
+          }
         }
       }
     },
@@ -196,6 +400,18 @@
             "state" : "translated",
             "value" : "继续安装"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar la instalación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストールを続ける"
+          }
         }
       }
     },
@@ -206,6 +422,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入失败。请解锁设备，并检查所选证书、描述文件和密码。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo importar. Desbloquea el dispositivo y comprueba el certificado seleccionado, el perfil y la contraseña."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みに失敗しました。デバイスのロックを解除し、選択した証明書、プロファイル、パスワードを確認してください。"
           }
         }
       }
@@ -313,6 +541,18 @@
             "state" : "translated",
             "value" : "部分旧版凭据未能迁移。请解锁设备并重新打开 Feather。发生冲突的原文件会保留，不会覆盖。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron trasladar algunas credenciales antiguas. Desbloquea el dispositivo y vuelve a abrir Feather. Los originales que entren en conflicto se conservan sin sobrescribirlos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の旧認証情報を移動できませんでした。デバイスのロックを解除し、Feather を開き直してください。競合する元の情報は上書きせずに保持されます。"
+          }
         }
       }
     },
@@ -323,6 +563,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "资料库文档可在“文件”中查看；导入的凭据仅保存在本机受保护的位置。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los documentos de la biblioteca están disponibles en Archivos. Las credenciales importadas se guardan de forma privada en este dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリの書類は「ファイル」アプリで開けます。読み込んだ認証情報はこのデバイスの非公開領域に保存されます。"
           }
         }
       }
@@ -335,6 +587,18 @@
             "state" : "translated",
             "value" : "已校验 %@ 字节。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bytes verificados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ バイトを検証しました。"
+          }
         }
       }
     },
@@ -345,6 +609,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "对象池观测到的分配空间减少量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reducción observada del espacio asignado al almacén de objetos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オブジェクトプールの割り当て容量の減少（実測）"
           }
         }
       }
@@ -357,6 +633,18 @@
             "state" : "translated",
             "value" : "中断导入的重试检查点"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto de control de la importación interrumpida"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中断した読み込みのチェックポイント"
+          }
         }
       }
     },
@@ -367,6 +655,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查重试用的检查点"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar el punto de control para reintentar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行用チェックポイントを確認"
           }
         }
       }
@@ -379,6 +679,18 @@
             "state" : "translated",
             "value" : "检查点覆盖的逻辑字节数"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cobertura lógica del punto de control"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チェックポイントがカバーする論理サイズ"
+          }
         }
       }
     },
@@ -389,6 +701,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一个私有检查点可保留已验证的成员数据，供使用同一原文件重试。引用不等于再存一份内容。维护检查时，超过 24 小时或磁盘空间不足的检查点会自动过期。丢弃它不会移除资料库版本，也不一定释放磁盘块。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un punto de control privado puede conservar los datos verificados de las entradas para reintentar con el mismo original. Las referencias no son otra copia de los datos. Durante el mantenimiento, el punto de control caduca si tiene más de 24 horas o queda poco espacio. Descartarlo no elimina ninguna versión de la biblioteca y puede no liberar bloques de disco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開のチェックポイントを1つ保存し、同じ元ファイルで再試行するときに検証済みのデータを再利用できます。参照を保存してもペイロードのコピーは増えません。作成から24時間を超えた場合やディスクの空き容量が少ない場合は、メンテナンス時に自動で失効します。破棄してもライブラリのバージョンは削除されません。ディスクブロックがまったく解放されないこともあります。"
           }
         }
       }
@@ -401,6 +725,18 @@
             "state" : "translated",
             "value" : "仅丢弃刚刚检查的检查点？它可加快同一原文件的重试，已覆盖的逻辑字节数不代表可回收空间。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descartar solo el punto de control revisado? Puede acelerar un nuevo intento con el archivo original. Su cobertura lógica no garantiza que se libere ese espacio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認したチェックポイントだけを破棄しますか？ 同じ元ファイルで再試行するときは、このチェックポイントがあると処理が速くなることがあります。カバーする論理サイズ分の領域が解放される保証はありません。"
+          }
         }
       }
     },
@@ -411,6 +747,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前没有可用的重试检查点。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay un punto de control para reintentar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行用のチェックポイントはありません。"
           }
         }
       }
@@ -423,6 +771,18 @@
             "state" : "translated",
             "value" : "在「文件」中打开保留的版本"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir la versión conservada en Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持したバージョンを「ファイル」で開く"
+          }
         }
       }
     },
@@ -433,6 +793,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法打开这个「文件」目录。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir esta carpeta de Archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダを「ファイル」で開けませんでした。"
           }
         }
       }
@@ -445,6 +817,18 @@
             "state" : "translated",
             "value" : "导出的 IPA 是你的文档，位于「文件」→ Feather → Archives，不会自动清理。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las exportaciones guardadas son documentos tuyos en Archivos → Feather → Archives. No se borran automáticamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出して保存したファイルは、「ファイル」→「Feather」→「Archives」にあるユーザの書類です。自動では削除されません。"
+          }
         }
       }
     },
@@ -455,6 +839,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "私有图像与网络缓存"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cachés privadas de imágenes y de red"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開の画像キャッシュとネットワークキャッシュ"
           }
         }
       }
@@ -467,6 +863,18 @@
             "state" : "translated",
             "value" : "私有图像缓存（由缓存服务报告）"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caché privada de imágenes (según el proveedor)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開画像キャッシュ（プロバイダ報告値）"
+          }
         }
       }
     },
@@ -477,6 +885,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "图像磁盘缓存上限"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límite de disco de las imágenes privadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開画像キャッシュのディスク容量上限"
           }
         }
       }
@@ -489,6 +909,18 @@
             "state" : "translated",
             "value" : "预览图像缓存清理"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar la limpieza de la caché de imágenes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像キャッシュの削除対象を確認"
+          }
         }
       }
     },
@@ -499,6 +931,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共享 HTTP 缓存占用（系统报告）"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso del disco por la caché HTTP compartida (según el sistema)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有 HTTP キャッシュのディスク使用量（システム報告値）"
           }
         }
       }
@@ -511,6 +955,18 @@
             "state" : "translated",
             "value" : "HTTP 磁盘缓存上限"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidad de la caché HTTP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP キャッシュの容量"
+          }
         }
       }
     },
@@ -521,6 +977,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "预览 HTTP 响应缓存清理"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar la limpieza de la caché de respuestas HTTP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 応答キャッシュの削除対象を確認"
           }
         }
       }
@@ -533,6 +1001,18 @@
             "state" : "translated",
             "value" : "响应可能含有私有地址，因此不显示条目，也不复制到「文件」。清理这两类缓存不会移除 Cookie、凭据或用户下载。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas respuestas gestionadas por el proveedor pueden contener URL privadas. Sus entradas no se muestran ni se copian a Archivos. Vaciar cualquiera de las cachés no elimina cookies, credenciales ni descargas del usuario."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダが管理するこれらの応答には非公開の URL が含まれる場合があります。項目を表示したり「ファイル」にコピーしたりすることはありません。どちらのキャッシュを消去しても Cookie、認証情報、ユーザがダウンロードしたファイルは削除されません。"
+          }
         }
       }
     },
@@ -543,6 +1023,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "临时工作区"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacios de trabajo temporales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時作業領域"
           }
         }
       }
@@ -555,6 +1047,18 @@
             "state" : "translated",
             "value" : "已过保留期的分配空间估计"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asignación estimada fuera del plazo de conservación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持期限を過ぎた領域の推定割り当て容量"
+          }
         }
       }
     },
@@ -565,6 +1069,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "预览过期工作区清理"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar la limpieza de espacios de trabajo obsoletos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古い作業領域の削除対象を確認"
           }
         }
       }
@@ -577,6 +1093,18 @@
             "state" : "translated",
             "value" : "只有已识别且过期的私有工作区才是候选。正在使用的资源、近期作业及下载暂存区不会清理。共享临时 IPA 在最后一个使用方释放后，或稍后冷启动检查时回收。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se consideran espacios privados antiguos y reconocidos. Se excluyen los que estén en uso, los recientes y la bandeja privada de descargas. Los IPA temporales compartidos caducan al cesar el último uso o durante una limpieza posterior al iniciar la app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象は、Feather が識別できる古い非公開作業領域だけです。有効なリース、最近の作業、非公開のダウンロード受信箱は対象外です。共有用の一時 IPA は、最後のリース終了後、またはその後のコールド起動時の整理で失効します。"
+          }
         }
       }
     },
@@ -587,6 +1115,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未被版本引用的资料库对象"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetos de biblioteca sin referencias"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参照されていないライブラリオブジェクト"
           }
         }
       }
@@ -599,6 +1139,18 @@
             "state" : "translated",
             "value" : "验证无引用的候选对象"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar posibles objetos huérfanos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未参照の候補を検証"
+          }
         }
       }
     },
@@ -609,6 +1161,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主动检查私有清单与对象归属。只有已验证且没有任何版本引用的对象才可移除。资料库损坏或事务未完成时停止清理。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se comprueban los manifiestos privados y la propiedad de los objetos. Solo se pueden borrar objetos verificados que ninguna versión referencie. Si hay daños en la biblioteca o una transacción sin terminar, se detiene la limpieza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開のマニフェストとオブジェクトの所有関係を明示的に検証します。削除できるのは、どのバージョンからも参照されていないと確認できたオブジェクトだけです。ライブラリが破損している場合や、未完了のトランザクションがある場合は削除処理を停止します。"
           }
         }
       }
@@ -621,6 +1185,18 @@
             "state" : "translated",
             "value" : "清理后的实际观测"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observado tras la limpieza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整理後の実測値"
+          }
         }
       }
     },
@@ -631,6 +1207,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此类别观测到的占用减少量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reducción del uso de la categoría"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリ使用量の減少"
           }
         }
       }
@@ -643,6 +1231,18 @@
             "state" : "translated",
             "value" : "缓存服务可能异步腾退空间。观测值可能与事前估计及设备实际可用空间变化不同。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proveedor puede liberar espacio de forma asíncrona. Estas muestras pueden diferir de la estimación y del ahorro real en el dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダによるキャッシュの解放は非同期で行われる場合があります。ここでの測定値は、推定値やデバイス全体で実際に空いた容量と一致しないことがあります。"
+          }
         }
       }
     },
@@ -653,6 +1253,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安全储存维护"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acciones seguras de almacenamiento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全なストレージ操作"
           }
         }
       }
@@ -665,6 +1277,18 @@
             "state" : "translated",
             "value" : "仅清理这个类别？"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Vaciar solo esta categoría?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このカテゴリだけを消去しますか？"
+          }
         }
       }
     },
@@ -675,6 +1299,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "确认清理"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar limpieza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除を確定"
           }
         }
       }
@@ -687,6 +1323,18 @@
             "state" : "translated",
             "value" : "预计可清理的占用："
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso estimado que se puede limpiar:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除対象の推定使用量："
+          }
         }
       }
     },
@@ -697,6 +1345,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查时此类别没有符合清理条件的内容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el momento de la comprobación no había nada que limpiar en esta categoría."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認した時点では、このカテゴリに削除対象はありませんでした。"
           }
         }
       }
@@ -709,6 +1369,18 @@
             "state" : "translated",
             "value" : "没有执行清理。储存可能正忙、不可用或未通过完整性检查。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se autorizó la limpieza. El almacenamiento puede estar ocupado, no disponible o dañado."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除は許可されませんでした。ストレージが使用中、利用不可、または破損している可能性があります。"
+          }
         }
       }
     },
@@ -719,6 +1391,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清理已完成，仅显示实际观测到的变化。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpieza finalizada. Solo se muestran cambios medidos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整理が完了しました。実測できた変化だけを表示します。"
           }
         }
       }
@@ -731,6 +1415,18 @@
             "state" : "translated",
             "value" : "仅能迁移本应用 Signed 或 Unsigned 目录内且具有数据库记录的版本。现有签名和文件内容不会改变。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se pueden migrar las versiones registradas en la base de datos que estén en la carpeta de apps firmadas o sin firmar de esta app. No se cambian las firmas ni los archivos existentes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り込めるのは、このアプリの Signed または Unsigned フォルダにあり、データベースに登録されているバージョンだけです。既存の署名やファイルの内容は変更しません。"
+          }
         }
       }
     },
@@ -741,6 +1437,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旧版没有可证明「文件」目录归属的私有记录。Feather 无法确定这些可在外部修改的文件能否安全删除，迁移后会保留原目录，因此本页可自动回收的空间为零。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las versiones antiguas no tienen un registro privado de propiedad para su carpeta en Archivos. Feather no puede garantizar que sea seguro borrar estos archivos editables desde fuera. Se conservan tras la migración y no se recupera espacio automáticamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧バージョンには、「ファイル」内のフォルダの所有権を示す非公開の記録がありません。外部から編集できるこれらのファイルを安全に削除できるか、Feather は確認できません。移行後も「ファイル」に残るため、自動で解放できる容量はゼロです。"
           }
         }
       }
@@ -753,6 +1461,18 @@
             "state" : "translated",
             "value" : "所选旧版资料库版本"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión antigua seleccionada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した旧バージョン"
+          }
         }
       }
     },
@@ -763,6 +1483,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旧版本逻辑大小"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño lógico de la versión antigua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧バージョンの論理サイズ"
           }
         }
       }
@@ -775,6 +1507,18 @@
             "state" : "translated",
             "value" : "旧版本文件的分配空间"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado a la versión antigua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧バージョンの割り当てサイズ"
+          }
         }
       }
     },
@@ -785,6 +1529,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此处可安全回收"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio que se puede recuperar con seguridad aquí"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここで安全に解放できる容量"
           }
         }
       }
@@ -797,6 +1553,18 @@
             "state" : "translated",
             "value" : "此版本已有私有快照，原文件保留在「文件」中。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión ya tiene una instantánea privada. El original sigue en Archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンにはすでに非公開のスナップショットがあります。元のファイルは「ファイル」に残ります。"
+          }
         }
       }
     },
@@ -807,6 +1575,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "迁移并保留原文件"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrar y conservar el original"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のファイルを残して移行"
           }
         }
       }
@@ -819,6 +1599,18 @@
             "state" : "translated",
             "value" : "正在检查版本…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la versión…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョンを確認中…"
+          }
         }
       }
     },
@@ -829,6 +1621,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旧版资料库版本"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiones antiguas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧バージョン"
           }
         }
       }
@@ -841,6 +1645,18 @@
             "state" : "translated",
             "value" : "没有找到符合条件的旧版记录。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron versiones antiguas aptas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象となる旧バージョンは見つかりませんでした。"
+          }
         }
       }
     },
@@ -851,6 +1667,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "迁移旧版资料库"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migración de la biblioteca antigua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧ライブラリの移行"
           }
         }
       }
@@ -863,6 +1691,18 @@
             "state" : "translated",
             "value" : "旧资料库目录或数据库不可用。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El almacenamiento antiguo o la base de datos no están disponibles."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧ストレージまたはデータベースを利用できません。"
+          }
         }
       }
     },
@@ -873,6 +1713,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "迁移此版本至私有资料库？"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Migrar esta versión a la biblioteca privada?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンを非公開ライブラリに移行しますか？"
           }
         }
       }
@@ -885,6 +1737,18 @@
             "state" : "translated",
             "value" : "仅将所选版本纳入去重储存，不会移除「文件」中的原目录。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se añade la versión seleccionada al almacenamiento compartido. La carpeta original de Archivos no se elimina."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有ストレージに追加するのは選択したバージョンだけです。「ファイル」内の元のフォルダを削除することはありません。"
+          }
         }
       }
     },
@@ -895,6 +1759,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法验证此版本，已保留其文件。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede verificar esta versión. Se han conservado sus archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンを検証できません。ファイルは保持されています。"
           }
         }
       }
@@ -907,6 +1783,18 @@
             "state" : "translated",
             "value" : "已生成并验证私有快照，原文件已保留。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La instantánea privada verificada está lista. Se han conservado los archivos originales."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検証済みの非公開スナップショットが用意できました。元のファイルは保持されています。"
+          }
         }
       }
     },
@@ -917,6 +1805,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "版本正在使用或仍有作业运行，请在作业完成后重试。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una tarea está usando esta versión o aún se está ejecutando. Inténtalo de nuevo cuando finalicen las tareas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンをジョブが使用しているか、実行中のジョブがあります。ジョブの終了後に再試行してください。"
           }
         }
       }
@@ -929,6 +1829,18 @@
             "state" : "translated",
             "value" : "迁移已暂停，原文件仍可用。重新选择该版本可继续迁移。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migración en pausa. El original sigue disponible; selecciona la versión para reanudarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移行を一時停止しました。元のファイルは引き続き利用できます。再開するにはバージョンを選択してください。"
+          }
         }
       }
     },
@@ -939,6 +1851,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设备配对资料"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de enlace del dispositivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスのペアリングデータ"
           }
         }
       }
@@ -951,6 +1875,18 @@
             "state" : "translated",
             "value" : "受保护的恢复资料及未识别文件"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de recuperación protegidos y archivos sin identificar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保護された復旧用ファイルと未識別のファイル"
+          }
         }
       }
     },
@@ -961,6 +1897,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未识别的资料库占用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento de biblioteca no reconocido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "識別できないライブラリストレージ"
           }
         }
       }
@@ -973,6 +1921,18 @@
             "state" : "translated",
             "value" : "临时解包的导入内容"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importaciones descomprimidas temporales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時的に展開された読み込みデータ"
+          }
         }
       }
     },
@@ -983,6 +1943,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "签名时还原的工作副本"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias de trabajo para firmar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名用に展開した作業コピー"
           }
         }
       }
@@ -995,6 +1967,18 @@
             "state" : "translated",
             "value" : "临时安装和导出 IPA"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA temporales para la instalación y la exportación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール・書き出し用の一時 IPA"
+          }
         }
       }
     },
@@ -1005,6 +1989,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "传输作业的私有工作区"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacios privados de transferencia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開の転送作業領域"
           }
         }
       }
@@ -1017,6 +2013,18 @@
             "state" : "translated",
             "value" : "查看并迁移旧资料库"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar la migración de la biblioteca antigua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧ライブラリの移行を確認"
+          }
         }
       }
     },
@@ -1027,6 +2035,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "管理日志保留期限及诊断记录"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar los registros y su plazo de conservación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "診断データの保持期間とログを管理"
           }
         }
       }
@@ -1039,6 +2059,18 @@
             "state" : "translated",
             "value" : "预览缓存和无引用对象清理"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar la limpieza de caché y objetos huérfanos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュと未参照オブジェクトの削除対象を確認"
+          }
         }
       }
     },
@@ -1049,6 +2081,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下载专用暂存区"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandeja privada de descargas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開のダウンロード受信箱"
           }
         }
       }
@@ -1061,6 +2105,18 @@
             "state" : "translated",
             "value" : "已下载文件与交接记录"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento de transferencias completadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了した転送の保存領域"
+          }
         }
       }
     },
@@ -1071,6 +2127,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已交接的目录数"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpetas de entrega"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引き渡し用ディレクトリ"
           }
         }
       }
@@ -1083,6 +2151,18 @@
             "state" : "translated",
             "value" : "待交接的草稿目录数"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpetas de borradores entrantes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信中のドラフト用ディレクトリ"
+          }
         }
       }
     },
@@ -1093,6 +2173,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些私有文件由下载服务管理。导入作业会锁定正在使用的文件；中断的交接可能仍会恢复。完成、取消和过期的回收由下载服务负责；此页仅计量，不删除。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servicio de descargas gestiona estos archivos privados. Las importaciones activas mantienen su reserva; las entregas interrumpidas aún pueden reanudarse. El responsable de la transferencia gestiona la finalización, cancelación y caducidad. Esta pantalla solo muestra mediciones."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらの非公開ファイルはダウンロードサービスが管理します。読み込み中はリースが維持され、中断した引き渡しが再開する場合もあります。完了、キャンセル、期限切れは転送を管理するサービスが処理します。この画面で行うのは測定だけです。"
           }
         }
       }
@@ -1105,6 +2197,18 @@
             "state" : "translated",
             "value" : "自适应（按内容选择）"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptativo (según el contenido)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動調整（内容に応じて選択）"
+          }
         }
       }
     },
@@ -1115,6 +2219,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此设置仅控制导出的 IPA 文件，不影响此设备上的资料库。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ajuste controla los IPA exportados, no la biblioteca en este dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この設定は書き出す IPA ファイルに適用されます。このデバイス上のライブラリには影響しません。"
           }
         }
       }
@@ -1127,6 +2243,18 @@
             "state" : "translated",
             "value" : "优先写入速度"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escritura más rápida"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き込み速度を最優先"
+          }
         }
       }
     },
@@ -1137,6 +2265,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "平衡存储与速度"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento equilibrado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度と容量のバランス"
           }
         }
       }
@@ -1149,6 +2289,18 @@
             "state" : "translated",
             "value" : "优先节省空间"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priorizar el ahorro de espacio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存容量の節約を優先"
+          }
         }
       }
     },
@@ -1159,6 +2311,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新增资料库存储方式"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos nuevos de la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいライブラリデータ"
           }
         }
       }
@@ -1171,6 +2335,18 @@
             "state" : "translated",
             "value" : "所有模式都会复用相同数据。优先写入速度不压缩新增数据；平衡模式压缩明显重复的内容；优先节省空间会尝试更多有压缩潜力的内容。更改设置不会重写已有资料库，电量和内存限制优先。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos idénticos se reutilizan en todos los modos. La escritura más rápida guarda los datos nuevos sin comprimir. El modo equilibrado comprime las repeticiones claras; el de ahorro también prueba otros datos que parecen compresibles. Los cambios no reescriben la biblioteca. Tienen prioridad los límites de energía y memoria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのモードでも同一データは再利用されます。書き込み速度優先では新しいデータを圧縮せずに保存します。バランスモードでは明らかに反復のあるデータを圧縮し、容量優先ではほかの圧縮効果が見込めるデータも試します。設定を変更しても既存のライブラリは書き換えません。電力とメモリの制約が優先されます。"
+          }
         }
       }
     },
@@ -1181,6 +2357,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "储存空间管理"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestión del almacenamiento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレージ管理"
           }
         }
       }
@@ -1193,6 +2381,18 @@
             "state" : "translated",
             "value" : "实测文件占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado a archivos medido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルの割り当て容量（実測）"
+          }
         }
       }
     },
@@ -1203,6 +2403,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共享数据块"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetos compartidos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有オブジェクト"
           }
         }
       }
@@ -1215,6 +2427,18 @@
             "state" : "translated",
             "value" : "资料库元数据"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadatos de la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリのメタデータ"
+          }
         }
       }
     },
@@ -1225,6 +2449,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旧版已解包应用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes antiguos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧形式のバンドル"
           }
         }
       }
@@ -1237,6 +2473,18 @@
             "state" : "translated",
             "value" : "已导出的 IPA"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos IPA guardados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みの IPA アーカイブ"
+          }
         }
       }
     },
@@ -1248,6 +2496,18 @@
             "state" : "translated",
             "value" : "临时工作区"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacios de trabajo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業領域"
+          }
         }
       }
     },
@@ -1258,6 +2518,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "预览图片与保留的文件"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imágenes y elementos conservados en Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アートワークと「ファイル」に保持した項目"
           }
         }
       }
@@ -1365,6 +2637,18 @@
             "state" : "translated",
             "value" : "受保护的凭据文件"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos de credenciales protegidos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保護された認証情報ファイル"
+          }
         }
       }
     },
@@ -1375,6 +2659,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在统计文件占用…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo el espacio asignado a los archivos…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルの割り当て容量を測定中…"
           }
         }
       }
@@ -1387,6 +2683,18 @@
             "state" : "translated",
             "value" : "仅完成部分统计：不可用或正在变化的项目未计入。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis parcial: no se han contado las entradas no disponibles o en modificación."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のみスキャン：利用できない項目や変更中の項目は集計していません。"
+          }
         }
       }
     },
@@ -1397,6 +2705,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上次扫描"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último análisis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のスキャン"
           }
         }
       }
@@ -1409,6 +2729,18 @@
             "state" : "translated",
             "value" : "卷上当前可用空间"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio disponible ahora en el volumen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボリュームの現在の空き容量"
+          }
         }
       }
     },
@@ -1419,6 +2751,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "卷总容量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidad del volumen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボリュームの容量"
           }
         }
       }
@@ -1431,6 +2775,18 @@
             "state" : "translated",
             "value" : "重新扫描"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a analizar el almacenamiento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレージを再スキャン"
+          }
         }
       }
     },
@@ -1441,6 +2797,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以上只统计各分类中文件实际分配的块，不是整台设备的用量，也不代表可释放空间。共享对象引用和硬链接不重复计算；APFS 克隆的分配量可能重叠。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son bloques asignados a archivos en las categorías medidas, no el uso de todo el dispositivo ni espacio libre garantizado. Las referencias a objetos compartidos y los enlaces físicos no se cuentan dos veces. Las asignaciones de clones APFS pueden solaparse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定対象カテゴリのファイルに割り当てられたブロック数に基づく値です。デバイス全体の使用量でも、確実に解放できる容量でもありません。共有オブジェクトへの参照やハードリンクは二重に集計しません。APFS クローンの割り当て領域は重複する場合があります。"
           }
         }
       }
@@ -1453,6 +2821,18 @@
             "state" : "translated",
             "value" : "资料库版本"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiones de la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリのバージョン"
+          }
         }
       }
     },
@@ -1463,6 +2843,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快照版本数"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiones guardadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みバージョン"
           }
         }
       }
@@ -1475,6 +2867,18 @@
             "state" : "translated",
             "value" : "所有快照的逻辑数据量"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido lógico de todas las versiones"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全バージョンのペイロードの論理サイズ"
+          }
         }
       }
     },
@@ -1485,6 +2889,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "去重后对象的存储表示大小"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representación almacenada de objetos únicos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一意のオブジェクトの保存形式でのサイズ"
           }
         }
       }
@@ -1497,6 +2913,18 @@
             "state" : "translated",
             "value" : "共享对象池磁盘占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado al almacén de objetos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オブジェクトプールの割り当て容量"
+          }
         }
       }
     },
@@ -1507,6 +2935,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近一次签名：新增逻辑内容大小"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última firma: contenido lógico nuevo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近の署名：新規ペイロードの論理サイズ"
           }
         }
       }
@@ -1519,6 +2959,18 @@
             "state" : "translated",
             "value" : "最近签名：新增对象的存储表示大小"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última firma: representación almacenada nueva"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近の署名：新規データの保存形式でのサイズ"
+          }
         }
       }
     },
@@ -1529,6 +2981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有实测记录的签名新增量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incrementos de firma con mediciones"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定済みの署名による追加分"
           }
         }
       }
@@ -1541,6 +3005,18 @@
             "state" : "translated",
             "value" : "已测量的签名版本"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiones firmadas medidas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定済みの署名済みバージョン"
+          }
         }
       }
     },
@@ -1551,6 +3027,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "签名新增量为保存该版本时新增的未压缩对象字节，并非删除该版本能释放的磁盘空间。没有历史记录的旧版本会标为未测量。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los incrementos de firma cuentan los bytes de objetos nuevos sin comprimir al confirmar los cambios; no son los bytes físicos liberados al borrar una versión firmada. Las versiones antiguas sin registro de confirmación no están medidas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名による追加分は、確定時に追加された新しいオブジェクトの非圧縮バイト数です。署名済みバージョンを削除して物理的に解放されるバイト数ではありません。記録のない旧バージョンは未測定のままです。"
           }
         }
       }
@@ -1563,6 +3051,18 @@
             "state" : "translated",
             "value" : "临时工作区与使用状态"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacios de trabajo y reservas de uso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業領域とリース"
+          }
         }
       }
     },
@@ -1573,6 +3073,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在使用的工作区占用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado a carpetas reservadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リース中の作業領域の割り当て容量"
           }
         }
       }
@@ -1585,6 +3097,18 @@
             "state" : "translated",
             "value" : "正在使用的工作区数"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpetas con reserva observadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認されたリース中のディレクトリ"
+          }
         }
       }
     },
@@ -1595,6 +3119,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他近期工作区"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros espacios de trabajo actuales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他の現行の作業領域"
           }
         }
       }
@@ -1607,6 +3143,18 @@
             "state" : "translated",
             "value" : "已超过旧工作区保留期"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuera del plazo de vigencia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古い作業の保持期限を超過"
+          }
         }
       }
     },
@@ -1617,6 +3165,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进行中的任务"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tareas en ejecución"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実行中のジョブ"
           }
         }
       }
@@ -1629,6 +3189,18 @@
             "state" : "translated",
             "value" : "签名临时副本和正在提供给安装服务的归档由对应任务管理。超过保留期只表示可供系统检查；仍在使用的工作区受保护，不能从此页面删除。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las tareas gestionan sus copias temporales para firmar y los archivos que sirven para instalar. Una carpeta antigua solo es candidata a limpieza; se protege cualquier uso activo. No se pueden eliminar desde esta pantalla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名用の一時作業コピーとインストール用に配信されるアーカイブは各ジョブが管理します。古いディレクトリは削除候補にすぎず、有効なリースは保護されます。この画面から削除することはできません。"
+          }
         }
       }
     },
@@ -1639,6 +3211,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "各类空间明细"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles del almacenamiento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレージの詳細"
           }
         }
       }
@@ -1651,6 +3235,18 @@
             "state" : "translated",
             "value" : "旧版导入的完整应用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes importados antiguos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧形式の読み込み済みバンドル"
+          }
         }
       }
     },
@@ -1661,6 +3257,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旧版签名的完整应用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes firmados antiguos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧形式の署名済みバンドル"
           }
         }
       }
@@ -1673,6 +3281,18 @@
             "state" : "translated",
             "value" : "私有索引与资料库显示数据"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadatos privados y vistas de la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開のメタデータとライブラリの表示用データ"
+          }
         }
       }
     },
@@ -1683,6 +3303,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存的日志段数"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmentos de registro confirmados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定済みのログセグメント"
           }
         }
       }
@@ -1695,6 +3327,18 @@
             "state" : "translated",
             "value" : "私有日志磁盘占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado a registros privados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開ログの割り当て容量"
+          }
         }
       }
     },
@@ -1705,6 +3349,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "私有网络缓存（缓存服务报告）"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caché de red privada (tamaño notificado)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開ネットワークキャッシュ（報告サイズ）"
           }
         }
       }
@@ -1717,6 +3373,18 @@
             "state" : "translated",
             "value" : "私有分类只显示合计，不扫描钥匙串内容、外部来源或系统缓存。此处不能清理资料库版本、导出的安装包、凭据或私有索引。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las categorías privadas solo muestran totales. No se analizan el llavero, los orígenes externos ni las cachés propias del sistema. Aquí no se pueden limpiar las versiones persistentes, las exportaciones, las credenciales ni los índices privados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開カテゴリでは合計のみ表示します。キーチェーンの内容、外部ソース、システム自身のキャッシュはスキャンしません。永続保存されるライブラリのバージョン、書き出し済みファイル、認証情報、非公開インデックスはここでは削除できません。"
+          }
         }
       }
     },
@@ -1727,6 +3395,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "可重新生成的预览"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vistas previas regenerables"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生成可能なプレビュー"
           }
         }
       }
@@ -1739,6 +3419,18 @@
             "state" : "translated",
             "value" : "已管理预览的磁盘占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado a vistas previas gestionadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理対象プレビューの割り当て容量"
+          }
         }
       }
     },
@@ -1749,6 +3441,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“文件”中其他项目的占用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro espacio asignado en Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」内のその他の割り当て容量"
           }
         }
       }
@@ -1761,6 +3465,18 @@
             "state" : "translated",
             "value" : "查看并清理选定预览"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar y borrar las vistas previas seleccionadas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したプレビューを確認して消去"
+          }
         }
       }
     },
@@ -1771,6 +3487,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未测量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin medir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未測定"
           }
         }
       }
@@ -1783,6 +3511,18 @@
             "state" : "translated",
             "value" : "逻辑大小："
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lógico:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "論理サイズ："
+          }
         }
       }
     },
@@ -1794,6 +3534,18 @@
             "state" : "translated",
             "value" : "磁盘占用："
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asignado:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "割り当てサイズ："
+          }
         }
       }
     },
@@ -1801,6 +3553,18 @@
       "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用中"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En uso"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用中"
@@ -1816,6 +3580,18 @@
             "state" : "translated",
             "value" : "上次清理"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última limpieza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の整理"
+          }
         }
       }
     },
@@ -1826,6 +3602,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已确认删除的文件分配量"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio verificado desvinculado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リンクを解除した検証済みファイルの割り当て容量"
           }
         }
       }
@@ -1838,6 +3626,18 @@
             "state" : "translated",
             "value" : "实测卷可用空间变化"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio observado del espacio libre en el volumen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボリュームの空き容量の変化（実測）"
+          }
         }
       }
     },
@@ -1848,6 +3648,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "卷可用空间还会受设备上其他活动影响。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los cambios de espacio libre también reflejan otras actividades del dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き容量の変化には、デバイス上のほかの処理も影響します。"
           }
         }
       }
@@ -1860,6 +3672,18 @@
             "state" : "translated",
             "value" : "预计可删除的文件分配量：%@。共享文件和被修改的文件会保留。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado que se estima extraíble: %@. Se conservan los archivos compartidos y modificados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除可能なファイルの推定割り当て容量：%@。共有中または変更済みのファイルは保持されます。"
+          }
         }
       }
     },
@@ -1870,6 +3694,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "预览缓存"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caché de vistas previas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビューキャッシュ"
           }
         }
       }
@@ -1882,6 +3718,18 @@
             "state" : "translated",
             "value" : "资料库图标预览"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vistas previas de iconos de la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリアイコンのプレビュー"
+          }
         }
       }
     },
@@ -1892,6 +3740,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feather 内置图像预览"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vistas previas de imágenes de Feather"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather アートワークのプレビュー"
           }
         }
       }
@@ -1904,6 +3764,18 @@
             "state" : "translated",
             "value" : "在“文件”中打开 Feather 缓存"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir la caché de Feather en Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」で Feather のキャッシュを開く"
+          }
         }
       }
     },
@@ -1914,6 +3786,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已管理文件的逻辑大小"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño lógico gestionado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理対象の論理サイズ"
           }
         }
       }
@@ -1926,6 +3810,18 @@
             "state" : "translated",
             "value" : "已管理文件的磁盘占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado gestionado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理対象の割り当て容量"
+          }
         }
       }
     },
@@ -1936,6 +3832,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不重复的已管理文件数"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos únicos gestionados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重複を除いた管理対象ファイル数"
           }
         }
       }
@@ -1948,6 +3856,18 @@
             "state" : "translated",
             "value" : "“文件”中仅显示可重新生成的预览。网络图片可能涉及隐私，仍单独保存在网络缓存中。此处不会清理凭据、安装包或操作记录。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se comparten en Archivos las vistas previas regenerables. Las imágenes de red pueden ser privadas y permanecen en una caché aparte. Aquí nunca se borran credenciales, paquetes instalados ni el historial de operaciones."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」で共有するのは再生成可能なプレビューだけです。ネットワーク画像には非公開のものもあるため、別のネットワークキャッシュに保持されます。ここで認証情報、インストール済みパッケージ、操作履歴が消去されることはありません。"
+          }
         }
       }
     },
@@ -1958,6 +3878,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "逻辑大小"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño lógico"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "論理サイズ"
           }
         }
       }
@@ -1970,6 +3902,18 @@
             "state" : "translated",
             "value" : "磁盘占用"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio asignado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "割り当てサイズ"
+          }
         }
       }
     },
@@ -1980,6 +3924,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缺失或不可用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausente o no disponible"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つからないか利用不可"
           }
         }
       }
@@ -1992,6 +3948,18 @@
             "state" : "translated",
             "value" : "清理此分类"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaciar esta categoría"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このカテゴリを消去"
+          }
         }
       }
     },
@@ -2002,6 +3970,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他普通文件"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros archivos normales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他の通常ファイル"
           }
         }
       }
@@ -2014,6 +3994,18 @@
             "state" : "translated",
             "value" : "可在“文件”中查看 Previews 和 Recovered Items 内的其他文件。清理操作不会递归删除不认识的文件夹。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes revisar los demás archivos de las carpetas de vistas previas y elementos recuperados en Archivos. La limpieza nunca borra carpetas desconocidas de forma recursiva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previews と Recovered Items にあるその他のファイルはユーザのものです。「ファイル」で確認してください。整理の際、認識できないフォルダを再帰的に削除することはありません。"
+          }
         }
       }
     },
@@ -2024,6 +4016,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试未完成的回收"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar la liberación pendiente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留中の領域解放を再試行"
           }
         }
       }
@@ -2036,6 +4040,18 @@
             "state" : "translated",
             "value" : "跨分类的相同预览只存一份。清理某个分类不会删除其他分类仍在使用的文件。外部修改的文件会保留；缺失的预览可按需重建。磁盘占用为文件系统实测值，不等于清理后一定能释放的空间。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las vistas previas idénticas comparten un archivo entre categorías. Al vaciar una categoría se conservan los archivos que aún se usan en otras. Se mantienen los archivos modificados; las vistas previas que faltan se regeneran cuando se necesitan. Los bytes asignados son mediciones del sistema de archivos, no una promesa de espacio libre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同一のプレビューはカテゴリをまたいで1つのファイルを共有します。カテゴリを消去しても、ほかの場所で使用中のファイルは保持されます。変更済みのファイルは残り、見つからないプレビューは必要に応じて再生成されます。割り当てバイト数はファイルシステムでの測定値であり、その分の空き容量を保証するものではありません。"
+          }
         }
       }
     },
@@ -2046,6 +4062,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清理所选分类的预览？"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar las vistas previas seleccionadas?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したプレビューを消去しますか？"
           }
         }
       }
@@ -2058,6 +4086,18 @@
             "state" : "translated",
             "value" : "此分类正在使用，请在预览生成后重试。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta categoría está en uso. Inténtalo de nuevo cuando termine la vista previa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このカテゴリは使用中です。プレビューの完了後に再試行してください。"
+          }
         }
       }
     },
@@ -2068,6 +4108,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缓存文件夹不可用，未改动其他文件。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta de caché no está disponible. No se han modificado otros archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュフォルダを利用できません。ほかのファイルは変更していません。"
           }
         }
       }
@@ -2080,16 +4132,17 @@
             "state" : "translated",
             "value" : "无法读取私有缓存索引，现有文件已保留。"
           }
-        }
-      }
-    },
-    "Choose IPA or TIPA" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "zh-Hans" : {
+        },
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择 IPA 或 TIPA"
+            "value" : "No se puede leer el catálogo privado de la caché. Se han conservado los archivos existentes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非公開のキャッシュカタログを読み取れません。既存のファイルは保持されています。"
           }
         }
       }
@@ -2102,6 +4155,18 @@
             "state" : "translated",
             "value" : "从“文件”或外接驱动器选择安装包。Feather 就地只读原包，在此设备的私有临时空间解包和签名，不会写回来源文件。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un archivo en Archivos o en una unidad externa. Feather lee el original donde está y utiliza un área privada de este dispositivo para descomprimir y firmar. No modifica el origen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」または外付けドライブからアーカイブを選んでください。Feather は元のファイルをその場所で読み取り、展開と署名はこのデバイスの非公開の一時領域で行います。元のファイルは変更しません。"
+          }
         }
       }
     },
@@ -2112,6 +4177,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择或导入签名身份"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir o importar una identidad de firma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名用の識別情報を選択または読み込み"
           }
         }
       }
@@ -2124,6 +4201,18 @@
             "state" : "translated",
             "value" : "返回资料库继续"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar en la biblioteca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリで続ける"
+          }
         }
       }
     },
@@ -2134,6 +4223,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入失败。请确认文件可读、每个 PEM 不超过 256 KiB，且私钥与已获信任的 localhost 证书匹配。原有身份未更改。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo importar. Comprueba el acceso a los archivos, que cada PEM no supere los 256 KiB y que la clave corresponda a un certificado localhost de confianza. La identidad anterior no ha cambiado."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みに失敗しました。ファイルにアクセスできるか、各 PEM が 256 KiB 以下か、秘密鍵が信頼済みの localhost 証明書と一致するかを確認してください。以前の識別情報は変更されていません。"
           }
         }
       }
@@ -2146,6 +4247,18 @@
             "state" : "translated",
             "value" : "导入 localhost TLS 身份"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar una identidad TLS para localhost"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "localhost の TLS 識別情報を読み込む"
+          }
         }
       }
     },
@@ -2156,6 +4269,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在从“文件”导入"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importando desde Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」から読み込み中"
           }
         }
       }
@@ -2168,6 +4293,18 @@
             "state" : "translated",
             "value" : "保留现有签名并安装"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar con la firma existente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "既存の署名でインストール"
+          }
         }
       }
     },
@@ -2178,6 +4315,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "资料库项目不可用"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elemento de la biblioteca no disponible"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリ項目を利用できません"
           }
         }
       }
@@ -2190,6 +4339,18 @@
             "state" : "translated",
             "value" : "本地 HTTPS"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS local"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカル HTTPS"
+          }
         }
       }
     },
@@ -2200,6 +4361,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本地 HTTPS 通过设备回环地址将安装包交给 iOS。配对安装使用你自己设备上已授权的配对记录。两种方式都由 iOS 验证应用。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS local entrega el paquete a iOS por la interfaz de bucle local. La instalación enlazada utiliza un registro de enlace autorizado para tu propio dispositivo. iOS verifica la aplicación en ambos casos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカル HTTPS はループバック経由でパッケージを iOS に渡します。ペアリングによるインストールでは、このデバイス用に承認されたペアリング記録を使います。どちらの場合も、アプリを検証するのは iOS です。"
           }
         }
       }
@@ -2212,6 +4385,18 @@
             "state" : "translated",
             "value" : "本地 HTTPS 身份"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identidad HTTPS local"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカル HTTPS の識別情報"
+          }
         }
       }
     },
@@ -2222,6 +4407,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检测到签名不代表验证通过。你可以不改动应用直接安装，也可以选择用自己的身份重新签名。最终由 iOS 验证。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no se ha verificado ninguna firma. Instala sin modificar la app o vuelve a firmarla expresamente con tu propia identidad. iOS realiza la verificación final."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名はまだ検証されていません。アプリを変更せずにインストールするか、自分の識別情報を使って明示的に再署名してください。最終的な検証は iOS が行います。"
           }
         }
       }
@@ -2234,6 +4431,18 @@
             "state" : "translated",
             "value" : "配对设备"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo enlazado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペアリング済みデバイス"
+          }
         }
       }
     },
@@ -2244,6 +4453,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存 TLS 身份"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar la identidad TLS"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS 識別情報を保存"
           }
         }
       }
@@ -2256,6 +4477,18 @@
             "state" : "translated",
             "value" : "分别选择证书链（叶证书在前）和匹配的 PEM 私钥。请仅选择你自己管理的文件。Feather 只读原文件，不会改写。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona por separado la cadena de certificados (primero el certificado final) y la clave privada PEM correspondiente. Elige solo archivos que controles. Los originales se leen, no se modifican."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "証明書チェーン（リーフ証明書が先頭）と、対応する PEM 秘密鍵を別々に選択してください。自分が管理するファイルだけを選んでください。元のファイルは読み取るだけで、変更しません。"
+          }
         }
       }
     },
@@ -2266,6 +4499,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从“文件”直接签名"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firmar desde Archivos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」から署名"
           }
         }
       }
@@ -2278,6 +4523,18 @@
             "state" : "translated",
             "value" : "检测到签名"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firma detectada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名を検出"
+          }
         }
       }
     },
@@ -2288,6 +4545,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TLS 身份已保存到应用私有目录。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La identidad TLS se ha guardado de forma privada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS 識別情報を非公開領域に保存しました。"
           }
         }
       }
@@ -2300,6 +4569,18 @@
             "state" : "translated",
             "value" : "导入可继续进行，不再自动打开签名选项。完成后可在资料库中找到此应用。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La importación puede finalizar sin abrir las opciones de firma. Busca la app importada en tu biblioteca."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名オプションを開かずに読み込みを完了できます。読み込んだアプリはライブラリにあります。"
+          }
         }
       }
     },
@@ -2310,6 +4591,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法打开所选文件。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir el archivo seleccionado."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したファイルを開けませんでした。"
           }
         }
       }
@@ -2322,6 +4615,18 @@
             "state" : "translated",
             "value" : "找不到该项目，未选取其他应用。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este elemento ya no está disponible. No se seleccionó ninguna otra app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この項目は利用できなくなりました。ほかのアプリは選択されていません。"
+          }
         }
       }
     },
@@ -2332,6 +4637,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择你自己的 localhost TLS 身份。证书必须已获此设备信任；导入后的私有副本在“文件”中不可见。Feather 不会下载密钥，也不会更改系统信任设置。若没有此身份，请使用已授权的配对安装。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliza tu propia identidad TLS válida para localhost y en la que este dispositivo ya confíe. Su copia privada no es visible en Archivos. Feather nunca descarga claves ni cambia la confianza del dispositivo. Sin esta identidad, utiliza la instalación enlazada autorizada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスですでに信頼されている、localhost に有効なご自身の TLS 識別情報を使用してください。非公開のコピーは「ファイル」には表示されません。Feather が鍵をダウンロードしたり、デバイスの信頼設定を変更したりすることはありません。この識別情報がない場合は、承認済みのペアリングによるインストールを使用してください。"
           }
         }
       }
@@ -25100,6 +27417,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配对文件不可用并且与设备不匹配，请导入可用的的配置文件。"
+          }
+        }
+      }
+    },
+    "Choose IPA, TIPA or ZIP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 IPA、TIPA 或 ZIP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir un archivo IPA, TIPA o ZIP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA、TIPA、または ZIP を選択"
+          }
+        }
+      }
+    },
+    "Public source icons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公开来源图标"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iconos de orígenes públicos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開ソースのアイコン"
+          }
+        }
+      }
+    },
+    "Total image disk budget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图像磁盘总配额"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límite total de disco para imágenes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像用ディスク容量の合計上限"
+          }
+        }
+      }
+    },
+    "Only rebuildable previews are shared in Files. Eligible anonymous public source icons are stored as clean thumbnails. Other network images stay private. Credentials, packages and history are never cleared here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“文件”App 中仅提供可重新生成的预览。符合条件且无需身份验证的公开来源图标以移除元数据的缩略图保存，其他网络图片保持私有。此处不会清理凭据、安装包或历史记录。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se comparten en Archivos las vistas previas regenerables. Los iconos públicos aptos obtenidos sin credenciales se guardan como miniaturas sin metadatos. Las demás imágenes de red siguen siendo privadas. Aquí nunca se borran credenciales, paquetes ni historial."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」で共有するのは再生成可能なプレビューだけです。条件を満たす、匿名で取得できる公開ソースのアイコンは、余分なデータを除いたサムネイルとして保存します。ほかのネットワーク画像は非公開のままです。ここで認証情報、パッケージ、履歴が消去されることはありません。"
           }
         }
       }

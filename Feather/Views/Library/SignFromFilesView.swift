@@ -142,7 +142,7 @@ struct SignFromFilesView: View {
         }
     }
     private var choose:some View {
-        Button(.localized("Choose IPA or TIPA"),systemImage:"folder") { picking=true }
+        Button(.localized("Choose IPA, TIPA or ZIP"),systemImage:"folder") { picking=true }
     }
     private func read(_ file:URL) {
         recognition?.cancel()
