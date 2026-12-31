@@ -7,7 +7,7 @@ import Foundation
             let picked=try PackageDownloadAddress.manual(" \n"+input+"\t")
             precondition(picked.absoluteString==URL(string:input)!.absoluteString)
         }
-        for bad in ["","example.com/file.ipa","/archive.ipa","file:///tmp/file.ipa","ftp://example.com/A","https://host.invalid/inner space","https://host.invalid:99999/a","https://github.com/acme/app/releases","https://github.com/acme/app/releases/tag/v1","https://github.com/acme/app/releases/latest"]{
+        for bad in ["","example.com/file.ipa","/archive.ipa","file:///tmp/file.ipa","ftp://example.com/A","https://host.invalid/inner space","https://host.invalid:99999/a","https://github.com/acme/app/releases","https://github.com/acme/app/releases/tag/v1","https://github.com/acme/app/releases/latest","https://www.github.com/acme/app/releases/tag/v1",String(repeating:" ",count:32_768)+ordinary]{
             precondition((try? PackageDownloadAddress.manual(bad)) == nil)
         }
         let encoded=signed.addingPercentEncoding(withAllowedCharacters:.alphanumerics)!

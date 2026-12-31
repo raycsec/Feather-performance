@@ -7,6 +7,7 @@ enum PackageDownloadAddress {
     enum InputError: Error, Equatable { case invalidAddress, releasePage }
 
     static func manual(_ raw: String) throws -> URL {
+        guard raw.utf8.count <= 16_448 else { throw InputError.invalidAddress }
         let s=raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty, s.utf8.count<=16_384,
               !s.unicodeScalars.contains(where:{ CharacterSet.whitespacesAndNewlines.contains($0) || CharacterSet.controlCharacters.contains($0) }),
@@ -15,7 +16,7 @@ enum PackageDownloadAddress {
         // A release page contains an HTML list; it is unsafe to guess which asset was
         // intended. latest/download and releases/download remain valid direct endpoints.
         let path=u.path.split(separator:"/")
-        if host.lowercased()=="github.com", path.count>=3, path[2]=="releases",
+        if ["github.com","www.github.com"].contains(host.lowercased()), path.count>=3, path[2]=="releases",
            (path.count==3 || path[3]=="tag" || path[3]=="expanded_assets" || (path.count==4 && path[3]=="latest")) {
             throw InputError.releasePage
         }

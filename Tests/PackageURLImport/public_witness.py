@@ -9,7 +9,11 @@ def h(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def invoke(*args,**env):
  p=subprocess.run(list(map(str,args)),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,timeout=135,env={**os.environ,**env})
- return p.returncode,json.loads(p.stdout.splitlines()[-1])
+ lines=p.stdout.splitlines()
+ if not lines: raise RuntimeError(f'{P(args[0]).name} produced no receipt (exit {p.returncode}); no positive transport/import result')
+ try: parsed=json.loads(lines[-1])
+ except json.JSONDecodeError as e:raise RuntimeError(f'{P(args[0]).name} produced no structured receipt') from e
+ return p.returncode,parsed
 def route(t,archive,expected,tools):
  st=t/'store';st.mkdir();uid=str(uuid.uuid4())
  rc,plan=invoke(tools/'direct','capture',archive,st,uid,FAR_HASH='1');assert rc==0

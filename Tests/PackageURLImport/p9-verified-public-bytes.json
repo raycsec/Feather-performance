@@ -1,0 +1,54 @@
+[
+  {
+    "case": "ordinary",
+    "origin": "public-response-verified-before-fix",
+    "srcSHA": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+    "route": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 25397096,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "9893b7c1dfdb4010caffbf4160533a6941d0ea9b88fbd78021614e3bdbec77a9"
+    }
+  },
+  {
+    "case": "ordinary",
+    "origin": "original-file",
+    "srcSHA": "b51195c466dcf541296588f90c1ceb680414fb6404c02a23e83ed3e562a70115",
+    "route": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 25397096,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "cb979af4b7116113535246af9df213321e0d5a73c1d11f4e238023f87845ee64"
+    }
+  },
+  {
+    "case": "store",
+    "origin": "public-response-verified-before-fix",
+    "srcSHA": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+    "route": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 36883655,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "055df8955482c275c4b75a43fe9d7ccc6c03933517b8268dc1f02075951d2332"
+    }
+  },
+  {
+    "case": "store",
+    "origin": "original-file",
+    "srcSHA": "837b900c50d5a156c26153fa8a5e80fecc8d43d1ababf0096a91f75fe9325693",
+    "route": {
+      "directResult": 15,
+      "originalBytesFingerprinted": 36883655,
+      "compatibilityExtractedBytes": 36872167,
+      "verifiedRestoredFiles": 31,
+      "bundleID": "com.raysec.IMUNavigator",
+      "seal": "80a82c03a18a0236f9db60abf254bbf0ac6adbb09f1e2c68c3780e3739f6c471"
+    }
+  }
+]

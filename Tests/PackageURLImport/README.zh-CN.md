@@ -28,3 +28,7 @@ python3 -B Tests/PackageURLImport/public_witness.py --tools /new/work/tools --re
 需要 Swift、C、zlib/OpenSSL（Linux）。`--originals /path/to/official-download-folder` 另用完全相同的两份官方原件对照；只打开预设文件。仅核旧源码已知回归时使用 `--expect-p8`，正式候选验收不允许该选项。回环 HTTP 的不同状态/断续另由 DownloadInbox 套件验证。公共资产无法访问或更换内容时会退出不通过；不记录签名重定向查询。
 
 真实 Apple 补充门：现有 Intel Release P2 UI build 成功后运行 `python3 -B Tests/PackageURLImport/apple_ui.py --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P9-public-URL.json"`。它创建自己的新 iOS 26.2 模拟器，重用同一已编译 Release；从资料库实际输入公开的普通及 STORE 直链，两案各有独立无旧数据的测试应用，观察导入、进程重启后的实际库行，再独立查询相同 SHA/大小的导入收据、存储封印、SQLite 行与实际还原的31个文件。两份 ZIP 归档不同但所有应用内容相同；未重置沙盒或仅看到相同 bundle ID 不能通过。一项失败不跳过另一项。通过标准为两个 XCTest 都无跳过、所有字节均核对，仍不证明实体 iPhone 或签名安装。仅上传匿名 JSON，不上传输入、模拟器容器或 XCResult。未执行真实 Apple 步骤前不得称其已通过。
+
+### P9 窄修验证
+
+以 `84968c8` 的 ZIP 兼容修复及 `2bb8810` 的原生证据修复重编实际 native 实现，把上面**已实际下载且校验通过的两份响应体**和两份 SHA 相同的本地原件重新输入：[逐项记录](p9-verified-public-bytes.json)。两包各两种来源均走经校验的 15→兼容解包，CAS 保存/验证/还原后，31 个文件全量逐字节 SHA 比对通过。此对照没有改变任何 IMU/Feather 实物，没有替代正式 iOS Release 的资料库界面与持久化验收。
