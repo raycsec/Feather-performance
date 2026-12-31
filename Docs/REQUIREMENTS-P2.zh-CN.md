@@ -7,7 +7,7 @@
 | R02 大包 .app 定位 | 已验证（归档层）。`Tests/ArchiveIdentity`、`Tests/ArchiveDirect`、`Tests/ArchiveIO` 保留 ZIP64 边界、唯一根、路径安全、缺件/歧义拒绝。 | 不猜选多个主 app。 |
 | R03 20/30 GB 全流程 | 部分实现。早期 20/30 GiB 稀疏完整读与本轮密集小样本是不同证据。 | 稠密包的实机签/安/速度、能耗和峰值。 |
 | R04 外盘只读直接签 | 部分实现。Files 收条、只读 pin、`SigningRoutes.swift` 和 `Tests/SigningRoute`；可核验精确 generation 后再做私有签名副本。 | 物理热拔插、锁屏/重选、用户签名及安装。 |
-| R05 按需读取 | 已验证（原生数据通路）。固定偏移/块读取；新 ZIP 写出环有限容量，绝不按输入包长申请 RAM；见 `Tests/Performance2/test_fragments.py`。 | 个别第三方解析器并无常量内存证明。 |
+| R05 按需读取 | 已验证（原生数据通路）。固定偏移/块读取；新 4 路写出在本机真实验证 4,295,032,833 字节的稀疏成员（ZIP64、读到 EOF、CRC/累积 SHA），输出 19,071,761 B；不等于稠密超大包。写出环有限容量，见 `Tests/Performance2/test_fragments.py`。 | 个别第三方解析器并无常量内存证明。 |
 | R06 扩展内存 | 部分实现。保留 `Scripts/build-with-memory-capabilities.py` profile 联校与 `FMBAvailableBytes`。无授权自动保守运行。 | 真实获批 profile/精确匹配设备。 |
 | R07 多签主体复用 | 已验证（对象层）。`FSSnapshotBlocks.h` 与 `Tests/Snapshots`：复用已验证 base/literal 块与 inode 检查；修改、截断及不同数据不能命中，仍核验整文件。 | 清单/元数据照占空间；不是任意多签只需一个签名文件。 |
 | R08 导出才写 IPA | 部分实现。导入直接入库，导出/安装需要时临时物化；`FARStreamWriter.c` 新有序分片不需额外磁盘 spool，租约共享不变。 | 签名可写工作树、系统投递临时文件不能全部省掉。 |
@@ -18,7 +18,7 @@
 | R13 多线程多任务 | 已验证（原生工作分配）。`FARWorkerGate.h`、`FARDeflatePool.h` 共享 FIFO 配额，按资源/成员形态限 1–6。`Tests/ArchiveIO` 与 `Tests/Performance2` 检 1/2/4/6、失败降级/取消、顺序/完整性。 | 不等于每个阶段都六线程；pinned 直接 CAS 不用旧双线程抽取。真实 A19 Pro 尚未测。 |
 | R14 硬件/温控与背压 | 已实现未真机验收。Swift 用实时可用内存/温度/核数/电源；保留系统 SHA，`FARCRCBackend.h` 对支持的 ARMv8 指令做标准向量+同数据多次时间对照，未匹配或未胜出回退 libz。 | x86 不执行 ARM 路径；没有 GPU/ANE/NPU 或 A19 带宽提升的证据。 |
 | R15 整体提升 50% | 部分实现。[固定八对](../Tests/Performance2/README.zh-CN.md)：本地 4 路原生指纹/入库/导出/独立校验吞吐 +72.8%、耗时 −42.1%，并非真实签名安装。 | 全应用 A19 Pro 指标、所有负载统一达标与“业内最好”没有实证。 |
-| R16 下载/传输/安装速率 | 部分实现。字节确认后的速度与 ETA，OTA、paired、系统下载所有权拆分；新压缩与读重复热点指标单列。 | 公网下载限速、锁屏续传和最终系统 install 不能用云端归档数据推断。 |
+| R16 下载/传输/安装速率 | 部分实现。字节确认后的速度与 ETA；OTA 64–512 KiB 有界反馈；16 MiB 真实 loopback 同 SHA，写调用 128→36，但中位墙钟 **27.834→28.732 ms**，没有证明发送更快。独立 HTTP/1.1 并发上限可至4，单下载不盲切。`Tests/OTATransport/adaptive-loopback.json`。 | 公网下载限速、锁屏续传和最终系统 install 不能用云端归档数据推断。 |
 | R17 各阶段后台 | 部分实现。详见[逐阶段责任矩阵](BACKGROUND_EXECUTION.md)：系统下载、完整 receipt 后有限 BGProcessing、iOS 26 继续处理的实际 grant、前台恢复。 | iOS 可不给预算、收回许可、锁定数据；没有无限保活。 |
 | R18 多安装 | 部分实现。独立准备/发送允许有界并发，系统最终操作明确串行及确认；不盲目重装。 | 无多台/实机测试，不保证多个系统安装器同时提交。 |
 | R19 自动重试/断点 | 部分实现。临时网络故障有界 retry，已验证成员复用。BG 收件箱有 generation、签名恢复只引用精确封印与已提交 UUID；用户取消/不确定安装禁止盲重放。`Tests/DownloadInbox`、`Tests/SigningRoute`。 | 不可恢复任意压缩字节、不能自动越过签名确认或复活用户停止的工作。 |

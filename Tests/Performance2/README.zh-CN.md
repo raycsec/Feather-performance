@@ -29,3 +29,6 @@ python3 -B Tests/Performance2/test_fragments.py
 ```
 
 参考依据：[zlib 手册](https://zlib.net/manual.html)的 Z_SYNC_FLUSH 和流边界，[pigz 设计](https://zlib.net/pigz/pigz.pdf)的有序独立片段思路。实现保留标准 ZIP/Deflate，未引入新包格式或新外部运行时；没有用历史对照的稀疏数据代替这里的密集文件。
+
+
+附：原生 C＋同一 MiniZip 的实际四路 ZIP64 测试使用 4,295,032,833 字节合成稀疏成员。独立读取到末尾，通过标准 ZIP CRC 和与原逻辑全长字节的 SHA-256 对比；唯一对象负载 1,048,584 B，IPA 19,071,761 B。此处不是稠密游戏安装苛刻场景；可用 FEATHER_LARGE_SNAPSHOT_TEST=1 bash Tests/SnapshotIPA/run.sh 复现。较小的集成故障测试覆盖 1/2/4/6（以及超上限截断）、错代、取消、低空间、对象破坏和已有目标不覆盖。
