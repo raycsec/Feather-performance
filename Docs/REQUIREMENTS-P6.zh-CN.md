@@ -17,3 +17,10 @@
 | R52 发布 | 冻结同 SHA 的免费 iPhoneOS 编译、实际 IPA 的未签名与双目标核验；有条件的 Apple 诊断/授权签名与物理安装分列 | 颁给任意开发者的真实身份、模拟器完成、仅显示已成功 |
 
 参考：[Apple TN3125 — Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)、[Register an App ID](https://developer.apple.com/help/account/identifiers/register-an-app-id/)、[Entitlements Troubleshooting](https://developer.apple.com/library/archive/technotes/tn2415/)。
+
+### 两张错误所在的具体环节
+
+1. **签前**：现在在每个被检查的主/扩展旁展示实际 Bundle ID 与所选配置声明的范围；可证明没有原签名时标「未签名输入」，不再说它可能只是缺失或未知。名字相同的六份合成配置在真实确认路径产生不同结果；完整结构不等于所有签名材料齐全。[实包范围复核](P6/SIGNING-EVIDENCE.zh-CN.md)。
+2. **收尾**：之前底层失败、以及返回成功但实际输出少文件，都会变成同一个 `signingFailure`。P6 区分签名器拒绝、资料不稳定、原生错误类别/有限的相对位置、输出缺配置/资源清单/可执行签名；底层没有给出具体原因时不会猜测。这个发现不证明某台手机那一次的根因。
+3. **合法的单目标、明确授权形态**：真实旧原生路径会删除暂存根目录已有 profile；纠正后只将已审核、已加载且未经修改的完整配置字节在封存前写入，核验资源。没有为了过门在签名之后补文件，不修改用户源 app，也没有默认删权益。[能验证和不能验证的配置](../Tests/ReviewedProfilePackaging/README.zh-CN.md)。
+4. **当前引擎的明确限制**：范围通配符在签前可能完全匹配，但范围本身不是最终代码签名应当写入的具体授权。现有引擎若不能证明会产生正确具体的声明，会停止并说明原因。本包包含主 App 与扩展，不能据「允许匹配两者」保证一份通配资料可从手机签完两者。用户有原项目及合适开发者团队时，在 Xcode 的两个 target 上分别选择正确团队和自己获准的标识，使用平台的常规签名流程。参见 Apple 的[为发布准备 App](https://developer.apple.com/documentation/xcode/preparing-your-app-for-distribution)；不要把私钥、密码或描述文件上传给测试工位。
