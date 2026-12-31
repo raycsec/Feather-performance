@@ -1,5 +1,7 @@
 # 续接
 
+**P3 目录版真实制品：** [8af7229 设备 job](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/job/163912532352) 已通过；[实际未签名 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/artifacts/18322756714)内 IPA 本体 15,879,628 B，SHA-256 `f5f348a3ec43406ea849aaa967b1b13a0d12aecda911d9f2cf387f3b72a3c2ed`。独立实际复核 229 项 ZIP CRC、三份 arm64 无签、0 个 profile；宿主 `com.raysec.feather` 和扩展 `.activity`，系统 application-bundle 备选查看器与就地打开声明，编译词表/Activity 中 10,335 个值。[证据](Docs/build-evidence/8af7229-unsigned.json)。这是 P3，不是以后 P4 的 Unicode/性能工作或真机安装验收；同次模拟器另验。
+
 [第四阶段性能与可靠性验收：R35–42](Docs/REQUIREMENTS-P4.zh-CN.md)。逐项比较相同工作量、保留成绩不佳的候选和未实机项目；不同阶段的改善不可相加。
 
 **P2 真实设备目标制品（不包含 P3/P4）：** [e2c061d 设备作业](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163883193555) 已成功，[原始未签 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/artifacts/18316799846) 内 IPA 本体 15,700,413 B、SHA-256 `010cdb91d1fda05b1044ee15892d6734a9c75fb5765125771d389121c1a9c428`。下载后复核 213 个成员 CRC、3 个 arm64 镜像均无 LC 签名、主/扩展标识正确及 9,825 个编译词表值（含扩展复用项）；[结果](Docs/build-evidence/e2c061d-unsigned.json)。当前未验物理设备签安、启动或后台；[Intel 模拟器/系统 Files 的独立证据](Docs/build-evidence/e2c061d-intel-files.json)已通过：iPhone 17/iOS26.2 Release，检查存储、About、选择 66,699 B 自造 ZIP、实际重启；只读文件、导入票据、完整代次与 SQLite 行匹配。另一 [ARM 模拟器](https://github.com/raycsec/Feather-performance/actions/runs/52933470658/job/163895581266) 因 GitHub 托管容量未分配而取消，0步骤。

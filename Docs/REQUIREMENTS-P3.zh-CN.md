@@ -13,3 +13,5 @@
 新增[5 GiB + 123 B 高熵实分配样本](../Tests/VirtualOTA/linux-dense5-full.json)：源实际占 5,368,717,312 B；封印全读 5.88 s，随后通过真实 loopback 两次完整读回：整份虚拟 ZIP 9.06 s，独立标准 ZIP 阅读器分 1,281 个范围分块读完并核 CRC/SHA 用 16.64 s。额外完整 IPA/ZIP 写盘为 0；索引及验证块 917,936 B，整个 Python/C 测试进程峰值 36,272 KiB。单次 Linux 测量，不是真机、Vapor/TLS、完整签安或 A/B；20/30 GiB 的实分配高熵资料仍待更大存储。
 
 [独立审计（含 0555 只读根目录恢复复验）](P3-INDEPENDENT-0313bf3.zh-CN.md)。
+
+新增设备目标门：[真实8af7229未签制品及源对照](build-evidence/8af7229-unsigned.json)已通过 iPhoneOS Release 编译、宿主/扩展/全部Mach-O/归档/编译多语言核验。该证据改变的是“有可测试设备包”，不改变真实手机/阅读源/签名信任与安装的未验收状态。

@@ -1,5 +1,7 @@
 # Feather Performance · 当前进度
 
+**P3 目录版真实制品：** [8af7229 设备 job](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/job/163912532352) 已通过；[实际未签名 IPA 制品](https://github.com/raycsec/Feather-performance/actions/runs/52942191490/artifacts/18322756714)内 IPA 本体 15,879,628 B，SHA-256 `f5f348a3ec43406ea849aaa967b1b13a0d12aecda911d9f2cf387f3b72a3c2ed`。独立实际复核 229 项 ZIP CRC、三份 arm64 无签、0 个 profile；宿主 `com.raysec.feather` 和扩展 `.activity`，系统 application-bundle 备选查看器与就地打开声明，编译词表/Activity 中 10,335 个值。[证据](Docs/build-evidence/8af7229-unsigned.json)。这是 P3，不是以后 P4 的 Unicode/性能工作或真机安装验收；同次模拟器另验。
+
 [第四阶段性能与可靠性验收：R35–42](Docs/REQUIREMENTS-P4.zh-CN.md)。[两组独立8对与32个便携门](Tests/Performance4/README.zh-CN.md)：同一合成数据流程，较身份基准耗时−55.7%，较已发布 P2 **首轮耗时+8.1%**、导出 RSS −18.3%（同二进制另一组相反；[全部增量轮次含后续窄修和P95风险](Tests/Performance4/Isolation/README.zh-CN.md)），不能合并或外推到真机。逐项比较相同工作量、保留成绩不佳的候选和未实机项目；不同阶段的改善不可相加。
 
 **P3 首轮 CI 边界：** [12b2f68 的 iPhoneOS 编译及独立 Mac 套件](https://github.com/raycsec/Feather-performance/actions/runs/52937898792/job/163898491528)通过。原生目录用例已实测同卷克隆 23 B、零复制，但测试随后试图在不区分大小写的卷同时创建 `original` 和 `ORIGINAL`，exclusive-create 断言退出 134，未生成 IPA。修复为在卷可表达两个名字时仍验证双项冲突，否则要求它们指向同一 inode且独占创建必拒；只有后续同 SHA 的制品方可交付。[首轮证据](Docs/build-evidence/12b2f68-ci-boundary.json)。
