@@ -1,6 +1,8 @@
 # Feather Performance
 
-P10 源码版本：**2.12.0**（主程序与实时活动扩展版本一致）。[本版变更与限制](Docs/releases/2.12.0.md)。更改源码版本号不是出包，也不证明能安装；下载只认已发布的预发布条目、对应提交和校验值。
+**2.12.0 测试预发布（P10）：** [下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/Feather-696b789a2690-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-696b789a2690)。对应提交 `696b789a2690e49c1fb4a25fe2492a0f86d4656c`，16,243,713 字节，SHA-256：`ed4571f9534d85308fdef79182161669fcdd58efc37a3390def6e41ea7c11eff`。[本版变更与限制](Docs/releases/2.12.0.md)。主程序与实时活动扩展均为 2.12.0。这是未签名测试预发布，不是可直接安装的 App Store 正式版。
+
+**P10 验收（2027-01-01）：** [正式工作流 #68](https://github.com/raycsec/Feather-performance/actions/runs/53037274324) 的便携测试、实际 iPhoneOS Release 构建、原生 macOS 签名前置及现代/BER PKCS12 合成夹具、生产 Core Data、两份 IMU 归档完整往返和包内模型迁移全部通过，随后完成未签名预发布。独立检查 256 个 ZIP CRC，确认三个 arm64 Mach-O 均无代码签名。[Intel iOS 26.2 模拟器](https://github.com/raycsec/Feather-performance/actions/runs/53037274324/job/164242696499) 中真实 Keychain 双进程、设置/来源归属、系统 Files 导入及重开，以及收据/封印/SQLite 核验全部通过。签名复核 UI 交互和两种公共 IMU URL 导入用例超时；目录测试因模拟器准备失败未运行；ActivityKit 因 xcodebuild 超过 2,400 秒未执行。ARM 模拟器无步骤取消。整体工作流结论为失败，而设备编译和经过校验的预发布成功。不能据此宣称全部 UI 路径、真机签名安装、后台运行和灵动岛已通过。
 
 [P10 首次正式 CI](https://github.com/raycsec/Feather-performance/actions/runs/53031751395) 在构建 IPA 前终止。[Foundation 兼容性实测](Docs/build-evidence/p10/foundation-nul-compatibility.json) 记录了具体失败输入类别，以及修复后在两套 Swift 工具链上的结果。
 
