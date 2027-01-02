@@ -21,8 +21,10 @@ def module(name, path):
     return m
 gate=module('p13_gate',ROOT/'Tests/P2UI/gate.py')
 shelf=module('p13_shelf',ROOT/'Tests/LocalFilesHandoff/shelf_ready.py')
+native_host=module('p13_native_host',ROOT/'Tests/LocalFilesHandoff/native_runner.py')
 
-def build_shelf(tmp):
+def build_shelf(tmp, arch):
+    require(arch in ('arm64','x86_64'),'invalid-fixture-architecture')
     app=tmp/'FixtureShelf.app'; app.mkdir()
     (app/'Info.plist').write_bytes(plistlib.dumps(dict(
         CFBundleExecutable='FixtureShelf', CFBundleIdentifier=SHELF, CFBundleName='Feather Test Source',
@@ -30,9 +32,10 @@ def build_shelf(tmp):
         CFBundlePackageType='APPL', CFBundleInfoDictionaryVersion='6.0', UIDeviceFamily=[1,2],
         MinimumOSVersion='16.0', CFBundleSupportedPlatforms=['iPhoneSimulator'], LSRequiresIPhoneOS=True,
         UIFileSharingEnabled=True, LSSupportsOpeningDocumentsInPlace=True, UILaunchScreen={})))
-    tool('xcrun','--sdk','iphonesimulator','clang','-target','x86_64-apple-ios16.0-simulator','-fobjc-arc',
+    tool('xcrun','--sdk','iphonesimulator','clang','-target',arch+'-apple-ios16.0-simulator','-fobjc-arc',
          '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m','-o',app/'FixtureShelf',
          stage='build-external-simulator-app')
+    tool('xcrun','lipo',app/'FixtureShelf','-verify_arch',arch,stage='verify-architecture-of-simulator-fixture')
     tool('codesign','--force','--sign','-','--timestamp=none',app,stage='seal-simulator-fixture')
     tool('codesign','--verify','--strict',app,stage='verify-simulator-fixture')
     return app
@@ -70,7 +73,7 @@ def phases(dev):
             if text in {'entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified'}:return text
     except (Failure,gate.native.Stop,OSError,ValueError): pass
     return None
-def run(derived,out):
+def run(derived,out,native_arm=False):
     require(out.parent.exists() and not out.exists(),'fresh-result-required')
     sha=tool('git','rev-parse','HEAD')
     require(os.environ.get('GITHUB_SHA')==sha and re.fullmatch(r'[0-9a-f]{40}',sha),'wrong-source')
@@ -84,10 +87,10 @@ def run(derived,out):
     dev=None; xctest_began=False
     try:
         with tempfile.TemporaryDirectory() as work:
-            tmp=P(work);other=build_shelf(tmp)
-            specs=list((derived/'Build/Products').glob('*.xctestrun'));require(len(specs)==1,'missing-xctestrun')
-            app=derived/'Build/Products/Release-iphonesimulator/Feather.app'
-            require(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']==AUT,'wrong-app')
+            tmp=P(work)
+            if native_arm:
+                report['environment']=native_host.verify_environment(tool);save()
+            other=build_shelf(tmp,'arm64' if native_arm else 'x86_64')
             dev=tool('xcrun','simctl','create','Feather-P13-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2',limit=180,stage='create-simulator')
             require(re.fullmatch('[A-Fa-f0-9-]{36}',dev),'invalid-simulator')
             tool('xcrun','simctl','boot',dev,limit=150,stage='boot')
@@ -97,19 +100,35 @@ def run(derived,out):
             host=shelf.Host(dev,other,SHELF,facts,save=save)
             shelf.admit(host,facts)
             owner=container(dev,SHELF)
-            # The bundle identity was independently checked. Now prove that
-            # launch completed in the data container iOS actually assigned it.
-            marker=gate.native.safe(owner,owner/'Library/Caches/P13-launch-id')
-            require(not marker.exists(),'unexpected-preexisting-shelf-marker')
-            nonce=str(uuid.uuid4())
-            launched=tool('xcrun','simctl','launch',dev,SHELF,'--p13-ready',nonce,limit=60,stage='launch-shelf')
-            require(re.fullmatch(re.escape(SHELF)+r': [1-9][0-9]*',launched) is not None,'shelf-launch-no-pid')
-            end=time.monotonic()+25
-            while not marker.exists() and time.monotonic()<end:
-                time.sleep(.25)
-            require(marker.is_file() and not marker.is_symlink() and marker.stat().st_size==36
-                    and marker.read_bytes()==nonce.encode('ascii'),'shelf-not-ready-after-launch')
+            def fresh_launch(previous):
+                require(container(dev,SHELF)==owner,'changed-fixture-container')
+                marker=gate.native.safe(owner,owner/'Library/Caches/P13-launch-id')
+                return native_host.write_launch_marker(tool,dev,SHELF,marker,previous,
+                                                       str(uuid.uuid4()),25,time.sleep,time.monotonic)
+            first=fresh_launch(None)
             facts['launchedWithFreshMarker']=True;save()
+            if native_arm:
+                def park():
+                    tool('xcrun','simctl','shutdown',dev,limit=60,stage='park-owned-simulator')
+                    facts['parkedForBuild']=True;save()
+                def build():
+                    report['buildStatus']='running-after-fixture-admission';save()
+                    seconds=native_host.compile_release(ROOT,derived)
+                    report['buildStatus']='passed';report['buildSeconds']=seconds;save()
+                    return seconds
+                def resume():
+                    tool('xcrun','simctl','boot',dev,limit=150,stage='resume-owned-simulator')
+                    tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='resume-owned-bootstatus')
+                def attest():
+                    # New deadline after the long build, same identity and no install path.
+                    verified=shelf.Host(dev,other,SHELF,facts,save=save)
+                    require(shelf.registry(verified,facts,3,time.sleep),'registered-shelf-lost')
+                    verified.attest_bundle()
+                native_host.with_parked_device(park,build,resume,attest,lambda:fresh_launch(first))
+                facts['secondLaunchConfirmedAfterBuild']=True;save()
+            specs=list((derived/'Build/Products').glob('*.xctestrun'));require(len(specs)==1,'missing-xctestrun')
+            app=derived/'Build/Products/Release-iphonesimulator/Feather.app'
+            require(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']==AUT,'wrong-app')
             tool('xcrun','simctl','install',dev,app,limit=240,stage='install-release')
             case,bad=seed_external(owner)
             result=tmp/'picker.xcresult'
@@ -128,7 +147,7 @@ def run(derived,out):
             require(len(rows)==1 and METHOD+'()' in str(rows[0].get('nodeIdentifier',rows[0].get('name'))) and str(rows[0].get('result')).lower()=='passed','wrong-test-method')
             report.update(file=postflight(dev,case,bad),result='passed')
     except (Failure,gate.native.Stop,shelf.AdmissionError,OSError,KeyError,ValueError,sqlite3.Error,plistlib.InvalidFileException) as e:
-        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError)) else type(e).__name__
+        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError,native_host.EnvironmentMismatch)) else type(e).__name__
     finally:
         if dev and re.fullmatch('[A-Fa-f0-9-]{36}',dev):
             report['uiCommandStarted']=xctest_began
@@ -141,4 +160,5 @@ def run(derived,out):
     print(json.dumps(report,sort_keys=True));require(report['result']=='passed','external-picker-not-verified')
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--derived',required=True,type=P);parser.add_argument('--result',required=True,type=P)
-    a=parser.parse_args();run(a.derived,a.result)
+    parser.add_argument('--native-arm-build',action='store_true')
+    a=parser.parse_args();run(a.derived,a.result,a.native_arm_build)
