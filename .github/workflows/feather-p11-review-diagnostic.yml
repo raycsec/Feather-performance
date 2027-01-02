@@ -1,0 +1,61 @@
+# Separate acceptance experiment against immutable P11 production sources.
+# No signing, device build, publication, token write permissions, or rerun loop.
+name: P11 frozen review interaction diagnostic
+on:
+  push:
+    branches: [diag/p11-review-ui]
+permissions:
+  contents: read
+jobs:
+  credential-interaction:
+    if: >-
+      github.repository == 'raycsec/Feather-performance' &&
+      github.event.repository.visibility == 'public' &&
+      github.run_attempt == '1' && github.event.forced == false &&
+      github.event.head_commit.message == '[verify-p11-review-ui]'
+    runs-on: macos-26-intel
+    timeout-minutes: 33
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Attest that only diagnostic tooling differs from the released source
+        timeout-minutes: 1
+        run: |
+          set -eu
+          parent=56e9f7d46cf6b4e1c7ee2d9c70c7d80a81d73743
+          test "$(git rev-parse HEAD^)" = "$parent"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - "$parent" <<'PY'
+          import subprocess,sys
+          changed=set(subprocess.check_output(["git","diff","--name-only","--no-renames","-z",sys.argv[1],"HEAD"]).decode("utf8").strip("\0").split("\0"))
+          allowed={".github/workflows/feather-p11-review-diagnostic.yml"} | {"Tests/ReviewRecoveryUI/"+p for p in (
+              "Host.swift","UI.swift","run.py","diagnostics.py","test_diagnostics.py","P11-DIAGNOSTIC.md")}
+          if not changed <= allowed: raise SystemExit("non-diagnostic changes; refusing to claim P11 provenance")
+          PY
+          export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          python3 -B -m unittest discover -s Tests/ReviewRecoveryUI -p 'test*.py'
+      - name: Prepare the exact pinned simulator input used by the P11 gate
+        timeout-minutes: 5
+        run: python3 -B Tests/SimulatorProbeInputs/prepare.py --destination "$RUNNER_TEMP/feather-p8-probe-spm" --report "$RUNNER_TEMP/P8-probe-input.json"
+      - name: Observe only missing-credential repair and the new explicit consent
+        timeout-minutes: 21
+        shell: bash
+        run: |
+          export OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          export PATH="$OPENSSL_PREFIX/bin:$PATH"
+          python3 -B Tests/ReviewRecoveryUI/run.py --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P11-review-credential.json" --diagnostic-case credential
+      - name: Retain only redacted receipts; never store raw XCTest output, images, or key material
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: P11-review-credential-diagnostic
+          path: |
+            ${{ runner.temp }}/P11-review-credential.json
+            ${{ runner.temp }}/P8-probe-input.json
+          if-no-files-found: error
+          retention-days: 2

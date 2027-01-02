@@ -2,8 +2,10 @@
 """Exercise the real review component with XCTest in a fresh, owned simulator; no signing workflow."""
 import argparse, datetime, hashlib, json, os, pathlib, platform, plistlib, re, shutil, subprocess, sys, tempfile, time, uuid
 from project import APP_ID, TEST, SWIFT, KIT, project
+from diagnostics import CASES, METHOD, REPAIR, METHODS, host_progress, run_xctest
 P=pathlib.Path
-ROOT=P(__file__).resolve().parents[2]; METHOD="testUnresolvedRecheckAndReselectionRequireFreshConsent"; REPAIR="testMissingCredentialRepairRequiresValidatedInputAndExplicitNewConsent"
+ROOT=P(__file__).resolve().parents[2]
+P11="56e9f7d46cf6b4e1c7ee2d9c70c7d80a81d73743"
 RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-26-2"; DEVICE="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
 REV="0a6149bff4fb00921ce0ec1811f726b166638095"
 class Failure(Exception): pass
@@ -19,10 +21,6 @@ def command(cmd,label,*,read=False,timeout=60):
             # line suffice to distinguish a toolchain error from an assertion failure.
             notes=re.findall(r"([_A-Za-z0-9]+\.(?:swift|c|h)):(\d+):(?:\d+:)?\s*(?:fatal )?error:",(r.stdout+r.stderr).decode(errors="replace"))
             for f,n in sorted(set(notes))[:8]:print("P8_COMPILE_ERROR",f,n,flush=True)
-        if label=="interact-with-production-review":
-            # Extract only fixed, non-secret labels emitted by the test itself.
-            tags=re.findall(rb"P8_REVIEW_UI (repair-blocked|secure-form|reject-wrong|repaired-fresh-review|initial-blocked|still-blocked|choose-B|changed-material-still-blocked|fresh-file-review)\b",r.stdout+r.stderr)
-            if tags:raise Failure(label+"-exit-"+str(r.returncode)+"-last-"+tags[-1].decode())
         raise Failure(label+"-exit-"+str(r.returncode))
     return r.stdout.decode(errors="strict").strip() if read else None
 
@@ -59,8 +57,11 @@ def resolve(spm,arch):
 
 COUNTS={"starts":4,"completions":4,"accepted":1,"rejected":3,"lastAcceptedGeneration":4,"selected":1}
 REPAIR_COUNTS={"starts":2,"completions":2,"accepted":1,"rejected":1,"lastAcceptedGeneration":2,"selected":0,"writes":1,"rejectedWrongCredential":1}
-def verify_receipts(summary,tree,counters,repair):
-    for key,value in [("passedTests",2),("failedTests",0),("skippedTests",0)]:
+def verify_cases(summary,tree,receipts,required):
+    # The release caller always requires both exact test names and both receipts.
+    need(required and len(set(required))==len(required) and set(required)<=set(METHODS),"bad-test-selection")
+    need(set(receipts)==set(required),"unexpected-receipt-set")
+    for key,value in [("passedTests",len(required)),("failedTests",0),("skippedTests",0)]:
         need(type(summary.get(key))==int and summary[key]==value,"unexpected-test-count")
     def walk(rows):
         for node in rows:
@@ -72,17 +73,25 @@ def verify_receipts(summary,tree,counters,repair):
         name=m.get("nodeIdentifier") or m.get("name","")
         case=re.search(r"(?:^|[/ .])(test[A-Za-z0-9_]+)(?:\(\))?$",name)
         need(case is not None and str(m.get("result","")).lower()=="passed","missing-exact-passed-test");seen.append(case.group(1))
-    need(sorted(seen)==sorted([METHOD,REPAIR]),"unexpected-test-cases")
-    for observed,expected in [(counters,COUNTS),(repair,REPAIR_COUNTS)]:
+    need(sorted(seen)==sorted(required),"unexpected-test-cases")
+    for method in required:
+        observed=receipts[method];expected={METHOD:COUNTS, REPAIR:REPAIR_COUNTS}[method]
         need(isinstance(observed,dict) and set(observed)==set(expected) and all(type(observed[k])==int and observed[k]==v for k,v in expected.items()),"missing-permitted-final-attempt")
 
+def verify_receipts(summary,tree,counters,repair):
+    verify_cases(summary,tree,{METHOD:counters,REPAIR:repair},METHODS)
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--spm",required=True,type=P);ap.add_argument("--result",required=True,type=P);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--spm",required=True,type=P);ap.add_argument("--result",required=True,type=P)
+    ap.add_argument("--diagnostic-case",choices=sorted(CASES),
+                    help="Run one exact isolated case only; cannot satisfy the full review gate.")
+    a=ap.parse_args()
+    methods=(CASES[a.diagnostic_case],) if a.diagnostic_case else METHODS
     dest=a.result.resolve()
     if dest.exists() or dest.is_relative_to(ROOT) or not dest.parent.is_dir():raise SystemExit("Fresh result outside the checkout required")
     sha=command(["git","-C",ROOT,"rev-parse","HEAD"],"git-head",read=True)
     need(re.fullmatch(r"[0-9a-f]{40}",sha) and os.getenv("GITHUB_SHA",sha)==sha,"candidate-mismatch")
-    fields={"source":sha,"testMethods":[METHOD,REPAIR],"schema":1,"outcome":"not-run","physicalDevice":False,"actualUserIdentityUsed":False,
+    fields={"source":sha,"testMethods":list(methods),"schema":2,"coverage":"one-case-diagnostic" if a.diagnostic_case else "two-method-gate","outcome":"not-run","physicalDevice":False,"actualUserIdentityUsed":False,
         "installedOnPhysicalDevice":False,"authorizationOrSigningVerified":False,"scope":"Production review component, gate and metadata reader; synthetic presenter and credential-input files. Not the full Feather library, Keychain path, signer or device trust."}
     device=None;booted=False;success=False;stage="prerequisites";began=time.monotonic()
     try:
@@ -93,6 +102,12 @@ def main():
         # Reject uncommitted production/fixture files; simulation can use prepared
         # third-party paths from a prior job step but cannot tamper with the app.
         command(["git","-C",ROOT,"diff","--quiet","HEAD","--",*SWIFT,KIT,"Tests/ReviewRecoveryUI","Feather/Resources/SigningReview.xcstrings"],"dirty-fixture-or-product")
+        if a.diagnostic_case:
+            need(command(["git","-C",ROOT,"rev-parse","HEAD^"],"diagnostic-base",read=True)==P11,"not-frozen-P11")
+            command(["git","-C",ROOT,"diff","--quiet",P11,"HEAD","--",*SWIFT,KIT,
+                     "Feather/Resources/SigningReview.xcstrings","Tests/ReviewRecoveryUI/project.py",
+                     "Tests/SimulatorProbeInputs"],"changed-release-input")
+            fields.update(productionBase=P11, diagnosticCase=a.diagnostic_case, fullReviewGateSatisfied=False)
         if a.spm.resolve().name=='feather-p8-probe-spm':
             sys.path.insert(0,str(ROOT/'Tests/SimulatorProbeInputs'))
             from prepare import verify_consumer,Fail
@@ -110,16 +125,36 @@ def main():
             need(re.fullmatch(r"[A-Fa-f0-9-]{36}",device),"bad-created-identifier")
             deadline=began+1150  # Keep time for cleanup under the 21-minute CI step.
             def remaining(limit):return max(1,min(limit,int(deadline-time.monotonic())))
+            def timed(cmd, label, limit):
+                started=time.monotonic()
+                try:return command(cmd,label,timeout=remaining(limit))
+                finally:fields.setdefault("stageSeconds",{})[label]=round(time.monotonic()-started,2)
             derived=work/"derived";bundle=work/"observed.xcresult"
             xc=["xcodebuild","-quiet","-project",proj,"-scheme","Recovery","-configuration","Debug","-destination","platform=iOS Simulator,id="+device,
                 "-destination-timeout","60","-derivedDataPath",derived,"-parallel-testing-enabled","NO","ARCHS="+arch,"ONLY_ACTIVE_ARCH=YES"]
-            stage="build-component";command(xc+["build-for-testing"],stage,timeout=remaining(720))
+            stage="build-component";timed(xc+["build-for-testing"],stage,720)
             # Avoid compiling against a simulator simultaneously doing first-boot migration.
-            stage="boot-simulator";command(["xcrun","simctl","boot",device],stage,timeout=remaining(70));booted=True
-            stage="simulator-ready";command(["xcrun","simctl","bootstatus",device,"-b"],stage,timeout=remaining(450))
+            stage="boot-simulator";timed(["xcrun","simctl","boot",device],stage,70);booted=True
+            stage="simulator-ready";timed(["xcrun","simctl","bootstatus",device,"-b"],stage,450)
             stage="interact-with-production-review"
-            command([v for v in xc if v!="-quiet"]+["test-without-building","-only-testing:"+TEST+"/RecoveryUI","-test-timeouts-enabled","YES",
-                    "-maximum-test-execution-time-allowance","180","-resultBundlePath",bundle],stage,timeout=remaining(300))
+            select=TEST+"/RecoveryUI"+("/"+methods[0] if a.diagnostic_case else "")
+            # Default release gate remains both cases at its previous limits.
+            # The isolated experiment grants no extra time to a single UI case.
+            argv=[v for v in xc if v!="-quiet"]+["test-without-building","-only-testing:"+select,
+                  "-test-timeouts-enabled","YES","-maximum-test-execution-time-allowance","180",
+                  "-resultBundlePath",bundle]
+            ev=run_xctest(argv,remaining(300))
+            fields["interaction"]=ev
+            # Only report presence, not a test verdict, for an incomplete result.
+            ev["resultBundleCreated"]=bundle.is_dir()
+            if ev["timeout"] or ev["exit"]!=0:
+                try:
+                    u=P(command(["xcrun","simctl","get_app_container",device,APP_ID,"data"],
+                                "failed-fixture-container",read=True,timeout=remaining(10)))
+                    ev["fixtureHost"]=host_progress(u/"Documents"/"review-stage.json")
+                except (Failure,OSError):
+                    ev["fixtureHost"]=None
+                raise Failure(stage+("-timeout" if ev["timeout"] else "-exit-"+str(ev["exit"])))
             stage="independent-readback"
             get=lambda action:json.loads(command(["xcrun","xcresulttool","get","test-results",action,"--path",bundle],stage,read=True,timeout=remaining(30)))
             container=P(command(["xcrun","simctl","get_app_container",device,APP_ID,"data"],"fixture-container",read=True))
@@ -127,15 +162,19 @@ def main():
                 receipt=container/"Documents"/filename
                 need(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size<=2048,"missing-fixture-receipt")
                 return json.loads(receipt.read_bytes())
-            counts=observed("recovery-evidence.json");repair=observed("credential-evidence.json")
-            verify_receipts(get("summary"),get("tests"),counts,repair)
-            fields.update(outcome="passed",fixtureJobCounts=counts,missingCredentialCounts=repair,sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"SDK-version",read=True),
-                simulator="iPhone 17 / iOS 26.2 / "+arch,
-                observations=["missing-PKCS12-disables-confirm-not-a-device-lock","same-identity-fresh-recheck-still-missing",
+            receipts={m:observed({METHOD:"recovery-evidence.json",REPAIR:"credential-evidence.json"}[m]) for m in methods}
+            verify_cases(get("summary"),get("tests"),receipts,methods)
+            if METHOD in receipts:fields["fixtureJobCounts"]=receipts[METHOD]
+            if REPAIR in receipts:fields["missingCredentialCounts"]=receipts[REPAIR]
+            notes={METHOD:["missing-PKCS12-disables-confirm-not-a-device-lock","same-identity-fresh-recheck-still-missing",
                     "select-another-after-old-worker-and-sheet-ended-does-not-start-signing","repaired-file-not-retroactive",
-                    "new-report-read-real-CMS-and-leaf","only-last-explicit-confirm-accepted",
-                    "only-proven-missing-credential-offered-form","blank-without-explicit-empty-disabled","incorrect-fixture-input-rejected",
-                    "one-validated-add-to-ephemeral-memory","subsequent-review-requires-explicit-consent"]);success=True
+                    "new-report-read-real-CMS-and-leaf","only-last-explicit-confirm-accepted"],
+                   REPAIR:["only-proven-missing-credential-offered-form","blank-without-explicit-empty-disabled",
+                    "incorrect-fixture-input-rejected","one-validated-add-to-ephemeral-memory","subsequent-review-requires-explicit-consent"]}
+            fields.update(outcome="diagnostic-case-passed" if a.diagnostic_case else "passed",
+                sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],"SDK-version",read=True),
+                simulator="iPhone 17 / iOS 26.2 / "+arch,observations=[n for m in methods for n in notes[m]])
+            success=True
     except Exception as e:
         fields.update(outcome="failed",stage=stage,reason=str(e) if isinstance(e,Failure) else type(e).__name__)
     finally:

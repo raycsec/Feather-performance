@@ -33,8 +33,9 @@ final class RecoveryUI:XCTestCase {
     }
     func testMissingCredentialRepairRequiresValidatedInputAndExplicitNewConsent() {
         continueAfterFailure=false; executionTimeAllowance=180
-        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US","--missing-credential-fixture"];app.launch()
-        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
+        stage("repair-enter")
+        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US","--missing-credential-fixture"];app.launch();stage("repair-launched")
+        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));stage("repair-begin-visible");tap("fixture.begin")
         stage("repair-blocked");sheet(1,enabled:false,requireFileReason:false); tap("signingReview.restoreCredential")
         let field=node("signingReview.password"), save=node("signingReview.saveCredential")
         stage("secure-form");until({field.exists && save.exists && !save.isEnabled},"an untouched blank field was accepted")
@@ -48,13 +49,14 @@ final class RecoveryUI:XCTestCase {
         XCTAssertFalse(node("signingReview.restoreCredential").exists,"already restored")
         tap("signingReview.confirm")
         until({self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=2;ended=2;accepted=1;rejected=1;last=2"},"restoration mistaken for automatic signing approval")
-        XCTAssertFalse(node("fixture.failed").exists)
+        XCTAssertFalse(node("fixture.failed").exists);stage("repair-complete")
     }
 
     func testUnresolvedRecheckAndReselectionRequireFreshConsent() {
         continueAfterFailure=false; executionTimeAllowance=180
-        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"];app.launch()
-        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));tap("fixture.begin")
+        stage("reselect-enter")
+        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"];app.launch();stage("reselect-launched")
+        XCTAssertTrue(node("fixture.begin").waitForExistence(timeout:12));stage("reselect-begin-visible");tap("fixture.begin")
         stage("initial-blocked");sheet(1,enabled:false);tap("signingReview.checkAgain")
         stage("still-blocked");sheet(2,enabled:false);tap("signingReview.chooseIdentity")
         stage("choose-B");XCTAssertTrue(node("fixture.selectB").waitForExistence(timeout:12));tap("fixture.selectB")
@@ -64,6 +66,6 @@ final class RecoveryUI:XCTestCase {
         stage("fresh-file-review");sheet(4,enabled:true);XCTAssertFalse(node("signingReview.checkAgain").exists,"not an eligible fresh review")
         tap("signingReview.confirm")
         until({ self.node("fixture.counts").exists && self.node("fixture.counts").label=="started=4;ended=4;accepted=1;rejected=3;last=4" },"incorrect final consent or unfinished work")
-        XCTAssertFalse(node("fixture.failed").exists)
+        XCTAssertFalse(node("fixture.failed").exists);stage("reselect-complete")
     }
 }
