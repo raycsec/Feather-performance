@@ -56,9 +56,9 @@ jobs:
             field vcs-repository-owner "${P14_REPO_OWNER:-}" raycsec
             field vcs-repository-name "${P14_REPO_NAME:-}" Feather-performance
             field job-name "${CIRCLE_JOB:-}" p14-files
-            field job-number "${CIRCLE_BUILD_NUM:-}" 7
-            field approved-job-number "${P14_APPROVED_BUILD:-}" 7
-            field checkout-branch "${CIRCLE_BRANCH:-}" 'verify/feather-p14-circle273-ordinary7'
+            field job-number "${CIRCLE_BUILD_NUM:-}" 8
+            field approved-job-number "${P14_APPROVED_BUILD:-}" 8
+            field checkout-branch "${CIRCLE_BRANCH:-}" 'verify/feather-p14-circle273-ordinary8'
             field untagged "${CIRCLE_TAG:-}" ''
             field approved-source "${CIRCLE_SHA1:-}" "${P14_APPROVED_SHA:-}"
             if [[ "${CIRCLE_SHA1:-}" =~ ^[0-9a-f]{40}$ ]]; then record sha-format ok; else record sha-format mismatch; failed=1; fi
@@ -79,7 +79,7 @@ jobs:
             stage=checkout
             git checkout -q --detach FETCH_HEAD
             stage=checkout-parent
-            test "$(git rev-parse HEAD^)" = 'c557b24809413947295adc2464c399bb3633ea48'
+            test "$(git rev-parse HEAD^)" = '0cba567149580f02e7cd4fe0cdaaf26a07cfc34b'
             record checkout verified
       - run:
           name: Check exact preinstalled simulator and execute original Files acceptance
@@ -110,11 +110,11 @@ workflows:
         - equal: [api, << pipeline.trigger.type >>]
         - equal: [vcs, << pipeline.config_source >>]
         - equal: [raycsec/Feather-performance, << pipeline.config.repository.name >>]
-        - equal: [refs/heads/verify/feather-p14-circle273-ordinary7, << pipeline.config.ref >>]
+        - equal: [refs/heads/verify/feather-p14-circle273-ordinary8, << pipeline.config.ref >>]
         - equal: [<< pipeline.config.sha >>, << pipeline.parameters.p14_sha >>]
         - equal: [raycsec, << pipeline.git.repo_owner >>]
         - equal: [Feather-performance, << pipeline.git.repo_name >>]
-        - equal: [verify/feather-p14-circle273-ordinary7, << pipeline.git.branch >>]
+        - equal: [verify/feather-p14-circle273-ordinary8, << pipeline.git.branch >>]
         - equal: [<< pipeline.git.revision >>, << pipeline.parameters.p14_sha >>]
-        - equal: [7, << pipeline.parameters.p14_build >>]
+        - equal: [8, << pipeline.parameters.p14_build >>]
     jobs: [p14-files]

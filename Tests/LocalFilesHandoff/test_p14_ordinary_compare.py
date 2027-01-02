@@ -11,7 +11,12 @@ c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
 class Ordinary(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup)
-        self.data=Path(t.name)/"dev"/"data"
+        # Force both spellings even on Linux: macOS commonly returns /var/...
+        # to TemporaryDirectory while the published URL resolves to /private/var/...
+        temp=Path(t.name).resolve(strict=True)
+        backing=temp/"private"/"var";backing.mkdir(parents=True)
+        prefix=temp/"var";prefix.symlink_to(backing,target_is_directory=True)
+        self.data=prefix/"dev"/"data"
         root=self.data/"Containers/Data/Application"
         self.s=root/"publisher"; self.a=root/"app"; self.a.mkdir(parents=True)
         s=self.s/"Library/Application Support";s.mkdir(parents=True)
@@ -25,7 +30,7 @@ class Ordinary(unittest.TestCase):
         self.note.write_text(json.dumps(dict(folder=c.FOLDER,destination=str(p))))
     def checkpub(self):return c.publication(self.data,self.s,self.a)
     def test_hash_and_identity_not_just_name(self):
-        a=self.checkpub();self.assertEqual(a[0],self.dir);self.assertEqual(len(a[1]),2)
+        a=self.checkpub();self.assertEqual(a[0],self.dir.resolve(strict=True));self.assertEqual(len(a[1]),2)
         self.bad.chmod(0o644)
         with self.assertRaises(c.r.gate.native.Stop):self.checkpub()
         self.bad.chmod(0o444)
@@ -33,6 +38,20 @@ class Ordinary(unittest.TestCase):
         self.assertNotEqual(a,self.checkpub())
         self.bad.chmod(0o644);self.bad.write_bytes(b"x"*len(c.r.BAD_BYTES));self.bad.chmod(0o444)
         with self.assertRaises(c.r.gate.native.Stop):self.checkpub()
+    def test_alias_above_device_root_preserves_both_file_identities(self):
+        # The same two real files are reached through two distinct spellings.
+        # Only aliases *above* the device root may differ. The existing test
+        # below verifies that substituting a link inside the device fails.
+        canonical=self.dir.resolve(strict=True)
+        self.assertNotEqual(self.dir,canonical)
+        self.assertTrue(self.dir.samefile(canonical))
+        via_alias=self.checkpub()
+        self.record(canonical)
+        self.assertEqual(via_alias,c.publication(self.data.resolve(strict=True),
+                          self.s.resolve(strict=True),self.a.resolve(strict=True)))
+        self.assertEqual(via_alias[0],canonical)
+        self.assertEqual(set(via_alias[1]),{self.good.name,self.bad.name})
+
     def test_nonexternal_linked_and_wrong_name_rejected(self):
         for base in [self.s/"Documents",self.a/"Documents",self.s.parent/"other"/"Documents",self.data.parent/"outside"]:
             folder=base/c.FOLDER;folder.mkdir(parents=True);self.record(folder)

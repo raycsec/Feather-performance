@@ -53,9 +53,9 @@ GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,
 XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
 
 **操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
-`verify/feather-p14-circle273-ordinary7`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+`verify/feather-p14-circle273-ordinary8`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
 手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
-本候选仅允许 job/build 编号 7，**不是** pipeline 编号）。不确认下一编号就不运行。
+本候选仅允许 job/build 编号 8，**不是** pipeline 编号）。不确认下一编号就不运行。
 配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
 定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
 不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
@@ -86,3 +86,5 @@ Job 6 的独立测试源把合成输入作为不执行的密封资源，自己�
 **Job 7 候选：保留原门，加对照。** [Tide 的独立发布器](https://github.com/raycsec/Tide-iOS/blob/9e007563ef2e4acc61b3a30bb39d1339e3d97cd8/Tests/RecordImportSource/SourceApp.swift) 用系统“存储到文件”将文件夹复制到“我的 iPhone”普通目录；这不是打开其他 App 的 Documents 别名。本候选仍先跑原门。仅当同一次原门及独立「文件」都确认那个别名可见但无法进入，才在另一台全新的同版本模拟器上，通过真实的系统保存界面发布相同的只读样例，然后让已构建的同一 Feather 从自己的库界面冷启动选择器。不向产品传测试 URL，不写系统提供商内部目录。依旧要求一次 Open 后系统选择器确实退场、单选正确、混合批次有失败原因、再次导入和重新启动只有一条数据库记录，并核对外部原件前后不变。
 
 对照结果单独存放在 ≤16 KiB 的 `P14-ordinary-provider.json`，所有收据合计仍 ≤512 KiB。**即使普通目录通过，只要原门失败，本作业仍失败，不生成或发布测试 IPA。** 如果两个来源都不通，须在受支持的其他原生环境或真实设备上分别复现来源导航和实际 Open；模拟器不能替代实体设备上的第三方提供商验收。
+
+**Job 7 实际结果及 Job 8 变更：**Job 7 在编译前的 Python 单测对比路径字面值失败。macOS 的临时目录可写作 `/var/…`，规范解析结果为 `/private/var/…`；日志仅证明该项断言失败，未运行本次原生 Files 验收。Job 8 让这项测试按真实规范路径比较，在每个临时夹具中创建设备根上方的目录别名，显式验证两个拼写返回相同的原件身份及哈希。设备根内链接、哈希、权限、文件替换等拒绝断言以及所有原生产品门和独立对照保持不变。
