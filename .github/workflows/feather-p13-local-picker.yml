@@ -1,0 +1,59 @@
+name: Feather local Files handoff acceptance
+on:
+  push:
+    branches: [fix/p13-local-picker]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: >-
+      github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
+      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p13-local-picker]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          swiftc -swift-version 5 Feather/Utilities/ExternalDocuments/LibraryFileImport.swift Tests/LocalFilesHandoff/model.swift -o "$RUNNER_TEMP/local-picker-model"
+          "$RUNNER_TEMP/local-picker-model"
+          python3 -B -m unittest discover -s Tests/LocalFilesHandoff -p 'test*.py'
+          python3 -B -m unittest discover -s Tests/ExternalAppPicker -p 'test*.py'
+  apple-library-files:
+    needs: preflight
+    runs-on: macos-26-intel
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - name: Build the uninstrumented Release simulator app and the separate real UI test target
+        timeout-minutes: 67
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = 'Darwin x86_64'
+          test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = '26.2'
+          mkdir "$RUNNER_TEMP/feather-p2-ui"
+          bash Scripts/prepare-performance.sh
+          xcodebuild -quiet -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+          python3 -B Tests/P2UI/gate.py slices "$RUNNER_TEMP/spm" "$RUNNER_TEMP/feather-p2-ui/slices.json"
+          project="$PWD/FeatherUISmoke-$(uuidgen).xcodeproj"
+          python3 -B Tests/P2UI/gate.py project "$project"
+          python3 -B Tests/P2UI/build_watch.py "$RUNNER_TEMP/feather-p2-ui/derived" xcodebuild -quiet -project "$project" -scheme FeatherSmoke -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/feather-p2-ui/derived" -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile -parallel-testing-enabled NO ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES DEPLOYMENT_LOCATION=NO CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build-for-testing
+      - name: Select two external files, confirm Open, verify a visible partial result and reselect a single file
+        timeout-minutes: 35
+        run: python3 -B Tests/LocalFilesHandoff/run.py --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P13-local-picker.json"
+      - name: Retain only the bounded structured receipt
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: P13-local-picker
+          path: ${{ runner.temp }}/P13-local-picker.json
+          if-no-files-found: error
+          retention-days: 3

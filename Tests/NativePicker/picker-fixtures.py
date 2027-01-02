@@ -37,6 +37,9 @@ def prepare(root,ipa):
         p=out/c[1];attest(p,c);title,bid,_=seed.read_contract(p);need(bid==c[2],"metadataMismatch")
 def record(root,c):
     p=safe(root,root/"Documents/Feather-QA"/c[1]);need(p.is_file(),"sourceUnavailable");attest(p,c)
+    return stored_record(root,c)
+def stored_record(root,c):
+    # Caller independently attests the file in its actual owning provider's container.
     support=root/"Library/Application Support"
     r=safe(root,support/"FeatherOriginalImportIndex-v1/records"/(c[4]+"-"+str(c[3])+".json"))
     need(r.is_file() and 0<r.stat().st_size<=65536,"receiptUnavailable")

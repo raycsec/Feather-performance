@@ -22,6 +22,8 @@ struct LibraryView: View {
 	@State private var _followUp: LibraryFollowUp?
 	@State private var _routeError = false
 	@State private var _isImportingPresenting = false
+	@State private var _pickMultiple = false
+	@ObservedObject private var _localImport = LibraryFileImport.shared
 	@State private var _folderPresenting = false
 	@State private var _isDownloadingPresenting = false
 	@State private var _alertDownloadString: String = "" // for _isDownloadingPresenting
@@ -222,30 +224,16 @@ struct LibraryView: View {
 					.showingJobProgress()
 					.compatNavigationTransition(id: item.app.base.uuid ?? "", ns: _namespace)
 			}
-			#if targetEnvironment(macCatalyst)
-			.fileImporter(
-				isPresented: $_isImportingPresenting,
-				allowedContentTypes: ExternalDocumentRouter.selectionTypes,
-				allowsMultipleSelection: true
-			) { result in
-				guard let urls = try? result.get() else { return }
-				routePicked(urls)
-			}
-			#else
-			.sheet(isPresented: $_isImportingPresenting) {
-				FileImporterRepresentableView(
-					allowedContentTypes: ExternalDocumentRouter.selectionTypes,
-					allowsMultipleSelection: true,
-					asCopy: false,
-					onDocumentsPicked: { urls in
-						guard !urls.isEmpty else { return }
-						
-						routePicked(urls)
-					}
-				)
-				.ignoresSafeArea()
-			}
-			#endif
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if let batch = _localImport.batch { LocalImportFeedback(batch: batch,
+                    cancelReading: _localImport.cancelReading, clear: _localImport.clear) }
+            }
+            .fileImporter(isPresented: $_isImportingPresenting,
+                          allowedContentTypes: ExternalDocumentRouter.selectionTypes,
+                          allowsMultipleSelection: _pickMultiple) { result in
+                _isImportingPresenting = false
+                _localImport.receive(result)
+            }
 			.alert(.localized("Import from URL"), isPresented: $_isDownloadingPresenting) {
 				TextField(.localized("URL"), text: $_alertDownloadString)
 					.textInputAutocapitalization(.never)
@@ -297,13 +285,6 @@ extension LibraryView {
 		})
 	}
 
-    private func routePicked(_ urls:[URL]) {
-        ExternalDocumentRouter.route(urls, accepted: { url in
-            let id = "FeatherManualDownload_\(UUID().uuidString)"
-            let dl = downloadManager.startArchive(from:url,id:id)
-            try? downloadManager.handlePachageFile(url:url,dl:dl)
-        })
-    }
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(ExternalAppWords.t("App folder in Files"), systemImage: "folder.badge.plus") {
@@ -312,9 +293,14 @@ extension LibraryView {
 		Button(.localized("Sign from Files"), systemImage: "signature") {
 			_filesPresentation=FilesRoutePresentation(routeID:nil)
 		}
-		Button(.localized("Import from Files"), systemImage: "folder") {
-			_isImportingPresenting = true
-		}
+        Button(.localized("Import from Files"), systemImage: "folder") {
+            _pickMultiple = false
+            _isImportingPresenting = true
+        }.disabled(_localImport.busy)
+        Button(NSLocalizedString("document.selectMultiple", tableName: "ExternalDocuments", comment: ""), systemImage: "checklist") {
+            _pickMultiple = true
+            _isImportingPresenting = true
+        }.disabled(_localImport.busy)
 		Button(.localized("Import from URL"), systemImage: "globe") {
 			_isDownloadingPresenting = true
 		}

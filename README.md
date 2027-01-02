@@ -1,5 +1,7 @@
 # Feather Performance
 
+**2.12.3 candidate (P13, not released):** [Native single/batch Files selection, visible outcomes, and external read-only provider acceptance](Docs/releases/2.12.3.md).
+
 **2.12.2 candidate (P12), not a release:** [Download-inbox crash recovery, what the native URL tests verify, and remaining limits](Docs/releases/2.12.2.md).
 
 **2.12.1 repair candidate (P11):** [What was tested, and how to distinguish certificate import from preparing a signing copy](Docs/releases/2.12.1.md).

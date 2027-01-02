@@ -201,10 +201,16 @@ final class DownloadManager: NSObject, ObservableObject {
 
     // External provider and picker URLs never enter the inbox and are never removed by this manager.
     func handlePachageFile(url: URL, dl: Download) throws {
-        FR.handlePackageFile(url,download:dl) { error in
-            DispatchQueue.main.async {
-                self.downloads.removeAll { $0.jobID==dl.jobID }
+        importArchive(dl, source: url) { _ in }
+    }
+
+    /// Local picker feedback must observe completion, not just task creation.
+    func importArchive(_ dl: Download, source: URL? = nil, completion: @escaping @MainActor (Error?) -> Void) {
+        FR.handlePackageFile(source ?? dl.url, download: dl) { error in
+            Task { @MainActor in
+                self.downloads.removeAll { $0.jobID == dl.jobID }
                 if error != nil { UINotificationFeedbackGenerator().notificationOccurred(.error) }
+                completion(error)
             }
         }
     }
