@@ -9,7 +9,7 @@ import unittest
 from test_p14_circle import C, H, ev
 
 CONF=(Path(__file__).resolve().parents[2]/".circleci/config.yml").read_text()
-PARENT="0cba567149580f02e7cd4fe0cdaaf26a07cfc34b"
+PARENT="9111ae04faee3d7216332012b1d19378f80a2706"
 def command():
     part=CONF.split("command: |\n",1)[1].split("\n      - run:",1)[0]
     return "\n".join(line[12:] for line in part.splitlines())
@@ -46,7 +46,7 @@ class ActualCircleShell(unittest.TestCase):
         self.assertNotIn("private-test-value",note)
         self.assertIn("identity: rejected",note)
     def test_job_one_and_manual_rerun_are_not_admitted(self):
-        for value in ("1","2","3","4","5","6","7","9",""):
+        for value in ("1","2","3","4","5","6","7","8","10",""):
             status,note,calls=invoke({"CIRCLE_BUILD_NUM":value,"P14_APPROVED_BUILD":value})
             self.assertNotEqual(status,0);self.assertIn("job-number: mismatch",note);self.assertEqual(calls,"")
     def test_missing_workflow_no_false_acceptance(self):

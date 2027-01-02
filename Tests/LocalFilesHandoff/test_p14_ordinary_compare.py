@@ -68,6 +68,57 @@ class Ordinary(unittest.TestCase):
     def test_before_and_after_cannot_change_in_place(self):
         a=self.checkpub();s=self.good.stat();os.utime(self.good,ns=(s.st_atime_ns,s.st_mtime_ns+10**9))
         self.assertNotEqual(a,self.checkpub())
+    def post(self,before,report,owner=None,receiver=None):
+        with patch.object(c.r,"container",side_effect=[owner or self.s,receiver or self.a]):
+            c.verify_ordinary_source("dev",self.s,self.a,before,report)
+    def test_postflight_records_success_without_paths(self):
+        obs={};self.post(self.checkpub(),obs)
+        self.assertEqual(obs,dict(publisherPathUnchanged=True,receiverPathUnchanged=True,
+                                  sourceCheck="attested",snapshotDifferences=[]))
+        self.assertNotIn(str(self.dir),json.dumps(obs))
+    def test_container_change_not_reported_as_source_mutation(self):
+        before=self.checkpub()
+        for role in ("publisher","receiver"):
+            alt=self.s.parent/(role+"-changed");alt.mkdir()
+            obs={}
+            with self.assertRaisesRegex(c.r.Failure,role+"-container-path-changed"):
+                self.post(before,obs,**({"owner":alt} if role=="publisher" else {"receiver":alt}))
+            self.assertEqual(obs[role+"PathUnchanged"],False)
+            self.assertEqual(obs["sourceCheck"],"not-checked")
+        # A lexical alias remains a failure exactly as in job 8; it is not
+        # evidence of changed original bytes.
+        obs={}
+        with self.assertRaisesRegex(c.r.Failure,"receiver-container-path-changed"):
+            self.post(before,obs,receiver=self.a.resolve(strict=True))
+    def test_distinguishes_postflight_snapshot_changes(self):
+        before=self.checkpub();old=self.good.stat()
+        os.utime(self.good,ns=(old.st_atime_ns,old.st_mtime_ns+10**9));obs={}
+        with self.assertRaisesRegex(c.r.Failure,"exported-source-snapshot-changed"):
+            self.post(before,obs)
+        self.assertEqual(obs["sourceCheck"],"attested")
+        self.assertEqual(obs["snapshotDifferences"],["valid.mtimeNs"])
+        new=self.dir/"replacement";new.write_bytes(self.bad.read_bytes());new.chmod(0o444)
+        st=self.bad.stat();os.utime(new,ns=(st.st_atime_ns,st.st_mtime_ns));new.replace(self.bad)
+        obs={}
+        with self.assertRaisesRegex(c.r.Failure,"exported-source-snapshot-changed"):
+            self.post(before,obs)
+        self.assertEqual(obs["snapshotDifferences"],["valid.mtimeNs","negative.inode"])
+    def test_content_corruption_is_not_metadata_only(self):
+        before=self.checkpub();self.bad.chmod(0o644)
+        self.bad.write_bytes(b"x"*len(c.r.BAD_BYTES));self.bad.chmod(0o444);obs={}
+        with self.assertRaisesRegex(c.r.gate.native.Stop,"sourceMismatch"):
+            self.post(before,obs)
+        self.assertEqual(obs["sourceCheck"],"checking-negative")
+        self.assertEqual(obs["statAtAttestFailure"],
+                         dict(regular=True,oneLink=True,mode0444=True,sizeExpected=True))
+        self.assertNotIn("snapshotDifferences",obs)
+    def test_permissions_not_relaxed_by_diagnostics(self):
+        before=self.checkpub();self.good.chmod(0o644);obs={}
+        with self.assertRaisesRegex(c.r.gate.native.Stop,"sourceMismatch"):
+            self.post(before,obs)
+        self.assertEqual(obs["sourceCheck"],"checking-valid")
+        self.assertFalse(obs["statAtAttestFailure"]["mode0444"])
+        self.assertNotIn("snapshotDifferences",obs)
     def test_extra_probe_only_after_matching_real_navigation_failure(self):
         ctx=ev.context(C)
         stalled=[dict(step="shelfDidNotOpen",visible=dict(shelf=True,uniqueRoot=False,downloads=False,good=False,bad=False))]

@@ -38,7 +38,7 @@ def eligible(prior,ctx):
             and isinstance(prior.get("resumedTarget"),dict) and prior["resumedTarget"]==prior.get("firstTarget")
             and prior["resumedTarget"].get("build")==r.exact.BUILD)
 
-def publication(device_data,owner,receiver):
+def publication(device_data,owner,receiver,observation=None):
     device_data=device_data.resolve(strict=True)
     owner=owner.resolve(strict=True);receiver=receiver.resolve(strict=True)
     check(device_data.name=="data" and owner!=receiver and all(p.is_relative_to(device_data) for p in (owner,receiver)),"wrong-control-containers")
@@ -57,11 +57,45 @@ def publication(device_data,owner,receiver):
     case=r.source_case()
     bad=("bad","Feather-QA-Broken.ipa","",len(r.BAD_BYTES),hashlib.sha256(r.BAD_BYTES).hexdigest())
     files={}
-    for c in (case,bad):
-        f=r.gate.native.safe(dest,dest/c[1]);r.gate.native.attest(f,c)
+    for role,c in (("valid",case),("negative",bad)):
+        if observation is not None:observation["sourceCheck"]="checking-"+role
+        f=r.gate.native.safe(dest,dest/c[1])
+        # Preserve the original gated attestation itself. If it fails, record
+        # only flags for the fixed synthetic file, not its path or contents.
+        try:r.gate.native.attest(f,c)
+        except r.gate.native.Stop:
+            if observation is not None:
+                try:meta=f.lstat()
+                except OSError:observation["statAtAttestFailure"]="unavailable"
+                else:
+                    observation["statAtAttestFailure"]={
+                        "regular":stat.S_ISREG(meta.st_mode),"oneLink":meta.st_nlink==1,
+                        "mode0444":stat.S_IMODE(meta.st_mode)==0o444,"sizeExpected":meta.st_size==c[3]}
+            raise
         st=f.lstat()
         files[c[1]]=(st.st_dev,st.st_ino,st.st_mtime_ns,c[3],c[4])
     return dest,files
+
+def verify_ordinary_source(dev,owner,receiver,before,observation):
+    """Keep job 8's fail-closed identity checks. Never collapse a sandbox
+    path change and a verified file metadata change into 'bytes changed'."""
+    observation["sourceCheck"]="not-checked"
+    for role,app,expected in (("publisher",PUBLISHER,owner),("receiver",r.AUT,receiver)):
+        same=r.container(dev,app)==expected
+        observation[role+"PathUnchanged"]=same
+        check(same,role+"-container-path-changed")
+    observation["sourceCheck"]="checking-publication"
+    after=publication(owner.parents[3],owner,receiver,observation)
+    observation["sourceCheck"]="attested"
+    differences=[]
+    if after[0]!=before[0]:differences.append("destination")
+    for role,name in (("valid",r.source_case()[1]),("negative","Feather-QA-Broken.ipa")):
+        for i,field in enumerate(("device","inode","mtimeNs","size","sha256")):
+            if before[1][name][i]!=after[1][name][i]:differences.append(role+"."+field)
+    observation["snapshotDifferences"]=differences
+    # Require equality of the entire snapshot as originally specified, even
+    # if future snapshots include fields not described by the diagnostics.
+    check(after==before,"exported-source-snapshot-changed")
 
 def one_case(dev,spec,method,boot,result,seconds):
     r.tool('xcodebuild','test-without-building','-xctestrun',spec,'-destination','platform=iOS Simulator,id='+dev,
@@ -123,7 +157,8 @@ def run(derived,out,prior):
             report['externalSourceVerified']=True;report['stage']='ordinary-cold-product-open';save()
             report['nativeProductDestination']=one_case(dev,specs[0],IMPORT,boot,tmp/'ordinary.xcresult',450)
             report['stage']='source-and-db-postflight';save()
-            check(r.container(dev,PUBLISHER)==owner and r.container(dev,r.AUT)==receiver and publication(owner.parents[3],owner,receiver)==before,'exported-original-changed')
+            report['sourcePostflight']={}
+            verify_ordinary_source(dev,owner,receiver,before,report['sourcePostflight'])
             report['databaseReceipt']=r.gate.native.stored_record(receiver,r.source_case())
             db=r.gate.native.safe(receiver,receiver/'Library/Application Support/Feather.sqlite')
             with closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)) as conn:
