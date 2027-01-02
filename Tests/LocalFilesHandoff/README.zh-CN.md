@@ -53,9 +53,9 @@ GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,
 XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
 
 **操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
-`verify/feather-p14-circle273-launch4`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+`verify/feather-p14-circle273-archs5`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
 手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
-本候选仅允许 job/build 编号 4，**不是** pipeline 编号）。不确认下一编号就不运行。
+本候选仅允许 job/build 编号 5，**不是** pipeline 编号）。不确认下一编号就不运行。
 配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
 定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
 不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
@@ -74,3 +74,5 @@ Job 1 未提供逐项回执，不能断言它是该次唯一的失败条件。�
 
 Job 2 已真实通过同源身份和精确 24C64 准入，但 portable 测试误把 `/var/…` 与 `/private/var/…` 的不同拼写当作不同工具。现在断言返回所选 SDK 的真实路径，独立真实目录别名覆盖正常工具、其他 SDK 及不可执行文件。实际工具选择器和产品测试不改。本轮另外保存 ≤2 KiB 的阶段收据，只记录阶段、状态和退出码，不是产品测试通过的证据；三份 JSON 总上限仍为 512 KiB。
 Job 3 在真 27.3 上已通过工具链、两项 Swift 与全部 portable 检查，并收到一次独立来源 App 安装成功、安装包身份匹配及 launch 返回的 PID；25 秒内未观察到本次 nonce。未编译 Feather、未启动产品 UI，不能判定是 Files 回调出错。旧夹具未采用 scene 生命周期且忽略写入错误。[Apple 的 iOS 27 发布说明](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes)明确最新 SDK 要求 UIKit App 使用 scene 生命周期。新的 *独立测试 App* 注册 UIWindowSceneDelegate、在对应场景实际激活后创建/读取沙盒 Caches 目录并写入随机 nonce。运行器只观察已验证的独立容器内两个固定小文件，仅保留有限状态/错误码；对 launch 返回的 PID 仅用信号 0 观察有无，不查全系统进程或原始日志。PID、诊断文本、超时或猜测的退出原因都不能作为成功；同一容器、不同 nonce、同一设备二次启动、真实 Files UI 及持久化门保持不变。
+
+Job 4 在 27.3/24C64 上已实际启动来源夹具并取得本轮 nonce。构建前读取双架构模拟器依赖时，旧的多参数 `lipo -verify_arch` 被当前 Xcode 拒绝；Feather 本身的 Files UI 尚未运行。Job 5 用 [LLVM 文档中的 `lipo -archs <单一文件>`](https://llvm.org/docs/CommandGuide/llvm-lipo.html) 直接读取两个原始二进制的架构，精确要求 arm64 和 x86_64 各一项，不接受缺少、额外或重复的架构。平台、依赖版本、设备、真实 UI 与持久化检查不变。

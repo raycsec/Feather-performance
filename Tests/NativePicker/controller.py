@@ -104,8 +104,9 @@ def intel_slices(spm, *, openssl_revision='623c84da314e85363236507ca38a4bde65df2
         check(len(libs)==1,'missing/ambiguous simulator library')
         arm=libs[0]; binary=f.parent/arm['LibraryIdentifier']/arm['BinaryPath']
         check(binary.is_file() and binary.resolve().is_relative_to(f.parent.resolve()),'simulator binary missing or outside selected XCFramework')
-        sp.run(['xcrun','lipo',binary,'-verify_arch','x86_64','arm64'],check=True)
-        archs[n]=sorted(output('xcrun','lipo',binary,'-archs').split())
+        # Query the binary itself. LLVM lipo's -archs accepts exactly one input;
+        # comparing the complete list also rejects extra and duplicate slices.
+        archs[n]=sorted(output('xcrun','lipo','-archs',binary).split())
         check(archs[n]==['arm64','x86_64'],'unexpected simulator architectures')
     return archs
 
