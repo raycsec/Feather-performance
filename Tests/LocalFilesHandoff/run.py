@@ -23,6 +23,8 @@ gate=module('p13_gate',ROOT/'Tests/P2UI/gate.py')
 shelf=module('p13_shelf',ROOT/'Tests/LocalFilesHandoff/shelf_ready.py')
 native_host=module('p13_native_host',ROOT/'Tests/LocalFilesHandoff/native_runner.py')
 
+exact=module('p14_exact_boot',ROOT/'Tests/LocalFilesHandoff/P14/exact_evidence.py')
+
 targeted=module('p13_targeted_provider',ROOT/'Tests/LocalFilesHandoff/targeted_provider.py')
 
 class ScopedHost(shelf.Host):
@@ -103,7 +105,10 @@ def run(derived,out,native_arm=False,exact273=False):
             if native_arm:
                 if exact273:
                     require(os.environ.get('P14_EXACT_RUNTIME')=='1','missing-exact-runtime-admission')
-                    report['environment']=dict(architecture='arm64',xcode='27.3',sdk='27.3',runtime='27.3',runtimeBuild='24C64')
+                    admission=json.loads((P(os.environ['RUNNER_TEMP'])/'P14-runtime.json').read_text())
+                    registration=exact.registered(admission,exact.context(os.environ))
+                    report['environment']={k:admission[k] for k in ('source','runID','attempt','architecture','xcode','simulatorSDK','observedRuntime')}
+                    report['buildVolumeSampling']={}
                 else: report['environment']=native_host.verify_environment(tool)
                 save()
             shelf_id=targeted.new_identity() if native_arm else SHELF
@@ -115,28 +120,25 @@ def run(derived,out,native_arm=False,exact273=False):
                 require(simctl is not None,'unexpected-simctl-location')
                 report['resolveToolSeconds']=round(time.monotonic()-before,2);save()
             other=build_shelf(tmp,'arm64' if native_arm else 'x86_64',shelf_id)
-            dev=tool('xcrun','simctl','create',simname,'com.apple.CoreSimulator.SimDeviceType.iPhone-17',('com.apple.CoreSimulator.SimRuntime.iOS-27-3' if exact273 else native_host.RUNTIME),limit=180,stage='create-simulator')
+            dev=tool('xcrun','simctl','create',simname,'com.apple.CoreSimulator.SimDeviceType.iPhone-17',(registration['identifier'] if exact273 else native_host.RUNTIME),limit=180,stage='create-simulator')
             require(re.fullmatch('[A-Fa-f0-9-]{36}',dev),'invalid-simulator')
             tool('xcrun','simctl','boot',dev,limit=150,stage='boot')
             tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='bootstatus')
             facts=dict(operations=[],registry=[],installAttempts=0,outcome='unverified')
             report['externalFixture']=facts
-            def observe_boot():
+            def observe_boot(phase):
+                if exact273:
+                    report['stage']=phase+'-targeted-boot-attestation';save()
+                    boot=exact.attest_boot(simctl,dev,simname,registration)
+                    report[phase+'Target']=boot;save()
+                    return True
                 ds=json.loads(tool(simctl,'list','devices','--json',limit=45,stage='verify-owned-boot-state'))['devices']
-                require(targeted.owned_booted(ds,'com.apple.CoreSimulator.SimRuntime.iOS-27-3' if exact273 else native_host.RUNTIME,dev,simname),'wrong-owned-boot-state')
+                require(targeted.owned_booted(ds,native_host.RUNTIME,dev,simname),'wrong-owned-boot-state')
                 return True
             def scoped():
                 return ScopedHost(dev,other,shelf_id,facts,save=save,simctl=simctl)
             if native_arm:
-                facts['ownedBooted']=observe_boot()
-                if exact273:
-                    # Rebind the runtime's official build and our running UUID before
-                    # any upload/acceptance; no reliance on a binary inside the simulator.
-                    runtime=module('p14_runtime',ROOT/'Tests/LocalFilesHandoff/P14/runtime273.py')
-                    rows=json.loads(tool(simctl,'list','runtimes','--json',limit=90,stage='attest-booted-runtime-build'))['runtimes']
-                    require(runtime.inspect(rows),'booted-runtime-unavailable')
-                    report['bootedProductVersion']='27.3';report['bootedProductBuild']='24C64'
-                save()
+                facts['ownedBooted']=observe_boot('first');save()
                 targeted.admit_once(scoped(),facts,shelf.CommandError,shelf.AdmissionError)
             else:
                 shelf.admit(shelf.Host(dev,other,shelf_id,facts,save=save),facts)
@@ -154,7 +156,12 @@ def run(derived,out,native_arm=False,exact273=False):
                     facts['parkedForBuild']=True;save()
                 def build():
                     report['buildStatus']='running-after-fixture-admission';save()
-                    seconds=native_host.compile_release(ROOT,derived)
+                    if exact273:
+                        def sample():
+                            try: exact.update_sample(report['buildVolumeSampling'],exact.volume_free(),12*2**30)
+                            finally: save()
+                        seconds=native_host.compile_release(ROOT,derived,sample=sample)
+                    else: seconds=native_host.compile_release(ROOT,derived)
                     report['buildStatus']='passed';report['buildSeconds']=seconds;save()
                     return seconds
                 def resume():
@@ -162,7 +169,7 @@ def run(derived,out,native_arm=False,exact273=False):
                     tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='resume-owned-bootstatus')
                 def attest():
                     # New deadline after the long build, same identity and no install path.
-                    facts['sameDeviceRebooted']=observe_boot();save()
+                    facts['sameDeviceRebooted']=observe_boot('resumed');save()
                     targeted.attest_target(scoped(),shelf.CommandError)
                 native_host.with_parked_device(park,build,resume,attest,lambda:fresh_launch(first))
                 facts['secondLaunchConfirmedAfterBuild']=True;save()
@@ -178,6 +185,9 @@ def run(derived,out,native_arm=False,exact273=False):
                  '-maximum-test-execution-time-allowance','450','-resultBundlePath',result,limit=900,stage='external-picker-xctest')
             data=json.loads(tool('xcrun','xcresulttool','get','test-results','summary','--path',result,stage='read-xc-summary'))
             require(data.get('passedTests')==1 and data.get('failedTests')==0 and data.get('skippedTests')==0,'wrong-test-count')
+            if exact273:
+                require(report['firstTarget']==report['resumedTarget'],'boot-receipts-disagree')
+                report['xcresultDestination']=exact.attest_summary(data,report['resumedTarget']);save()
             tests=json.loads(tool('xcrun','xcresulttool','get','test-results','tests','--path',result,stage='read-xc-tests'))
             def walk(nodes):
                 for n in nodes:
@@ -185,9 +195,9 @@ def run(derived,out,native_arm=False,exact273=False):
                     else:yield from walk(n.get('children',[]))
             rows=list(walk(tests['testNodes']))
             require(len(rows)==1 and METHOD+'()' in str(rows[0].get('nodeIdentifier',rows[0].get('name'))) and str(rows[0].get('result')).lower()=='passed','wrong-test-method')
-            report.update(file=postflight(dev,case,bad,shelf_id),result='passed')
+            report.update(file=postflight(dev,case,bad,shelf_id),stage='complete',result='passed')
     except (Failure,gate.native.Stop,shelf.AdmissionError,OSError,KeyError,ValueError,sqlite3.Error,plistlib.InvalidFileException) as e:
-        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError,native_host.EnvironmentMismatch)) else type(e).__name__
+        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError,native_host.EnvironmentMismatch,exact.EvidenceError)) else type(e).__name__
     finally:
         if dev and re.fullmatch('[A-Fa-f0-9-]{36}',dev):
             report['uiCommandStarted']=xctest_began

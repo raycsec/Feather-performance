@@ -1,7 +1,9 @@
 """Optional exact-runtime admission. Never silently select an older installed runtime."""
-import argparse, json, os, platform, shutil, signal, subprocess, tempfile
+import argparse, importlib.util, json, os, platform, signal, subprocess, tempfile
 from pathlib import Path
-RUNTIME = "com.apple.CoreSimulator.SimRuntime.iOS-27-3"
+spec=importlib.util.spec_from_file_location("p14_exact_evidence",Path(__file__).with_name("exact_evidence.py"))
+ev=importlib.util.module_from_spec(spec);spec.loader.exec_module(ev)
+RUNTIME = ev.RUNTIME
 BUILD = "24C64"
 DEVICE = "com.apple.CoreSimulator.SimDeviceType.iPhone-17"
 GIB = 2**30
@@ -25,11 +27,8 @@ def command(args, timeout, stage):
         log.seek(0); return log.read().decode(errors="replace").strip()
 
 def inspect(rows):
-    hit=[r for r in rows if r.get("identifier")==RUNTIME]
-    if not hit: return False
-    if len(hit)!=1 or hit[0].get("isAvailable") is not True or hit[0].get("version")!="27.3" or hit[0].get("buildversion")!=BUILD:
-        raise AdmissionError("runtime-identifier-present-but-not-exact")
-    return True
+    try: return ev.exact_registration(rows) is not None
+    except ev.EvidenceError as e: raise AdmissionError(str(e)) from None
 
 def choose_download(present,free,allowed):
     if present:
@@ -39,33 +38,48 @@ def choose_download(present,free,allowed):
     if free<INSTALL_MIN: raise AdmissionError("insufficient-space-to-install-and-test")
     return True
 
+def prepare_runtime(report,tmp,read,run,space,allowed,save):
+    observed=read()
+    before=space()
+    report.update(preinstalled=observed is not None,freeBytesBefore=before,downloadAttempts=0,importAttempts=0)
+    save()
+    if choose_download(observed is not None,ev.minimum(before),allowed):
+        with tempfile.TemporaryDirectory(prefix="p14-runtime-",dir=tmp) as staging:
+            report.update(stage="official-download",downloadAttempts=1);save()
+            run(["xcodebuild","-downloadPlatform","iOS","-buildVersion","27.3","-architectureVariant","arm64","-exportPath",staging],900,"official-download")
+            # On the standard ARM host Apple's download can register the final
+            # runtime itself. Do not require a DMG or attempt to register it twice.
+            observed=read()
+            if observed is None:
+                choose_download(True,ev.minimum(space()),False)
+                d=Path(staging).resolve();images=list(d.rglob("*.dmg"))
+                if len(images)!=1 or not images[0].is_file() or images[0].is_symlink() or images[0].resolve()!=images[0] or not 0<images[0].stat().st_size<12*GIB:
+                    raise AdmissionError("unexpected-runtime-artifact")
+                report.update(stage="official-import",importAttempts=1);save()
+                run(["xcodebuild","-importPlatform",str(images[0])],600,"official-import")
+                observed=read()
+                if observed is None: raise AdmissionError("runtime-still-absent")
+    after=space();choose_download(True,ev.minimum(after),False)
+    report.update(result="installed-and-verified",stage="registered-before-boot",observedRuntime=observed,freeBytesAfter=after);save()
+
 def execute(out):
-    base=Path(os.environ["RUNNER_TEMP"]); devdir=Path(os.environ["DEVELOPER_DIR"])
+    base=Path(os.environ["RUNNER_TEMP"]);devdir=Path(os.environ["DEVELOPER_DIR"])
     if (os.environ.get("GITHUB_REPOSITORY")!="raycsec/Feather-performance" or os.environ.get("RUNNER_ARCH")!="ARM64"
             or str(devdir)!="/Applications/Xcode_27.3.app/Contents/Developer" or platform.system()!="Darwin" or platform.machine()!="arm64"):
         raise AdmissionError("wrong-host")
-    if command(["xcodebuild","-version"],30,"xcode-version")!="Xcode 27.3\nBuild version 27C47" or command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],30,"sdk-version")!="27.3":
-        raise AdmissionError("wrong-apple-toolchain")
-    def installed():
-        return inspect(json.loads(command(["xcrun","simctl","list","runtimes","--json"],90,"runtime-query"))["runtimes"])
-    report=dict(requiredRuntime="27.3",requiredBuild=BUILD,result="unverified")
+    if out.exists() or out.is_symlink(): raise AdmissionError("stale-runtime-receipt")
+    report=dict(ev.context(os.environ),requiredRuntime="27.3",requiredBuild=BUILD,result="unverified")
     def save(): out.write_text(json.dumps(report,sort_keys=True))
     save()
     try:
-        present=installed()
-        free=min(shutil.disk_usage(base).free,shutil.disk_usage("/Library/Developer").free)
-        report.update(preinstalled=present,availableGiB=free//GIB);save()
-        if choose_download(present, free, os.environ.get("P14_ALLOW_RUNTIME_INSTALL")=="1"):
-            with tempfile.TemporaryDirectory(prefix="p14-runtime-",dir=base) as d:
-                command(["xcodebuild","-downloadPlatform","iOS","-buildVersion","27.3","-architectureVariant","arm64","-exportPath",d],900,"official-download")
-                images=list(Path(d).rglob("*.dmg"))
-                if len(images)!=1 or images[0].is_symlink() or not images[0].is_file(): raise AdmissionError("unexpected-runtime-artifact")
-                command(["xcodebuild","-importPlatform",str(images[0])],600,"official-import")
-            if not installed(): raise AdmissionError("runtime-still-absent")
-        free=min(shutil.disk_usage(base).free,shutil.disk_usage("/Library/Developer").free)
-        choose_download(True,free,False)
-        report.update(result="installed-and-verified",freeAfterGiB=free//GIB);save()
+        xcode=command(["xcodebuild","-version"],30,"xcode-version")
+        sdk=command(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],30,"sdk-version")
+        if xcode!="Xcode 27.3\nBuild version 27C47" or sdk!="27.3": raise AdmissionError("wrong-apple-toolchain")
+        report.update(xcode=xcode,simulatorSDK=sdk,architecture=platform.machine());save()
+        def read():
+            return ev.exact_registration(json.loads(command(["xcrun","simctl","list","runtimes","--json"],90,"before-boot-runtime-registration"))["runtimes"])
+        prepare_runtime(report,base,read,command,ev.volume_free,os.environ.get("P14_ALLOW_RUNTIME_INSTALL")=="1",save)
     except (OSError,ValueError,KeyError,AdmissionError) as e:
-        report.update(result="not-admitted",stage=str(e) if isinstance(e,AdmissionError) else type(e).__name__);save();raise
+        report.update(result="not-admitted",stage=str(e) if isinstance(e,(AdmissionError,ev.EvidenceError)) else type(e).__name__);save();raise
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("output",type=Path);execute(a.parse_args().output)

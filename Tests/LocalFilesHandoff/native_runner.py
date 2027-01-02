@@ -32,18 +32,33 @@ def verify_environment(tool):
                     json.loads(tool('xcrun','simctl','list','devicetypes','--json',limit=30,stage='list-device-types'))['devicetypes'])
 
 
-def compile_release(root, derived, budget=3600):
+def compile_release(root, derived, budget=3600, sample=None, interval=5):
     # On timeout stop only the build process group created for this invocation.
     start = time.monotonic()
+    if sample: sample()
     p = subprocess.Popen(['bash',str(root/'Tests/LocalFilesHandoff/build_arm.sh'),str(derived)],
                          cwd=root,start_new_session=True)
     try:
-        rc = p.wait(timeout=budget)
+        if not sample:
+            rc=p.wait(timeout=budget)
+        else:
+            end=start+budget
+            while True:
+                remaining=end-time.monotonic()
+                if remaining<=0: raise subprocess.TimeoutExpired(p.args,budget)
+                try:
+                    rc=p.wait(timeout=min(interval,remaining))
+                    sample()
+                    break
+                except subprocess.TimeoutExpired:
+                    sample()
     except subprocess.TimeoutExpired:
-        try: os.killpg(p.pid,signal.SIGKILL)
-        except ProcessLookupError: pass
-        p.wait()
         raise EnvironmentMismatch('release-build-timeout') from None
+    finally:
+        if p.poll() is None:
+            try: os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
+            p.wait()
     if rc:
         raise EnvironmentMismatch('release-build-failed')
     return round(time.monotonic()-start, 2)

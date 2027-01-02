@@ -1,15 +1,15 @@
 name: Feather 27.3 Files handoff acceptance
 on:
   push:
-    branches: [fix/p14-ios273-files]
+    branches: [fix/p14-ios273-targeted]
 permissions:
   contents: read
 jobs:
   preflight:
     if: >-
       github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
-      github.ref == 'refs/heads/fix/p14-ios273-files' && github.event.created &&
-      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p14-ios273-files]'
+      github.ref == 'refs/heads/fix/p14-ios273-targeted' && github.event.created &&
+      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p14-ios273-targeted]'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -44,7 +44,7 @@ jobs:
       - name: Admit an independent Files source, build native Release, and run the original external Files gate
         timeout-minutes: 112
         run: |
-          test "$(git rev-parse HEAD^)" = '0d728c3ae765657e846087aefc387d714ab4cfb1'
+          test "$(git rev-parse HEAD^)" = '4e505b08e4f94327c3ef556f19da3ab2b447f5c8'
           test "$RUNNER_ARCH" = ARM64
           python3 -u -B Tests/LocalFilesHandoff/run.py --native-arm-build --exact-273 --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P13-local-picker.json"
       - name: Retain only the bounded structured receipt
