@@ -6,6 +6,7 @@ from diagnostics import CASES, METHOD, REPAIR, METHODS, host_progress, run_xctes
 P=pathlib.Path
 ROOT=P(__file__).resolve().parents[2]
 P11="56e9f7d46cf6b4e1c7ee2d9c70c7d80a81d73743"
+P11_DIAGNOSTIC_PARENT="d4ade3f3617ac86b1ff2b6d371b70010b539c397"
 RUNTIME="com.apple.CoreSimulator.SimRuntime.iOS-26-2"; DEVICE="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
 REV="0a6149bff4fb00921ce0ec1811f726b166638095"
 class Failure(Exception): pass
@@ -103,7 +104,8 @@ def main():
         # third-party paths from a prior job step but cannot tamper with the app.
         command(["git","-C",ROOT,"diff","--quiet","HEAD","--",*SWIFT,KIT,"Tests/ReviewRecoveryUI","Feather/Resources/SigningReview.xcstrings"],"dirty-fixture-or-product")
         if a.diagnostic_case:
-            need(command(["git","-C",ROOT,"rev-parse","HEAD^"],"diagnostic-base",read=True)==P11,"not-frozen-P11")
+            need(command(["git","-C",ROOT,"show","-s","--format=%P","HEAD"],"diagnostic-parent",read=True)==P11_DIAGNOSTIC_PARENT,"unexpected-diagnostic-parent")
+            need(command(["git","-C",ROOT,"show","-s","--format=%P","HEAD^"],"diagnostic-base",read=True)==P11,"not-frozen-P11")
             command(["git","-C",ROOT,"diff","--quiet",P11,"HEAD","--",*SWIFT,KIT,
                      "Feather/Resources/SigningReview.xcstrings","Tests/ReviewRecoveryUI/project.py",
                      "Tests/SimulatorProbeInputs"],"changed-release-input")

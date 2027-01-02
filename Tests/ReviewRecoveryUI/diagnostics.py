@@ -20,26 +20,40 @@ HOST_STAGES = frozenset("""
 host-visible begin-accepted report-read sheet-visible repair-form-visible repair-rejected
 credential-added identity-selected worker-ended consent-receipt-written fixture-error
 """.split())
-MARK = re.compile(rb"\bP8_REVIEW_UI ([a-z][a-z-]*)(?=\s|$)")
-XCT = re.compile(rb"""Test Case\s+'(?:-\[[^\]\s]+\s+|[^']+[./])(test\w+)(?:\(\))?\]?'\s+(started|passed|failed)\b""")
+# Markers are complete protocol records. A Python 3.13+ traceback from SIGINT
+# may quote the entire -c program (including an earlier genuine record).
+MARK = re.compile(rb"P8_REVIEW_UI ([a-zA-Z-]+)")
+XCT = re.compile(
+    rb"Test Case '(?:-\[[\w.]+[ \t]+(test\w+)\]|[\w./]+[./](test\w+)(?:\(\))?)'"
+    rb"[ \t]+(started|passed|failed)(?:[ \t]+\(\d+(?:\.\d+)? seconds?\))?\.?"
+)
 
 def extract_witness(stream):
     stages, events = [], []
     stream.seek(0)
-    # Raw logs, test text input, names, machine paths and XCResult attachments
-    # are not returned. Keep a bounded tail of enumerated, synthetic markers.
     while True:
         line = stream.readline(65536)
         if not line:
             break
-        for raw in MARK.findall(line):
-            tag = raw.decode("ascii")
+        if len(line) == 65536 and not line.endswith(b"\n"):
+            # Never reinterpret the tail of an oversized line as a new record.
+            while line and not line.endswith(b"\n"):
+                line = stream.readline(65536)
+            continue
+        record = line.rstrip(b"\r\n")
+        mark = MARK.fullmatch(record)
+        if mark:
+            tag = mark[1].decode("ascii")
             if tag in STAGES and (not stages or stages[-1] != tag):
                 stages = (stages + [tag])[-32:]
-        for raw, state in XCT.findall(line):
-            method = raw.decode("ascii")
+            continue
+        event = XCT.fullmatch(record)
+        if event:
+            method = (event[1] or event[2]).decode("ascii")
             if method in METHODS:
-                events = (events + [{"method": method, "event": state.decode("ascii")}])[-12:]
+                # Fixed enums only. Independent genuine lines must remain
+                # distinct even if both have the same method and event.
+                events = (events + [{"method": method, "event": event[3].decode("ascii")}])[-12:]
     return stages, events
 
 def run_xctest(argv, timeout, *, grace=5):

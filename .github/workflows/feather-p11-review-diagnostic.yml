@@ -12,7 +12,8 @@ jobs:
       github.repository == 'raycsec/Feather-performance' &&
       github.event.repository.visibility == 'public' &&
       github.run_attempt == '1' && github.event.forced == false &&
-      github.event.head_commit.message == '[verify-p11-review-ui]'
+      github.event.before == 'd4ade3f3617ac86b1ff2b6d371b70010b539c397' &&
+      github.event.head_commit.message == '[verify-p11-review-ui-records]'
     runs-on: macos-26-intel
     timeout-minutes: 33
     env:
@@ -21,16 +22,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Attest that only diagnostic tooling differs from the released source
         timeout-minutes: 1
         run: |
           set -eu
-          parent=56e9f7d46cf6b4e1c7ee2d9c70c7d80a81d73743
-          test "$(git rev-parse HEAD^)" = "$parent"
+          base=56e9f7d46cf6b4e1c7ee2d9c70c7d80a81d73743
+          previous=d4ade3f3617ac86b1ff2b6d371b70010b539c397
+          test "$(git show -s --format=%P HEAD)" = "$previous"
+          test "$(git show -s --format=%P HEAD^)" = "$base"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 - "$parent" <<'PY'
+          python3 - "$base" <<'PY'
           import subprocess,sys
           changed=set(subprocess.check_output(["git","diff","--name-only","--no-renames","-z",sys.argv[1],"HEAD"]).decode("utf8").strip("\0").split("\0"))
           allowed={".github/workflows/feather-p11-review-diagnostic.yml"} | {"Tests/ReviewRecoveryUI/"+p for p in (

@@ -21,6 +21,27 @@ class ReviewDiagnosticTests(unittest.TestCase):
         self.assertNotIn("private-not-allowlisted",json.dumps(receipt))
         self.assertLess(receipt["elapsedSeconds"],8)
 
+    def test_replayed_prefix_inside_traceback_is_not_a_second_record(self):
+        start = f"Test Case '-[ReviewHarnessUI.RecoveryUI {diag.REPAIR}]' started."
+        prefix = start + "\nP8_REVIEW_UI repair-enter\n"
+        # SIGINT tracebacks on newer Python quote the source line passed to -c.
+        # A diagnostic logger or code excerpt can similarly repeat a prefix.
+        replay = "    import time; print(" + repr(prefix) + ",flush=True); time.sleep(10)"
+        output = "\n".join((prefix, replay, "echo: " + start, start + " not a record",
+                            "note: P8_REVIEW_UI secure-form", "x"*65536+start))
+        stages, events = diag.extract_witness(io.BytesIO(output.encode()))
+        self.assertEqual(stages, ["repair-enter"])
+        self.assertEqual(events, [{"method": diag.REPAIR, "event": "started"}])
+
+    def test_independent_matching_records_do_not_collapse(self):
+        a = f"Test Case '-[ReviewHarnessUI.RecoveryUI {diag.REPAIR}]' started."
+        b = f"Test Case 'ReviewHarnessUI.RecoveryUI.{diag.REPAIR}()' passed (4.1 seconds)."
+        out = "\r\n".join((a,a,b,"P8_REVIEW_UI choose-B")).encode()
+        stages, events = diag.extract_witness(io.BytesIO(out))
+        self.assertEqual(stages, ["choose-B"])
+        self.assertEqual(events, [{"method": diag.REPAIR, "event": state}
+                                  for state in ("started","started","passed")])
+
     def test_process_exit_and_no_marker_are_not_test_verdicts(self):
         for status in (0,1):
             with self.subTest(status=status):
