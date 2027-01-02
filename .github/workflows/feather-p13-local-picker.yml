@@ -1,15 +1,15 @@
 name: Feather local Files handoff acceptance
 on:
   push:
-    branches: [diag/p13-arm-files-admission]
+    branches: [diag/p13-targeted-provider-probe]
 permissions:
   contents: read
 jobs:
   preflight:
     if: >-
       github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
-      github.ref == 'refs/heads/diag/p13-arm-files-admission' && github.event.created &&
-      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p13-native-arm-files]'
+      github.ref == 'refs/heads/diag/p13-targeted-provider-probe' && github.event.created &&
+      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p13-bundle-scoped-files]'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -37,7 +37,7 @@ jobs:
       - name: Admit an independent Files source, build native Release, and run the original external Files gate
         timeout-minutes: 112
         run: |
-          test "$(git rev-parse HEAD^)" = '51654b0f322d84910b5fa51f510b2929da838a6c'
+          test "$(git rev-parse HEAD^)" = 'ef652e923ed0777bd4ac62541415928521a558e2'
           test "$RUNNER_ARCH" = ARM64
           python3 -u -B Tests/LocalFilesHandoff/run.py --native-arm-build --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P13-local-picker.json"
       - name: Retain only the bounded structured receipt

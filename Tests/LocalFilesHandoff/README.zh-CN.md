@@ -15,3 +15,9 @@ Intel 第二轮在任何安装请求之前，三次应用注册表查询均超�
 本次仅替换测试环境和调度顺序。[GitHub 标准公开仓运行器表](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)中的 `macos-26` 是标准 Apple Silicon 机型，并非 larger runner；[对应镜像清单](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)列有 Xcode 26.3 和 iOS 26.2。脚本须在实际机器核对架构、Xcode 构建号、SDK、已安装且可用的 runtime 与设备类型，不自动切换版本、架构或下载 runtime。
 
 先在同一全新 iPhone 17 模拟器安装独立 Files 来源，并核验其身份、共享声明、可执行文件与本次真实的启动标记；未通过就不编译产品。验证后暂停这台模拟器，以两个并发编译任务构建原始 Release 和独立 XCTest，减少 7 GB 宿主上模拟器与编译器竞争内存。再启动同一 UUID，不安装第二份辅助 App，重核注册、可执行文件和原数据容器，要求它用新随机数覆盖上一次启动标记。通过这两次身份核对才安装受测 App、执行原来的 Files 选取和重启后存储校验。仅发布受限结构化测试回执，不发布 IPA 或设备数据。这是模拟器门，不是 iPhone/iCloud 实机验证。
+
+### 定向注册证据，而非全量枚举
+
+上述 Intel/M1 两次已跑的准入在相同的全量 `simctl listapps` 三次超时后自行终止；尚未发起安装或 XCTest。日志没有系统日志或分阶段 RPC 响应，无法判定是 LaunchServices 未就绪、全量查询开销或其他宿主延迟。首轮的实际安装请求曾超时，且未读回结果，不能说当时也未安装。
+
+最新探针仅用于新建的专属模拟器。助手包每次使用新随机 Bundle ID，展示名称和独立 Files 内容不变，避免替换其他安装。保存 `xcrun --find simctl` 的耗时并验证该二进制属于固定 Xcode；核实全球唯一设备 ID、运行时、名称、可用且 Booted。随后只提交 **一次** 安装。若客户端超时，不再安装，而是用精确 ID 的 `get_app_container … app` 核对身份字节；只有定向读操作超时才允许再查一次。明确错误、未知/缺失证据、错 ID、字节或容器不符全部失败。两次真实启动的随机回执、系统 Files 双选/打开、单选、重启后的只读原件/收据/数据库断言照旧；特定 App 已经成功安装/启动也不能代替产品验收。诊断不上传设备清单和原始路径。操作依据：[Apple 对 simctl、App 容器与启动的讲解](https://developer.apple.com/videos/play/wwdc2019/418/)。

@@ -23,11 +23,23 @@ gate=module('p13_gate',ROOT/'Tests/P2UI/gate.py')
 shelf=module('p13_shelf',ROOT/'Tests/LocalFilesHandoff/shelf_ready.py')
 native_host=module('p13_native_host',ROOT/'Tests/LocalFilesHandoff/native_runner.py')
 
-def build_shelf(tmp, arch):
+targeted=module('p13_targeted_provider',ROOT/'Tests/LocalFilesHandoff/targeted_provider.py')
+
+class ScopedHost(shelf.Host):
+    def __init__(self,*args,simctl,**kwargs):
+        super().__init__(*args,**kwargs);self.simctl=simctl
+    def sim(self,stage,action,*args,limit):
+        return self.command(stage,[self.simctl,action,self.dev,*map(str,args)],limit)
+    def attest_bundle(self):
+        raw=self.sim('locate-specific-shelf','get_app_container',self.bid,'app',limit=45)
+        if not shelf.matches_bundle(self.dev,P(raw.decode().strip()),self.expected,self.bid):
+            raise shelf.AdmissionError('installed-shelf-identity-mismatch')
+
+def build_shelf(tmp, arch, shelf_id=SHELF):
     require(arch in ('arm64','x86_64'),'invalid-fixture-architecture')
     app=tmp/'FixtureShelf.app'; app.mkdir()
     (app/'Info.plist').write_bytes(plistlib.dumps(dict(
-        CFBundleExecutable='FixtureShelf', CFBundleIdentifier=SHELF, CFBundleName='Feather Test Source',
+        CFBundleExecutable='FixtureShelf', CFBundleIdentifier=shelf_id, CFBundleName='Feather Test Source',
         CFBundleDisplayName='Feather Test Source', CFBundleVersion='1', CFBundleShortVersionString='1.0',
         CFBundlePackageType='APPL', CFBundleInfoDictionaryVersion='6.0', UIDeviceFamily=[1,2],
         MinimumOSVersion='16.0', CFBundleSupportedPlatforms=['iPhoneSimulator'], LSRequiresIPhoneOS=True,
@@ -52,8 +64,8 @@ def seed_external(root):
     return case,bad.read_bytes()
 def container(dev,bid):
     return gate.native.checked(P(tool('xcrun','simctl','get_app_container',dev,bid,'data',stage='locate-'+bid)),dev)
-def postflight(dev,case,bad_bytes):
-    owner=container(dev,SHELF); root=container(dev,AUT)
+def postflight(dev,case,bad_bytes,shelf_id=SHELF):
+    owner=container(dev,shelf_id); root=container(dev,AUT)
     require(owner!=root,'not-independent-source')
     good=gate.native.safe(owner,owner/'Documents/Downloads'/case[1])
     bad=gate.native.safe(owner,owner/'Documents/Downloads/Feather-QA-Broken.ipa')
@@ -90,20 +102,37 @@ def run(derived,out,native_arm=False):
             tmp=P(work)
             if native_arm:
                 report['environment']=native_host.verify_environment(tool);save()
-            other=build_shelf(tmp,'arm64' if native_arm else 'x86_64')
-            dev=tool('xcrun','simctl','create','Feather-P13-'+str(uuid.uuid4()),'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2',limit=180,stage='create-simulator')
+            shelf_id=targeted.new_identity() if native_arm else SHELF
+            simname='Feather-P13-'+str(uuid.uuid4())
+            if native_arm:
+                before=time.monotonic()
+                simctl=targeted.owned_simctl(tool('xcrun','--find','simctl',limit=30,stage='resolve-simctl'),
+                                           os.environ['DEVELOPER_DIR'])
+                require(simctl is not None,'unexpected-simctl-location')
+                report['resolveToolSeconds']=round(time.monotonic()-before,2);save()
+            other=build_shelf(tmp,'arm64' if native_arm else 'x86_64',shelf_id)
+            dev=tool('xcrun','simctl','create',simname,'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2',limit=180,stage='create-simulator')
             require(re.fullmatch('[A-Fa-f0-9-]{36}',dev),'invalid-simulator')
             tool('xcrun','simctl','boot',dev,limit=150,stage='boot')
             tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='bootstatus')
             facts=dict(operations=[],registry=[],installAttempts=0,outcome='unverified')
             report['externalFixture']=facts
-            host=shelf.Host(dev,other,SHELF,facts,save=save)
-            shelf.admit(host,facts)
-            owner=container(dev,SHELF)
+            def observe_boot():
+                ds=json.loads(tool(simctl,'list','devices','--json',limit=45,stage='verify-owned-boot-state'))['devices']
+                require(targeted.owned_booted(ds,native_host.RUNTIME,dev,simname),'wrong-owned-boot-state')
+                return True
+            def scoped():
+                return ScopedHost(dev,other,shelf_id,facts,save=save,simctl=simctl)
+            if native_arm:
+                facts['ownedBooted']=observe_boot();save()
+                targeted.admit_once(scoped(),facts,shelf.CommandError,shelf.AdmissionError)
+            else:
+                shelf.admit(shelf.Host(dev,other,shelf_id,facts,save=save),facts)
+            owner=container(dev,shelf_id)
             def fresh_launch(previous):
-                require(container(dev,SHELF)==owner,'changed-fixture-container')
+                require(container(dev,shelf_id)==owner,'changed-fixture-container')
                 marker=gate.native.safe(owner,owner/'Library/Caches/P13-launch-id')
-                return native_host.write_launch_marker(tool,dev,SHELF,marker,previous,
+                return native_host.write_launch_marker(tool,dev,shelf_id,marker,previous,
                                                        str(uuid.uuid4()),25,time.sleep,time.monotonic)
             first=fresh_launch(None)
             facts['launchedWithFreshMarker']=True;save()
@@ -121,9 +150,8 @@ def run(derived,out,native_arm=False):
                     tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='resume-owned-bootstatus')
                 def attest():
                     # New deadline after the long build, same identity and no install path.
-                    verified=shelf.Host(dev,other,SHELF,facts,save=save)
-                    require(shelf.registry(verified,facts,3,time.sleep),'registered-shelf-lost')
-                    verified.attest_bundle()
+                    facts['sameDeviceRebooted']=observe_boot();save()
+                    targeted.attest_target(scoped(),shelf.CommandError)
                 native_host.with_parked_device(park,build,resume,attest,lambda:fresh_launch(first))
                 facts['secondLaunchConfirmedAfterBuild']=True;save()
             specs=list((derived/'Build/Products').glob('*.xctestrun'));require(len(specs)==1,'missing-xctestrun')
@@ -145,7 +173,7 @@ def run(derived,out,native_arm=False):
                     else:yield from walk(n.get('children',[]))
             rows=list(walk(tests['testNodes']))
             require(len(rows)==1 and METHOD+'()' in str(rows[0].get('nodeIdentifier',rows[0].get('name'))) and str(rows[0].get('result')).lower()=='passed','wrong-test-method')
-            report.update(file=postflight(dev,case,bad),result='passed')
+            report.update(file=postflight(dev,case,bad,shelf_id),result='passed')
     except (Failure,gate.native.Stop,shelf.AdmissionError,OSError,KeyError,ValueError,sqlite3.Error,plistlib.InvalidFileException) as e:
         report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError,native_host.EnvironmentMismatch)) else type(e).__name__
     finally:
