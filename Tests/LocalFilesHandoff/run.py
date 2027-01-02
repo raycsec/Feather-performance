@@ -1,5 +1,5 @@
 """Apple simulator acceptance. No backend hooks; no signing keys or private documents."""
-import argparse, contextlib, hashlib, importlib.util, json, os, pathlib, plistlib, re, sqlite3, subprocess, sys, tempfile, uuid
+import argparse, contextlib, hashlib, importlib.util, json, os, pathlib, plistlib, re, sqlite3, subprocess, sys, tempfile, time, uuid
 P = pathlib.Path
 ROOT = P(__file__).resolve().parents[2]
 AUT = 'com.raysec.feather'
@@ -20,6 +20,7 @@ def module(name, path):
     m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     return m
 gate=module('p13_gate',ROOT/'Tests/P2UI/gate.py')
+shelf=module('p13_shelf',ROOT/'Tests/LocalFilesHandoff/shelf_ready.py')
 
 def build_shelf(tmp):
     app=tmp/'FixtureShelf.app'; app.mkdir()
@@ -33,6 +34,7 @@ def build_shelf(tmp):
          '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m','-o',app/'FixtureShelf',
          stage='build-external-simulator-app')
     tool('codesign','--force','--sign','-','--timestamp=none',app,stage='seal-simulator-fixture')
+    tool('codesign','--verify','--strict',app,stage='verify-simulator-fixture')
     return app
 
 def seed_external(root):
@@ -73,7 +75,13 @@ def run(derived,out):
     sha=tool('git','rev-parse','HEAD')
     require(os.environ.get('GITHUB_SHA')==sha and re.fullmatch(r'[0-9a-f]{40}',sha),'wrong-source')
     report=dict(source=sha,physicalDevice=False,provider='independent Files-exposed second app; local Downloads directory, not iCloud',result='failed',method=METHOD)
-    dev=None
+    def save():
+        # Preserve bounded, redacted evidence even if an outer CI step stops.
+        fd,name=tempfile.mkstemp(dir=out.parent,prefix=out.name+'.')
+        with os.fdopen(fd,'w') as f: json.dump(report,f,sort_keys=True,indent=2); f.write('\n')
+        os.replace(name,out)
+    save()
+    dev=None; xctest_began=False
     try:
         with tempfile.TemporaryDirectory() as work:
             tmp=P(work);other=build_shelf(tmp)
@@ -84,11 +92,28 @@ def run(derived,out):
             require(re.fullmatch('[A-Fa-f0-9-]{36}',dev),'invalid-simulator')
             tool('xcrun','simctl','boot',dev,limit=150,stage='boot')
             tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='bootstatus')
-            tool('xcrun','simctl','install',dev,other,limit=180,stage='install-shelf')
+            facts=dict(operations=[],registry=[],installAttempts=0,outcome='unverified')
+            report['externalFixture']=facts
+            host=shelf.Host(dev,other,SHELF,facts,save=save)
+            shelf.admit(host,facts)
+            owner=container(dev,SHELF)
+            # The bundle identity was independently checked. Now prove that
+            # launch completed in the data container iOS actually assigned it.
+            marker=gate.native.safe(owner,owner/'Library/Caches/P13-launch-id')
+            require(not marker.exists(),'unexpected-preexisting-shelf-marker')
+            nonce=str(uuid.uuid4())
+            launched=tool('xcrun','simctl','launch',dev,SHELF,'--p13-ready',nonce,limit=60,stage='launch-shelf')
+            require(re.fullmatch(re.escape(SHELF)+r': [1-9][0-9]*',launched) is not None,'shelf-launch-no-pid')
+            end=time.monotonic()+25
+            while not marker.exists() and time.monotonic()<end:
+                time.sleep(.25)
+            require(marker.is_file() and not marker.is_symlink() and marker.stat().st_size==36
+                    and marker.read_bytes()==nonce.encode('ascii'),'shelf-not-ready-after-launch')
+            facts['launchedWithFreshMarker']=True;save()
             tool('xcrun','simctl','install',dev,app,limit=240,stage='install-release')
-            case,bad=seed_external(container(dev,SHELF))
-            tool('xcrun','simctl','launch',dev,SHELF,limit=90,stage='launch-shelf')
+            case,bad=seed_external(owner)
             result=tmp/'picker.xcresult'
+            xctest_began=True;report['uiCommandStarted']=True;save()
             tool('xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+dev,
                  '-only-testing:FeatherSmoke/FeatherSmoke/'+METHOD,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
                  '-maximum-test-execution-time-allowance','450','-resultBundlePath',result,limit=900,stage='external-picker-xctest')
@@ -102,16 +127,17 @@ def run(derived,out):
             rows=list(walk(tests['testNodes']))
             require(len(rows)==1 and METHOD+'()' in str(rows[0].get('nodeIdentifier',rows[0].get('name'))) and str(rows[0].get('result')).lower()=='passed','wrong-test-method')
             report.update(file=postflight(dev,case,bad),result='passed')
-    except (Failure,gate.native.Stop,OSError,KeyError,ValueError,sqlite3.Error) as e:
-        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop)) else type(e).__name__
+    except (Failure,gate.native.Stop,shelf.AdmissionError,OSError,KeyError,ValueError,sqlite3.Error,plistlib.InvalidFileException) as e:
+        report['stage']=str(e) if isinstance(e,(Failure,gate.native.Stop,shelf.AdmissionError)) else type(e).__name__
     finally:
         if dev and re.fullmatch('[A-Fa-f0-9-]{36}',dev):
-            report['lastUITestPhase']=phases(dev)
+            report['uiCommandStarted']=xctest_began
+            report['lastUITestPhase']=phases(dev) if xctest_began else None
             try: tool('xcrun','simctl','shutdown',dev,limit=70,stage='cleanup')
             except Failure:pass
             try:tool('xcrun','simctl','delete',dev,limit=90,stage='delete')
             except Failure:report.update(result='failed',cleanup='failed')
-        with out.open('x') as f:json.dump(report,f,sort_keys=True,indent=2);f.write('\n')
+        save()
     print(json.dumps(report,sort_keys=True));require(report['result']=='passed','external-picker-not-verified')
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--derived',required=True,type=P);parser.add_argument('--result',required=True,type=P)
