@@ -6,7 +6,8 @@ test "$derived" = "$work/derived"
 test ! -e "$work"
 test "$(uname -sm)" = 'Darwin arm64'
 test "$RUNNER_ARCH" = ARM64
-test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = 26.2
+if [ "${P14_EXACT_RUNTIME:-0}" = 1 ]; then wanted=27.3; else wanted=26.2; fi
+test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = "$wanted"
 mkdir "$work"
 bash Scripts/prepare-performance.sh
 xcodebuild -quiet -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies \

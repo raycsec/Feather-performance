@@ -46,7 +46,7 @@ private final class PickedReadLease {
     }
     func clear() { if !busy { batch = nil } }
 
-    // Called synchronously from the real picker completion. SwiftUI owns the
+    // Called synchronously from the real picker completion. UIKit owns the
     // system presentation. Its dismissal is never interpreted as a selection.
     func receive(_ result: Result<[URL], Error>) {
         guard !busy else { return } // one picker / one foreground selection at once

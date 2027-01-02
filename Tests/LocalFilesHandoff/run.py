@@ -82,10 +82,10 @@ def phases(dev):
         f=gate.native.safe(runner,runner/'Documents/local-picker-phase.txt')
         if f.is_file() and not f.is_symlink() and 0<f.stat().st_size<60:
             text=f.read_text()
-            if text in {'entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified'}:return text
+            if text in {'coldOneConfirmed','coldSingleResultMissing','systemPickerGone','pickerStillPresentedAfterOpen','entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified'}:return text
     except (Failure,gate.native.Stop,OSError,ValueError): pass
     return None
-def run(derived,out,native_arm=False):
+def run(derived,out,native_arm=False,exact273=False):
     require(out.parent.exists() and not out.exists(),'fresh-result-required')
     sha=tool('git','rev-parse','HEAD')
     require(os.environ.get('GITHUB_SHA')==sha and re.fullmatch(r'[0-9a-f]{40}',sha),'wrong-source')
@@ -101,7 +101,11 @@ def run(derived,out,native_arm=False):
         with tempfile.TemporaryDirectory() as work:
             tmp=P(work)
             if native_arm:
-                report['environment']=native_host.verify_environment(tool);save()
+                if exact273:
+                    require(os.environ.get('P14_EXACT_RUNTIME')=='1','missing-exact-runtime-admission')
+                    report['environment']=dict(architecture='arm64',xcode='27.3',sdk='27.3',runtime='27.3',runtimeBuild='24C64')
+                else: report['environment']=native_host.verify_environment(tool)
+                save()
             shelf_id=targeted.new_identity() if native_arm else SHELF
             simname='Feather-P13-'+str(uuid.uuid4())
             if native_arm:
@@ -111,7 +115,7 @@ def run(derived,out,native_arm=False):
                 require(simctl is not None,'unexpected-simctl-location')
                 report['resolveToolSeconds']=round(time.monotonic()-before,2);save()
             other=build_shelf(tmp,'arm64' if native_arm else 'x86_64',shelf_id)
-            dev=tool('xcrun','simctl','create',simname,'com.apple.CoreSimulator.SimDeviceType.iPhone-17','com.apple.CoreSimulator.SimRuntime.iOS-26-2',limit=180,stage='create-simulator')
+            dev=tool('xcrun','simctl','create',simname,'com.apple.CoreSimulator.SimDeviceType.iPhone-17',('com.apple.CoreSimulator.SimRuntime.iOS-27-3' if exact273 else native_host.RUNTIME),limit=180,stage='create-simulator')
             require(re.fullmatch('[A-Fa-f0-9-]{36}',dev),'invalid-simulator')
             tool('xcrun','simctl','boot',dev,limit=150,stage='boot')
             tool('xcrun','simctl','bootstatus',dev,'-b',limit=540,stage='bootstatus')
@@ -119,12 +123,20 @@ def run(derived,out,native_arm=False):
             report['externalFixture']=facts
             def observe_boot():
                 ds=json.loads(tool(simctl,'list','devices','--json',limit=45,stage='verify-owned-boot-state'))['devices']
-                require(targeted.owned_booted(ds,native_host.RUNTIME,dev,simname),'wrong-owned-boot-state')
+                require(targeted.owned_booted(ds,'com.apple.CoreSimulator.SimRuntime.iOS-27-3' if exact273 else native_host.RUNTIME,dev,simname),'wrong-owned-boot-state')
                 return True
             def scoped():
                 return ScopedHost(dev,other,shelf_id,facts,save=save,simctl=simctl)
             if native_arm:
-                facts['ownedBooted']=observe_boot();save()
+                facts['ownedBooted']=observe_boot()
+                if exact273:
+                    # Rebind the runtime's official build and our running UUID before
+                    # any upload/acceptance; no reliance on a binary inside the simulator.
+                    runtime=module('p14_runtime',ROOT/'Tests/LocalFilesHandoff/P14/runtime273.py')
+                    rows=json.loads(tool(simctl,'list','runtimes','--json',limit=90,stage='attest-booted-runtime-build'))['runtimes']
+                    require(runtime.inspect(rows),'booted-runtime-unavailable')
+                    report['bootedProductVersion']='27.3';report['bootedProductBuild']='24C64'
+                save()
                 targeted.admit_once(scoped(),facts,shelf.CommandError,shelf.AdmissionError)
             else:
                 shelf.admit(shelf.Host(dev,other,shelf_id,facts,save=save),facts)
@@ -189,4 +201,5 @@ def run(derived,out,native_arm=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--derived',required=True,type=P);parser.add_argument('--result',required=True,type=P)
     parser.add_argument('--native-arm-build',action='store_true')
-    a=parser.parse_args();run(a.derived,a.result,a.native_arm_build)
+    parser.add_argument('--exact-273',action='store_true')
+    a=parser.parse_args();require(not a.exact_273 or a.native_arm_build,'exact-native-only');run(a.derived,a.result,a.native_arm_build,a.exact_273)

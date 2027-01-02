@@ -21,8 +21,12 @@ struct LibraryView: View {
 	@ObservedObject private var _routes = SigningRoutes.shared
 	@State private var _followUp: LibraryFollowUp?
 	@State private var _routeError = false
-	@State private var _isImportingPresenting = false
-	@State private var _pickMultiple = false
+	#if targetEnvironment(macCatalyst)
+    @State private var _catalystPickerVisible = false
+    @State private var _catalystMultiple = false
+    #else
+    @StateObject private var _archivePicker = LibraryArchivePicker()
+    #endif
 	@ObservedObject private var _localImport = LibraryFileImport.shared
 	@State private var _folderPresenting = false
 	@State private var _isDownloadingPresenting = false
@@ -228,12 +232,13 @@ struct LibraryView: View {
                 if let batch = _localImport.batch { LocalImportFeedback(batch: batch,
                     cancelReading: _localImport.cancelReading, clear: _localImport.clear) }
             }
-            .fileImporter(isPresented: $_isImportingPresenting,
-                          allowedContentTypes: ExternalDocumentRouter.selectionTypes,
-                          allowsMultipleSelection: _pickMultiple) { result in
-                _isImportingPresenting = false
-                _localImport.receive(result)
-            }
+            #if targetEnvironment(macCatalyst)
+            .fileImporter(isPresented: $_catalystPickerVisible, allowedContentTypes: ExternalDocumentRouter.selectionTypes,
+                          allowsMultipleSelection: _catalystMultiple) { result in _localImport.receive(result) }
+            #else
+            .background { LibraryArchivePickerAnchor(owner: _archivePicker)
+                .frame(width: 0, height: 0).accessibilityHidden(true) }
+            #endif
 			.alert(.localized("Import from URL"), isPresented: $_isDownloadingPresenting) {
 				TextField(.localized("URL"), text: $_alertDownloadString)
 					.textInputAutocapitalization(.never)
@@ -285,6 +290,15 @@ extension LibraryView {
 		})
 	}
 
+    private func _chooseArchive(multiple: Bool) {
+        #if targetEnvironment(macCatalyst)
+        _catalystMultiple = multiple
+        _catalystPickerVisible = true
+        #else
+        _archivePicker.open(multiple: multiple)
+        #endif
+    }
+
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(ExternalAppWords.t("App folder in Files"), systemImage: "folder.badge.plus") {
@@ -294,12 +308,10 @@ extension LibraryView {
 			_filesPresentation=FilesRoutePresentation(routeID:nil)
 		}
         Button(.localized("Import from Files"), systemImage: "folder") {
-            _pickMultiple = false
-            _isImportingPresenting = true
+            _chooseArchive(multiple: false)
         }.disabled(_localImport.busy)
         Button(NSLocalizedString("document.selectMultiple", tableName: "ExternalDocuments", comment: ""), systemImage: "checklist") {
-            _pickMultiple = true
-            _isImportingPresenting = true
+            _chooseArchive(multiple: true)
         }.disabled(_localImport.busy)
 		Button(.localized("Import from URL"), systemImage: "globe") {
 			_isDownloadingPresenting = true

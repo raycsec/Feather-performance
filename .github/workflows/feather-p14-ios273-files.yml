@@ -1,0 +1,59 @@
+name: Feather 27.3 Files handoff acceptance
+on:
+  push:
+    branches: [fix/p14-ios273-files]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: >-
+      github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/fix/p14-ios273-files' && github.event.created &&
+      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p14-ios273-files]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          swiftc -swift-version 5 Feather/Utilities/ExternalDocuments/LibraryFileImport.swift Tests/LocalFilesHandoff/model.swift -o "$RUNNER_TEMP/local-picker-model"
+          "$RUNNER_TEMP/local-picker-model"
+          swiftc -swift-version 5 Feather/Utilities/ExternalDocuments/LibrarySelectionOnce.swift Tests/LocalFilesHandoff/PickerOnceCheck.swift -o "$RUNNER_TEMP/once-check"
+          "$RUNNER_TEMP/once-check"
+          python3 -B -m unittest discover -s Tests/LocalFilesHandoff -p 'test*.py'
+          python3 -B -m unittest discover -s Tests/ExternalAppPicker -p 'test*.py'
+  apple-library-files:
+    needs: preflight
+    runs-on: xcode-27
+    timeout-minutes: 150
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+      P14_EXACT_RUNTIME: '1'
+      P14_ALLOW_RUNTIME_INSTALL: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - name: Admit exact 27.3 (24C64) runtime before attempting the product
+        timeout-minutes: 32
+        run: python3 -B Tests/LocalFilesHandoff/P14/runtime273.py "$RUNNER_TEMP/P14-runtime.json"
+      - name: Admit an independent Files source, build native Release, and run the original external Files gate
+        timeout-minutes: 112
+        run: |
+          test "$(git rev-parse HEAD^)" = '0d728c3ae765657e846087aefc387d714ab4cfb1'
+          test "$RUNNER_ARCH" = ARM64
+          python3 -u -B Tests/LocalFilesHandoff/run.py --native-arm-build --exact-273 --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P13-local-picker.json"
+      - name: Retain only the bounded structured receipt
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: P14-local-picker
+          path: |
+            ${{ runner.temp }}/P14-runtime.json
+            ${{ runner.temp }}/P13-local-picker.json
+          if-no-files-found: error
+          retention-days: 3

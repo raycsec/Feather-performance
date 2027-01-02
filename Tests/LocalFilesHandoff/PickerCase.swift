@@ -21,6 +21,19 @@ extension FeatherSmoke {
         cell.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: min(0.5, 36 / h))).tap()
     }
 
+    // The native Files grid/bar must go away. A feedback view may already be
+    // present in the AUT behind a stalled system picker; that is not success.
+    private func requireFilesDismissal() throws {
+        let bar = app.navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch
+        let absent = NSPredicate(format: "exists == false")
+        let settled = [bar, filesGrid].map { XCTNSPredicateExpectation(predicate: absent, object: $0) }
+        guard XCTWaiter.wait(for: settled, timeout: 25) == .completed,
+              !bar.exists && !filesGrid.exists else {
+            throw Stop("pickerStillPresentedAfterOpen")
+        }
+        markPickerStage("systemPickerGone")
+    }
+
     private func selector(multiple: Bool) throws {
         let openImport = app.buttons["Import"].firstMatch
         let plus = app.navigationBars.buttons.matching(NSPredicate(format:
@@ -77,13 +90,24 @@ extension FeatherSmoke {
             let good = gridItem(["Feather-QA-Local-Tide", "Feather-QA-Local-Tide.ipa"])
             let bad = gridItem(["Feather-QA-Broken", "Feather-QA-Broken.ipa"])
             guard visible(bad, 5) && bad.isEnabled else { throw Stop("negativeFixtureMissing") }
-            thumb(good); thumb(bad); markPickerStage("selected")
             let bar = app.navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch
             let open = bar.buttons.matching(NSPredicate(format: "label ==[c] %@", "Open")).firstMatch
-            guard visible(open, 8) && open.isEnabled else { throw Stop("confirmationUnavailable") }
-            open.tap(); markPickerStage("confirmed")
             let finished = app.buttons["library.localImport.finished"].firstMatch
             let count = app.staticTexts["library.localImport.count"].firstMatch
+            // P11 always invoked multi-select even when just ONE file was selected.
+            // Recreate the first real Open before anything primes Files history.
+            thumb(good)
+            guard visible(open, 8) && open.isEnabled else { throw Stop("confirmationUnavailable") }
+            open.tap(); markPickerStage("coldOneConfirmed")
+            try requireFilesDismissal()
+            guard visible(finished, 65), finished.isHittable,
+                  count.label == "1 / 1", row(smallID).exists else { throw Stop("coldSingleResultMissing") }
+            finished.tap()
+            try selector(multiple: true); try showExternalFiles()
+            thumb(good); thumb(bad); markPickerStage("selected")
+            guard visible(open, 8) && open.isEnabled else { throw Stop("confirmationUnavailable") }
+            open.tap(); markPickerStage("confirmed")
+            try requireFilesDismissal()
             guard count.waitForExistence(timeout:20) else { throw Stop("noCallbackFeedback") }
             guard visible(finished, 65) else { throw Stop("preflightOrImportDidNotFinish") }
             guard count.exists && count.label == "1 / 2", row(smallID).exists,
@@ -97,6 +121,7 @@ extension FeatherSmoke {
             thumb(good)
             // Some iOS versions confirm even single selection. Only the actual system button counts.
             if visible(open, 1) && open.isEnabled { open.tap() }
+            try requireFilesDismissal()
             guard visible(finished, 65), count.exists && count.label == "1 / 1" else {
                 throw Stop("secondPresentationOrReuseFailed")
             }
