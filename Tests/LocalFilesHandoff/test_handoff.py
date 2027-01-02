@@ -1,4 +1,5 @@
 import hashlib, importlib.util,json, pathlib,sqlite3,tempfile,unittest,uuid,os
+from unittest.mock import patch
 R=pathlib.Path(__file__).resolve().parents[2];P=pathlib.Path
 def mod(name,path):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -6,8 +7,16 @@ run=mod('p13runner',R/'Tests/LocalFilesHandoff/run.py')
 class LocalHandoff(unittest.TestCase):
     def test_fixture_independent_and_readonly(self):
         with tempfile.TemporaryDirectory() as t:
-            root=P(t);(root/'Documents').mkdir()
-            case,bad=run.seed_external(root)
+            root=P(t)
+            with patch.object(run,'tool',return_value=''):
+                app=run.build_shelf(root,'arm64')
+            downloads=root/'Documents/Downloads'; downloads.mkdir(parents=True)
+            marker=root/'Documents/Feather QA Source';marker.mkdir()
+            for path,raw in [(downloads/run.source_case()[1],(app/'P14Good.bin').read_bytes()),
+                             (downloads/'Feather-QA-Broken.ipa',(app/'P14Bad.bin').read_bytes()),
+                             (marker/'Origin.txt',run.MARKER)]:
+                path.write_bytes(raw);path.chmod(0o444)
+            case,bad=run.attest_published(root)
             self.assertEqual(case[2:5],run.gate.SMALL[2:5]);self.assertIn(b'negative',bad)
             self.assertEqual((root/'Documents/Downloads'/case[1]).stat().st_mode&0o777,0o444)
             self.assertEqual((root/'Documents/Downloads/Feather-QA-Broken.ipa').stat().st_mode&0o777,0o444)

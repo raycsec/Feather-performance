@@ -20,8 +20,8 @@ H="0123456789abcdef"*2+"01234567"
 U="b56cdb19-6c0e-42ca-ab98-3e4851a3b881"
 C={"CIRCLECI":"true","CIRCLE_PROJECT_USERNAME":"Circle org display","CIRCLE_PROJECT_REPONAME":"Circle project display",
    "P14_REPO_OWNER":"raycsec","P14_REPO_NAME":"Feather-performance",
-   "CIRCLE_BRANCH":ev.CIRCLE_BRANCH,"CIRCLE_JOB":"p14-files","CIRCLE_SHA1":H,"CIRCLE_BUILD_NUM":"5",
-   "P14_APPROVED_SHA":H,"P14_APPROVED_BUILD":"5","P14_PIPELINE_ID":U,"CIRCLE_WORKFLOW_ID":U,
+   "CIRCLE_BRANCH":ev.CIRCLE_BRANCH,"CIRCLE_JOB":"p14-files","CIRCLE_SHA1":H,"CIRCLE_BUILD_NUM":"6",
+   "P14_APPROVED_SHA":H,"P14_APPROVED_BUILD":"6","P14_PIPELINE_ID":U,"CIRCLE_WORKFLOW_ID":U,
    "CIRCLE_WORKFLOW_JOB_ID":U,"CIRCLE_PROJECT_ID":ev.CIRCLE_PROJECT,"DEVELOPER_DIR":ev.CIRCLE_DEV,
    "P14_ALLOW_RUNTIME_INSTALL":"0","P14_EXACT_RUNTIME":"1"}
 REG={"identifier":ev.RUNTIME,"version":"27.3","isAvailable":True,"buildversion":"24C64"}
@@ -30,7 +30,7 @@ def volumes(space):
 class CircleOnce(unittest.TestCase):
     def test_real_provider_fields_without_gh_impersonation(self):
         ctx=ev.context(C)
-        self.assertEqual(ctx["source"],H);self.assertEqual(ctx["buildNumber"],"5")
+        self.assertEqual(ctx["source"],H);self.assertEqual(ctx["buildNumber"],"6")
         self.assertEqual(ctx["provider"],"circleci");self.assertEqual(ctx["workflowID"],U)
         self.assertNotIn("attempt",ctx);self.assertNotIn("runID",ctx)
         self.assertEqual(ev.work_temp(C),ev.CIRCLE_TEMP)

@@ -53,9 +53,9 @@ GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,
 XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
 
 **操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
-`verify/feather-p14-circle273-archs5`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+`verify/feather-p14-circle273-provider6`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
 手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
-本候选仅允许 job/build 编号 5，**不是** pipeline 编号）。不确认下一编号就不运行。
+本候选仅允许 job/build 编号 6，**不是** pipeline 编号）。不确认下一编号就不运行。
 配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
 定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
 不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
@@ -76,3 +76,7 @@ Job 2 已真实通过同源身份和精确 24C64 准入，但 portable 测试误
 Job 3 在真 27.3 上已通过工具链、两项 Swift 与全部 portable 检查，并收到一次独立来源 App 安装成功、安装包身份匹配及 launch 返回的 PID；25 秒内未观察到本次 nonce。未编译 Feather、未启动产品 UI，不能判定是 Files 回调出错。旧夹具未采用 scene 生命周期且忽略写入错误。[Apple 的 iOS 27 发布说明](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes)明确最新 SDK 要求 UIKit App 使用 scene 生命周期。新的 *独立测试 App* 注册 UIWindowSceneDelegate、在对应场景实际激活后创建/读取沙盒 Caches 目录并写入随机 nonce。运行器只观察已验证的独立容器内两个固定小文件，仅保留有限状态/错误码；对 launch 返回的 PID 仅用信号 0 观察有无，不查全系统进程或原始日志。PID、诊断文本、超时或猜测的退出原因都不能作为成功；同一容器、不同 nonce、同一设备二次启动、真实 Files UI 及持久化门保持不变。
 
 Job 4 在 27.3/24C64 上已实际启动来源夹具并取得本轮 nonce。构建前读取双架构模拟器依赖时，旧的多参数 `lipo -verify_arch` 被当前 Xcode 拒绝；Feather 本身的 Files UI 尚未运行。Job 5 用 [LLVM 文档中的 `lipo -archs <单一文件>`](https://llvm.org/docs/CommandGuide/llvm-lipo.html) 直接读取两个原始二进制的架构，精确要求 arm64 和 x86_64 各一项，不接受缺少、额外或重复的架构。平台、依赖版本、设备、真实 UI 与持久化检查不变。
+
+Job 5 的 Apple 模拟器构建已成功（282.73 秒）；同一台 27.3/24C64 ARM64 上，来源 App 在构建前后均返回正确的新 nonce。真实产品 XCTest 启动后停在 externalDownloadsMissing，尚未选文件或点击 Open。此结果既非签名/编译问题，也不足以证明真机上的 Open 回调已修好。旧程序是在来源 App 两次启动之后，才从 Mac 直接向其容器写入 Downloads；选择器也只根据通用的 Downloads 名称决定是否已进入正确来源。没有证据能认定其中之一是唯一根因。
+
+Job 6 的独立测试源把合成输入作为不执行的密封资源，自己在首次 scene 激活时用 NSFileCoordinator 将只读样例发布到 Documents/Downloads，并发布独立的目录标记。后续启动只核对已存在的内容，不覆盖被修改的样例。Mac 在启动、本次冷选择之前和成功导入后分别验证原始样例的内容及权限。选择器仅进入明确的测试来源及标记目录；首次仍须真实点击 Open、系统退场、部分失败正确、再次导入、重启和原件/持久化核验。只有产品测试已失败在来源导航时，才另起同一设备的独立系统 Files 观察（不选择、不导入、不改原失败）；收据仅写已知控件可见性，不记录任意文件名。此步骤不提前打开 Files 来预热选择器、不使用坐标模仿成功、更不代替真机上其他供应商的验证。

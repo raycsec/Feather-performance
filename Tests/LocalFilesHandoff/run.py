@@ -49,6 +49,12 @@ def build_shelf(tmp, arch, shelf_id=SHELF):
         UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=False,
             UISceneConfigurations={"UIWindowSceneSessionRoleApplication":[dict(
                 UISceneConfigurationName="Fixture Shelf",UISceneClassName="UIWindowScene",UISceneDelegateClassName="ShelfScene")]}))))
+    # Ship synthetic payloads as inert test resources. Only the independent
+    # fixture app writes its own Documents; the host never seeds a provider cache.
+    good=app/'P14Good.bin'
+    gate.seed.fixture(good,['CI Local Fixture'])
+    gate.native.attest(good,source_case())
+    (app/'P14Bad.bin').write_bytes(BAD_BYTES)
     tool('xcrun','--sdk','iphonesimulator','clang','-target',arch+'-apple-ios16.0-simulator','-fobjc-arc',
          '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m','-o',app/'FixtureShelf',
          stage='build-external-simulator-app')
@@ -57,21 +63,27 @@ def build_shelf(tmp, arch, shelf_id=SHELF):
     tool('codesign','--verify','--strict',app,stage='verify-simulator-fixture')
     return app
 
-def seed_external(root):
+BAD_BYTES=b'synthetic negative control, not a ZIP\n'
+def source_case():
+    return ('external','Feather-QA-Local-Tide.ipa',*gate.SMALL[2:5])
+def attest_published(root):
+    """Read only files published by the synthetic source's active scene."""
+    case=source_case()
     dest=gate.native.safe(root,root/'Documents/Downloads')
-    dest.mkdir(mode=0o700,exist_ok=False)
-    good=dest/'Feather-QA-Local-Tide.ipa'; bad=dest/'Feather-QA-Broken.ipa'
-    gate.seed.fixture(good,['CI Local Fixture'])
-    bad.write_bytes(b'synthetic negative control, not a ZIP\n'); bad.chmod(0o444)
-    for p in [good,bad]: require(p.is_file() and not p.is_symlink(),'bad-fixture')
-    case=('external',good.name,gate.SMALL[2],gate.SMALL[3],gate.SMALL[4])
+    good=gate.native.safe(root,dest/case[1]);bad=gate.native.safe(root,dest/'Feather-QA-Broken.ipa')
     gate.native.attest(good,case)
-    return case,bad.read_bytes()
+    gate.native.attest(bad,('bad',bad.name,'',len(BAD_BYTES),hashlib.sha256(BAD_BYTES).hexdigest()))
+    marker=gate.native.safe(root,root/'Documents/Feather QA Source/Origin.txt')
+    gate.native.attest(marker,('marker',marker.name,'',len(MARKER),hashlib.sha256(MARKER).hexdigest()))
+    return case,BAD_BYTES
+MARKER=b'Feather QA independent provider\n'
 def container(dev,bid):
     return gate.native.checked(P(tool('xcrun','simctl','get_app_container',dev,bid,'data',stage='locate-'+bid)),dev)
 def postflight(dev,case,bad_bytes,shelf_id=SHELF):
     owner=container(dev,shelf_id); root=container(dev,AUT)
     require(owner!=root,'not-independent-source')
+    verified,bad_content=attest_published(owner)
+    require(verified==case and bad_content==bad_bytes,'source-publication-mismatch')
     good=gate.native.safe(owner,owner/'Documents/Downloads'/case[1])
     bad=gate.native.safe(owner,owner/'Documents/Downloads/Feather-QA-Broken.ipa')
     gate.native.attest(good,case)
@@ -90,6 +102,46 @@ def phases(dev):
             if text in {'coldOneConfirmed','coldSingleResultMissing','systemPickerGone','pickerStillPresentedAfterOpen','entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified'}:return text
     except (Failure,gate.native.Stop,OSError,ValueError): pass
     return None
+CONTROL='testP14StandaloneFilesProviderObservation'
+NAV_FAILURES=frozenset(('externalDownloadsMissing','externalContainerMissing','externalSourceMissingOrDisabled','providerRootUnavailable'))
+ROUTE_STEPS=frozenset(('entry','shelf','shelfDidNotOpen','downloads','filesNotVisible','filesVisible','controlVisible','controlNotVisible'))
+def route_receipt(dev,mode):
+    """Host-side allowlist. Never return arbitrary labels, paths or failure strings."""
+    require(mode in ('product','standalone'),'invalid-observation-mode')
+    try:
+        runner=container(dev,RUNNER)
+        f=gate.native.safe(runner,runner/('Documents/local-picker-'+mode+'-route.txt'))
+        if not f.is_file() or not 0<f.stat().st_size<=2048: return []
+        rows=[]
+        for line in f.read_text(encoding='ascii').splitlines():
+            m=re.fullmatch(r'([A-Za-z]+):([01]{5})',line)
+            if not m or m[1] not in ROUTE_STEPS or len(rows)>=48: return []
+            rows.append(dict(step=m[1],visible=dict(zip(('shelf','uniqueRoot','downloads','good','bad'),[x=='1' for x in m[2]]))))
+        return rows
+    except (Failure,gate.native.Stop,OSError,ValueError):return []
+def case_rows(tests):
+    def walk(nodes):
+        for n in nodes:
+            if n.get('nodeType')=='Test Case':yield n
+            else:yield from walk(n.get('children',[]))
+    return list(walk(tests['testNodes']))
+def observe_after_failure(dev,spec,tmp,boot):
+    out={'status':'not-demonstrated','productPass':False,'importAttempted':False}
+    result=tmp/'standalone.xcresult'
+    try:
+        tool('xcodebuild','test-without-building','-xctestrun',spec,'-destination','platform=iOS Simulator,id='+dev,
+             '-only-testing:FeatherSmoke/FeatherSmoke/'+CONTROL,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
+             '-maximum-test-execution-time-allowance','180','-resultBundlePath',result,limit=225,stage='standalone-provider')
+        summary=json.loads(tool('xcrun','xcresulttool','get','test-results','summary','--path',result,stage='control-summary'))
+        dest=exact.attest_summary(summary,boot)
+        cases=case_rows(json.loads(tool('xcrun','xcresulttool','get','test-results','tests','--path',result,stage='control-tests')))
+        ident=cases[0].get('nodeIdentifier',cases[0].get('name','')) if len(cases)==1 else ''
+        require(ident.split('/')[-1]==CONTROL+'()' and str(cases[0].get('result')).lower()=='passed','wrong-control-method')
+        out.update(status='standalone-files-visible',destination=dest)
+    except (Failure,exact.EvidenceError,ValueError,OSError,KeyError,TypeError,IndexError):
+        pass # Scope is strictly diagnostic. It never masks the original failure.
+    out['route']=route_receipt(dev,'standalone')
+    return out
 def run(derived,out,native_arm=False,exact273=False):
     require(out.parent.exists() and not out.exists(),'fresh-result-required')
     sha=tool('git','rev-parse','HEAD')
@@ -160,7 +212,8 @@ def run(derived,out,native_arm=False,exact273=False):
                                                        str(uuid.uuid4()),25,time.sleep,time.monotonic,
                                                        diagnostic=diag,emit=emit)
             first=fresh_launch(None)
-            facts['launchedWithFreshMarker']=True;save()
+            case,bad=attest_published(owner)
+            facts.update(launchedWithFreshMarker=True,sourceSealedBeforeBuild=True);save()
             if native_arm:
                 def park():
                     tool('xcrun','simctl','shutdown',dev,limit=60,stage='park-owned-simulator')
@@ -182,18 +235,28 @@ def run(derived,out,native_arm=False,exact273=False):
                     # New deadline after the long build, same identity and no install path.
                     facts['sameDeviceRebooted']=observe_boot('resumed');save()
                     targeted.attest_target(scoped(),shelf.CommandError)
+                    require(attest_published(container(dev,shelf_id))==(case,bad),'parked-source-changed')
                 native_host.with_parked_device(park,build,resume,attest,lambda:fresh_launch(first))
                 facts['secondLaunchConfirmedAfterBuild']=True;save()
             specs=list((derived/'Build/Products').glob('*.xctestrun'));require(len(specs)==1,'missing-xctestrun')
             app=derived/'Build/Products/Release-iphonesimulator/Feather.app'
             require(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']==AUT,'wrong-app')
             tool('xcrun','simctl','install',dev,app,limit=240,stage='install-release')
-            case,bad=seed_external(owner)
+            require(attest_published(container(dev,shelf_id))==(case,bad),'rebooted-source-mismatch')
+            facts['sourceSealedBeforeColdPicker']=True;save()
             result=tmp/'picker.xcresult'
             xctest_began=True;report['uiCommandStarted']=True;save()
-            tool('xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+dev,
-                 '-only-testing:FeatherSmoke/FeatherSmoke/'+METHOD,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
-                 '-maximum-test-execution-time-allowance','450','-resultBundlePath',result,limit=900,stage='external-picker-xctest')
+            try:
+                tool('xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+dev,
+                     '-only-testing:FeatherSmoke/FeatherSmoke/'+METHOD,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
+                     '-maximum-test-execution-time-allowance','450','-resultBundlePath',result,limit=900,stage='external-picker-xctest')
+            except Failure:
+                phase=phases(dev);report['lastUITestPhase']=phase
+                report['productRoute']=route_receipt(dev,'product');save()
+                if exact273 and phase in NAV_FAILURES:
+                    report['standaloneAfterProductFailure']=observe_after_failure(dev,specs[0],tmp,report['resumedTarget'])
+                    save()
+                raise
             data=json.loads(tool('xcrun','xcresulttool','get','test-results','summary','--path',result,stage='read-xc-summary'))
             require(data.get('passedTests')==1 and data.get('failedTests')==0 and data.get('skippedTests')==0,'wrong-test-count')
             if exact273:
@@ -212,7 +275,7 @@ def run(derived,out,native_arm=False,exact273=False):
     finally:
         if dev and re.fullmatch('[A-Fa-f0-9-]{36}',dev):
             report['uiCommandStarted']=xctest_began
-            report['lastUITestPhase']=phases(dev) if xctest_began else None
+            if 'lastUITestPhase' not in report: report['lastUITestPhase']=phases(dev) if xctest_began else None
             try: tool('xcrun','simctl','shutdown',dev,limit=70,stage='cleanup')
             except Failure:pass
             try:tool('xcrun','simctl','delete',dev,limit=90,stage='delete')

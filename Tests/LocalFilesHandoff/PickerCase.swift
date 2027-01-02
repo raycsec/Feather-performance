@@ -2,12 +2,13 @@
 // Files-exposed Documents/Downloads; the untouched AUT receives only user-selected URLs.
 extension FeatherSmoke {
     private var filesGrid: XCUIElement { app.collectionViews["File View"].firstMatch }
-    private func gridItem(_ alternatives: [String]) -> XCUIElement {
+    private func gridItem(_ alternatives: [String], in surface: XCUIApplication? = nil) -> XCUIElement {
         let p = NSCompoundPredicate(orPredicateWithSubpredicates: alternatives.flatMap { name in
             [NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", name, name),
-             NSPredicate(format: "label BEGINSWITH[c] %@ OR identifier BEGINSWITH[c] %@", name + ",", name + ",")]
+             NSPredicate(format: "label BEGINSWITH[c] %@ OR identifier BEGINSWITH[c] %@", name + ",", name + ","),
+             NSPredicate(format: "label BEGINSWITH[c] %@", name + "，")]
         })
-        return filesGrid.cells.matching(p).firstMatch
+        return (surface ?? app).collectionViews["File View"].firstMatch.cells.matching(p).firstMatch
     }
 
     private func markPickerStage(_ tag: String) {
@@ -49,34 +50,86 @@ extension FeatherSmoke {
         markPickerStage(multiple ? "batchPicker" : "singlePicker")
     }
 
-    private func showExternalFiles() throws {
-        let good = gridItem(["Feather-QA-Local-Tide", "Feather-QA-Local-Tide.ipa"])
-        let downloads = gridItem(["Downloads"]), shelf = gridItem(["Feather Test Source"])
-        let sidebar = app.collectionViews["Browse View"].cells.matching(NSPredicate(format:
+    // Record only known UI state on this disposable test device. No screenshots,
+    // arbitrary filenames, AX hierarchies, entered text or diagnostics from the AUT.
+    private func observeSource(_ surface: XCUIApplication, mode: String, at tag: String) {
+        let names = [["Feather Test Source"], ["Feather QA Source"], ["Downloads"],
+                     ["Feather-QA-Local-Tide", "Feather-QA-Local-Tide.ipa"],
+                     ["Feather-QA-Broken", "Feather-QA-Broken.ipa"]]
+        let flags = names.map { visible(gridItem($0, in:surface)) ? "1" : "0" }.joined()
+        let line = tag + ":" + flags + "\n"
+        guard let base = FileManager.default.urls(for: .documentDirectory, in:.userDomainMask).first else { return }
+        let p = base.appendingPathComponent("local-picker-" + mode + "-route.txt")
+        let previous = (try? String(contentsOf:p, encoding:.utf8)) ?? ""
+        if previous.utf8.count < 1500 {
+            try? Data((previous + line).utf8).write(to:p, options:.atomic)
+        }
+    }
+
+    private func showExternalFiles(in surface: XCUIApplication? = nil, mode: String = "product") throws {
+        let host = surface ?? app
+        let good = gridItem(["Feather-QA-Local-Tide", "Feather-QA-Local-Tide.ipa"], in:host)
+        let bad = gridItem(["Feather-QA-Broken", "Feather-QA-Broken.ipa"], in:host)
+        let downloads = gridItem(["Downloads"], in:host), shelf = gridItem(["Feather Test Source"], in:host)
+        let marker = gridItem(["Feather QA Source"], in:host)
+        let sidebar = host.collectionViews["Browse View"].cells.matching(NSPredicate(format:
              "label ==[c] %@ OR identifier ==[c] %@", "On My iPhone", "On My iPhone")).firstMatch
-        if visible(good) { return } // exact unique file in this isolated simulator
-        if !visible(shelf) && !visible(downloads) {
-            let browse = app.tabBars.buttons["Browse"].firstMatch
+        let browse = host.tabBars.buttons["Browse"].firstMatch
+        let back = host.navigationBars.buttons["DOC.navBarButton.backInHistory"].firstMatch
+        func target() -> Bool { visible(good) && good.isEnabled && visible(bad) && bad.isEnabled }
+        func sourceRoot() -> Bool { visible(marker) && visible(downloads) && downloads.isEnabled }
+        func awaitCondition(_ seconds: TimeInterval, _ predicate: @escaping () -> Bool) -> Bool {
+            if predicate() { return true }
+            let e = XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in predicate() }, object:nil)
+            return XCTWaiter.wait(for:[e], timeout:seconds) == .completed
+        }
+        observeSource(host, mode:mode, at:"entry")
+        if target() { return }
+        // The system location named Downloads is NOT this fixture. Enter only
+        // a unique shelf, or a directory containing both of our actual files.
+        if !sourceRoot() && !visible(shelf) {
             for _ in 0..<4 {
-                if visible(shelf) || visible(downloads) || visible(good) { break }
-                if visible(sidebar) { sidebar.tap(); break }
-                if visible(browse) { browse.tap() }
-                else {
-                    let back = app.navigationBars.buttons["DOC.navBarButton.backInHistory"].firstMatch
-                    guard visible(back) && back.isEnabled else { throw Stop("providerRootUnavailable") }
-                    back.tap()
+                if target() || sourceRoot() || visible(shelf) { break }
+                if visible(sidebar) && sidebar.isEnabled {
+                    sidebar.tap()
+                    _ = awaitCondition(8) { self.visible(shelf) || sourceRoot() || target() }
+                    break
                 }
+                if visible(browse) { browse.tap() }
+                else if visible(back) && back.isEnabled { back.tap() }
+                else { throw Stop("providerRootUnavailable") }
+                _ = awaitCondition(3) { self.visible(sidebar) || self.visible(shelf) || sourceRoot() || target() }
             }
         }
-        if !visible(good) && !visible(downloads) {
-            guard visible(shelf, 18) && shelf.isEnabled else { throw Stop("externalContainerMissing") }
-            thumb(shelf)
+        if target() { return }
+        if !sourceRoot() {
+            guard visible(shelf,18) && shelf.isEnabled else { throw Stop("externalContainerMissing") }
+            observeSource(host, mode:mode, at:"shelf")
+            shelf.tap() // normal accessibility activation for a directory
+            guard awaitCondition(15, sourceRoot) else {
+                observeSource(host, mode:mode, at:"shelfDidNotOpen")
+                throw Stop("externalDownloadsMissing")
+            }
         }
-        if !visible(good) {
-            guard visible(downloads, 15) && downloads.isEnabled else { throw Stop("externalDownloadsMissing") }
-            thumb(downloads)
+        observeSource(host, mode:mode, at:"downloads")
+        downloads.tap()
+        guard awaitCondition(15, target) else {
+            observeSource(host, mode:mode, at:"filesNotVisible")
+            throw Stop("externalSourceMissingOrDisabled")
         }
-        guard visible(good, 15) && good.isEnabled else { throw Stop("externalSourceMissingOrDisabled") }
+        observeSource(host, mode:mode, at:"filesVisible")
+    }
+
+    // Run only AFTER a failed product test; never prime the original picker.
+    // Does not launch Feather, select an IPA, trigger import or qualify release.
+    @objc func testP14StandaloneFilesProviderObservation() {
+        continueAfterFailure = false
+        executionTimeAllowance = 150
+        let files = XCUIApplication(bundleIdentifier:"com.apple.DocumentsApp")
+        files.activate()
+        guard files.wait(for:.runningForeground, timeout:15) else { XCTFail("Files not foreground"); return }
+        do { try showExternalFiles(in:files, mode:"standalone"); observeSource(files, mode:"standalone", at:"controlVisible") }
+        catch { observeSource(files, mode:"standalone", at:"controlNotVisible"); XCTFail("Standalone source not verified") }
     }
 
     @objc func testP13ExternalLocalOpenResultAndPersistence() {

@@ -10,7 +10,7 @@ class EvidenceError(ValueError): pass
 def check(ok, why):
     if not ok: raise EvidenceError(why)
 
-CIRCLE_BRANCH = "verify/feather-p14-circle273-archs5"
+CIRCLE_BRANCH = "verify/feather-p14-circle273-provider6"
 CIRCLE_PROJECT = "fe9fac3e-7d78-419f-9059-de023e2cb519"
 CIRCLE_DEV = "/Applications/Xcode-27.3.app/Contents/Developer"
 CIRCLE_TEMP = Path("/tmp/feather-p14-circle")
@@ -33,7 +33,7 @@ def context(env):
               "wrong-circle-project-branch-job")
         sha, number = env.get("CIRCLE_SHA1",""), env.get("CIRCLE_BUILD_NUM","")
         check(re.fullmatch(r"[0-9a-f]{40}",sha) and sha == env.get("P14_APPROVED_SHA") and
-              number == "5" and number == env.get("P14_APPROVED_BUILD"),
+              number == "6" and number == env.get("P14_APPROVED_BUILD"),
               "unapproved-circle-revision-or-job-number")
         ids = {k:canonical_id(env.get(v,"")) for k,v in
                (("pipelineID","P14_PIPELINE_ID"),("workflowID","CIRCLE_WORKFLOW_ID"),

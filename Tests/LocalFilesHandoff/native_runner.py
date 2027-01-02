@@ -114,7 +114,7 @@ def _phase(path,pid,nonce):
     origin,tag,name,domain,err=fields
     if origin!=str(pid).encode():return {'status':'other-launch'}
     allowed={b'main-entered',b'app-launched',b'wrong-scene',b'scene-connected',b'invalid-arguments',
-             b'missing-window',b'scene-active',b'cache-directory-failed',b'marker-write-failed',b'marker-written'}
+             b'source-publication-failed',b'missing-window',b'scene-active',b'cache-directory-failed',b'marker-write-failed',b'marker-written'}
     if name not in allowed or domain not in (b'none',b'posix',b'cocoa',b'other') or not re.fullmatch(rb'-?[0-9]{1,9}',err):
         return {'status':'invalid'}
     if tag!=nonce.encode('ascii'):
