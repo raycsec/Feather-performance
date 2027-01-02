@@ -53,9 +53,9 @@ GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,
 XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
 
 **操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
-`verify/feather-p14-circle273-once`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+`verify/feather-p14-circle273-bind2`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
 手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
-此新项目下一个尚未分配的 job/build 编号，**不是** pipeline 编号）。不确认下一编号就不运行。
+本候选仅允许 job/build 编号 2，**不是** pipeline 编号）。不确认下一编号就不运行。
 配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
 定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
 不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
@@ -65,5 +65,9 @@ XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验�
 仅单台 `m4pro.medium`。原始验收的最坏情况可能超出 Free 的
 [单作业 60 分钟上限](https://circleci.com/docs/reference/configuration-reference/#jobs)，
 故从首次步骤计 50 分钟触发软截止，余下留给既有有界清理及输出；任何超时均不是通过。
-仅保留两份有限 JSON（各 ≤256 KiB），不上传 runtime、xcresult 原件、应用包或日志树。
+另保留一份只含固定字段核对结果、无环境值的身份诊断文本；仅保留两份有限 JSON（各 ≤256 KiB），不上传 runtime、xcresult 原件、应用包或日志树。
 若余额、实际版本、空间或时间不满足，停在该门，不自动启动第二次任务。
+
+首轮绑定检查误将 CircleCI 组织/项目展示名与 GitHub owner/repo 相比。官方[集成说明](https://discuss.circleci.com/t/50154)明确这两者属于不同命名空间；
+Job 1 未提供逐项回执，不能断言它是该次唯一的失败条件。本轮分别核对 pipeline.git 的仓库名与真实 CIRCLE_PROJECT_ID。
+第一步在 checkout 前保存非敏感的逐项检查结果，匿名获取仍仅限同一公开仓，校验 SHA 及直属父提交不变。

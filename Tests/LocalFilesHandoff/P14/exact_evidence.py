@@ -10,7 +10,8 @@ class EvidenceError(ValueError): pass
 def check(ok, why):
     if not ok: raise EvidenceError(why)
 
-CIRCLE_BRANCH = "verify/feather-p14-circle273-once"
+CIRCLE_BRANCH = "verify/feather-p14-circle273-bind2"
+CIRCLE_PROJECT = "fe9fac3e-7d78-419f-9059-de023e2cb519"
 CIRCLE_DEV = "/Applications/Xcode-27.3.app/Contents/Developer"
 CIRCLE_TEMP = Path("/tmp/feather-p14-circle")
 
@@ -25,13 +26,14 @@ def context(env):
         # Never translate a Circle job into a GitHub run ID or a made-up attempt.
         check(not any(env.get(k) for k in ("GITHUB_ACTIONS","GITHUB_SHA","GITHUB_RUN_ID")),
               "mixed-ci-context")
-        check((env.get("CIRCLE_PROJECT_USERNAME"), env.get("CIRCLE_PROJECT_REPONAME")) ==
+        check(env.get("CIRCLE_PROJECT_ID") == CIRCLE_PROJECT, "wrong-circle-project-id")
+        check((env.get("P14_REPO_OWNER"), env.get("P14_REPO_NAME")) ==
               ("raycsec","Feather-performance") and env.get("CIRCLE_BRANCH") == CIRCLE_BRANCH
               and not env.get("CIRCLE_TAG") and env.get("CIRCLE_JOB") == "p14-files",
               "wrong-circle-project-branch-job")
         sha, number = env.get("CIRCLE_SHA1",""), env.get("CIRCLE_BUILD_NUM","")
         check(re.fullmatch(r"[0-9a-f]{40}",sha) and sha == env.get("P14_APPROVED_SHA") and
-              re.fullmatch(r"[1-9][0-9]{0,11}",number) and number == env.get("P14_APPROVED_BUILD"),
+              number == "2" and number == env.get("P14_APPROVED_BUILD"),
               "unapproved-circle-revision-or-job-number")
         ids = {k:canonical_id(env.get(v,"")) for k,v in
                (("pipelineID","P14_PIPELINE_ID"),("workflowID","CIRCLE_WORKFLOW_ID"),

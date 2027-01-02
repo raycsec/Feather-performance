@@ -21,6 +21,8 @@ jobs:
       P14_APPROVED_SHA: << pipeline.parameters.p14_sha >>
       P14_APPROVED_BUILD: "<< pipeline.parameters.p14_build >>"
       P14_PIPELINE_ID: << pipeline.id >>
+      P14_REPO_OWNER: << pipeline.git.repo_owner >>
+      P14_REPO_NAME: << pipeline.git.repo_name >>
       DEVELOPER_DIR: /Applications/Xcode-27.3.app/Contents/Developer
       P14_EXACT_RUNTIME: "1"
       P14_ALLOW_RUNTIME_INSTALL: "0"
@@ -34,21 +36,51 @@ jobs:
           no_output_timeout: 4m
           command: |
             set -euo pipefail
-            test "$CIRCLE_BUILD_NUM" = "$P14_APPROVED_BUILD"
-            test "$CIRCLE_SHA1" = "$P14_APPROVED_SHA"
-            test "$CIRCLE_BRANCH" = 'verify/feather-p14-circle273-once'
-            test "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" = 'raycsec/Feather-performance'
-            test "$CIRCLE_JOB" = 'p14-files'
-            test -z "${CIRCLE_TAG:-}"
-            test ! -e /tmp/feather-p14-circle
+            # Managed Circle org/project display names are NOT VCS identifiers.
+            # Record only static field names + verdicts, never values, env or tokens.
             umask 077
-            mkdir /tmp/feather-p14-circle /tmp/feather-p14-circle/receipts
-            python3 -c 'import time; print(time.monotonic())' >/tmp/feather-p14-circle/start
+            base=/tmp/feather-p14-circle
+            if ! mkdir "$base"; then printf '%s\n' 'P14 fresh-workspace: fail' >&2; exit 1; fi
+            mkdir "$base/receipts"
+            note="$base/P14-identity.txt"
+            stage=identity
+            record() { printf '%s: %s\n' "$1" "$2" | tee -a "$note"; }
+            trap 'record "$stage" failed' ERR
+            python3 -c 'import time; print(time.monotonic())' >"$base/start"
+            failed=0
+            field() {
+              if [ "$2" = "$3" ]; then record "$1" ok; else record "$1" mismatch; failed=1; fi
+            }
+            field circle-native "${CIRCLECI:-}" true
+            field circle-project-id "${CIRCLE_PROJECT_ID:-}" 'fe9fac3e-7d78-419f-9059-de023e2cb519'
+            field vcs-repository-owner "${P14_REPO_OWNER:-}" raycsec
+            field vcs-repository-name "${P14_REPO_NAME:-}" Feather-performance
+            field job-name "${CIRCLE_JOB:-}" p14-files
+            field job-number "${CIRCLE_BUILD_NUM:-}" 2
+            field approved-job-number "${P14_APPROVED_BUILD:-}" 2
+            field checkout-branch "${CIRCLE_BRANCH:-}" 'verify/feather-p14-circle273-bind2'
+            field untagged "${CIRCLE_TAG:-}" ''
+            field approved-source "${CIRCLE_SHA1:-}" "${P14_APPROVED_SHA:-}"
+            if [[ "${CIRCLE_SHA1:-}" =~ ^[0-9a-f]{40}$ ]]; then record sha-format ok; else record sha-format mismatch; failed=1; fi
+            uuid_field() {
+              if [[ "$2" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]; then record "$1" ok; else record "$1" missing-or-malformed; failed=1; fi
+            }
+            uuid_field pipeline-id "${P14_PIPELINE_ID:-}"
+            uuid_field workflow-id "${CIRCLE_WORKFLOW_ID:-}"
+            uuid_field workflow-job-id "${CIRCLE_WORKFLOW_JOB_ID:-}"
+            if [ "$failed" != 0 ]; then record identity rejected; exit 1; fi
+            record identity accepted
+            stage=git-init
             git init -q .
+            stage=public-fetch
             git -c credential.helper= fetch -q --no-tags --depth=2 https://github.com/raycsec/Feather-performance.git "refs/heads/$CIRCLE_BRANCH"
+            stage=public-branch-tip
             test "$(git rev-parse FETCH_HEAD)" = "$CIRCLE_SHA1"
+            stage=checkout
             git checkout -q --detach FETCH_HEAD
-            test "$(git rev-parse HEAD^)" = '3ca3e676a6a0578091f41ae59ce92aaecdb07554'
+            stage=checkout-parent
+            test "$(git rev-parse HEAD^)" = 'f9758e9ecfe6a9d45eb20e42dd574160ff1f5657'
+            record checkout verified
       - run:
           name: Check exact preinstalled simulator and execute original Files acceptance
           no_output_timeout: 54m
@@ -58,8 +90,16 @@ jobs:
           when: always
           command: |
             set -euo pipefail
-            test -f Tests/LocalFilesHandoff/P14/circle_once.py
+            # Before checkout there is deliberately no program to collect product
+            # results; the independent identity receipt is already persisted.
+            if [ ! -f Tests/LocalFilesHandoff/P14/circle_once.py ]; then
+              test -s /tmp/feather-p14-circle/P14-identity.txt
+              exit 0
+            fi
             python3 -B Tests/LocalFilesHandoff/P14/circle_once.py --collect
+      - store_artifacts:
+          path: /tmp/feather-p14-circle/P14-identity.txt
+          destination: P14-identity.txt
       - store_artifacts:
           path: /tmp/feather-p14-circle/receipts
           destination: P14
@@ -70,12 +110,11 @@ workflows:
         - equal: [api, << pipeline.trigger.type >>]
         - equal: [vcs, << pipeline.config_source >>]
         - equal: [raycsec/Feather-performance, << pipeline.config.repository.name >>]
-        - equal: [refs/heads/verify/feather-p14-circle273-once, << pipeline.config.ref >>]
+        - equal: [refs/heads/verify/feather-p14-circle273-bind2, << pipeline.config.ref >>]
         - equal: [<< pipeline.config.sha >>, << pipeline.parameters.p14_sha >>]
         - equal: [raycsec, << pipeline.git.repo_owner >>]
         - equal: [Feather-performance, << pipeline.git.repo_name >>]
-        - equal: [verify/feather-p14-circle273-once, << pipeline.git.branch >>]
+        - equal: [verify/feather-p14-circle273-bind2, << pipeline.git.branch >>]
         - equal: [<< pipeline.git.revision >>, << pipeline.parameters.p14_sha >>]
-        - not:
-            equal: [0, << pipeline.parameters.p14_build >>]
+        - equal: [2, << pipeline.parameters.p14_build >>]
     jobs: [p14-files]
