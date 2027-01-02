@@ -51,6 +51,16 @@ class Checks(unittest.TestCase):
     cn.execute('create table ZIMPORTED(ZUUID text,ZIDENTIFIER text)')
     cn.execute('insert into ZIMPORTED values(?,?)',(uid,'wrong.bundle'));cn.commit()
    with self.assertRaisesRegex(ui.StageError,'wrongLibraryRows'):ui.attest_db(r,size,sha,r/'out','unused')
+ def test_runner_marker_is_diagnostic_only_and_whitelisted(self):
+  with tempfile.TemporaryDirectory() as t:
+   f=pathlib.Path(t)/'step'
+   self.assertIsNone(ui.observed_test_step(f))
+   for value in ui.STEPS:
+    f.write_text(value);self.assertEqual(ui.observed_test_step(f),value)
+   for value in (b'prefix submitted',b'link?token=xyz',b'Q'*17,b'\xff'):
+    f.write_bytes(value);self.assertIsNone(ui.observed_test_step(f))
+   f.write_text('submitted');link=f.with_name('link');link.symlink_to(f)
+   self.assertIsNone(ui.observed_test_step(link))
  def test_only_bounded_public_job_evidence_is_read(self):
   with tempfile.TemporaryDirectory() as t:
    root=pathlib.Path(t);d=root/'Library/Application Support/FeatherOperations';d.mkdir(parents=True);f=d/'jobs-v1.json'

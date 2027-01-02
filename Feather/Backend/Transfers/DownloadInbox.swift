@@ -225,6 +225,21 @@ final class DownloadInbox: @unchecked Sendable {
 					now.timeIntervalSince(time)>limits.ttl { try remove(d); list.expired.append(id) }
 				continue
 			}
+			// receive() persists the receipt before taking ownership of URLSession's
+			// temporary file. If the process died between those operations, no bytes
+			// belong to this draft. Keeping the placeholder blocks same-job redelivery
+			// (EEXIST); eight such placeholders would also exhaust the inbox quota.
+			// All inbox mutations are serialized. Reclaim ONLY a recognized, unpublished
+			// receipt with no payload and no other entries. A protected/error result is
+			// never evidence of absence, and a final slot is never treated as a draft.
+			if isStage, r.publication == nil, try info(payload(d)) == nil,
+			   try fm.contentsOfDirectory(atPath:d.path) == ["receipt.json"] {
+				// Never recursively delete an unknown item, even if one appears after
+				// enumeration. A receipt-only draft is not a completed/expired job.
+				guard unlink(meta(d).path) == 0, rmdir(d.path) == 0 else {throw InboxError.unavailable}
+				try syncDir(root)
+				continue
+			}
 			if now.timeIntervalSince(r.received)>limits.ttl {
 				try remove(d);list.expired.append(id);list.expiredGenerations[id]=r.generation ?? 0;continue
 			}

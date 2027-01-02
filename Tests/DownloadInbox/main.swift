@@ -75,6 +75,44 @@ func crashWorker(_ dir:URL,id:UUID,point:String)throws {
     _exit(23)
 }
 do {
+// Targeted, independently runnable P12 regression. Exercise the real spool under
+// the exact post-receipt / pre-rename crash layout, not a mock of receive().
+func runReceiptOnlyCrash() throws {
+    let tmp=fm.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+    try fm.createDirectory(at:tmp,withIntermediateDirectories:false)
+    defer {try? fm.removeItem(at:tmp)}
+    let root=tmp.appendingPathComponent("spool")
+    let s=DownloadInbox(root:root,limits:.init(maxEntries:1,maxFileBytes:bytes,totalBytes:bytes,ttl:3600))
+    let id=UUID(), k=identity(id), osTemp=try fixture(tmp)
+    let r=try s.receive(systemFile:osTemp,identity:k,response:ok)
+    let slot=root.appendingPathComponent(id.uuidString),stage=root.appendingPathComponent(".incoming-"+id.uuidString)
+    try fm.moveItem(at:slot,to:stage)
+    try fm.moveItem(at:stage.appendingPathComponent("archive.ipa"),to:osTemp)
+    let restarted=DownloadInbox(root:root,limits:.init(maxEntries:1,maxFileBytes:bytes,totalBytes:bytes,ttl:3600))
+    let scan=try restarted.scan()
+    try expect(scan.expired.isEmpty && scan.ready.isEmpty,"unaccepted bytes must not authorize completion or expiration")
+    try expect(!fm.fileExists(atPath:stage.path),"pre-rename receipt-only crash blocked redelivery")
+    let published=try restarted.receive(systemFile:osTemp,identity:k,response:ok)
+    try expect(published.identity==r.identity && published.bytes==bytes,"wrong redelivery")
+    let claim=try restarted.claim(published)
+    try expect(try Data(contentsOf:claim.file)==signature,"wrong bytes after recovery")
+    try restarted.release(claim,retain:false)
+    // Unknown contents, a future receipt format, a protected/unreadable payload
+    // or an already published final slot must stay out of this cleanup route.
+    try fm.createDirectory(at:stage,withIntermediateDirectories:false)
+    let rf=stage.appendingPathComponent("receipt.json")
+    let rec=try JSONEncoder().encode(r);try rec.write(to:rf)
+    let extra=stage.appendingPathComponent("future.sidecar");try Data([42]).write(to:extra)
+    _=try restarted.scan()
+    try expect(fm.fileExists(atPath:rf.path) && (try Data(contentsOf:extra))==Data([42]),"deleted unknown sidecar")
+    try fm.removeItem(at:extra)
+    try Data("future format".utf8).write(to:rf);_=try restarted.scan()
+    try expect(fm.fileExists(atPath:rf.path),"deleted unknown receipt")
+    try rec.write(to:rf);try fm.moveItem(at:stage,to:slot);_=try restarted.scan()
+    try expect(fm.fileExists(atPath:slot.appendingPathComponent("receipt.json").path),"deleted final slot")
+    print("PASS: exact pre-rename crash, immediate same-generation redelivery with quota=1, real bytes claimed, non-owned contents preserved")
+}
+if CommandLine.arguments.count==2 && CommandLine.arguments[1]=="receipt-only-crash" {try runReceiptOnlyCrash();exit(0)}
 if CommandLine.arguments.count==5 && CommandLine.arguments[1]=="worker" {
     guard let id=UUID(uuidString:CommandLine.arguments[3]),["delivery","in-flight","cancel"].contains(CommandLine.arguments[4]) else{stop(64,"invalid crash-worker arguments")}
     try crashWorker(URL(fileURLWithPath:CommandLine.arguments[2]),id:id,point:CommandLine.arguments[4])

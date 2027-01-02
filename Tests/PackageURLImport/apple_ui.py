@@ -5,7 +5,18 @@ from public_witness import ASSETS
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[2];BID='com.raysec.IMUNavigator'
 TREE='6dae5ef30ec7d2bc007a3d2ad5dbc1f0cd09f405f00664ef5c04e67a62459938'
 METHODS={'store':'testP9ManualStoreAsset','ordinary':'testP9ManualOrdinaryAsset'}
+RUNNER_BID='org.example.feather.ci.Smoke.xctrunner'
+STEPS=frozenset('entered library menu prompt typed rejectedPage submitted row reopened'.split())
 class StageError(Exception):pass
+def observed_test_step(file):
+ # Only the final bounded enumerated runner marker. Never preserve text entered
+ # into an app or XCTest logs. A marker is a diagnostic, not an assertion.
+ try:
+  if file.is_symlink() or not file.is_file() or file.stat().st_size>16:return None
+  with file.open('rb') as handle: data=handle.read(17)
+  text=data.decode('ascii')
+  return text if text in STEPS else None
+ except (OSError,UnicodeError):return None
 CASE_DEADLINE=contextvars.ContextVar('url_case_deadline',default=None)
 def need(x,msg):
  if not x:raise StageError(msg)
@@ -82,13 +93,16 @@ def xc(bundle,name):
    else:yield from walk(n.get('children',[]))
  cases=list(walk(read('tests')['testNodes']));need(len(cases)==1 and name in str(cases[0].get('nodeIdentifier',cases[0].get('name'))) and str(cases[0]['result']).lower()=='passed','wrongXCTestMethod')
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--derived',required=True,type=P);ap.add_argument('--result',required=True,type=P);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--derived',required=True,type=P);ap.add_argument('--result',required=True,type=P);ap.add_argument('--simulator-only',action='store_true',help='isolated candidate verifier: no device IPA provenance or release claim');a=ap.parse_args()
  out=a.result.resolve();dd=a.derived.resolve()
  need(platform.system()=='Darwin' and platform.machine()=='x86_64' and os.getenv('RUNNER_ARCH')=='X64','requiresStandardIntelSimulator')
  need(dd==(P(os.environ['RUNNER_TEMP'])/'feather-p2-ui/derived').resolve() and out.parent.is_dir() and not out.exists() and not out.is_relative_to(ROOT),'freshExternalResultsRequired')
- p2=p2module();deviceArtifact=p2.ci_input();src=call(['git','-C',ROOT,'rev-parse','HEAD']);need(src==os.getenv('GITHUB_SHA'),'sourceSHA')
+ p2=p2module();deviceArtifact=None if a.simulator_only else p2.ci_input();src=call(['git','-C',ROOT,'rev-parse','HEAD']);need(src==os.getenv('GITHUB_SHA'),'sourceSHA')
  specs=list((dd/'Build/Products').glob('*.xctestrun'));need(len(specs)==1,'wrongXCTestBundle')
  report={'source':src,'run':os.getenv('GITHUB_RUN_ID'),'configuration':'actual Release iOS simulator UI','deviceArtifact':deviceArtifact,'cases':{},'network':'official public HTTPS asset URL typed into Library; no credentials, ATS override or injected download','physicalIOS':False,'installationOrSigningExercised':False}
+ if a.simulator_only:
+  need(os.getenv('GITHUB_REF')=='refs/heads/fix/p12-url-recovery' and os.getenv('GITHUB_REPOSITORY','').lower()=='raycsec/feather-performance','incorrectProbeBranch')
+  report['deviceArtifact']=None;report['scope']='candidate simulator only; no device IPA built or released'
  device=None
  try:
   with tempfile.TemporaryDirectory(prefix='feather-p9-url-') as tmp:
@@ -97,7 +111,7 @@ def main():
    app=dd/'Build/Products/Release-iphonesimulator/Feather.app'
    need(plistlib.loads((app/'Info.plist').read_bytes())['CFBundleIdentifier']=='com.raysec.feather','wrongProduct')
    for tag,file,size,sha in ASSETS:
-    case={'result':'failed'}
+    case={'result':'failed'};device=None
     # Leave independent time for the other case and exact-device deletion.
     token=CASE_DEADLINE.set(time.monotonic()+25*60)
     try:
@@ -108,10 +122,16 @@ def main():
      call(['xcrun','simctl','boot',device],150,'boot')
      call(['xcrun','simctl','bootstatus',device,'-b'],520,'bootstatus')
      call(['xcrun','simctl','install',device,app],240,'installSimulatorProduct')
+     # Distinguish simulator/app startup failure from XCTest bootstrap. No URL,
+     # fixture, job or user preference is seeded. Terminate before the real test.
+     phaseStart=time.monotonic()
+     call(['xcrun','simctl','launch',device,'com.raysec.feather'],75,'coldLaunchProduct')
+     call(['xcrun','simctl','terminate',device,'com.raysec.feather'],40,'terminatePreflightProduct')
+     case['productLaunchPreflightSeconds']=round(time.monotonic()-phaseStart,2)
      b=t/(tag+'.xcresult');name=METHODS[tag]
      call(['xcodebuild','test-without-building','-xctestrun',specs[0],'-destination','platform=iOS Simulator,id='+device,
            '-only-testing:FeatherSmoke/FeatherSmoke/'+name,'-parallel-testing-enabled','NO','-test-timeouts-enabled','YES',
-           '-maximum-test-execution-time-allowance','250','-resultBundlePath',b],330,'release-ui-execution')
+           '-maximum-test-execution-time-allowance','250','-resultBundlePath',b],650,'release-ui-execution')
      xc(b,name)
      root=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'])),device)
      case.update(attest_db(root/'Library/Application Support',size,sha,t/(tag+'-restored'),binary))
@@ -120,13 +140,18 @@ def main():
      case['result']='passed'
     except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,sqlite3.Error) as e:
      case['stage']=str(e) if isinstance(e,StageError) else type(e).__name__
+     if device and re.fullmatch('[a-fA-F0-9-]{36}',device):
+      try:
+       runner=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,RUNNER_BID,'data'],15,'runnerContainer')),device)
+       case['runnerStep']=observed_test_step(runner/'Documents/url-import-step.txt')
+      except (StageError,OSError,ValueError,p2.native.Stop):case['runnerStep']=None
      # A failure may originate before the transfer, during receipt or in the parser.
      # Only read the exact disposable app if it exists. Never substitute a log for passing XCTest.
      try:
       need(device and re.fullmatch('[a-fA-F0-9-]{36}',device),'noCreatedSimulator')
       observed=p2.native.checked(P(call(['xcrun','simctl','get_app_container',device,'com.raysec.feather','data'],20)),device)
       case['originalDownloadJob']=observed_job(observed)
-     except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError): pass
+     except (StageError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,p2.native.Stop): pass
     finally:
      CASE_DEADLINE.reset(token)
      if device and re.fullmatch('[a-fA-F0-9-]{36}',device):

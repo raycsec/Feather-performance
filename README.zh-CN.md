@@ -1,5 +1,7 @@
 # Feather Performance
 
+**2.12.2 候选（P12，尚未发布）：** [回收仅有收据而没有数据的下载暂存目录；两项真实链接及签名复核的验收边界](Docs/releases/2.12.2.md)。这项修复不代表已复现所有真机故障。
+
 **2.12.1 修复候选（P11）：**[证书导入与签名副本的故障区别、实际测试输入及验证范围](Docs/releases/2.12.1.md)。
 
 **2.12.0 测试预发布（P10）：** [下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/Feather-696b789a2690-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-696b789a2690)。对应提交 `696b789a2690e49c1fb4a25fe2492a0f86d4656c`，16,243,713 字节，SHA-256：`ed4571f9534d85308fdef79182161669fcdd58efc37a3390def6e41ea7c11eff`。[本版变更与限制](Docs/releases/2.12.0.md)。主程序与实时活动扩展均为 2.12.0。这是未签名测试预发布，不是可直接安装的 App Store 正式版。

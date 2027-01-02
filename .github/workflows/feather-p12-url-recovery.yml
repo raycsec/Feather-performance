@@ -1,0 +1,92 @@
+# Isolated candidate; never publish from this workflow. Only standard hosted runners
+# on this exact PUBLIC repository/branch and a single explicitly marked push.
+name: Feather P12 URL recovery evidence
+on:
+  push:
+    branches: [fix/p12-url-recovery]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    if: >-
+      github.repository == 'raycsec/Feather-performance' && github.event.repository.visibility == 'public' &&
+      github.run_attempt == '1' && !github.event.forced && github.event.head_commit.message == '[verify-p12-url-recovery]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: |
+          swiftc --version
+          bash Tests/P12URLRecovery/compare.sh
+          bash Tests/DownloadInbox/run.sh
+          python3 -B -m unittest discover -s Tests/PackageURLImport -p 'test*.py'
+          python3 -B -m unittest discover -s Tests/ReviewRecoveryUI -p 'test*.py'
+  apple-review:
+    needs: recovery
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Native compiler and pinned public simulator fixture
+        run: |
+          bash Tests/P12URLRecovery/compare.sh
+          python3 -B Tests/SimulatorProbeInputs/prepare.py --destination "$RUNNER_TEMP/feather-p8-probe-spm" --report "$RUNNER_TEMP/probe-input.json"
+      - name: Separate app install, cold launch, entry and unseeded test interaction
+        timeout-minutes: 27
+        run: |
+          export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          python3 -B Tests/ReviewRecoveryUI/run.py --spm "$RUNNER_TEMP/feather-p8-probe-spm" --result "$RUNNER_TEMP/P12-review.json" --diagnostic-case credential --candidate-preflight
+      - name: Only redacted receipt, never fixture keys or raw log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: P12-review-phases
+          path: ${{ runner.temp }}/P12-review.json
+          if-no-files-found: error
+          retention-days: 3
+  apple-library-url:
+    needs: recovery
+    runs-on: macos-26-intel
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - name: Build the uninstrumented Release simulator app and the separate real UI test target
+        timeout-minutes: 67
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = 'Darwin x86_64'
+          test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = '26.2'
+          mkdir "$RUNNER_TEMP/feather-p2-ui"
+          bash Scripts/prepare-performance.sh
+          xcodebuild -quiet -project Feather.xcodeproj -scheme Feather -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
+          python3 -B Tests/P2UI/gate.py slices "$RUNNER_TEMP/spm" "$RUNNER_TEMP/feather-p2-ui/slices.json"
+          project="$PWD/FeatherUISmoke-$(uuidgen).xcodeproj"
+          python3 -B Tests/P2UI/gate.py project "$project"
+          python3 -B Tests/P2UI/build_watch.py "$RUNNER_TEMP/feather-p2-ui/derived" xcodebuild -quiet -project "$project" -scheme FeatherSmoke -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/feather-p2-ui/derived" -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" -onlyUsePackageVersionsFromResolvedFile -parallel-testing-enabled NO ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES DEPLOYMENT_LOCATION=NO CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build-for-testing
+      - name: Two fresh device sandboxes, actual Library URL prompt, observed job, restart, SQLite & complete restored bytes
+        timeout-minutes: 51
+        run: python3 -B Tests/PackageURLImport/apple_ui.py --derived "$RUNNER_TEMP/feather-p2-ui/derived" --result "$RUNNER_TEMP/P12-URL.json" --simulator-only
+      - name: Only share bounded structured facts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: P12-library-url-phases
+          path: ${{ runner.temp }}/P12-URL.json
+          if-no-files-found: error
+          retention-days: 3

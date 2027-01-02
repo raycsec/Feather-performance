@@ -1,5 +1,7 @@
 # Feather Performance
 
+**2.12.2 candidate (P12), not a release:** [Download-inbox crash recovery, what the native URL tests verify, and remaining limits](Docs/releases/2.12.2.md).
+
 **2.12.1 repair candidate (P11):** [What was tested, and how to distinguish certificate import from preparing a signing copy](Docs/releases/2.12.1.md).
 
 **2.12.0 test prerelease (P10):** [Download unsigned IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/Feather-696b789a2690-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-696b789a2690/SHA256SUMS) · [Release notes](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-696b789a2690). Source `696b789a2690e49c1fb4a25fe2492a0f86d4656c`, 16,243,713 bytes, SHA-256 `ed4571f9534d85308fdef79182161669fcdd58efc37a3390def6e41ea7c11eff`. [Changes and limits](Docs/releases/2.12.0.md). Both the app and Live Activity extension are version 2.12.0. This is an unsigned test prerelease, not an installable App Store release.
