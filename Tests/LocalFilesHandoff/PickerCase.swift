@@ -132,14 +132,96 @@ extension FeatherSmoke {
         catch { observeSource(files, mode:"standalone", at:"controlNotVisible"); XCTFail("Standalone source not verified") }
     }
 
+    // Preparation only, on the second disposable simulator. Like Tide's
+    // verified external-folder setup, use the actual Apple Save sheet; the
+    // exported folder is not the app's Documents alias. No Feather launch.
+    @MainActor @objc func testP14ExportOrdinaryFolderWithFiles() {
+        continueAfterFailure = false
+        let source = XCUIApplication(bundleIdentifier:"org.example.feather.qa.ordinary-export")
+        source.launchArguments = ["-AppleLanguages","(en)","-AppleLocale","en_US"]
+        source.launch()
+        let publish = source.buttons["qa.publish"]
+        XCTAssertTrue(visible(publish,25)); publish.tap()
+        do { try goToLocalProvider(source, saving:true) } catch {
+            XCTFail("Cannot establish local provider root for Save"); return
+        }
+        let save = source.buttons.matching(NSPredicate(format:"label ==[c] %@", "Save")).firstMatch
+        XCTAssertTrue(visible(save,12) && save.isEnabled); save.tap()
+        let label = source.staticTexts["qa.status"]
+        let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"label == %@", "Published"),object:label)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:40),.completed)
+        source.terminate()
+    }
+
+    private func goToLocalProvider(_ host: XCUIApplication, saving: Bool) throws {
+        let local = host.collectionViews["Browse View"].cells.matching(NSPredicate(format:
+            "label ==[c] %@ OR identifier ==[c] %@", "On My iPhone","On My iPhone")).firstMatch
+        let nav = host.navigationBars
+        let shelf = gridItem(["Feather Test Source"],in:host)
+        func atRoot() -> Bool {
+            let id=host.collectionViews["File View"].cells.matching(identifier:"Feather Test Source, Container").firstMatch
+            let title=nav.descendants(matching:.any).matching(NSPredicate(format:"label ==[c] %@ OR label BEGINSWITH[c] %@", "On My iPhone","On My iPhone,")).firstMatch
+            return visible(id) || (title.exists && visible(shelf))
+        }
+        let limit=Date().addingTimeInterval(50)
+        for _ in 0..<6 {
+            if atRoot() { return }
+            let parent=nav.buttons.matching(identifier:"BackButton").firstMatch
+            let back=nav.buttons["DOC.navBarButton.backInHistory"].firstMatch
+            let browse=host.tabBars.buttons["Browse"].firstMatch
+            if visible(local) && local.isEnabled {local.tap()}
+            else if saving && visible(parent) && parent.isEnabled {parent.tap()}
+            else if visible(back) && back.isEnabled {back.tap()}
+            else if visible(browse) && browse.isEnabled {browse.tap()}
+            let deadline=min(limit,Date().addingTimeInterval(7))
+            repeat {
+                if atRoot() {return}
+                RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+            } while Date()<deadline
+            if Date()>=limit {break}
+        }
+        throw Stop("localProviderNotVerified")
+    }
+
+    private func showOrdinaryFiles() throws {
+        let title = app.navigationBars.descendants(matching:.any).matching(NSPredicate(format:
+            "label ==[c] %@ OR label BEGINSWITH[c] %@", "Feather QA Published","Feather QA Published,")).firstMatch
+        let good=gridItem(["Feather-QA-Local-Tide","Feather-QA-Local-Tide.ipa"])
+        let bad=gridItem(["Feather-QA-Broken","Feather-QA-Broken.ipa"])
+        if title.exists && visible(good) && visible(bad) {return}
+        try goToLocalProvider(app,saving:false)
+        let folder=gridItem(["Feather QA Published"])
+        guard visible(folder,15) && folder.isEnabled else {throw Stop("ordinaryFolderNotFound")}
+        // In Tide's recorded native Files grid the centre of the 122×190
+        // accessibility cell lay below its real 84×84 thumbnail. Target the
+        // actual, contained element in this one verified folder instead of
+        // sending an absolute screen tap or assuming the display mode.
+        let centre=CGVector(dx:0.5,dy:0.5)
+        let image=folder.images.allElementsBoundByIndex.first(where: {
+            let box=$0.frame
+            return box.width>=24 && box.height>=24 && folder.frame.contains(box)
+        })
+        let name=folder.staticTexts.firstMatch
+        let target=image ?? (name.exists && name.isHittable ? name : folder)
+        target.coordinate(withNormalizedOffset:centre).tap()
+        guard visible(good,15) && good.isEnabled && visible(bad,8) && bad.isEnabled else {throw Stop("ordinaryFilesUnavailable")}
+    }
+
     @objc func testP13ExternalLocalOpenResultAndPersistence() {
+        exerciseActualImport(navigate: {try self.showExternalFiles()})
+    }
+    @objc func testP14OrdinaryProviderOpenResultAndPersistence() {
+        exerciseActualImport(navigate: {try self.showOrdinaryFiles()})
+    }
+
+    private func exerciseActualImport(navigate: () throws -> Void) {
         continueAfterFailure = false
         executionTimeAllowance = 420
         do {
             try launch()
             markPickerStage("entered")
             guard !row(smallID).exists else { throw Stop("notFresh") }
-            try selector(multiple: true); try showExternalFiles()
+            try selector(multiple: true); try navigate()
             let good = gridItem(["Feather-QA-Local-Tide", "Feather-QA-Local-Tide.ipa"])
             let bad = gridItem(["Feather-QA-Broken", "Feather-QA-Broken.ipa"])
             guard visible(bad, 5) && bad.isEnabled else { throw Stop("negativeFixtureMissing") }
@@ -156,7 +238,7 @@ extension FeatherSmoke {
             guard visible(finished, 65), finished.isHittable,
                   count.label == "1 / 1", row(smallID).exists else { throw Stop("coldSingleResultMissing") }
             finished.tap()
-            try selector(multiple: true); try showExternalFiles()
+            try selector(multiple: true); try navigate()
             thumb(good); thumb(bad); markPickerStage("selected")
             guard visible(open, 8) && open.isEnabled else { throw Stop("confirmationUnavailable") }
             open.tap(); markPickerStage("confirmed")
@@ -170,7 +252,7 @@ extension FeatherSmoke {
             }
             markPickerStage("batchResult")
             finished.tap()
-            try selector(multiple:false); try showExternalFiles()
+            try selector(multiple:false); try navigate()
             thumb(good)
             // Some iOS versions confirm even single selection. Only the actual system button counts.
             if visible(open, 1) && open.isEnabled { open.tap() }

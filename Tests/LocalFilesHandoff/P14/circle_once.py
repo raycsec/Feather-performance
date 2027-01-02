@@ -18,8 +18,9 @@ import runtime273 as rt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = ev.CIRCLE_TEMP
-PARENT = "6b72d04fcccf63806e01ae4e1739a04e175d8a2c"
+PARENT = "c557b24809413947295adc2464c399bb3633ea48"
 OUTPUTS = ("P14-runtime.json", "P13-local-picker.json")
+ORDINARY = "P14-ordinary-provider.json"
 LANE = "P14-lane.json"
 SOFT_LIMIT = 50 * 60
 
@@ -31,13 +32,13 @@ def collect(base):
     if base.is_symlink() or not dest.is_dir() or dest.is_symlink() or any(dest.iterdir()):
         raise ValueError("unexpected-receipt-directory")
     used = 0
-    for name in (*OUTPUTS, LANE):
+    for name in (*OUTPUTS, ORDINARY, LANE):
         source = base / name
         if source.is_symlink():
             raise ValueError("invalid-receipt-file")
         if not source.exists():
             continue
-        cap = 2048 if name == LANE else 256 * 1024
+        cap = 2048 if name == LANE else (16 * 1024 if name == ORDINARY else 256 * 1024)
         if not source.is_file() or not 0 < source.stat().st_size <= cap:
             raise ValueError("invalid-receipt-file")
         data = source.read_bytes()
@@ -108,7 +109,22 @@ def run():
         stage("pinned-submodules",subprocess.run,["git","-c","credential.helper=","submodule","update","--init","--recursive","--depth","1"],
                        cwd=ROOT,check=True,timeout=240)
         gate = stage("load-native-gate",runpy.run_path,str(HERE.parent/"run.py"))
-        stage("native-files",gate["run"],BASE/"feather-p2-ui"/"derived",BASE/OUTPUTS[1],native_arm=True,exact273=True)
+        derived=BASE/"feather-p2-ui"/"derived"
+        try:
+            stage("native-files",gate["run"],derived,BASE/OUTPUTS[1],native_arm=True,exact273=True)
+        except gate["Failure"]:
+            # Preserve the original exception and its failed lane receipt.
+            # Never run this probe on mere compilation/admission failure.
+            try:
+                prior=json.loads((BASE/OUTPUTS[1]).read_text())
+                compare=runpy.run_path(str(HERE/"ordinary_compare.py"))
+                if compare["eligible"](prior,ctx):
+                    compare["run"](derived,BASE/ORDINARY,prior)
+            except Exception as secondary:
+                # The supplementary evidence cannot overwrite the primary failure.
+                # Do not print absolute file paths or arbitrary error messages.
+                print("optional ordinary-provider diagnostic stopped:",type(secondary).__name__)
+            raise
     finally:
         signal.setitimer(signal.ITIMER_REAL,0)
 

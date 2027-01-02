@@ -83,11 +83,13 @@ static BOOL publishSource(BOOL mayCreate, NSError **error) {
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
     if (![scene isKindOfClass:UIWindowScene.class]) { phase(@"wrong-scene",nil); return; }
     self.window=[[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
-    self.window.rootViewController=[UIViewController new];
+    BOOL ordinary=[NSBundle.mainBundle.bundleIdentifier isEqualToString:@"org.example.feather.qa.ordinary-export"];
+    self.window.rootViewController=ordinary ? [NSClassFromString(@"OrdinaryExport") new] : [UIViewController new];
     [self.window makeKeyAndVisible];
     phase(@"scene-connected",nil);
 }
 - (void)sceneDidBecomeActive:(UIScene *)scene {
+    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"org.example.feather.qa.ordinary-export"]) return;
     NSString *n=nonce();
     if (!n) { phase(@"invalid-arguments",nil); return; }
     if (!self.window || self.window.windowScene!=scene) { phase(@"missing-window",nil); return; }

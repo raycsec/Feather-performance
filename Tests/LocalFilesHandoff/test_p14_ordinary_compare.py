@@ -1,0 +1,96 @@
+"""Host-executed evidence tests. None represents iOS product acceptance."""
+import copy, hashlib, json, os, re, sqlite3, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+from test_p14_circle import C, H, U, circle, ev
+from test_targeted_provider import run as native
+import importlib.util
+D=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("ordinary_control",D/"P14/ordinary_compare.py")
+c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
+class Ordinary(unittest.TestCase):
+    def setUp(self):
+        t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup)
+        self.data=Path(t.name)/"dev"/"data"
+        root=self.data/"Containers/Data/Application"
+        self.s=root/"publisher"; self.a=root/"app"; self.a.mkdir(parents=True)
+        s=self.s/"Library/Application Support";s.mkdir(parents=True)
+        self.note=s/"P14-export.json"
+        self.dir=self.data/"Containers/Shared/AppGroup/synthetic/File Provider Storage"/c.FOLDER
+        self.dir.mkdir(parents=True)
+        self.good=self.dir/c.r.source_case()[1];c.r.gate.seed.fixture(self.good,["CI Local Fixture"])
+        self.bad=self.dir/"Feather-QA-Broken.ipa";self.bad.write_bytes(c.r.BAD_BYTES);self.bad.chmod(0o444)
+        self.record(self.dir)
+    def record(self,p):
+        self.note.write_text(json.dumps(dict(folder=c.FOLDER,destination=str(p))))
+    def checkpub(self):return c.publication(self.data,self.s,self.a)
+    def test_hash_and_identity_not_just_name(self):
+        a=self.checkpub();self.assertEqual(a[0],self.dir);self.assertEqual(len(a[1]),2)
+        self.bad.chmod(0o644)
+        with self.assertRaises(c.r.gate.native.Stop):self.checkpub()
+        self.bad.chmod(0o444)
+        new=self.dir/"replacement";new.write_bytes(self.bad.read_bytes());new.chmod(0o444);new.replace(self.bad)
+        self.assertNotEqual(a,self.checkpub())
+        self.bad.chmod(0o644);self.bad.write_bytes(b"x"*len(c.r.BAD_BYTES));self.bad.chmod(0o444)
+        with self.assertRaises(c.r.gate.native.Stop):self.checkpub()
+    def test_nonexternal_linked_and_wrong_name_rejected(self):
+        for base in [self.s/"Documents",self.a/"Documents",self.s.parent/"other"/"Documents",self.data.parent/"outside"]:
+            folder=base/c.FOLDER;folder.mkdir(parents=True);self.record(folder)
+            with self.assertRaises(c.r.Failure):self.checkpub()
+        link=self.data/"link";link.symlink_to(self.dir.parent,target_is_directory=True);self.record(link/c.FOLDER)
+        with self.assertRaises(c.r.Failure):self.checkpub()
+        self.record(self.dir.parent)
+        with self.assertRaises(c.r.Failure):self.checkpub()
+    def test_nonregular_source_and_receipt_rejected(self):
+        self.good.rename(self.dir/"moved");self.good.symlink_to(self.dir/"moved")
+        with self.assertRaises(c.r.gate.native.Stop):self.checkpub()
+        self.note.write_bytes(b"x"*4097)
+        with self.assertRaises(c.r.Failure):self.checkpub()
+    def test_before_and_after_cannot_change_in_place(self):
+        a=self.checkpub();s=self.good.stat();os.utime(self.good,ns=(s.st_atime_ns,s.st_mtime_ns+10**9))
+        self.assertNotEqual(a,self.checkpub())
+    def test_extra_probe_only_after_matching_real_navigation_failure(self):
+        ctx=ev.context(C)
+        stalled=[dict(step="shelfDidNotOpen",visible=dict(shelf=True,uniqueRoot=False,downloads=False,good=False,bad=False))]
+        obj=dict(source=H,environment=ctx,buildStatus="passed",uiCommandStarted=True,result="failed",
+            stage="external-picker-xctest-failed",lastUITestPhase="externalDownloadsMissing",
+            externalFixture=dict(sourceSealedBeforeColdPicker=True,secondLaunchConfirmedAfterBuild=True),
+            productRoute=stalled,standaloneAfterProductFailure=dict(status="not-demonstrated",route=stalled,importAttempted=False,productPass=False),
+            firstTarget=dict(build=ev.BUILD,device=U),resumedTarget=dict(build=ev.BUILD,device=U))
+        self.assertTrue(c.eligible(obj,ctx))
+        for key,bad in dict(source="a"*40,environment={},buildStatus="running",uiCommandStarted=False,result="passed",
+              stage="build-failed",lastUITestPhase="coldSingleResultMissing",externalFixture={},productRoute=[],
+              standaloneAfterProductFailure={},resumedTarget=None).items():
+            self.assertFalse(c.eligible(dict(obj,**{key:bad}),ctx),key)
+    def test_wrong_native_case_or_control_cannot_pass(self):
+        row=dict(nodeType='Test Case',nodeIdentifier='FeatherSmoke/'+c.EXPORT+'()',result='Passed')
+        def invoke(method):
+            with patch.object(c.r,"tool",side_effect=["","{}",json.dumps(dict(testNodes=[row]))]),patch.object(c.r.exact,"attest_summary",return_value={"osVersion":"27.3"}):
+                return c.one_case("dev","spec",method,{},self.dir/"result",150)
+        self.assertEqual(invoke(c.EXPORT),{"osVersion":"27.3"})
+        with self.assertRaises(c.r.Failure):invoke(c.IMPORT)
+    def test_successful_paired_diagnostic_does_not_clear_original_failure(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work);(root/"start").write_text(str(circle.time.monotonic()))
+            class Original(Exception): pass
+            def original(derived,out,**kwargs):out.write_text('{"result":"failed"}');raise Original("original-failure")
+            observed=[]
+            def paired(derived,out,prior):observed.append(prior);return True
+            with patch.dict(os.environ,C,clear=True),patch.object(circle,"BASE",root),patch.object(circle.rt,"execute"),patch.object(circle.subprocess,"check_output",side_effect=lambda a,**k:H if a[-1]=="HEAD" else circle.PARENT),patch.object(circle.subprocess,"run"),patch.object(circle.runpy,"run_path",side_effect=[{"run":original,"Failure":Original},{"eligible":lambda *a:True,"run":paired}]),patch.object(circle.signal,"setitimer"),patch.object(circle.signal,"signal"):
+                with self.assertRaisesRegex(Original,"original-failure"):circle.run()
+            self.assertEqual(observed,[{"result":"failed"}]);self.assertEqual(json.loads((root/circle.LANE).read_text())["state"],"failed")
+    def test_share_the_same_product_evidence_not_synthetic_callbacks(self):
+        src=(D/"PickerCase.swift").read_text()
+        test=src.split("private func exerciseActualImport(navigate: () throws -> Void) {",1)[1]
+        self.assertEqual(test.count("try navigate()"),3)
+        for exact in ('open.tap(); markPickerStage("coldOneConfirmed")','count.label == "1 / 2"',
+                      'guard visible(finished, 65), count.exists && count.label == "1 / 1"','app.terminate(); try launch()'):
+            self.assertIn(exact,test)
+        self.assertIn("exerciseActualImport(navigate: {try self.showExternalFiles()})",src)
+        self.assertIn("exerciseActualImport(navigate: {try self.showOrdinaryFiles()})",src)
+        pub=(D/"OrdinaryExport.m").read_text()
+        self.assertIn("initForExportingURLs:@[folder] asCopy:YES",pub)
+        self.assertIn("startAccessingSecurityScopedResource",pub)
+        self.assertNotIn("OrdinaryExport", (D.parents[1]/"Feather.xcodeproj/project.pbxproj").read_text())
+
+if __name__=="__main__":unittest.main()

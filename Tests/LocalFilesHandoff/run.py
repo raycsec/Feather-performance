@@ -56,7 +56,7 @@ def build_shelf(tmp, arch, shelf_id=SHELF):
     gate.native.attest(good,source_case())
     (app/'P14Bad.bin').write_bytes(BAD_BYTES)
     tool('xcrun','--sdk','iphonesimulator','clang','-target',arch+'-apple-ios16.0-simulator','-fobjc-arc',
-         '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m','-o',app/'FixtureShelf',
+         '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m',ROOT/'Tests/LocalFilesHandoff/OrdinaryExport.m','-o',app/'FixtureShelf',
          stage='build-external-simulator-app')
     tool('xcrun','lipo',app/'FixtureShelf','-verify_arch',arch,stage='verify-architecture-of-simulator-fixture')
     tool('codesign','--force','--sign','-','--timestamp=none',app,stage='seal-simulator-fixture')
@@ -99,7 +99,7 @@ def phases(dev):
         f=gate.native.safe(runner,runner/'Documents/local-picker-phase.txt')
         if f.is_file() and not f.is_symlink() and 0<f.stat().st_size<60:
             text=f.read_text()
-            if text in {'coldOneConfirmed','coldSingleResultMissing','systemPickerGone','pickerStillPresentedAfterOpen','entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified'}:return text
+            if text in {'coldOneConfirmed','coldSingleResultMissing','systemPickerGone','pickerStillPresentedAfterOpen','entered','batchPicker','singlePicker','selected','confirmed','batchResult','reopened','notFresh','importMenuUnavailable','localImportActionUnavailable','systemPickerNotPresented','providerRootUnavailable','externalContainerMissing','externalDownloadsMissing','externalSourceMissingOrDisabled','negativeFixtureMissing','confirmationUnavailable','noCallbackFeedback','preflightOrImportDidNotFinish','missingPartialResultOrReason','secondPresentationOrReuseFailed','rowNotPersistentOrDuplicate','unclassified','localProviderNotVerified','ordinaryFolderNotFound','ordinaryFilesUnavailable'}:return text
     except (Failure,gate.native.Stop,OSError,ValueError): pass
     return None
 CONTROL='testP14StandaloneFilesProviderObservation'
