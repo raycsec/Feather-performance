@@ -45,7 +45,10 @@ def build_shelf(tmp, arch, shelf_id=SHELF):
         CFBundleDisplayName='Feather Test Source', CFBundleVersion='1', CFBundleShortVersionString='1.0',
         CFBundlePackageType='APPL', CFBundleInfoDictionaryVersion='6.0', UIDeviceFamily=[1,2],
         MinimumOSVersion='16.0', CFBundleSupportedPlatforms=['iPhoneSimulator'], LSRequiresIPhoneOS=True,
-        UIFileSharingEnabled=True, LSSupportsOpeningDocumentsInPlace=True, UILaunchScreen={})))
+        UIFileSharingEnabled=True, LSSupportsOpeningDocumentsInPlace=True, UILaunchScreen={},
+        UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=False,
+            UISceneConfigurations={"UIWindowSceneSessionRoleApplication":[dict(
+                UISceneConfigurationName="Fixture Shelf",UISceneClassName="UIWindowScene",UISceneDelegateClassName="ShelfScene")]}))))
     tool('xcrun','--sdk','iphonesimulator','clang','-target',arch+'-apple-ios16.0-simulator','-fobjc-arc',
          '-framework','UIKit','-framework','Foundation',ROOT/'Tests/LocalFilesHandoff/FixtureShelf.m','-o',app/'FixtureShelf',
          stage='build-external-simulator-app')
@@ -149,8 +152,13 @@ def run(derived,out,native_arm=False,exact273=False):
             def fresh_launch(previous):
                 require(container(dev,shelf_id)==owner,'changed-fixture-container')
                 marker=gate.native.safe(owner,owner/'Library/Caches/P13-launch-id')
+                diag=gate.native.safe(owner,owner/'Library/P14-shelf-startup')
+                k='firstLaunch' if previous is None else 'secondLaunch'
+                def emit(snapshot):
+                    facts[k]=snapshot;save()
                 return native_host.write_launch_marker(tool,dev,shelf_id,marker,previous,
-                                                       str(uuid.uuid4()),25,time.sleep,time.monotonic)
+                                                       str(uuid.uuid4()),25,time.sleep,time.monotonic,
+                                                       diagnostic=diag,emit=emit)
             first=fresh_launch(None)
             facts['launchedWithFreshMarker']=True;save()
             if native_arm:

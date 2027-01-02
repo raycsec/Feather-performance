@@ -18,7 +18,7 @@ import runtime273 as rt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = ev.CIRCLE_TEMP
-PARENT = "63ce11e80c8b999b32157ca1a923d70b56e06af4"
+PARENT = "bcd22b7539f52bd240becae07bd878b5684474ee"
 OUTPUTS = ("P14-runtime.json", "P13-local-picker.json")
 LANE = "P14-lane.json"
 SOFT_LIMIT = 50 * 60
