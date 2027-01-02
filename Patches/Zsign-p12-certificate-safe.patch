@@ -1,0 +1,70 @@
+--- a/src/openssl.cpp
++++ b/src/openssl.cpp
+@@ -6,6 +6,7 @@
+ #include <openssl/err.h>
+ #include <openssl/provider.h>
+ #include <openssl/pkcs12.h>
++#include "../../SigningReviewKit/Sources/PublicSigningMetadata/PKCS12CertificateSafe.h"
+ #include <openssl/conf.h>
+ 
+ const char* ZSignAsset::s_szAppleDevCACert = ""
+@@ -619,6 +620,7 @@
+ 	bool bSHA256Only,
+ 	bool bSingleBinary)
+ {
++	if (strPassword.find('\0') != string::npos) return false; // C-string readers must never accept a prefix.
+ 	m_reviewedConcreteTarget.clear();
+ 	m_bAdhoc = bAdhoc;
+ 	m_bSHA256Only = bSHA256Only;
+@@ -674,7 +676,7 @@
+ 				if (NULL != p12) {
+ 					unsigned char trailing;
+ 					if (BIO_read(bioPKey, &trailing, 1) != 0 || !PKCS12_mac_present(p12) ||
+-					    !PKCS12_parse(p12, strPassword.c_str(), &evpPKey, &x509Cert, NULL) ||
++					    !ff_parse_identity(p12, strPassword.c_str(), &evpPKey, &x509Cert) ||
+ 					    !evpPKey || !x509Cert || X509_check_private_key(x509Cert, evpPKey) != 1) {
+ 						// An unpaired/incomplete PFX must not fall through to a
+ 						// different leaf merely because it appears in the profile.
+--- a/swift/utils.mm
++++ b/swift/utils.mm
+@@ -13,6 +13,7 @@
+ #include <openssl/err.h>
+ #include <cstring>
+ #include <openssl/pkcs12.h>
++#include "../../SigningReviewKit/Sources/PublicSigningMetadata/PKCS12CertificateSafe.h"
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/x509.h>
+@@ -35,7 +36,7 @@
+ 	bool complete = p12 && BIO_read(in, &trailing, 1) == 0;
+ 	BIO_free(in);
+ 	EVP_PKEY *key = NULL; X509 *leaf = NULL;
+-	bool valid = complete && PKCS12_mac_present(p12) && PKCS12_parse(p12, password, &key, &leaf, NULL) == 1 &&
++	bool valid = complete && PKCS12_mac_present(p12) && ff_parse_identity(p12, password, &key, &leaf) == 1 &&
+ 	             key && leaf && X509_check_private_key(leaf, key) == 1;
+ 	EVP_PKEY_free(key); X509_free(leaf); PKCS12_free(p12);
+ 	return valid;
+--- a/swift/zsign.mm
++++ b/swift/zsign.mm
+@@ -206,7 +206,9 @@
+ 	
+ 	strPKeyFile = [key cStringUsingEncoding:NSUTF8StringEncoding];
+ 	strProvFile = [prov cStringUsingEncoding:NSUTF8StringEncoding];
+-	strPassword = [pass cStringUsingEncoding:NSUTF8StringEncoding];
++	const char *utf8Pass = [pass UTF8String];
++	if (!utf8Pass) return reviewedLeaf ? -2 : -1;
++	strPassword.assign(utf8Pass, [pass lengthOfBytesUsingEncoding:NSUTF8StringEncoding]);
+ 	strEntitleFile = [entitlement cStringUsingEncoding:NSUTF8StringEncoding];
+ 	
+ 	strBundleId = [bundleid cStringUsingEncoding:NSUTF8StringEncoding];
+@@ -306,7 +308,9 @@
+ 		
+ 	strPKeyFile = [key cStringUsingEncoding:NSUTF8StringEncoding];
+ 	strProvFile = [prov cStringUsingEncoding:NSUTF8StringEncoding];
+-	strPassword = [pass cStringUsingEncoding:NSUTF8StringEncoding];
++	const char *utf8Pass = [pass UTF8String];
++	if (!utf8Pass) { completionHandler(2, nil, @"Invalid credential encoding."); return -1; }
++	strPassword.assign(utf8Pass, [pass lengthOfBytesUsingEncoding:NSUTF8StringEncoding]);
+ 
+ 	__block ZSignAsset zsa;
+ 		

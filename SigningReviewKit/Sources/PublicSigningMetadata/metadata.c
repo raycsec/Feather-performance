@@ -1,4 +1,5 @@
 #include "PublicSigningMetadata.h"
+#include "PKCS12CertificateSafe.h"
 #include <openssl/cms.h>
 #include <openssl/evp.h>
 #include <openssl/pkcs12.h>
@@ -51,7 +52,7 @@ static int metadata(X509 *x, PMCertificate *out) {
 }
 // Diagnostics never change the import verdict. Restrict extra work to a small
 // bounded failure path: no second key decode, no provider load, no alternate
-// password or altered input. Standard PKCS12_parse remains the admission path.
+// password or altered input. These explanations cannot admit an identity.
 static int alg_nid(const X509_ALGOR *alg) {
     const ASN1_OBJECT *obj = NULL;
     if (alg) X509_ALGOR_get0(&obj,NULL,NULL,alg);
@@ -147,10 +148,9 @@ int pm_inspect_identity_detail(const uint8_t *p,size_t n,const char *password,PM
         // alone cannot replace authentication of the original safe contents.
         status=PM_ID_INTEGRITY_REQUIRED;
     } else if (bag && pos == p+n) {
-        // PKCS12_parse verifies the MAC with the supplied credential while
-        // decoding the original BER authSafe octets. No normalization, provider
-        // changes, alternate parser, sidecar authorization or stripped MAC.
-        if (PKCS12_parse(bag,password,&key,&x,NULL) != 1) {
+        // Read the original BER authSafe octets, requiring password integrity.
+        // No normalization, process-wide provider changes or stripped MAC.
+        if (ff_parse_identity(bag,password,&key,&x) != 1) {
             int unsupported=0, mac=0; unsigned long err;
             while ((err=ERR_get_error()) != 0) {
                 int reason=ERR_GET_REASON(err);

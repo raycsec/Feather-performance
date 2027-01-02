@@ -1,0 +1,28 @@
+{
+  "scope": "Dot Linux host, original owner-provided archives, pre-sign import + writable copy only",
+  "baselineSource": "b9ee57a",
+  "hostToolchain": "Swift 6.1.3, pinned marmelroy/Zip 2.1.2, production Feather archive, receipt, snapshot and signing admission code",
+  "archives": [
+    {"type": "ordinary", "bytes": 25172163, "sha256": "f3b85dc27f3a80df61fd0115ae55c07cb8a259ab889e4cf1646a509e0449cd34"},
+    {"type": "STORE", "bytes": 35871483, "sha256": "a5f19d8f848d48930c7678b677ec2a6b291ecc7ab3706922d00eaa6270f3f3c7"}
+  ],
+  "resultsForEachArchive": {
+    "versionReadFromMainAndExtensionInfo": "4.2.3 (423)",
+    "directDecision": "FAR_STREAM_FALLBACK, no direct commit",
+    "baseline": "pinned staging + capture + FS_VALIDATE + FS_RESTORE + signing admission all passed",
+    "candidate": "pinned staging, capture, persisted and revalidated receipt, sealed and manual-library materialization, signing admission all passed",
+    "zipRecords": 47, "zipCrcChecksPassed": true,
+    "filesComparedToArchivePerRestoredTree": 31,
+    "matchingLogicalBytesPerRestoredTree": 35859995,
+    "sourceArchiveUnchanged": true
+  },
+  "controlledFailures": [
+    {"case":"only search permission removed from the owned store's references directory (unchanged archive, manifest and object bytes)", "baseline":"POSIX 74 EBADMSG", "candidate":"POSIX 13 EACCES; no tree published"},
+    {"case":"only expected route seal differs from verified snapshot", "baseline":"POSIX 74 EBADMSG after named tree already published", "candidate":"snapshotGenerationChanged before publication; no tree published"},
+    {"case":"version reference replaced by an unrelated inode with matching bytes", "candidate":"snapshotIntegrity / FS_CHECK_REFERENCE; no tree published"},
+    {"case":"one committed seal byte changed", "candidate":"snapshotIntegrity / FS_CHECK_MANIFEST; no tree published"},
+    {"case":"one referenced object byte changed with inode and read-only mode preserved", "candidate":"snapshotIntegrity / FS_CHECK_OBJECT, with or without route checkpoint; no tree published"},
+    {"case":"malformed bundle Info.plist in a private test copy", "candidate":"signingCopyInvalidInfo; denied admission"}
+  ],
+  "limitations": "Neither clean 423 archive reproduced the phone's reported failure. The old generic code cannot distinguish its cause. Private device store and checkpoint, Apple data protection, UIKit, signing and installation were not exercised. No signing identity used; executables were never run."
+}

@@ -1,5 +1,9 @@
 # 续接
 
+## 当前交接：P11 / 2.12.1 候选
+
+上次实际产物为 [P10 / 2.12.0](Docs/releases/2.12.0.md)；本次候选的[验收边界](Docs/releases/2.12.1.md)与该产物分开记录。重跑 `Tests/SigningCopy/run.sh` 及 `Tests/LegacyCertificateSafe/run.sh`（macOS 使用 Xcode 解析出的指定 OpenSSL.xcframework）。物理 iOS 上应分别观察导入身份、读取已保存身份、准备副本和真实授权签名，不要收集用户私钥、错误时不要建议删除唯一原件。
+
 ## P9：2.11.0 实际出件
 
 **2.11.0 测试预发布（P9）：**[下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/Feather-c73a2c9ae05a-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-c73a2c9ae05a)。16,203,196 字节，SHA-256：`23e58f459ee86b1c8c3fd1a1bbc2f144ae260ae1417022c003da24a44488ed69`。[构建和平台证据](Docs/build-evidence/p9-c73a2c9/P9-verified-build.json)。没有据此认定真机签安或系统分享菜单已通过。

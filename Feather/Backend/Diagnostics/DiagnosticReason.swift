@@ -31,6 +31,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 	case legacySigningArchive
 	case archiveLimit
 	case integrityMismatch
+    case snapshotIntegrity, snapshotGenerationChanged, signingCopyInvalidInfo
 	case sourceChanged
 	case missingApp
 	case multipleApps
@@ -90,6 +91,9 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .legacySigningArchive: return issueText("DEB attachments are not supported for standard signing. Remove the attachment and sign the original app.")
 		case .unsupportedArchive: return issueText("This archive format is not supported.")
 		case .archiveLimit: return issueText("The archive exceeds a supported limit.")
+        case .snapshotIntegrity: return issueText("The saved library copy failed verification. Import the original package again.")
+        case .snapshotGenerationChanged: return issueText("This signing request refers to another saved version. Start a new signing request from the original package.")
+        case .signingCopyInvalidInfo: return issueText("An Info.plist in the signing copy is invalid. Rebuild the original app or extension.")
 		case .integrityMismatch: return issueText("Data failed its size or integrity check.")
 		case .sourceChanged: return issueText("The source changed while it was being read.")
 		case .missingApp: return issueText("No main application was found.")
@@ -164,6 +168,7 @@ enum DiagnosticReason: String, Codable, CaseIterable, Sendable {
 		case .legacySigningArchive: return nil // the action is included in the short reason
 		case .unsupportedArchive: return issueText("Export one unencrypted, non-split IPA using Store or Deflate.")
 		case .archiveLimit: return issueText("Check the number of entries and expanded size; export a smaller package if possible.")
+        case .snapshotIntegrity, .snapshotGenerationChanged, .signingCopyInvalidInfo: return nil // Action is included in the summary.
 		case .integrityMismatch: return issueText("Use a fresh, complete copy of the original. Do not install this output.")
 		case .sourceChanged: return issueText("Wait for the copy or sync to finish, then select the stable file again.")
 		case .missingApp: return issueText("Export an IPA containing one main .app directly inside Payload.")

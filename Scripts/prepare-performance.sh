@@ -111,15 +111,31 @@ provider_policy_post() {
 exact_policy_post() {
     if [[ "$1" == src/openssl.cpp ]];then echo be3888b674e762592992a805346691a3aefb8362;else provider_policy_post "$1" "$2";fi
 }
+certificate_safe_post() {
+    case "$1" in
+        src/openssl.cpp) echo 811029ad493c51f9f5352e799145d3e428c7b21e ;;
+        swift/zsign.mm) echo 1096eda535abb5b5a7b3542006c403648d107a84 ;;
+        *) exact_policy_post "$1" "$2" ;;
+    esac
+}
+apply_certificate_safe() {
+    git -C "$sub" apply --check "$root/Patches/Zsign-p12-certificate-safe.patch"
+    git -C "$sub" apply "$root/Patches/Zsign-p12-certificate-safe.patch"
+    complete_review certificate_safe && private_extra final && provider_util certificate_safe || {
+        echo "Unexpected scoped certificate-safe adapter." >&2; return 1;
+    }
+}
 apply_exact_pfx() {
     git -C "$sub" apply --check "$root/Patches/Zsign-p12-complete-input.patch"
     git -C "$sub" apply "$root/Patches/Zsign-p12-complete-input.patch"
     complete_review exact_pfx && private_extra final && provider_util exact || {
         echo "Unexpected complete PKCS#12 input adapter." >&2;return 1;
     }
+    apply_certificate_safe
 }
 provider_util() {
     local h=082b6a4a7379caa41a758952fe3c3bda5dde98cc
+    if [[ "$1" == certificate_safe ]];then h=b54ea131cec0f554bac2d25b2ad4b48eeb9d2de1;fi
     if [[ "$1" == exact ]];then h=f9b0e64fe9b5466b69b492e27ddafa032ecd7b93;fi
     if [[ "$1" == before ]];then h="$(git -C "$sub" rev-parse "$expected:swift/utils.mm")" || return 1; fi
     [[ "$(git -C "$sub" hash-object swift/utils.mm)" == "$h" ]] &&
@@ -138,6 +154,7 @@ complete_review() {
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            certificate_safe) expected_hash="$(certificate_safe_post "$path" "$hash")" ;;
             exact_pfx) expected_hash="$(exact_policy_post "$path" "$hash")" ;;
             policy) expected_hash="$(provider_policy_post "$path" "$hash")" ;;
             private) expected_hash="$(private_post "$path" "$hash")" ;;
@@ -150,6 +167,7 @@ complete_review() {
         expected_hash="$hash"
         case "${1:-}" in
             diagnostic) expected_hash="$(diagnostic_post "$path" "$hash")" ;;
+            certificate_safe) expected_hash="$(certificate_safe_post "$path" "$hash")" ;;
             exact_pfx) expected_hash="$(exact_policy_post "$path" "$hash")" ;;
             policy) expected_hash="$(provider_policy_post "$path" "$hash")" ;;
             private) expected_hash="$(private_post "$path" "$hash")" ;;
@@ -158,7 +176,8 @@ complete_review() {
         [ "$(git -C "$sub" hash-object "$path")" = "$expected_hash" ] && git -C "$sub" diff --cached --quiet "$expected" -- "$path" || return 1
     done <<< "$reviewed"
 }
-if complete_review exact_pfx && private_extra final && provider_util exact;then exit 0;fi
+if complete_review certificate_safe && private_extra final && provider_util certificate_safe;then exit 0;fi
+if complete_review exact_pfx && private_extra final && provider_util exact;then apply_certificate_safe; exit 0;fi
 if complete_review policy && private_extra final && provider_util final; then apply_exact_pfx;exit 0; fi
 provider_util before || { echo "Unexpected credential utility edits; refusing to overwrite." >&2; exit 1; }
 if complete_review private && private_extra final; then apply_provider_policy; apply_exact_pfx; exit 0; fi

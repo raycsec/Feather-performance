@@ -18,7 +18,7 @@ enum { PM_DECL_HMAC_SHA1=1, PM_DECL_HMAC_SHA256=2, PM_DECL_HMAC_SHA384=4, PM_DEC
        PM_DECL_PBE_3DES=4096, PM_DECL_PBE_2DES=8192 };
 typedef struct { int stage; uint32_t declared; } PMProtectionIssue;
 int pm_inspect_identity_detail(const uint8_t *p, size_t n, const char *password, PMCertificate *out, PMProtectionIssue *issue);
-// Exactly one caller-supplied credential; never changes providers, retries passwords or evaluates trust.
+// Exactly one caller-supplied credential; never changes caller-wide providers, retries passwords or evaluates trust.
 int pm_inspect_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out);
 int pm_certificate_digest(const uint8_t *p, size_t n, uint8_t out[32]);
 int pm_identity(const uint8_t *p, size_t n, const char *password, PMCertificate *out);

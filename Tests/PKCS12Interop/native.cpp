@@ -22,6 +22,7 @@ extern "C" OSSL_PROVIDER *p9_donor_provider(OSSL_LIB_CTX *c,const char *name){
 }
 int main(int argc,char **argv){
     if(argc!=4)return 2;
+    ZLog::PrivateScope privateLogs(true); // match reviewed signing; keep the receipt free of ANSI/log prefixes
     const std::string root=argv[1], member=argv[2], mode=argv[3];
     if(mode=="denied" && EVP_set_default_properties(nullptr,"provider=p9-fixture-intentionally-absent")!=1)return 2;
     if(mode!="denied"&&mode!="cold")return 2;

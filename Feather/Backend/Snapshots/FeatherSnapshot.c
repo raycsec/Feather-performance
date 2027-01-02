@@ -49,7 +49,7 @@ static const int WF=O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW|O_CLOEXEC;
 typedef unsigned char Byte;
 typedef struct {struct stat marker; size_t n; Byte key[32];} VerifiedObject;
 typedef struct {
-    int root,objects,hints,stage,refs,added,err,op,encode,shards[16]; Byte dirty[16]; VerifiedObject base_cache;
+    int root,objects,hints,stage,refs,added,err,op,encode,shards[16],restore_check; Byte dirty[16]; VerifiedObject base_cache;
     int (*cancel)(void *); void (*progress)(void *,int64_t,int64_t); void *ctx;
     FSSnapshotStats *s; const FSSnapshotSink *sink;
     int (*catalog_add)(void *,const char *,char,uint64_t,int64_t,uint64_t,const char *,uint64_t,const Byte *);
@@ -58,6 +58,10 @@ typedef struct {
     Byte original[BLOCK],base[BLOCK],patch[BLOCK],recipe[BLOCK/8],written_block_sha[32]; char path[(DEPTH+2)*256];
 } Job;
 static int fail(Job *j,int e){if(!j->err)j->err=e?e:EIO;return 0;}
+static int bad(Job *j,int check){
+    if(!j->err&&j->op==FS_RESTORE)j->restore_check=check;
+    return fail(j,EBADMSG);
+}
 static int running(Job *j){return !j->err&&(!(j->cancel&&j->cancel(j->ctx))||fail(j,ECANCELED));}
 static int hexchar(int c){return (c>='a'&&c<='f')||(c>='0'&&c<='9');}
 static int uuid_ok(const char *s){
@@ -141,21 +145,22 @@ static int load_or_match(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObj
         *n=cache->n;return !expected || (expected_n==*n&&!memcmp(p,expected,*n)) || fail(j,EBADMSG);
     }
     int fd=openat(dir,name,RF);if(fd<0)return fail(j,errno);
-    struct stat s;int ok=!fstat(fd,&s)&&S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
-    if(ok)ok=readn(fd,p,*n=(size_t)s.st_size);
+    struct stat s;int ok=!fstat(fd,&s)||fail(j,errno);
+    if(ok)ok=S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=BLOCK&&!(s.st_mode&0222);
+    if(ok)ok=readn(fd,p,*n=(size_t)s.st_size)||fail(j,errno);
     if(ok&&expected&&*n==expected_n&&(*n<sizeof(fsc_magic)||memcmp(p,fsc_magic,sizeof(fsc_magic)))){
         // Preserve the original packed/legacy ambiguity rule for *all*
         // magic-prefixed inputs, even when disk length happens to match.
         if(memcmp(p,expected,*n))ok=fail(j,EBADMSG);
     }else if(ok){
         int code=fsc_unpack(p,*n,key,n,sha);
-        if(code)ok=fail(j,code);
+        if(code)ok=code==EBADMSG?bad(j,FS_CHECK_OBJECT):fail(j,code);
         else if(expected&&(*n!=expected_n||memcmp(p,expected,*n)))ok=fail(j,EBADMSG);
     }
     struct stat after;
-    if(ok)ok=!fstat(fd,&after)&&same_marker(s,after);
+    if(ok)ok=(!fstat(fd,&after)||fail(j,errno))&&same_marker(s,after);
     if(ok&&cache){cache->marker=after;memcpy(cache->key,key,32);cache->n=*n;}
-    close(fd);return ok||fail(j,EBADMSG);
+    close(fd);return ok||bad(j,FS_CHECK_OBJECT);
 }
 static int load_cached(Job *j,const Byte key[32],Byte *p,size_t *n,VerifiedObject *cache){
     return load_or_match(j,key,p,n,cache,NULL,0);
@@ -166,8 +171,10 @@ static int load_obj(Job *j,const Byte key[32],Byte *p,size_t *n){
 static int reference(Job *j,const Byte key[32],int create){
     char n[65];hex(key,n);int dir=shard(j,key,0);if(dir<0)return fail(j,errno);
     if(create){if(!linkat(dir,n,j->refs,n,0))return 1;if(errno!=EEXIST)return fail(j,errno);}
-    struct stat a,b;return (!fstatat(dir,n,&a,AT_SYMLINK_NOFOLLOW)&&!fstatat(j->refs,n,&b,AT_SYMLINK_NOFOLLOW)&&
-        S_ISREG(a.st_mode)&&!(a.st_mode&0222)&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino)||fail(j,EBADMSG);
+    struct stat a,b;
+    if(fstatat(dir,n,&a,AT_SYMLINK_NOFOLLOW)||fstatat(j->refs,n,&b,AT_SYMLINK_NOFOLLOW))
+        return errno==ENOENT?bad(j,FS_CHECK_REFERENCE):fail(j,errno);
+    return (S_ISREG(a.st_mode)&&!(a.st_mode&0222)&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino)||bad(j,FS_CHECK_REFERENCE);
 }
 static int put(Job *j,const Byte *p,size_t n,const Byte key[32]){
     char name[65];hex(key,name);int dir=shard(j,key,1);if(dir<0)return fail(j,errno);
@@ -195,7 +202,7 @@ static int raw(Job *j,void *p,size_t n){if(j->err)return 0;
     if(j->op==FS_CAPTURE){uint64_t now=j->manifest_written+n;
         if((now>>17)!=(j->manifest_written>>17)&&!room(j,j->stage,256*1024))return 0;
         j->manifest_written=now;}
-    size_t k=j->op==FS_CAPTURE?fwrite(p,1,n,j->mf):fread(p,1,n,j->mf);if(k!=n)return fail(j,j->op==FS_CAPTURE?errno:EBADMSG);
+    size_t k=j->op==FS_CAPTURE?fwrite(p,1,n,j->mf):fread(p,1,n,j->mf);if(k!=n)return (j->op==FS_CAPTURE||ferror(j->mf))?fail(j,errno):bad(j,FS_CHECK_MANIFEST);
     hadd(&j->mh,p,n);if(j->hashing_body)hadd(&j->body_hash,p,n);return 1;}
 static int u64(Job *j,uint64_t *v){Byte b[8]={0};if(j->op==FS_CAPTURE)for(int i=0;i<8;i++)b[i]=(Byte)(*v>>(8*i));
     if(!raw(j,b,8))return 0;

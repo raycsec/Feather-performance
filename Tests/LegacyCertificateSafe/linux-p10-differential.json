@@ -1,0 +1,80 @@
+{
+  "scope": "Linux same-input synthetic interoperability; not Apple runtime, trust or install",
+  "p10Commit": "b9ee57a767069e7d38091b296b7be0dc3cb230b3",
+  "nativeBaselinePreparedSourceBlob": "be3888b674e762592992a805346691a3aefb8362",
+  "generatorAndSystemLibrary": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "columns": [
+    "inspectionStatus",
+    "exactFixtureLeaf",
+    "nativeLoaded",
+    "nativeBinding"
+  ],
+  "observations": {
+    "p10": {
+      "RC2-40 cert + 3DES key": {
+        "correct": [
+          -3,
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          -2,
+          0,
+          0,
+          0
+        ]
+      },
+      "RC2-40 cert + AES key": {
+        "correct": [
+          -3,
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          -2,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "candidate": {
+      "RC2-40 cert + 3DES key": {
+        "correct": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "wrong": [
+          -2,
+          0,
+          0,
+          0
+        ]
+      },
+      "RC2-40 cert + AES key": {
+        "correct": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "wrong": [
+          -2,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "inputPFXBytesUnmodified": true,
+  "candidateBlobs": {
+    "SigningReviewKit/Sources/PublicSigningMetadata/metadata.c": "7ece8ae5816e817d6e912c00351e754aec744c61",
+    "SigningReviewKit/Sources/PublicSigningMetadata/PKCS12CertificateSafe.h": "d5afa5fb6fb94e4e1f6ef93821c821293cdab5b4",
+    "Zsign/src/openssl.cpp": "811029ad493c51f9f5352e799145d3e428c7b21e"
+  }
+}

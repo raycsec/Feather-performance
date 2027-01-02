@@ -39,6 +39,11 @@ def configure(base,spm,bundle,source):
     (base/'Source').mkdir()
     require(len({P(x).name for x in files})==len(files),'source file name collision')
     for x in files:(base/'Source'/P(x).name).write_bytes(git(ROOT,'show',source+':'+x))
+    # Keep the private sibling header with metadata.c, including when replaying
+    # older commits that used no adapter. A missing required header cannot compile.
+    sibling=csrc+'/PKCS12CertificateSafe.h'
+    if git(ROOT,'ls-tree','--name-only',source,sibling).strip():
+        (base/'Source'/P(sibling).name).write_bytes(git(ROOT,'show',source+':'+sibling))
     # Stable local PBX IDs, never any keychain ID.
     ident=lambda s:hashlib.sha256(s.encode()).hexdigest()[:24].upper()
     obj=[]

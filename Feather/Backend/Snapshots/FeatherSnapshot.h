@@ -18,6 +18,16 @@ enum { FS_CAPTURE=1, FS_RESTORE, FS_VALIDATE, FS_DELETE, FS_GC, FS_EXISTS, FS_ST
 int fs_snapshot(int operation,const char *store,const char *uuid,const char *path,
                 int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),
                 void *context,FSSnapshotStats *stats);
+/* Stable, path-free diagnostic codes. Only EBADMSG or a confirmed ESTALE
+ * checkpoint difference sets a check. Access and other system I/O failures retain errno. */
+enum { FS_CHECK_NONE=0, FS_CHECK_GENERATION=1, FS_CHECK_REFERENCE=2, FS_CHECK_OBJECT=3,
+       FS_CHECK_FILE=4, FS_CHECK_MANIFEST=5 };
+/* Verify the entire stored tree, then (if nonnull) compare the prior lower-case
+ * SHA-256 checkpoint, all under the restore lease and before final publication.
+ * A verified different generation sets ESTALE/FS_CHECK_GENERATION. */
+int fs_snapshot_restore_checked(const char *store,const char *uuid,const char *path,const char *expected,
+                int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *context,
+                FSSnapshotStats *stats,int *check);
 /* 0=speed/raw, 1=balanced (default), 2=compact. Disable new encoding
  * under thermal/power pressure; existing encodings
  * are always readable. This never rewrites an existing object. */

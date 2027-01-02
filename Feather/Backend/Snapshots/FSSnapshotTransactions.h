@@ -11,16 +11,19 @@ static int restore_capacity(Job *j,int version,int dst,const char *uuid);
 static int replay(Job *j,int dir,int dst,const char *uuid){
     if((j->refs=openat(dir,"refs",DF))<0)return fail(j,errno);
     int m=openat(dir,"manifest",RF);if(m<0)return fail(j,errno);
-    struct stat s;if(fstat(m,&s)||!S_ISREG(s.st_mode)||s.st_size<52){close(m);return fail(j,EBADMSG);}
+    struct stat s;if(fstat(m,&s)){int e=errno;close(m);return fail(j,e);}
+    if(!S_ISREG(s.st_mode)||s.st_size<52){close(m);return bad(j,FS_CHECK_MANIFEST);}
     j->s->manifest_bytes=(uint64_t)s.st_size;
     char type=0;if(!begin_stream(j,m,uuid)||(j->op==FS_RESTORE&&!restore_capacity(j,dir,dst,uuid))||
         !raw(j,&type,1)||!replay_node(j,dst,type,0))return 0;
     Byte got[32],expected[32];hend(&j->mh,got);
-    if(fgetc(j->mf)!=EOF||ferror(j->mf)||j->s->logical_bytes!=j->total)return fail(j,EBADMSG);
+    int tail=fgetc(j->mf);if(ferror(j->mf))return fail(j,errno);
+    if(tail!=EOF||j->s->logical_bytes!=j->total)return bad(j,FS_CHECK_MANIFEST);
     int f=openat(dir,"seal",RF);if(f<0)return fail(j,errno);
-    int ok=!fstat(f,&s)&&S_ISREG(s.st_mode)&&s.st_size==32&&readn(f,expected,32)&&!memcmp(got,expected,32);close(f);
-    if(ok)hex(got,j->s->manifest_sha256);
-    return ok||fail(j,EBADMSG);
+    int ok=!fstat(f,&s)||fail(j,errno);
+    if(ok)ok=S_ISREG(s.st_mode)&&s.st_size==32&&(readn(f,expected,32)||fail(j,errno))&&!memcmp(got,expected,32);
+    close(f);if(ok)hex(got,j->s->manifest_sha256);
+    return ok||bad(j,FS_CHECK_MANIFEST);
 }
 static int reap_stage(Job *j){
     int stage=openat(j->root,".stage",DF);if(stage<0)return errno==ENOENT;
@@ -127,7 +130,7 @@ static int capture(Job *j,const char *path,const char *uuid){
     *last++=0;int parent=open(p,DF);if(parent<0)return fail(j,errno);
     int ok=capture_child(j,parent,last,uuid);close(parent);return ok;
 }
-static int one_version(Job *j,const char *uuid,const char *path){
+static int one_version(Job *j,const char *uuid,const char *path,const char *expected){
     int v=openat(j->root,uuid,DF);if(v<0)return fail(j,errno);
     struct stat reserved={0};int recorded=0;
     int dst=-1,tmp=-1,created=0,ok=1;char name[64];snprintf(name,sizeof(name),".fs-restore-%s",uuid);
@@ -144,6 +147,11 @@ static int one_version(Job *j,const char *uuid,const char *path){
         if(fstat(tmp,&held)||held.st_dev!=reserved.st_dev||held.st_ino!=reserved.st_ino)ok=fail(j,ESTALE);
     }
     if(ok)ok=replay(j,v,tmp,uuid);
+    // replay verified the whole file/manifest stream and the store's seal.
+    // Check a routing checkpoint before the new tree acquires its final name.
+    if(ok&&expected&&strcmp(expected,j->s->manifest_sha256)){
+        j->restore_check=FS_CHECK_GENERATION;ok=fail(j,ESTALE);
+    }
     close_stream(j);close(v);
     int named=0;
     if(created&&tmp>=0){
@@ -228,32 +236,40 @@ int fs_snapshot_gc_collect(const char *store,int (*cancelled)(void *),void *ctx,
     return checked_garbage(GC_CHECKED,store,cancelled,ctx,count,allocated);
 }
 static int operate(int op,const char *store,const char *uuid,const char *path,const FSSnapshotSink *sink,int allow_encode,
-        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
+        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s,
+        const char *expected,int *check){
     if(!s||!store||op<FS_CAPTURE||op>FS_STREAM||(op!=FS_GC&&!uuid_ok(uuid)))return EINVAL;
     memset(s,0,sizeof(*s));int root=store_open(store,op==FS_CAPTURE);if(root<0)return errno;
     if(op==FS_EXISTS){struct stat st;int rc=fstatat(root,uuid,&st,AT_SYMLINK_NOFOLLOW)?errno:S_ISDIR(st.st_mode)?0:EBADMSG;close(root);return rc;}
     Job *j=job_open(root,op,allow_encode,sink,cancelled,progress,ctx,s);if(!j)return errno;
     if(!j->err)switch(op){
         case FS_CAPTURE:if(!capture(j,path,uuid))(void)reap_stage(j);break;
-        case FS_RESTORE:case FS_VALIDATE:case FS_STREAM:one_version(j,uuid,path);break;
+        case FS_RESTORE:case FS_VALIDATE:case FS_STREAM:one_version(j,uuid,path,expected);break;
         case FS_DELETE:if(renameat(root,uuid,root,".trash")||fsync(root)||!erase(root,".trash",0)){fail(j,errno);break;}sweep(j);break;
         case FS_GC:sweep(j);break;}
+    if(check)*check=j->restore_check;
     return job_close(j);
 }
 int fs_snapshot(int op,const char *store,const char *uuid,const char *path,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(op==FS_STREAM)return EINVAL;
-    return operate(op,store,uuid,path,NULL,1,cancelled,progress,ctx,s);
+    return operate(op,store,uuid,path,NULL,1,cancelled,progress,ctx,s,NULL,NULL);
+}
+int fs_snapshot_restore_checked(const char *store,const char *uuid,const char *path,const char *expected,
+        int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s,int *check){
+    Byte digest[32];if(!check)return EINVAL;
+    *check=FS_CHECK_NONE;if(expected&&!unhex(expected,digest))return EINVAL;
+    return operate(FS_RESTORE,store,uuid,path,NULL,1,cancelled,progress,ctx,s,expected,check);
 }
 int fs_snapshot_capture_policy(const char *store,const char *uuid,const char *path,int allow_encode,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(allow_encode<0||allow_encode>2)return EINVAL;
-    return operate(FS_CAPTURE,store,uuid,path,NULL,allow_encode,cancelled,progress,ctx,s);
+    return operate(FS_CAPTURE,store,uuid,path,NULL,allow_encode,cancelled,progress,ctx,s,NULL,NULL);
 }
 int fs_snapshot_stream(const char *store,const char *uuid,const FSSnapshotSink *sink,
         int (*cancelled)(void *),void (*progress)(void *,int64_t,int64_t),void *ctx,FSSnapshotStats *s){
     if(!sink||!sink->entry||!sink->bytes||!sink->end_file)return EINVAL;
-    return operate(FS_STREAM,store,uuid,NULL,sink,0,cancelled,progress,ctx,s);
+    return operate(FS_STREAM,store,uuid,NULL,sink,0,cancelled,progress,ctx,s,NULL,NULL);
 }
 
 static int read_summary(int v,const char *uuid,FSSummaryVisit visit,void *ctx){

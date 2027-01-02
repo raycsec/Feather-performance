@@ -32,7 +32,7 @@ class GateTests(unittest.TestCase):
         # Do not claim the fabricated framework here compiled or can be installed.
         with tempfile.TemporaryDirectory() as d:
             d=P(d);root=d/"repo";out=d/"generated";out.mkdir()
-            for path in (*project.SWIFT, project.KIT+"/metadata.c",project.KIT+"/include/PublicSigningMetadata.h",
+            for path in (*project.SWIFT, project.KIT+"/metadata.c",project.KIT+"/PKCS12CertificateSafe.h",project.KIT+"/include/PublicSigningMetadata.h",
                          "Tests/ReviewRecoveryUI/Host.swift","Tests/ReviewRecoveryUI/UI.swift","Feather/Resources/SigningReview.xcstrings"):
                 dst=root/path;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text("// "+path)
             fw=d/"OpenSSL.framework";(fw/"Headers").mkdir(parents=True)

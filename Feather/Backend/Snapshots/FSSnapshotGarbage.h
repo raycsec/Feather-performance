@@ -21,7 +21,7 @@ static int gc_versions(Job *j,int skip_leased_stage){
         if(skip_leased_stage&&!strcmp(n,".stage"))continue;
         if(!strcmp(n,".stage")||!strcmp(n,".trash")){ok=fail(j,EBUSY);break;}
         if(!uuid_ok(n)){ok=fail(j,EBADMSG);break;}
-        memset(j->s,0,sizeof(*j->s));ok=one_version(j,n,NULL);
+        memset(j->s,0,sizeof(*j->s));ok=one_version(j,n,NULL,NULL);
     }
     closedir(d);return ok&&!j->err;
 }

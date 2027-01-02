@@ -71,3 +71,13 @@ extension InboxError: DiagnosticReasonProviding {
 		}
 	}
 }
+
+extension SnapshotRestoreIntegrity: DiagnosticReasonProviding {
+    var diagnosticReason: DiagnosticReason { .snapshotIntegrity }
+}
+extension SnapshotGenerationChanged: DiagnosticReasonProviding {
+    var diagnosticReason: DiagnosticReason { .snapshotGenerationChanged }
+}
+extension LegacySigningAdmission.InvalidBundleInfo: DiagnosticReasonProviding {
+    var diagnosticReason: DiagnosticReason { .signingCopyInvalidInfo }
+}

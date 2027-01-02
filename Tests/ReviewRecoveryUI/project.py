@@ -30,6 +30,7 @@ def project(root, out, framework, dynamic):
         p=root/rel; dst=source/p.name
         shutil.copyfile(p,dst); return dst
     src=[copy(rel) for rel in SWIFT]+[copy(f"{KIT}/metadata.c"),copy("Tests/ReviewRecoveryUI/Host.swift")]
+    copy(f"{KIT}/PKCS12CertificateSafe.h")
     test=copy("Tests/ReviewRecoveryUI/UI.swift")
     module=out/"include"; module.mkdir()
     shutil.copyfile(root/KIT/"include/PublicSigningMetadata.h",module/"PublicSigningMetadata.h")

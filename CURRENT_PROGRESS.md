@@ -1,5 +1,9 @@
 # Feather Performance · 当前进度
 
+## P11：2.12.1 修复候选
+
+旧式 RC2-40 证书袋（不是弱化私钥保护）已用自产身份完成 P10/候选同输入对照。签名副本已用两份实际 IMUNavigator 4.2.3 (423) 原包按文件比对；复现并修正了将持久库访问错误、过期路由误判为坏包的路径。**用户真机本次报错的确切子阶段尚未确认。** Apple 构建、下载件和真机状态以对应运行或预发布记录为准，不能把主机测试当成发行。[源代码与本次证据](Docs/releases/2.12.1.md)。
+
 ## P9：2.11.0 实际出件
 
 **2.11.0 测试预发布（P9）：**[下载未签名 IPA](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/Feather-c73a2c9ae05a-unsigned.ipa) · [SHA256SUMS](https://github.com/raycsec/Feather-performance/releases/download/feather-unsigned-c73a2c9ae05a/SHA256SUMS) · [发行说明](https://github.com/raycsec/Feather-performance/releases/tag/feather-unsigned-c73a2c9ae05a)。16,203,196 字节，SHA-256：`23e58f459ee86b1c8c3fd1a1bbc2f144ae260ae1417022c003da24a44488ed69`。[构建和平台证据](Docs/build-evidence/p9-c73a2c9/P9-verified-build.json)。没有据此认定真机签安或系统分享菜单已通过。

@@ -4,7 +4,7 @@
 import Foundation
 
 struct DiagnosticLocal: Codable, Equatable, Sendable {
-	enum Domain: String, Codable { case reviewedSigner = "Feather.ReviewedSigner", cocoa = "NSCocoaErrorDomain", posix = "NSPOSIXErrorDomain", url = "NSURLErrorDomain", osStatus = "NSOSStatusErrorDomain", provider = "NSFileProviderErrorDomain", archive = "Feather.ArchiveIO", snapshot = "Feather.SnapshotIPA", eligibility = "Feather.InstallEligibility" }
+	enum Domain: String, Codable { case snapshotRestore = "Feather.SnapshotRestore", reviewedSigner = "Feather.ReviewedSigner", cocoa = "NSCocoaErrorDomain", posix = "NSPOSIXErrorDomain", url = "NSURLErrorDomain", osStatus = "NSOSStatusErrorDomain", provider = "NSFileProviderErrorDomain", archive = "Feather.ArchiveIO", snapshot = "Feather.SnapshotIPA", eligibility = "Feather.InstallEligibility" }
 	let domain: Domain?
 	let code: Int?
 	let archive: String?

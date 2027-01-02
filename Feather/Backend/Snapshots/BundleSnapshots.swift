@@ -18,6 +18,15 @@ enum BundleSnapshotEncodingPolicy: Int, CaseIterable, Sendable {
     }
 }
 
+/// A *verified* stored version differs from the route checkpoint; this is not object corruption.
+struct SnapshotGenerationChanged: Error {}
+/// Fixed native check codes only; never include paths, file names or payloads.
+struct SnapshotRestoreIntegrity: CustomNSError {
+    static let errorDomain = "Feather.SnapshotRestore"
+    let errorCode: Int
+    var errorUserInfo: [String: Any] { [:] }
+}
+
 struct BundleStorageSummary: Sendable {
     let logicalBytes: UInt64
     /// Historical payload newly inserted when this version committed (not physical exclusive size).
@@ -41,9 +50,10 @@ struct BundleSnapshotStats: Sendable {
 /// wins over late cancellation. The caller owns its input and staging cleanup.
 struct BundleSnapshots: Sendable {
     static let shared = BundleSnapshots()
-    var root: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("FeatherBundleSnapshots-v1", isDirectory: true)
+    let root: URL
+    init(root: URL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("FeatherBundleSnapshots-v1", isDirectory: true)) {
+        self.root = root
     }
     typealias Cancel = @Sendable () -> Bool
     typealias Progress = @Sendable (Int64, Int64) -> Void
@@ -68,12 +78,8 @@ struct BundleSnapshots: Sendable {
     }
     func materialize(version: UUID, into directory: URL, expectedManifest: String? = nil, cancelled: @escaping Cancel = { false },
                      progress: @escaping Progress = { _, _ in }) async throws -> URL {
-        let result = try await run(Int32(FS_RESTORE), version, directory, cancelled, progress)
-        // The restoring stream already verified/reconstructed the object bytes. Bind this
-        // particular route to its exact immutable manifest without reading the whole app twice.
-        if let expectedManifest, expectedManifest != result.manifestSHA256 {
-            throw NSError(domain:NSPOSIXErrorDomain, code:Int(EBADMSG))
-        }
+        let result = try await run(Int32(FS_RESTORE), version, directory, cancelled, progress,
+                                   expectedManifest: expectedManifest)
         return directory.appendingPathComponent(result.appName, isDirectory: true)
     }
     func validate(version: UUID, cancelled: @escaping Cancel = { false },
@@ -169,7 +175,7 @@ struct BundleSnapshots: Sendable {
         var stopped: Bool { lock.lock(); let local = flag; lock.unlock(); return local || cancel() }
     }
     private func run(_ op: Int32, _ version: UUID?, _ path: URL?, _ cancel: @escaping Cancel,
-                     _ progress: @escaping Progress) async throws -> BundleSnapshotStats {
+                     _ progress: @escaping Progress, expectedManifest: String? = nil) async throws -> BundleSnapshotStats {
         try Task.checkCancellation()
         let probe = Probe(cancel, progress)
         let store = root
@@ -186,6 +192,7 @@ struct BundleSnapshots: Sendable {
                 guard let pointer else { return }
                 Unmanaged<Probe>.fromOpaque(pointer).takeUnretainedValue().progress(done, total)
             }
+            var restoreCheck: Int32 = 0
             let rc = withExtendedLifetime(probe) {
                 let ctx = Unmanaged.passUnretained(probe).toOpaque()
                 if op == FS_CAPTURE {
@@ -193,9 +200,15 @@ struct BundleSnapshots: Sendable {
                     return fs_snapshot_capture_policy(store.path, version?.uuidString.lowercased(), path?.path,
                                                       encode, check, notify, ctx, &value)
                 }
+                if op == FS_RESTORE {
+                    return fs_snapshot_restore_checked(store.path, version?.uuidString.lowercased(), path?.path,
+                                                          expectedManifest, check, notify, ctx, &value, &restoreCheck)
+                }
                 return fs_snapshot(op, store.path, version?.uuidString.lowercased(), path?.path,
                                    check, notify, ctx, &value)
             }
+            if rc == ESTALE && restoreCheck == FS_CHECK_GENERATION { throw SnapshotGenerationChanged() }
+            if op == FS_RESTORE && rc == EBADMSG { throw SnapshotRestoreIntegrity(errorCode:Int(restoreCheck)) }
             if rc == ECANCELED { throw CancellationError() }
             guard rc == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(rc)) }
             let sha = withUnsafeBytes(of: &value.manifest_sha256) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }

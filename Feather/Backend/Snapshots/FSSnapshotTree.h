@@ -154,7 +154,8 @@ static int replay_file(Job *j,int fd,Meta *m){
         if(!report(j,k))return 0;
         n-=k;}
     Byte expected[32],real[32];if(!whole_sha){hend(&h,real);whole_sha=real;}
-    if(!raw(j,expected,32)||(j->op!=FS_GC&&memcmp(whole_sha,expected,32)))return fail(j,EBADMSG);
+    if(!raw(j,expected,32))return 0;
+    if(j->op!=FS_GC&&memcmp(whole_sha,expected,32))return bad(j,FS_CHECK_FILE);
     if(j->catalog_add){Byte h[32];hend(&j->body_hash,h);j->hashing_body=0;
         int e=j->catalog_add(j->catalog_ctx,j->path,'F',m->mode,(int64_t)m->sec,size,NULL,(uint64_t)off,h);
         if(e)return fail(j,e);}

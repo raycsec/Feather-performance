@@ -18194,6 +18194,291 @@
           }
         }
       }
+    },
+    "The saved library copy failed verification. Import the original package again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资料库中保存的副本未通过校验。请重新导入原始安装包。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia guardada en la biblioteca no superó la verificación. Vuelve a importar el paquete original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vérification de la copie enregistrée dans la bibliothèque a échoué. Importez à nouveau le paquet d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Bibliothekskopie konnte nicht verifiziert werden. Importiere das Originalpaket erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリに保存したコピーを検証できませんでした。元のパッケージをもう一度読み込んでください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La verifica della copia salvata nella libreria non è riuscita. Importa di nuovo il pacchetto originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копия в библиотеке не прошла проверку. Импортируйте исходный пакет заново."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan yang tersimpan di pustaka gagal diverifikasi. Impor kembali paket asli."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에 저장된 복사본이 검증을 통과하지 못했습니다. 원본 패키지를 다시 가져오세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitaplıktaki kayıtlı kopya doğrulanamadı. Özgün paketi yeniden içe aktarın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao đã lưu trong thư viện không vượt qua bước xác minh. Hãy nhập lại gói gốc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل التحقق من النسخة المحفوظة في المكتبة. استورد الحزمة الأصلية مجددًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ověření kopie uložené v knihovně selhalo. Importujte původní balíček znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotekoje išsaugotos kopijos patikrinti nepavyko. Iš naujo importuokite pradinį paketą."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia zapisana w bibliotece nie przeszła weryfikacji. Zaimportuj ponownie oryginalny pakiet."
+          }
+        }
+      }
+    },
+    "An Info.plist in the signing copy is invalid. Rebuild the original app or extension.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "签名副本中有无效的 Info.plist。请重新构建原始 App 或扩展。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay un Info.plist no válido en la copia destinada a la firma. Vuelve a compilar la app o extensión original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier Info.plist de la copie à signer est invalide. Recompilez l’app ou l’extension d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Info.plist in der zu signierenden Kopie ist ungültig. Erstelle die ursprüngliche App oder Erweiterung erneut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名用コピーに無効な Info.plist があります。元のアプリまたは機能拡張を再ビルドしてください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un file Info.plist nella copia da firmare non è valido. Ricompila l’app o l’estensione originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В копии для подписи есть недопустимый файл Info.plist. Соберите исходное приложение или расширение заново."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ada Info.plist yang tidak valid dalam salinan yang akan ditandatangani. Bangun ulang aplikasi atau ekstensi asli."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명할 복사본에 유효하지 않은 Info.plist 파일이 있습니다. 원본 앱 또는 확장 프로그램을 다시 빌드하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmzalanacak kopyada geçersiz bir Info.plist var. Özgün uygulamayı veya uzantıyı yeniden derleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao để ký chứa một tệp Info.plist không hợp lệ. Hãy biên dịch lại ứng dụng hoặc phần mở rộng gốc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحتوي النسخة المراد توقيعها على ملف Info.plist غير صالح. أعد بناء التطبيق الأصلي أو الامتداد الأصلي."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor Info.plist v kopii k podpisu je neplatný. Sestavte původní aplikaci nebo rozšíření znovu."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirašomoje kopijoje yra netinkamas Info.plist failas. Iš naujo sukompiliuokite pradinę programą arba plėtinį."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W kopii przeznaczonej do podpisu znajduje się nieprawidłowy plik Info.plist. Ponownie skompiluj oryginalną aplikację lub rozszerzenie."
+          }
+        }
+      }
+    },
+    "This signing request refers to another saved version. Start a new signing request from the original package.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此签名请求对应另一个已保存的版本。请用原始安装包发起新的签名请求。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta solicitud de firma corresponde a otra versión guardada. Inicia una nueva solicitud de firma desde el paquete original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette demande de signature concerne une autre version enregistrée. Lancez une nouvelle demande de signature à partir du paquet d’origine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Signaturanfrage verweist auf eine andere gespeicherte Version. Starte mit dem Originalpaket eine neue Signaturanfrage."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この署名要求は別の保存済みバージョンを参照しています。元のパッケージから新しい署名要求を開始してください。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa richiesta di firma si riferisce a un’altra versione salvata. Avvia una nuova richiesta di firma dal pacchetto originale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос на подпись относится к другой сохранённой версии. Начните новый запрос на подпись из исходного пакета."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan penandatanganan ini merujuk pada versi tersimpan lainnya. Mulai permintaan penandatanganan baru dari paket asli."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서명 요청은 다른 저장 버전을 참조합니다. 원본 패키지에서 새 서명 요청을 시작하세요."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu imzalama isteği başka bir kayıtlı sürüme ait. Özgün paketle yeni bir imzalama isteği başlatın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu ký này tham chiếu đến một phiên bản đã lưu khác. Hãy tạo yêu cầu ký mới từ gói gốc."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشير طلب التوقيع هذا إلى إصدار محفوظ آخر. ابدأ طلب توقيع جديدًا من الحزمة الأصلية."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento požadavek na podpis odkazuje na jinou uloženou verzi. Zahajte nový požadavek na podpis z původního balíčku."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ši pasirašymo užklausa nurodo kitą išsaugotą versiją. Pradėkite naują pasirašymo užklausą iš pradinio paketo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To żądanie podpisu odnosi się do innej zapisanej wersji. Rozpocznij nowe żądanie podpisu z oryginalnego pakietu."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
