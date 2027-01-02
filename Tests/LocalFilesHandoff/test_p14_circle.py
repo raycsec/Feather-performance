@@ -20,8 +20,8 @@ H="0123456789abcdef"*2+"01234567"
 U="b56cdb19-6c0e-42ca-ab98-3e4851a3b881"
 C={"CIRCLECI":"true","CIRCLE_PROJECT_USERNAME":"Circle org display","CIRCLE_PROJECT_REPONAME":"Circle project display",
    "P14_REPO_OWNER":"raycsec","P14_REPO_NAME":"Feather-performance",
-   "CIRCLE_BRANCH":ev.CIRCLE_BRANCH,"CIRCLE_JOB":"p14-files","CIRCLE_SHA1":H,"CIRCLE_BUILD_NUM":"2",
-   "P14_APPROVED_SHA":H,"P14_APPROVED_BUILD":"2","P14_PIPELINE_ID":U,"CIRCLE_WORKFLOW_ID":U,
+   "CIRCLE_BRANCH":ev.CIRCLE_BRANCH,"CIRCLE_JOB":"p14-files","CIRCLE_SHA1":H,"CIRCLE_BUILD_NUM":"3",
+   "P14_APPROVED_SHA":H,"P14_APPROVED_BUILD":"3","P14_PIPELINE_ID":U,"CIRCLE_WORKFLOW_ID":U,
    "CIRCLE_WORKFLOW_JOB_ID":U,"CIRCLE_PROJECT_ID":ev.CIRCLE_PROJECT,"DEVELOPER_DIR":ev.CIRCLE_DEV,
    "P14_ALLOW_RUNTIME_INSTALL":"0","P14_EXACT_RUNTIME":"1"}
 REG={"identifier":ev.RUNTIME,"version":"27.3","isAvailable":True,"buildversion":"24C64"}
@@ -30,7 +30,7 @@ def volumes(space):
 class CircleOnce(unittest.TestCase):
     def test_real_provider_fields_without_gh_impersonation(self):
         ctx=ev.context(C)
-        self.assertEqual(ctx["source"],H);self.assertEqual(ctx["buildNumber"],"2")
+        self.assertEqual(ctx["source"],H);self.assertEqual(ctx["buildNumber"],"3")
         self.assertEqual(ctx["provider"],"circleci");self.assertEqual(ctx["workflowID"],U)
         self.assertNotIn("attempt",ctx);self.assertNotIn("runID",ctx)
         self.assertEqual(ev.work_temp(C),ev.CIRCLE_TEMP)
@@ -99,7 +99,37 @@ class CircleOnce(unittest.TestCase):
                                          dict(native_arm=True,exact273=True)))
             self.assertEqual(sum(x[0]=="native" for x in events),1)
             self.assertTrue(any(x[0]=='command' and 'submodule' in x[1] for x in events))
-    def test_collect_only_two_json_and_reject_symlinks_oversize(self):
+    def test_portable_failure_keeps_bounded_stage_not_false_native_evidence(self):
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);(base/"start").write_text(str(circle.time.monotonic()))
+            (base/"receipts").mkdir()
+            real_run=subprocess.run
+            def runner(args,**kwargs):
+                if "unittest" in args:
+                    return real_run([sys.executable,"-c","import sys;sys.exit(19)","not-for-the-receipt"],check=True)
+            def git(args,**kwargs):return H if args[-1]=="HEAD" else circle.PARENT
+            with patch.dict(os.environ,C,clear=True),patch.object(circle,"BASE",base), \
+                    patch.object(circle.rt,"execute"),patch.object(circle.subprocess,"check_output",side_effect=git), \
+                    patch.object(circle.subprocess,"run",side_effect=runner), \
+                    patch.object(circle.runpy,"run_path",side_effect=AssertionError), \
+                    patch.object(circle.signal,"signal"),patch.object(circle.signal,"setitimer"):
+                with self.assertRaises(subprocess.CalledProcessError):circle.run()
+            circle.collect(base)
+            data=(base/"receipts"/circle.LANE).read_bytes()
+            value=json.loads(data)
+            self.assertLessEqual(len(data),2048)
+            self.assertEqual((value["stage"],value["state"],value["exitCode"]),("LocalFilesHandoff-python","failed",19))
+            self.assertFalse(value["nativeGateInvoked"]);self.assertNotIn(b"not-for-the-receipt",data)
+            self.assertFalse((base/circle.OUTPUTS[1]).exists())
+
+    def test_collect_rejects_oversize_lane(self):
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);(base/"receipts").mkdir()
+            (base/circle.LANE).write_text("x"*2049)
+            with self.assertRaisesRegex(ValueError,"invalid-receipt-file"):circle.collect(base)
+            self.assertEqual(list((base/"receipts").iterdir()),[])
+
+    def test_collect_only_approved_json_and_reject_symlinks_oversize(self):
         for typ in ("valid","symlink","oversize","invalid"):
             with tempfile.TemporaryDirectory() as name:
                 b=Path(name);q=b/"receipts";q.mkdir();out=b/circle.OUTPUTS[0]

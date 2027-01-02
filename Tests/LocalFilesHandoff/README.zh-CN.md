@@ -53,9 +53,9 @@ GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,
 XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
 
 **操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
-`verify/feather-p14-circle273-bind2`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+`verify/feather-p14-circle273-path3`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
 手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
-本候选仅允许 job/build 编号 2，**不是** pipeline 编号）。不确认下一编号就不运行。
+本候选仅允许 job/build 编号 3，**不是** pipeline 编号）。不确认下一编号就不运行。
 配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
 定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
 不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
@@ -71,3 +71,5 @@ XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验�
 首轮绑定检查误将 CircleCI 组织/项目展示名与 GitHub owner/repo 相比。官方[集成说明](https://discuss.circleci.com/t/50154)明确这两者属于不同命名空间；
 Job 1 未提供逐项回执，不能断言它是该次唯一的失败条件。本轮分别核对 pipeline.git 的仓库名与真实 CIRCLE_PROJECT_ID。
 第一步在 checkout 前保存非敏感的逐项检查结果，匿名获取仍仅限同一公开仓，校验 SHA 及直属父提交不变。
+
+Job 2 已真实通过同源身份和精确 24C64 准入，但 portable 测试误把 `/var/…` 与 `/private/var/…` 的不同拼写当作不同工具。现在断言返回所选 SDK 的真实路径，独立真实目录别名覆盖正常工具、其他 SDK 及不可执行文件。实际工具选择器和产品测试不改。本轮另外保存 ≤2 KiB 的阶段收据，只记录阶段、状态和退出码，不是产品测试通过的证据；三份 JSON 总上限仍为 512 KiB。

@@ -49,8 +49,25 @@ class TargetedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);path=root/'usr/bin/simctl';path.parent.mkdir(parents=True);path.write_text('');path.chmod(0o700)
             outside=root/'alternate';outside.write_text('');outside.chmod(0o700)
-            self.assertEqual(target.owned_simctl(path,root),path)
+            self.assertEqual(target.owned_simctl(path,root),path.resolve(strict=True))
             self.assertIsNone(target.owned_simctl(outside,root))
+    def test_sdk_parent_alias_preserves_owned_real_tool_only(self):
+        # macOS /var/folders can be an alias of /private/var/folders. Use an
+        # actual directory symlink on every OS; do not mock Path.resolve.
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp)
+            sdk=base/'physical'/'Chosen.app';foreign=base/'physical'/'Other.app'
+            for directory in (sdk,foreign):
+                binary=directory/'usr/bin/simctl';binary.parent.mkdir(parents=True)
+                binary.write_text('fixture');binary.chmod(0o700)
+            alias=base/'logical';alias.symlink_to(base/'physical',target_is_directory=True)
+            chosen=alias/'Chosen.app';tool=chosen/'usr/bin/simctl'
+            self.assertNotEqual(tool,tool.resolve(strict=True))
+            self.assertEqual(target.owned_simctl(tool,chosen),tool.resolve(strict=True))
+            self.assertEqual(target.owned_simctl(tool,sdk),tool.resolve(strict=True))
+            self.assertIsNone(target.owned_simctl(alias/'Other.app/usr/bin/simctl',chosen))
+            tool.chmod(0o600)
+            self.assertIsNone(target.owned_simctl(tool,chosen))
     def test_fresh_owned_boot_and_runtime(self):
         dev=str(uuid.uuid4());name='Feather-P13-'+str(uuid.uuid4());r=run.native_host.RUNTIME
         row=dict(udid=dev.upper(),name=name,isAvailable=True,state='Booted')

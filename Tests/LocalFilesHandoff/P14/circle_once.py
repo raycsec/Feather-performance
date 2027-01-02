@@ -9,6 +9,7 @@ import runpy
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 import exact_evidence as ev
@@ -17,8 +18,9 @@ import runtime273 as rt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = ev.CIRCLE_TEMP
-PARENT = "f9758e9ecfe6a9d45eb20e42dd574160ff1f5657"
+PARENT = "63ce11e80c8b999b32157ca1a923d70b56e06af4"
 OUTPUTS = ("P14-runtime.json", "P13-local-picker.json")
+LANE = "P14-lane.json"
 SOFT_LIMIT = 50 * 60
 
 class BudgetExpired(BaseException):
@@ -28,16 +30,19 @@ def collect(base):
     dest = base / "receipts"
     if base.is_symlink() or not dest.is_dir() or dest.is_symlink() or any(dest.iterdir()):
         raise ValueError("unexpected-receipt-directory")
-    for name in OUTPUTS:
+    used = 0
+    for name in (*OUTPUTS, LANE):
         source = base / name
         if source.is_symlink():
             raise ValueError("invalid-receipt-file")
         if not source.exists():
             continue
-        if not source.is_file() or not 0 < source.stat().st_size <= 256 * 1024:
+        cap = 2048 if name == LANE else 256 * 1024
+        if not source.is_file() or not 0 < source.stat().st_size <= cap:
             raise ValueError("invalid-receipt-file")
         data = source.read_bytes()
-        if len(data) > 256 * 1024 or not isinstance(json.loads(data),dict):
+        used += len(data)
+        if len(data) > cap or used > 512 * 1024 or not isinstance(json.loads(data),dict):
             raise ValueError("invalid-receipt-json")
         with (dest/name).open("xb") as f:
             f.write(data)
@@ -62,23 +67,48 @@ def run():
         raise BudgetExpired("P14 total execution budget expired")
     signal.signal(signal.SIGALRM,expire)
     signal.setitimer(signal.ITIMER_REAL,left)
+    # Never conflate runner progress with evidence from the independent native
+    # gate. A stopped worker leaves "started", not an invented terminal result.
+    def stage(label, fn, *args, **kwargs):
+        def stamp(state, error=None):
+            receipt=dict(source=ctx["source"],buildNumber=ctx["buildNumber"],
+                         stage=label,state=state,nativeGateInvoked=(label=="native-files"))
+            if error is not None:
+                receipt["errorType"]=type(error).__name__
+                if isinstance(error,subprocess.CalledProcessError): receipt["exitCode"]=error.returncode
+            data=json.dumps(receipt,sort_keys=True).encode()
+            if len(data)>2048: raise ValueError("oversize-lane-receipt")
+            with tempfile.NamedTemporaryFile(dir=BASE,delete=False) as f:
+                name=f.name
+                try:
+                    f.write(data); f.flush()
+                except BaseException:
+                    os.unlink(name); raise
+            os.replace(name,BASE/LANE)
+        stamp("started")
+        try: value=fn(*args,**kwargs)
+        except (Exception,BudgetExpired) as error:
+            stamp("failed",error)
+            raise
+        stamp("finished")
+        return value
     try:
-        rt.execute(BASE/OUTPUTS[0])
+        stage("runtime",rt.execute,BASE/OUTPUTS[0])
         # Repeat the original host-independent preflight on this exact checkout.
         # Test code is not substituted for the later native product test.
         for sources,binary in ((("Feather/Utilities/ExternalDocuments/LibraryFileImport.swift","Tests/LocalFilesHandoff/model.swift"),"local-picker-model"),
                                (("Feather/Utilities/ExternalDocuments/LibrarySelectionOnce.swift","Tests/LocalFilesHandoff/PickerOnceCheck.swift"),"once-check")):
-            subprocess.run(["swiftc","-swift-version","5",*sources,"-o",str(BASE/binary)],cwd=ROOT,check=True,timeout=90)
-            subprocess.run([str(BASE/binary)],cwd=ROOT,check=True,timeout=60)
+            stage(binary+"-compile",subprocess.run,["swiftc","-swift-version","5",*sources,"-o",str(BASE/binary)],cwd=ROOT,check=True,timeout=90)
+            stage(binary+"-run",subprocess.run,[str(BASE/binary)],cwd=ROOT,check=True,timeout=60)
         for suite in ("Tests/LocalFilesHandoff","Tests/ExternalAppPicker"):
-            subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",suite,"-p","test*.py"],
+            stage(suite.split("/")[-1]+"-python",subprocess.run,[sys.executable,"-B","-m","unittest","discover","-s",suite,"-p","test*.py"],
                            cwd=ROOT,check=True,timeout=120)
         # Do not pull SDKs or sign anything. The public source revision pins
         # these same two submodules and their transitive pins in the GH lane.
-        subprocess.run(["git","-c","credential.helper=","submodule","update","--init","--recursive","--depth","1"],
+        stage("pinned-submodules",subprocess.run,["git","-c","credential.helper=","submodule","update","--init","--recursive","--depth","1"],
                        cwd=ROOT,check=True,timeout=240)
-        gate = runpy.run_path(str(HERE.parent/"run.py"))
-        gate["run"](BASE/"feather-p2-ui"/"derived",BASE/OUTPUTS[1],native_arm=True,exact273=True)
+        gate = stage("load-native-gate",runpy.run_path,str(HERE.parent/"run.py"))
+        stage("native-files",gate["run"],BASE/"feather-p2-ui"/"derived",BASE/OUTPUTS[1],native_arm=True,exact273=True)
     finally:
         signal.setitimer(signal.ITIMER_REAL,0)
 
