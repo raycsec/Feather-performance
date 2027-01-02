@@ -90,7 +90,10 @@ def phases(dev):
 def run(derived,out,native_arm=False,exact273=False):
     require(out.parent.exists() and not out.exists(),'fresh-result-required')
     sha=tool('git','rev-parse','HEAD')
-    require(os.environ.get('GITHUB_SHA')==sha and re.fullmatch(r'[0-9a-f]{40}',sha),'wrong-source')
+    circle=exact.is_circle(os.environ)
+    expected=exact.context(os.environ)['source'] if circle else os.environ.get('GITHUB_SHA')
+    require(expected==sha and re.fullmatch(r'[0-9a-f]{40}',sha),'wrong-source')
+    if circle: require(native_arm and exact273,'circle-exact-native-only')
     report=dict(source=sha,physicalDevice=False,provider='independent Files-exposed second app; local Downloads directory, not iCloud',result='failed',method=METHOD)
     def save():
         # Preserve bounded, redacted evidence even if an outer CI step stops.
@@ -105,9 +108,9 @@ def run(derived,out,native_arm=False,exact273=False):
             if native_arm:
                 if exact273:
                     require(os.environ.get('P14_EXACT_RUNTIME')=='1','missing-exact-runtime-admission')
-                    admission=json.loads((P(os.environ['RUNNER_TEMP'])/'P14-runtime.json').read_text())
+                    admission=json.loads((exact.work_temp(os.environ)/'P14-runtime.json').read_text())
                     registration=exact.registered(admission,exact.context(os.environ))
-                    report['environment']={k:admission[k] for k in ('source','runID','attempt','architecture','xcode','simulatorSDK','observedRuntime')}
+                    report['environment']={k:admission[k] for k in (*exact.context(os.environ),'architecture','xcode','simulatorSDK','observedRuntime')}
                     report['buildVolumeSampling']={}
                 else: report['environment']=native_host.verify_environment(tool)
                 save()

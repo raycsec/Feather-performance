@@ -42,3 +42,28 @@ SIMULATOR_RUNTIME_VERSION 和 SIMULATOR_RUNTIME_BUILD_VERSION。不再重复列�
 的整个子进程，间隔约五秒记录四卷可用字节、最低样本和前后差；余量降至保留线以下时
 只终止本次子进程组。该差额是整卷抽样，不是 Feather 独占量或瞬时精确峰值。不会
 清理系统镜像、不提交运行时、不切到付费机器，也不因空间拒绝而自动重试。
+
+### P14：CircleCI 预装运行时路径（勿重跑）
+GitHub 验收 `53294456202` 的 Apple 主机四处实际余量均为 45,320,392,704 字节；
+27.3 未预装，未达 48 GiB，下载/导入各 0 次。未运行产品测试，不是 Files 修复验证。
+可选 CircleCI [官方 27.3 ARM 镜像清单](https://circle-macos-docs.s3.amazonaws.com/image-manifest/v20305/manifest.txt)
+列出 Xcode 27C47 与 iOS 27.3；清单不是本次 runtime build 的证明。此路径明确禁下载、禁导入。
+实际宿主必须是 Darwin arm64，真实 simctl 注册行为 27.3/24C64、四处空间均达 12 GiB；
+编译阶段空间保留线、两次目标 boot 的实际运行时证明、独立合成文件与实际 Files/Open、
+XCResult 和重启后 SQLite 全部沿用原门。没有 iCloud/实体设备验证，不会签名或发布 IPA。
+
+**操作边界：**仅限定公开项目的 GitHub App pipeline；配置与 checkout 均选分支
+`verify/feather-p14-circle273-once`。先核组织仍为 Free、关闭超额/付费、计算及存储余量；只
+手动 Trigger Pipeline 一次，传入 `p14_sha`（string，实际完整 commit）和 `p14_build`（integer，
+此新项目下一个尚未分配的 job/build 编号，**不是** pipeline 编号）。不确认下一编号就不运行。
+配置编译时要求 API 类型手动触发，配置 SHA、仓库/ref 及 checkout 精确绑定。无参数的 push、PR 或
+定时器不运行 macOS 作业。重复的同参数作业编号不同，在首步、取项目代码前拒绝；
+不要再次触发、点击 rerun 或更改编号。CircleCI 自身可在拒绝前分配机器，不声称拒绝成本为零。
+只记录原生 CircleCI 的 project/pipeline/workflow/job UUID 与 build number，不伪造 GitHub 来源。
+无 SSH 密钥安装，无项目/组织上下文及签名材料；从公开 Git 地址只读获取固定 SHA 和其固定子模块。
+
+仅单台 `m4pro.medium`。原始验收的最坏情况可能超出 Free 的
+[单作业 60 分钟上限](https://circleci.com/docs/reference/configuration-reference/#jobs)，
+故从首次步骤计 50 分钟触发软截止，余下留给既有有界清理及输出；任何超时均不是通过。
+仅保留两份有限 JSON（各 ≤256 KiB），不上传 runtime、xcresult 原件、应用包或日志树。
+若余额、实际版本、空间或时间不满足，停在该门，不自动启动第二次任务。

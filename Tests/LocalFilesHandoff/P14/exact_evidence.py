@@ -10,7 +10,33 @@ class EvidenceError(ValueError): pass
 def check(ok, why):
     if not ok: raise EvidenceError(why)
 
+CIRCLE_BRANCH = "verify/feather-p14-circle273-once"
+CIRCLE_DEV = "/Applications/Xcode-27.3.app/Contents/Developer"
+CIRCLE_TEMP = Path("/tmp/feather-p14-circle")
+
+def is_circle(env):
+    return env.get("CIRCLECI") == "true"
+
+def work_temp(env):
+    return CIRCLE_TEMP if is_circle(env) else Path(env["RUNNER_TEMP"])
+
 def context(env):
+    if is_circle(env):
+        # Never translate a Circle job into a GitHub run ID or a made-up attempt.
+        check(not any(env.get(k) for k in ("GITHUB_ACTIONS","GITHUB_SHA","GITHUB_RUN_ID")),
+              "mixed-ci-context")
+        check((env.get("CIRCLE_PROJECT_USERNAME"), env.get("CIRCLE_PROJECT_REPONAME")) ==
+              ("raycsec","Feather-performance") and env.get("CIRCLE_BRANCH") == CIRCLE_BRANCH
+              and not env.get("CIRCLE_TAG") and env.get("CIRCLE_JOB") == "p14-files",
+              "wrong-circle-project-branch-job")
+        sha, number = env.get("CIRCLE_SHA1",""), env.get("CIRCLE_BUILD_NUM","")
+        check(re.fullmatch(r"[0-9a-f]{40}",sha) and sha == env.get("P14_APPROVED_SHA") and
+              re.fullmatch(r"[1-9][0-9]{0,11}",number) and number == env.get("P14_APPROVED_BUILD"),
+              "unapproved-circle-revision-or-job-number")
+        ids = {k:canonical_id(env.get(v,"")) for k,v in
+               (("pipelineID","P14_PIPELINE_ID"),("workflowID","CIRCLE_WORKFLOW_ID"),
+                ("jobID","CIRCLE_WORKFLOW_JOB_ID"),("projectID","CIRCLE_PROJECT_ID"))}
+        return dict(provider="circleci", buildNumber=number, source=sha, **ids)
     run, attempt, sha = (env.get(k, "") for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA"))
     check(re.fullmatch(r"[1-9][0-9]*",run) and attempt=="1" and re.fullmatch(r"[0-9a-f]{40}",sha), "invalid-ci-context")
     return dict(runID=run, attempt=attempt, source=sha)
@@ -75,7 +101,7 @@ def attest_summary(summary, boot):
 
 def volume_free():
     # APFS volumes can share the same space; these observations must never be added.
-    volumes={"workspace":Path.cwd(),"runnerTemp":Path(os.environ["RUNNER_TEMP"]),
+    volumes={"workspace":Path.cwd(),"runnerTemp":work_temp(os.environ),
              "developerLibrary":Path("/Library/Developer"),"homeLibrary":Path.home()/"Library"}
     return {k:shutil.disk_usage(path).free for k,path in volumes.items()}
 

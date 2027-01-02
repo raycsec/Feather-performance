@@ -63,9 +63,17 @@ def prepare_runtime(report,tmp,read,run,space,allowed,save):
     report.update(result="installed-and-verified",stage="registered-before-boot",observedRuntime=observed,freeBytesAfter=after);save()
 
 def execute(out):
-    base=Path(os.environ["RUNNER_TEMP"]);devdir=Path(os.environ["DEVELOPER_DIR"])
-    if (os.environ.get("GITHUB_REPOSITORY")!="raycsec/Feather-performance" or os.environ.get("RUNNER_ARCH")!="ARM64"
-            or str(devdir)!="/Applications/Xcode_27.3.app/Contents/Developer" or platform.system()!="Darwin" or platform.machine()!="arm64"):
+    base=ev.work_temp(os.environ);devdir=Path(os.environ["DEVELOPER_DIR"])
+    circle=ev.is_circle(os.environ)
+    if circle:
+        ev.context(os.environ)
+        if os.environ.get("P14_ALLOW_RUNTIME_INSTALL") != "0" or out != base/"P14-runtime.json":
+            raise AdmissionError("circle-preinstalled-only")
+        eligible=str(devdir)==ev.CIRCLE_DEV
+    else:
+        eligible=(os.environ.get("GITHUB_REPOSITORY")=="raycsec/Feather-performance" and os.environ.get("RUNNER_ARCH")=="ARM64"
+                  and str(devdir)=="/Applications/Xcode_27.3.app/Contents/Developer")
+    if not eligible or platform.system()!="Darwin" or platform.machine()!="arm64":
         raise AdmissionError("wrong-host")
     if out.exists() or out.is_symlink(): raise AdmissionError("stale-runtime-receipt")
     report=dict(ev.context(os.environ),requiredRuntime="27.3",requiredBuild=BUILD,result="unverified")
@@ -78,7 +86,7 @@ def execute(out):
         report.update(xcode=xcode,simulatorSDK=sdk,architecture=platform.machine());save()
         def read():
             return ev.exact_registration(json.loads(command(["xcrun","simctl","list","runtimes","--json"],90,"before-boot-runtime-registration"))["runtimes"])
-        prepare_runtime(report,base,read,command,ev.volume_free,os.environ.get("P14_ALLOW_RUNTIME_INSTALL")=="1",save)
+        prepare_runtime(report,base,read,command,ev.volume_free,not circle and os.environ.get("P14_ALLOW_RUNTIME_INSTALL")=="1",save)
     except (OSError,ValueError,KeyError,AdmissionError) as e:
         report.update(result="not-admitted",stage=str(e) if isinstance(e,(AdmissionError,ev.EvidenceError)) else type(e).__name__);save();raise
 if __name__=="__main__":

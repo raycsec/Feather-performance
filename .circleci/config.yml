@@ -1,0 +1,81 @@
+version: 2.1
+
+# No automatic push/PR/schedule or parameter-free run starts a macOS executor.
+# The operator obtains the exact SHA and the next job number before a single
+# manual trigger. Circle assigns a different build number on re-run.
+parameters:
+  p14_sha:
+    type: string
+    default: ""
+  p14_build:
+    type: integer
+    default: 0
+
+jobs:
+  p14-files:
+    macos:
+      xcode: "27.3.0"
+    resource_class: m4pro.medium
+    parallelism: 1
+    environment:
+      P14_APPROVED_SHA: << pipeline.parameters.p14_sha >>
+      P14_APPROVED_BUILD: "<< pipeline.parameters.p14_build >>"
+      P14_PIPELINE_ID: << pipeline.id >>
+      DEVELOPER_DIR: /Applications/Xcode-27.3.app/Contents/Developer
+      P14_EXACT_RUNTIME: "1"
+      P14_ALLOW_RUNTIME_INSTALL: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_CONFIG_NOSYSTEM: "1"
+    steps:
+      - run:
+          name: Bind manual job to its exact public checkout without credentials
+          no_output_timeout: 4m
+          command: |
+            set -euo pipefail
+            test "$CIRCLE_BUILD_NUM" = "$P14_APPROVED_BUILD"
+            test "$CIRCLE_SHA1" = "$P14_APPROVED_SHA"
+            test "$CIRCLE_BRANCH" = 'verify/feather-p14-circle273-once'
+            test "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" = 'raycsec/Feather-performance'
+            test "$CIRCLE_JOB" = 'p14-files'
+            test -z "${CIRCLE_TAG:-}"
+            test ! -e /tmp/feather-p14-circle
+            umask 077
+            mkdir /tmp/feather-p14-circle /tmp/feather-p14-circle/receipts
+            python3 -c 'import time; print(time.monotonic())' >/tmp/feather-p14-circle/start
+            git init -q .
+            git -c credential.helper= fetch -q --no-tags --depth=2 https://github.com/raycsec/Feather-performance.git "refs/heads/$CIRCLE_BRANCH"
+            test "$(git rev-parse FETCH_HEAD)" = "$CIRCLE_SHA1"
+            git checkout -q --detach FETCH_HEAD
+            test "$(git rev-parse HEAD^)" = '3ca3e676a6a0578091f41ae59ce92aaecdb07554'
+      - run:
+          name: Check exact preinstalled simulator and execute original Files acceptance
+          no_output_timeout: 54m
+          command: python3 -B Tests/LocalFilesHandoff/P14/circle_once.py
+      - run:
+          name: Retain only the two size-bounded structured receipts
+          when: always
+          command: |
+            set -euo pipefail
+            test -f Tests/LocalFilesHandoff/P14/circle_once.py
+            python3 -B Tests/LocalFilesHandoff/P14/circle_once.py --collect
+      - store_artifacts:
+          path: /tmp/feather-p14-circle/receipts
+          destination: P14
+workflows:
+  manual-preinstalled:
+    when:
+      and:
+        - equal: [api, << pipeline.trigger.type >>]
+        - equal: [vcs, << pipeline.config_source >>]
+        - equal: [raycsec/Feather-performance, << pipeline.config.repository.name >>]
+        - equal: [refs/heads/verify/feather-p14-circle273-once, << pipeline.config.ref >>]
+        - equal: [<< pipeline.config.sha >>, << pipeline.parameters.p14_sha >>]
+        - equal: [raycsec, << pipeline.git.repo_owner >>]
+        - equal: [Feather-performance, << pipeline.git.repo_name >>]
+        - equal: [verify/feather-p14-circle273-once, << pipeline.git.branch >>]
+        - equal: [<< pipeline.git.revision >>, << pipeline.parameters.p14_sha >>]
+        - not:
+            equal: [0, << pipeline.parameters.p14_build >>]
+    jobs: [p14-files]
